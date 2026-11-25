@@ -908,3 +908,21 @@ html.gp-locked {
 .gp-big-star .gp-star-line {
   stroke-width: 1.1;
 }
+
+.gp-big-star {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gp-big-star b {
+  padding-top: 0;
+  line-height: 1;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.2;
+}
+.gp-big-star .gp-star-base {
+  opacity: 0.12;
+}
