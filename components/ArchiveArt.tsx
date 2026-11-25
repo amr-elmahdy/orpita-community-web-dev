@@ -1,14 +1,20 @@
-export default function ArchiveArt({ label }: { label: string }) {
+export default function ArchiveArt({
+  label,
+  id,
+}: {
+  label: string;
+  id: string;
+}) {
   return (
     <div aria-label={label} className="archive-art" role="img">
       <svg aria-hidden="true" viewBox="0 0 600 280">
         <defs>
-          <linearGradient id="ag" x2="1" y2="1">
+          <linearGradient id={id} x2="1" y2="1">
             <stop stopColor="#302044"></stop>
             <stop offset="1" stopColor="#0b081c"></stop>
           </linearGradient>
         </defs>
-        <rect fill="url(#ag)" height="280" width="600"></rect>
+        <rect fill={`url(#${id})`} height="280" width="600"></rect>
         <g fill="none" opacity=".22" stroke="#b899d0">
           <path d="M0 70h600M0 140h600M0 210h600M100 0v280M200 0v280M300 0v280M400 0v280M500 0v280"></path>
           <ellipse

@@ -20,7 +20,7 @@ export default function Story() {
               <article className="glass nc sp" key={item.title}>
                 <div className="im">
                   {item.art ? (
-                    <ArchiveArt label="Designed Orpita archive cover, not an event photograph" />
+                    <ArchiveArt label="Designed Orpita archive cover, not an event photograph" id="archive-grad-news" />
                   ) : (
                     <img alt={item.alt} loading="lazy" src={item.image} />
                   )}

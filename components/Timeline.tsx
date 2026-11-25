@@ -48,7 +48,7 @@ export default function Timeline() {
               id={`chapter-pop-${i}`}
             >
               {m.art ? (
-                <ArchiveArt label={m.alt} />
+                <ArchiveArt label={m.alt} id={`archive-grad-${i}`} />
               ) : (
                 <img alt={m.alt} loading="lazy" src={m.image} />
               )}
