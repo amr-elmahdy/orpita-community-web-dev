@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-# Preview is excluded through HTML and HTTP noindex directives.

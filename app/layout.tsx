@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { jsonLd, SITE } from '@/lib/site';
+import { INDEXABLE, jsonLd, SITE } from '@/lib/site';
 import '@/styles/globals.scss';
 
 const image = `${SITE.assetOrigin}/og-community.webp`;
@@ -7,8 +7,8 @@ const image = `${SITE.assetOrigin}/og-community.webp`;
 export const metadata: Metadata = {
   title: SITE.title,
   description: SITE.description,
-  // The preview stays out of search results. Remove before launch.
-  robots: { index: false, follow: false },
+  // Previews stay out of search results; only a production build with NEXT_PUBLIC_INDEXABLE=1 is indexable.
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { canonical: SITE.canonical },
   openGraph: {
     type: 'website',

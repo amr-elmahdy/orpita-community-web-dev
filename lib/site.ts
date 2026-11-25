@@ -13,6 +13,9 @@ export const SITE = {
   assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-studio.web.app',
 } as const;
 
+/** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
+export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
+
 export const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [

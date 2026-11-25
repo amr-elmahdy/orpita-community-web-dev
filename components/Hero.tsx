@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="hero9-content">
         <h1
           id="hero9-heading"
-          aria-label="A community for game makers to make a difference in Egypt's games industry"
+          aria-label="A community for game makers to make a difference in Egypt&apos;s games industry"
         >
           <span aria-hidden="true" className="h9-line h9-top">
             A community for
@@ -21,13 +21,13 @@ export default function Hero() {
             <i aria-hidden="true"></i>
           </span>
           <span aria-hidden="true" className="h9-line h9-middle">
-            to make a difference in Egypt's games industry
+            to make a difference in Egypt&apos;s games industry
           </span>
         </h1>
         <p className="h9-desc">
           Orpita is an Egyptian game development community bringing developers,
           artists, designers and more together to learn, collaborate and make
-          games that shape the future of Egypt's games industry.
+          games that shape the future of Egypt&apos;s games industry.
         </p>
         <div className="acts h9-acts">
           <a className="btn" href="#join">

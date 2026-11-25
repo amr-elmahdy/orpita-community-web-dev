@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node tests/run.mjs",
     "test:visual": "V43_DIR=../orpita-studio-web/preview-site node tests/compare-with-v43.mjs",
@@ -19,6 +20,7 @@
     "three": "^0.160.1"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^26.6.7",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
