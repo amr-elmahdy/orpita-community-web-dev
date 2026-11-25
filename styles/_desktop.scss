@@ -1,0 +1,274 @@
+// Desktop breakpoint rules for the original layout.
+/* ===== desktop ===== */
+@media (min-width: 900px) {
+  .wrap {
+    padding: 0 40px;
+  }
+  .nl {
+    display: flex;
+  }
+  nav {
+    top: 16px;
+    padding: 10px 10px 10px 22px;
+  }
+  nav img {
+    height: 32px;
+  }
+  .hero {
+    padding: 120px 0 60px;
+  }
+  .hg {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+  }
+  .stage {
+    order: 0;
+    height: 640px;
+  }
+  .mascot {
+    width: 290px;
+  }
+  .r1 {
+    width: 410px;
+    height: 410px;
+  }
+  .r2 {
+    width: 560px;
+    height: 560px;
+  }
+  .scroll {
+    display: block;
+  }
+  section {
+    padding-top: 110px;
+  }
+  .sh {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .sh p {
+    justify-self: end;
+  }
+  .pipe {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .gs {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 34px;
+  }
+  .gstage {
+    aspect-ratio: 16/11;
+  }
+  .gthumbs {
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 16px;
+  }
+  .gside {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .bento {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+  .c1 {
+    grid-column: span 5;
+  }
+  .c2 {
+    grid-column: span 7;
+  }
+  .c3 {
+    grid-column: span 7;
+  }
+  .c4 {
+    grid-column: span 5;
+  }
+  .tl {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 34px 0 0;
+    gap: 24px;
+  }
+  .tl:before {
+    left: 0;
+    right: 0;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--v3), #ffffff10);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .ti {
+    padding: 20px 0 0;
+  }
+  .ti:before {
+    left: 0;
+    top: -34px;
+  }
+  .news {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cta {
+    padding: 90px 40px 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    padding-top: 82px;
+  }
+  .stage {
+    height: 230px;
+  }
+  .mascot {
+    width: 135px;
+  }
+  .r1 {
+    width: 174px;
+    height: 174px;
+  }
+  .r2 {
+    width: 264px;
+    height: 264px;
+  }
+  .ring i {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+  .hg {
+    gap: 20px;
+  }
+  h1 {
+    font-size: 46px;
+    margin: 16px 0;
+  }
+  .sub {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+  .meta {
+    margin-top: 28px;
+    gap: 26px;
+  }
+  .meta b {
+    font-size: 25px;
+  }
+  .meta > div > span {
+    font-size: 11px;
+  }
+  .step {
+    grid-template-columns: 38px 1fr;
+    padding: 20px;
+    gap: 8px 16px;
+  }
+  .step .n {
+    font-size: 32px;
+    grid-row: span 2;
+  }
+  .step h3 {
+    font-size: 18px;
+  }
+  .step p {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .step .bar {
+    grid-column: 2;
+  }
+  .big {
+    font-size: 60px;
+  }
+  .news {
+    gap: 0;
+  }
+  .nc {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #ffffff22;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .nc:after {
+    display: none;
+  }
+  .nc .im {
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
+  .nc .tx {
+    padding: 2px 0;
+  }
+  .nc h3 {
+    font-size: 17px;
+  }
+  .nc p {
+    font-size: 13px;
+  }
+  .nc .mono {
+    font-size: 9px;
+  }
+  .kick {
+    display: none;
+  }
+  .gstage {
+    aspect-ratio: 1;
+  }
+  .info {
+    padding: 18px;
+  }
+  .info p {
+    font-size: 13px;
+  }
+  .info h3 {
+    font-size: 29px;
+  }
+  .btn {
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+  .gt {
+    min-height: 44px;
+  }
+  .rank small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  h1 {
+    font-size: 39px;
+  }
+  .meta {
+    gap: 18px;
+  }
+  .wrap {
+    padding: 0 16px;
+  }
+}
+.static .hero {
+  min-height: 0;
+}
+.static .attn {
+  animation: none;
+}
+.static .rank .mk {
+  left: 5.5%;
+}
+.static .rank .fl {
+  width: 5.5%;
+}

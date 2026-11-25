@@ -1,0 +1,143 @@
+// Closing call to action.
+/* v42: quiet, inset closing glass with two clear routes */
+#join.closing-connect {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 1160px;
+  width: calc(100% - 80px);
+  margin: 105px auto 65px;
+  padding: 48px;
+  border-radius: 28px;
+  border: 1px solid #c7a5ec30;
+  background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
+  box-shadow:
+    inset 0 1px #ead5ff12,
+    0 20px 60px #0002;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  text-align: left;
+}
+#join.closing-connect:before,
+#join.closing-connect:after {
+  display: none;
+  content: none;
+}
+#join .closing-intro {
+  max-width: 700px;
+  margin: 0 0 35px;
+}
+#join .closing-intro > .mono {
+  display: block;
+  color: #a991ca;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  margin-bottom: 17px;
+}
+#join.closing-connect h2.section-title {
+  text-align: left !important;
+  font-size: clamp(30px, 3.6vw, 44px) !important;
+  margin: 0 !important;
+  max-width: 680px;
+}
+#join.closing-connect h2.section-title + p {
+  text-align: left !important;
+  margin: 17px 0 0 !important;
+  font-size: 13px !important;
+  max-width: 600px !important;
+}
+#join .closing-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+#join .closing-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 29px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #9976b90c, #100b201c);
+  border: 1px solid #c8a8e51f;
+  box-shadow: inset 0 1px #dec7f508;
+}
+#join .closing-path > .mono {
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  color: #a68ebd;
+}
+#join .closing-path h3 {
+  font-family: Sora, sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  color: #d6c2ec;
+  margin: 17px 0 13px;
+}
+#join .closing-path p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #ac9ebb;
+  margin: 0 0 25px;
+  max-width: 360px;
+}
+#join .closing-path .btn {
+  margin-top: auto;
+  padding: 13px 18px;
+  font-size: 11px;
+}
+#join .closing-path .closing-business {
+  background: #332343 !important;
+  border-color: #b994dc42 !important;
+  box-shadow: inset 0 1px #e6d1ff0c !important;
+}
+@media (max-width: 759px) {
+  #join.closing-connect {
+    width: calc(100% - 40px);
+    margin: 70px auto 40px;
+    padding: 27px 20px;
+    border-radius: 23px;
+  }
+  #join .closing-intro {
+    margin-bottom: 26px;
+  }
+  #join.closing-connect h2.section-title {
+    font-size: 29px !important;
+    line-height: 1.2 !important;
+  }
+  #join.closing-connect h2.section-title + p {
+    font-size: 12px !important;
+    line-height: 1.85 !important;
+  }
+  #join .closing-paths {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  #join .closing-path {
+    padding: 23px 20px;
+    border-radius: 16px;
+  }
+  #join .closing-path h3 {
+    font-size: 21px;
+    margin-top: 14px;
+  }
+  #join .closing-path p {
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+}
+
+#hero10-wave canvas {
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+#hero10-wave.wave-loaded canvas {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero10-wave canvas {
+    transition: none;
+  }
+}

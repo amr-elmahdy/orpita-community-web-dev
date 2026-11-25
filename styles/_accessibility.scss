@@ -1,0 +1,111 @@
+// Keyboard focus, motion controls and skip link.
+/* v43: keyboard access and motion controls, without changing the visual layout. */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #d8c4f4;
+  color: #160c2a;
+  font: 600 14px Inter;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 16px;
+}
+:focus-visible {
+  outline: 2px solid #e0c7ff;
+  outline-offset: 4px;
+}
+#main-content {
+  scroll-margin-top: 90px;
+}
+#main-content:focus:not(:focus-visible) {
+  outline: 0;
+}
+.timeline-live {
+  position: fixed !important;
+  z-index: 80;
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  padding: 16px;
+  margin: 0 !important;
+  background: #130d23f5;
+  border: 1px solid #b395ce55;
+  border-radius: 18px;
+  box-shadow: 0 22px 60px #0009;
+  backdrop-filter: blur(20px);
+  text-decoration: none;
+  color: inherit;
+  overflow: auto;
+}
+.timeline-live[hidden] {
+  display: none !important;
+}
+.timeline-live > img {
+  width: 100px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.timeline-live h4 {
+  font: 600 16px/1.35 Sora;
+  margin-bottom: 8px;
+}
+.timeline-live p {
+  font-size: 11px;
+  line-height: 1.65;
+}
+.timeline-live .btn {
+  font-size: 10px;
+  padding: 10px 12px;
+}
+.timeline-live .orbit-mark {
+  width: 100px;
+  height: 110px;
+}
+.timeline-live .orbit-mark > span {
+  width: 75px;
+  height: 75px;
+  font-size: 44px;
+}
+.mq {
+  position: relative;
+  padding-bottom: 44px;
+}
+.ticker-toggle {
+  position: absolute;
+  right: 20px;
+  bottom: 7px;
+  z-index: 2;
+  background: #170d2b;
+  border: 1px solid #c7a5ef44;
+  border-radius: 99px;
+  color: #c5b1df;
+  padding: 5px 11px;
+  font: 500 10px Inter;
+  cursor: pointer;
+}
+.ticker-paused .mqt,
+.hero-motion-paused .mqt {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq .mqt {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+#story,
+#who-can-join {
+  scroll-margin-top: 100px;
+}
