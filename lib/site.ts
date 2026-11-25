@@ -12,6 +12,16 @@ export const SITE = {
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 
+/**
+ * Pages already built in this app. Links to these stay inside the new site;
+ * every other game, news and about page still opens on the old site.
+ */
+const BUILT_PAGES = new Set(['games/the-last-lantern/', 'news/fcai-gd-club-jam-3/']);
+
+/** Link to a site page in one language: the new page when it exists, otherwise the old site. */
+export const pageUrl = (locale: Locale, path: string): string =>
+  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `${SITE.origin}/${locale}/${path}`;
+
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
 
@@ -45,5 +55,23 @@ export function jsonLdFor(locale: Locale, m: Messages) {
         about: { '@id': `${SITE.origin}/#organization` },
       },
     ],
+  };
+}
+
+/** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: string; type: 'article' | 'website' }) {
+  const { locale, path, title, description, image, type } = opts;
+  const url = `${SITE.origin}/${locale}/${path}`;
+  const img = `${SITE.assetOrigin}${image}`;
+  return {
+    title: `${title} | Orpita Community`,
+    description,
+    robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+    alternates: {
+      canonical: url,
+      languages: { en: `${SITE.origin}/en/${path}`, ar: `${SITE.origin}/ar/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
+    },
+    openGraph: { type, siteName: 'Orpita Community', title, description, url, images: [{ url: img }] },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
   };
 }

@@ -1,0 +1,533 @@
+{
+ "en": {
+  "kicker": "GMTK Game Jam 2026",
+  "tagline": "\"You have 20 seconds of light. Make them count.\"",
+  "description": "The Last Lantern is a 2D side-scrolling horror exploration game made in 96 hours for GMTK Game Jam 2026. Search an abandoned mansion with a lantern that lasts 20 seconds.",
+  "facts": [
+   [
+    "Jam",
+    "GMTK Game Jam 2026"
+   ],
+   [
+    "Theme",
+    "Count Down"
+   ],
+   [
+    "Dates",
+    "July 22 to 26, 2026"
+   ],
+   [
+    "Genre",
+    "Horror exploration, side scroller"
+   ],
+   [
+    "Made with",
+    "Unity"
+   ],
+   [
+    "Play on",
+    "Web (HTML5)"
+   ]
+  ],
+  "blocks": [
+   {
+    "type": "text",
+    "heading": "The story",
+    "paragraphs": [
+     "While looking through your late grandmother's old photo album, you discover that she hid a mysterious treasure somewhere inside her abandoned mansion.",
+     "Armed with nothing but an old lantern, you step inside to uncover the truth. But the lantern only lasts 20 seconds, and when its light fades, the mansion becomes far more dangerous."
+    ]
+   },
+   {
+    "type": "gallery",
+    "heading": "Inside the mansion",
+    "images": [
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen1.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Comic-style intro of The Last Lantern: a girl finds a photo of the mansion in an old album"
+     },
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen2.webp",
+      "width": 1280,
+      "height": 714,
+      "alt": "A dark room lit by a small lantern, with the prompt to unlock a door"
+     },
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen4.webp",
+      "width": 1280,
+      "height": 711,
+      "alt": "The main hall of the mansion with a chandelier and a staircase"
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "heading": "How the 20 seconds work",
+    "items": [
+     {
+      "title": "Light is a clock",
+      "text": "The lantern burns for 20 seconds. While it burns you can read the room, spot keys and boxes, and move safely."
+     },
+     {
+      "title": "Keep it alive",
+      "text": "Candles and wax scattered around the mansion extend the lantern, so exploring is always a trade between risk and light."
+     },
+     {
+      "title": "Unlock and collect",
+      "text": "Find keys to open hidden rooms and chests, and collect map pieces that reveal where the treasure is. Each key opens something specific, and the trail ends at the big chest in the basement that holds the gem."
+     },
+     {
+      "title": "Survive the dark",
+      "text": "The mansion is haunted. When the light fades and the darkness closes in, the ghosts can take your soul. The goal is to escape with the treasure."
+     }
+    ]
+   },
+   {
+    "type": "keys",
+    "heading": "Controls",
+    "items": [
+     {
+      "key": "A / D",
+      "action": "Move"
+     },
+     {
+      "key": "E",
+      "action": "Interact"
+     },
+     {
+      "key": "Esc",
+      "action": "Pause"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "Made in 96 hours",
+    "paragraphs": [
+     "The Last Lantern was built for GMTK Game Jam 2026, hosted by Game Maker's Toolkit. The jam ran from July 22 to July 26, 2026, and this year's theme was Count Down. Orpita turned that theme into the lantern itself: a light with a visible countdown that the player has to manage all the time.",
+     "It was our second GMTK. In 2025 the community entered for the first time with One More Day. In 2026 the team came back with more experience and more ambition, and made a game that people replayed."
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "The hard parts",
+    "paragraphs": [
+     "We did not go into this jam well prepared. The design team went through difficulties outside our control, and for a while it nearly made us withdraw from the jam. With the design side not moving, there were no clear agreements at the start.",
+     "When the team did settle on a game idea, it disagreed on the perspective: top-down or side-scroller. The developers spent the whole first day building for top-down. On day two they found out that design meant a side-scroller. It was a late surprise in a 96-hour jam, and the team adapted.",
+     "There were bugs too. At one point a version was uploaded to itch.io without the lighting at all, which is a problem when the light is the core of the game. It was fixed, and it is one of the moments we laugh about now.",
+     "Two lessons came out of it: game design needs to be organized early, and every critical role needs a Plan B in case someone becomes unavailable."
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "After the jam",
+    "paragraphs": [
+     "The Last Lantern became one of the games the community is proudest of. The game page on itch.io shows a livestream of it, and it was played in the browser by people on itch.io. According to the team it was streamed about five times, and some well-known members of the GMTK community made videos about it."
+    ]
+   },
+   {
+    "type": "stats",
+    "heading": "Results",
+    "items": [
+     {
+      "value": "#569",
+      "label": "out of 10,000+ entries"
+     },
+     {
+      "value": "~5.5%",
+      "label": "top, overall"
+     },
+     {
+      "value": "Top 3%",
+      "label": "Narrative"
+     },
+     {
+      "value": "Top 6%",
+      "label": "Audio"
+     },
+     {
+      "value": "Top 8%",
+      "label": "Artwork"
+     },
+     {
+      "value": "3.78/5",
+      "label": "overall score"
+     },
+     {
+      "value": "200+",
+      "label": "people played it in the jam"
+     },
+     {
+      "value": "Top 1%",
+      "label": "for number of ratings"
+     }
+    ],
+    "note": "Source: Orpita Community results post on LinkedIn, August 10, 2026."
+   },
+   {
+    "type": "quotes",
+    "heading": "What players said",
+    "items": [
+     {
+      "text": "Great Work!! The feel OMG It’s been a while since a game made me retry it this much. I was SO close to the end haha",
+      "who": "Weirdothen"
+     },
+     {
+      "text": "I really like the interaction mechanics for the vibes. You can memorize the location of all the keys and boxes. Well done!",
+      "who": "Paul Ping Kohler"
+     },
+     {
+      "text": "Very well polished and a good concept",
+      "who": "Shay"
+     }
+    ],
+    "note": "Comments from the game page on itch.io."
+   },
+   {
+    "type": "team",
+    "heading": "The team",
+    "note": "Credits as published on the itch.io page.",
+    "groups": [
+     {
+      "title": "Game design",
+      "people": [
+       {
+        "name": "Norhan Amr",
+        "role": "Head of Game Design"
+       },
+       {
+        "name": "Jana Hamdy",
+        "role": "Game Designer, Audio Producer"
+       },
+       {
+        "name": "Maya Ahmed",
+        "role": "Game Designer, Audio Producer"
+       },
+       {
+        "name": "Lama Mohammed",
+        "role": "Game Designer"
+       }
+      ]
+     },
+     {
+      "title": "Game development",
+      "people": [
+       {
+        "name": "Mohamed Nasser",
+        "role": "Lead Game Developer"
+       },
+       {
+        "name": "Omar Tantawy",
+        "role": "Game Developer"
+       },
+       {
+        "name": "Kerollos Nabil",
+        "role": "Game Developer"
+       },
+       {
+        "name": "Amr Abdalla",
+        "role": "Game Developer"
+       }
+      ]
+     },
+     {
+      "title": "Game art",
+      "people": [
+       {
+        "name": "Esraa Adel",
+        "role": "Head of Game Art"
+       },
+       {
+        "name": "Menna Alla Mamdouh",
+        "role": "Vice Head of Game Art"
+       },
+       {
+        "name": "Esraa Anas",
+        "role": "Game Artist"
+       },
+       {
+        "name": "Bassam Tello",
+        "role": "Game Artist"
+       },
+       {
+        "name": "Mayar Mahamad",
+        "role": "Game Artist"
+       }
+      ]
+     },
+     {
+      "title": "Audio and community",
+      "people": [
+       {
+        "name": "Abanoob Nabil",
+        "role": "Lead Audio Producer"
+       },
+       {
+        "name": "Amr Elmahdy",
+        "role": "CEO"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ar": {
+  "kicker": "GMTK Game Jam 2026",
+  "tagline": "\"معك 20 ثانية من الضوء. اجعلها تستحق.\"",
+  "description": "The Last Lantern لعبة استكشاف رعب جانبية ثنائية الأبعاد صُنعت في 96 ساعة لـ GMTK Game Jam 2026. تبحث في قصر مهجور بفانوس يدوم 20 ثانية فقط.",
+  "facts": [
+   [
+    "الجيم",
+    "GMTK Game Jam 2026"
+   ],
+   [
+    "الموضوع",
+    "العد التنازلي"
+   ],
+   [
+    "التاريخ",
+    "22 إلى 26 يوليو 2026"
+   ],
+   [
+    "النوع",
+    "استكشاف رعب، جانبية"
+   ],
+   [
+    "المحرك",
+    "Unity"
+   ],
+   [
+    "المنصة",
+    "المتصفح (HTML5)"
+   ]
+  ],
+  "blocks": [
+   {
+    "type": "text",
+    "heading": "القصة",
+    "paragraphs": [
+     "وأنت تتصفح ألبوم صور جدتك الراحلة القديم، تكتشف أنها أخفت كنزاً غامضاً في مكان ما داخل قصرها المهجور.",
+     "لا تحمل سوى فانوس قديم، وتدخل لتكشف الحقيقة. لكن الفانوس يدوم 20 ثانية فقط، وعندما يخبو ضوؤه يصبح القصر أخطر بكثير."
+    ]
+   },
+   {
+    "type": "gallery",
+    "heading": "داخل القصر",
+    "images": [
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen1.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "مقدمة بأسلوب الكوميكس في The Last Lantern: فتاة تجد صورة القصر في ألبوم قديم"
+     },
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen2.webp",
+      "width": 1280,
+      "height": 714,
+      "alt": "غرفة مظلمة يضيئها فانوس صغير مع إشارة لفتح باب"
+     },
+     {
+      "src": "/images/games/the-last-lantern/the-last-lantern-screen4.webp",
+      "width": 1280,
+      "height": 711,
+      "alt": "القاعة الرئيسية للقصر بثريا ودرج"
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "heading": "كيف تعمل الـ 20 ثانية",
+    "items": [
+     {
+      "title": "الضوء ساعة",
+      "text": "يشتعل الفانوس 20 ثانية. وبينما يشتعل تقرأ الغرفة وترى المفاتيح والصناديق وتتحرك بأمان."
+     },
+     {
+      "title": "أبقِه حياً",
+      "text": "الشموع والشمع المنتشرة في القصر تطيل عمر الفانوس، فالاستكشاف دائماً مقايضة بين المخاطرة والضوء."
+     },
+     {
+      "title": "افتح واجمع",
+      "text": "اعثر على مفاتيح لفتح الغرف المخفية والصناديق، واجمع قطع الخريطة التي تكشف مكان الكنز. كل مفتاح يفتح شيئاً محدداً، وينتهي الأثر عند الصندوق الكبير في القبو الذي يحوي الجوهرة."
+     },
+     {
+      "title": "انجُ من الظلام",
+      "text": "القصر مسكون. عندما يخبو الضوء ويقترب الظلام يمكن للأشباح أن تأخذ روحك. والهدف أن تهرب بالكنز."
+     }
+    ]
+   },
+   {
+    "type": "keys",
+    "heading": "التحكم",
+    "items": [
+     {
+      "key": "A / D",
+      "action": "حركة"
+     },
+     {
+      "key": "E",
+      "action": "تفاعل"
+     },
+     {
+      "key": "Esc",
+      "action": "إيقاف مؤقت"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "صُنعت في 96 ساعة",
+    "paragraphs": [
+     "صُنعت The Last Lantern لـ GMTK Game Jam 2026 الذي تنظمه Game Maker's Toolkit. أقيم الجيم من 22 إلى 26 يوليو 2026، وكان موضوع هذا العام Count Down أي العد التنازلي. حوّلت Orpita الموضوع إلى الفانوس نفسه: ضوء له عدّاد ظاهر على اللاعب أن يديره طوال الوقت.",
+     "كانت هذه مشاركتنا الثانية في GMTK. في 2025 دخل المجتمع لأول مرة بلعبة One More Day. وفي 2026 عاد الفريق بخبرة أكبر وطموح أكبر، وصنع لعبة أعاد الناس لعبها."
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "الأجزاء الصعبة",
+    "paragraphs": [
+     "لم ندخل هذا الجيم بتحضير جيد. مر فريق التصميم بصعوبات خارجة عن إرادتنا، وكاد ذلك أن يجعلنا ننسحب من الجيم في وقت ما. ومع تعثر جانب التصميم لم تكن هناك اتفاقات واضحة في البداية.",
+     "وعندما اتفق الفريق على فكرة اللعبة اختلف حول المنظور: من الأعلى أم جانبي. قضى المبرمجون اليوم الأول كله في البناء على أساس المنظور العلوي. وفي اليوم الثاني اكتشفوا أن التصميم كان يقصد لعبة جانبية. كانت مفاجأة متأخرة في جيم مدته 96 ساعة، وتكيّف الفريق معها.",
+     "وكانت هناك أخطاء أيضاً. في وقت ما رُفعت نسخة على itch.io بدون الإضاءة إطلاقاً، وهذه مشكلة عندما يكون الضوء قلب اللعبة. جرى إصلاحها، وهي من اللحظات التي نضحك عليها الآن.",
+     "وخرجنا بدرسين: يجب تنظيم تصميم اللعبة مبكراً، ولكل دور حرج خطة بديلة إذا أصبح صاحبه غير متاح."
+    ]
+   },
+   {
+    "type": "text",
+    "heading": "بعد الجيم",
+    "paragraphs": [
+     "أصبحت The Last Lantern من أكثر الألعاب التي يفخر بها المجتمع. تظهر على صفحة اللعبة في itch.io إشارة إلى بث مباشر لها، ولعبها الناس في المتصفح على itch.io. وبحسب الفريق جرى بثها نحو خمس مرات، وصنع بعض الأسماء المعروفة في مجتمع GMTK فيديوهات عنها."
+    ]
+   },
+   {
+    "type": "stats",
+    "heading": "النتائج",
+    "items": [
+     {
+      "value": "#569",
+      "label": "من أكثر من 10,000 مشاركة"
+     },
+     {
+      "value": "5.5% تقريباً",
+      "label": "الأعلى في الترتيب العام"
+     },
+     {
+      "value": "أعلى 3%",
+      "label": "السرد"
+     },
+     {
+      "value": "أعلى 6%",
+      "label": "الصوت"
+     },
+     {
+      "value": "أعلى 8%",
+      "label": "الرسومات"
+     },
+     {
+      "value": "3.78/5",
+      "label": "التقييم العام"
+     },
+     {
+      "value": "200+",
+      "label": "لاعب جربها أثناء الجيم"
+     },
+     {
+      "value": "أعلى 1%",
+      "label": "في عدد التقييمات"
+     }
+    ],
+    "note": "المصدر: منشور نتائج Orpita Community على LinkedIn، 10 أغسطس 2026."
+   },
+   {
+    "type": "team",
+    "heading": "الفريق",
+    "note": "الأسماء كما نُشرت على صفحة itch.io.",
+    "groups": [
+     {
+      "title": "تصميم الألعاب",
+      "people": [
+       {
+        "name": "Norhan Amr",
+        "role": "رئيسة تصميم الألعاب"
+       },
+       {
+        "name": "Jana Hamdy",
+        "role": "مصممة ألعاب، منتجة صوت"
+       },
+       {
+        "name": "Maya Ahmed",
+        "role": "مصممة ألعاب، منتجة صوت"
+       },
+       {
+        "name": "Lama Mohammed",
+        "role": "مصممة ألعاب"
+       }
+      ]
+     },
+     {
+      "title": "برمجة الألعاب",
+      "people": [
+       {
+        "name": "Mohamed Nasser",
+        "role": "قائد مطوري الألعاب"
+       },
+       {
+        "name": "Omar Tantawy",
+        "role": "مطور ألعاب"
+       },
+       {
+        "name": "Kerollos Nabil",
+        "role": "مطور ألعاب"
+       },
+       {
+        "name": "Amr Abdalla",
+        "role": "مطور ألعاب"
+       }
+      ]
+     },
+     {
+      "title": "فنون الألعاب",
+      "people": [
+       {
+        "name": "Esraa Adel",
+        "role": "رئيسة فنون الألعاب"
+       },
+       {
+        "name": "Menna Alla Mamdouh",
+        "role": "نائبة رئيسة فنون الألعاب"
+       },
+       {
+        "name": "Esraa Anas",
+        "role": "فنانة ألعاب"
+       },
+       {
+        "name": "Bassam Tello",
+        "role": "فنان ألعاب"
+       },
+       {
+        "name": "Mayar Mahamad",
+        "role": "فنانة ألعاب"
+       }
+      ]
+     },
+     {
+      "title": "الصوت والمجتمع",
+      "people": [
+       {
+        "name": "Abanoob Nabil",
+        "role": "قائد إنتاج الصوت"
+       },
+       {
+        "name": "Amr Elmahdy",
+        "role": "المدير التنفيذي"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

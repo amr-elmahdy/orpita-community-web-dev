@@ -185,6 +185,20 @@ const en = {
     businessText: 'Have a partnership or business inquiry? Get in touch with Orpita Community.',
     businessCta: 'Email the team',
   },
+  pages: {
+    home: 'Home',
+    playOnItch: 'Play on itch.io',
+    facts: 'Game facts',
+    relatedArticle: 'The story behind it',
+    relatedArticleText: 'Read the story behind the game',
+    relatedGame: 'The game',
+    readArticle: 'Read the article',
+    volunteer: 'Volunteer',
+    gameLabel: 'Game',
+    articleLabel: 'Article',
+    source: 'Source',
+    openMenuLanguage: 'Language',
+  },
   footer: { copyright: '© Orpita Community' },
 };
 

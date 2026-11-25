@@ -188,6 +188,20 @@ const ar: Messages = {
     businessText: 'لديك استفسار عن شراكة أو عمل؟ تواصل مع مجتمع Orpita.',
     businessCta: 'راسل الفريق',
   },
+  pages: {
+    home: 'الرئيسية',
+    playOnItch: 'العب على itch.io',
+    facts: 'معلومات اللعبة',
+    relatedArticle: 'القصة وراءها',
+    relatedArticleText: 'اقرأ القصة وراء اللعبة',
+    relatedGame: 'اللعبة',
+    readArticle: 'اقرأ المقال',
+    volunteer: 'متطوع',
+    gameLabel: 'لعبة',
+    articleLabel: 'مقال',
+    source: 'المصدر',
+    openMenuLanguage: 'اللغة',
+  },
   footer: { copyright: '© مجتمع Orpita' },
 };
 

@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { SITE } from "@/lib/site";
+import { pageUrl } from "@/lib/site";
 
 export type Platform = "Browser" | "Windows" | "Android";
 
@@ -107,8 +107,8 @@ export function getGames(locale: Locale, m: Messages): Game[] {
       ...g,
       ...text,
       title: titles[g.slug],
-      url: `${SITE.origin}/${locale}/games/${g.slug}/`,
-      story: g.story ? `${SITE.origin}/${locale}/${g.story}` : null,
+      url: pageUrl(locale, `games/${g.slug}/`),
+      story: g.story ? pageUrl(locale, g.story) : null,
       platformLabels: m.games.platforms,
       categoryLabels: m.games.categories,
     };

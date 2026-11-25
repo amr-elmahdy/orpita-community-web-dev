@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { SITE } from "@/lib/site";
+import { pageUrl } from "@/lib/site";
 
 export interface Milestone {
   date: string;
@@ -46,7 +46,7 @@ const newsFacts: { path: string; image?: string; art?: boolean }[] = [
   { path: "news/fcai-gd-club-jam-3/", image: "/images/story/a-community-partnership.webp" },
 ];
 
-const at = (locale: Locale, path: string) => `${SITE.origin}/${locale}/${path}`;
+const at = pageUrl;
 
 export function getMilestones(locale: Locale, m: Messages): Milestone[] {
   return milestoneFacts.map((f, i) => ({
