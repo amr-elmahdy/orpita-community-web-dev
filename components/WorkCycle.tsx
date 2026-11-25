@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { glassDefs, phases } from "@/data/phases";
+import type { Messages } from "@/i18n";
 
 interface Glass {
   d: string;
@@ -20,7 +21,7 @@ interface Glass {
 const DESKTOP_MIN = 760;
 
 /** The season cycle: connected phase tabs on desktop, an accordion on small screens. */
-export default function WorkCycle() {
+export default function WorkCycle({ label, phases: text }: { label: string; phases: Messages["how"]["phases"] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [open, setOpen] = useState(0);
@@ -157,7 +158,7 @@ export default function WorkCycle() {
 
   return (
     <div
-      aria-label="The Orpita season cycle"
+      aria-label={label}
       className="workflow"
       ref={rootRef}
       style={style}
@@ -199,8 +200,8 @@ export default function WorkCycle() {
             >
               <span className="num">{phase.num}</span>
               <span className="tab-name">
-                {phase.name}
-                {phase.note && <small className="tab-note">{phase.note}</small>}
+                {text[i].name}
+                {text[i].note && <small className="tab-note">{text[i].note}</small>}
               </span>
               {phase.icon}
             </button>
@@ -211,9 +212,9 @@ export default function WorkCycle() {
               id={`phase-panel-${i}`}
               role="region"
             >
-              <span className="phase-label">{phase.label}</span>
-              <h3>{phase.title}</h3>
-              {phase.paragraphs.map((text) => (
+              <span className="phase-label">{text[i].label}</span>
+              <h3>{text[i].title}</h3>
+              {text[i].paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
               {phase.extra}

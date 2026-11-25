@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   animateHeroStats,
   createWordAnimator,
+  type HeroWords,
   type WordAnimator,
 } from "@/lib/heroWord";
 import { dispatchHeroMotion } from "@/lib/motion";
@@ -13,7 +14,7 @@ import { dispatchHeroMotion } from "@/lib/motion";
  * WebGL scenes (wave, mascots) whether motion is running.
  * `running` is null until the reduced-motion preference is read, so nothing flashes.
  */
-export default function HeroMotion() {
+export default function HeroMotion({ words, pause, resume }: { words: HeroWords; pause: string; resume: string }) {
   const [running, setRunning] = useState<boolean | null>(null);
   const animator = useRef<WordAnimator | null>(null);
   const played = useRef(false);
@@ -34,7 +35,7 @@ export default function HeroMotion() {
   useEffect(() => {
     const word = document.getElementById("hero9-word");
     const stats = document.querySelector<HTMLElement>(".h21-stats");
-    animator.current = word ? createWordAnimator(word) : null;
+    animator.current = word ? createWordAnimator(word, words) : null;
     const stopStats =
       stats && !matchMedia("(prefers-reduced-motion: reduce)").matches
         ? animateHeroStats(stats)
@@ -44,7 +45,7 @@ export default function HeroMotion() {
       animator.current = null;
       stopStats?.();
     };
-  }, []);
+  }, [words]);
 
   // Apply running state.
   useEffect(() => {
@@ -69,7 +70,7 @@ export default function HeroMotion() {
       aria-pressed={!isRunning}
       onClick={() => setRunning(!isRunning)}
     >
-      {isRunning ? "Pause hero motion" : "Resume hero motion"}
+      {isRunning ? pause : resume}
     </button>
   );
 }

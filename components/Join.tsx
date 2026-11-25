@@ -1,43 +1,33 @@
+import type { Locale } from "@/i18n/config";
+import type { Messages } from "@/i18n";
+import { SITE } from "@/lib/site";
 import Arrow from "./Arrow";
 
-export default function Join() {
+export default function Join({ locale, m }: { locale: Locale; m: Messages }) {
+  const t = m.join;
   return (
     <section className="cta closing-connect" id="join">
       <div className="closing-intro">
-        <span className="mono">YOUR NEXT STEP</span>
-        <h2 className="section-title">Make your next move with Orpita.</h2>
-        <p>
-          Join the community, or start a conversation about working together.
-        </p>
+        <span className="mono">{t.eyebrow}</span>
+        <h2 className="section-title">{t.title}</h2>
+        <p>{t.text}</p>
       </div>
       <div className="closing-paths">
         <article className="closing-path">
-          <span className="mono">FOR FUTURE MEMBERS</span>
-          <h3>Find your place in the team.</h3>
-          <p>
-            Bring your passion for games. Explore the roles and ways to join
-            Orpita Community.
-          </p>
-          <a
-            className="btn"
-            href="https://orpita-studio.web.app/en/about/join-us/"
-          >
-            Explore team roles
+          <span className="mono">{t.memberEyebrow}</span>
+          <h3>{t.memberTitle}</h3>
+          <p>{t.memberText}</p>
+          <a className="btn" href={`${SITE.origin}/${locale}/about/join-us/`}>
+            {t.memberCta}
             <Arrow />
           </a>
         </article>
         <article className="closing-path">
-          <span className="mono">FOR BUSINESS & PARTNERSHIPS</span>
-          <h3>Start a conversation.</h3>
-          <p>
-            Have a partnership or business inquiry? Get in touch with Orpita
-            Community.
-          </p>
-          <a
-            className="btn closing-business"
-            href="mailto:orpitastudios@gmail.com"
-          >
-            Email the team
+          <span className="mono">{t.businessEyebrow}</span>
+          <h3>{t.businessTitle}</h3>
+          <p>{t.businessText}</p>
+          <a className="btn closing-business" href={`mailto:${SITE.email}`}>
+            {t.businessCta}
             <Arrow />
           </a>
         </article>

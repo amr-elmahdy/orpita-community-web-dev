@@ -1,11 +1,9 @@
 /** Rotating hero word ("GAME MAKERS" cycles through roles) with an entrance sequence. */
-const ENTRANCE = [
-  'DEVELOPERS', 'DREAMERS', 'DESIGNERS', 'ARTISTS', 'PROGRAMMERS', 'WRITERS', 'COMPOSERS', 'TESTERS',
-  'ANIMATORS', 'STORYTELLERS', 'ILLUSTRATORS', 'EXPERIMENTERS', 'BUILDERS', 'THINKERS', 'LEARNERS',
-  'TEAMMATES', 'GAME MAKERS',
-];
-const STEADY = ['DEVELOPERS', 'DREAMERS', 'DESIGNERS', 'ARTISTS', 'PROGRAMMERS', 'WRITERS', 'GAME MAKERS'];
-const HOME = 'GAME MAKERS';
+export interface HeroWords {
+  entrance: readonly string[];
+  steady: readonly string[];
+  home: string;
+}
 
 interface Segment {
   txt: string;
@@ -41,7 +39,8 @@ export interface WordAnimator {
   destroy(): void;
 }
 
-export function createWordAnimator(word: HTMLElement): WordAnimator {
+export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAnimator {
+  const { entrance: ENTRANCE, steady: STEADY, home: HOME } = words;
   const segments: Segment[] = [];
   let end = 1600;
   ENTRANCE.forEach((txt, j) => {

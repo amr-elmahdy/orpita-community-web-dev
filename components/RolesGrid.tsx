@@ -1,15 +1,15 @@
 import { roles } from "@/data/roles";
 
-export default function RolesGrid() {
+export default function RolesGrid({ labels, newTag }: { labels: string[]; newTag: string }) {
   return (
     <div className="roles-grid">
-      {roles.map((role) => (
-        <div className="role" data-new={String(role.isNew)} key={role.label}>
+      {roles.map((role, i) => (
+        <div className="role" data-new={String(role.isNew)} key={labels[i]}>
           <span className="role-icon">
             {role.icon}
-            {role.isNew && <small className="role-new">New</small>}
+            {role.isNew && <small className="role-new">{newTag}</small>}
           </span>
-          <span className="role-label">{role.label}</span>
+          <span className="role-label">{labels[i]}</span>
         </div>
       ))}
     </div>

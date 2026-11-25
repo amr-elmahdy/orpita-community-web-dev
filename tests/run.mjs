@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
 const PORT = 4300;
-const base = `http://localhost:${PORT}/`;
+const base = `http://localhost:${PORT}${process.env.TEST_PATH || "/en/"}`;
 const server = await serve('out', PORT);
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME || '/usr/bin/google-chrome',

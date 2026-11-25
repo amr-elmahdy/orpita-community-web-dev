@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
 
+/** Numbers, icons and diagrams for each phase. The words live in i18n/. */
 export interface Phase {
   num: string;
-  name: string;
-  note?: string;
-  label: string;
-  title: string;
-  paragraphs: string[];
   upcoming?: boolean;
   icon: ReactNode;
   extra: ReactNode;
@@ -30,13 +26,6 @@ export const glassDefs: ReactNode = (
 export const phases: Phase[] = [
   {
     num: "01",
-    name: "Learn & train",
-    label: "Start with your committee",
-    title: "Grow in your track",
-    paragraphs: [
-      "Join a track and train with your committee. Learn the skills you need, then grow alongside people working toward the same goal.",
-      "Game design, development, art and audio. Media, HR, PR and more. There is a place for people who make games and people who help the community grow.",
-    ],
     icon: (
       <svg aria-hidden="true" className="tab-icon" viewBox="0 0 20 20">
         <path d="m7 5 5 5-5 5"></path>
@@ -131,13 +120,6 @@ export const phases: Phase[] = [
   },
   {
     num: "02",
-    name: "Jams & competitions",
-    label: "Put the training into practice",
-    title: "Make it real, together",
-    paragraphs: [
-      "Take what you have learned into game jams and competitions. Work across tracks, tackle a shared challenge and turn your training into a game.",
-      "Different skills come together in one team, from the first idea to the finished jam entry.",
-    ],
     icon: (
       <svg aria-hidden="true" className="tab-icon" viewBox="0 0 20 20">
         <path d="m7 5 5 5-5 5"></path>
@@ -211,14 +193,6 @@ export const phases: Phase[] = [
   },
   {
     num: "03",
-    name: "Our own games",
-    note: "New in Season 3",
-    label: "Season 3 \u00b7 Upcoming",
-    title: "Build beyond the jam",
-    paragraphs: [
-      "Our next step is making original Orpita games outside competitions. Take what we have learned and build a product of our own, beyond a jam deadline.",
-      "This phase joins the season cycle for the first time in Season 3.",
-    ],
     upcoming: true,
     icon: (
       <svg aria-hidden="true" className="tab-icon" viewBox="0 0 20 20">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createWave } from "@/lib/wave/createWave";
 
 /** Full-hero dotted wave. The page and its static background show first, the wave fades in once ready. */
 export default function HeroWave() {
@@ -11,12 +10,18 @@ export default function HeroWave() {
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
-    try {
-      const wave = createWave(host, { onReady: () => setLoaded(true) });
-      return () => wave.destroy();
-    } catch (error) {
-      console.warn("Wave unavailable", error);
-    }
+    let wave: { destroy: () => void } | undefined;
+    let cancelled = false;
+    // Three.js loads after first paint so it stays out of the first-load bundle.
+    import("@/lib/wave/createWave")
+      .then(({ createWave }) => {
+        if (!cancelled) wave = createWave(host, { onReady: () => setLoaded(true) });
+      })
+      .catch((error) => console.warn("Wave unavailable", error));
+    return () => {
+      cancelled = true;
+      wave?.destroy();
+    };
   }, []);
 
   return (

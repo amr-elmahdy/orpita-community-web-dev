@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 
+/** Icons and flags for each role. The labels live in i18n/. */
 export interface Role {
-  label: string;
   isNew: boolean;
   icon: ReactNode;
 }
 
 export const roles: Role[] = [
   {
-    label: "Game Dev",
     isNew: false,
     icon: (
       <svg
@@ -27,7 +26,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "Game Artist",
     isNew: false,
     icon: (
       <svg
@@ -46,7 +44,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "Game Designer",
     isNew: false,
     icon: (
       <svg
@@ -63,7 +60,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "Audio Producer",
     isNew: false,
     icon: (
       <svg
@@ -85,7 +81,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "HR (Human Resources)",
     isNew: false,
     icon: (
       <svg
@@ -104,7 +99,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "Media & Marketing",
     isNew: false,
     icon: (
       <svg
@@ -122,7 +116,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "PR (Public Relations)",
     isNew: true,
     icon: (
       <svg
@@ -140,7 +133,6 @@ export const roles: Role[] = [
     ),
   },
   {
-    label: "PM (Project Management)",
     isNew: true,
     icon: (
       <svg

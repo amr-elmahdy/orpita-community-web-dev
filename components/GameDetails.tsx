@@ -1,4 +1,5 @@
 import type { Game } from "@/data/games";
+import { fill, type Messages } from "@/i18n";
 
 const platformIcon = {
   Browser: "globe",
@@ -8,30 +9,30 @@ const platformIcon = {
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 /** Selected-game dossier. Rendered on the server for the first game, swapped on the client. */
-export default function GameDetails({ game }: { game: Game }) {
+export default function GameDetails({ game, t }: { game: Game; t: Messages["games"] }) {
   return (
     <div className="game-dossier">
       <div
         className="dossier-scroll"
         tabIndex={0}
         role="region"
-        aria-label={`${game.title} details`}
+        aria-label={fill(t.detailsLabel, { title: game.title })}
       >
         <span className="gd-eyebrow">{game.kind}</span>
         <h3>{game.title}</h3>
         <p className="gd-lead">{game.lead}</p>
         <div className="product-metrics">
           <div>
-            <span>Play count</span>
+            <span>{t.playCount}</span>
             <strong dir="ltr">{fmt(game.playCount)}</strong>
           </div>
           {game.rating && (
             <div>
-              <span>Rating</span>
+              <span>{t.rating}</span>
               <strong
                 className="rating-value"
                 dir="ltr"
-                title="Site-computed rating out of 5, weighted by rating submissions. Jam data included only where verified."
+                title={t.ratingNote}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" />
@@ -44,44 +45,44 @@ export default function GameDetails({ game }: { game: Game }) {
         </div>
         <dl className="product-facts">
           <div>
-            <dt>Published</dt>
+            <dt>{t.published}</dt>
             <dd>{game.published}</dd>
           </div>
           <div>
-            <dt>Play &amp; download</dt>
+            <dt>{t.playDownload}</dt>
             <dd className="platforms">
               {game.platforms.map((p) => (
                 <span key={p}>
                   <img
                     src={`/images/icons/${platformIcon[p]}.svg`}
-                    alt={`${p} icon`}
+                    alt={fill(t.platformIcon, { platform: game.platformLabels[p] })}
                   />
-                  {p}
+                  {game.platformLabels[p]}
                 </span>
               ))}
             </dd>
           </div>
         </dl>
         <div className="jam-details">
-          <span className="gd-eyebrow">Made for a game jam</span>
+          <span className="gd-eyebrow">{t.madeForJam}</span>
           <h4>{game.jam}</h4>
           {game.results.length ? (
             <>
               <div className="jam-results">
                 {game.slug === "the-last-lantern" && (
                   <div>
-                    <span>Overall</span>
-                    <strong>Top 5%</strong>
+                    <span>{t.overall}</span>
+                    <strong>{fill(t.top, { value: 5 })}</strong>
                   </div>
                 )}
                 {game.results.map(([category, rank, total]) => (
                   <div key={category}>
-                    <span>{category}</span>
-                    <strong>Top {((rank / total) * 100).toFixed(1)}%</strong>
+                    <span>{game.categoryLabels[category]}</span>
+                    <strong>{fill(t.top, { value: ((rank / total) * 100).toFixed(1) })}</strong>
                   </div>
                 ))}
               </div>
-              <p className="jam-footnote">Category rank ÷ total jam entries.</p>
+              <p className="jam-footnote">{t.footnote}</p>
             </>
           ) : (
             <p className="jam-empty">{game.emptyJamNote}</p>

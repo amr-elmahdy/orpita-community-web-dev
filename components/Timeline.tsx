@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { milestones, nextChapter } from "@/data/story";
+import type { Milestone } from "@/data/story";
+import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
 import Arrow from "./Arrow";
 import ArchiveArt from "./ArchiveArt";
 
 /** Horizontal milestone rail. Cards are in the server HTML and become floating previews on the client. */
-export default function Timeline() {
+export default function Timeline({ milestones, t }: { milestones: Milestone[]; t: Messages["story"] }) {
+  const nextChapter = t.next;
   const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,7 +19,7 @@ export default function Timeline() {
 
   return (
     <div
-      aria-label="Orpita history. Scroll horizontally to explore milestones."
+      aria-label={t.timelineLabel}
       className="timeline-scroll"
       dir="ltr"
       role="region"
@@ -37,7 +39,7 @@ export default function Timeline() {
               <span className="journey-title">{m.title}</span>
             </button>
             <a
-              aria-label={`Read the article: ${m.title}`}
+              aria-label={fill(t.readArticleNamed, { title: m.title })}
               className={
                 m.poster
                   ? "chapter-card timeline-popover poster-card"

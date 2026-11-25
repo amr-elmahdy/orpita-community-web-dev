@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { tickerEvents } from "@/data/ticker";
+import type { Messages } from "@/i18n";
 
 /** Event ticker with its own pause control. Starts paused for reduced-motion users. */
-export default function Ticker() {
+export default function Ticker({ t }: { t: Messages["ticker"] }) {
+  const tickerEvents = t.events;
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
 
@@ -27,7 +28,7 @@ export default function Ticker() {
         aria-pressed={paused}
         onClick={() => setPaused(!paused)}
       >
-        {paused ? "Resume event ticker" : "Pause event ticker"}
+        {paused ? t.resume : t.pause}
       </button>
       <div className="mqw" id="mqw">
         <div
