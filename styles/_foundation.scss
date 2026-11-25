@@ -1,3 +1,4 @@
+@use "tokens" as *;
 // Design tokens, resets, background stack, nav, buttons, glass surfaces.
 @property --a {
   syntax: "<angle>";
@@ -40,7 +41,7 @@ h1,
 h2,
 h3,
 .d {
-  font-family: Sora, sans-serif;
+  font-family: $font-display;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;

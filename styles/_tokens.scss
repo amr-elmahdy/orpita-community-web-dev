@@ -1,0 +1,43 @@
+// Design tokens shared by every partial. Colours stay as CSS custom properties in :root
+// (see _foundation.scss) so they can change at runtime; fonts and breakpoints live here.
+
+// Type
+$font-display: Sora, sans-serif;
+$font-body: Inter, sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+
+// Breakpoints. Desktop starts at 900px, tablet at 760px.
+$bp-desktop: 900px;
+$bp-tablet: 760px;
+$bp-small: 350px;
+
+@mixin below-desktop {
+  @media (max-width: #{$bp-desktop - 1}) {
+    @content;
+  }
+}
+@mixin desktop-up {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+@mixin below-tablet {
+  @media (max-width: #{$bp-tablet - 1}) {
+    @content;
+  }
+}
+@mixin tablet-up {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+@mixin small-screen {
+  @media (max-width: $bp-small) {
+    @content;
+  }
+}
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

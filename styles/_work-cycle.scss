@@ -1,3 +1,4 @@
+@use "tokens" as *;
 // How we work: connected phase tabs, glass outline, diagrams and roles.
 /* v24: connected phase tabs, stacked accordions on small screens. */
 .season-cycle {
@@ -59,7 +60,7 @@
   background: transparent;
   cursor: pointer;
   position: relative;
-  font-family: Sora, sans-serif;
+  font-family: $font-display;
   transition:
     color 0.3s,
     background 0.3s,
@@ -207,7 +208,7 @@
     opacity: 1;
   }
 }
-@media (min-width: 760px) {
+@include tablet-up {
   .work-phase:nth-child(1) .work-tab {
     margin-top: 26px;
   }
@@ -221,7 +222,7 @@
     grid-template-rows: 130px 104px 1fr;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .season-cycle {
     padding-top: 68px;
     padding-bottom: 68px;
@@ -323,7 +324,7 @@
     margin-top: 21px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .work-panel {
     animation: none;
   }
@@ -334,7 +335,7 @@
 }
 
 /* v25: top alignment and equal-height desktop panels. */
-@media (min-width: 760px) {
+@include tablet-up {
   .workflow {
     grid-template-rows: 104px 104px 1fr;
   }
@@ -410,7 +411,7 @@
 .h21-stats {
   animation: rise9 0.8s 1.45s both;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .track-art {
     height: 105px;
     gap: 8px;
@@ -443,7 +444,7 @@
     height: 120px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .h21-stats {
     animation: none;
   }
@@ -554,7 +555,7 @@
   z-index: -1;
   filter: drop-shadow(0 22px 35px #0002);
 }
-@media (min-width: 760px) {
+@include tablet-up {
   .workflow {
     grid-template-rows: 112px 112px 1fr;
   }
@@ -600,7 +601,7 @@
     clip-path: var(--glass-clip);
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .work-glass,
   .work-glass-backdrop {
     display: none;
@@ -897,7 +898,7 @@
   border-radius: 4px;
   margin-top: -7px;
 }
-@media (min-width: 760px) {
+@include tablet-up {
   .work-panel .phase-diagram,
   .work-panel .jam-diagram {
     position: absolute;
@@ -931,7 +932,7 @@
     height: 68px;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .workflow {
     margin-top: 28px;
   }
@@ -1047,7 +1048,7 @@
     padding-bottom: 38px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .work-mini-mascot {
     animation: none;
   }
@@ -1072,7 +1073,7 @@
     transform: translateY(-9px);
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .work-mini-mascot {
     width: 58px;
     height: 58px;

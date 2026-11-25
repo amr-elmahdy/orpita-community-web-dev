@@ -1,3 +1,4 @@
+@use "tokens" as *;
 // Hero refinements, wave volume, mascots and the stats row.
 /* v6: quiet, page-anchored light. No pointer tracking, particles or scan wave. */
 body {
@@ -175,7 +176,7 @@ body {
   background: linear-gradient(transparent, #0b0625);
   font: 600 12px Sora;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .hero-art {
     order: 0;
     height: 470px;
@@ -205,7 +206,7 @@ body {
     top: -12px;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero {
     padding-top: 78px;
   }
@@ -240,7 +241,7 @@ body {
     padding: 16px 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .rv,
   .sw i {
     opacity: 1 !important;
@@ -483,7 +484,7 @@ body {
 .mq:hover .mqt {
   animation-play-state: paused;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero7 {
     padding: 106px 0 46px;
     min-height: 0;
@@ -560,7 +561,7 @@ body {
     padding-right: 42px;
   }
 }
-@media (max-width: 350px) {
+@include small-screen {
   .hero7 h1 {
     font-size: 39px;
   }
@@ -571,7 +572,7 @@ body {
     gap: 24px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .hero7-photo img,
   .hero7-line,
   .hero7-collab i,
@@ -668,7 +669,7 @@ body {
     filter: blur(0);
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero7-grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -714,7 +715,7 @@ body {
     padding-bottom: 38px;
   }
 }
-@media (max-width: 350px) {
+@include small-screen {
   .hero7 h1 {
     font-size: 37px;
   }
@@ -722,7 +723,7 @@ body {
     font-size: 39px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .hero8-art > img {
     animation: none;
   }
@@ -905,7 +906,7 @@ body {
 .hero9.type-variant .h9-final i {
   display: none;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero9 {
     min-height: 690px;
     min-height: 94svh;
@@ -944,7 +945,7 @@ body {
     bottom: 24px;
   }
 }
-@media (max-width: 350px) {
+@include small-screen {
   .hero9 h1 {
     font-size: 38px;
   }
@@ -952,7 +953,7 @@ body {
     font-size: 34px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .hero9 * {
     animation: none !important;
   }
@@ -1051,7 +1052,7 @@ body {
 .h9-foot span {
   height: 20px;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero9.type-variant h1 {
     font-size: 41px;
   }
@@ -1086,7 +1087,7 @@ body {
     bottom: 15px;
   }
 }
-@media (max-width: 350px) {
+@include small-screen {
   .hero9.type-variant h1 {
     font-size: 35px;
   }
@@ -1118,7 +1119,7 @@ body {
     transparent 95%
   );
 }
-@media (max-width: 899px) {
+@include below-desktop {
   #hero10-wave {
     inset: 0 -70% -1px;
     width: 240%;
@@ -1152,7 +1153,7 @@ body {
   opacity: 0.84;
   filter: drop-shadow(0 0 4px #8b57fa50);
 }
-@media (max-width: 899px) {
+@include below-desktop {
   #hero12-mascots {
     display: none;
   }
@@ -1251,7 +1252,7 @@ body {
     sans-serif;
   color: #b0a3c8;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero9 {
     min-height: max(870px, 100svh);
     padding: 125px 18px 95px;
@@ -1359,7 +1360,7 @@ body {
 .mq .mqt {
   animation-duration: 60s;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .hero9 {
     height: auto;
     min-height: 0;
@@ -1375,7 +1376,7 @@ body {
     bottom: 20px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .h9-foot svg {
     animation: none;
   }

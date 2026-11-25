@@ -1,3 +1,4 @@
+@use "tokens" as *;
 // Games showcase and the selected-game dossier.
 /* v30: one persistent decoration; selected-game editorial details */
 .how-heading {
@@ -158,7 +159,7 @@
 .gd-source:hover {
   color: #e4caff;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .gs {
     grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
     gap: 25px;
@@ -183,7 +184,7 @@
     border-radius: 11px;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .info {
     padding: 23px;
     gap: 9px;
@@ -213,7 +214,7 @@
     display: none;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   .how-heading h2 {
     padding-right: 74px;
   }
@@ -380,7 +381,7 @@
 .gside {
   padding-bottom: 0;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .game-dossier {
     height: var(--game-panel-height, 620px);
     min-height: 0;
@@ -399,7 +400,7 @@
     gap: 9px;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .section-action {
     margin-top: 29px;
   }
@@ -470,13 +471,13 @@
 .info {
   gap: 10px;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .thumb-progress rect {
     rx: 9px;
     ry: 9px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .thumb-progress {
     display: none;
   }
@@ -674,7 +675,7 @@ a.btn:not(.s) {
   width: 13px !important;
   height: 13px !important;
 }
-@media (max-width: 899px) {
+@include below-desktop {
   .btn .link-arrow {
     width: 14px !important;
     height: 14px !important;
@@ -684,7 +685,7 @@ a.btn:not(.s) {
     height: 12px !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .btn .link-arrow {
     transition: none !important;
   }

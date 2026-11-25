@@ -1,3 +1,4 @@
+@use "tokens" as *;
 // Keyboard focus, motion controls and skip link.
 /* v43: keyboard access and motion controls, without changing the visual layout. */
 .skip-link {
@@ -97,7 +98,7 @@
 .hero-motion-paused .mqt {
   animation-play-state: paused !important;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .mq .mqt {
     animation: none !important;
   }

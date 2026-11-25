@@ -1,6 +1,7 @@
+@use "tokens" as *;
 // Desktop breakpoint rules for the original layout.
 /* ===== desktop ===== */
-@media (min-width: 900px) {
+@include desktop-up {
   .wrap {
     padding: 0 40px;
   }
@@ -117,14 +118,14 @@
     padding: 90px 40px 80px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
 
-@media (max-width: 899px) {
+@include below-desktop {
   .hero {
     padding-top: 82px;
   }
@@ -249,7 +250,7 @@
     font-size: 10px;
   }
 }
-@media (max-width: 350px) {
+@include small-screen {
   h1 {
     font-size: 39px;
   }
