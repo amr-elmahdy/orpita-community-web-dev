@@ -2,10 +2,10 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 
-export type Platform = "Browser" | "Windows" | "Android";
+export type Platform = "Browser" | "Windows" | "Android" | "iOS";
 
 /** Language-independent facts about a game. The words live in i18n/. */
-interface GameFacts {
+export interface GameFacts {
   slug: string;
   image: string;
   story: string | null;
@@ -90,6 +90,9 @@ const facts: GameFacts[] = [
     rating: { value: 5, count: 1 },
   },
 ];
+
+/** Verified facts for one game (platforms, plays, rating, jam ranks), or undefined when the game is unknown. */
+export const getGameFacts = (slug: string): GameFacts | undefined => facts.find((f) => f.slug === slug);
 
 const titles: Record<string, string> = {
   "final-notice": "Final Notice",

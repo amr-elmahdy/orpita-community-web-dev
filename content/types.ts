@@ -19,23 +19,51 @@ export interface Img {
   caption?: string;
 }
 
+export interface JamResult {
+  name: string;
+  /** The game's submission page on the jam site. */
+  url: string;
+  /** Number of entries ranked in the jam. */
+  entries: number;
+  /** Ratings the game received in the jam. */
+  ratings: number;
+  /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
+  categories: { key: string; rank: number; score: number }[];
+}
+
 export interface GameText {
-  kicker: string;
+  /** Jam or event the game was made for, shown above the title in the popup. */
+  jam: string;
   tagline: string;
+  /** Genre badges under the title. */
+  badges: string[];
+  /** Longer text for search results and link previews. */
   description: string;
-  facts: [label: string, value: string][];
-  blocks: Block[];
+  /** Two-line summary under the gallery. */
+  summary: string;
+  /** Full description shown in the Game info popup: story, how it works, controls. */
+  about: Block[];
+  /** Alt text for each gallery image, in order. */
+  alts: string[];
+  info: { published: string; updated?: string; developers: string };
 }
 
 /** One game page. Text lives per language; ids, images and links are shared. */
 export interface GameEntry {
   slug: string;
   title: string;
-  cover: Img;
+  banner: Img;
   icon: string;
   playUrl: string;
-  /** Slug of the related news article, linked to the new or old site depending on what is built. */
+  /** Slug of the story article. Hidden when null. */
   articleSlug: string | null;
+  /** Download size in MB for downloadable builds. Leave out for browser-only games. */
+  sizeMb?: { windows?: number; android?: number };
+  /** YouTube video id, shown as the first gallery item. */
+  youtube?: { id: string; title: string; thumb: string };
+  gallery: Omit<Img, "alt">[];
+  /** Jam results for the Ratings section. Left out when the game was not entered in a jam. */
+  jam?: JamResult;
   text: Record<Locale, GameText>;
 }
 

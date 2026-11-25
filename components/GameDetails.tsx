@@ -5,6 +5,7 @@ const platformIcon = {
   Browser: "globe",
   Windows: "monitor",
   Android: "smartphone",
+  iOS: "smartphone",
 } as const;
 const fmt = (n: number) => n.toLocaleString("en-US");
 
