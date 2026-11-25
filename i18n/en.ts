@@ -219,6 +219,7 @@ const en = {
     topPct: 'top {value}%',
     recordsTitle: 'Records',
     recordTop: 'Top {value}%',
+    recordTopWord: 'Top',
     recordRank: 'Rank #{rank}',
     recordSource: 'Based on the results of',
     ratingsEmpty: 'No ratings yet.',

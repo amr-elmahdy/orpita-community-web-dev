@@ -1,9 +1,66 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Blocks from "../Blocks";
-import type { GameText } from "@/content/types";
+import type { Block, GameText } from "@/content/types";
 import type { Messages } from "@/i18n";
+
+/** Plain formatted text for the popup: headings, paragraphs, short bullet lists and keycaps. No boxes. */
+function PopupBlocks({ blocks }: { blocks: Block[] }) {
+  return (
+    <>
+      {blocks.map((b, i) => {
+        if (b.type === "text")
+          return (
+            <section key={i}>
+              <h3>{b.heading}</h3>
+              {b.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              {b.list && (
+                <ul>
+                  {b.list.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        if (b.type === "cards")
+          return (
+            <section key={i}>
+              <h3>{b.heading}</h3>
+              <ul className="gp-how">
+                {b.items.map((c) => (
+                  <li key={c.title}>
+                    <b>{c.title}.</b> {c.text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        if (b.type === "keys")
+          return (
+            <section key={i}>
+              <h3>{b.heading}</h3>
+              <ul className="gp-keys">
+                {b.items.map((k) => (
+                  <li key={k.key}>
+                    <span dir="ltr">
+                      {k.key.split(" / ").map((x) => (
+                        <kbd key={x}>{x}</kbd>
+                      ))}
+                    </span>
+                    {k.action}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        return null;
+      })}
+    </>
+  );
+}
 
 /**
  * Two-line summary and the Game info button. The button opens a dialog with the full description, controls,
@@ -53,23 +110,25 @@ export default function GameInfo({ title, text, m }: { title: string; text: Game
           </button>
         </div>
         <div className="gp-dialog-body">
-          <Blocks blocks={text.about} />
-          <dl className="gp-info">
-            <div>
-              <dt>{m.pages.published}</dt>
-              <dd>{info.published}</dd>
-            </div>
-            {info.updated && (
-              <div>
-                <dt>{m.pages.updated}</dt>
-                <dd>{info.updated}</dd>
-              </div>
-            )}
-            <div>
-              <dt>{m.pages.developers}</dt>
-              <dd>{info.developers}</dd>
-            </div>
-          </dl>
+          <PopupBlocks blocks={text.about} />
+          <table className="gp-info">
+            <tbody>
+              <tr>
+                <th scope="row">{m.pages.published}</th>
+                <td>{info.published}</td>
+              </tr>
+              {info.updated && (
+                <tr>
+                  <th scope="row">{m.pages.updated}</th>
+                  <td>{info.updated}</td>
+                </tr>
+              )}
+              <tr>
+                <th scope="row">{m.pages.developers}</th>
+                <td>{info.developers}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </dialog>
     </section>

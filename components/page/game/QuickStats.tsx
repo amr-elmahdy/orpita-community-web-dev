@@ -12,7 +12,7 @@ export default function QuickStats({ game, facts, m }: { game: GameEntry; facts:
   const size = sizeLabel(game.sizeMb);
   const rating = facts.rating;
   return (
-    <ul className="gp-stats wrap glass">
+    <ul className="gp-stats wrap">
       {size && (
         <li>
           <span>{m.pages.statSize}</span>

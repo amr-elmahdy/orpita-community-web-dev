@@ -222,6 +222,7 @@ const ar: Messages = {
     topPct: 'أعلى {value}%',
     recordsTitle: 'أرقام قياسية',
     recordTop: 'أعلى {value}%',
+    recordTopWord: 'أعلى',
     recordRank: 'المركز #{rank}',
     recordSource: 'حسب نتيجة',
     ratingsEmpty: 'لا توجد تقييمات بعد.',

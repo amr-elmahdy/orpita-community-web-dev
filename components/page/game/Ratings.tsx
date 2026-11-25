@@ -29,9 +29,13 @@ export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: Jam
             {jam.categories.map((c) => (
               <li key={c.key}>
                 <span className="gp-cat-name">{label(m, c.key)}</span>
-                <b dir="ltr">{c.score.toFixed(1)}</b>
-                <Star value={5} size={16} />
-                <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
+                <div className="gp-cat-row">
+                  <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
+                    <i style={{ width: `${(c.score / 5) * 100}%` }} />
+                  </span>
+                  <b dir="ltr">{c.score.toFixed(1)}</b>
+                  <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
+                </div>
               </li>
             ))}
           </ul>
@@ -39,7 +43,7 @@ export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: Jam
         {rating && (
           <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
             <div className="gp-big-star">
-              <Star value={rating.value} size={132} />
+              <Star value={rating.value} size={104} />
               <b dir="ltr">{rating.value.toFixed(1)}</b>
             </div>
             <span dir="ltr">
@@ -56,11 +60,12 @@ export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: Jam
             {records.map((r) => (
               <li key={r.key}>
                 <Wreath>
-                  <b>{fill(m.pages.recordTop, { value: r.top })}</b>
+                  <small>{m.pages.recordTopWord}</small>
+                  <b dir="ltr">{r.top}%</b>
                 </Wreath>
                 <span className="gp-record-name">{label(m, r.key)}</span>
                 <span className="gp-record-rank" dir="ltr">
-                  #{r.rank.toLocaleString("en-US")}
+                  #{r.rank.toLocaleString("en-US")} / {jam.entries.toLocaleString("en-US")}
                 </span>
               </li>
             ))}

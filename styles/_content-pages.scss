@@ -926,3 +926,271 @@ html.gp-locked {
 .gp-big-star .gp-star-base {
   opacity: 0.12;
 }
+
+/* Round 2 edits (Amr, Nov 26) */
+.gp-id h1 {
+  font-size: clamp(22px, 6.2vw, 52px);
+}
+.gp-badges li {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.gp-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+}
+.gp-id {
+  gap: 14px;
+}
+.gp-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+.gp-stats {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+.gp-stats:before,
+.gp-stats:after {
+  display: none;
+}
+.gp-star-line {
+  stroke: var(--v4);
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--v4);
+  stroke-opacity: 0.7;
+  stroke-width: 0.8;
+}
+.gp-ratings-grid {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 14px;
+}
+.gp-overall {
+  order: 0;
+  flex: 0 0 auto;
+  width: 112px;
+  text-align: center;
+  font-size: 12px;
+}
+.gp-big-star b {
+  font-size: 28px;
+}
+.gp-cats {
+  min-width: 0;
+  gap: 2px;
+}
+.gp-cats li {
+  display: block;
+  padding: 7px 0;
+}
+.gp-cat-name {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+.gp-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gp-bar {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 9px;
+  background: #ffffff1a;
+  overflow: hidden;
+}
+.gp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--v3), var(--v5));
+}
+.gp-cats b {
+  font-size: 15px;
+}
+.gp-cats small {
+  min-width: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+    padding: 32px 40px;
+    gap: 40px;
+  }
+  .gp-overall {
+    width: 240px;
+    flex: 0 0 240px;
+    font-size: 14px;
+  }
+  .gp-cat-name {
+    font-size: 13px;
+  }
+  .gp-cats b {
+    font-size: 18px;
+  }
+  .gp-icon {
+    border-radius: 22px;
+  }
+  .gp-id h1 {
+    font-size: 52px;
+  }
+  .gp-badges li {
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
+  .gp-actions .btn {
+    flex: 0 0 auto;
+  }
+}
+/* Records */
+.gp-records ul {
+  gap: 10px;
+}
+.gp-records li {
+  padding: 10px 6px 12px;
+  border: 1px solid #a78bfa33;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #a78bfa14, transparent);
+}
+.gp-wreath-inner {
+  flex-direction: column;
+  gap: 1px;
+  align-content: center;
+}
+.gp-wreath-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gp-wreath-inner small {
+  font: 500 clamp(8px, 2.4vw, 10px) / 1 "JetBrains Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-wreath-inner b {
+  font-size: clamp(17px, 5.6vw, 24px);
+  max-width: none;
+}
+.gp-record-rank {
+  font-size: 11.5px;
+}
+/* Popup: a real bottom sheet, plain formatted text */
+.gp-dialog {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+}
+@include tokens.tablet-up {
+  .gp-dialog {
+    inset: 0;
+    margin: auto;
+  }
+}
+.gp-dialog-body {
+  gap: 20px;
+  padding: 16px 20px 28px;
+}
+.gp-dialog-body h3 {
+  margin: 0 0 8px;
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-dialog-body p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  opacity: 0.9;
+  line-height: 1.65;
+}
+.gp-how {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+  opacity: 0.9;
+  line-height: 1.6;
+}
+.gp-how b {
+  color: var(--ink);
+}
+.gp-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.gp-keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.gp-keys span {
+  display: inline-flex;
+  gap: 4px;
+}
+.gp-keys kbd {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid #a78bfa66;
+  border-bottom-width: 3px;
+  background: #a78bfa1a;
+  font: 600 13px/1 "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+.gp-info {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.gp-info th,
+.gp-info td {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  text-align: start;
+  font-weight: 400;
+}
+.gp-info th {
+  width: 40%;
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-info td {
+  color: var(--ink);
+}
+.gp-dialog-body > section,
+.gp-dialog-body section {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+.gp-dialog-body > * {
+  flex: none;
+}

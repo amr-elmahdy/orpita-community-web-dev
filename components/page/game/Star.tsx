@@ -10,7 +10,7 @@ export default function Star({ value, size = 28 }: { value: number; size?: numbe
     <svg className="gp-star" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <defs>
         <clipPath id={id}>
-          <rect x="0" y="0" width={1.8 + (20.4 * starFill(value)) / 100} height="24" />
+          <rect x="0" y={22.1 - (20.3 * starFill(value)) / 100} width="24" height="24" />
         </clipPath>
       </defs>
       <path d={STAR} className="gp-star-base" />
