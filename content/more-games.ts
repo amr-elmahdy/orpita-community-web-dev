@@ -20,10 +20,10 @@ export const moreGames: GameEntry[] = [
     articleSlug: "orpita-joined-gmtk2025",
     sizeMb: { windows: 35, android: 35 },
     gallery: [{"src": "/images/games/one-more-day/one-more-day-screen1.webp", "width": 1280, "height": 720}, {"src": "/images/games/one-more-day/one-more-day-screen2.webp", "width": 1280, "height": 575}, {"src": "/images/games/one-more-day/one-more-day-screen3.webp", "width": 1280, "height": 586}, {"src": "/images/games/one-more-day/one-more-day-screen4.webp", "width": 1280, "height": 615}],
-    // Verified on the game's itch.io page, "Jam Results (GMTK 2025)", and the jam results page (9,513 entries). Overall rank and number of ratings are not shown there, so they are left out.
+    // Verified on the game's itch.io page, "Jam Results (GMTK 2025)". The jam submission page was removed, so the link goes to the site 404 page until Amr sets one up (his decision, Nov 26). Overall rank and number of ratings are not shown there, so they are left out.
     jam: {
       name: "GMTK Game Jam 2025",
-      url: "https://itch.io/jam/gmtk-2025",
+      url: "/404/",
       entries: 9513,
       categories: [
         { key: "Narrative", rank: 1694, score: 2.933 },
@@ -40,7 +40,7 @@ export const moreGames: GameEntry[] = [
   {
     slug: "catastrophe",
     title: "Catastrophe",
-    banner: {"src":"/images/games/catastrophe/catastrophe-cover.webp","width":960,"height":540,"alt":""},
+    banner: {"src":"/images/games/catastrophe/catastrophe-cover.webp","width":960,"height":480,"alt":""},
     icon: icon("catastrophe"),
     playUrl: "https://orpita-community.itch.io/catastrophe",
     articleSlug: "brackeys-game-jam-2026-2",
