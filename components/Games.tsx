@@ -1,0 +1,16 @@
+import { getGames } from "@/data/games";
+import type { Locale } from "@/i18n/config";
+import type { Messages } from "@/i18n";
+import { SITE } from "@/lib/site";
+import GamesShowcase from "./GamesShowcase";
+
+/** Games section. Every card and the first dossier are in the server HTML. */
+export default function Games({ locale, m }: { locale: Locale; m: Messages }) {
+  return (
+    <GamesShowcase
+      games={getGames(locale, m)}
+      t={m.games}
+      allGamesHref={`${SITE.origin}/${locale}/games/`}
+    />
+  );
+}

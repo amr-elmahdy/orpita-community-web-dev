@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": 5081870,
+      "slug": "final-notice",
+      "playCount": 12,
+      "publicRating": null,
+      "jamRating": null,
+      "rating": null
+    },
+    {
+      "id": 4950365,
+      "slug": "catastrophe",
+      "playCount": 143,
+      "publicRating": {
+        "value": 5.0,
+        "count": 1
+      },
+      "jamRating": {
+        "value": 3.571,
+        "count": 52,
+        "method": "official overall raw score"
+      },
+      "rating": {
+        "value": 3.5979622641509437,
+        "count": 53
+      }
+    },
+    {
+      "id": 4821363,
+      "slug": "the-last-lantern",
+      "playCount": 257,
+      "publicRating": {
+        "value": 5.0,
+        "count": 1
+      },
+      "jamRating": {
+        "value": 3.7892,
+        "count": 94,
+        "method": "mean of five raw category scores"
+      },
+      "rating": {
+        "value": 3.8019452631578945,
+        "count": 95
+      }
+    },
+    {
+      "id": 4784427,
+      "slug": "rewind",
+      "playCount": 61,
+      "publicRating": {
+        "value": 5.0,
+        "count": 1
+      },
+      "jamRating": null,
+      "rating": {
+        "value": 5.0,
+        "count": 1
+      }
+    },
+    {
+      "id": 3775315,
+      "slug": "one-more-day",
+      "playCount": 91,
+      "publicRating": {
+        "value": 5.0,
+        "count": 1
+      },
+      "jamRating": null,
+      "rating": {
+        "value": 5.0,
+        "count": 1
+      }
+    }
+  ]
+}

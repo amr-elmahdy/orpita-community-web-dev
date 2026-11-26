@@ -1,0 +1,94 @@
+import type { Locale } from "@/i18n/config";
+
+/** Building blocks shared by game pages and article pages. Add a block type here, then render it in components/page/Blocks.tsx. */
+export type Block =
+  | { type: "text"; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
+  | { type: "cards"; heading: string; items: { title: string; text: string }[] }
+  | { type: "gallery"; heading: string; images: Img[] }
+  | { type: "figures"; images: Img[] }
+  | { type: "keys"; heading: string; items: { key: string; action: string }[] }
+  | { type: "stats"; heading: string; items: { value: string; label: string }[]; note?: string }
+  | { type: "quotes"; heading: string; items: { text: string; who: string }[]; note?: string }
+  | { type: "team"; heading: string; note?: string; groups: { title: string; people: { name: string; role?: string }[] }[] };
+
+export interface Img {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+}
+
+export interface JamResult {
+  name: string;
+  /** The game's submission page on the jam site. */
+  url: string;
+  /** Number of entries ranked in the jam. */
+  entries: number;
+  /** Overall rank in the jam (from the jam's published results). Score is not published, so none is shown. */
+  overall?: { rank: number };
+  /** Ratings the game received in the jam. */
+  ratings: number;
+  /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
+  categories: { key: string; rank: number; score: number }[];
+}
+
+export interface GameText {
+  /** Jam or event the game was made for, shown above the title in the popup. */
+  jam: string;
+  tagline: string;
+  /** Genre badges under the title. */
+  badges: string[];
+  /** Longer text for search results and link previews. */
+  description: string;
+  /** Two-line summary under the gallery. */
+  summary: string;
+  /** Full description shown in the Game info popup: story, how it works, controls. */
+  about: Block[];
+  /** Alt text for each gallery image, in order. */
+  alts: string[];
+  info: { published: string; updated?: string; developers: string };
+}
+
+/** One game page. Text lives per language; ids, images and links are shared. */
+export interface GameEntry {
+  slug: string;
+  title: string;
+  banner: Img;
+  icon: string;
+  playUrl: string;
+  /** Slug of the story article. Hidden when null. */
+  articleSlug: string | null;
+  /** Download size in MB for downloadable builds. Leave out for browser-only games. */
+  sizeMb?: { windows?: number; android?: number };
+  /** YouTube video id, shown as the first gallery item. */
+  youtube?: { id: string; title: string; thumb: string };
+  gallery: Omit<Img, "alt">[];
+  /** Jam results for the Ratings section. Left out when the game was not entered in a jam. */
+  jam?: JamResult;
+  /** Set to false for games without a story (arcade, puzzle): the Story rating is then hidden. Default true. */
+  hasStory?: boolean;
+  text: Record<Locale, GameText>;
+}
+
+export interface Link {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface ArticleText {
+  title: string;
+  subtitle: string;
+  description: string;
+  blocks: Block[];
+  cta: Link;
+  source?: Link;
+}
+
+export interface ArticleEntry {
+  slug: string;
+  hero: Img;
+  published: string;
+  text: Record<Locale, ArticleText>;
+}

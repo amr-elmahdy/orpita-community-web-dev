@@ -1,0 +1,13 @@
+import { SITE } from "@/lib/site";
+import type { Messages } from "@/i18n";
+
+export default function Footer({ m }: { m: Messages }) {
+  return (
+    <footer>
+      <div className="wrap">
+        <span>{m.footer.copyright}</span>
+        <span dir="ltr">{SITE.email}</span>
+      </div>
+    </footer>
+  );
+}

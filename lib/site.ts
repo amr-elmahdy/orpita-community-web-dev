@@ -1,0 +1,77 @@
+import type { Locale } from '@/i18n/config';
+import type { Messages } from '@/i18n';
+
+/** Public identifiers shared by every language. Page text lives in i18n/. */
+export const SITE = {
+  origin: 'https://orpita-studio.web.app',
+  email: 'orpitastudios@gmail.com',
+  /** Origin that serves /og-community.webp. Set NEXT_PUBLIC_ASSET_ORIGIN for a preview deploy. */
+  assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-studio.web.app',
+} as const;
+
+/** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
+export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
+
+/**
+ * Pages already built in this app. Links to these stay inside the new site;
+ * every other game, news and about page still opens on the old site.
+ */
+const BUILT_PAGES = new Set(['games/the-last-lantern/', 'news/fcai-gd-club-jam-3/']);
+
+/** Link to a site page in one language: the new page when it exists, otherwise the old site. */
+export const pageUrl = (locale: Locale, path: string): string =>
+  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `${SITE.origin}/${locale}/${path}`;
+
+/** Public URL of the home page in one language. */
+export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
+
+export function jsonLdFor(locale: Locale, m: Messages) {
+  const url = canonicalFor(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE.origin}/#organization`,
+        name: 'Orpita Community',
+        url,
+        description: m.meta.organizationDescription,
+        email: SITE.email,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.origin}/#website`,
+        url,
+        name: 'Orpita Community',
+        publisher: { '@id': `${SITE.origin}/#organization` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: m.meta.title,
+        inLanguage: locale,
+        isPartOf: { '@id': `${SITE.origin}/#website` },
+        about: { '@id': `${SITE.origin}/#organization` },
+      },
+    ],
+  };
+}
+
+/** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: string; type: 'article' | 'website' }) {
+  const { locale, path, title, description, image, type } = opts;
+  const url = `${SITE.origin}/${locale}/${path}`;
+  const img = `${SITE.assetOrigin}${image}`;
+  return {
+    title: `${title} | Orpita Community`,
+    description,
+    robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+    alternates: {
+      canonical: url,
+      languages: { en: `${SITE.origin}/en/${path}`, ar: `${SITE.origin}/ar/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
+    },
+    openGraph: { type, siteName: 'Orpita Community', title, description, url, images: [{ url: img }] },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
+  };
+}

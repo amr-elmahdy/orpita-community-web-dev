@@ -1,0 +1,236 @@
+{
+ "hero": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+ "published": "2026-08-24",
+ "text": {
+  "en": {
+   "title": "FCAI GD Club Jam 3: Orpita as Community Partner",
+   "subtitle": "August 2026",
+   "description": "Orpita Community was a Community Partner of FCAI GD Club Jam 3, run by the FCAI-CU Game Development Club at Cairo University, with 10,000 EGP in prizes.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Our role as Community Partner",
+     "paragraphs": [
+      "FCAI-CU Game Development Club is the game development community of the Faculty of Computers and Artificial Intelligence at Cairo University. For their third game jam, FCAI GD Club Jam 3, they invited Orpita Community to join as a Community Partner.",
+      "We helped promote the jam. We announced it to our own audience and encouraged anyone with a game idea to register. We did not enter a game ourselves, because our team was in the middle of Brackeys Game Jam at the same time. We still wanted to support a community that works to bring young people into game development."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/partnership-poster.webp",
+       "width": 720,
+       "height": 720,
+       "alt": "Announcement poster: Orpita x FCAI Cairo GD Club, community partner for FCAI GD Club Jam 3, 26 to 30 August, 10,000 EGP prize pool",
+       "caption": "Our partnership announcement."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The jam in short",
+     "paragraphs": [
+      "The jam ran for four days. The theme was announced on August 26 and games were due on August 30, 2026. Teams had up to three members, any engine and any technique was allowed, and games were judged on theme, fun factor, creativity, visuals and audio. The prize pool was 10,000 EGP: 5,000 EGP for first place, 3,000 EGP for second and 2,000 EGP for third."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The judges",
+     "paragraphs": [
+      "The judging panel was made up of three specialists from the game industry, as announced by FCAI-CU Game Development Club:"
+     ],
+     "list": [
+      "Eng. Ziad El-Gabaly, CEO of Tafra Games, one of the best-known game development companies in Egypt and the Arab world.",
+      "Eng. Khaled Ibrahim, an instructor at the Information Technology Institute (ITI) who also teaches at Helwan University and works as a freelance character artist.",
+      "Eng. Bassel Ahmed, a game programmer at Limbic Entertainment, formerly an ITI instructor and a teaching assistant at Cairo University."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The closing event and game fair",
+     "paragraphs": [
+      "The part we enjoyed most was the closing event on September 5, 2026 at Creativa Giza. The program included talks, a panel discussion, workshops and a game fair where participants showed the games they made. The Orpita team was there. We played and tried the games, joined the discussions and met people from the community.",
+      "Seeing other young teams finish a game in four days and put it in front of players is exactly why we like events like this."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/closing-event.webp",
+       "width": 800,
+       "height": 463,
+       "alt": "Closing event of FCAI GD Club Jam 3 with the top teams on stage",
+       "caption": "Closing event of FCAI GD Club Jam 3. Photo: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-panel.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "Speakers during the panel discussion at the closing event",
+       "caption": "Photo: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-visitors.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "Visitors gathered around the game fair at the closing event",
+       "caption": "Photo: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-laptop.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "Participants trying a game on a laptop at the game fair",
+       "caption": "Photo: FCAI-CU Game Development Club."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Thank you",
+     "paragraphs": [
+      "Congratulations to the winners and to everyone who submitted a game, and thank you to the FCAI-CU Game Development Club for inviting us. Their jam page on itch.io has the rules, the entries and the results."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+       "width": 720,
+       "height": 540,
+       "alt": "Group photo of participants and organizers at the FCAI GD Club Jam 3 closing event, with the Orpita logo among the partners",
+       "caption": "Photo: FCAI-CU Game Development Club."
+      }
+     ]
+    }
+   ],
+   "cta": {
+    "label": "See the jam on itch.io",
+    "href": "https://itch.io/jam/fcai-gd-club-jam-03",
+    "external": true
+   },
+   "source": {
+    "label": "Orpita Community on LinkedIn, Aug 24 2026",
+    "href": "https://ae.linkedin.com/posts/orpita-community_fcai-gd-club-jam-03-is-here-%D9%85%D8%A8%D8%B3%D9%88%D8%B7%D9%8A%D9%86-activity-7497654149711560704-J_th"
+   }
+  },
+  "ar": {
+   "title": "FCAI GD Club Jam 3: Orpita شريك مجتمعي",
+   "subtitle": "أغسطس 2026",
+   "description": "كان مجتمع Orpita شريكاً مجتمعياً في FCAI GD Club Jam 3 الذي نظمه FCAI-CU Game Development Club في جامعة القاهرة بجوائز قيمتها 10,000 جنيه.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "دورنا كشريك مجتمعي",
+     "paragraphs": [
+      "FCAI-CU Game Development Club هو مجتمع تطوير الألعاب في كلية الحاسبات والذكاء الاصطناعي بجامعة القاهرة. وفي الجيم الثالث لهم، FCAI GD Club Jam 3، دعوا مجتمع Orpita للانضمام كشريك مجتمعي.",
+      "ساعدنا في الترويج للجيم. أعلنّا عنه لجمهورنا وشجعنا كل من لديه فكرة لعبة على التسجيل. لم نشارك بلعبة من جانبنا لأن فريقنا كان في منتصف Brackeys Game Jam في نفس الوقت. ومع ذلك أردنا دعم مجتمع يعمل على إدخال الشباب إلى عالم تطوير الألعاب."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/partnership-poster.webp",
+       "width": 720,
+       "height": 720,
+       "alt": "بوستر الإعلان: Orpita وFCAI Cairo GD Club، شريك مجتمعي لـ FCAI GD Club Jam 3، من 26 إلى 30 أغسطس، جوائز 10,000 جنيه",
+       "caption": "إعلان الشراكة."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الجيم باختصار",
+     "paragraphs": [
+      "استمر الجيم أربعة أيام. أُعلن الموضوع يوم 26 أغسطس وكان التسليم يوم 30 أغسطس 2026. كان الحد الأقصى للفريق ثلاثة أعضاء، وسُمح بأي محرك وأي تقنية، وقُيّمت الألعاب على الموضوع وعامل التسلية والإبداع والمرئيات والصوت. بلغ إجمالي الجوائز 10,000 جنيه: 5,000 للمركز الأول و3,000 للثاني و2,000 للثالث."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "لجنة التحكيم",
+     "paragraphs": [
+      "تكونت لجنة التحكيم من ثلاثة متخصصين في صناعة الألعاب، كما أعلن FCAI-CU Game Development Club:"
+     ],
+     "list": [
+      "م. زياد الجبلي، الرئيس التنفيذي لشركة طفرة (Tafra Games)، من أشهر شركات تطوير الألعاب في مصر والعالم العربي.",
+      "م. خالد إبراهيم، مدرّس في معهد تكنولوجيا المعلومات (ITI)، ويدرّس أيضاً في جامعة حلوان ويعمل بشكل حر كفنان شخصيات.",
+      "م. باسل أحمد، مبرمج ألعاب في Limbic Entertainment، وكان مدرساً في ITI ومعيداً في جامعة القاهرة."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الحفل الختامي ومعرض الألعاب",
+     "paragraphs": [
+      "أكثر ما استمتعنا به كان الحفل الختامي يوم 5 سبتمبر 2026 في كرياتيفا الجيزة. تضمن البرنامج محاضرات وجلسة نقاش وورش عمل ومعرضاً للألعاب عرض فيه المشاركون الألعاب التي صنعوها. وكان فريق Orpita حاضراً. لعبنا الألعاب وجربناها، وشاركنا في النقاشات، والتقينا بناس من المجتمع.",
+      "رؤية فرق شابة أخرى تنهي لعبة في أربعة أيام وتضعها أمام اللاعبين هي بالضبط سبب حبنا لفعاليات كهذه."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/closing-event.webp",
+       "width": 800,
+       "height": 463,
+       "alt": "الحفل الختامي لـ FCAI GD Club Jam 3 مع الفرق الأولى على المسرح",
+       "caption": "الحفل الختامي لـ FCAI GD Club Jam 3. الصورة: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-panel.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "متحدثون خلال الجلسة النقاشية في الحفل الختامي",
+       "caption": "الصورة: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-visitors.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "زوار متجمعون حول معرض الألعاب في الحفل الختامي",
+       "caption": "الصورة: FCAI-CU Game Development Club."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-laptop.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "مشاركون يجربون لعبة على لابتوب في معرض الألعاب",
+       "caption": "الصورة: FCAI-CU Game Development Club."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "شكراً لكم",
+     "paragraphs": [
+      "مبروك للفائزين ولكل من سلّم لعبة، وشكراً لـ FCAI-CU Game Development Club على دعوتنا. صفحة الجيم على itch.io فيها القواعد والألعاب المشاركة والنتائج."
+     ]
+    },
+    {
+     "type": "figures",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+       "width": 720,
+       "height": 540,
+       "alt": "صورة جماعية للمشاركين والمنظمين في الحفل الختامي لـ FCAI GD Club Jam 3 مع شعار Orpita بين الشركاء",
+       "caption": "الصورة: FCAI-CU Game Development Club."
+      }
+     ]
+    }
+   ],
+   "cta": {
+    "label": "شاهد الجيم على itch.io",
+    "href": "https://itch.io/jam/fcai-gd-club-jam-03",
+    "external": true
+   },
+   "source": {
+    "label": "Orpita Community على LinkedIn، 24 أغسطس 2026",
+    "href": "https://ae.linkedin.com/posts/orpita-community_fcai-gd-club-jam-03-is-here-%D9%85%D8%A8%D8%B3%D9%88%D8%B7%D9%8A%D9%86-activity-7497654149711560704-J_th"
+   }
+  }
+ }
+}
