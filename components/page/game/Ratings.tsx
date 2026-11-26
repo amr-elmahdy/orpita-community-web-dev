@@ -61,6 +61,8 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
   const genVals = categories.map((c) => general?.averages[c.key]).filter((v): v is number => typeof v === "number");
   const genAvg = genVals.length ? genVals.reduce((a, b) => a + b, 0) / genVals.length : null;
   const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
+  const catAvg = jam && jam.categories.length ? jam.categories.reduce((a, c) => a + c.score, 0) / jam.categories.length : 0;
+  const bigValue = rating && jam?.ratings != null ? rating.value : catAvg;
   const records = jam
     ? [
         ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
@@ -104,23 +106,23 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                 </li>
               ))}
             </ul>
-            {rating && jam.ratings != null && (
+            {(rating && jam.ratings != null) || jam.categories.length > 0 ? (
               <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
                 <div className="gp-big-star">
-                  <LiquidStar value={rating.value} size={104} />
+                  <LiquidStar value={bigValue} size={104} />
                   <b dir="ltr">
-                    {rating.value.toFixed(1)}
+                    {bigValue.toFixed(1)}
                     <span> / 5</span>
                   </b>
                 </div>
-                <small>{fill(m.pages.ratingsFrom, { count: rating.count })}</small>
+                <small>{rating && jam.ratings != null ? fill(m.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
                 {overallTop !== null && overallTop <= RECORD_LIMIT && (
                   <span className="gp-overall-rank">
                     Top {overallTop}% overall in {jam.name}
                   </span>
                 )}
               </div>
-            )}
+            ) : null}
           </div>
           {records.length > 0 && (
             <div className="gp-records">
