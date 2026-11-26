@@ -51,6 +51,33 @@ export interface GameText {
 }
 
 /** One game page. Text lives per language; ids, images and links are shared. */
+/** One person in a credits column. `rank` shows a small badge next to the name. */
+export interface Credit {
+  name: string;
+  rank?: "Head" | "Vice Head" | "Lead";
+}
+export interface CreditGroup {
+  role: string;
+  people: Credit[];
+}
+export interface GameCredits {
+  /** Shown above the role columns. */
+  ceo: { name: string; title: string; note?: string };
+  groups: CreditGroup[];
+  source?: string;
+}
+
+/** A news card for the game page (same card style as the home page news). English text. */
+export interface GameNewsItem {
+  /** Article path under /news/, e.g. "gmtk-game-jam-2026". */
+  slug: string;
+  date: string;
+  title: string;
+  text: string;
+  image: string;
+  alt: string;
+}
+
 export interface GameEntry {
   slug: string;
   title: string;
@@ -68,6 +95,10 @@ export interface GameEntry {
   jam?: JamResult;
   /** Set to false for games without a story (arcade, puzzle): the Story rating is then hidden. Default true. */
   hasStory?: boolean;
+  /** Team credits for the Credits section. */
+  credits?: GameCredits;
+  /** Articles about this game, shown in the News section. */
+  news?: GameNewsItem[];
   text: Record<Locale, GameText>;
 }
 

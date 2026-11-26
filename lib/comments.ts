@@ -1,0 +1,74 @@
+/**
+ * Visitor and imported comments for a game.
+ *   games/{slug}/comments/{id}      one comment. Visitors: id = their anonymous uid (one comment each). Imported: written by an admin.
+ *   games/{slug}/comments/{id}/votes/{uid}   one like or dislike per visitor.
+ * Visitor comments store total (sum of their five ratings, shown as total/5). Imported comments have no rating.
+ */
+export type CommentSource = "web" | "itch_page" | "itch_jam";
+
+export interface GameComment {
+  id: string;
+  name: string;
+  text: string;
+  /** Number 0..7 = built-in SVG avatar. String = image URL (imported comments). */
+  avatar: number | string;
+  source: CommentSource;
+  /** Average out of 5, only for visitor comments. */
+  avg?: number;
+  likes: number;
+  dislikes: number;
+  /** Hidden by the site owner (set hidden: true on the document in the console). */
+  hidden?: boolean;
+}
+
+export const COMMENT_NAME_MAX = 40;
+export const COMMENT_TEXT_MAX = 400;
+export const AVATAR_COUNT = 8;
+
+export const SOURCE_LABEL: Record<CommentSource, string> = {
+  web: "Orpita Community",
+  itch_page: "itch.io game page",
+  itch_jam: "itch.io jam page",
+};
+
+export interface CommentsApi {
+  /** Top liked comments (likes above 0) plus random others, up to `total`. */
+  load(slug: string, top: number, random: number): Promise<GameComment[]>;
+  hasCommented(slug: string): Promise<boolean>;
+  post(slug: string, c: { name: string; text: string; avatar: number }): Promise<void>;
+  vote(slug: string, id: string, value: 1 | -1): Promise<void>;
+}
+
+let api: CommentsApi | null = null;
+async function getApi(): Promise<CommentsApi | null> {
+  if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) return null;
+  return (api ??= (await import("./comments-firebase")).commentsApi);
+}
+
+export const commentsConfigured = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_API_KEY);
+
+export async function loadComments(slug: string): Promise<GameComment[]> {
+  try {
+    return (await (await getApi())?.load(slug, 3, 2)) ?? [];
+  } catch {
+    return [];
+  }
+}
+export async function hasCommented(slug: string): Promise<boolean> {
+  try {
+    return (await (await getApi())?.hasCommented(slug)) ?? false;
+  } catch {
+    return false;
+  }
+}
+export async function postComment(slug: string, c: { name: string; text: string; avatar: number }): Promise<void> {
+  const a = await getApi();
+  if (!a) throw new Error("not-configured");
+  await a.post(slug, c);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("orpita:comment-posted"));
+}
+export async function voteComment(slug: string, id: string, value: 1 | -1): Promise<void> {
+  const a = await getApi();
+  if (!a) throw new Error("not-configured");
+  await a.vote(slug, id, value);
+}

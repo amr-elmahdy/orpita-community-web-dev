@@ -1,0 +1,94 @@
+import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
+import { app, signedIn } from "./firebase-app";
+import type { CommentsApi, GameComment } from "./comments";
+
+const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
+
+function toComment(id: string, d: Record<string, unknown>): GameComment {
+  const total = num(d.total);
+  return {
+    id,
+    name: String(d.name ?? ""),
+    text: String(d.text ?? ""),
+    avatar: typeof d.avatar === "number" || typeof d.avatar === "string" ? d.avatar : 0,
+    source: d.source === "itch_page" || d.source === "itch_jam" ? d.source : "web",
+    ...(total > 0 ? { avg: total / 5 } : {}),
+    likes: num(d.likes),
+    dislikes: num(d.dislikes),
+    ...(d.hidden === true ? { hidden: true } : {}),
+  };
+}
+
+export const commentsApi: CommentsApi = {
+  async load(slug, top, random) {
+    const db = getFirestore(app());
+    const col = collection(db, "games", slug, "comments");
+    const liked = await getDocs(query(col, orderBy("likes", "desc"), limit(top + 3)));
+    const picked = new Map<string, GameComment>();
+    let n = 0;
+    liked.forEach((s) => {
+      if (n >= top) return;
+      const c = toComment(s.id, s.data());
+      if (c.likes > 0 && !c.hidden) {
+        picked.set(s.id, c);
+        n++;
+      }
+    });
+    // Random picks: each comment stores r in [0,1). Take the next ones after a random point, wrapping around.
+    const x = Math.random();
+    const ask = random + top + 3;
+    let rs = await getDocs(query(col, where("r", ">=", x), orderBy("r"), limit(ask)));
+    if (rs.size < ask) {
+      const more = await getDocs(query(col, where("r", "<", x), orderBy("r"), limit(ask - rs.size)));
+      const all = [...rs.docs, ...more.docs];
+      rs = { docs: all } as typeof rs;
+    }
+    let got = 0;
+    for (const s of rs.docs) {
+      if (got >= random) break;
+      if (picked.has(s.id)) continue;
+      const c = toComment(s.id, s.data());
+      if (c.hidden) continue;
+      picked.set(s.id, c);
+      got++;
+    }
+    return [...picked.values()];
+  },
+
+  async hasCommented(slug) {
+    const user = await signedIn();
+    return (await getDoc(doc(getFirestore(app()), "games", slug, "comments", user.uid))).exists();
+  },
+
+  async post(slug, c) {
+    const user = await signedIn();
+    const db = getFirestore(app());
+    const vote = await getDoc(doc(db, "games", slug, "votes", user.uid));
+    if (!vote.exists()) throw new Error("rate-first");
+    const v = vote.data();
+    const total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
+    const batch = writeBatch(db);
+    batch.set(doc(db, "games", slug, "comments", user.uid), {
+      uid: user.uid,
+      name: c.name,
+      text: c.text,
+      avatar: c.avatar,
+      source: "web",
+      total,
+      likes: 0,
+      dislikes: 0,
+      r: Math.random(),
+      createdAt: serverTimestamp(),
+    });
+    await batch.commit();
+  },
+
+  async vote(slug, id, value) {
+    const user = await signedIn();
+    const db = getFirestore(app());
+    const batch = writeBatch(db);
+    batch.set(doc(db, "games", slug, "comments", id, "votes", user.uid), { v: value, createdAt: serverTimestamp() });
+    batch.update(doc(db, "games", slug, "comments", id), value === 1 ? { likes: increment(1) } : { dislikes: increment(1) });
+    await batch.commit();
+  },
+};

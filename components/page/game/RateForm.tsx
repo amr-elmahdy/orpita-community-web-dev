@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import CommentForm from "./CommentForm";
 import { GENERAL_CATEGORIES, hasRatedGeneral, submitGeneralRating, type GeneralCategory, type NewRating } from "@/lib/ratings/general";
 
 type State = "idle" | "sending" | "done" | "already" | "error";
@@ -20,9 +21,12 @@ export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () 
 
   if (state === "already" || state === "done") {
     return (
-      <p className="gp-rate-thanks glass" role="status">
-        {state === "done" ? "Thanks, your rating is in." : "You already rated this game. Thank you."}
-      </p>
+      <>
+        <p className="gp-rate-thanks glass" role="status">
+          {state === "done" ? "Thanks, your rating is in." : "You already rated this game. Thank you."}
+        </p>
+        <CommentForm slug={slug} />
+      </>
     );
   }
   const ready = cats.every((c) => vals[c.key]);

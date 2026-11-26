@@ -45,4 +45,35 @@ await T('own rating readable', () => getDoc(doc(alice, 'games', 'g1', 'votes', '
 await T("other's rating not readable", () => getDoc(doc(bob, 'games', 'g1', 'votes', 'alice')), false);
 await T('list ratings rejected', () => getDocs(collection(alice, 'games', 'g1', 'votes')), false);
 await T('bad slug rejected', () => submit(env.authenticatedContext('c7').firestore(), 'c7', 'BAD SLUG', R), false);
+
+// ---- Comments ----
+const C = { name: 'Sam', text: 'Loved the lantern.\nSecond line.', avatar: 3 };
+const comment = (db, uid, slug, over = {}, extra = {}) => { const b = writeBatch(db);
+  b.set(doc(db, 'games', slug, 'comments', uid), { uid, ...C, source: 'web', total: 18, likes: 0, dislikes: 0, r: 0.42, createdAt: serverTimestamp(), ...over }); return b.commit(); };
+// alice rated g1 with R (5+2+4+3+4 = 18)
+await T('comment by rater accepted (multi-line text)', () => comment(alice, 'alice', 'g1'), true);
+await T('second comment by same visitor rejected', () => comment(alice, 'alice', 'g1', { text: 'again' }), false);
+await T('comment without rating rejected', () => comment(env.authenticatedContext('nr').firestore(), 'nr', 'g1', { total: 18 }), false);
+await T('forged total rejected', () => comment(bob, 'bob', 'g1', { total: 25 }), false);
+await T('bad avatar rejected', () => comment(bob, 'bob', 'g1', { total: 15, avatar: 9 }), false);
+await T('long text rejected', () => comment(bob, 'bob', 'g1', { total: 15, text: 'x'.repeat(401) }), false);
+await T('blank name rejected', () => comment(bob, 'bob', 'g1', { total: 15, name: '   ' }), false);
+await T('pre-set likes rejected', () => comment(bob, 'bob', 'g1', { total: 15, likes: 50 }), false);
+await T('imported source from client rejected', () => comment(bob, 'bob', 'g1', { total: 15, source: 'itch_page' }), false);
+await T('r out of range rejected', () => comment(bob, 'bob', 'g1', { total: 15, r: 1.5 }), false);
+await T('comment under another uid rejected', () => comment(bob, 'alice', 'g1', { total: 15 }), false);
+await T('bob posts valid comment', () => comment(bob, 'bob', 'g1', { total: 15, name: 'Bob' }), true);
+await T('anyone reads comments', () => getDocs(collection(anon, 'games', 'g1', 'comments')), true);
+await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'games', 'g1', 'comments', 'itch-1'), { name: 'Imp', text: 'hi', avatar: 'a.webp', source: 'itch_page', likes: 2, dislikes: 0, r: 0.9, createdAt: new Date() }); });
+const cv = (db, uid, cid, v, field) => { const b = writeBatch(db); b.set(doc(db, 'games', 'g1', 'comments', cid, 'votes', uid), { v, createdAt: serverTimestamp() }); b.update(doc(db, 'games', 'g1', 'comments', cid), { [field]: increment(field === 'likes' ? (v === 1 ? 1 : 9) : 1) }); return b.commit(); };
+const carol = env.authenticatedContext('carol').firestore();
+await T('like an imported comment', () => cv(carol, 'carol', 'itch-1', 1, 'likes'), true);
+await T('like twice rejected', () => cv(carol, 'carol', 'itch-1', 1, 'likes'), false);
+await T('dislike with like-vote rejected', () => cv(env.authenticatedContext('d1').firestore(), 'd1', 'itch-1', 1, 'dislikes'), false);
+await T('dislike works', () => cv(env.authenticatedContext('d2').firestore(), 'd2', 'itch-1', -1, 'dislikes'), true);
+await T('+9 likes rejected', () => cv(env.authenticatedContext('d3').firestore(), 'd3', 'itch-1', -1, 'likes'), false);
+await T('like without vote doc rejected', () => updateDoc(doc(env.authenticatedContext('d4').firestore(), 'games', 'g1', 'comments', 'itch-1'), { likes: increment(1) }), false);
+await T('edit comment text rejected', () => updateDoc(doc(alice, 'games', 'g1', 'comments', 'alice'), { text: 'edited' }), false);
+await T('delete comment rejected', () => deleteDoc(doc(alice, 'games', 'g1', 'comments', 'alice')), false);
+await T('read own comment vote only', () => getDoc(doc(bob, 'games', 'g1', 'comments', 'itch-1', 'votes', 'carol')), false);
 await env.cleanup(); console.log(bad ? `${bad} FAILED` : 'ALL PASSED'); process.exit(bad ? 1 : 0);

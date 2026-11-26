@@ -28,6 +28,24 @@ service cloud.firestore {
       return resource == null || !(field in resource.data) ? 0 : resource.data[field];
     }
 
+    function cvotePath(slug, cid) {
+      return /databases/$(database)/documents/games/$(slug)/comments/$(cid)/votes/$(request.auth.uid);
+    }
+    function validComment(c, slug) {
+      let v = get(votePath(slug)).data;
+      return c.keys().hasOnly(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
+        && c.keys().hasAll(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
+        && c.uid == request.auth.uid
+        && c.name is string && c.name.size() >= 1 && c.name.size() <= 40 && c.name.matches('(?s).*\\S.*')
+        && c.text is string && c.text.size() >= 1 && c.text.size() <= 400 && c.text.matches('(?s).*\\S.*')
+        && c.avatar is int && c.avatar >= 0 && c.avatar <= 7
+        && c.source == 'web'
+        && c.total == v.fun + v.gameplay + v.creativity + v.audio + v.visuals
+        && c.likes == 0 && c.dislikes == 0
+        && c.r is number && c.r >= 0 && c.r < 1
+        && c.createdAt == request.time;
+    }
+
     match /games/{slug} {
       allow read: if validSlug(slug);
 
@@ -57,6 +75,42 @@ service cloud.firestore {
           && request.auth.uid == uid
           && validRating(request.resource.data);
         allow update, delete: if false;
+      }
+
+      // Comments. Visitors who rated may post one (id = their uid, source web, no likes yet).
+      // Imported comments (source itch_*) are written only with admin credentials, never by clients.
+      // Comments can't be edited or deleted by clients; to take one down, delete it in the console.
+      match /comments/{cid} {
+        allow read: if validSlug(slug);
+        allow create: if validSlug(slug)
+          && request.auth != null
+          && request.auth.uid == cid
+          && exists(votePath(slug))
+          && validComment(request.resource.data, slug);
+        // The only allowed change: +1 to likes or dislikes together with the visitor's new vote document.
+        allow update: if validSlug(slug)
+          && request.auth != null
+          && !exists(cvotePath(slug, cid))
+          && existsAfter(cvotePath(slug, cid))
+          && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+                && request.resource.data.likes == resource.data.likes + 1
+                && getAfter(cvotePath(slug, cid)).data.v == 1)
+           || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dislikes'])
+                && request.resource.data.dislikes == resource.data.dislikes + 1
+                && getAfter(cvotePath(slug, cid)).data.v == -1));
+        allow delete: if false;
+
+        match /votes/{uid} {
+          allow get: if request.auth != null && request.auth.uid == uid;
+          allow list: if false;
+          allow create: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
+            && request.resource.data.v in [1, -1]
+            && request.resource.data.createdAt == request.time;
+          allow update, delete: if false;
+        }
       }
     }
   }

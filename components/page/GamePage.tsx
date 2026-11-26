@@ -8,6 +8,9 @@ import GameHero from "./game/GameHero";
 import GameGallery from "./game/GameGallery";
 import QuickStats from "./game/QuickStats";
 import Ratings from "./game/Ratings";
+import Comments from "./game/Comments";
+import Credits from "./game/Credits";
+import GameNews from "./game/GameNews";
 import SubNav from "./SubNav";
 
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
@@ -31,6 +34,9 @@ export default function GamePage({ game, locale, m }: { game: GameEntry; locale:
         <GameGallery video={game.youtube} images={images} m={m} />
         <GameInfo title={game.title} text={t} m={m} />
         <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} m={m} />
+        <Comments slug={game.slug} />
+        {game.credits && <Credits credits={game.credits} />}
+        {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} m={m} />}
       </main>
       <Footer m={m} />
     </>
