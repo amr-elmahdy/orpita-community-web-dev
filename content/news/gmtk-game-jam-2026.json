@@ -42,7 +42,7 @@
      "heading": "From a theme to a lantern",
      "paragraphs": [
       "The Last Lantern is a 2D side-scrolling horror exploration game. While looking through your late grandmother's photo album, you find out she hid a treasure somewhere inside her abandoned mansion. You go in with an old lantern, but it only lasts 20 seconds. When the light fades, the mansion becomes far more dangerous.",
-      "That is how the theme shows up: the countdown is the lantern. You search rooms, find keys to unlock new areas and chests, collect map pieces that reveal the treasure, and keep the lantern alive with candles and wax. The trail ends at a big chest in the basement that holds the gem. The mansion is haunted, and if the darkness closes in, the ghosts take your soul. Every decision is a trade between exploring further and staying safe."
+      "You search rooms, find keys to unlock new areas and chests, collect map pieces that reveal the treasure, and keep the lantern alive with candles and wax. The trail ends at a big chest in the basement that holds the gem. The mansion is haunted, and if the darkness closes in, the ghosts take your soul. Every decision is a trade between exploring further and staying safe."
      ]
     },
     {
@@ -65,7 +65,7 @@
      "paragraphs": [
       "We did not go into this jam well prepared. The design team went through difficulties outside our control, and for a while it nearly made us withdraw. With the design side not moving, there were no clear agreements at the start.",
       "When the team finally settled on an idea, it disagreed on the perspective: top-down or side-scroller. The developers worked the entire first day assuming top-down. On day two they discovered that design meant a side-scroller. In a 96-hour jam that is a late surprise, but the team adapted and finished the game. There were bugs along the way too. At one point a version was uploaded to itch.io without the lighting at all, which is a problem when the light is the core of the game. It was fixed, and now it is a moment we laugh about.",
-      "We took two lessons from it. Game design has to be organized early, and every critical role needs a Plan B in case someone becomes unavailable."
+      "We took two lessons from it."
      ]
     },
     {
