@@ -2845,8 +2845,9 @@ html.gp-locked {
   }
 }
 /* Liquid star */
-.gp-liquid-star .gp-star-base {
-  opacity: 0.22;
+.gp-big-star .gp-liquid-star .gp-star-base {
+  fill: #7c5ce6;
+  opacity: 0.55;
 }
 .gp-liquid {
   transform: translateY(0);

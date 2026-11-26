@@ -33,7 +33,7 @@ export default function LiquidStar({ value, size = 104 }: { value: number; size?
       <path d={STAR} className="gp-star-base" />
       <g clipPath={`url(#${id})`}>
         <g className="gp-liquid" style={{ ["--lift" as string]: `${26 - y}px` }}>
-          <path className="gp-wave gp-wave-b" d={wave(y, 1.1)} fill="#c4b5fd" opacity=".55" />
+          <path className="gp-wave gp-wave-b" d={wave(y, 1.1)} fill="#a78bfa" opacity=".9" />
           <path className="gp-wave gp-wave-a" d={wave(y + 0.5, 1.5)} fill={`url(#${id}f)`} />
         </g>
       </g>
