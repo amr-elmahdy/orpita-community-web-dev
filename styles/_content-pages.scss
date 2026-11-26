@@ -3131,15 +3131,32 @@ html.gp-locked {
 }
 .gp-comment-text {
   margin: 0;
-  flex: 1;
+  flex: 0 0 auto;
   white-space: pre-line;
   overflow-wrap: anywhere;
   line-height: 1.5;
   color: var(--ink);
   display: -webkit-box;
-  -webkit-line-clamp: 7;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.gp-comment-text.is-open,
+.gp-thread-text.is-open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+.gp-readmore {
+  align-self: flex-start;
+  margin-top: -6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--v4);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
 }
 .gp-comment-votes {
   display: flex;
@@ -3363,6 +3380,83 @@ html.gp-locked {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* Team replies under an imported comment */
+.gp-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff1f;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.gp-thread-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+.gp-thread-who img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.gp-thread-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.gp-thread-line .gp-readmore {
+  margin-top: 0;
+}
+.gp-thread-line .gp-thread-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--ink);
+}
+.gp-thread-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gp-thread-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid #ffffff22;
+}
+.gp-thread-list li.is-team {
+  border-inline-start-color: #b899d0;
+}
+.gp-thread-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.gp-thread-toggle {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--v4);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* News on the game page: the home page card, one or a few in a row */

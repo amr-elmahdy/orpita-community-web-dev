@@ -13,6 +13,9 @@ function toComment(id: string, d: Record<string, unknown>): GameComment {
     avatar: typeof d.avatar === "number" || typeof d.avatar === "string" ? d.avatar : 0,
     source: d.source === "itch_page" || d.source === "itch_jam" ? d.source : "web",
     ...(total > 0 ? { avg: total / 5 } : {}),
+    ...(Array.isArray(d.thread) && d.thread.length
+      ? { thread: (d.thread as Record<string, unknown>[]).map((t) => ({ by: String(t.by ?? ""), team: t.team === true, text: String(t.text ?? "") })) }
+      : {}),
     likes: num(d.likes),
     dislikes: num(d.dislikes),
     ...(d.hidden === true ? { hidden: true } : {}),

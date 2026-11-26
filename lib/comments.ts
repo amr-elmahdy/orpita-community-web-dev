@@ -16,6 +16,8 @@ export interface GameComment {
   /** Average out of 5, only for visitor comments. */
   avg?: number;
   likes: number;
+  /** Imported conversation under the comment. team = written by the Orpita Community account. */
+  thread?: { by: string; team: boolean; text: string }[];
   dislikes: number;
   /** Hidden by the site owner (set hidden: true on the document in the console). */
   hidden?: boolean;

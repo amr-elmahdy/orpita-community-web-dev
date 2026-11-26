@@ -4,11 +4,74 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
 
+/** Text clamped to two lines. A Read more / Show less control appears only when the text is actually cut. */
+function ReadMore({ text, className }: { text: string; className: string }) {
+  const [open, setOpen] = useState(false);
+  const [cut, setCut] = useState(false);
+  const el = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const n = el.current;
+    if (!n || open) return;
+    const check = () => setCut(n.scrollHeight > n.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(n);
+    return () => ro.disconnect();
+  }, [text, open]);
+  return (
+    <>
+      <p ref={el} className={`${className}${open ? " is-open" : ""}`}>
+        {text}
+      </p>
+      {(cut || open) && (
+        <button type="button" className="gp-readmore" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          {open ? "Show less" : "Read more"}
+        </button>
+      )}
+    </>
+  );
+}
+
 function Thumb({ up }: { up: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={up ? undefined : { transform: "rotate(180deg)" }}>
       <path d="M2 21h4V9H2zM22 10a2 2 0 0 0-2-2h-6.3l.95-4.6.03-.3a1.5 1.5 0 0 0-.44-1.06L13.2 1 7.6 6.6A2 2 0 0 0 7 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.1l3-7c.1-.3.2-.6.2-.9z" />
     </svg>
+  );
+}
+
+/** Team replies under an imported comment: the first team reply as a preview, the whole conversation on demand. */
+function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
+  const [open, setOpen] = useState(false);
+  const first = thread.find((t) => t.team) ?? thread[0];
+  return (
+    <div className="gp-thread">
+      {!open && (
+        <div className="gp-thread-line">
+          <span className="gp-thread-who">
+            <img src="/images/orpita.webp" width={18} height={18} alt="" />
+            <span className="gp-rank">Orpita Community</span>
+          </span>
+          <ReadMore text={first.text} className="gp-thread-text" />
+        </div>
+      )}
+      {open && (
+        <ul className="gp-thread-list">
+          {thread.map((t, i) => (
+            <li key={i} className={t.team ? "is-team" : undefined}>
+              <span className="gp-thread-who">
+                {t.team ? <img src="/images/orpita.webp" width={18} height={18} alt="" /> : null}
+                {t.team ? <span className="gp-rank">Orpita Community</span> : <b>{t.by}</b>}
+              </span>
+              <span className="gp-thread-text">{t.text}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className="gp-thread-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {open ? "Hide the conversation" : `Read the conversation (${thread.length})`}
+      </button>
+    </div>
   );
 }
 
@@ -60,7 +123,8 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
           </span>
         )}
       </div>
-      <p className="gp-comment-text">{c.text}</p>
+      <ReadMore text={c.text} className="gp-comment-text" />
+      {c.thread && <Thread thread={c.thread} />}
       <div className="gp-comment-votes">
         <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">
           <Thumb up /> <span dir="ltr">{likes}</span>
