@@ -7,6 +7,7 @@ import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
+import LiquidStar from "./LiquidStar";
 import Star from "./Star";
 import Wreath from "./Wreath";
 
@@ -18,9 +19,18 @@ type Tab = "jam" | "general";
 
 /** Moves the glow on a record card with the pointer. */
 const glow = (e: React.PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-  e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  el.style.setProperty("--mx", `${x * 100}%`);
+  el.style.setProperty("--my", `${y * 100}%`);
+  el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+};
+const unglow = (e: React.PointerEvent<HTMLElement>) => {
+  e.currentTarget.style.setProperty("--ry", "0deg");
+  e.currentTarget.style.setProperty("--rx", "0deg");
 };
 
 /**
@@ -89,7 +99,7 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
             {rating && (
               <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
                 <div className="gp-big-star">
-                  <Star value={rating.value} size={104} />
+                  <LiquidStar value={rating.value} size={104} />
                   <b dir="ltr">
                     {rating.value.toFixed(1)}
                     <span> / 5</span>
@@ -109,7 +119,7 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
               <h3 className="gp-records-title">{m.pages.recordsTitle}</h3>
               <ul>
                 {records.map((r) => (
-                  <li key={r.key} onPointerMove={glow} className={r.key === "overall" ? "is-overall" : undefined}>
+                  <li key={r.key} onPointerMove={glow} onPointerLeave={unglow}>
                     <Wreath>
                       <small>{m.pages.recordTopWord}</small>
                       <b dir="ltr">{r.top}%</b>
