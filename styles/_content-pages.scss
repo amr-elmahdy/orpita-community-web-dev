@@ -2943,3 +2943,70 @@ html.gp-locked {
     animation: none;
   }
 }
+
+/* Rate this game */
+.gp-rate,
+.gp-rate-thanks {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 22px;
+}
+.gp-rate-thanks {
+  text-align: center;
+  color: var(--ink);
+}
+.gp-rate h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.gp-rate ul {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gp-rate li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gp-rate-name small {
+  opacity: 0.6;
+}
+.gp-rate-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.gp-rate-stars button {
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.gp-rate-stars svg path {
+  fill: #ffffff10;
+  stroke: var(--v4);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill 0.2s, transform 0.2s;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.gp-rate-stars button.on svg path {
+  fill: #a78bfa;
+}
+.gp-rate-stars button:hover svg path {
+  transform: scale(1.15);
+}
+.gp-rate .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gp-rate-err {
+  margin: 10px 0 0;
+  color: #fca5a5;
+}

@@ -5,9 +5,10 @@ import type { JamResult } from "@/content/types";
 import type { GameFacts } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
+import { GENERAL_CATEGORIES, loadGeneralRatings, ratingsConfigured, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
+import RateForm from "./RateForm";
 import Star from "./Star";
 import Wreath from "./Wreath";
 
@@ -42,16 +43,20 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
+  const [reload, setReload] = useState(0);
   useEffect(() => {
+    if (tab !== "general") return; // Firebase is only loaded once the General view is opened
     let live = true;
     loadGeneralRatings(slug).then((g) => live && setGeneral(g));
     return () => {
       live = false;
     };
-  }, [slug]);
+  }, [slug, reload, tab]);
   if (!rating && !jam) return null;
 
   const categories = GENERAL_CATEGORIES.filter((c) => hasStory || !c.needsStory);
+  const genVals = categories.map((c) => general?.averages[c.key]).filter((v): v is number => typeof v === "number");
+  const genAvg = genVals.length ? genVals.reduce((a, b) => a + b, 0) / genVals.length : null;
   const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
   const records = jam
     ? [
@@ -161,16 +166,18 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
           </ul>
           <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
             <div className="gp-big-star">
-              <Star value={0} size={104} />
+              <LiquidStar key={genAvg ?? "none"} value={genAvg ?? 0} size={104} />
               <b dir="ltr">
-                –<span> / 5</span>
+                {genAvg ? genAvg.toFixed(1) : "–"}
+                <span> / 5</span>
               </b>
             </div>
-            <small>No ratings yet</small>
-            <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>
+            <small>{general ? `${fmt(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
+            {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
           </div>
         </div>
       )}
+      {tab === "general" && ratingsConfigured && <RateForm slug={slug} hasStory={hasStory} onSaved={() => setReload((n) => n + 1)} />}
     </section>
   );
 }
