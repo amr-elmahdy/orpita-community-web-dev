@@ -4,34 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
 
-/** Text clamped to two lines. A Read more / Show less control appears only when the text is actually cut. */
-function ReadMore({ text, className }: { text: string; className: string }) {
-  const [open, setOpen] = useState(false);
-  const [cut, setCut] = useState(false);
-  const el = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    const n = el.current;
-    if (!n || open) return;
-    const check = () => setCut(n.scrollHeight > n.clientHeight + 1);
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(n);
-    return () => ro.disconnect();
-  }, [text, open]);
-  return (
-    <>
-      <p ref={el} className={`${className}${open ? " is-open" : ""}`}>
-        {text}
-      </p>
-      {(cut || open) && (
-        <button type="button" className="gp-readmore" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          {open ? "Show less" : "Read more"}
-        </button>
-      )}
-    </>
-  );
-}
-
 function Thumb({ up }: { up: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={up ? undefined : { transform: "rotate(180deg)" }}>
@@ -52,7 +24,7 @@ function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
             <img src="/images/orpita.webp" width={18} height={18} alt="" />
             <span className="gp-rank">Orpita Community</span>
           </span>
-          <ReadMore text={first.text} className="gp-thread-text" />
+          <p className="gp-thread-text" tabIndex={0}>{first.text}</p>
         </div>
       )}
       {open && (
@@ -81,11 +53,22 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
   const [likes, setLikes] = useState(c.likes);
   const [dislikes, setDislikes] = useState(c.dislikes);
   // The visitor's own vote is read from the database, so it survives a reload or cleared storage.
+  // Read lazily, only for cards that come into view, to keep database reads low.
+  const li = useRef<HTMLLIElement>(null);
   useEffect(() => {
+    const n = li.current;
+    if (!n) return;
     let live = true;
-    myCommentVote(slug, c.id).then((v) => live && setMine(v));
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        myCommentVote(slug, c.id).then((v) => live && setMine(v));
+      }
+    });
+    io.observe(n);
     return () => {
       live = false;
+      io.disconnect();
     };
   }, [slug, c.id]);
   // Tap the same button again to undo; tap the other one to switch.
@@ -107,7 +90,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
     setBusy(false);
   };
   return (
-    <li className="gp-comment glass" tabIndex={0}>
+    <li ref={li} className="gp-comment glass" tabIndex={0}>
       <div className="gp-comment-head">
         <Avatar value={c.avatar} size={48} />
         <div className="gp-comment-who">
@@ -123,7 +106,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
           </span>
         )}
       </div>
-      <ReadMore text={c.text} className="gp-comment-text" />
+      <p className="gp-comment-text" tabIndex={0}>{c.text}</p>
       {c.thread && <Thread thread={c.thread} />}
       <div className="gp-comment-votes">
         <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">

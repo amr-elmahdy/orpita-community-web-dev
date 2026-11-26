@@ -54,7 +54,7 @@ export const commentsConfigured = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJE
 
 export async function loadComments(slug: string): Promise<GameComment[]> {
   try {
-    return (await (await getApi())?.load(slug, 3, 2)) ?? [];
+    return (await (await getApi())?.load(slug, 3, 12)) ?? [];
   } catch {
     return [];
   }

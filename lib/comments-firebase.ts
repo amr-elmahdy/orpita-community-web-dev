@@ -26,17 +26,19 @@ export const commentsApi: CommentsApi = {
   async load(slug, top, random) {
     const db = getFirestore(app());
     const col = collection(db, "games", slug, "comments");
-    const liked = await getDocs(query(col, orderBy("likes", "desc"), limit(top + 3)));
-    const picked = new Map<string, GameComment>();
-    let n = 0;
-    liked.forEach((s) => {
-      if (n >= top) return;
-      const c = toComment(s.id, s.data());
-      if (c.likes > 0 && !c.hidden) {
-        picked.set(s.id, c);
-        n++;
-      }
-    });
+    // Top by reach = likes + dislikes (the kind does not matter). Firestore cannot sort by a sum, so take the most
+    // liked and the most disliked and rank the union by the sum.
+    const [byLikes, byDislikes] = await Promise.all([
+      getDocs(query(col, orderBy("likes", "desc"), limit(top + 3))),
+      getDocs(query(col, orderBy("dislikes", "desc"), limit(top + 3))),
+    ]);
+    const pool = new Map<string, GameComment>();
+    for (const snap of [byLikes, byDislikes]) snap.forEach((s) => pool.set(s.id, toComment(s.id, s.data())));
+    const reach = [...pool.values()]
+      .filter((c) => !c.hidden && c.likes + c.dislikes > 0)
+      .sort((x, y) => y.likes + y.dislikes - (x.likes + x.dislikes))
+      .slice(0, top);
+    const picked = new Map<string, GameComment>(reach.map((c) => [c.id, c]));
     // Random picks: each comment stores r in [0,1). Take the next ones after a random point, wrapping around.
     const x = Math.random();
     const ask = random + top + 3;

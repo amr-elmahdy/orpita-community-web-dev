@@ -3136,27 +3136,12 @@ html.gp-locked {
   overflow-wrap: anywhere;
   line-height: 1.5;
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.gp-comment-text.is-open,
-.gp-thread-text.is-open {
-  display: block;
-  -webkit-line-clamp: unset;
-}
-.gp-readmore {
-  align-self: flex-start;
-  margin-top: -6px;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--v4);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  cursor: pointer;
+  /* first 5 lines; longer text scrolls inside the card */
+  max-height: 7.5em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b899d088 transparent;
 }
 .gp-comment-votes {
   display: flex;
@@ -3409,17 +3394,14 @@ html.gp-locked {
   align-items: flex-start;
   gap: 6px;
 }
-.gp-thread-line .gp-readmore {
-  margin-top: 0;
-}
 .gp-thread-line .gp-thread-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+  align-self: stretch;
   margin: 0;
+  max-height: 7.25em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b899d088 transparent;
   color: var(--ink);
 }
 .gp-thread-list {
