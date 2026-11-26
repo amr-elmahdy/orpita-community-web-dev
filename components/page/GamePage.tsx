@@ -9,6 +9,7 @@ import GameGallery from "./game/GameGallery";
 import QuickStats from "./game/QuickStats";
 import Ratings from "./game/Ratings";
 import Comments from "./game/Comments";
+import RateComment from "./game/RateComment";
 import Credits from "./game/Credits";
 import GameNews from "./game/GameNews";
 import SubNav from "./SubNav";
@@ -35,6 +36,7 @@ export default function GamePage({ game, locale, m }: { game: GameEntry; locale:
         <GameInfo title={game.title} text={t} m={m} />
         <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} m={m} />
         <Comments slug={game.slug} />
+        <RateComment slug={game.slug} />
         {game.credits && <Credits credits={game.credits} />}
         {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} m={m} />}
       </main>

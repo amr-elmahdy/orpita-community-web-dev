@@ -12,37 +12,19 @@ function Thumb({ up }: { up: boolean }) {
   );
 }
 
-/** Team replies under an imported comment: the first team reply as a preview, the whole conversation on demand. */
+/** The team's reply under an imported comment: the first reply only. */
 function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
-  const [open, setOpen] = useState(false);
-  const first = thread.find((t) => t.team) ?? thread[0];
+  const first = thread.find((t) => t.team);
+  if (!first) return null;
   return (
     <div className="gp-thread">
-      {!open && (
-        <div className="gp-thread-line">
-          <span className="gp-thread-who">
-            <img src="/images/orpita.webp" width={18} height={18} alt="" />
-            <span className="gp-rank">Orpita Community</span>
-          </span>
-          <p className="gp-thread-text" tabIndex={0}>{first.text}</p>
-        </div>
-      )}
-      {open && (
-        <ul className="gp-thread-list">
-          {thread.map((t, i) => (
-            <li key={i} className={t.team ? "is-team" : undefined}>
-              <span className="gp-thread-who">
-                {t.team ? <img src="/images/orpita.webp" width={18} height={18} alt="" /> : null}
-                {t.team ? <span className="gp-rank">Orpita Community</span> : <b>{t.by}</b>}
-              </span>
-              <span className="gp-thread-text">{t.text}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <button type="button" className="gp-thread-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {open ? "Hide the conversation" : `Read the conversation (${thread.length})`}
-      </button>
+      <span className="gp-thread-who">
+        <img src="/images/orpita.webp" width={18} height={18} alt="" />
+        <span className="gp-rank">Orpita Community</span>
+      </span>
+      <p className="gp-thread-text" tabIndex={0}>
+        {first.text}
+      </p>
     </div>
   );
 }

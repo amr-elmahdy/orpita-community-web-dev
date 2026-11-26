@@ -60,79 +60,7 @@
   "text": "Okay the visuals are SO beautiful, I love the main character's design, I love the design and lighting of the map, I love the comic at the start, and even the smaller details like the main character's face changing expression when low on light.\n\nHaving to hold E to light your lantern instead of just pressing E was a good choice as it adds tension when exploring of if you'll be able to light it in time before it goes out. I've had a few instances where I just barely lit my lantern with like 0.8s left and it feels tense, very cool.\n\nThe music and sound effects are really REALLY well done, my only issue with the audio is the sound that plays when your lantern goes below 10s and starts dimming, The sound itself is really well done and sounds like something straight out of Don't Starve but it gets quite repetive, adding multiple variations of the sound would've probably fixed this and maybe making the sound play a bit later since I think it plays a bit earlier than it should.",
   "likes": 1,
   "date": "2026-07-29 12:27:32",
-  "avatar": "/images/comments/secretbuddy14.png",
-  "thread": [
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much for taking the time to write such detailed feedback! 💜\nWe’re really happy you enjoyed the atmosphere, lighting and tension. About the map, it’s actually available in the UI at the bottom, showing your progress as you collect the fragments, but we understand it could have been clearer.\nThe stairs are a totally fair point too 😅 That was a last-minute thing we missed during the jam, but we’ll definitely keep it in mind for future updates.\nThanks again for playing and sharing your thoughts with us!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy you enjoyed the horror atmosphere and the little details like the paintings changing when the light gets low.\nIt means a lot to hear that the game felt polished, especially with the time we had during the jam. Thanks for playing and for taking the time to escape the mansion!"
-   },
-   {
-    "by": "Matt Giuca",
-    "team": false,
-    "text": "> About the map, it’s actually available in the UI at the bottom, showing your progress as you collect the fragments, but we understand it could have been clearer.I saw that it was showing that I had collected fragments 1, 2, 3. What I meant was (unless I missed something) it should have been showing an actual map of the house, to make navigation easier, but the map is initially missing and 1/3 of the house is added each time I find a piece. I get that part of the tension should be being lost and not knowing where things are or how to find your way back, but maybe it's OK to alleviate some tension as I progress through the  game, so I feel the house becoming more familiar (and it would make sense given that I am literally collecting pieces of a map of the house)."
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy to hear you’re enjoying it. Thanks for taking the time to play, and we hope you had fun exploring the mansion! 😊"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really glad you enjoyed it.\nAnd thanks for pointing out the key pickup issue too! We’ll definitely look into that. Happy to hear you liked the opening comic panels as well. 😊"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks a lot! 💜 We’re really happy you enjoyed it, even if it took a few tries 😄 That balance of challenge and spooky atmosphere is exactly what we were going for. Thanks for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy to hear the art, audio, and lantern mechanic all came together for you. That balance between atmosphere and the countdown was something we spent a lot of time on. Thanks for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Lantern club! 😂💜\nWe’re really happy you enjoyed it! Hearing that the atmosphere kept you on edge the whole time is exactly what we were hoping for. Thanks for playing, and it’s always nice to meet a fellow lantern  game!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Lanterns unite! 😂💜\nHaha, our little lantern club keeps growing! We’re glad the atmosphere got you right from the start, and hearing that the audio helped sell the tension means a lot to us. Thanks so much for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜\nHaha, getting haunted right at the end is rough 😭. Really happy you enjoyed the atmosphere and the music. Thanks for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you! 💜\nWe’re really glad you enjoyed the lantern mechanic!😊\nYou’re absolutely right about the UI and fonts. 😅 We were racing against the jam deadline, so a few placeholder elements made it into the final build. We’ll definitely polish those in future versions of the game. Thanks a lot for the feedback and for playing! 🙏💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy to hear that, especially since horror isn’t usually your thing! Thanks for playing, we’re glad you enjoyed it! 🥰"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Congrats on escaping! 😄💜\nThanks for the thoughtful feedback! We really like the idea of having something stalk the player, and we’ll definitely keep it in mind if we expand the game after the jam. Thanks a lot for playing! 🥰"
-   },
-   {
-    "by": "positival",
-    "team": false,
-    "text": "no worries! we all have our fair share of racing against the deadline and made a few mistakes. mine had a few bugs that we couldn't iron out"
-   }
-  ]
+  "avatar": "/images/comments/secretbuddy14.png"
  },
  {
   "id": "post-16840637",
@@ -159,7 +87,14 @@
   "text": "Overall, a very solid entry! It was challenging and pretty spooky, it took me a few tries but I really enjoyed it the whole time!",
   "likes": 0,
   "date": "2026-07-28 21:33:32",
-  "avatar": "/images/comments/smalldose.png"
+  "avatar": "/images/comments/smalldose.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks a lot! 💜 We’re really happy you enjoyed it, even if it took a few tries 😄 That balance of challenge and spooky atmosphere is exactly what we were going for. Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16821755",
@@ -168,7 +103,14 @@
   "text": "Really liked the art and audio! The timed interaction mechanics are great for this vibe of game and worked well with the lantern timing. Well done PreorderGames",
   "likes": 0,
   "date": "2026-07-28 20:12:23",
-  "avatar": "/images/comments/paul-ping-kohler.png"
+  "avatar": "/images/comments/paul-ping-kohler.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy to hear the art, audio, and lantern mechanic all came together for you. That balance between atmosphere and the countdown was something we spent a lot of time on. Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16821474",
@@ -195,7 +137,14 @@
   "text": "I escaped :) I like the light mechanic, although it can get really dark to the point where you can't see what to do. The sound effect that plays as the light is about to run out got a little repetitive too. The art and the game loop are good and fun, although I didn't really feel scared for a horror game that much. Maybe if you added something that would stalk you, or follow you, it would bring more tension. Nice job :)",
   "likes": 0,
   "date": "2026-07-28 18:58:04",
-  "avatar": "/images/comments/fake-dante.png"
+  "avatar": "/images/comments/fake-dante.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Congrats on escaping! 😄💜\nThanks for the thoughtful feedback! We really like the idea of having something stalk the player, and we’ll definitely keep it in mind if we expand the game after the jam. Thanks a lot for playing! 🥰"
+   }
+  ]
  },
  {
   "id": "post-16818193",
@@ -213,7 +162,19 @@
   "text": "Quite liked this game! The concept of using the lamp as a countdown that slowly dims down is quite nice, i liked it. The only thing was that some of the fonts and UI were the default font, I would recommend next time at least changing the font to other font that is more fitting to the theme.",
   "likes": 1,
   "date": "2026-07-28 18:19:26",
-  "avatar": "/images/comments/positival.png"
+  "avatar": "/images/comments/positival.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you! 💜\nWe’re really glad you enjoyed the lantern mechanic!😊\nYou’re absolutely right about the UI and fonts. 😅 We were racing against the jam deadline, so a few placeholder elements made it into the final build. We’ll definitely polish those in future versions of the game. Thanks a lot for the feedback and for playing! 🙏💜"
+   },
+   {
+    "by": "positival",
+    "team": false,
+    "text": "no worries! we all have our fair share of racing against the deadline and made a few mistakes. mine had a few bugs that we couldn't iron out"
+   }
+  ]
  },
  {
   "id": "post-16815673",
@@ -222,7 +183,14 @@
   "text": "Wow this game is really fun! I love the art style! I'm not usually into horror esque  games but I loved this one so much! Lovely Job guys! This is awesome!",
   "likes": 1,
   "date": "2026-07-28 17:42:22",
-  "avatar": "/images/comments/herobrine.png"
+  "avatar": "/images/comments/herobrine.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy to hear that, especially since horror isn’t usually your thing! Thanks for playing, we’re glad you enjoyed it! 🥰"
+   }
+  ]
  },
  {
   "id": "post-16814517",
@@ -240,7 +208,14 @@
   "text": "Lanterns unite!\n\nI was terrified as soon as I opened the door. The main character is definitely braver than I am!\n\nI ran out of lantern after I found the last key and couldn't get back down to find the map! The sounds and music fit so well in the game. Great game, challenge and story!",
   "likes": 2,
   "date": "2026-07-28 16:51:50",
-  "avatar": "/images/comments/medievalcow.png"
+  "avatar": "/images/comments/medievalcow.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Lanterns unite! 😂💜\nHaha, our little lantern club keeps growing! We’re glad the atmosphere got you right from the start, and hearing that the audio helped sell the tension means a lot to us. Thanks so much for playing!"
+   }
+  ]
  },
  {
   "id": "post-16812708",
@@ -249,7 +224,14 @@
   "text": "Yay! Part of the lantern club!\n\nThis is amazing! The visuals and the sounds/ music, all work perfectly to give it a creepy vibe. Tbh I was scared the whole time, haha. Good amount of suspense. Love this idea. Great job!",
   "likes": 2,
   "date": "2026-07-28 16:33:01",
-  "avatar": "/images/comments/lowercaselori.png"
+  "avatar": "/images/comments/lowercaselori.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Lantern club! 😂💜\nWe’re really happy you enjoyed it! Hearing that the atmosphere kept you on edge the whole time is exactly what we were hoping for. Thanks for playing, and it’s always nice to meet a fellow lantern  game!"
+   }
+  ]
  },
  {
   "id": "post-16810819",
@@ -258,7 +240,14 @@
   "text": "Cool  Game, I didnt knew where the exit was at the end and got haunted lol.\nAlso I didnt knew the candles relight automatically after some time in my first try.\nAnd the music is very haunting and creepy. very fitting.",
   "likes": 2,
   "date": "2026-07-28 15:50:04",
-  "avatar": "/images/comments/sreinumder.png"
+  "avatar": "/images/comments/sreinumder.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜\nHaha, getting haunted right at the end is rough 😭. Really happy you enjoyed the atmosphere and the music. Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16810244",
@@ -267,7 +256,14 @@
   "text": "The keys sometimes were hard to pick up, but other than that very solid game! I liked the opening comic panels as well.",
   "likes": 2,
   "date": "2026-07-28 15:35:12",
-  "avatar": "/images/comments/v-i-r-t-u.png"
+  "avatar": "/images/comments/v-i-r-t-u.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really glad you enjoyed it.\nAnd thanks for pointing out the key pickup issue too! We’ll definitely look into that. Happy to hear you liked the opening comic panels as well. 😊"
+   }
+  ]
  },
  {
   "id": "post-16808476",
@@ -276,7 +272,14 @@
   "text": "I've been playing for a while now, and I'm really enjoying it. Great job to the developers! 👏",
   "likes": 2,
   "date": "2026-07-28 13:07:31",
-  "avatar": "/images/comments/janaislam65.png"
+  "avatar": "/images/comments/janaislam65.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy to hear you’re enjoying it. Thanks for taking the time to play, and we hope you had fun exploring the mansion! 😊"
+   }
+  ]
  },
  {
   "id": "post-16808191",
@@ -294,7 +297,19 @@
   "text": "Nice art style. The horror of the light slowly fading, the noise increasing and the panic of quickly relighting works really well. The vibes are spot on.\n\nI did find the key / box hunting tedious, especially with (as others have pointed out) the down stairs looking like they're going up, made it very hard to get my head around the space. Ironically, the guy is holding a map (or fragments of it) but I can't see said map. (It would be great if it slowly revealed an actual map image on screen so the more you progress, the less lost you feel.)\n\nI think the total fail state is a problem. It's one thing to be terrified of the candle running out and panicking to relight it. But having to start the entire game over turns panic/tension into tedium. I played it to opening the chest, and then could not find the exit (why wasn't the exit in the same room he started in?), and I don't want to play it all over again.\n\nGreat work though, on the setup and vibes of the game.",
   "likes": 1,
   "date": "2026-07-28 13:26:45",
-  "avatar": "/images/comments/matt-giuca.png"
+  "avatar": "/images/comments/matt-giuca.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much for taking the time to write such detailed feedback! 💜\nWe’re really happy you enjoyed the atmosphere, lighting and tension. About the map, it’s actually available in the UI at the bottom, showing your progress as you collect the fragments, but we understand it could have been clearer.\nThe stairs are a totally fair point too 😅 That was a last-minute thing we missed during the jam, but we’ll definitely keep it in mind for future updates.\nThanks again for playing and sharing your thoughts with us!"
+   },
+   {
+    "by": "Matt Giuca",
+    "team": false,
+    "text": "> About the map, it’s actually available in the UI at the bottom, showing your progress as you collect the fragments, but we understand it could have been clearer.I saw that it was showing that I had collected fragments 1, 2, 3. What I meant was (unless I missed something) it should have been showing an actual map of the house, to make navigation easier, but the map is initially missing and 1/3 of the house is added each time I find a piece. I get that part of the tension should be being lost and not knowing where things are or how to find your way back, but maybe it's OK to alleviate some tension as I progress through the  game, so I feel the house becoming more familiar (and it would make sense given that I am literally collecting pieces of a map of the house)."
+   }
+  ]
  },
  {
   "id": "post-16802972",
@@ -303,7 +318,14 @@
   "text": "Very great game! It was fun to play, and the horror aspect of the game is executed very well. I like that the paintings turn into scary versions when the time is close to running out. The art is good, and the game feels polished considering the time constraints of the jam.  I enjoyed it and it took me a few tries to find the treasure and escape :D",
   "likes": 2,
   "date": "2026-07-28 12:31:34",
-  "avatar": "/images/comments/suika343.png"
+  "avatar": "/images/comments/suika343.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy you enjoyed the horror atmosphere and the little details like the paintings changing when the light gets low.\nIt means a lot to hear that the game felt polished, especially with the time we had during the jam. Thanks for playing and for taking the time to escape the mansion!"
+   }
+  ]
  },
  {
   "id": "post-16802564",
@@ -317,97 +339,12 @@
    {
     "by": "Orpita Community",
     "team": true,
-    "text": "Haha mission accomplished then 😭💜\nWe wanted the lantern getting low to make players panic a bit, even without relying on jumpscares. Really happy to hear the atmosphere landed. Thanks for playing! 🥰"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜\nGetting compared to those old browser games is such a compliment 😭 Really glad you enjoyed the atmosphere and the intro. Thanks for playing! ✨"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks a lot! 💜\nThat’s actually really helpful feedback. We wanted that sound to build tension, not become annoying 😭 We’ll definitely keep that in mind if we keep working on the game. Thanks for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Haha no way 😭💜 Love that coincidence!\nHope you had fun with it, and good luck with your game too! ✨"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks a lot! 💜\nReally happy the atmosphere landed the way we hoped 😭 Thanks for giving it a shot, and good luck with your game! ✨"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Haha that’s awesome to hear 😭💜\nGlad the lantern mechanic made the countdown feel fun. Thanks a lot for playing! ✨"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks so much 💜😭\nLove hearing that the lantern mechanic felt meaningful. GG and congrats on finishing the jam! ✨"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really glad you liked the intro.\nThe refill stations were something we added early on because we wanted the countdown to feel tense without being too punishing, so it’s nice to hear they worked for you.\nThanks for playing 🥰💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much!! 💜 We’re really glad you liked the artwork and the theme.\nWe’ll definitely check your game out too. Thanks for stopping by and leaving such a kind comment! 🥰💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We spent a lot of time on the audio, so we’re really happy it had that effect. 🥰"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 😊 We’re really happy the sound design and visuals worked well together. Thanks for playing and for the kind words! 💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! We’re really happy you enjoyed it. It means a lot that you noticed the atmosphere and the animation changes in the dark, since we spent quite a bit of time on those details. Thanks for playing and for the kind words! 💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you for taking the time to write all of this! We really appreciate the detailed feedback. 💜\nThose are all fair points. We were racing against the deadline, so some of those polish issues slipped through. We’re really glad you enjoyed the atmosphere overall, and we’ll definitely keep your notes in mind if we continue working on the game after the jam. Thanks for playing! PreorderGames"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
     "text": "Thank you so much for giving it a try, especially if horror isn’t usually your thing 😭💜\nWe’re really happy the atmosphere worked, even if it was a bit too effective 😅 And thanks for pointing out the stairs and the warning sound. We were under a lot of pressure during the final hours of the jam, so a few polish issues slipped through. We really appreciate the feedback, and thanks again for playing!"
    },
    {
     "by": "Lily J",
     "team": false,
     "text": "Yeah! Jams are typically not expected to be super polished so those issues even though they were problems didn’t significantly hinder the game I’d say PreorderGames"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much, RayMag! 💜 It really means a lot to hear that, especially from someone who enjoys classic point-and-click games.\nWe put a lot of effort into the characters and the atmosphere, so we’re really happy you noticed those details. The chest message bug is a good catch, thanks for pointing it out!\nThanks again for playing and for the kind words 🥰"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy the lantern mechanic and atmosphere created the tension we were aiming for.\nThanks for playing and for the kind words! 😊"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really glad you enjoyed the lantern mechanic and atmosphere.\nWe agree that adding more puzzle elements would have been interesting, and we’ll keep that in mind for future improvements. Thanks for playing! 😊"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you so much! 💜 We’re really happy the countdown and lantern mechanic created the tension we were aiming for.\nThanks for playing and for the kind words! 😊"
    }
   ]
  },
@@ -418,7 +355,14 @@
   "text": "The ambience and the art both are really neat ! I've got a few nitpicks though!- The stairs that go down have the same graphics as the stairs that go up? That feels pretty unintuitive to me to be completely honest x)- The sound that plays when only 10 seconds remain before the lantern's fuel runs out is ANNOYING in it's current state ! It plays very early, lasts for a ton of time and doesn't stop immediately when i pick up fuel ! I feel as if the tension it gives would be greatly enhanced if it played closer to the end of the timer (~5-7 seconds left) and if the sound stopped when picking up more fuel ! (since the stress of it running out isn't a problem anymore when i pick up said fuel)- After picking up the 3 map fragments, the zoom to the basement left me slightly confused as to where to exactly go to reach it, i managed to find the door by walking around but i don't think there were any indicators of it suddenly appearing right after the fragments were picked up? (i guess the cutscene IMPLIED something changed but it wasn't really clear to me)Apart from those nitpicks i listed i liked it ! Spooky  games are nice ^v^Everyone who worked on that  game, good work ! PreorderGames",
   "likes": 1,
   "date": "2026-07-28 12:13:33",
-  "avatar": "/images/comments/reqo.png"
+  "avatar": "/images/comments/reqo.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you for taking the time to write all of this! We really appreciate the detailed feedback. 💜\nThose are all fair points. We were racing against the deadline, so some of those polish issues slipped through. We’re really glad you enjoyed the atmosphere overall, and we’ll definitely keep your notes in mind if we continue working on the game after the jam. Thanks for playing! PreorderGames"
+   }
+  ]
  },
  {
   "id": "post-16801828",
@@ -427,7 +371,14 @@
   "text": "Really well done art, music and environments. The interpretation of the theme is well done, I don't think i have any feedback. I like how the characters animations changes when it gets dark. Very nice entry.",
   "likes": 2,
   "date": "2026-07-28 11:59:18",
-  "avatar": "/images/comments/rki3000.png"
+  "avatar": "/images/comments/rki3000.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! We’re really happy you enjoyed it. It means a lot that you noticed the atmosphere and the animation changes in the dark, since we spent quite a bit of time on those details. Thanks for playing and for the kind words! 💜"
+   }
+  ]
  },
  {
   "id": "post-16801767",
@@ -436,7 +387,14 @@
   "text": "I really loved your art, specifically the character design, I loved the old school feeling of a point and click mystery, one of my favorite genres, played a lot of lucasarts, doublefine growing up. There was a bug with a chest saying \"wrong key\" but then letting me open it anyway? So assuming I had the right key? Really impressive work art wise, with the time we had, great job, I'm proud of you! Keep making stuff!",
   "likes": 2,
   "date": "2026-07-28 11:57:27",
-  "avatar": "/images/comments/raymag.png"
+  "avatar": "/images/comments/raymag.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much, RayMag! 💜 It really means a lot to hear that, especially from someone who enjoys classic point-and-click games.\nWe put a lot of effort into the characters and the atmosphere, so we’re really happy you noticed those details. The chest message bug is a good catch, thanks for pointing it out!\nThanks again for playing and for the kind words 🥰"
+   }
+  ]
  },
  {
   "id": "post-16801477",
@@ -454,7 +412,14 @@
   "text": "The lantern mechanic really keep me on the toes, and the atmosphere really enhance the horror element of the game. The artwork looks really nice and the music really fits the game. Well done!",
   "likes": 2,
   "date": "2026-07-28 11:47:21",
-  "avatar": "/images/comments/prism-play-studio.png"
+  "avatar": "/images/comments/prism-play-studio.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy the lantern mechanic and atmosphere created the tension we were aiming for.\nThanks for playing and for the kind words! 😊"
+   }
+  ]
  },
  {
   "id": "post-16801351",
@@ -463,7 +428,14 @@
   "text": "Super creepy! I was hoping for some more puzzle elements, but having the resource management of the lantern was a great addition and the atmosphere worked really well. The artwork was wonderful! Great entry!",
   "likes": 2,
   "date": "2026-07-28 11:44:32",
-  "avatar": "/images/comments/ben-slinger.png"
+  "avatar": "/images/comments/ben-slinger.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really glad you enjoyed the lantern mechanic and atmosphere.\nWe agree that adding more puzzle elements would have been interesting, and we’ll keep that in mind for future improvements. Thanks for playing! 😊"
+   }
+  ]
  },
  {
   "id": "post-16801038",
@@ -472,7 +444,14 @@
   "text": "the game is well made and keeps you on toes. The loss of light and countdown adds to the scary atmosphere. It’s challenging and sometimes even nerve racking. I loved it. Great job.",
   "likes": 2,
   "date": "2026-07-28 11:35:04",
-  "avatar": "/images/comments/dina1064.png"
+  "avatar": "/images/comments/dina1064.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really happy the countdown and lantern mechanic created the tension we were aiming for.\nThanks for playing and for the kind words! 😊"
+   }
+  ]
  },
  {
   "id": "post-16800631",
@@ -481,7 +460,14 @@
   "text": "The sound effects complement the visuals perfectly, and combined with such ingenious design, I absolutely love it. Thank you for all your hard work!! Congratulations!",
   "likes": 2,
   "date": "2026-07-28 11:22:27",
-  "avatar": "/images/comments/lzainhans.png"
+  "avatar": "/images/comments/lzainhans.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 😊 We’re really happy the sound design and visuals worked well together. Thanks for playing and for the kind words! 💜"
+   }
+  ]
  },
  {
   "id": "post-16800560",
@@ -490,7 +476,14 @@
   "text": "The lantern mechanic definitively adds pressure, but the audio is really what made me feel nervous ! Great job !",
   "likes": 2,
   "date": "2026-07-28 11:20:15",
-  "avatar": "/images/comments/cynn-cynn.png"
+  "avatar": "/images/comments/cynn-cynn.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We spent a lot of time on the audio, so we’re really happy it had that effect. 🥰"
+   }
+  ]
  },
  {
   "id": "post-16799713",
@@ -499,7 +492,14 @@
   "text": "Woww definitely coool artwork i love the theme so much good job!Feel free to test our  game ✨",
   "likes": 1,
   "date": "2026-07-28 10:58:50",
-  "avatar": "/images/comments/yolandauu.png"
+  "avatar": "/images/comments/yolandauu.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much!! 💜 We’re really glad you liked the artwork and the theme.\nWe’ll definitely check your game out too. Thanks for stopping by and leaving such a kind comment! 🥰💜"
+   }
+  ]
  },
  {
   "id": "post-16799613",
@@ -508,7 +508,14 @@
   "text": "HOLY ART INTRO amazing stuff!! I was instantly drawn in, and even though I'm not usually interested in these sorts of  games the presence of refill stations on the floors kept me happy. Really great use of the countdown theme, fantastic work!",
   "likes": 1,
   "date": "2026-07-28 10:56:22",
-  "avatar": "/images/comments/toramisuart.png"
+  "avatar": "/images/comments/toramisuart.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜 We’re really glad you liked the intro.\nThe refill stations were something we added early on because we wanted the countdown to feel tense without being too punishing, so it’s nice to hear they worked for you.\nThanks for playing 🥰💜"
+   }
+  ]
  },
  {
   "id": "post-16787239",
@@ -517,7 +524,14 @@
   "text": "Amazing work on your interpretation of the theme. The candle also added to the overall theme and atmosphere of the game, so it’s well incorporated and adds to the tension you’re setting up.Congratulations on finishing the jam!",
   "likes": 2,
   "date": "2026-07-28 03:49:03",
-  "avatar": "/images/comments/franchie.png"
+  "avatar": "/images/comments/franchie.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks so much 💜😭\nLove hearing that the lantern mechanic felt meaningful. GG and congrats on finishing the jam! ✨"
+   }
+  ]
  },
  {
   "id": "post-16784885",
@@ -526,7 +540,14 @@
   "text": "Very interesting! I'm not typically a fan of horror, but it was cool to see how you used the candle mechanic to make the countdown count. Great game!",
   "likes": 1,
   "date": "2026-07-28 02:33:24",
-  "avatar": "/images/comments/sean-wong.png"
+  "avatar": "/images/comments/sean-wong.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Haha that’s awesome to hear 😭💜\nGlad the lantern mechanic made the countdown feel fun. Thanks a lot for playing! ✨"
+   }
+  ]
  },
  {
   "id": "post-16784283",
@@ -535,7 +556,14 @@
   "text": "Cool game! I liked the ambiance and tension it makes you feel while playing.",
   "likes": 1,
   "date": "2026-07-28 02:14:10",
-  "avatar": "/images/comments/randomus3r.png"
+  "avatar": "/images/comments/randomus3r.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks a lot! 💜\nReally happy the atmosphere landed the way we hoped 😭 Thanks for giving it a shot, and good luck with your game! ✨"
+   }
+  ]
  },
  {
   "id": "post-16784055",
@@ -544,7 +572,14 @@
   "text": "Awesome game! Loved the artstyle quite a bit! Reminded me of my game a bit, intro cutscene being a comic's strip and also the countdown being the darkness.  Anyways i quite enjoyed it!",
   "likes": 0,
   "date": "2026-07-28 02:06:48",
-  "avatar": "/images/comments/fakiazer.png"
+  "avatar": "/images/comments/fakiazer.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Haha no way 😭💜 Love that coincidence!\nHope you had fun with it, and good luck with your game too! ✨"
+   }
+  ]
  },
  {
   "id": "post-16779816",
@@ -553,7 +588,14 @@
   "text": "Very good tension within the game! The art style is also really nice. I think the noise on when your light is getting to dim is a bit loud, especially when the small candles only give I think 5 seconds of light. This caused the scenario of the loud sound playing, me grabbing the candle, then it would almost instantly play again, which was more jarring than tension building.Overall good game :D",
   "likes": 1,
   "date": "2026-07-28 00:13:52",
-  "avatar": "/images/comments/radace.png"
+  "avatar": "/images/comments/radace.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks a lot! 💜\nThat’s actually really helpful feedback. We wanted that sound to build tension, not become annoying 😭 We’ll definitely keep that in mind if we keep working on the game. Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16779286",
@@ -562,7 +604,14 @@
   "text": "This is really cool! It has the vibe of one of those old flash games :) I love the artwork especially, and the little story bit at the start. Amazing work :D",
   "likes": 0,
   "date": "2026-07-27 23:59:25",
-  "avatar": "/images/comments/spruce-studios.png"
+  "avatar": "/images/comments/spruce-studios.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thank you so much! 💜\nGetting compared to those old browser games is such a compliment 😭 Really glad you enjoyed the atmosphere and the intro. Thanks for playing! ✨"
+   }
+  ]
  },
  {
   "id": "post-16779091",
@@ -571,7 +620,14 @@
   "text": "The intro cutscene is amazing as im sure other people have commented. Also i got kinda scared when my light almost went out, I thought a big monster was going to jump me🫣",
   "likes": 0,
   "date": "2026-07-27 23:54:06",
-  "avatar": "/images/comments/goatdog.png"
+  "avatar": "/images/comments/goatdog.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Haha mission accomplished then 😭💜\nWe wanted the lantern getting low to make players panic a bit, even without relying on jumpscares. Really happy to hear the atmosphere landed. Thanks for playing! 🥰"
+   }
+  ]
  },
  {
   "id": "post-16772577",
@@ -594,63 +650,35 @@
    {
     "by": "Orpita Community",
     "team": true,
-    "text": "🥰🥰💜"
-   },
+    "text": "Thank you! 💜 Most of the inspiration actually came from our game design team inside Orpita Community. We spent a lot of time exploring different ideas around the theme before landing on the lantern concept, then kept iterating until everything clicked. We’re really happy it stood out! :)"
+   }
+  ]
+ },
+ {
+  "id": "post-16753585",
+  "source": "itch_jam",
+  "name": "LowVolGames",
+  "text": "I like the style, and overall, the atmosphere in the game is really good. It was really fun to play. The music was also very good and fit the design well. PreorderGames",
+  "likes": 1,
+  "date": "2026-07-27 16:29:49",
+  "avatar": "/images/comments/lowvolgames.png",
+  "thread": [
    {
     "by": "Orpita Community",
     "team": true,
-    "text": "Of course, Amr😂😂"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "🥰💜💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks! 💜 Glad you liked the sound effects 😄\nThere are actually 3 keys hidden around the mansion, and each one opens a different chest. You might need to explore a bit more to find the last one. Good luck!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm!! 🥹💜 Really happy to hear that! We were hoping the 20-second lantern would keep players on edge, so it’s awesome to know it worked 😄"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm!! 💜\nGlad you had fun, and we’re happy the tension worked 😄\nThanks for the feedback about the lantern sound too, we’ll definitely keep that in mind for future updates!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Haha, sounds like the lantern did its job then 😄 Thanks for playing!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Haha, that’s exactly what we were going for 🥰\nReally glad you enjoyed it, thanks for giving it a shot! 💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm! Really appreciate you taking the time to leave such detailed feedback 🥰🥰\nWe definitely would’ve loved to add more interactions if we had more time.😅\nGlad you enjoyed it! 💜💜"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thanks! Glad you liked it 🥰 The last key takes a bit more exploring than the others… Hope you give it another shot!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm! 😭 The Max Payne comparison wasn’t on our bingo card, but we’ll gladly take it 😂 Really appreciate the feedback, and thanks for reporting that key bug. Hope you escape with the treasure on your next run!"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm, that really means a lot! 🥰 We put a lot of love into the atmosphere, so we’re really happy it landed. Thanks for playing!"
-   },
+    "text": "Tysm!! 💜\nReally happy the atmosphere landed the way we hoped! Means a lot that you enjoyed it. Thanks for playing! 😊"
+   }
+  ]
+ },
+ {
+  "id": "post-16741448",
+  "source": "itch_jam",
+  "name": "Edaa656565",
+  "text": "3000/10 loved memorizing each new part, so simple yet soo exciting",
+  "likes": 1,
+  "date": "2026-07-27 13:07:12",
+  "avatar": "/images/comments/edaa656565.png",
+  "thread": [
    {
     "by": "Orpita Community",
     "team": true,
@@ -665,36 +693,8 @@
     "by": "Edaa656565",
     "team": false,
     "text": "yep, you got it 😂😂😂"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Thank you! 💜 Most of the inspiration actually came from our game design team inside Orpita Community. We spent a lot of time exploring different ideas around the theme before landing on the lantern concept, then kept iterating until everything clicked. We’re really happy it stood out! :)"
-   },
-   {
-    "by": "Orpita Community",
-    "team": true,
-    "text": "Tysm!! 💜\nReally happy the atmosphere landed the way we hoped! Means a lot that you enjoyed it. Thanks for playing! 😊"
    }
   ]
- },
- {
-  "id": "post-16753585",
-  "source": "itch_jam",
-  "name": "LowVolGames",
-  "text": "I like the style, and overall, the atmosphere in the game is really good. It was really fun to play. The music was also very good and fit the design well. PreorderGames",
-  "likes": 1,
-  "date": "2026-07-27 16:29:49",
-  "avatar": "/images/comments/lowvolgames.png"
- },
- {
-  "id": "post-16741448",
-  "source": "itch_jam",
-  "name": "Edaa656565",
-  "text": "3000/10 loved memorizing each new part, so simple yet soo exciting",
-  "likes": 1,
-  "date": "2026-07-27 13:07:12",
-  "avatar": "/images/comments/edaa656565.png"
  },
  {
   "id": "post-16734848",
@@ -703,7 +703,14 @@
   "text": "Damn, the atmosphere was effective,nice use of the sound design for that. Besides some interactions being a bit janky (I once had a key stuck between a drawer and a place to refill the lantern and had a hard time picking that key up), I really enjoyed playing! 🤩 I almost managed to get away with the treasure, I'll definitely saving this one to try and escape the mansion.I loved the introduction as well, very cool use of the comics (reminded me of either max payne or danganronpa solved cases )",
   "likes": 2,
   "date": "2026-07-27 11:06:39",
-  "avatar": "/images/comments/sylber.png"
+  "avatar": "/images/comments/sylber.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Tysm! 😭 The Max Payne comparison wasn’t on our bingo card, but we’ll gladly take it 😂 Really appreciate the feedback, and thanks for reporting that key bug. Hope you escape with the treasure on your next run!"
+   }
+  ]
  },
  {
   "id": "post-16734344",
@@ -712,7 +719,14 @@
   "text": "The artwork and atmosphere were phenomenal. The eerie music and sound effects added so much to the experience. Incredible work, especially for a game jam. LearnGame Design",
   "likes": 2,
   "date": "2026-07-27 10:56:04",
-  "avatar": "/images/comments/mickname.png"
+  "avatar": "/images/comments/mickname.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Tysm, that really means a lot! 🥰 We put a lot of love into the atmosphere, so we’re really happy it landed. Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16731112",
@@ -721,7 +735,14 @@
   "text": "Holy atmosphere batman. The art and sound are all excellent. That low light sound cue freaked me out every time it happened.  A very good  game.",
   "likes": 2,
   "date": "2026-07-27 09:44:22",
-  "avatar": "/images/comments/hamstersteak.png"
+  "avatar": "/images/comments/hamstersteak.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Haha, sounds like the lantern did its job then 😄 Thanks for playing!"
+   }
+  ]
  },
  {
   "id": "post-16716081",
@@ -730,7 +751,14 @@
   "text": "The atmosphere and vibe was done very well, it felt creepy at times and gave a proper sense of urgency when the lantern was about to die out.",
   "likes": 2,
   "date": "2026-07-27 03:16:58",
-  "avatar": "/images/comments/quy.png"
+  "avatar": "/images/comments/quy.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Haha, that’s exactly what we were going for 🥰\nReally glad you enjoyed it, thanks for giving it a shot! 💜"
+   }
+  ]
  },
  {
   "id": "post-16715852",
@@ -739,7 +767,14 @@
   "text": "The audio and light change as the lantern runs out works well for the game's atmosphere. I also like how the narrative is laid out in the intro and it is very easy to follow. I think some more interactions could have been added (maybe some narrative based ones with the paintings and portraits), but overall it is a succinct experience. The only thing that doesn't feel very polished from what I played was the game over menu, but that is understandable.",
   "likes": 2,
   "date": "2026-07-27 03:11:54",
-  "avatar": "/images/comments/ldgamingexpress.png"
+  "avatar": "/images/comments/ldgamingexpress.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Tysm! Really appreciate you taking the time to leave such detailed feedback 🥰🥰\nWe definitely would’ve loved to add more interactions if we had more time.😅\nGlad you enjoyed it! 💜💜"
+   }
+  ]
  },
  {
   "id": "post-16705507",
@@ -748,7 +783,14 @@
   "text": "I like the game,  but i dont known if it was a bug but i never found the last key, i search every floor and i didnt find if. I liked the art, and the atmosphere is pretty cool.",
   "likes": 2,
   "date": "2026-07-26 23:24:19",
-  "avatar": "/images/comments/penguinsoft.png"
+  "avatar": "/images/comments/penguinsoft.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks! Glad you liked it 🥰 The last key takes a bit more exploring than the others… Hope you give it another shot!"
+   }
+  ]
  },
  {
   "id": "post-16703963",
@@ -757,7 +799,14 @@
   "text": "The atmosphere builds a good vibe. The almost no light is a bit too loud  for how often you here it in my opinion. But the game itself is very fun and my hands got a bit sweaty. Great job!",
   "likes": 2,
   "date": "2026-07-26 22:58:59",
-  "avatar": "/images/comments/nizmogames.png"
+  "avatar": "/images/comments/nizmogames.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Tysm!! 💜\nGlad you had fun, and we’re happy the tension worked 😄\nThanks for the feedback about the lantern sound too, we’ll definitely keep that in mind for future updates!"
+   }
+  ]
  },
  {
   "id": "post-16699610",
@@ -766,7 +815,14 @@
   "text": "Really dig the art and atmosphere here, vibe is excellent. Very fun concept, the lantern countdown really builds tension when you're exploring. Great job!",
   "likes": 2,
   "date": "2026-07-26 21:59:24",
-  "avatar": "/images/comments/fonics.png"
+  "avatar": "/images/comments/fonics.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Tysm!! 🥹💜 Really happy to hear that! We were hoping the 20-second lantern would keep players on edge, so it’s awesome to know it worked 😄"
+   }
+  ]
  },
  {
   "id": "post-16698310",
@@ -775,7 +831,14 @@
   "text": "Fun game, the sound effect when your light runs out is super scary. Managed to get two map fragments but can't seem to get the 3rd key anywhere :(",
   "likes": 2,
   "date": "2026-07-26 21:43:51",
-  "avatar": "/images/comments/foxinyourattic.png"
+  "avatar": "/images/comments/foxinyourattic.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Thanks! 💜 Glad you liked the sound effects 😄\nThere are actually 3 keys hidden around the mansion, and each one opens a different chest. You might need to explore a bit more to find the last one. Good luck!"
+   }
+  ]
  },
  {
   "id": "post-16697841",
@@ -784,7 +847,14 @@
   "text": "Cool concept, music and artstyle <3",
   "likes": 1,
   "date": "2026-07-26 21:38:20",
-  "avatar": "/images/comments/maya-3.png"
+  "avatar": "/images/comments/maya-3.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "🥰🥰💜"
+   }
+  ]
  },
  {
   "id": "post-16692991",
@@ -793,7 +863,14 @@
   "text": "Cool concept, gorgeous art style and cool atmospheric music. a bit loud but spoky indeed. well done",
   "likes": 1,
   "date": "2026-07-26 20:49:43",
-  "avatar": "/images/comments/youssef-amr-thesolodev.png"
+  "avatar": "/images/comments/youssef-amr-thesolodev.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "🥰💜💜"
+   }
+  ]
  },
  {
   "id": "post-16675205",
@@ -802,6 +879,13 @@
   "text": "Really love the  game and art style",
   "likes": 2,
   "date": "2026-07-26 18:25:57",
-  "avatar": "/images/comments/amr-elmahdy.png"
+  "avatar": "/images/comments/amr-elmahdy.png",
+  "thread": [
+   {
+    "by": "Orpita Community",
+    "team": true,
+    "text": "Of course, Amr😂😂"
+   }
+  ]
  }
 ]

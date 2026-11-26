@@ -3417,7 +3417,7 @@ html.gp-locked {
   align-items: flex-start;
   gap: 6px;
 }
-.gp-thread-line .gp-thread-text {
+.gp-thread .gp-thread-text {
   align-self: stretch;
   margin: 0;
   max-height: 13.05em;
@@ -3507,4 +3507,41 @@ html.gp-locked {
 }
 .gp-news .news-primary {
   font-size: 12px;
+}
+
+/* Rate and comment entry point after the Comments section; the form opens in the sheet dialog */
+.gp-ratecta {
+  margin-top: 8px;
+  max-width: 980px;
+}
+.gp-ratecta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #7c5ce61f, #ffffff08 60%);
+  border-color: #b899d02e;
+}
+.gp-ratecta-card:after {
+  display: none;
+}
+.gp-ratecta-card h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.gp-ratecta-card p {
+  margin: 0;
+  color: var(--v4);
+}
+.gp-ratedialog .gp-rate,
+.gp-ratedialog .gp-comment-ask,
+.gp-ratedialog .gp-comment-form,
+.gp-ratedialog .gp-rate-thanks {
+  margin-top: 0;
+}
+.gp-ratedialog .gp-dialog-body {
+  gap: 12px;
 }

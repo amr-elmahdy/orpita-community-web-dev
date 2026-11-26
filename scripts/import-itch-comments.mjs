@@ -29,9 +29,24 @@ for (const d of docs) {
     if (e.code === 6) skipped++; else throw e;
   }
 }
-// Older imports lack the threaded flag that marks comments with a team conversation: add only that field.
-for (const d of docs.filter((x) => x.data.threaded)) {
-  await db.doc(`games/${SLUG}/comments/${d.id}`).update({ threaded: true });
+// Keep the team conversation fields in sync with the data file (only `thread` and `threaded` are touched).
+// Comments without replies get both fields removed, which also corrects any earlier wrong attachment.
+for (const d of docs) {
+  await db.doc(`games/${SLUG}/comments/${d.id}`).update(
+    d.data.thread
+      ? { thread: d.data.thread, threaded: true }
+      : { thread: admin.firestore.FieldValue.delete(), threaded: admin.firestore.FieldValue.delete() },
+  );
   patched++;
 }
-console.log(`WRITE DONE: created ${made}, already existed ${skipped}, flagged ${patched} threaded.`);
+console.log(`WRITE DONE: created ${made}, already existed ${skipped}, synced threads on ${patched}.`);
+// Read back what is stored and print the reply counts per comment.
+const snap = await db.collection(`games/${SLUG}/comments`).where("source", "in", ["itch_page", "itch_jam"]).get();
+let withThread = 0, msgs = 0, team = 0;
+const lines = [];
+snap.forEach((s) => {
+  const t = s.data().thread;
+  if (t?.length) { withThread++; msgs += t.length; team += t.filter((x) => x.team).length; lines.push(`${s.data().name}: ${t.length} (${t.filter((x) => x.team).length} team)`); }
+});
+console.log(`STORED: ${snap.size} imported comments, ${withThread} with replies, ${msgs} reply messages, ${team} from Orpita Community`);
+console.log(lines.sort().join("\n"));

@@ -39,11 +39,6 @@ export const commentsApi: CommentsApi = {
       .sort((x, y) => y.likes + y.dislikes - (x.likes + x.dislikes))
       .slice(0, top);
     const picked = new Map<string, GameComment>(reach.map((c) => [c.id, c]));
-    // Comments with a team conversation are always included, so the replies are never missed.
-    (await getDocs(query(col, where("threaded", "==", true), limit(6)))).forEach((s) => {
-      const c = toComment(s.id, s.data());
-      if (!c.hidden && !picked.has(s.id)) picked.set(s.id, c);
-    });
     // Random picks: each comment stores r in [0,1). Take the next ones after a random point, wrapping around.
     const x = Math.random();
     const ask = random + top + 3;

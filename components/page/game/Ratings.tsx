@@ -8,7 +8,6 @@ import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, ratingsConfigured, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
-import RateForm from "./RateForm";
 import Wreath from "./Wreath";
 
 type Cats = Messages["games"]["categories"];
@@ -51,6 +50,11 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
       live = false;
     };
   }, [slug, reload, tab]);
+  useEffect(() => {
+    const on = () => setReload((n) => n + 1);
+    window.addEventListener("orpita:rated", on);
+    return () => window.removeEventListener("orpita:rated", on);
+  }, []);
   if (!rating && !jam) return null;
 
   const categories = GENERAL_CATEGORIES;
@@ -176,7 +180,6 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
           </div>
         </div>
       )}
-      {tab === "general" && ratingsConfigured && <RateForm slug={slug} onSaved={() => setReload((n) => n + 1)} />}
     </section>
   );
 }
