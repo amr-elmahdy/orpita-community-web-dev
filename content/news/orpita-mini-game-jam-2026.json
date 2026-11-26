@@ -1,0 +1,168 @@
+{
+ "hero": "/images/games/rewind/rewind-cover.webp",
+ "heroSize": [
+  960,
+  540
+ ],
+ "published": "2026-07-12",
+ "text": {
+  "en": {
+   "title": "Orpita Mini Game Jam 2026",
+   "subtitle": "July 2026",
+   "description": "Orpita ran an internal practice game jam in July 2026 to prepare for GMTK Game Jam 2026. It produced the game Rewind.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "A nostalgic idea",
+     "paragraphs": [
+      "The theme was Nostalgia, and the team leaned into it. As we understand it, the idea took its jumping-up-the-platforms feel from an old Windows XP-era platformer, added a twist of closing and destroying viruses, and trapped the player inside an old computer from that era. It is a light, fun and charming idea, which suits a practice jam."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Practice first",
+     "paragraphs": [
+      "The Orpita Mini Game Jam ran from July 12 to July 16, 2026. It was an internal practice jam for Orpita members only, made to simulate the full game jam experience before GMTK Game Jam 2026, which started on July 22. Orpita was the only team, so the whole team built one game together. The point was learning and practice, not competition. That simulation most likely helped us a lot at GMTK.",
+      "The jam page was published on jams.team, and the finished game was released on itch.io on July 16."
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "Dates",
+       "value": "Jul 12-16, 2026"
+      },
+      {
+       "label": "Team",
+       "value": "Orpita only",
+       "sub": "Internal practice jam"
+      },
+      {
+       "label": "Theme",
+       "value": "Nostalgia"
+      },
+      {
+       "label": "Credited",
+       "value": "14 members"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "What we practiced",
+     "paragraphs": [
+      "Members went through every stage of a real jam under a strict deadline: brainstorming and planning, development, testing, polishing and submitting a finished game. The stated objectives were to:"
+     ],
+     "list": [
+      "Practice working under time constraints.",
+      "Improve teamwork and communication.",
+      "Test development workflows and pipelines.",
+      "Learn effective scope management.",
+      "Gain experience before GMTK Game Jam 2026."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The theme: Nostalgia",
+     "paragraphs": [
+      "The jam theme was Nostalgia. The team answered it with a game about nostalgia: an old computer, the golden days of gaming, and a world that has been corrupted and needs to be restored."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The game",
+     "paragraphs": [
+      "The jam produced Rewind, a retro platformer made in 96 hours. Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious virus drags them into a corrupted digital world, and the only way back is to jump across platforms, defeat virus enemies, collect nostalgic icons and survive a final multi-phase boss fight to restore the system.",
+      "Fourteen members are credited on the game page across design, development, art and audio."
+     ]
+    },
+    {
+     "type": "callout",
+     "heading": "Why it mattered",
+     "paragraphs": [
+      "The jam page said it plainly: this was not about creating the perfect game, it was about becoming a better team. After the jam the team planned to review the experience together, talk about what worked and what did not, and use that to prepare for GMTK. On July 22 the same community started GMTK Game Jam 2026 and made The Last Lantern."
+     ]
+    },
+    {
+     "type": "cta",
+     "label": "Play Rewind on itch.io",
+     "href": "https://orpita-community.itch.io/rewind",
+     "external": true,
+     "source": {
+      "label": "Orpita Mini Game Jam 2026 on jams.team",
+      "href": "https://jams.team/jams/orpita-mini-2026"
+     }
+    }
+   ]
+  },
+  "ar": {
+   "title": "Orpita Mini Game Jam 2026",
+   "subtitle": "يوليو 2026",
+   "description": "نظمت Orpita جيماً تدريبياً داخلياً في يوليو 2026 للاستعداد لـ GMTK Game Jam 2026، وخرجنا منه بلعبة Rewind.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "فكرة نوستالجية",
+     "paragraphs": [
+      "كان الموضوع الحنين إلى الماضي (Nostalgia)، وذهب الفريق معه إلى النهاية. وحسب ما نفهمه، أخذت الفكرة إحساس القفز صعوداً فوق المنصات من لعبة منصات قديمة من عصر ويندوز XP، وأضافت لمسة إغلاق الفيروسات وتدميرها، وحبست اللاعب داخل كمبيوتر قديم من ذلك العصر. فكرة خفيفة وممتعة ولطيفة، وهذا مناسب لجيم تدريبي."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "تدريب أولاً",
+     "paragraphs": [
+      "أقيم Orpita Mini Game Jam من 12 إلى 16 يوليو 2026. كان جيماً تدريبياً داخلياً لأعضاء Orpita فقط، لمحاكاة تجربة الجيم الكاملة قبل GMTK Game Jam 2026 الذي بدأ في 22 يوليو. كان Orpita الفريق الوحيد، فصنع الفريق كله لعبة واحدة معاً. الهدف التعلم والتدريب وليس المنافسة. ومن المرجح أن هذه المحاكاة ساعدتنا كثيراً في GMTK.",
+      "نُشرت صفحة الجيم على jams.team، وصدرت اللعبة النهائية على itch.io يوم 16 يوليو."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "على ماذا تدربنا",
+     "paragraphs": [
+      "مرّ الأعضاء بكل مراحل جيم حقيقي تحت موعد تسليم صارم: العصف الذهني والتخطيط، التطوير، الاختبار، التحسين، ثم تسليم لعبة كاملة. والأهداف المعلنة كانت:"
+     ],
+     "list": [
+      "التدرب على العمل تحت ضغط الوقت.",
+      "تحسين العمل الجماعي والتواصل.",
+      "اختبار طريقة التطوير وخطوط العمل.",
+      "تعلم إدارة حجم المشروع.",
+      "اكتساب خبرة قبل GMTK Game Jam 2026."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الموضوع: الحنين",
+     "paragraphs": [
+      "كان موضوع الجيم الحنين إلى الماضي (Nostalgia). وأجاب عنه الفريق بلعبة عن الحنين: حاسوب قديم وأيام الألعاب الذهبية وعالم تالف يحتاج إلى إصلاح."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "اللعبة",
+     "paragraphs": [
+      "خرجنا من الجيم بلعبة Rewind، لعبة منصات ريترو صُنعت في 96 ساعة. متعباً من الروتين اليومي نفسه، يشغّل اللاعب حاسوباً قديماً أملاً في استعادة أيام الألعاب الذهبية. لكن فيروساً غامضاً يسحبه إلى عالم رقمي تالف، والطريق الوحيد للعودة هو القفز بين المنصات وهزيمة أعداء الفيروس وجمع الأيقونات القديمة والنجاة من معركة أخيرة متعددة المراحل لإصلاح النظام.",
+      "يذكر على صفحة اللعبة أربعة عشر عضواً في التصميم والبرمجة والفن والصوت."
+     ]
+    },
+    {
+     "type": "callout",
+     "heading": "لماذا كان مهماً",
+     "paragraphs": [
+      "قالتها صفحة الجيم بوضوح: الأمر ليس عن صنع لعبة مثالية، بل عن أن نصبح فريقاً أفضل. وبعد الجيم كان الفريق ينوي مراجعة التجربة معاً والحديث عما نجح وما لم ينجح واستخدام ذلك للاستعداد لـ GMTK. وفي 22 يوليو بدأ المجتمع نفسه GMTK Game Jam 2026 وصنع The Last Lantern."
+     ]
+    },
+    {
+     "type": "cta",
+     "label": "العب Rewind على itch.io",
+     "href": "https://orpita-community.itch.io/rewind",
+     "external": true,
+     "source": {
+      "label": "Orpita Mini Game Jam 2026 على jams.team",
+      "href": "https://jams.team/jams/orpita-mini-2026"
+     }
+    }
+   ]
+  }
+ }
+}

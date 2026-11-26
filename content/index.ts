@@ -2,6 +2,10 @@ import type { ArticleEntry, ArticleText, GameEntry, GameText } from "./types";
 import gameJson from "./games/the-last-lantern.json";
 import { moreGames } from "./more-games";
 import articleJson from "./news/fcai-gd-club-jam-3.json";
+import gmtkJson from "./news/gmtk-game-jam-2026.json";
+import brackeysJson from "./news/brackeys-game-jam-2026-2.json";
+import miniJson from "./news/orpita-mini-game-jam-2026.json";
+import joinedJson from "./news/orpita-joined-gmtk2025.json";
 
 type Pair<T> = Record<"en" | "ar", T>;
 
@@ -60,13 +64,20 @@ export const games: GameEntry[] = [
   ...moreGames,
 ];
 
+type ArticleJson = { hero: string; published: string; text: unknown };
+const article = (slug: string, j: ArticleJson, width: number, height: number): ArticleEntry => ({
+  slug,
+  hero: { src: j.hero, width, height, alt: "" },
+  published: j.published,
+  text: j.text as Pair<ArticleText>,
+});
+
 export const articles: ArticleEntry[] = [
-  {
-    slug: "fcai-gd-club-jam-3",
-    hero: { src: articleJson.hero, width: 720, height: 540, alt: "" },
-    published: articleJson.published,
-    text: articleJson.text as unknown as Pair<ArticleText>,
-  },
+  article("fcai-gd-club-jam-3", articleJson, 720, 540),
+  article("gmtk-game-jam-2026", gmtkJson, 960, 540),
+  article("brackeys-game-jam-2026-2", brackeysJson, 960, 480),
+  article("orpita-mini-game-jam-2026", miniJson, 960, 540),
+  article("orpita-joined-gmtk2025", joinedJson, 1080, 1080),
 ];
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);

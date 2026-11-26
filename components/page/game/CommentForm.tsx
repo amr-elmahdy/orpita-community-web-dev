@@ -5,8 +5,8 @@ import { AVATAR_COUNT, COMMENT_NAME_MAX, COMMENT_TEXT_MAX, hasCommented, postCom
 import Avatar, { AVATAR_NAMES } from "./Avatar";
 
 /** Shown after rating: optional comment with a display name and one of the built-in avatars. */
-export default function CommentForm({ slug }: { slug: string }) {
-  const [open, setOpen] = useState(false);
+export default function CommentForm({ slug, startOpen = false, onCancel }: { slug: string; startOpen?: boolean; onCancel?: () => void }) {
+  const [open, setOpen] = useState(startOpen);
   const [skipped, setSkipped] = useState(false);
   const [done, setDone] = useState(false);
   const [name, setName] = useState("");
@@ -80,7 +80,7 @@ export default function CommentForm({ slug }: { slug: string }) {
         <button className="btn" type="submit" disabled={!ok}>
           {busy ? "Posting…" : "Post comment"}
         </button>
-        <button className="btn s" type="button" onClick={() => setSkipped(true)}>
+        <button className="btn s" type="button" onClick={() => (onCancel ? onCancel() : setSkipped(true))}>
           Cancel
         </button>
       </div>

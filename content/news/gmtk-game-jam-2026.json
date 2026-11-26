@@ -1,0 +1,252 @@
+{
+ "hero": "/images/games/the-last-lantern/the-last-lantern-cover.webp",
+ "heroSize": [
+  960,
+  540
+ ],
+ "published": "2026-08-10",
+ "text": {
+  "en": {
+   "title": "GMTK Game Jam 2026: The Last Lantern",
+   "subtitle": "August 2026",
+   "description": "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%. Here is how the team made it in 96 hours.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Our second GMTK",
+     "paragraphs": [
+      "GMTK Game Jam is an annual game-making marathon hosted by Game Maker's Toolkit. Thousands of people try to build a game around one theme in about four days. The 2026 jam ran from July 22 to July 26, and the theme was Count Down.",
+      "It was our second time. In 2025 we entered for the first time with One More Day and learned a lot from it. In 2026 we came back with more experience and more ambition."
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "Dates",
+       "value": "Jul 22-26, 2026"
+      },
+      {
+       "label": "Theme",
+       "value": "Count Down"
+      },
+      {
+       "label": "Our GMTKs",
+       "value": "2nd",
+       "sub": "First was 2025"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "From a theme to a lantern",
+     "paragraphs": [
+      "The Last Lantern is a 2D side-scrolling horror exploration game. While looking through your late grandmother's photo album, you find out she hid a treasure somewhere inside her abandoned mansion. You go in with an old lantern, but it only lasts 20 seconds. When the light fades, the mansion becomes far more dangerous.",
+      "That is how the theme shows up: the countdown is the lantern. You search rooms, find keys to unlock new areas and chests, collect map pieces that reveal the treasure, and keep the lantern alive with candles and wax. The trail ends at a big chest in the basement that holds the gem. The mansion is haunted, and if the darkness closes in, the ghosts take your soul. Every decision is a trade between exploring further and staying safe."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/gmtk-game-jam-2026/results-poster.webp",
+      "width": 720,
+      "height": 719,
+      "alt": "Orpita results graphic for GMTK Game Jam 2026 with category ranks for The Last Lantern",
+      "caption": "Our own results graphic. The exact overall result is #569 out of 10,000+ entries."
+     }
+    },
+    {
+     "type": "text",
+     "heading": "The hard parts",
+     "paragraphs": [
+      "We did not go into this jam well prepared. The design team went through difficulties outside our control, and for a while it nearly made us withdraw. With the design side not moving, there were no clear agreements at the start.",
+      "When the team finally settled on an idea, it disagreed on the perspective: top-down or side-scroller. The developers worked the entire first day assuming top-down. On day two they discovered that design meant a side-scroller. In a 96-hour jam that is a late surprise, but the team adapted and finished the game. There were bugs along the way too. At one point a version was uploaded to itch.io without the lighting at all, which is a problem when the light is the core of the game. It was fixed, and now it is a moment we laugh about.",
+      "We took two lessons from it. Game design has to be organized early, and every critical role needs a Plan B in case someone becomes unavailable."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2025 and 2026",
+     "paragraphs": [
+      "One More Day was our first GMTK. We finished a game in 96 hours and learned how a jam really runs. The Last Lantern was our second, and the difference shows in the 2026 result: #569 out of 10,000+ entries, around the top 5.5% of one of the biggest game jams in the world. The team was also much more present around the jam, with livestreams and more conversations with other participants on the GMTK Discord server.",
+      "These are our category ranks from our own results graphics. The jam is a little bigger each year, so the ranks are not perfectly comparable, but every category moved up:"
+     ],
+     "list": [
+      "Narrative: #1694 in 2025, #312 in 2026",
+      "Artwork: #2704 in 2025, #832 in 2026",
+      "Audio: #3488 in 2025, #656 in 2026",
+      "Creativity: #6307 in 2025, #2304 in 2026",
+      "Enjoyment: #6784 in 2025, #2259 in 2026"
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The results",
+     "paragraphs": [
+      "The Last Lantern placed #569 out of more than 10,000 entries worldwide (10,382 were rated), which is around the top 5.5% of one of the biggest game jams in the world. It was in the top 3% for Narrative, the top 6% for Audio and the top 8% for Artwork, with an overall score of 3.78 out of 5.",
+      "More than 200 people played the game during the jam, which placed us in the top 1% for the number of ratings received."
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "of 10,000+ entries",
+       "value": "#569"
+      },
+      {
+       "label": "Narrative",
+       "value": "Top 3%"
+      },
+      {
+       "label": "Audio",
+       "value": "Top 6%"
+      },
+      {
+       "label": "Artwork",
+       "value": "Top 8%"
+      },
+      {
+       "label": "overall score",
+       "value": "3.78/5"
+      },
+      {
+       "label": "players during the jam",
+       "value": "200+"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "heading": "After the jam",
+     "paragraphs": [
+      "The Last Lantern became one of the games the community is proudest of. Its itch.io page shows a livestream of it, and people played it in the browser on itch.io. We ran several livestreams during the jam, we were more active with the community on the GMTK Discord server, and some well-known members of the GMTK community made videos about it.",
+      "Fourteen members are credited on the game page, plus our CEO. Thank you to everyone who worked on it, played it, rated it or shared it."
+     ]
+    },
+    {
+     "type": "cta",
+     "label": "Play The Last Lantern on itch.io",
+     "href": "https://orpita-community.itch.io/the-last-lantern",
+     "external": true,
+     "source": {
+      "label": "Orpita Community on LinkedIn, Aug 10 2026",
+      "href": "https://www.linkedin.com/posts/orpita-community_weleadthevision-weowntheorbit-gmtk2026-activity-7492607969986166784-MsjZ"
+     }
+    }
+   ]
+  },
+  "ar": {
+   "title": "GMTK Game Jam 2026: The Last Lantern",
+   "subtitle": "أغسطس 2026",
+   "description": "جاءت The Last Lantern في المركز 569 من أكثر من 10,000 مشاركة في GMTK Game Jam 2026، ضمن أعلى 5.5% تقريباً. هكذا صنعها الفريق في 96 ساعة.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "مشاركتنا الثانية في GMTK",
+     "paragraphs": [
+      "GMTK Game Jam ماراثون سنوي لصناعة الألعاب تستضيفه Game Maker's Toolkit. يحاول فيه الآلاف بناء لعبة حول موضوع واحد في نحو أربعة أيام. أقيم جيم 2026 من 22 إلى 26 يوليو، وكان الموضوع Count Down أي العد التنازلي.",
+      "كانت هذه المرة الثانية لنا. في 2025 شاركنا لأول مرة بلعبة One More Day وتعلمنا منها الكثير. وفي 2026 عدنا بخبرة أكبر وطموح أكبر."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "من موضوع إلى فانوس",
+     "paragraphs": [
+      "The Last Lantern لعبة استكشاف رعب جانبية ثنائية الأبعاد. وأنت تتصفح ألبوم صور جدتك الراحلة، تكتشف أنها أخفت كنزاً في مكان ما داخل قصرها المهجور. تدخل بفانوس قديم، لكنه يدوم 20 ثانية فقط. وعندما يخبو الضوء يصبح القصر أخطر بكثير.",
+      "هكذا ظهر الموضوع: العد التنازلي هو الفانوس. تبحث في الغرف وتجد مفاتيح لفتح مناطق جديدة وصناديق، وتجمع قطع الخريطة التي تكشف الكنز، وتبقي الفانوس حياً بالشموع والشمع. ينتهي الأثر عند صندوق كبير في القبو يحوي الجوهرة. والقصر مسكون، وإن أطبق الظلام تأخذ الأشباح روحك. وكل قرار مقايضة بين الاستكشاف أكثر والبقاء آمناً."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/gmtk-game-jam-2026/results-poster.webp",
+      "width": 720,
+      "height": 719,
+      "alt": "رسم نتائج Orpita في GMTK Game Jam 2026 مع مراكز The Last Lantern في الفئات",
+      "caption": "رسم النتائج الذي صممناه. النتيجة العامة الدقيقة هي المركز 569 من أكثر من 10,000 مشاركة."
+     }
+    },
+    {
+     "type": "text",
+     "heading": "الأجزاء الصعبة",
+     "paragraphs": [
+      "لم ندخل هذا الجيم بتحضير جيد. مر فريق التصميم بصعوبات خارجة عن إرادتنا، وكاد ذلك أن يجعلنا ننسحب في وقت ما. ومع تعثر جانب التصميم لم تكن هناك اتفاقات واضحة في البداية.",
+      "وعندما استقر الفريق أخيراً على فكرة، اختلف حول المنظور: من الأعلى أم جانبي. عمل المبرمجون اليوم الأول كله على أساس المنظور العلوي. وفي اليوم الثاني اكتشفوا أن التصميم كان يقصد لعبة جانبية. في جيم مدته 96 ساعة هذه مفاجأة متأخرة، لكن الفريق تكيّف وأنهى اللعبة. وكانت هناك أخطاء في الطريق أيضاً. في وقت ما رُفعت نسخة على itch.io بدون الإضاءة إطلاقاً، وهذه مشكلة عندما يكون الضوء قلب اللعبة. جرى إصلاحها، وهي الآن لحظة نضحك عليها.",
+      "خرجنا بدرسين. يجب تنظيم تصميم اللعبة مبكراً، ولكل دور حرج خطة بديلة إذا أصبح صاحبه غير متاح."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2025 و2026",
+     "paragraphs": [
+      "كانت One More Day أول مشاركة لنا في GMTK. أنهينا لعبة في 96 ساعة وتعلمنا كيف يعمل الجيم فعلاً. وكانت The Last Lantern مشاركتنا الثانية، والفرق يظهر في نتيجة 2026: المركز 569 من أكثر من 10,000 مشاركة، ضمن أعلى 5.5% تقريباً في واحد من أكبر الجيمز في العالم. وكان الفريق أيضاً أكثر حضوراً حول الجيم، مع بثوث مباشرة وحوارات أكثر مع المشاركين الآخرين على سيرفر GMTK على Discord.",
+      "هذه مراكزنا في كل فئة من رسوماتنا الخاصة بالنتائج. الجيم يكبر قليلاً كل سنة فالمراكز ليست قابلة للمقارنة تماماً، لكن كل فئة تقدمت:"
+     ],
+     "list": [
+      "السرد: المركز 1694 في 2025 والمركز 312 في 2026",
+      "الرسومات: المركز 2704 في 2025 والمركز 832 في 2026",
+      "الصوت: المركز 3488 في 2025 والمركز 656 في 2026",
+      "الإبداع: المركز 6307 في 2025 والمركز 2304 في 2026",
+      "الاستمتاع: المركز 6784 في 2025 والمركز 2259 في 2026"
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "النتائج",
+     "paragraphs": [
+      "جاءت The Last Lantern في المركز 569 من أكثر من 10,000 مشاركة حول العالم، أي ضمن أعلى 5.5% تقريباً في واحد من أكبر الجيمز في العالم. وكانت ضمن أعلى 3% في السرد، وأعلى 6% في الصوت، وأعلى 8% في الرسومات، بتقييم عام 3.78 من 5.",
+      "لعب اللعبة أكثر من 200 شخص أثناء الجيم، ما وضعنا ضمن أعلى 1% في عدد التقييمات المستلمة."
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "من أكثر من 10,000 مشاركة",
+       "value": "#569"
+      },
+      {
+       "label": "السرد",
+       "value": "أعلى 3%"
+      },
+      {
+       "label": "الصوت",
+       "value": "أعلى 6%"
+      },
+      {
+       "label": "الرسومات",
+       "value": "أعلى 8%"
+      },
+      {
+       "label": "التقييم العام",
+       "value": "3.78/5"
+      },
+      {
+       "label": "لاعب أثناء الجيم",
+       "value": "200+"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "heading": "بعد الجيم",
+     "paragraphs": [
+      "أصبحت The Last Lantern من أكثر الألعاب التي يفخر بها المجتمع. تظهر على صفحتها في itch.io إشارة إلى بث مباشر لها، ولعبها الناس في المتصفح على itch.io. وأقمنا عدة بثوث مباشرة أثناء الجيم، وكنا أكثر نشاطاً مع المجتمع على سيرفر GMTK على Discord، وصنع بعض الأسماء المعروفة في مجتمع GMTK فيديوهات عنها.",
+      "يذكر على صفحة اللعبة أربعة عشر عضواً، إضافة إلى المدير التنفيذي للمجتمع. شكراً لكل من عمل عليها ولعبها وقيّمها وشاركها."
+     ]
+    },
+    {
+     "type": "cta",
+     "label": "العب The Last Lantern على itch.io",
+     "href": "https://orpita-community.itch.io/the-last-lantern",
+     "external": true,
+     "source": {
+      "label": "Orpita Community على LinkedIn، 10 أغسطس 2026",
+      "href": "https://www.linkedin.com/posts/orpita-community_weleadthevision-weowntheorbit-gmtk2026-activity-7492607969986166784-MsjZ"
+     }
+    }
+   ]
+  }
+ }
+}

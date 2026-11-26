@@ -1,0 +1,374 @@
+{
+ "hero": "/images/news/orpita-joined-gmtk2025/orpita-joined-gmtk2025.webp",
+ "published": "2025-08",
+ "text": {
+  "en": {
+   "title": "Orpita joined GMTK 2025",
+   "subtitle": "August 2025",
+   "description": "Orpita joins GMTK Game Jam 2025! Follow our 96-hour challenge to create a complete game. Read about our first major game jam experience.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "How It Started",
+     "paragraphs": [
+      "We weren't ready. Like, really weren't ready.",
+      "Half our team was still in training when GMTK 2025 was announced. But we looked at each other and thought, \"Let's just try it.\" That's how One More Day happened."
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "Time",
+       "value": "96 hours"
+      },
+      {
+       "label": "Competing against",
+       "value": "9,600+ games"
+      },
+      {
+       "label": "Team spread across",
+       "value": "3 continents"
+      },
+      {
+       "label": "Our first",
+       "value": "Game jam"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "The Team",
+     "paragraphs": [
+      "Our core team was all based in Egypt—designers, developers, and artists who'd been working together at Orpita. Then GMTK's volunteer platform connected us with people we'd never met: Kino (Vietnam) and Chase (USA) joined as artists, while Amr Elkhelawy (Egypt), Josif Ali, and Alex (Greece) helped with music and sound effects.",
+      "Suddenly we had a team spread across three continents, with some people 12 hours apart. Discord meetings became our routine, with someone always having to stay up way too late."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/meeting.webp",
+      "width": 1920,
+      "height": 890,
+      "alt": "Orpita Strategic Planning"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "The Theme: Loop",
+     "paragraphs": [
+      "When they announced \"Loop\" as the theme, our design team spent hours throwing ideas around. A lot of disagreement, a lot of \"this won't work,\" and honestly, some frustration. Eventually we landed on the story of Dr. Zain, a young doctor trying to save someone he cares about, trapped in a loop where he keeps failing and has to try again.",
+      "It wasn't the most groundbreaking take on the theme, but it felt right for what we could actually build in four days."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "96 Hours of Work",
+     "paragraphs": [
+      "Everyone just... worked. Esraa led the art team, creating pixel art for the hospital scenes. Mark, Mahmoud, Fares, and Sherifa handled development while dealing with the usual bugs and broken code at 3 AM. The design team—Youssef, Nourhan, Mariam, Amira, and Fatima—kept refining the story and gameplay.",
+      "The volunteers jumped in like they'd been with us from day one. There were moments when assets needed last-minute changes, or code wasn't cooperating, but we figured it out."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/gake-assets.webp",
+      "width": 1920,
+      "height": 724,
+      "alt": "Game Development Phase"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "The Result",
+     "paragraphs": [
+      "We submitted the game and honestly didn't know what to expect. This was our first jam, and we were competing against over 9,600 games from around the world.",
+      "When results came out, we were shocked. We ranked really high in Artwork and Narrative. Someone even commented that our pixel art was so nice they forgot about the emergency and just wandered around outside the hospital."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "What We Learned",
+     "paragraphs": [
+      "Mostly that you don't need to be ready to start. You figure things out as you go. Working with people across different time zones and backgrounds taught us a lot about collaboration and trust."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/gmtk2025-result.webp",
+      "width": 1163,
+      "height": 895,
+      "alt": "Final Submission Result"
+     }
+    },
+    {
+     "type": "callout",
+     "heading": "Looking to 2026",
+     "paragraphs": [
+      "We're already thinking about GMTK 2026. Now that we know what a game jam actually feels like, we want to see what we can do when we're actually prepared."
+     ]
+    },
+    {
+     "type": "team",
+     "heading": "The Creative Minds Behind the Project",
+     "groups": [
+      {
+       "title": "Game Design",
+       "people": [
+        {
+         "name": "Youssef Soliman"
+        },
+        {
+         "name": "Nourhan Amr"
+        },
+        {
+         "name": "Mariam Motaz"
+        },
+        {
+         "name": "Amira Emad"
+        },
+        {
+         "name": "Fatima Nadder"
+        }
+       ]
+      },
+      {
+       "title": "Development",
+       "people": [
+        {
+         "name": "Mark Asaad"
+        },
+        {
+         "name": "Mahmoud"
+        },
+        {
+         "name": "Fares Khaled"
+        },
+        {
+         "name": "Sherifa Sayed"
+        },
+        {
+         "name": "Youssef Amr"
+        }
+       ]
+      },
+      {
+       "title": "Art",
+       "people": [
+        {
+         "name": "Esraa"
+        },
+        {
+         "name": "Chase (Gobstopper)",
+         "role": "volunteer"
+        },
+        {
+         "name": "Kino",
+         "role": "volunteer"
+        }
+       ]
+      },
+      {
+       "title": "Audio",
+       "people": [
+        {
+         "name": "Amr Elkhelawy",
+         "role": "volunteer"
+        },
+        {
+         "name": "Josif Ali (Jomoa)",
+         "role": "volunteer"
+        },
+        {
+         "name": "Alex",
+         "role": "volunteer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Experience the Loop",
+     "text": "Curious to see what we built in 96 hours? Take the role of Dr. Zain and try to break the cycle.",
+     "label": "Play on Itch.io",
+     "href": "https://orpita-community.itch.io/one-more-day",
+     "external": true
+    }
+   ]
+  },
+  "ar": {
+   "title": "Orpita في تحدي GMTK 2025",
+   "subtitle": "أغسطس 2025",
+   "description": "انضم مجتمع Orpita إلى تحدي GMTK Game Jam 2025! تابع رحلتنا التي استمرت 96 ساعة لتطوير لعبة كاملة، واقرأ عن تجربتنا الأولى في هذا الحدث العالمي.",
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "كيف كانت البداية؟",
+     "paragraphs": [
+      "بصراحة؟ لم نكن مستعدين. إطلاقاً.",
+      "نصف الفريق كان لا يزال في مرحلة التدريب عند الإعلان عن GMTK 2025. لكننا نظرنا لبعضنا وقلنا: \"فلنجرب، لم لا؟\". وهكذا ولدت لعبة One More Day."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "عن الفريق",
+     "paragraphs": [
+      "فريقنا الأساسي كله من مصر؛ مصممون، ومطورون، وفنانون جمعهم العمل في Orpita. ثم ربطتنا منصة متطوعي GMTK بأشخاص رائعين لم نلتقِ بهم من قبل: Kino (فيتنام) و Chase (الولايات المتحدة) انضما كفنانين، بينما ساعدنا عمرو الخلاوي (مصر)، جوزيف علي، و Alex (اليونان) في الموسيقى والمؤثرات الصوتية.",
+      "فجأة، أصبح لدينا فريق موزع على ثلاث قارات، بفارق توقيت يصل إلى 12 ساعة. أصبحت اجتماعات Discord روتيننا اليومي، وكان لا بد لشخص ما أن يسهر لوقت متأخر جداً دائماً."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/meeting.webp",
+      "width": 1920,
+      "height": 890,
+      "alt": "تخطيط استراتيجي في Orpita"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "السمة الرئيسية (Theme): Loop",
+     "paragraphs": [
+      "عندما أعلنوا أن \"Loop\" هي السمة الرئيسية للحدث، قضى فريق التصميم ساعات في طرح الأفكار. اختلافات في الرأي، الكثير من \"هذا لن ينجح\"، وبصدق، بعض الإحباط. في النهاية استقرينا على قصة د. زين، طبيب شاب يحاول إنقاذ شخص عزيز عليه، عالقاً في حلقة زمنية (Loop) يفشل فيها ويعيد المحاولة مراراً.",
+      "لم تكن الفكرة الأكثر ثورية، لكنها كانت الأنسب لما يمكننا بناؤه فعلياً في أربعة أيام."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "96 ساعة من العمل",
+     "paragraphs": [
+      "الكل انهمك في العمل... وفقط. إسراء قادت الفريق الفني ورسمت الـ Pixel Art لمشاهد المستشفى. مارك، محمود، فارس، وشريفة تولوا البرمجة (Development) ومصارعة الـ Bugs والأكواد المكسورة في الثالثة فجراً. فريق التصميم—يوسف، نورهان، مريم، أميرة، وفاطمة—واصلوا تحسين القصة وأسلوب اللعب (Gameplay).",
+      "أما المتطوعون فقد اندمجوا وكأنهم معنا منذ اليوم الأول. واجهنا لحظات احتجنا فيها لتعديل الـ Assets في اللحظة الأخيرة، أو حين عاندنا الكود، لكننا تجاوزنا الأمر."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/gake-assets.webp",
+      "width": 1920,
+      "height": 724,
+      "alt": "مرحلة تطوير اللعبة"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "النتيجة",
+     "paragraphs": [
+      "سلمنا اللعبة ولم نكن نعرف حقاً ماذا نتوقع. كان هذا أول Game Jam لنا، وكنا ننافس أكثر من 9,600 لعبة من حول العالم.",
+      "عندما ظهرت النتائج، ذُهلنا. حققنا تصنيفاً عالياً جداً في العمل الفني (Artwork) والقصة (Narrative). حتى أن أحدهم علق بأن الـ Pixel Art كان جميلاً لدرجة أنه نسي حالة الطوارئ في اللعبة وأخذ يتجول خارج المستشفى."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "ماذا تعلمنا؟",
+     "paragraphs": [
+      "أهم ما تعلمناه هو أنك لا تحتاج أن تكون مستعداً لتبدأ. الحلول تظهر أثناء الطريق. العمل مع أشخاص من مناطق زمنية وخلفيات مختلفة علمنا الكثير عن التعاون والثقة."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/orpita-joined-gmtk2025/gmtk2025-result.webp",
+      "width": 1163,
+      "height": 895,
+      "alt": "نتيجة المشاركة النهائية"
+     }
+    },
+    {
+     "type": "callout",
+     "heading": "نظرة نحو 2026",
+     "paragraphs": [
+      "نحن نفكر بالفعل في GMTK 2026. الآن وقد عرفنا شعور الـ Game Jam الحقيقي، نتحرق شوقاً لنرى ما يمكننا فعله ونحن مستعدون حقاً."
+     ]
+    },
+    {
+     "type": "team",
+     "heading": "العقول المبدعة خلف المشروع",
+     "groups": [
+      {
+       "title": "تصميم اللعبة (Game Design)",
+       "people": [
+        {
+         "name": "يوسف سليمان"
+        },
+        {
+         "name": "نورهان عمرو"
+        },
+        {
+         "name": "مريم معتز"
+        },
+        {
+         "name": "أميرة عماد"
+        },
+        {
+         "name": "فاطمة نادر"
+        }
+       ]
+      },
+      {
+       "title": "البرمجة والتطوير",
+       "people": [
+        {
+         "name": "مارك أسعد"
+        },
+        {
+         "name": "محمود"
+        },
+        {
+         "name": "فارس خالد"
+        },
+        {
+         "name": "شريفة سيد"
+        }
+       ]
+      },
+      {
+       "title": "الفن (Art)",
+       "people": [
+        {
+         "name": "إسراء"
+        },
+        {
+         "name": "Chase (Gobstopper)",
+         "role": "متطوع"
+        },
+        {
+         "name": "Kino",
+         "role": "متطوع"
+        }
+       ]
+      },
+      {
+       "title": "الصوتيات",
+       "people": [
+        {
+         "name": "عمرو الخلاوي",
+         "role": "متطوع"
+        },
+        {
+         "name": "Josif Ali (Jomoa)",
+         "role": "متطوع"
+        },
+        {
+         "name": "Alex",
+         "role": "متطوع"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "عش تجربة الـ Loop",
+     "text": "هل تشعر بالفضول لرؤية ما بنيناه في 96 ساعة؟ تقمص دور د. زين وحاول كسر الحلقة.",
+     "label": "العبها على Itch.io",
+     "href": "https://orpita-community.itch.io/one-more-day",
+     "external": true
+    }
+   ]
+  }
+ }
+}

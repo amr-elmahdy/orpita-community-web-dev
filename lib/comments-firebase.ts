@@ -2,6 +2,9 @@ import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, increment, l
 import { app, signedIn } from "./firebase-app";
 import type { CommentsApi, GameComment } from "./comments";
 
+/** A comments key is a game slug, or "article:<slug>" for an article. They live in separate top-level collections so they never mix. */
+const root = (key: string): [string, string] => (key.startsWith("article:") ? ["articles", key.slice(8)] : ["games", key]);
+
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
 
 function toComment(id: string, d: Record<string, unknown>): GameComment {
@@ -25,7 +28,7 @@ function toComment(id: string, d: Record<string, unknown>): GameComment {
 export const commentsApi: CommentsApi = {
   async load(slug, top, random) {
     const db = getFirestore(app());
-    const col = collection(db, "games", slug, "comments");
+    const col = collection(db, ...root(slug), "comments");
     // Top by reach = likes + dislikes (the kind does not matter). Firestore cannot sort by a sum, so take the most
     // liked and the most disliked and rank the union by the sum.
     const [byLikes, byDislikes] = await Promise.all([
@@ -67,24 +70,28 @@ export const commentsApi: CommentsApi = {
 
   async hasCommented(slug) {
     const user = await signedIn();
-    return (await getDoc(doc(getFirestore(app()), "games", slug, "comments", user.uid))).exists();
+    return (await getDoc(doc(getFirestore(app()), ...root(slug), "comments", user.uid))).exists();
   },
 
   async post(slug, c) {
     const user = await signedIn();
     const db = getFirestore(app());
-    const vote = await getDoc(doc(db, "games", slug, "votes", user.uid));
-    if (!vote.exists()) throw new Error("rate-first");
-    const v = vote.data();
-    const total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
+    const isArticle = slug.startsWith("article:");
+    let total = 0;
+    if (!isArticle) {
+      const vote = await getDoc(doc(db, "games", slug, "votes", user.uid));
+      if (!vote.exists()) throw new Error("rate-first");
+      const v = vote.data();
+      total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
+    }
     const batch = writeBatch(db);
-    batch.set(doc(db, "games", slug, "comments", user.uid), {
+    batch.set(doc(db, ...root(slug), "comments", user.uid), {
       uid: user.uid,
       name: c.name,
       text: c.text,
       avatar: c.avatar,
       source: "web",
-      total,
+      ...(isArticle ? {} : { total }),
       likes: 0,
       dislikes: 0,
       r: Math.random(),
@@ -95,7 +102,7 @@ export const commentsApi: CommentsApi = {
 
   async myVote(slug, id) {
     const user = await signedIn();
-    const d = await getDoc(doc(getFirestore(app()), "games", slug, "comments", id, "votes", user.uid));
+    const d = await getDoc(doc(getFirestore(app()), ...root(slug), "comments", id, "votes", user.uid));
     return d.exists() && (d.data().v === 1 || d.data().v === -1) ? d.data().v : 0;
   },
 
@@ -104,13 +111,13 @@ export const commentsApi: CommentsApi = {
     const user = await signedIn();
     const db = getFirestore(app());
     const batch = writeBatch(db);
-    const vref = doc(db, "games", slug, "comments", id, "votes", user.uid);
+    const vref = doc(db, ...root(slug), "comments", id, "votes", user.uid);
     if (prev === 0) batch.set(vref, { v: next, createdAt: serverTimestamp() });
     else if (next === 0) batch.delete(vref);
     else batch.update(vref, { v: next });
     const dl = (next === 1 ? 1 : 0) - (prev === 1 ? 1 : 0);
     const dd = (next === -1 ? 1 : 0) - (prev === -1 ? 1 : 0);
-    batch.update(doc(db, "games", slug, "comments", id), {
+    batch.update(doc(db, ...root(slug), "comments", id), {
       ...(dl ? { likes: increment(dl) } : {}),
       ...(dd ? { dislikes: increment(dd) } : {}),
     });

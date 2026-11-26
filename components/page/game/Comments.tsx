@@ -107,7 +107,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
 }
 
 /** Side-scrolling comments: the 3 most liked plus 2 random. Auto-advances until hovered or focused; never on touch devices. */
-export default function Comments({ slug }: { slug: string }) {
+export default function Comments({ slug, empty = "No comments yet. Rate the game and be the first to leave one." }: { slug: string; empty?: string }) {
   const [items, setItems] = useState<GameComment[] | null>(null);
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
@@ -160,7 +160,7 @@ export default function Comments({ slug }: { slug: string }) {
         )}
       </div>
       {items && items.length === 0 && (
-        <p className="gp-comments-empty glass">No comments yet. Rate the game and be the first to leave one.</p>
+        <p className="gp-comments-empty glass">{empty}</p>
       )}
       {items && items.length > 0 && (
         <ul

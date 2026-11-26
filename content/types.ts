@@ -2,10 +2,16 @@ import type { Locale } from "@/i18n/config";
 
 /** Building blocks shared by game pages and article pages. Add a block type here, then render it in components/page/Blocks.tsx. */
 export type Block =
-  | { type: "text"; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
+  | { type: "text"; kicker?: string; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
   | { type: "cards"; heading: string; items: { title: string; text: string }[] }
   | { type: "gallery"; heading: string; images: Img[] }
   | { type: "figures"; images: Img[] }
+  | { type: "people"; people: { name: string; initials: string; role: string }[] }
+  | { type: "callout"; heading: string; paragraphs: string[] }
+  | { type: "image"; image: Img }
+  | { type: "photos"; images: Img[]; credit?: string; video?: { id: string; title: string; thumb: string } }
+  | { type: "cta"; heading?: string; text?: string; label: string; href: string; external?: boolean; source?: Link }
+  | { type: "facts"; facts: { label: string; value: string; sub?: string }[] }
   | { type: "keys"; heading: string; items: { key: string; action: string }[] }
   | { type: "stats"; heading: string; items: { value: string; label: string }[]; note?: string }
   | { type: "quotes"; heading: string; items: { text: string; who: string }[]; note?: string }
@@ -113,7 +119,8 @@ export interface ArticleText {
   subtitle: string;
   description: string;
   blocks: Block[];
-  cta: Link;
+  /** Old-format call to action; new articles use a "cta" block instead. */
+  cta?: Link;
   source?: Link;
 }
 

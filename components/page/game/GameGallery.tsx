@@ -23,7 +23,7 @@ type Item = { kind: "video"; video: GalleryVideo } | { kind: "image"; image: Img
  * No text over the images. The video loads from youtube-nocookie.com only after the visitor presses play,
  * and auto-advance stops while it plays.
  */
-export default function GameGallery({ video, images, m }: { video?: GalleryVideo; images: Img[]; m: Messages }) {
+export default function GameGallery({ video, images, m, credit }: { video?: GalleryVideo; images: Img[]; m: Messages; credit?: string }) {
   const items: Item[] = [...(video ? [{ kind: "video" as const, video }] : []), ...images.map((image) => ({ kind: "image" as const, image }))];
   const n = items.length;
   const [cur, setCur] = useState(0);
@@ -195,6 +195,12 @@ export default function GameGallery({ video, images, m }: { video?: GalleryVideo
             ))}
           </div>
         </>
+      )}
+      {(credit || (items[cur].kind === "image" && items[cur].image.caption)) && (
+        <p className="gp-credit">
+          {items[cur].kind === "image" && items[cur].image.caption && <span>{items[cur].image.caption} </span>}
+          {credit}
+        </p>
       )}
     </section>
   );
