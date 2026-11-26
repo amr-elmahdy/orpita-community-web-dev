@@ -1,11 +1,13 @@
-// Imports the public itch.io comments for The Last Lantern into Firestore.
+// Imports the public itch.io comments for one game (--game=<slug>, default the-last-lantern) into Firestore.
 //   node scripts/import-itch-comments.mjs           dry run: prints what would be written, writes nothing
 //   node scripts/import-itch-comments.mjs --write   writes (needs admin credentials, e.g. GOOGLE_APPLICATION_CREDENTIALS)
 // Safe to re-run: each comment has a fixed id (itch-<post id>) and is created only if it does not exist yet.
 import fs from "node:fs";
 const write = process.argv.includes("--write");
-const SLUG = "the-last-lantern";
-const rows = JSON.parse(fs.readFileSync(new URL("../data/itch-comments.json", import.meta.url), "utf8"));
+const arg = process.argv.find((a) => a.startsWith("--game="));
+const SLUG = arg ? arg.slice(7) : "the-last-lantern";
+const file = SLUG === "the-last-lantern" ? "itch-comments.json" : `itch-comments-${SLUG}.json`;
+const rows = JSON.parse(fs.readFileSync(new URL(`../data/${file}`, import.meta.url), "utf8"));
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 const docs = rows.map((c) => ({
   id: "itch-" + c.id.replace(/^post-/, ""),

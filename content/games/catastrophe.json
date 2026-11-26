@@ -1,0 +1,182 @@
+{
+  "en": {
+    "jam": "Brackeys Game Jam 2026.2",
+    "tagline": "You trusted the wrong cat once. Now you can't even trust yourself.",
+    "badges": [
+      "Card game"
+    ],
+    "description": "Catastrophe is a cursed casino card game made for Brackeys Game Jam 2026.2. Keep your total at or below 21, survive the curses and outwit the Grim Reaper before your nine lives run out.",
+    "summary": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "The game",
+        "paragraphs": [
+          "It all started when you trusted the wrong cat. The casino promised miracles, fortune, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
+          "Now you are trapped in a cursed game where the rules keep changing, your senses betray you, and even your own body may turn against you. To survive, you play the cards, protect your nine lives, and figure out what and who you can actually trust."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "How you play",
+        "items": [
+          {
+            "title": "Card system",
+            "text": "Keep the running total at or below 21 while racing to empty your hand."
+          },
+          {
+            "title": "Special cards",
+            "text": "RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they might not work in your favor."
+          },
+          {
+            "title": "Heart system",
+            "text": "Your nine hearts are your nine lives. Lose them all and the Reaper claims your soul."
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "The three curses",
+        "items": [
+          {
+            "title": "Eyes",
+            "text": "Your vision becomes distorted. Numbers flicker, shift, and refuse to stay where they belong."
+          },
+          {
+            "title": "Paw",
+            "text": "Your own paw rebels against you. Fight through quick-time struggles and strange cursor mazes to regain control."
+          },
+          {
+            "title": "Mouth",
+            "text": "Whispers fill your head. Some tell the truth. Some tell lies. The real challenge is knowing which is which."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "The milk gamble",
+        "paragraphs": [
+          "When a curse begins, a glass of milk is offered.",
+          "Drink it, and it might save you, or it might betray you. Ignore it, and you will never know if salvation was sitting right in front of you."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Built around \"Everybody Lies\"",
+        "paragraphs": [
+          "Brackeys Game Jam runs twice a year. Entries are rated by other participants in six categories: Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio. The 2026.2 edition ran from August 23 to August 30 with the theme Everybody Lies.",
+          "Catastrophe turns that theme into the way you play. The numbers on the table can lie, the whispers can lie, and even the cat and the milk are not what they seem. The game page puts it simply: trust no one."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "How it came together",
+        "paragraphs": [
+          "We went into this jam a little tired. GMTK had ended only weeks earlier, the pressure was still fresh, and not everyone on the team was ready to join another jam. The design team was strong this time, though, and came up with many ideas.",
+          "Brackeys themes are known to be hard, and Everybody Lies was no exception. Some early ideas were far out, like a player who cannot trust their own team members. That one was too absurd to become the game, but it was the seed for what Catastrophe became: a game where you cannot trust your own eyes. The card mechanic of keeping a score under a limit of 21 came from there, and the casino setting grew out of the same brainstorming.",
+          "The art team did excellent work. The character and the look of the game are a big part of why Catastrophe ranked so high in Visuals."
+        ]
+      }
+    ],
+    "alts": [
+      "Catastrophe title screen with a neon cat logo and Start, Credits and Quit buttons",
+      "The milk gamble: the cat dealer asks if you would like a glass of milk",
+      "A curse mini game where the player must repeat a sequence of arrow keys",
+      "The Reaper's turn at the casino table"
+    ],
+    "info": {
+      "published": "August 30, 2026",
+      "developers": "Orpita Team"
+    }
+  },
+  "ar": {
+    "jam": "Brackeys Game Jam 2026.2",
+    "tagline": "You trusted the wrong cat once. Now you can't even trust yourself.",
+    "badges": [
+      "Card game"
+    ],
+    "description": "Catastrophe is a cursed casino card game made for Brackeys Game Jam 2026.2. Keep your total at or below 21, survive the curses and outwit the Grim Reaper before your nine lives run out.",
+    "summary": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "The game",
+        "paragraphs": [
+          "It all started when you trusted the wrong cat. The casino promised miracles, fortune, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
+          "Now you are trapped in a cursed game where the rules keep changing, your senses betray you, and even your own body may turn against you. To survive, you play the cards, protect your nine lives, and figure out what and who you can actually trust."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "How you play",
+        "items": [
+          {
+            "title": "Card system",
+            "text": "Keep the running total at or below 21 while racing to empty your hand."
+          },
+          {
+            "title": "Special cards",
+            "text": "RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they might not work in your favor."
+          },
+          {
+            "title": "Heart system",
+            "text": "Your nine hearts are your nine lives. Lose them all and the Reaper claims your soul."
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "The three curses",
+        "items": [
+          {
+            "title": "Eyes",
+            "text": "Your vision becomes distorted. Numbers flicker, shift, and refuse to stay where they belong."
+          },
+          {
+            "title": "Paw",
+            "text": "Your own paw rebels against you. Fight through quick-time struggles and strange cursor mazes to regain control."
+          },
+          {
+            "title": "Mouth",
+            "text": "Whispers fill your head. Some tell the truth. Some tell lies. The real challenge is knowing which is which."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "The milk gamble",
+        "paragraphs": [
+          "When a curse begins, a glass of milk is offered.",
+          "Drink it, and it might save you, or it might betray you. Ignore it, and you will never know if salvation was sitting right in front of you."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Built around \"Everybody Lies\"",
+        "paragraphs": [
+          "Brackeys Game Jam runs twice a year. Entries are rated by other participants in six categories: Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio. The 2026.2 edition ran from August 23 to August 30 with the theme Everybody Lies.",
+          "Catastrophe turns that theme into the way you play. The numbers on the table can lie, the whispers can lie, and even the cat and the milk are not what they seem. The game page puts it simply: trust no one."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "How it came together",
+        "paragraphs": [
+          "We went into this jam a little tired. GMTK had ended only weeks earlier, the pressure was still fresh, and not everyone on the team was ready to join another jam. The design team was strong this time, though, and came up with many ideas.",
+          "Brackeys themes are known to be hard, and Everybody Lies was no exception. Some early ideas were far out, like a player who cannot trust their own team members. That one was too absurd to become the game, but it was the seed for what Catastrophe became: a game where you cannot trust your own eyes. The card mechanic of keeping a score under a limit of 21 came from there, and the casino setting grew out of the same brainstorming.",
+          "The art team did excellent work. The character and the look of the game are a big part of why Catastrophe ranked so high in Visuals."
+        ]
+      }
+    ],
+    "alts": [
+      "Catastrophe title screen with a neon cat logo and Start, Credits and Quit buttons",
+      "The milk gamble: the cat dealer asks if you would like a glass of milk",
+      "A curse mini game where the player must repeat a sequence of arrow keys",
+      "The Reaper's turn at the casino table"
+    ],
+    "info": {
+      "published": "August 30, 2026",
+      "developers": "Orpita Team"
+    }
+  }
+}

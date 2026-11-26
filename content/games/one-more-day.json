@@ -1,0 +1,126 @@
+{
+  "en": {
+    "jam": "GMTK Game Jam 2025",
+    "tagline": "One more patient. One more decision. One more day.",
+    "badges": [
+      "Visual novel",
+      "Narrative"
+    ],
+    "description": "One More Day is a narrative game made for GMTK Game Jam 2025 (theme: Loop). Play Dr. Zain, a young doctor whose ordinary hospital shift turns into a race against time.",
+    "summary": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "About the game",
+        "quote": "One more patient. One more decision. One more day.",
+        "paragraphs": [
+          "You step into the shoes of Dr. Zain, a young doctor whose ordinary hospital shift suddenly turns into a race against time. You explore the hospital, talk with its staff, and uncover a story where routine quickly gives way to urgency. Every decision carries weight and every moment feels precious.",
+          "It was created in under 96 hours for GMTK Game Jam 2025, where the theme was Loop, and it combines exploration, narrative and emotional storytelling in a compact experience."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "What is in it",
+        "items": [
+          {
+            "title": "Narrative first",
+            "text": "The game is driven by its story and the choices you make along the way."
+          },
+          {
+            "title": "A hospital to explore",
+            "text": "Walk the hospital and interact with the people in it."
+          },
+          {
+            "title": "Time-critical moments",
+            "text": "Scenes where the clock matters and there is no time to waste."
+          },
+          {
+            "title": "Original sound",
+            "text": "An original soundtrack and sound effects made for the jam."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Our first game jam",
+        "paragraphs": [
+          "One More Day was Orpita's first GMTK Game Jam entry. The team started without being fully ready, and the full story, from the theme to the volunteers who joined from other countries, is in the article about it."
+        ]
+      }
+    ],
+    "alts": [
+      "One More Day screenshot 1",
+      "One More Day screenshot 2",
+      "One More Day screenshot 3",
+      "One More Day screenshot 4",
+      "One More Day screenshot 5",
+      "One More Day screenshot 6"
+    ],
+    "info": {
+      "published": "August 2, 2025",
+      "developers": "Orpita Team"
+    }
+  },
+  "ar": {
+    "jam": "GMTK Game Jam 2025",
+    "tagline": "One more patient. One more decision. One more day.",
+    "badges": [
+      "Visual novel",
+      "Narrative"
+    ],
+    "description": "One More Day is a narrative game made for GMTK Game Jam 2025 (theme: Loop). Play Dr. Zain, a young doctor whose ordinary hospital shift turns into a race against time.",
+    "summary": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "About the game",
+        "quote": "One more patient. One more decision. One more day.",
+        "paragraphs": [
+          "You step into the shoes of Dr. Zain, a young doctor whose ordinary hospital shift suddenly turns into a race against time. You explore the hospital, talk with its staff, and uncover a story where routine quickly gives way to urgency. Every decision carries weight and every moment feels precious.",
+          "It was created in under 96 hours for GMTK Game Jam 2025, where the theme was Loop, and it combines exploration, narrative and emotional storytelling in a compact experience."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "What is in it",
+        "items": [
+          {
+            "title": "Narrative first",
+            "text": "The game is driven by its story and the choices you make along the way."
+          },
+          {
+            "title": "A hospital to explore",
+            "text": "Walk the hospital and interact with the people in it."
+          },
+          {
+            "title": "Time-critical moments",
+            "text": "Scenes where the clock matters and there is no time to waste."
+          },
+          {
+            "title": "Original sound",
+            "text": "An original soundtrack and sound effects made for the jam."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Our first game jam",
+        "paragraphs": [
+          "One More Day was Orpita's first GMTK Game Jam entry. The team started without being fully ready, and the full story, from the theme to the volunteers who joined from other countries, is in the article about it."
+        ]
+      }
+    ],
+    "alts": [
+      "One More Day screenshot 1",
+      "One More Day screenshot 2",
+      "One More Day screenshot 3",
+      "One More Day screenshot 4",
+      "One More Day screenshot 5",
+      "One More Day screenshot 6"
+    ],
+    "info": {
+      "published": "August 2, 2025",
+      "developers": "Orpita Team"
+    }
+  }
+}

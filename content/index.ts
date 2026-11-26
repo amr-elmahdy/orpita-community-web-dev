@@ -1,5 +1,6 @@
 import type { ArticleEntry, ArticleText, GameEntry, GameText } from "./types";
 import gameJson from "./games/the-last-lantern.json";
+import { moreGames } from "./more-games";
 import articleJson from "./news/fcai-gd-club-jam-3.json";
 
 type Pair<T> = Record<"en" | "ar", T>;
@@ -57,6 +58,7 @@ export const games: GameEntry[] = [
     ],
     text: gameJson as unknown as Pair<GameText>,
   },
+  ...moreGames,
 ];
 
 export const articles: ArticleEntry[] = [
