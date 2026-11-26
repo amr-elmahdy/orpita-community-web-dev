@@ -36,7 +36,10 @@ export interface CommentsApi {
   load(slug: string, top: number, random: number): Promise<GameComment[]>;
   hasCommented(slug: string): Promise<boolean>;
   post(slug: string, c: { name: string; text: string; avatar: number }): Promise<void>;
-  vote(slug: string, id: string, value: 1 | -1): Promise<void>;
+  /** The visitor's current vote on a comment: 1 like, -1 dislike, 0 none. */
+  myVote(slug: string, id: string): Promise<0 | 1 | -1>;
+  /** Change the visitor's vote from prev to next (0 removes it). Counters move by exactly that change. */
+  vote(slug: string, id: string, prev: 0 | 1 | -1, next: 0 | 1 | -1): Promise<void>;
 }
 
 let api: CommentsApi | null = null;
@@ -67,8 +70,15 @@ export async function postComment(slug: string, c: { name: string; text: string;
   await a.post(slug, c);
   if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("orpita:comment-posted"));
 }
-export async function voteComment(slug: string, id: string, value: 1 | -1): Promise<void> {
+export async function myCommentVote(slug: string, id: string): Promise<0 | 1 | -1> {
+  try {
+    return (await (await getApi())?.myVote(slug, id)) ?? 0;
+  } catch {
+    return 0;
+  }
+}
+export async function voteComment(slug: string, id: string, prev: 0 | 1 | -1, next: 0 | 1 | -1): Promise<void> {
   const a = await getApi();
   if (!a) throw new Error("not-configured");
-  await a.vote(slug, id, value);
+  await a.vote(slug, id, prev, next);
 }

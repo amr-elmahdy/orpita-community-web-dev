@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
 import { app, signedIn } from "./firebase-app";
 import type { CommentsApi, GameComment } from "./comments";
 
@@ -83,12 +83,27 @@ export const commentsApi: CommentsApi = {
     await batch.commit();
   },
 
-  async vote(slug, id, value) {
+  async myVote(slug, id) {
+    const user = await signedIn();
+    const d = await getDoc(doc(getFirestore(app()), "games", slug, "comments", id, "votes", user.uid));
+    return d.exists() && (d.data().v === 1 || d.data().v === -1) ? d.data().v : 0;
+  },
+
+  async vote(slug, id, prev, next) {
+    if (prev === next) return;
     const user = await signedIn();
     const db = getFirestore(app());
     const batch = writeBatch(db);
-    batch.set(doc(db, "games", slug, "comments", id, "votes", user.uid), { v: value, createdAt: serverTimestamp() });
-    batch.update(doc(db, "games", slug, "comments", id), value === 1 ? { likes: increment(1) } : { dislikes: increment(1) });
+    const vref = doc(db, "games", slug, "comments", id, "votes", user.uid);
+    if (prev === 0) batch.set(vref, { v: next, createdAt: serverTimestamp() });
+    else if (next === 0) batch.delete(vref);
+    else batch.update(vref, { v: next });
+    const dl = (next === 1 ? 1 : 0) - (prev === 1 ? 1 : 0);
+    const dd = (next === -1 ? 1 : 0) - (prev === -1 ? 1 : 0);
+    batch.update(doc(db, "games", slug, "comments", id), {
+      ...(dl ? { likes: increment(dl) } : {}),
+      ...(dd ? { dislikes: increment(dd) } : {}),
+    });
     await batch.commit();
   },
 };

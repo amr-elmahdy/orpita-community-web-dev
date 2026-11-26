@@ -1,10 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { commentsConfigured, loadComments, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
+import { commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
-
-const voted = (slug: string, id: string) => (typeof localStorage !== "undefined" ? localStorage.getItem(`orpita-cv:${slug}:${id}`) : null);
 
 function Thumb({ up }: { up: boolean }) {
   return (
@@ -15,25 +13,35 @@ function Thumb({ up }: { up: boolean }) {
 }
 
 function Card({ c, slug }: { c: GameComment; slug: string }) {
-  const [mine, setMine] = useState<string | null>(null);
+  const [mine, setMine] = useState<0 | 1 | -1>(0);
+  const [busy, setBusy] = useState(false);
   const [likes, setLikes] = useState(c.likes);
   const [dislikes, setDislikes] = useState(c.dislikes);
-  useEffect(() => setMine(voted(slug, c.id)), [slug, c.id]);
+  // The visitor's own vote is read from the database, so it survives a reload or cleared storage.
+  useEffect(() => {
+    let live = true;
+    myCommentVote(slug, c.id).then((v) => live && setMine(v));
+    return () => {
+      live = false;
+    };
+  }, [slug, c.id]);
+  // Tap the same button again to undo; tap the other one to switch.
   const vote = async (v: 1 | -1) => {
-    if (mine) return;
-    const key = v === 1 ? "up" : "down";
-    setMine(key);
+    if (busy) return;
+    const prev = mine;
+    const next = prev === v ? 0 : v;
+    setBusy(true);
     try {
-      await voteComment(slug, c.id, v);
-      v === 1 ? setLikes((n) => n + 1) : setDislikes((n) => n + 1);
-    } catch (e) {
-      // Permission denied means this visitor already voted on it.
-      if (!String((e as { code?: string })?.code ?? "").includes("permission")) {
-        setMine(null);
-        return;
-      }
+      await voteComment(slug, c.id, prev, next);
+      setMine(next);
+      if (prev === 1) setLikes((n) => n - 1);
+      if (prev === -1) setDislikes((n) => n - 1);
+      if (next === 1) setLikes((n) => n + 1);
+      if (next === -1) setDislikes((n) => n + 1);
+    } catch {
+      myCommentVote(slug, c.id).then(setMine);
     }
-    localStorage.setItem(`orpita-cv:${slug}:${c.id}`, key);
+    setBusy(false);
   };
   return (
     <li className="gp-comment glass" tabIndex={0}>
@@ -54,10 +62,10 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
       </div>
       <p className="gp-comment-text">{c.text}</p>
       <div className="gp-comment-votes">
-        <button type="button" className={mine === "up" ? "on" : undefined} disabled={!!mine} onClick={() => vote(1)} aria-label="Like">
+        <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">
           <Thumb up /> <span dir="ltr">{likes}</span>
         </button>
-        <button type="button" className={mine === "down" ? "on" : undefined} disabled={!!mine} onClick={() => vote(-1)} aria-label="Dislike">
+        <button type="button" className={mine === -1 ? "on" : undefined} aria-pressed={mine === -1} disabled={busy} onClick={() => vote(-1)} aria-label="Dislike">
           <Thumb up={false} /> <span dir="ltr">{dislikes}</span>
         </button>
       </div>

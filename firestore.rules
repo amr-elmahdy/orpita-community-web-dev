@@ -31,6 +31,24 @@ service cloud.firestore {
     function cvotePath(slug, cid) {
       return /databases/$(database)/documents/games/$(slug)/comments/$(cid)/votes/$(request.auth.uid);
     }
+    function cpath(slug, cid) {
+      return /databases/$(database)/documents/games/$(slug)/comments/$(cid);
+    }
+    // The visitor's like/dislike on a comment before and after this write: 0 none, 1 like, -1 dislike.
+    function vBefore(slug, cid) {
+      return exists(cvotePath(slug, cid)) ? get(cvotePath(slug, cid)).data.v : 0;
+    }
+    function vAfter(slug, cid) {
+      return existsAfter(cvotePath(slug, cid)) ? getAfter(cvotePath(slug, cid)).data.v : 0;
+    }
+    // The comment counters must move by exactly what the visitor's vote changed (undo, switch or first vote).
+    function countersMatch(slug, cid) {
+      return vBefore(slug, cid) != vAfter(slug, cid)
+        && getAfter(cpath(slug, cid)).data.likes
+             == get(cpath(slug, cid)).data.likes + (vAfter(slug, cid) == 1 ? 1 : 0) - (vBefore(slug, cid) == 1 ? 1 : 0)
+        && getAfter(cpath(slug, cid)).data.dislikes
+             == get(cpath(slug, cid)).data.dislikes + (vAfter(slug, cid) == -1 ? 1 : 0) - (vBefore(slug, cid) == -1 ? 1 : 0);
+    }
     function validComment(c, slug) {
       let v = get(votePath(slug)).data;
       return c.keys().hasOnly(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
@@ -87,29 +105,36 @@ service cloud.firestore {
           && request.auth.uid == cid
           && exists(votePath(slug))
           && validComment(request.resource.data, slug);
-        // The only allowed change: +1 to likes or dislikes together with the visitor's new vote document.
+        // The only allowed change: likes and dislikes move by exactly what the visitor's own vote document
+        // changed in the same write (first vote, undo, or switch between like and dislike).
         allow update: if validSlug(slug)
           && request.auth != null
-          && !exists(cvotePath(slug, cid))
-          && existsAfter(cvotePath(slug, cid))
-          && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
-                && request.resource.data.likes == resource.data.likes + 1
-                && getAfter(cvotePath(slug, cid)).data.v == 1)
-           || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dislikes'])
-                && request.resource.data.dislikes == resource.data.dislikes + 1
-                && getAfter(cvotePath(slug, cid)).data.v == -1));
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes'])
+          && countersMatch(slug, cid);
         allow delete: if false;
 
         match /votes/{uid} {
           allow get: if request.auth != null && request.auth.uid == uid;
           allow list: if false;
+          // Every write to the vote must come with the matching counter change on the comment.
           allow create: if validSlug(slug)
             && request.auth != null
             && request.auth.uid == uid
             && request.resource.data.keys().hasOnly(['v', 'createdAt'])
             && request.resource.data.v in [1, -1]
-            && request.resource.data.createdAt == request.time;
-          allow update, delete: if false;
+            && request.resource.data.createdAt == request.time
+            && countersMatch(slug, cid);
+          allow update: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
+            && request.resource.data.v in [1, -1]
+            && request.resource.data.createdAt == resource.data.createdAt
+            && countersMatch(slug, cid);
+          allow delete: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && countersMatch(slug, cid);
         }
       }
     }

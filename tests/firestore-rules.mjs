@@ -76,4 +76,26 @@ await T('like without vote doc rejected', () => updateDoc(doc(env.authenticatedC
 await T('edit comment text rejected', () => updateDoc(doc(alice, 'games', 'g1', 'comments', 'alice'), { text: 'edited' }), false);
 await T('delete comment rejected', () => deleteDoc(doc(alice, 'games', 'g1', 'comments', 'alice')), false);
 await T('read own comment vote only', () => getDoc(doc(bob, 'games', 'g1', 'comments', 'itch-1', 'votes', 'carol')), false);
+
+// Undo and switch of comment votes. Counter changes must equal the vote change exactly.
+const vref = (db, uid) => doc(db, 'games', 'g1', 'comments', 'itch-1', 'votes', uid);
+const cref = (db) => doc(db, 'games', 'g1', 'comments', 'itch-1');
+const mk = (db, uid, op, v, dl, dd) => { const b = writeBatch(db); if (op === 'set') b.set(vref(db, uid), { v, createdAt: serverTimestamp() }); if (op === 'upd') b.update(vref(db, uid), { v }); if (op === 'del') b.delete(vref(db, uid)); const u = {}; if (dl) u.likes = increment(dl); if (dd) u.dislikes = increment(dd); if (Object.keys(u).length) b.update(cref(db), u); return b.commit(); };
+const eve = env.authenticatedContext('eve').firestore();
+await T('undo like with matching counter', () => mk(carol, 'carol', 'del', 0, -1, 0), true);
+await T('like again after undo', () => mk(carol, 'carol', 'set', 1, 1, 0), true);
+await T('switch like to dislike exact', () => mk(carol, 'carol', 'upd', -1, -1, 1), true);
+await T('switch dislike back to like exact', () => mk(carol, 'carol', 'upd', 1, 1, -1), true);
+await T('undo with wrong counter (-2) rejected', () => mk(carol, 'carol', 'del', 0, -2, 0), false);
+await T('undo without counter change rejected', () => mk(carol, 'carol', 'del', 0, 0, 0), false);
+await T('undo hitting the wrong field rejected', () => mk(carol, 'carol', 'del', 0, 0, -1), false);
+await T('switch changing only likes rejected', () => mk(carol, 'carol', 'upd', -1, -1, 0), false);
+await T('switch to same value rejected', () => mk(carol, 'carol', 'upd', 1, 0, 0), false);
+await T('switch with a double dislike bump rejected', () => mk(carol, 'carol', 'upd', -1, -1, 2), false);
+await T('counter-only likes -1 without vote change rejected', () => updateDoc(cref(carol), { likes: increment(-1) }), false);
+await T('vote delete without counter rejected', () => deleteDoc(vref(carol, 'carol')), false);
+await T('delete someone elses vote rejected', () => mk(eve, 'carol', 'del', 0, -1, 0), false);
+await T('eve cannot unlike a like she never made', () => mk(eve, 'eve', 'del', 0, -1, 0), false);
+await T('undo then like again cannot inflate (like twice in a row)', async () => { await mk(carol, 'carol', 'del', 0, -1, 0); await mk(carol, 'carol', 'set', 1, 1, 0); await mk(carol, 'carol', 'set', 1, 1, 0); }, false);
+await T('after that sequence the like count is exact', async () => { const d = await getDoc(cref(carol)); if (d.data().likes !== 3) throw new Error('likes=' + d.data().likes); }, true);
 await env.cleanup(); console.log(bad ? `${bad} FAILED` : 'ALL PASSED'); process.exit(bad ? 1 : 0);
