@@ -14,7 +14,7 @@ export default function GameNews({ items, locale, m }: { items: GameNewsItem[]; 
           {items.map((item) => (
             <article className="glass nc sp" key={item.slug}>
               <div className="im">
-                <img alt={item.alt} loading="lazy" src={item.image} />
+                <img alt={item.alt} width={640} height={360} decoding="async" src={item.image} />
               </div>
               <div className="nc-copy">
                 <span className="mono">{item.date}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import PauseChip from "../../PauseChip";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
@@ -162,6 +163,7 @@ export default function GameGallery({ video, images, m }: { video?: GalleryVideo
                 <path d="m9 5 7 7-7 7" />
               </svg>
             </button>
+            {!playing && <PauseChip paused={paused} onToggle={() => setPaused(!paused)} pauseLabel={m.games.pause} resumeLabel={m.games.resume} />}
           </>
         )}
       </div>
@@ -192,9 +194,6 @@ export default function GameGallery({ video, images, m }: { video?: GalleryVideo
               </button>
             ))}
           </div>
-          <button className="gp-pause" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-            {paused ? m.games.resume : m.games.pause}
-          </button>
         </>
       )}
     </section>

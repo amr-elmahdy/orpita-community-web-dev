@@ -51,7 +51,7 @@ export const games: GameEntry[] = [
         date: "Aug 2026",
         title: "GMTK Game Jam 2026: The Last Lantern",
         text: "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%, and was played by more than 200 people.",
-        image: "/images/games/the-last-lantern.webp",
+        image: "/images/games/the-last-lantern/the-last-lantern-cover.webp",
         alt: "The Last Lantern",
       },
     ],

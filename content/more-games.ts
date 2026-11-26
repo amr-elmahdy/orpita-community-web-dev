@@ -34,7 +34,7 @@ export const moreGames: GameEntry[] = [
       ],
     },
     credits: { ceo, groups: groups([{"role":"Game design","people":[{"name":"Amr Elmahdy","rank":"Head"},{"name":"Youssef Soliman"},{"name":"Nourhan Amr"},{"name":"Mariam Motaz"},{"name":"Amira Emad"},{"name":"Fatima Nadder"}]},{"role":"Game development","people":[{"name":"Youssef Amr","rank":"Head"},{"name":"Mark Asaad"},{"name":"Mahmoud"},{"name":"Fares Khaled"},{"name":"Sherifa Sayed"}]},{"role":"Game art","people":[{"name":"Esraa Adel","rank":"Head"},{"name":"Chase (Gobstopper)"},{"name":"Kino"}]},{"role":"Music and sound effects","people":[{"name":"Amr Elkhelawy"},{"name":"Josif Ali (Jomoa)"},{"name":"Alex"}]}]) },
-    news: [{ slug: "orpita-joined-gmtk2025", date: "Aug 2025", title: "Orpita joined GMTK 2025", text: "We're taking on GMTK 2025: a complete game in just 96 hours. Our first major game jam challenge.", image: "/images/games/one-more-day.webp", alt: "One More Day" }],
+    news: [{ slug: "orpita-joined-gmtk2025", date: "Aug 2025", title: "Orpita joined GMTK 2025", text: "We're taking on GMTK 2025: a complete game in just 96 hours. Our first major game jam challenge.", image: "/images/games/one-more-day/one-more-day-cover.webp", alt: "One More Day" }],
     text: omd as unknown as Pair,
   },
   {
@@ -64,7 +64,7 @@ export const moreGames: GameEntry[] = [
       ],
     },
     credits: { ceo, groups: groups([{"role": "Game Design", "people": [{"name": "Norhan Amr", "rank": "Head"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}, {"name": "Lama Salem"}, {"name": "Rewan Mostafa"}, {"name": "Kero Nabil"}]}, {"role": "Game Art", "people": [{"name": "Esraa Adel", "rank": "Head"}, {"name": "Bassam Tello"}, {"name": "Esraa Anas"}, {"name": "Mayar Mohammed"}, {"name": "Lama Salem"}]}, {"role": "Game Development", "people": [{"name": "Kero Nabil"}, {"name": "Omar Tantawy"}]}, {"role": "Audio", "people": [{"name": "Abanob Nabil", "rank": "Lead"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}]}]), source: "Credits as published on the itch.io page." },
-    news: [{ slug: "brackeys-game-jam-2026-2", date: "Oct 2026", title: "Catastrophe at Brackeys Game Jam 2026.2", text: "Catastrophe finished in the top 11% of more than 2,300 games, with an overall score of 3.571 out of 5.", image: "/images/games/catastrophe.webp", alt: "Catastrophe" }],
+    news: [{ slug: "brackeys-game-jam-2026-2", date: "Oct 2026", title: "Catastrophe at Brackeys Game Jam 2026.2", text: "Catastrophe finished in the top 11% of more than 2,300 games, with an overall score of 3.571 out of 5.", image: "/images/games/catastrophe/catastrophe-cover.webp", alt: "Catastrophe" }],
     text: cat as unknown as Pair,
   },
   {
@@ -76,7 +76,7 @@ export const moreGames: GameEntry[] = [
     articleSlug: "orpita-mini-game-jam-2026",
     gallery: [{"src":"/images/games/rewind/rewind-screen1.webp","width":1280,"height":720}],
     credits: { ceo, groups: groups([{"role":"Game design","people":[{"name":"Norhan Amr","rank":"Head"},{"name":"Jana Hamdy"},{"name":"Lama"},{"name":"Maya Ahmad"},{"name":"Fares"},{"name":"Rawan"}]},{"role":"Game development","people":[{"name":"Mohamed","rank":"Head"},{"name":"Kirollos Nabil"},{"name":"Omar Tantawi"}]},{"role":"Game art","people":[{"name":"Esraa Adel","rank":"Head"},{"name":"Menna Mamdouh"},{"name":"Bassam"},{"name":"Esraa Anas"}]},{"role":"Game audio","people":[{"name":"Abanoub","rank":"Head"},{"name":"Jana Hamdy"},{"name":"Maya"}]}]), source: "Credits as published on the itch.io page." },
-    news: [{ slug: "orpita-mini-game-jam-2026", date: "Jul 2026", title: "Orpita Mini Game Jam 2026", text: "An internal practice jam we ran in July 2026 to rehearse a full game jam before GMTK 2026. It produced Rewind.", image: "/images/games/rewind.webp", alt: "Rewind" }],
+    news: [{ slug: "orpita-mini-game-jam-2026", date: "Jul 2026", title: "Orpita Mini Game Jam 2026", text: "An internal practice jam we ran in July 2026 to rehearse a full game jam before GMTK 2026. It produced Rewind.", image: "/images/games/rewind/rewind-cover.webp", alt: "Rewind" }],
     text: rew as unknown as Pair,
   },
   {

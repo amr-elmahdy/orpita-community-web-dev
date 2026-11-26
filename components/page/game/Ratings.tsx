@@ -116,13 +116,17 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                   </b>
                 </div>
                 <small>{rating && jam.ratings != null ? fill(m.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
-                {overallTop !== null && overallTop <= RECORD_LIMIT && (
-                  <span className="gp-overall-rank">
-                    Top {overallTop}% overall in {jam.name}
-                  </span>
-                )}
               </div>
             ) : null}
+            {overallTop !== null && overallTop <= RECORD_LIMIT && jam.overall && (
+              <div className="gp-rankline">
+                <b dir="ltr">Top {overallTop}%</b>
+                <span>overall in {jam.name}</span>
+                <em dir="ltr">
+                  #{fmt(jam.overall.rank)} of {fmt(jam.entries)} entries
+                </em>
+              </div>
+            )}
           </div>
           {records.length > 0 && (
             <div className="gp-records">
