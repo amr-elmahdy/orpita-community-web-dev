@@ -19,6 +19,7 @@ export const games: GameEntry[] = [
       name: "GMTK Game Jam 2026",
       url: "https://itch.io/jam/gmtk-jam-2026/rate/4821363",
       entries: 10514,
+      overall: { rank: 569 }, // 569 of 10,514 = 5.4%, shown as Top 5% (Amr, from the jam ratings spreadsheet)
       ratings: 94,
       categories: [
         { key: "Narrative", rank: 312, score: 3.957 },

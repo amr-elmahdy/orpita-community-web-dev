@@ -1,81 +1,164 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { JamResult } from "@/content/types";
 import type { GameFacts } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { recordsOf, topPercent } from "@/lib/game-stats";
+import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
+import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import Star from "./Star";
 import Wreath from "./Wreath";
 
 type Cats = Messages["games"]["categories"];
 const label = (m: Messages, key: string) => m.games.categories[key as keyof Cats] ?? key;
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+type Tab = "jam" | "general";
+
+/** Moves the glow on a record card with the pointer. */
+const glow = (e: React.PointerEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+  e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+};
 
 /**
- * Ratings: overall rating as a big star on one half, the jam categories (score, star, top %) on the other.
- * Below, record badges for categories in the top 20%, with the jam named and linked.
- * Shows nothing when the game has no rating and no jam results.
+ * Ratings with two views: the jam results, and the general player ratings (same five categories for every game).
+ * Jam view: overall star, category bars with score and top %, and record badges for results in the top 20%.
+ * General view: reads from the ratings source; shows an empty state until one is connected and has data.
  */
-export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: JamResult; m: Messages }) {
+export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
   const rating = facts.rating;
+  const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
+  const [general, setGeneral] = useState<GeneralRatings | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadGeneralRatings(slug).then((g) => live && setGeneral(g));
+    return () => {
+      live = false;
+    };
+  }, [slug]);
   if (!rating && !jam) return null;
-  const records = jam ? recordsOf(jam.categories, jam.entries) : [];
+
+  const categories = GENERAL_CATEGORIES.filter((c) => hasStory || !c.needsStory);
+  const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
+  const records = jam
+    ? [
+        ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
+          ? [{ key: "overall", rank: jam.overall.rank, top: overallTop, name: "Overall" }]
+          : []),
+        ...recordsOf(jam.categories, jam.entries).map((r) => ({ key: r.key, rank: r.rank, top: r.top, name: label(m, r.key) })),
+      ]
+    : [];
+
   return (
     <section className="gp-ratings wrap" aria-labelledby="gp-ratings-title">
-      <h2 id="gp-ratings-title" className="cp-h2">
-        {m.pages.ratingsTitle}
-      </h2>
-      <div className="gp-ratings-grid glass">
+      <div className="gp-ratings-head">
+        <h2 id="gp-ratings-title" className="cp-h2">
+          {m.pages.ratingsTitle}
+        </h2>
         {jam && (
-          <ul className="gp-cats" aria-label={jam.name}>
-            {jam.categories.map((c) => (
-              <li key={c.key}>
-                <div className="gp-cat-head">
-                  <span className="gp-cat-name">{label(m, c.key)}</span>
-                  <b dir="ltr">{c.score.toFixed(1)}</b>
-                  <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
-                </div>
-                <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
-                  <i style={{ width: `${(c.score / 5) * 100}%` }} />
-                </span>
-              </li>
+          <div className="gp-tabs" role="tablist" aria-label={m.pages.ratingsTitle}>
+            {(["jam", "general"] as const).map((t) => (
+              <button key={t} role="tab" type="button" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+                {t === "jam" ? "Jam" : "General"}
+              </button>
             ))}
-          </ul>
-        )}
-        {rating && (
-          <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
-            <div className="gp-big-star">
-              <Star value={rating.value} size={104} />
-              <b dir="ltr">
-                {rating.value.toFixed(1)}
-                <span> / 5</span>
-              </b>
-            </div>
-            <small>{fill(m.pages.ratingsFrom, { count: rating.count })}</small>
           </div>
         )}
       </div>
-      {jam && records.length > 0 && (
-        <div className="gp-records">
-          <h3 className="gp-records-title">{m.pages.recordsTitle}</h3>
-          <ul>
-            {records.map((r) => (
-              <li key={r.key}>
-                <Wreath>
-                  <small>{m.pages.recordTopWord}</small>
-                  <b dir="ltr">{r.top}%</b>
-                </Wreath>
-                <span className="gp-record-name">{label(m, r.key)}</span>
-                <span className="gp-record-rank" dir="ltr">
-                  #{r.rank.toLocaleString("en-US")} / {jam.entries.toLocaleString("en-US")}
-                </span>
-              </li>
-            ))}
+
+      {tab === "jam" && jam ? (
+        <>
+          <div className="gp-ratings-grid glass">
+            <ul className="gp-cats" aria-label={jam.name}>
+              {jam.categories.map((c) => (
+                <li key={c.key}>
+                  <div className="gp-cat-head">
+                    <span className="gp-cat-name">{label(m, c.key)}</span>
+                    <b dir="ltr">{c.score.toFixed(1)}</b>
+                    <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
+                  </div>
+                  <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
+                    <i style={{ width: `${(c.score / 5) * 100}%` }} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {rating && (
+              <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
+                <div className="gp-big-star">
+                  <Star value={rating.value} size={104} />
+                  <b dir="ltr">
+                    {rating.value.toFixed(1)}
+                    <span> / 5</span>
+                  </b>
+                </div>
+                <small>{fill(m.pages.ratingsFrom, { count: rating.count })}</small>
+                {overallTop !== null && overallTop <= RECORD_LIMIT && (
+                  <span className="gp-overall-rank">
+                    Top {overallTop}% overall in {jam.name}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+          {records.length > 0 && (
+            <div className="gp-records">
+              <h3 className="gp-records-title">{m.pages.recordsTitle}</h3>
+              <ul>
+                {records.map((r) => (
+                  <li key={r.key} onPointerMove={glow} className={r.key === "overall" ? "is-overall" : undefined}>
+                    <Wreath>
+                      <small>{m.pages.recordTopWord}</small>
+                      <b dir="ltr">{r.top}%</b>
+                      <em dir="ltr">#{fmt(r.rank)}</em>
+                    </Wreath>
+                    <span className="gp-record-name">{r.name}</span>
+                    <span className="gp-record-rank" dir="ltr">
+                      of {fmt(jam.entries)} entries
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p>
+                {m.pages.recordSource}{" "}
+                <a href={jam.url} target="_blank" rel="noopener noreferrer">
+                  {jam.name}
+                </a>
+              </p>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="gp-ratings-grid glass" data-empty={general ? undefined : ""}>
+          <ul className="gp-cats" aria-label="General ratings">
+            {categories.map((c) => {
+              const avg = general?.averages[c.key];
+              return (
+                <li key={c.key}>
+                  <div className="gp-cat-head">
+                    <span className="gp-cat-name">{c.label}</span>
+                    <b dir="ltr">{avg ? avg.toFixed(1) : "–"}</b>
+                  </div>
+                  <span className="gp-bar" role="img" aria-label={avg ? `${avg.toFixed(1)} / 5` : "No ratings yet"}>
+                    <i style={{ width: `${avg ? (avg / 5) * 100 : 0}%` }} />
+                  </span>
+                </li>
+              );
+            })}
           </ul>
-          <p>
-            {m.pages.recordSource}{" "}
-            <a href={jam.url} target="_blank" rel="noopener noreferrer">
-              {jam.name}
-            </a>
-          </p>
+          <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
+            <div className="gp-big-star">
+              <Star value={0} size={104} />
+              <b dir="ltr">
+                –<span> / 5</span>
+              </b>
+            </div>
+            <small>No ratings yet</small>
+            <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>
+          </div>
         </div>
       )}
     </section>

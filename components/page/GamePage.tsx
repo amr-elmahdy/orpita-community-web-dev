@@ -30,7 +30,7 @@ export default function GamePage({ game, locale, m }: { game: GameEntry; locale:
         <QuickStats game={game} facts={facts} m={m} />
         <GameGallery video={game.youtube} images={images} m={m} />
         <GameInfo title={game.title} text={t} m={m} />
-        <Ratings facts={facts} jam={game.jam} m={m} />
+        <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} m={m} />
       </main>
       <Footer m={m} />
     </>

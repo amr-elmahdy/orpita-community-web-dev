@@ -25,6 +25,8 @@ export interface JamResult {
   url: string;
   /** Number of entries ranked in the jam. */
   entries: number;
+  /** Overall rank in the jam (from the jam's published results). Score is not published, so none is shown. */
+  overall?: { rank: number };
   /** Ratings the game received in the jam. */
   ratings: number;
   /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
@@ -64,6 +66,8 @@ export interface GameEntry {
   gallery: Omit<Img, "alt">[];
   /** Jam results for the Ratings section. Left out when the game was not entered in a jam. */
   jam?: JamResult;
+  /** Set to false for games without a story (arcade, puzzle): the Story rating is then hidden. Default true. */
+  hasStory?: boolean;
   text: Record<Locale, GameText>;
 }
 
