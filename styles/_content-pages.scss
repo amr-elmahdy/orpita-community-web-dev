@@ -3114,6 +3114,7 @@ html.gp-locked {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: none;
 }
 .gp-comment-who {
   min-width: 0;
@@ -3151,19 +3152,25 @@ html.gp-locked {
 .gp-comment-rate svg path {
   fill: #c4b5fd;
 }
-.gp-comment-text {
-  margin: 0;
-  /* takes the free space of the fixed-height card and scrolls inside when the text is longer */
+.gp-comment-scroll {
+  /* one scroll area under the pinned header: the comment and the team reply scroll together */
   flex: 1 1 0;
-  min-height: 4.5em;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-  color: var(--ink);
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #b899d088 transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-inline-end: 4px;
+}
+.gp-comment-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: var(--ink);
 }
 .gp-comment-votes {
   display: flex;
@@ -3394,13 +3401,16 @@ html.gp-locked {
 .gp-thread {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  flex: 0 1 38%;
-  min-height: 0;
+  gap: 10px;
   padding-top: 10px;
   border-top: 1px solid #ffffff1f;
   font-size: 13.5px;
   line-height: 1.45;
+}
+.gp-thread-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .gp-thread-who {
   display: inline-flex;
@@ -3418,17 +3428,6 @@ html.gp-locked {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-}
-.gp-thread .gp-thread-text {
-  align-self: stretch;
-  margin: 0;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #b899d088 transparent;
-  color: var(--ink);
 }
 .gp-thread-list {
   list-style: none;

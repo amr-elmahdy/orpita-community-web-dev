@@ -12,19 +12,21 @@ function Thumb({ up }: { up: boolean }) {
   );
 }
 
-/** The team's reply under an imported comment: the first reply only. */
+/** The team's replies under an imported comment. They sit inside the card's scroll area. */
 function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
-  const first = thread.find((t) => t.team);
-  if (!first) return null;
+  const replies = thread.filter((t) => t.team);
+  if (!replies.length) return null;
   return (
     <div className="gp-thread">
-      <span className="gp-thread-who">
-        <img src="/images/orpita.webp" width={18} height={18} alt="" />
-        <span className="gp-rank">Orpita Community</span>
-      </span>
-      <p className="gp-thread-text" tabIndex={0}>
-        {first.text}
-      </p>
+      {replies.map((r, i) => (
+        <div key={i} className="gp-thread-reply">
+          <span className="gp-thread-who">
+            <img src="/images/orpita.webp" width={18} height={18} alt="" />
+            <span className="gp-rank">Orpita Community</span>
+          </span>
+          <p className="gp-thread-text">{r.text}</p>
+        </div>
+      ))}
     </div>
   );
 }
@@ -88,8 +90,10 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
           </span>
         )}
       </div>
-      <p className="gp-comment-text" tabIndex={0}>{c.text}</p>
-      {c.thread && <Thread thread={c.thread} />}
+      <div className="gp-comment-scroll" tabIndex={0}>
+        <p className="gp-comment-text">{c.text}</p>
+        {c.thread && <Thread thread={c.thread} />}
+      </div>
       <div className="gp-comment-votes">
         <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">
           <Thumb up /> <span dir="ltr">{likes}</span>
