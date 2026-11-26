@@ -3136,8 +3136,8 @@ html.gp-locked {
   overflow-wrap: anywhere;
   line-height: 1.5;
   color: var(--ink);
-  /* first 5 lines; longer text scrolls inside the card */
-  max-height: 7.5em;
+  /* first 9 lines; longer text scrolls inside the card */
+  max-height: 13.5em;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -3397,7 +3397,7 @@ html.gp-locked {
 .gp-thread-line .gp-thread-text {
   align-self: stretch;
   margin: 0;
-  max-height: 7.25em;
+  max-height: 13.05em;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
