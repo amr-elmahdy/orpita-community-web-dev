@@ -3572,19 +3572,15 @@ html.gp-locked {
 
 /* The jam cell: the jam's logo on a plain, neutral tile (no colored backdrop behind it) */
 .gp-stat-jam img {
-  height: 38px;
+  height: 52px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  padding: 3px;
-  border-radius: 9px;
-  background: #ffffff0f;
-  border: 1px solid #ffffff1f;
   display: block;
 }
 @include tokens.tablet-up {
   .gp-stat-jam img {
-    height: 46px;
+    height: 64px;
   }
 }
 .gp-stats b {
