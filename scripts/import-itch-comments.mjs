@@ -9,7 +9,7 @@ const rows = JSON.parse(fs.readFileSync(new URL("../data/itch-comments.json", im
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 const docs = rows.map((c) => ({
   id: "itch-" + c.id.replace(/^post-/, ""),
-  data: { name: c.name, text: c.text, avatar: c.avatar, source: c.source, likes: c.likes, dislikes: 0, r: hash(c.id), createdAt: new Date(c.date.replace(" ", "T") + "Z"), ...(c.thread ? { thread: c.thread } : {}) },
+  data: { name: c.name, text: c.text, avatar: c.avatar, source: c.source, likes: c.likes, dislikes: 0, r: hash(c.id), createdAt: new Date(c.date.replace(" ", "T") + "Z"), ...(c.thread ? { thread: c.thread, threaded: true } : {}) },
 }));
 if (!write) {
   for (const d of docs) console.log(`${d.id}\t${d.data.source}\t+${d.data.likes}\t${d.data.name}\t${d.data.avatar}\t${d.data.text.length} chars${d.data.thread ? `\t thread of ${d.data.thread.length}` : ""}`);
@@ -20,7 +20,7 @@ if (!write) {
 const admin = (await import("firebase-admin")).default;
 admin.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "orpita-community" });
 const db = admin.firestore();
-let made = 0, skipped = 0;
+let made = 0, skipped = 0, patched = 0;
 for (const d of docs) {
   try {
     await db.doc(`games/${SLUG}/comments/${d.id}`).create({ ...d.data, createdAt: admin.firestore.Timestamp.fromDate(d.data.createdAt) });
@@ -29,4 +29,9 @@ for (const d of docs) {
     if (e.code === 6) skipped++; else throw e;
   }
 }
-console.log(`WRITE DONE: created ${made}, already existed ${skipped}.`);
+// Older imports lack the threaded flag that marks comments with a team conversation: add only that field.
+for (const d of docs.filter((x) => x.data.threaded)) {
+  await db.doc(`games/${SLUG}/comments/${d.id}`).update({ threaded: true });
+  patched++;
+}
+console.log(`WRITE DONE: created ${made}, already existed ${skipped}, flagged ${patched} threaded.`);

@@ -3060,8 +3060,12 @@ html.gp-locked {
 .gp-comments-track {
   list-style: none;
   margin: 0;
-  padding: 4px 2px 18px;
+  /* room around the cards so their glow is never clipped by the scroller */
+  padding: 26px 20px 46px;
+  margin: -22px -20px -28px;
+  scroll-padding-inline: 20px;
   display: flex;
+  align-items: flex-start;
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -3078,15 +3082,33 @@ html.gp-locked {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 180px;
-  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+  min-height: 200px;
+  border-color: #b899d02e;
+  background: linear-gradient(165deg, #7c5ce61f, #ffffff08 55%);
+  box-shadow:
+    inset 0 1px #ffffff1a,
+    0 18px 36px -26px #4c2fb0;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
 }
-.gp-comment:hover,
+.gp-comment.glass:after {
+  /* the spinning light ring is cut at the card edge inside a scroller: use a still border instead */
+  display: none;
+}
 .gp-comment:focus-visible {
-  transform: translateY(-4px);
   border-color: #c4b5fd88;
-  box-shadow: 0 20px 40px -22px #a78bfacc;
+  box-shadow:
+    inset 0 1px #ffffff26,
+    0 0 0 3px #a78bfa40;
   outline: none;
+}
+@media (hover: hover) {
+  .gp-comment:hover {
+    border-color: #c4b5fd77;
+    background: linear-gradient(165deg, #7c5ce62e, #ffffff0b 55%);
+    box-shadow:
+      inset 0 1px #ffffff26,
+      0 18px 34px -22px #6d4ae0;
+  }
 }
 .gp-comment-head {
   display: flex;
@@ -3146,6 +3168,7 @@ html.gp-locked {
 .gp-comment-votes {
   display: flex;
   gap: 8px;
+  margin-top: auto;
 }
 .gp-comment-votes button {
   display: inline-flex;
