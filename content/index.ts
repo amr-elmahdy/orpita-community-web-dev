@@ -10,7 +10,7 @@ export const games: GameEntry[] = [
   {
     slug: "the-last-lantern",
     title: "The Last Lantern",
-    banner: { src: "/images/games/the-last-lantern/the-last-lantern-cover.webp", width: 960, height: 540, alt: "" },
+    banner: { src: "/images/games/the-last-lantern/the-last-lantern-banner.webp", width: 960, height: 540, alt: "" },
     icon: "/images/games/the-last-lantern/sm-the-last-lantern-cover.webp",
     playUrl: "https://orpita-community.itch.io/the-last-lantern",
     // No trailer yet: Amr uploads the real Last Lantern trailer, then it is linked here (youtube: { id, title, thumb }).
