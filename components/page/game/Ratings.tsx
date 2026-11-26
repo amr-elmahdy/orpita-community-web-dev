@@ -28,14 +28,14 @@ export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: Jam
           <ul className="gp-cats" aria-label={jam.name}>
             {jam.categories.map((c) => (
               <li key={c.key}>
-                <span className="gp-cat-name">{label(m, c.key)}</span>
-                <div className="gp-cat-row">
-                  <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
-                    <i style={{ width: `${(c.score / 5) * 100}%` }} />
-                  </span>
+                <div className="gp-cat-head">
+                  <span className="gp-cat-name">{label(m, c.key)}</span>
                   <b dir="ltr">{c.score.toFixed(1)}</b>
                   <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
                 </div>
+                <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
+                  <i style={{ width: `${(c.score / 5) * 100}%` }} />
+                </span>
               </li>
             ))}
           </ul>
@@ -44,12 +44,12 @@ export default function Ratings({ facts, jam, m }: { facts: GameFacts; jam?: Jam
           <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
             <div className="gp-big-star">
               <Star value={rating.value} size={104} />
-              <b dir="ltr">{rating.value.toFixed(1)}</b>
+              <b dir="ltr">
+                {rating.value.toFixed(1)}
+                <span> / 5</span>
+              </b>
             </div>
-            <span dir="ltr">
-              {fill(m.pages.ratingOf, { value: rating.value.toFixed(1) })}
-              <small> · {fill(m.pages.ratingsFrom, { count: rating.count })}</small>
-            </span>
+            <small>{fill(m.pages.ratingsFrom, { count: rating.count })}</small>
           </div>
         )}
       </div>
