@@ -31,13 +31,13 @@ for (const d of docs) {
     if (e.code === 6) skipped++; else throw e;
   }
 }
-// Keep the team conversation fields in sync with the data file (only `thread` and `threaded` are touched).
+// Keep the team conversation fields in sync with the data file (only `text`, `thread` and `threaded` are touched; likes and votes are never changed).
 // Comments without replies get both fields removed, which also corrects any earlier wrong attachment.
 for (const d of docs) {
   await db.doc(`games/${SLUG}/comments/${d.id}`).update(
     d.data.thread
-      ? { thread: d.data.thread, threaded: true }
-      : { thread: admin.firestore.FieldValue.delete(), threaded: admin.firestore.FieldValue.delete() },
+      ? { text: d.data.text, thread: d.data.thread, threaded: true }
+      : { text: d.data.text, thread: admin.firestore.FieldValue.delete(), threaded: admin.firestore.FieldValue.delete() },
   );
   patched++;
 }

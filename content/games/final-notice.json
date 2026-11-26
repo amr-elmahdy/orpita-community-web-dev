@@ -5,21 +5,30 @@
     "badges": [
       "Visual novel"
     ],
-    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam, where every entry is built around spooky and Halloween themes. Play it in your browser.",
+    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam (September 2026), where every entry is built around spooky and Halloween themes. Play it in your browser.",
     "summary": "A quiet visual novel about people and kindness.",
     "about": [
       {
         "type": "text",
-        "heading": "About the game",
+        "heading": "About",
         "paragraphs": [
-          "Final Notice is a visual novel created by Orpita Community for the Spooktober Visual Novel Jam, where every entry is built around spooky and Halloween themes.",
-          "It is a story-driven prototype made in Unity and playable in the browser on itch.io. No generative AI was used."
+          "Final Notice is a visual novel created by Orpita Community for the Spooktober Visual Novel Jam, where every entry is built around spooky and Halloween themes. Playable in the browser."
+        ]
+      },
+      {
+        "type": "quotes",
+        "heading": "What players said",
+        "items": [
+          {
+            "text": "It's such a quiet, heartfelt game about people who are kind. There's some really beautiful art here, and gorgeous colour work in the backgrounds and items.",
+            "who": "breadinc, from the game's jam page comments"
+          }
         ]
       }
     ],
     "alts": [],
     "info": {
-      "published": "September 30, 2026",
+      "published": "September 2026",
       "developers": "Orpita Community, Tantawii"
     }
   },
@@ -29,21 +38,30 @@
     "badges": [
       "Visual novel"
     ],
-    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam, where every entry is built around spooky and Halloween themes. Play it in your browser.",
+    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam (September 2026), where every entry is built around spooky and Halloween themes. Play it in your browser.",
     "summary": "A quiet visual novel about people and kindness.",
     "about": [
       {
         "type": "text",
-        "heading": "About the game",
+        "heading": "About",
         "paragraphs": [
-          "Final Notice is a visual novel created by Orpita Community for the Spooktober Visual Novel Jam, where every entry is built around spooky and Halloween themes.",
-          "It is a story-driven prototype made in Unity and playable in the browser on itch.io. No generative AI was used."
+          "Final Notice is a visual novel created by Orpita Community for the Spooktober Visual Novel Jam, where every entry is built around spooky and Halloween themes. Playable in the browser."
+        ]
+      },
+      {
+        "type": "quotes",
+        "heading": "What players said",
+        "items": [
+          {
+            "text": "It's such a quiet, heartfelt game about people who are kind. There's some really beautiful art here, and gorgeous colour work in the backgrounds and items.",
+            "who": "breadinc, from the game's jam page comments"
+          }
         ]
       }
     ],
     "alts": [],
     "info": {
-      "published": "September 30, 2026",
+      "published": "September 2026",
       "developers": "Orpita Community, Tantawii"
     }
   }

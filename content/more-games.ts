@@ -19,8 +19,20 @@ export const moreGames: GameEntry[] = [
     playUrl: "https://orpita-community.itch.io/one-more-day",
     articleSlug: "orpita-joined-gmtk2025",
     sizeMb: { windows: 35, android: 35 },
-    gallery: [{"src":"/images/games/one-more-day/one-more-day-screen1.webp","width":1280,"height":720},{"src":"/images/games/one-more-day/one-more-day-screen2.webp","width":1280,"height":720},{"src":"/images/games/one-more-day/one-more-day-screen3.webp","width":1280,"height":720},{"src":"/images/games/one-more-day/one-more-day-screen4.webp","width":1280,"height":720},{"src":"/images/games/one-more-day/one-more-day-screen5.webp","width":1280,"height":720},{"src":"/images/games/one-more-day/one-more-day-screen6.webp","width":1280,"height":720}],
-    // Jam results: the GMTK 2025 submission page now redirects to the game page, so no jam ranks can be verified. Left out on purpose.
+    gallery: [{"src": "/images/games/one-more-day/one-more-day-screen1.webp", "width": 1280, "height": 720}, {"src": "/images/games/one-more-day/one-more-day-screen2.webp", "width": 1280, "height": 575}, {"src": "/images/games/one-more-day/one-more-day-screen3.webp", "width": 1280, "height": 586}, {"src": "/images/games/one-more-day/one-more-day-screen4.webp", "width": 1280, "height": 615}],
+    // Verified on the game's itch.io page, "Jam Results (GMTK 2025)", and the jam results page (9,513 entries). Overall rank and number of ratings are not shown there, so they are left out.
+    jam: {
+      name: "GMTK Game Jam 2025",
+      url: "https://itch.io/jam/gmtk-2025",
+      entries: 9513,
+      categories: [
+        { key: "Narrative", rank: 1694, score: 2.933 },
+        { key: "Artwork", rank: 2704, score: 3.367 },
+        { key: "Audio", rank: 3488, score: 2.867 },
+        { key: "Creativity", rank: 6307, score: 2.633 },
+        { key: "Enjoyment", rank: 6784, score: 2.2 },
+      ],
+    },
     credits: { ceo, groups: groups([{"role":"Game design","people":[{"name":"Amr Elmahdy","rank":"Head"},{"name":"Youssef Soliman"},{"name":"Nourhan Amr"},{"name":"Mariam Motaz"},{"name":"Amira Emad"},{"name":"Fatima Nadder"}]},{"role":"Game development","people":[{"name":"Youssef Amr","rank":"Head"},{"name":"Mark Asaad"},{"name":"Mahmoud"},{"name":"Fares Khaled"},{"name":"Sherifa Sayed"}]},{"role":"Game art","people":[{"name":"Esraa Adel","rank":"Head"},{"name":"Chase (Gobstopper)"},{"name":"Kino"}]},{"role":"Music and sound effects","people":[{"name":"Amr Elkhelawy"},{"name":"Josif Ali (Jomoa)"},{"name":"Alex"}]}]) },
     news: [{ slug: "orpita-joined-gmtk2025", date: "Aug 2025", title: "Orpita joined GMTK 2025", text: "We're taking on GMTK 2025: a complete game in just 96 hours. Our first major game jam challenge.", image: "/images/games/one-more-day.webp", alt: "One More Day" }],
     text: omd as unknown as Pair,
@@ -34,7 +46,7 @@ export const moreGames: GameEntry[] = [
     articleSlug: "brackeys-game-jam-2026-2",
     sizeMb: { windows: 72 },
     youtube: { id: "aeMZ6JtuBRQ", title: "Catastrophe, Cursed Casino Card Game | Brackeys Game Jam 2026", thumb: "/images/games/catastrophe/video-thumb.webp" },
-    gallery: [{"src":"/images/games/catastrophe/catastrophe-screen2.webp","width":1280,"height":714},{"src":"/images/games/catastrophe/catastrophe-screen1.webp","width":1280,"height":720},{"src":"/images/games/catastrophe/catastrophe-screen3.webp","width":1280,"height":720},{"src":"/images/games/catastrophe/catastrophe-screen4.webp","width":1280,"height":720}],
+    gallery: [{"src": "/images/games/catastrophe/catastrophe-screen2.webp", "width": 1280, "height": 713}, {"src": "/images/games/catastrophe/catastrophe-screen4.webp", "width": 1280, "height": 719}, {"src": "/images/games/catastrophe/catastrophe-screen1.webp", "width": 1280, "height": 719}, {"src": "/images/games/catastrophe/catastrophe-screen3.webp", "width": 1280, "height": 719}],
     // Verified on the jam page https://itch.io/jam/brackeys-16/rate/4950365 (Nov 26, 2026): 2,237 entries, ranked from 52 ratings, raw scores.
     jam: {
       name: "Brackeys Game Jam 2026.2",
@@ -51,7 +63,7 @@ export const moreGames: GameEntry[] = [
         { key: "Theme", rank: 649, score: 3.385 },
       ],
     },
-    credits: { ceo, groups: groups([{"role":"Game design","people":[{"name":"Nourhan Amr Mohamed Talaat","rank":"Head"},{"name":"Jana Hamdy"},{"name":"Maya Ahmed Lotfy"},{"name":"Lama Salem"},{"name":"روان مصطفى"}]},{"role":"Game development","people":[{"name":"Kerollos Makar"},{"name":"عمر مسعود"}]},{"role":"Game art","people":[{"name":"Esraa Adel","rank":"Head"},{"name":"Esraa Anas"},{"name":"Mayar Mohammed"},{"name":"Bassam Tello"}]},{"role":"Audio and community","people":[{"name":"Abanob Nabil","rank":"Lead"}]}]), source: "Credits as published in the results post on LinkedIn." },
+    credits: { ceo, groups: groups([{"role": "Game Design", "people": [{"name": "Norhan Amr", "rank": "Head"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}, {"name": "Lama Salem"}, {"name": "Rewan Mostafa"}, {"name": "Kero Nabil"}]}, {"role": "Game Art", "people": [{"name": "Esraa Adel", "rank": "Head"}, {"name": "Bassam Tello"}, {"name": "Esraa Anas"}, {"name": "Mayar Mohammed"}, {"name": "Lama Salem"}]}, {"role": "Game Development", "people": [{"name": "Kero Nabil"}, {"name": "Omar Tantawy"}]}, {"role": "Audio", "people": [{"name": "Abanob Nabil", "rank": "Lead"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}]}]), source: "Credits as published on the itch.io page." },
     news: [{ slug: "brackeys-game-jam-2026-2", date: "Oct 2026", title: "Catastrophe at Brackeys Game Jam 2026.2", text: "Catastrophe finished in the top 11% of more than 2,300 games, with an overall score of 3.571 out of 5.", image: "/images/games/catastrophe.webp", alt: "Catastrophe" }],
     text: cat as unknown as Pair,
   },
@@ -75,6 +87,21 @@ export const moreGames: GameEntry[] = [
     playUrl: "https://orpita-community.itch.io/final-notice",
     articleSlug: null,
     gallery: [{"src":"/images/games/final-notice/final-notice-cover.webp","width":960,"height":540}],
+    // Verified on the game's itch.io page, "Jam Results (Spooktober 2026)": 420 entries, ranked from 4 ratings. Overall rank is not listed (Overall Experience is a category).
+    jam: {
+      name: "Spooktober 8th Annual Visual Novel Jam",
+      url: "https://itch.io/jam/spooktober-2026",
+      entries: 420,
+      ratings: 4,
+      categories: [
+        { key: "Story", rank: 168, score: 3.674 },
+        { key: "Cinematography", rank: 180, score: 3.266 },
+        { key: "Music", rank: 181, score: 3.266 },
+        { key: "Overall Experience", rank: 239, score: 3.266 },
+        { key: "Visuals", rank: 247, score: 3.266 },
+        { key: "Voice Acting", rank: 267, score: 1.633 },
+      ],
+    },
     text: fin as unknown as Pair,
   },
 ];

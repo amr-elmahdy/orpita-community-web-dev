@@ -104,7 +104,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                 </li>
               ))}
             </ul>
-            {rating && (
+            {rating && jam.ratings != null && (
               <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
                 <div className="gp-big-star">
                   <LiquidStar value={rating.value} size={104} />

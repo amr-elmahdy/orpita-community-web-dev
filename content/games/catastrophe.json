@@ -10,83 +10,69 @@
     "about": [
       {
         "type": "text",
-        "heading": "The game",
+        "heading": "The story",
         "paragraphs": [
-          "It all started when you trusted the wrong cat. The casino promised miracles, fortune, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
-          "Now you are trapped in a cursed game where the rules keep changing, your senses betray you, and even your own body may turn against you. To survive, you play the cards, protect your nine lives, and figure out what and who you can actually trust."
+          "It all started when you trusted the wrong cat. The casino promised fortune, miracles, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
+          "Now you're trapped in a cursed game where the rules keep changing, your senses cannot always be trusted, and even your own body may turn against you. With nine lives on the line, you'll have to play your cards, survive the curses, and discover what, and who, you can actually trust."
         ]
       },
       {
         "type": "cards",
-        "heading": "How you play",
+        "heading": "How to play",
         "items": [
           {
-            "title": "Card system",
-            "text": "Keep the running total at or below 21 while racing to empty your hand."
+            "title": "The goal",
+            "text": "Empty your hand without letting the running total exceed 21."
           },
           {
             "title": "Special cards",
-            "text": "RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they might not work in your favor."
+            "text": "Use RESET, UNKNOWN, SWAP, STOP, and LIGHT SOURCE to bend the rules."
           },
           {
-            "title": "Heart system",
-            "text": "Your nine hearts are your nine lives. Lose them all and the Reaper claims your soul."
+            "title": "Nine lives",
+            "text": "Your nine hearts represent your lives. Lose them all, and the Reaper claims your soul."
+          },
+          {
+            "title": "Curses",
+            "text": "The casino doesn't just change the rules, it changes you. Distorted vision (Eyes), QTE challenges and cursor mazes (Paw), and whispers that may lie (Mouth)."
+          },
+          {
+            "title": "Milk gamble",
+            "text": "When a curse begins, you may be offered a glass of milk. It might save you, or it might betray you."
           }
         ]
       },
       {
-        "type": "cards",
-        "heading": "The three curses",
+        "type": "keys",
+        "heading": "Controls",
         "items": [
           {
-            "title": "Eyes",
-            "text": "Your vision becomes distorted. Numbers flicker, shift, and refuse to stay where they belong."
+            "key": "Mouse",
+            "action": "Interact / Play cards"
           },
           {
-            "title": "Paw",
-            "text": "Your own paw rebels against you. Fight through quick-time struggles and strange cursor mazes to regain control."
-          },
-          {
-            "title": "Mouth",
-            "text": "Whispers fill your head. Some tell the truth. Some tell lies. The real challenge is knowing which is which."
+            "key": "Spacebar",
+            "action": "Proceed during cutscenes"
           }
         ]
       },
       {
         "type": "text",
-        "heading": "The milk gamble",
+        "heading": "Best experience",
         "paragraphs": [
-          "When a curse begins, a glass of milk is offered.",
-          "Drink it, and it might save you, or it might betray you. Ignore it, and you will never know if salvation was sitting right in front of you."
-        ]
-      },
-      {
-        "type": "text",
-        "heading": "Built around \"Everybody Lies\"",
-        "paragraphs": [
-          "Brackeys Game Jam runs twice a year. Entries are rated by other participants in six categories: Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio. The 2026.2 edition ran from August 23 to August 30 with the theme Everybody Lies.",
-          "Catastrophe turns that theme into the way you play. The numbers on the table can lie, the whispers can lie, and even the cat and the milk are not what they seem. The game page puts it simply: trust no one."
-        ]
-      },
-      {
-        "type": "text",
-        "heading": "How it came together",
-        "paragraphs": [
-          "We went into this jam a little tired. GMTK had ended only weeks earlier, the pressure was still fresh, and not everyone on the team was ready to join another jam. The design team was strong this time, though, and came up with many ideas.",
-          "Brackeys themes are known to be hard, and Everybody Lies was no exception. Some early ideas were far out, like a player who cannot trust their own team members. That one was too absurd to become the game, but it was the seed for what Catastrophe became: a game where you cannot trust your own eyes. The card mechanic of keeping a score under a limit of 21 came from there, and the casino setting grew out of the same brainstorming.",
-          "The art team did excellent work. The character and the look of the game are a big part of why Catastrophe ranked so high in Visuals."
+          "For the best experience, download the Windows build or press the blue Fullscreen button on the web version."
         ]
       }
     ],
     "alts": [
       "Catastrophe title screen with a neon cat logo and Start, Credits and Quit buttons",
+      "The Reaper's turn at the casino table",
       "The milk gamble: the cat dealer asks if you would like a glass of milk",
-      "A curse mini game where the player must repeat a sequence of arrow keys",
-      "The Reaper's turn at the casino table"
+      "A curse mini game where the player must repeat a sequence of arrow keys"
     ],
     "info": {
       "published": "August 30, 2026",
-      "developers": "Orpita Team"
+      "developers": "Orpita Community, Jana_is_having_fun, Kerollos Makar, Maya <3, Tantawii"
     }
   },
   "ar": {
@@ -100,83 +86,69 @@
     "about": [
       {
         "type": "text",
-        "heading": "The game",
+        "heading": "The story",
         "paragraphs": [
-          "It all started when you trusted the wrong cat. The casino promised miracles, fortune, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
-          "Now you are trapped in a cursed game where the rules keep changing, your senses betray you, and even your own body may turn against you. To survive, you play the cards, protect your nine lives, and figure out what and who you can actually trust."
+          "It all started when you trusted the wrong cat. The casino promised fortune, miracles, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
+          "Now you're trapped in a cursed game where the rules keep changing, your senses cannot always be trusted, and even your own body may turn against you. With nine lives on the line, you'll have to play your cards, survive the curses, and discover what, and who, you can actually trust."
         ]
       },
       {
         "type": "cards",
-        "heading": "How you play",
+        "heading": "How to play",
         "items": [
           {
-            "title": "Card system",
-            "text": "Keep the running total at or below 21 while racing to empty your hand."
+            "title": "The goal",
+            "text": "Empty your hand without letting the running total exceed 21."
           },
           {
             "title": "Special cards",
-            "text": "RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they might not work in your favor."
+            "text": "Use RESET, UNKNOWN, SWAP, STOP, and LIGHT SOURCE to bend the rules."
           },
           {
-            "title": "Heart system",
-            "text": "Your nine hearts are your nine lives. Lose them all and the Reaper claims your soul."
+            "title": "Nine lives",
+            "text": "Your nine hearts represent your lives. Lose them all, and the Reaper claims your soul."
+          },
+          {
+            "title": "Curses",
+            "text": "The casino doesn't just change the rules, it changes you. Distorted vision (Eyes), QTE challenges and cursor mazes (Paw), and whispers that may lie (Mouth)."
+          },
+          {
+            "title": "Milk gamble",
+            "text": "When a curse begins, you may be offered a glass of milk. It might save you, or it might betray you."
           }
         ]
       },
       {
-        "type": "cards",
-        "heading": "The three curses",
+        "type": "keys",
+        "heading": "Controls",
         "items": [
           {
-            "title": "Eyes",
-            "text": "Your vision becomes distorted. Numbers flicker, shift, and refuse to stay where they belong."
+            "key": "Mouse",
+            "action": "Interact / Play cards"
           },
           {
-            "title": "Paw",
-            "text": "Your own paw rebels against you. Fight through quick-time struggles and strange cursor mazes to regain control."
-          },
-          {
-            "title": "Mouth",
-            "text": "Whispers fill your head. Some tell the truth. Some tell lies. The real challenge is knowing which is which."
+            "key": "Spacebar",
+            "action": "Proceed during cutscenes"
           }
         ]
       },
       {
         "type": "text",
-        "heading": "The milk gamble",
+        "heading": "Best experience",
         "paragraphs": [
-          "When a curse begins, a glass of milk is offered.",
-          "Drink it, and it might save you, or it might betray you. Ignore it, and you will never know if salvation was sitting right in front of you."
-        ]
-      },
-      {
-        "type": "text",
-        "heading": "Built around \"Everybody Lies\"",
-        "paragraphs": [
-          "Brackeys Game Jam runs twice a year. Entries are rated by other participants in six categories: Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio. The 2026.2 edition ran from August 23 to August 30 with the theme Everybody Lies.",
-          "Catastrophe turns that theme into the way you play. The numbers on the table can lie, the whispers can lie, and even the cat and the milk are not what they seem. The game page puts it simply: trust no one."
-        ]
-      },
-      {
-        "type": "text",
-        "heading": "How it came together",
-        "paragraphs": [
-          "We went into this jam a little tired. GMTK had ended only weeks earlier, the pressure was still fresh, and not everyone on the team was ready to join another jam. The design team was strong this time, though, and came up with many ideas.",
-          "Brackeys themes are known to be hard, and Everybody Lies was no exception. Some early ideas were far out, like a player who cannot trust their own team members. That one was too absurd to become the game, but it was the seed for what Catastrophe became: a game where you cannot trust your own eyes. The card mechanic of keeping a score under a limit of 21 came from there, and the casino setting grew out of the same brainstorming.",
-          "The art team did excellent work. The character and the look of the game are a big part of why Catastrophe ranked so high in Visuals."
+          "For the best experience, download the Windows build or press the blue Fullscreen button on the web version."
         ]
       }
     ],
     "alts": [
       "Catastrophe title screen with a neon cat logo and Start, Credits and Quit buttons",
+      "The Reaper's turn at the casino table",
       "The milk gamble: the cat dealer asks if you would like a glass of milk",
-      "A curse mini game where the player must repeat a sequence of arrow keys",
-      "The Reaper's turn at the casino table"
+      "A curse mini game where the player must repeat a sequence of arrow keys"
     ],
     "info": {
       "published": "August 30, 2026",
-      "developers": "Orpita Team"
+      "developers": "Orpita Community, Jana_is_having_fun, Kerollos Makar, Maya <3, Tantawii"
     }
   }
 }

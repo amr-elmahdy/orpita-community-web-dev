@@ -28,7 +28,7 @@ export interface JamResult {
   /** Overall rank in the jam (from the jam's published results). Score is not published, so none is shown. */
   overall?: { rank: number };
   /** Ratings the game received in the jam. */
-  ratings: number;
+  ratings?: number;
   /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
   categories: { key: string; rank: number; score: number }[];
 }

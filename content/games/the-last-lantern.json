@@ -1,144 +1,136 @@
 {
- "en": {
-  "jam": "GMTK Game Jam 2026",
-  "tagline": "\"You have 20 seconds of light. Make them count.\"",
-  "badges": [
-   "Horror",
-   "Exploration",
-   "Side scroller"
-  ],
-  "summary": "Search a haunted mansion with a lantern that lasts only 20 seconds.",
-  "about": [
-   {
-    "type": "text",
-    "heading": "The story",
-    "paragraphs": [
-     "While looking through your late grandmother's old photo album, you discover that she hid a mysterious treasure somewhere inside her abandoned mansion.",
-     "Armed with nothing but an old lantern, you step inside to uncover the truth. But the lantern only lasts 20 seconds, and when its light fades, the mansion becomes far more dangerous."
-    ]
-   },
-   {
-    "type": "cards",
-    "heading": "How the 20 seconds work",
-    "items": [
-     {
-      "title": "Light is a clock",
-      "text": "The lantern burns for 20 seconds. While it burns you can read the room, spot keys and boxes, and move safely."
-     },
-     {
-      "title": "Keep it alive",
-      "text": "Candles and wax scattered around the mansion extend the lantern, so exploring is always a trade between risk and light."
-     },
-     {
-      "title": "Unlock and collect",
-      "text": "Find keys to open hidden rooms and chests, and collect map pieces that reveal where the treasure is. Each key opens something specific, and the trail ends at the big chest in the basement that holds the gem."
-     },
-     {
-      "title": "Survive the dark",
-      "text": "The mansion is haunted. When the light fades and the darkness closes in, the ghosts can take your soul. The goal is to escape with the treasure."
-     }
-    ]
-   },
-   {
-    "type": "keys",
-    "heading": "Controls",
-    "items": [
-     {
-      "key": "A / D",
-      "action": "Move"
-     },
-     {
-      "key": "E",
-      "action": "Interact"
-     },
-     {
-      "key": "Esc",
-      "action": "Pause"
-     }
-    ]
-   }
-  ],
-  "info": {
-   "published": "July 26, 2026",
-   "developers": "Orpita Team"
+  "en": {
+    "jam": "GMTK Game Jam 2026",
+    "tagline": "\"You have 20 seconds of light. Make them count.\"",
+    "badges": [
+      "Horror",
+      "Exploration",
+      "Side scroller"
+    ],
+    "summary": "Search a haunted mansion with a lantern that lasts only 20 seconds.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "The story",
+        "paragraphs": [
+          "While looking through your late grandmother's old photo album, you discover that she hid a mysterious treasure somewhere inside her abandoned mansion.",
+          "Armed with nothing but an old lantern, you step inside to uncover the truth. But the lantern only lasts 20 seconds, and when its light fades, the mansion becomes far more dangerous.",
+          "Search every room, unlock new areas, collect the scattered map pieces, and keep your lantern alive by finding candles and wax before it's too late."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Features",
+        "paragraphs": [],
+        "list": [
+          "A unique 20-second lantern mechanic",
+          "Explore a haunted mansion full of secrets",
+          "Find keys to unlock hidden rooms",
+          "Collect map pieces to reveal the treasure",
+          "Extend your lantern by collecting candles and wax",
+          "Survive the darkness and escape with the treasure"
+        ]
+      },
+      {
+        "type": "keys",
+        "heading": "Controls",
+        "items": [
+          {
+            "key": "A / D",
+            "action": "Move"
+          },
+          {
+            "key": "E",
+            "action": "Interact"
+          },
+          {
+            "key": "Esc",
+            "action": "Pause"
+          }
+        ]
+      }
+    ],
+    "info": {
+      "published": "July 26, 2026",
+      "developers": "Orpita Community"
+    },
+    "alts": [
+      "Comic-style intro of The Last Lantern: a girl finds a photo of the mansion in an old album",
+      "A dark room lit by a small lantern, with the prompt to unlock a door",
+      "The lantern light running low in a dark room, with an interact prompt",
+      "The main hall of the mansion with a chandelier and a staircase"
+    ],
+    "description": "A 2D side-scrolling horror exploration game made in 96 hours for GMTK Game Jam 2026. Search an abandoned mansion with a lantern that lasts just 20 seconds."
   },
-  "alts": [
-   "Comic-style intro of The Last Lantern: a girl finds a photo of the mansion in an old album",
-   "A dark room lit by a small lantern, with the prompt to unlock a door",
-   "The lantern light running low in a dark room, with an interact prompt",
-   "The main hall of the mansion with a chandelier and a staircase"
-  ],
-  "description": "A 2D side-scrolling horror exploration game made in 96 hours for GMTK Game Jam 2026. Search an abandoned mansion with a lantern that lasts just 20 seconds."
- },
- "ar": {
-  "jam": "GMTK Game Jam 2026",
-  "tagline": "\"معك 20 ثانية من الضوء. اجعلها تستحق.\"",
-  "badges": [
-   "رعب",
-   "استكشاف",
-   "جانبية"
-  ],
-  "summary": "ابحث في قصر مسكون بفانوس يدوم 20 ثانية فقط.",
-  "about": [
-   {
-    "type": "text",
-    "heading": "القصة",
-    "paragraphs": [
-     "وأنت تتصفح ألبوم صور جدتك الراحلة القديم، تكتشف أنها أخفت كنزاً غامضاً في مكان ما داخل قصرها المهجور.",
-     "لا تحمل سوى فانوس قديم، وتدخل لتكشف الحقيقة. لكن الفانوس يدوم 20 ثانية فقط، وعندما يخبو ضوؤه يصبح القصر أخطر بكثير."
-    ]
-   },
-   {
-    "type": "cards",
-    "heading": "كيف تعمل الـ 20 ثانية",
-    "items": [
-     {
-      "title": "الضوء ساعة",
-      "text": "يشتعل الفانوس 20 ثانية. وبينما يشتعل تقرأ الغرفة وترى المفاتيح والصناديق وتتحرك بأمان."
-     },
-     {
-      "title": "أبقِه حياً",
-      "text": "الشموع والشمع المنتشرة في القصر تطيل عمر الفانوس، فالاستكشاف دائماً مقايضة بين المخاطرة والضوء."
-     },
-     {
-      "title": "افتح واجمع",
-      "text": "اعثر على مفاتيح لفتح الغرف المخفية والصناديق، واجمع قطع الخريطة التي تكشف مكان الكنز. كل مفتاح يفتح شيئاً محدداً، وينتهي الأثر عند الصندوق الكبير في القبو الذي يحوي الجوهرة."
-     },
-     {
-      "title": "انجُ من الظلام",
-      "text": "القصر مسكون. عندما يخبو الضوء ويقترب الظلام يمكن للأشباح أن تأخذ روحك. والهدف أن تهرب بالكنز."
-     }
-    ]
-   },
-   {
-    "type": "keys",
-    "heading": "التحكم",
-    "items": [
-     {
-      "key": "A / D",
-      "action": "حركة"
-     },
-     {
-      "key": "E",
-      "action": "تفاعل"
-     },
-     {
-      "key": "Esc",
-      "action": "إيقاف مؤقت"
-     }
-    ]
-   }
-  ],
-  "info": {
-   "published": "26 يوليو 2026",
-   "developers": "فريق Orpita"
-  },
-  "alts": [
-   "مقدمة بأسلوب الكوميكس في The Last Lantern: فتاة تجد صورة القصر في ألبوم قديم",
-   "غرفة مظلمة يضيئها فانوس صغير مع إشارة لفتح باب",
-   "ضوء الفانوس يخبو في غرفة مظلمة مع إشارة للتفاعل",
-   "القاعة الرئيسية للقصر بثريا ودرج"
-  ],
-  "description": "The Last Lantern لعبة استكشاف رعب جانبية ثنائية الأبعاد صُنعت في 96 ساعة لـ GMTK Game Jam 2026. تبحث في قصر مهجور بفانوس يدوم 20 ثانية فقط."
- }
+  "ar": {
+    "jam": "GMTK Game Jam 2026",
+    "tagline": "\"معك 20 ثانية من الضوء. اجعلها تستحق.\"",
+    "badges": [
+      "رعب",
+      "استكشاف",
+      "جانبية"
+    ],
+    "summary": "ابحث في قصر مسكون بفانوس يدوم 20 ثانية فقط.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "القصة",
+        "paragraphs": [
+          "وأنت تتصفح ألبوم صور جدتك الراحلة القديم، تكتشف أنها أخفت كنزاً غامضاً في مكان ما داخل قصرها المهجور.",
+          "لا تحمل سوى فانوس قديم، وتدخل لتكشف الحقيقة. لكن الفانوس يدوم 20 ثانية فقط، وعندما يخبو ضوؤه يصبح القصر أخطر بكثير."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "كيف تعمل الـ 20 ثانية",
+        "items": [
+          {
+            "title": "الضوء ساعة",
+            "text": "يشتعل الفانوس 20 ثانية. وبينما يشتعل تقرأ الغرفة وترى المفاتيح والصناديق وتتحرك بأمان."
+          },
+          {
+            "title": "أبقِه حياً",
+            "text": "الشموع والشمع المنتشرة في القصر تطيل عمر الفانوس، فالاستكشاف دائماً مقايضة بين المخاطرة والضوء."
+          },
+          {
+            "title": "افتح واجمع",
+            "text": "اعثر على مفاتيح لفتح الغرف المخفية والصناديق، واجمع قطع الخريطة التي تكشف مكان الكنز. كل مفتاح يفتح شيئاً محدداً، وينتهي الأثر عند الصندوق الكبير في القبو الذي يحوي الجوهرة."
+          },
+          {
+            "title": "انجُ من الظلام",
+            "text": "القصر مسكون. عندما يخبو الضوء ويقترب الظلام يمكن للأشباح أن تأخذ روحك. والهدف أن تهرب بالكنز."
+          }
+        ]
+      },
+      {
+        "type": "keys",
+        "heading": "التحكم",
+        "items": [
+          {
+            "key": "A / D",
+            "action": "حركة"
+          },
+          {
+            "key": "E",
+            "action": "تفاعل"
+          },
+          {
+            "key": "Esc",
+            "action": "إيقاف مؤقت"
+          }
+        ]
+      }
+    ],
+    "info": {
+      "published": "26 يوليو 2026",
+      "developers": "فريق Orpita"
+    },
+    "alts": [
+      "مقدمة بأسلوب الكوميكس في The Last Lantern: فتاة تجد صورة القصر في ألبوم قديم",
+      "غرفة مظلمة يضيئها فانوس صغير مع إشارة لفتح باب",
+      "ضوء الفانوس يخبو في غرفة مظلمة مع إشارة للتفاعل",
+      "القاعة الرئيسية للقصر بثريا ودرج"
+    ],
+    "description": "The Last Lantern لعبة استكشاف رعب جانبية ثنائية الأبعاد صُنعت في 96 ساعة لـ GMTK Game Jam 2026. تبحث في قصر مهجور بفانوس يدوم 20 ثانية فقط."
+  }
 }

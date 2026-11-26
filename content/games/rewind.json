@@ -1,7 +1,7 @@
 {
   "en": {
     "jam": "Orpita Mini Game Jam 2026",
-    "tagline": "A retro platforming adventure created in 96 hours.",
+    "tagline": "A retro platforming adventure.",
     "badges": [
       "Platformer",
       "Action"
@@ -13,38 +13,21 @@
         "type": "text",
         "heading": "About the game",
         "paragraphs": [
-          "Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious virus drags them into a corrupted digital world where escaping is the only way back.",
-          "Jump across dangerous platforms, defeat enemy viruses, collect nostalgic icons, and survive a final encounter to restore the system."
+          "Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious Virus drags them into a corrupted digital world where escaping is the only way back.",
+          "Jump across dangerous platforms, defeat enemy viruses, collect nostalgic icons, and survive an epic final encounter to restore the system."
         ]
       },
       {
-        "type": "cards",
+        "type": "text",
         "heading": "Features",
-        "items": [
-          {
-            "title": "Retro computer world",
-            "text": "A world built from the look of an old computer."
-          },
-          {
-            "title": "Physics-based platforming",
-            "text": "Jump across dangerous platforms."
-          },
-          {
-            "title": "Data discs",
-            "text": "Collect data discs and nostalgic icons, and throw discs at enemy viruses."
-          },
-          {
-            "title": "Upgrades",
-            "text": "Trade collectibles for useful upgrades."
-          },
-          {
-            "title": "Multi-phase boss",
-            "text": "A final boss battle in several phases."
-          },
-          {
-            "title": "Original sound",
-            "text": "An original retro soundtrack and sound effects."
-          }
+        "paragraphs": [],
+        "list": [
+          "Retro computer-inspired world",
+          "Physics-based platforming",
+          "Collect Data Discs and nostalgic icons",
+          "Trade collectibles for useful upgrades",
+          "Multi-phase final boss battle",
+          "Original retro soundtrack and sound effects"
         ]
       },
       {
@@ -52,7 +35,7 @@
         "heading": "Controls",
         "items": [
           {
-            "key": "A / D  or  ← →",
+            "key": "A / D or Arrow Keys",
             "action": "Move"
           },
           {
@@ -60,8 +43,8 @@
             "action": "Jump"
           },
           {
-            "key": "Left Mouse / J",
-            "action": "Throw data disc"
+            "key": "Left Mouse Button or J",
+            "action": "Throw Data Disc"
           },
           {
             "key": "Esc",
@@ -71,10 +54,9 @@
       },
       {
         "type": "text",
-        "heading": "A practice jam",
+        "heading": "The jam",
         "paragraphs": [
-          "Rewind came out of the Orpita Mini Game Jam, an internal practice jam for Orpita members that ran from July 12 to July 16, 2026, made to simulate the full game jam experience before GMTK Game Jam 2026. Orpita was the only team, so the whole team made one game. The theme was Nostalgia.",
-          "The stated goals were to practice working under time limits, improve teamwork and communication, test development workflows and learn to manage scope. GMTK 2026 started on July 22."
+          "Created during the Orpita Mini Game Jam, a 96-hour collaborative game development challenge."
         ]
       }
     ],
@@ -83,12 +65,12 @@
     ],
     "info": {
       "published": "July 16, 2026",
-      "developers": "Orpita Team"
+      "developers": "Orpita Community, Kerollos Makar"
     }
   },
   "ar": {
     "jam": "Orpita Mini Game Jam 2026",
-    "tagline": "A retro platforming adventure created in 96 hours.",
+    "tagline": "A retro platforming adventure.",
     "badges": [
       "Platformer",
       "Action"
@@ -100,38 +82,21 @@
         "type": "text",
         "heading": "About the game",
         "paragraphs": [
-          "Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious virus drags them into a corrupted digital world where escaping is the only way back.",
-          "Jump across dangerous platforms, defeat enemy viruses, collect nostalgic icons, and survive a final encounter to restore the system."
+          "Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious Virus drags them into a corrupted digital world where escaping is the only way back.",
+          "Jump across dangerous platforms, defeat enemy viruses, collect nostalgic icons, and survive an epic final encounter to restore the system."
         ]
       },
       {
-        "type": "cards",
+        "type": "text",
         "heading": "Features",
-        "items": [
-          {
-            "title": "Retro computer world",
-            "text": "A world built from the look of an old computer."
-          },
-          {
-            "title": "Physics-based platforming",
-            "text": "Jump across dangerous platforms."
-          },
-          {
-            "title": "Data discs",
-            "text": "Collect data discs and nostalgic icons, and throw discs at enemy viruses."
-          },
-          {
-            "title": "Upgrades",
-            "text": "Trade collectibles for useful upgrades."
-          },
-          {
-            "title": "Multi-phase boss",
-            "text": "A final boss battle in several phases."
-          },
-          {
-            "title": "Original sound",
-            "text": "An original retro soundtrack and sound effects."
-          }
+        "paragraphs": [],
+        "list": [
+          "Retro computer-inspired world",
+          "Physics-based platforming",
+          "Collect Data Discs and nostalgic icons",
+          "Trade collectibles for useful upgrades",
+          "Multi-phase final boss battle",
+          "Original retro soundtrack and sound effects"
         ]
       },
       {
@@ -139,7 +104,7 @@
         "heading": "Controls",
         "items": [
           {
-            "key": "A / D  or  ← →",
+            "key": "A / D or Arrow Keys",
             "action": "Move"
           },
           {
@@ -147,8 +112,8 @@
             "action": "Jump"
           },
           {
-            "key": "Left Mouse / J",
-            "action": "Throw data disc"
+            "key": "Left Mouse Button or J",
+            "action": "Throw Data Disc"
           },
           {
             "key": "Esc",
@@ -158,10 +123,9 @@
       },
       {
         "type": "text",
-        "heading": "A practice jam",
+        "heading": "The jam",
         "paragraphs": [
-          "Rewind came out of the Orpita Mini Game Jam, an internal practice jam for Orpita members that ran from July 12 to July 16, 2026, made to simulate the full game jam experience before GMTK Game Jam 2026. Orpita was the only team, so the whole team made one game. The theme was Nostalgia.",
-          "The stated goals were to practice working under time limits, improve teamwork and communication, test development workflows and learn to manage scope. GMTK 2026 started on July 22."
+          "Created during the Orpita Mini Game Jam, a 96-hour collaborative game development challenge."
         ]
       }
     ],
@@ -170,7 +134,7 @@
     ],
     "info": {
       "published": "July 16, 2026",
-      "developers": "Orpita Team"
+      "developers": "Orpita Community, Kerollos Makar"
     }
   }
 }
