@@ -3,6 +3,8 @@ import type { Messages } from "@/i18n";
 import Blocks from "../Blocks";
 import Arrow from "../../Arrow";
 import ExtArrow from "../../ExtArrow";
+import CtaBanner from "./CtaBanner";
+import FactIcon from "./FactIcon";
 import GameGallery from "../game/GameGallery";
 
 /**
@@ -10,14 +12,30 @@ import GameGallery from "../game/GameGallery";
  * Other block types fall back to the shared renderer until they get their own article design.
  */
 export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messages }) {
+  let n = 0; // section counter for the numbered kickers
   return (
     <>
       {blocks.map((b, i) => {
         if (b.type === "text") {
+          const num = b.heading ? ++n : 0;
           return (
-            <section className="ar-text" key={i}>
-              {b.kicker && <p className="ar-sec-kicker">{b.kicker}</p>}
-              <h2>{b.heading}</h2>
+            <section className={num > 1 ? "ar-text ar-sx ar-sx-div" : num ? "ar-text ar-sx" : "ar-text"} key={i}>
+              {num > 0 && (
+                <div className="ar-sec-head" id={`section-${num}`}>
+                  <span className="ar-sec-chip" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
+                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="ar-sec-kicker">
+                      {String(num).padStart(2, "0")}
+                      {b.kicker ? ` · ${b.kicker}` : ""}
+                    </p>
+                    <h2>{b.heading}</h2>
+                  </div>
+                </div>
+              )}
               {b.quote && <blockquote className="cp-quote">{b.quote}</blockquote>}
               {b.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
@@ -34,9 +52,10 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
         }
         if (b.type === "facts") {
           return (
-            <ul className="ar-facts" key={i} style={{ "--cols": b.facts.length % 3 === 0 && b.facts.length > 3 ? 3 : Math.min(b.facts.length, 4) } as React.CSSProperties}>
+            <ul className={i === 0 ? "ar-facts ar-facts-lead" : "ar-facts"} key={i} style={{ "--cols": b.facts.length % 3 === 0 && b.facts.length > 3 ? 3 : Math.min(b.facts.length, 4) } as React.CSSProperties}>
               {b.facts.map((f) => (
                 <li className="glass" key={f.label}>
+                  <FactIcon label={f.label} />
                   <span>{f.label}</span>
                   <b>{f.value}</b>
                   {f.sub && <small>{f.sub}</small>}
@@ -56,6 +75,26 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
                 </li>
               ))}
             </ul>
+          );
+        }
+        if (b.type === "quote") {
+          return (
+            <blockquote className="ar-pull" key={i}>
+              <p>{b.text}</p>
+            </blockquote>
+          );
+        }
+        if (b.type === "steps") {
+          const short = b.items.every((t) => t.length <= 28);
+          return (
+            <ol className={short ? "ar-steps ar-steps-short" : "ar-steps"} key={i}>
+              {b.items.map((t, k) => (
+                <li key={t}>
+                  <i aria-hidden="true">{String(k + 1).padStart(2, "0")}</i>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ol>
           );
         }
         if (b.type === "callout") {
@@ -84,23 +123,7 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
           );
         }
         if (b.type === "cta") {
-          return (
-            <section className="ar-cta glass" key={i}>
-              {b.heading && <h2>{b.heading}</h2>}
-              {b.text && <p>{b.text}</p>}
-              <a className="btn" href={b.href} {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                {b.label} {b.external ? <ExtArrow /> : <Arrow />}
-              </a>
-              {b.source && (
-                <p className="ar-source">
-                  {m.pages.source}:{" "}
-                  <a href={b.source.href} target="_blank" rel="noopener noreferrer">
-                    {b.source.label}
-                  </a>
-                </p>
-              )}
-            </section>
-          );
+          return <CtaBanner key={i} heading={b.heading} text={b.text} label={b.label} href={b.href} external={b.external} source={b.source} sourceWord={m.pages.source} />;
         }
         return <Blocks blocks={[b]} key={i} />;
       })}
@@ -108,12 +131,49 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
   );
 }
 
-/** Reading time in whole minutes, at about 200 words a minute. */
+/** All text a reader sees in a block, so the reading time and the word count use the same words. */
+export function blockText(b: Block): string[] {
+  switch (b.type) {
+    case "text":
+      return [b.kicker ?? "", b.heading, b.quote ?? "", ...b.paragraphs, ...(b.list ?? [])];
+    case "facts":
+      return b.facts.flatMap((f) => [f.label, f.value, f.sub ?? ""]);
+    case "people":
+      return b.people.flatMap((p) => [p.name, p.role]);
+    case "quote":
+      return []; // repeats a sentence already counted in the text
+    case "steps":
+      return b.items;
+    case "callout":
+      return [b.heading, ...b.paragraphs];
+    case "image":
+      return [b.image.caption ?? ""];
+    case "photos":
+      return [b.credit ?? "", ...b.images.map((x) => x.caption ?? "")];
+    case "cta":
+      return [b.heading ?? "", b.text ?? "", b.label];
+    case "cards":
+      return [b.heading, ...b.items.flatMap((x) => [x.title, x.text])];
+    case "gallery":
+      return [b.heading, ...b.images.map((x) => x.caption ?? "")];
+    case "figures":
+      return b.images.map((x) => x.caption ?? "");
+    case "keys":
+      return [b.heading, ...b.items.flatMap((x) => [x.key, x.action])];
+    case "stats":
+      return [b.heading, ...b.items.flatMap((x) => [x.value, x.label]), b.note ?? ""];
+    case "quotes":
+      return [b.heading, ...b.items.flatMap((x) => [x.text, x.who]), b.note ?? ""];
+    case "team":
+      return [b.heading, b.note ?? "", ...b.groups.flatMap((g) => [g.title, ...g.people.flatMap((p) => [p.name, p.role ?? ""])])];
+  }
+}
+
+export function wordCount(blocks: Block[]): number {
+  return blocks.reduce((n, b) => n + blockText(b).join(" ").split(/\s+/).filter(Boolean).length, 0);
+}
+
+/** Reading time in whole minutes (rounded up), at about 200 words a minute, minimum 1. */
 export function readingMinutes(blocks: Block[]): number {
-  const words = blocks.reduce((n, b) => {
-    if (b.type !== "text") return n;
-    const text = [b.heading, b.quote ?? "", ...b.paragraphs, ...(b.list ?? [])].join(" ");
-    return n + text.split(/\s+/).filter(Boolean).length;
-  }, 0);
-  return Math.max(1, Math.round(words / 200));
+  return Math.max(1, Math.ceil(wordCount(blocks) / 200));
 }

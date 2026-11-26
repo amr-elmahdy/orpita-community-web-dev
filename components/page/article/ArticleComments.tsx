@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { commentsConfigured } from "@/lib/comments";
+import Arrow from "../../Arrow";
 import Comments from "../game/Comments";
 import CommentForm from "../game/CommentForm";
 
@@ -39,7 +40,7 @@ export default function ArticleComments({ slug }: { slug: string }) {
             <p>Leave a comment.</p>
           </div>
           <button className="btn" type="button" ref={opener} onClick={open} aria-haspopup="dialog">
-            Leave a comment
+            Leave a comment <Arrow />
           </button>
         </div>
         <dialog className="gp-dialog gp-ratedialog glass" ref={dialog} aria-labelledby="ar-comment-dialog-title" onClick={(e) => e.target === dialog.current && close()}>

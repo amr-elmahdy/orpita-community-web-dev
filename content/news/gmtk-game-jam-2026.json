@@ -12,14 +12,6 @@
    "description": "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%. Here is how the team made it in 96 hours.",
    "blocks": [
     {
-     "type": "text",
-     "heading": "Our second GMTK",
-     "paragraphs": [
-      "GMTK Game Jam is an annual game-making marathon hosted by Game Maker's Toolkit. Thousands of people try to build a game around one theme in about four days. The 2026 jam ran from July 22 to July 26, and the theme was Count Down.",
-      "It was our second time. In 2025 we entered for the first time with One More Day and learned a lot from it. In 2026 we came back with more experience and more ambition."
-     ]
-    },
-    {
      "type": "facts",
      "facts": [
       {
@@ -39,11 +31,23 @@
     },
     {
      "type": "text",
+     "heading": "Our second GMTK",
+     "paragraphs": [
+      "GMTK Game Jam is an annual game-making marathon hosted by Game Maker's Toolkit. Thousands of people try to build a game around one theme in about four days. The 2026 jam ran from July 22 to July 26, and the theme was Count Down.",
+      "It was our second time. In 2025 we entered for the first time with One More Day and learned a lot from it. In 2026 we came back with more experience and more ambition."
+     ]
+    },
+    {
+     "type": "text",
      "heading": "From a theme to a lantern",
      "paragraphs": [
       "The Last Lantern is a 2D side-scrolling horror exploration game. While looking through your late grandmother's photo album, you find out she hid a treasure somewhere inside her abandoned mansion. You go in with an old lantern, but it only lasts 20 seconds. When the light fades, the mansion becomes far more dangerous.",
       "That is how the theme shows up: the countdown is the lantern. You search rooms, find keys to unlock new areas and chests, collect map pieces that reveal the treasure, and keep the lantern alive with candles and wax. The trail ends at a big chest in the basement that holds the gem. The mansion is haunted, and if the darkness closes in, the ghosts take your soul. Every decision is a trade between exploring further and staying safe."
      ]
+    },
+    {
+     "type": "quote",
+     "text": "That is how the theme shows up: the countdown is the lantern."
     },
     {
      "type": "image",
@@ -63,6 +67,10 @@
       "When the team finally settled on an idea, it disagreed on the perspective: top-down or side-scroller. The developers worked the entire first day assuming top-down. On day two they discovered that design meant a side-scroller. In a 96-hour jam that is a late surprise, but the team adapted and finished the game. There were bugs along the way too. At one point a version was uploaded to itch.io without the lighting at all, which is a problem when the light is the core of the game. It was fixed, and now it is a moment we laugh about.",
       "We took two lessons from it. Game design has to be organized early, and every critical role needs a Plan B in case someone becomes unavailable."
      ]
+    },
+    {
+     "type": "quote",
+     "text": "Game design has to be organized early, and every critical role needs a Plan B in case someone becomes unavailable."
     },
     {
      "type": "text",

@@ -12,21 +12,6 @@
    "description": "Orpita ran an internal practice game jam in July 2026 to prepare for GMTK Game Jam 2026. It produced the game Rewind.",
    "blocks": [
     {
-     "type": "text",
-     "heading": "A nostalgic idea",
-     "paragraphs": [
-      "The theme was Nostalgia, and the team leaned into it. As we understand it, the idea took its jumping-up-the-platforms feel from an old Windows XP-era platformer, added a twist of closing and destroying viruses, and trapped the player inside an old computer from that era. It is a light, fun and charming idea, which suits a practice jam."
-     ]
-    },
-    {
-     "type": "text",
-     "heading": "Practice first",
-     "paragraphs": [
-      "The Orpita Mini Game Jam ran from July 12 to July 16, 2026. It was an internal practice jam for Orpita members only, made to simulate the full game jam experience before GMTK Game Jam 2026, which started on July 22. Orpita was the only team, so the whole team built one game together. The point was learning and practice, not competition. That simulation most likely helped us a lot at GMTK.",
-      "The jam page was published on jams.team, and the finished game was released on itch.io on July 16."
-     ]
-    },
-    {
      "type": "facts",
      "facts": [
       {
@@ -50,11 +35,29 @@
     },
     {
      "type": "text",
+     "heading": "A nostalgic idea",
+     "paragraphs": [
+      "The theme was Nostalgia, and the team leaned into it. As we understand it, the idea took its jumping-up-the-platforms feel from an old Windows XP-era platformer, added a twist of closing and destroying viruses, and trapped the player inside an old computer from that era. It is a light, fun and charming idea, which suits a practice jam."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Practice first",
+     "paragraphs": [
+      "The Orpita Mini Game Jam ran from July 12 to July 16, 2026. It was an internal practice jam for Orpita members only, made to simulate the full game jam experience before GMTK Game Jam 2026, which started on July 22. Orpita was the only team, so the whole team built one game together. The point was learning and practice, not competition. That simulation most likely helped us a lot at GMTK.",
+      "The jam page was published on jams.team, and the finished game was released on itch.io on July 16."
+     ]
+    },
+    {
+     "type": "text",
      "heading": "What we practiced",
      "paragraphs": [
       "Members went through every stage of a real jam under a strict deadline: brainstorming and planning, development, testing, polishing and submitting a finished game. The stated objectives were to:"
-     ],
-     "list": [
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
       "Practice working under time constraints.",
       "Improve teamwork and communication.",
       "Test development workflows and pipelines.",

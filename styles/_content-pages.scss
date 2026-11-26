@@ -3696,9 +3696,21 @@ html.gp-locked {
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: min(55svh, 440px);
-  padding: 104px 20px 28px;
+  min-height: 0;
+  max-height: 55svh;
+  padding: 128px 20px 30px;
+  color: #f3f0ff;
   overflow: hidden;
+}
+/* all hero layers live in one media box that fades to transparent at the bottom, so the page background shows through */
+.ar-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
 }
 .ar-hero-img {
   position: absolute;
@@ -3706,24 +3718,52 @@ html.gp-locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -3;
+  z-index: -5;
 }
-/* purple tint that fades into the page, plus a dark scrim at the bottom for the title */
-.ar-hero:before {
+/* royal purple tint at the top and edges, fading into the page background at the bottom edge */
+.ar-hero-media:before {
   content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background:
+    linear-gradient(90deg, #2a166acc 0%, #2a166a00 28%, #2a166a00 72%, #2a166acc 100%),
+    linear-gradient(180deg, #3b1f8cb3 0%, #2a166a66 38%, #1a0e4a33 60%, #1a0e4a00 100%);
+}
+/* bottom scrim for the title, ending on the page background so there is no hard cut */
+.ar-hero-media:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(0deg, #06030fe6 0%, #06030fe6 18%, #06030fb3 46%, #06030f40 74%, #06030f00 100%);
+}
+.ar-hero-grid {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(180deg, #3b1f8c66 0%, #2a1668aa 55%, var(--bg) 100%);
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
 }
-.ar-hero:after {
-  content: "";
+.ar-hero-glow {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(0deg, #06030fe6 0%, #06030fb3 38%, #06030f00 75%);
+  z-index: -2;
+  pointer-events: none;
+  left: 50%;
+  bottom: -10%;
+  width: min(900px, 150%);
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 60%, #6d4cf055 0%, #4a2fe022 45%, transparent 70%);
+  filter: blur(40px);
 }
 .ar-hero-body {
+  position: relative;
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
@@ -3733,6 +3773,10 @@ html.gp-locked {
   gap: 14px;
 }
 .ar-back {
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -3754,20 +3798,90 @@ html.gp-locked {
 .ar-back:hover {
   border-color: #c4b5fd88;
 }
-.ar-kicker {
-  margin: 0;
-  font: 500 12px/1.4 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #d9ccff;
-}
 .ar-hero h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(32px, 8.4vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-shadow: 0 2px 24px #000a;
+  font-size: clamp(36px, 9.6vw, 64px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 28px #000b;
+  text-wrap: balance;
+}
+.ar-dek {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d9ccffcc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 14px #000a;
+}
+.ar-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ar-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 9px;
+  border-radius: 999px;
+  border: 1px solid #ffffff26;
+  background: #ffffff12;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 500 10px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6dcff;
+}
+.ar-chips svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #b9a4ff;
+}
+/* entrance: once on load, staggered, no loop */
+@keyframes ar-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.ar-hero h1,
+.ar-dek,
+.ar-chips {
+  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+.ar-hero h1 {
+  animation-delay: 0.1s;
+}
+.ar-dek {
+  animation-delay: 0.22s;
+}
+.ar-chips {
+  animation-delay: 0.34s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-hero h1,
+  .ar-dek,
+  .ar-chips {
+    animation: none;
+  }
 }
 .ar-body {
   width: 100%;
@@ -3830,8 +3944,21 @@ html.gp-locked {
 }
 @include tokens.tablet-up {
   .ar-hero {
-    min-height: min(70vh, 600px);
-    padding: 120px 40px 48px;
+    max-height: 65vh;
+    padding: 170px 40px 52px;
+  }
+  .ar-chips li {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 6px 12px 6px 10px;
+    gap: 7px;
+  }
+  .ar-back {
+    top: 96px;
+    left: max(40px, calc((100% - 720px) / 2));
+  }
+  .ar-dek {
+    font-size: 18px;
   }
   .ar-body {
     padding: 56px 0 8px;
@@ -3865,6 +3992,37 @@ html.gp-locked {
   padding: 18px 10px;
   border-radius: 18px;
   text-align: center;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #1a1040e6, #0d0824e6) padding-box,
+    linear-gradient(135deg, #8b6bff99, #ffffff14 42%, #4a2fe066) border-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ar-fact-icon {
+  width: 20px;
+  height: 20px;
+  color: #a78bfa;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ar-facts li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
+}
+/* first block: the strip sits on the hero's bottom edge */
+.ar-hero.has-lead {
+  padding-bottom: 84px;
+  max-height: calc(55svh + 60px);
+}
+.ar-facts-lead {
+  position: relative;
+  z-index: 3;
+  margin-top: -84px;
+  margin-bottom: 8px;
 }
 .ar-facts span {
   font: 500 11px/1.2 "JetBrains Mono", monospace;
@@ -3873,14 +4031,13 @@ html.gp-locked {
   color: var(--v4);
 }
 .ar-facts b {
-  font-size: clamp(20px, 5.6vw, 26px);
+  font-size: clamp(15px, 4.4vw, 26px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #b9a4ff;
   text-shadow: 0 0 22px #7c5cff66;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 /* an odd last tile on the phone grid spans the full row */
 .ar-facts li:last-child:nth-child(odd) {
@@ -3902,10 +4059,18 @@ html.gp-locked {
     padding: 24px 14px;
   }
   .ar-facts b {
-    font-size: 28px;
+    font-size: 25px;
   }
   .ar-facts li:last-child:nth-child(odd) {
     grid-column: auto;
+  }
+  .ar-hero.has-lead {
+    padding-bottom: 110px;
+    max-height: calc(65vh + 70px);
+  }
+  .ar-facts-lead {
+    margin-top: -112px;
+    margin-bottom: 12px;
   }
 }
 
@@ -4009,15 +4174,20 @@ html.gp-locked {
 }
 
 /* Article image and photo carousel */
+/* Content images break out of the text column: edge to edge on phone, up to 1000px on desktop */
 .ar-image {
-  margin: 0;
+  margin: 0 -20px;
 }
 .ar-image img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 20px;
-  border: 1px solid #ffffff14;
+  border-radius: 0;
+  border: 0;
+  border-block: 1px solid #ffffff14;
+}
+.ar-image figcaption {
+  padding-inline: 20px;
 }
 .ar-image figcaption,
 .gp-credit {
@@ -4036,9 +4206,17 @@ html.gp-locked {
   padding: 0;
 }
 @include tokens.tablet-up {
-  .ar-photos {
+  .ar-photos,
+  .ar-image {
     width: min(1000px, calc(100vw - 80px));
     margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
+  }
+  .ar-image img {
+    border-radius: 20px;
+    border: 1px solid #ffffff14;
+  }
+  .ar-image figcaption {
+    padding-inline: 0;
   }
 }
 
@@ -4098,4 +4276,522 @@ html.gp-locked {
   font-size: 16px;
   line-height: 1.6;
   color: #ddd6f0;
+}
+
+
+/* Article page atmosphere: the site's page-anchored purple blobs and grid, repeated down a long page, drifting slightly on scroll */
+.ar-bg {
+  background-image:
+    radial-gradient(circle 425px at 0% 600px, #4726af33, transparent 68%),
+    radial-gradient(circle 425px at 100% 1500px, #4726af33, transparent 68%),
+    linear-gradient(#ffffff05 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+  background-size:
+    100% 2400px,
+    100% 2400px,
+    64px 64px,
+    64px 64px;
+  background-repeat: repeat-y, repeat-y, repeat, repeat;
+}
+@keyframes ar-drift-a {
+  to {
+    transform: translateY(-140px);
+  }
+}
+@keyframes ar-drift-b {
+  to {
+    transform: translateY(120px);
+  }
+}
+@keyframes ar-drift-bg {
+  to {
+    background-position:
+      0 -180px,
+      0 -120px,
+      0 0,
+      0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .ar-bg {
+      animation: ar-drift-bg linear both;
+      animation-timeline: scroll(root block);
+    }
+    .ar-bg i:nth-child(odd) {
+      animation: ar-drift-a linear both;
+      animation-timeline: scroll(root block);
+    }
+    .ar-bg i:nth-child(even) {
+      animation: ar-drift-b linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Numbered section heads with an icon chip, and hairline dividers between sections */
+.ar-sx {
+  position: relative;
+}
+.ar-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.ar-sec-head h2 {
+  margin: 0;
+  padding-top: 0;
+}
+.ar-text .ar-sec-head h2:before {
+  display: none;
+}
+.ar-sec-head .ar-sec-kicker {
+  margin: 0 0 6px;
+}
+.ar-sec-chip {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #c9b8ff;
+  border: 1px solid #a78bfa44;
+  background: linear-gradient(145deg, #4a2fe055, #7c5cff22);
+  box-shadow: 0 0 18px #7c5cff33;
+}
+.ar-sec-chip svg {
+  width: 18px;
+  height: 18px;
+}
+.ar-sx-div:before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b6bffcc 50%, transparent);
+}
+.ar-sx-div:after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #b9a4ff;
+  box-shadow: 0 0 12px 3px #7c5cffaa;
+}
+@include tokens.tablet-up {
+  .ar-sec-head {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .ar-sec-chip {
+    margin-top: 4px;
+  }
+  .ar-sx-div:before {
+    top: 26px;
+  }
+  .ar-sx-div:after {
+    top: 23px;
+  }
+}
+
+
+/* Reading progress bar (article pages): above the header, soft glow on the fill edge */
+body:has(.ar) .prog {
+  height: 3px;
+  background: linear-gradient(90deg, #4a2fe0, #8b6bff 70%, #c4b5fd);
+  box-shadow: 0 0 12px 1px #8b6bffaa;
+}
+/* section anchors land below the fixed header */
+.ar-sec-head {
+  scroll-margin-top: 104px;
+}
+
+/* On this page rail: desktop only, fixed in the right margin beside the reading column */
+.ar-rail {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .ar-rail {
+    display: block;
+    position: fixed;
+    z-index: 5;
+    top: 120px;
+    left: calc(50% + 360px + 36px);
+    width: min(230px, calc(50vw - 360px - 36px - 20px));
+    max-height: calc(100vh - 160px);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+  .ar-rail.is-on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .ar-rail-title {
+    margin: 0 0 10px;
+    font: 500 10px/1.2 "JetBrains Mono", monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8f82c4;
+  }
+  .ar-rail ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 1px solid #ffffff14;
+  }
+  .ar-rail li a {
+    position: relative;
+    display: block;
+    padding: 6px 0 6px 12px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #9a90c4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .ar-rail li a:hover {
+    color: #e6dcff;
+  }
+  .ar-rail li a.on {
+    color: #c9b8ff;
+    font-weight: 600;
+  }
+  .ar-rail li a.on:before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #8b6bff, #c4b5fd);
+    box-shadow: 0 0 8px #8b6bff99;
+  }
+  .ar-rail-facts {
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid #ffffff14;
+    display: grid;
+    gap: 10px;
+  }
+  .ar-rail-facts div {
+    display: grid;
+    gap: 2px;
+  }
+  .ar-rail-facts dt {
+    font: 500 9.5px/1.2 "JetBrains Mono", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8f82c4;
+  }
+  .ar-rail-facts dd {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d9ccff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-rail {
+    transition: none;
+  }
+}
+
+/* Pull quote: one sentence from the article in display type, with a glowing bar and a large quotation mark */
+.ar-pull {
+  position: relative;
+  margin: 18px 0;
+  padding: 8px 0 8px 26px;
+}
+.ar-pull:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #c4b5fd, #7c5cff 55%, #4a2fe0);
+  box-shadow: 0 0 22px #7c5cffaa;
+}
+.ar-pull:after {
+  content: "\201C";
+  position: absolute;
+  left: 22px;
+  top: -34px;
+  font: 800 120px/1 Sora, sans-serif;
+  color: #7c5cff33;
+  pointer-events: none;
+}
+.ar-pull p {
+  position: relative;
+  margin: 0;
+  font: 700 clamp(24px, 6.6vw, 28px) / 1.28 Sora, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  background: linear-gradient(100deg, #f3efff, #b9a4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Steps: an existing list as numbered glass cards */
+.ar-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.ar-steps li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #1a1040e6, #0d0824e6) padding-box,
+    linear-gradient(135deg, #8b6bff99, #ffffff14 42%, #4a2fe066) border-box;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ar-steps i {
+  min-width: 2.1ch;
+  font: 800 34px/1 Sora, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #8b6bff, #d9ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ar-steps span {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #f3f0ff;
+}
+.ar-steps li:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ar-steps li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
+}
+@include tokens.tablet-up {
+  .ar-pull {
+    margin: 28px 0;
+    padding: 10px 0 10px 36px;
+  }
+  .ar-pull:after {
+    left: 30px;
+    top: -44px;
+    font-size: 160px;
+  }
+  .ar-pull p {
+    font-size: 36px;
+  }
+  .ar-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: min(1000px, calc(100vw - 80px));
+    margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
+  }
+  .ar-steps-short {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ar-steps li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ar-steps-short li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .ar-steps li {
+    padding: 22px 24px;
+  }
+}
+
+
+/* CTA banner v2: wide glass panel over a purple radial glow, gradient border, faint grid like the home call to action */
+.ar-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 40px 22px 32px;
+  border-radius: 28px;
+  border: 1px solid transparent;
+  text-align: center;
+  background:
+    radial-gradient(90% 130% at 50% 0, #5a3cff66, #2a1a8c33 50%, transparent 80%) padding-box,
+    linear-gradient(160deg, #150c3ae6, #0a0620f2) padding-box,
+    linear-gradient(135deg, #a78bfacc, #ffffff1f 40%, #4a2fe099) border-box;
+  box-shadow: 0 30px 80px -30px #5a3cff66;
+}
+.ar-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask: radial-gradient(circle at 50% 0, #000, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, #000, transparent 70%);
+}
+.ar-banner h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(24px, 6.6vw, 32px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+}
+.ar-banner-text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e0d9ff;
+}
+.ar-banner .btn {
+  background: #fff;
+  color: #2a1a8c;
+  box-shadow: 0 16px 40px -12px #0009;
+}
+.ar-banner .link-ext {
+  width: 18px;
+  height: 18px;
+}
+.ar-rv {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s var(--ease, ease),
+    transform 0.9s var(--ease, ease),
+    filter 0.9s var(--ease, ease);
+}
+.ar-rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+@include tokens.tablet-up {
+  .ar-banner {
+    width: min(1000px, calc(100vw - 80px));
+    margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
+    padding: 56px 40px 40px;
+    gap: 20px;
+  }
+  .ar-banner h2 {
+    max-width: 22ch;
+    font-size: 32px;
+  }
+}
+
+
+/* Scroll reveal (transform and opacity only). The animation uses a backwards fill, so hover transforms still work afterwards. */
+.ar-rise:not(.in) {
+  opacity: 0;
+}
+.ar-rise.in {
+  animation: ar-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-rise:not(.in) {
+    opacity: 1;
+  }
+  .ar-rise.in {
+    animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ar-people li,
+  .ar-callout {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ar-people li:hover,
+  .ar-callout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
+}
+
+/* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
+.ar-comments .gp-ratecta-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 160% at 0 0, #5a3cff40, transparent 70%) padding-box,
+    linear-gradient(160deg, #150c3ad9, #0a0620eb) padding-box,
+    linear-gradient(135deg, #a78bfa99, #ffffff1a 45%, #4a2fe073) border-box;
+  box-shadow: 0 20px 50px -30px #5a3cff55;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ar-comments .gp-ratecta-card h2 {
+  color: #fff;
+}
+.ar-comments .gp-ratecta-card p {
+  color: #d3c9ff;
+}
+.ar-comments .gp-ratecta-card .btn {
+  flex: 0 0 auto;
+}
+@media (max-width: 520px) {
+  .ar-comments .gp-ratecta-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.ar-more .nc {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ar-more .nc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
 }

@@ -8,14 +8,6 @@
    "description": "Orpita joins GMTK Game Jam 2025! Follow our 96-hour challenge to create a complete game. Read about our first major game jam experience.",
    "blocks": [
     {
-     "type": "text",
-     "heading": "How It Started",
-     "paragraphs": [
-      "We weren't ready. Like, really weren't ready.",
-      "Half our team was still in training when GMTK 2025 was announced. But we looked at each other and thought, \"Let's just try it.\" That's how One More Day happened."
-     ]
-    },
-    {
      "type": "facts",
      "facts": [
       {
@@ -34,6 +26,14 @@
        "label": "Our first",
        "value": "Game jam"
       }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "How It Started",
+     "paragraphs": [
+      "We weren't ready. Like, really weren't ready.",
+      "Half our team was still in training when GMTK 2025 was announced. But we looked at each other and thought, \"Let's just try it.\" That's how One More Day happened."
      ]
     },
     {
@@ -87,11 +87,19 @@
      ]
     },
     {
+     "type": "quote",
+     "text": "Someone even commented that our pixel art was so nice they forgot about the emergency and just wandered around outside the hospital."
+    },
+    {
      "type": "text",
      "heading": "What We Learned",
      "paragraphs": [
       "Mostly that you don't need to be ready to start. You figure things out as you go. Working with people across different time zones and backgrounds taught us a lot about collaboration and trust."
      ]
+    },
+    {
+     "type": "quote",
+     "text": "Mostly that you don't need to be ready to start."
     },
     {
      "type": "image",
@@ -110,81 +118,92 @@
      ]
     },
     {
-     "type": "team",
+     "type": "text",
      "heading": "The Creative Minds Behind the Project",
-     "groups": [
+     "paragraphs": []
+    },
+    {
+     "type": "people",
+     "people": [
       {
-       "title": "Game Design",
-       "people": [
-        {
-         "name": "Youssef Soliman"
-        },
-        {
-         "name": "Nourhan Amr"
-        },
-        {
-         "name": "Mariam Motaz"
-        },
-        {
-         "name": "Amira Emad"
-        },
-        {
-         "name": "Fatima Nadder"
-        }
-       ]
+       "name": "Youssef Soliman",
+       "initials": "YS",
+       "role": "Game Design"
       },
       {
-       "title": "Development",
-       "people": [
-        {
-         "name": "Mark Asaad"
-        },
-        {
-         "name": "Mahmoud"
-        },
-        {
-         "name": "Fares Khaled"
-        },
-        {
-         "name": "Sherifa Sayed"
-        },
-        {
-         "name": "Youssef Amr"
-        }
-       ]
+       "name": "Nourhan Amr",
+       "initials": "NA",
+       "role": "Game Design"
       },
       {
-       "title": "Art",
-       "people": [
-        {
-         "name": "Esraa"
-        },
-        {
-         "name": "Chase (Gobstopper)",
-         "role": "volunteer"
-        },
-        {
-         "name": "Kino",
-         "role": "volunteer"
-        }
-       ]
+       "name": "Mariam Motaz",
+       "initials": "MM",
+       "role": "Game Design"
       },
       {
-       "title": "Audio",
-       "people": [
-        {
-         "name": "Amr Elkhelawy",
-         "role": "volunteer"
-        },
-        {
-         "name": "Josif Ali (Jomoa)",
-         "role": "volunteer"
-        },
-        {
-         "name": "Alex",
-         "role": "volunteer"
-        }
-       ]
+       "name": "Amira Emad",
+       "initials": "AE",
+       "role": "Game Design"
+      },
+      {
+       "name": "Fatima Nadder",
+       "initials": "FN",
+       "role": "Game Design"
+      },
+      {
+       "name": "Mark Asaad",
+       "initials": "MA",
+       "role": "Development"
+      },
+      {
+       "name": "Mahmoud",
+       "initials": "MA",
+       "role": "Development"
+      },
+      {
+       "name": "Fares Khaled",
+       "initials": "FK",
+       "role": "Development"
+      },
+      {
+       "name": "Sherifa Sayed",
+       "initials": "SS",
+       "role": "Development"
+      },
+      {
+       "name": "Youssef Amr",
+       "initials": "YA",
+       "role": "Development"
+      },
+      {
+       "name": "Esraa",
+       "initials": "ES",
+       "role": "Art"
+      },
+      {
+       "name": "Chase (Gobstopper)",
+       "initials": "CG",
+       "role": "Art · volunteer"
+      },
+      {
+       "name": "Kino",
+       "initials": "KI",
+       "role": "Art · volunteer"
+      },
+      {
+       "name": "Amr Elkhelawy",
+       "initials": "AE",
+       "role": "Audio · volunteer"
+      },
+      {
+       "name": "Josif Ali (Jomoa)",
+       "initials": "JA",
+       "role": "Audio · volunteer"
+      },
+      {
+       "name": "Alex",
+       "initials": "AL",
+       "role": "Audio · volunteer"
       }
      ]
     },

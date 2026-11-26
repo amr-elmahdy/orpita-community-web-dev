@@ -12,14 +12,6 @@
    "description": "Catastrophe, a cursed casino card game, finished in the top 11% of more than 2,300 games at Brackeys Game Jam 2026.2, and #46 in Visuals.",
    "blocks": [
     {
-     "type": "text",
-     "heading": "The jam",
-     "paragraphs": [
-      "Brackeys Game Jam is one of the big community game jams on itch.io. It runs twice a year, it is hosted by the Brackeys team, and it works on peer review: after the jam ends, participants rate each other's games in six categories. Those categories are Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio.",
-      "The 2026.2 edition ran from August 23 to August 30, 2026. The theme was Everybody Lies."
-     ]
-    },
-    {
      "type": "facts",
      "facts": [
       {
@@ -39,11 +31,23 @@
     },
     {
      "type": "text",
+     "heading": "The jam",
+     "paragraphs": [
+      "Brackeys Game Jam is one of the big community game jams on itch.io. It runs twice a year, it is hosted by the Brackeys team, and it works on peer review: after the jam ends, participants rate each other's games in six categories. Those categories are Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio.",
+      "The 2026.2 edition ran from August 23 to August 30, 2026. The theme was Everybody Lies."
+     ]
+    },
+    {
+     "type": "text",
      "heading": "A theme about trust",
      "paragraphs": [
       "\"Everybody lies\" is an easy theme to say and a hard one to build a game around. Our team turned it into the way you play. In Catastrophe you sit at a cursed casino table across from the Grim Reaper in disguise, and nothing you see can be taken at face value. Numbers flicker and move because of a curse on your eyes. Whispers fill your head, and some of them tell the truth and some of them lie. Even the glass of milk the casino offers you when a curse begins might save you or betray you.",
       "The game page sums it up in three words: trust no one."
      ]
+    },
+    {
+     "type": "quote",
+     "text": "The game page sums it up in three words: trust no one."
     },
     {
      "type": "text",
@@ -85,6 +89,10 @@
      "paragraphs": [
       "The art style got the strongest reaction, and commenters liked the idea of the game. We were a bit behind on enjoyment and theme fit, so we did not highlight those. Along with The Last Lantern, Catastrophe is one of the games we are most proud of, especially for its art style."
      ]
+    },
+    {
+     "type": "quote",
+     "text": "Along with The Last Lantern, Catastrophe is one of the games we are most proud of, especially for its art style."
     },
     {
      "type": "text",

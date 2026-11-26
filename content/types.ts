@@ -6,6 +6,8 @@ export type Block =
   | { type: "cards"; heading: string; items: { title: string; text: string }[] }
   | { type: "gallery"; heading: string; images: Img[] }
   | { type: "figures"; images: Img[] }
+  | { type: "quote"; text: string }
+  | { type: "steps"; items: string[] }
   | { type: "people"; people: { name: string; initials: string; role: string }[] }
   | { type: "callout"; heading: string; paragraphs: string[] }
   | { type: "image"; image: Img }
