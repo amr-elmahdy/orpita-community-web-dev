@@ -9,7 +9,6 @@ import { GENERAL_CATEGORIES, loadGeneralRatings, ratingsConfigured, type General
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
 import RateForm from "./RateForm";
-import Star from "./Star";
 import Wreath from "./Wreath";
 
 type Cats = Messages["games"]["categories"];
@@ -39,7 +38,7 @@ const unglow = (e: React.PointerEvent<HTMLElement>) => {
  * Jam view: overall star, category bars with score and top %, and record badges for results in the top 20%.
  * General view: reads from the ratings source; shows an empty state until one is connected and has data.
  */
-export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
+export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
@@ -54,7 +53,7 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
   }, [slug, reload, tab]);
   if (!rating && !jam) return null;
 
-  const categories = GENERAL_CATEGORIES.filter((c) => hasStory || !c.needsStory);
+  const categories = GENERAL_CATEGORIES;
   const genVals = categories.map((c) => general?.averages[c.key]).filter((v): v is number => typeof v === "number");
   const genAvg = genVals.length ? genVals.reduce((a, b) => a + b, 0) / genVals.length : null;
   const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
@@ -177,7 +176,7 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
           </div>
         </div>
       )}
-      {tab === "general" && ratingsConfigured && <RateForm slug={slug} hasStory={hasStory} onSaved={() => setReload((n) => n + 1)} />}
+      {tab === "general" && ratingsConfigured && <RateForm slug={slug} onSaved={() => setReload((n) => n + 1)} />}
     </section>
   );
 }

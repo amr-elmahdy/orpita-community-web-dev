@@ -5,9 +5,9 @@ import { GENERAL_CATEGORIES, hasRatedGeneral, submitGeneralRating, type GeneralC
 
 type State = "idle" | "sending" | "done" | "already" | "error";
 
-/** Rate-this-game form: 1 to 5 per category. Story is optional. One rating per visitor (enforced by the database rules). */
-export default function RateForm({ slug, hasStory, onSaved }: { slug: string; hasStory: boolean; onSaved: () => void }) {
-  const cats = GENERAL_CATEGORIES.filter((c) => hasStory || !c.needsStory);
+/** Rate-this-game form: 1 to 5 per category. One rating per visitor (enforced by the database rules). */
+export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () => void }) {
+  const cats = GENERAL_CATEGORIES;
   const [vals, setVals] = useState<Partial<Record<GeneralCategory["key"], number>>>({});
   const [state, setState] = useState<State>("idle");
   useEffect(() => {
@@ -25,12 +25,11 @@ export default function RateForm({ slug, hasStory, onSaved }: { slug: string; ha
       </p>
     );
   }
-  const ready = cats.every((c) => c.needsStory || vals[c.key]);
+  const ready = cats.every((c) => vals[c.key]);
   const send = async () => {
     setState("sending");
     try {
-      const r: NewRating = { fun: vals.fun!, creativity: vals.creativity!, audio: vals.audio!, art: vals.art! };
-      if (hasStory && vals.story) r.story = vals.story;
+      const r = { ...vals } as NewRating;
       await submitGeneralRating(slug, r);
       setState("done");
       onSaved();
@@ -53,7 +52,6 @@ export default function RateForm({ slug, hasStory, onSaved }: { slug: string; ha
           <li key={c.key}>
             <span className="gp-rate-name">
               {c.label}
-              {c.needsStory && <small> (optional)</small>}
             </span>
             <span className="gp-rate-stars" role="radiogroup" aria-label={c.label}>
               {[1, 2, 3, 4, 5].map((n) => (
@@ -64,7 +62,7 @@ export default function RateForm({ slug, hasStory, onSaved }: { slug: string; ha
                   aria-checked={vals[c.key] === n}
                   aria-label={`${n} of 5`}
                   className={(vals[c.key] ?? 0) >= n ? "on" : undefined}
-                  onClick={() => setVals((v) => ({ ...v, [c.key]: v[c.key] === n && c.needsStory ? undefined : n }))}
+                  onClick={() => setVals((v) => ({ ...v, [c.key]: n }))}
                 >
                   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
                     <path d="M12.00,3.60 L14.70,9.18 L20.84,10.03 L16.37,14.32 L17.47,20.42 L12.00,17.50 L6.53,20.42 L7.63,14.32 L3.16,10.03 L9.30,9.18 Z" />

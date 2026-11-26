@@ -1,11 +1,11 @@
 rules_version = '2';
 
 // General player ratings.
-//   games/{slug}                  aggregate: n, n_story and per-category sums (readable by everyone)
-//   games/{slug}/ratings/{uid}    one rating per visitor (anonymous auth uid is the document id)
+//   games/{slug}                  aggregate: c (count) and per-category sums t_* (readable by everyone)
+//   games/{slug}/votes/{uid}      one rating per visitor (anonymous auth uid is the document id)
 // A visitor submits one batched write: create their rating AND bump the aggregate.
 // The aggregate may only change when that rating is created in the same write, by exactly its values.
-// Ratings can never be edited or deleted from the client.
+// Votes can never be edited or deleted from the client.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -16,40 +16,40 @@ service cloud.firestore {
       return v is int && v >= 1 && v <= 5;
     }
     function validRating(r) {
-      return r.keys().hasOnly(['fun', 'story', 'creativity', 'audio', 'art', 'createdAt'])
-        && r.keys().hasAll(['fun', 'creativity', 'audio', 'art', 'createdAt'])
-        && score(r.fun) && score(r.creativity) && score(r.audio) && score(r.art)
-        && (!('story' in r) || score(r.story))
+      return r.keys().hasOnly(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
+        && r.keys().hasAll(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
+        && score(r.fun) && score(r.gameplay) && score(r.creativity) && score(r.audio) && score(r.visuals)
         && r.createdAt == request.time;
     }
-    function ratingPath(slug) {
-      return /databases/$(database)/documents/games/$(slug)/ratings/$(request.auth.uid);
+    function votePath(slug) {
+      return /databases/$(database)/documents/games/$(slug)/votes/$(request.auth.uid);
     }
     function prev(field) {
-      return resource == null ? 0 : resource.data[field];
+      return resource == null || !(field in resource.data) ? 0 : resource.data[field];
     }
 
     match /games/{slug} {
       allow read: if validSlug(slug);
 
-      // Aggregate: only together with the visitor's own new rating, by exactly its values.
+      // Aggregate: only together with the visitor's own new vote, by exactly its values.
+      // Fields from the first version (n, n_story, s_*) may still exist on old documents; they are ignored.
       allow create, update: if validSlug(slug)
         && request.auth != null
-        && !exists(ratingPath(slug))
-        && existsAfter(ratingPath(slug))
-        && request.resource.data.keys().hasOnly(['n', 'n_story', 's_fun', 's_story', 's_creativity', 's_audio', 's_art'])
-        && request.resource.data.n == prev('n') + 1
-        && request.resource.data.n_story == prev('n_story') + (('story' in getAfter(ratingPath(slug)).data) ? 1 : 0)
-        && request.resource.data.s_fun == prev('s_fun') + getAfter(ratingPath(slug)).data.fun
-        && request.resource.data.s_story == prev('s_story') + (('story' in getAfter(ratingPath(slug)).data) ? getAfter(ratingPath(slug)).data.story : 0)
-        && request.resource.data.s_creativity == prev('s_creativity') + getAfter(ratingPath(slug)).data.creativity
-        && request.resource.data.s_audio == prev('s_audio') + getAfter(ratingPath(slug)).data.audio
-        && request.resource.data.s_art == prev('s_art') + getAfter(ratingPath(slug)).data.art;
+        && !exists(votePath(slug))
+        && existsAfter(votePath(slug))
+        && request.resource.data.keys().hasOnly(['c', 't_fun', 't_gameplay', 't_creativity', 't_audio', 't_visuals',
+                                                  'n', 'n_story', 's_fun', 's_story', 's_creativity', 's_audio', 's_art'])
+        && request.resource.data.c == prev('c') + 1
+        && request.resource.data.t_fun == prev('t_fun') + getAfter(votePath(slug)).data.fun
+        && request.resource.data.t_gameplay == prev('t_gameplay') + getAfter(votePath(slug)).data.gameplay
+        && request.resource.data.t_creativity == prev('t_creativity') + getAfter(votePath(slug)).data.creativity
+        && request.resource.data.t_audio == prev('t_audio') + getAfter(votePath(slug)).data.audio
+        && request.resource.data.t_visuals == prev('t_visuals') + getAfter(votePath(slug)).data.visuals;
 
       allow delete: if false;
 
-      match /ratings/{uid} {
-        // A visitor may read only their own rating (to show "you rated this").
+      match /votes/{uid} {
+        // A visitor may read only their own vote (to show "you rated this").
         allow get: if request.auth != null && request.auth.uid == uid;
         allow list: if false;
         allow create: if validSlug(slug)

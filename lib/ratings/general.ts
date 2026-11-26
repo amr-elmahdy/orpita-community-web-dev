@@ -3,18 +3,16 @@
  * Data comes from Firebase (lib/ratings/firebase.ts) when NEXT_PUBLIC_FIREBASE_* is set at build time; otherwise the tab shows an empty state.
  */
 export interface GeneralCategory {
-  key: "fun" | "story" | "creativity" | "audio" | "art";
+  key: "fun" | "gameplay" | "creativity" | "audio" | "visuals";
   label: string;
-  /** Hidden for games without a story. */
-  needsStory?: boolean;
 }
 
 export const GENERAL_CATEGORIES: GeneralCategory[] = [
   { key: "fun", label: "Fun" },
-  { key: "story", label: "Story", needsStory: true },
+  { key: "gameplay", label: "Gameplay" },
   { key: "creativity", label: "Creativity" },
   { key: "audio", label: "Audio" },
-  { key: "art", label: "Art style" },
+  { key: "visuals", label: "Visuals" },
 ];
 
 export interface GeneralRatings {
@@ -24,14 +22,8 @@ export interface GeneralRatings {
   averages: Partial<Record<GeneralCategory["key"], number>>;
 }
 
-/** One visitor's rating. Story is optional (skip it for games without a story or when unsure). */
-export interface NewRating {
-  fun: number;
-  creativity: number;
-  audio: number;
-  art: number;
-  story?: number;
-}
+/** One visitor's rating: 1 to 5 in every category. */
+export type NewRating = Record<GeneralCategory["key"], number>;
 
 export interface RatingsSource {
   /** Aggregated ratings for a game, or null when nobody has rated it yet. */

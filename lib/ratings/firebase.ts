@@ -40,58 +40,52 @@ function signedIn(): Promise<User> {
 }
 
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
+const KEYS = ["fun", "gameplay", "creativity", "audio", "visuals"] as const;
 
-/** Firestore-backed ratings. Aggregate lives in games/{slug}; one rating per visitor in games/{slug}/ratings/{uid}. */
+/**
+ * Firestore-backed ratings (version 2 data).
+ *   games/{slug}               aggregate: c (count) and t_<category> (sums). Older fields (n, s_*) are ignored.
+ *   games/{slug}/votes/{uid}   one rating per visitor, with a server timestamp createdAt.
+ */
 export const firebaseSource: RatingsSource = {
   async get(slug) {
     const snap = await getDoc(doc(getFirestore(app()), "games", slug));
     if (!snap.exists()) return null;
     const d = snap.data();
-    const n = num(d.n);
-    if (n < 1) return null;
-    const nStory = num(d.n_story);
-    const out: GeneralRatings = {
-      count: n,
-      averages: {
-        fun: num(d.s_fun) / n,
-        creativity: num(d.s_creativity) / n,
-        audio: num(d.s_audio) / n,
-        art: num(d.s_art) / n,
-        ...(nStory > 0 ? { story: num(d.s_story) / nStory } : {}),
-      },
-    };
-    return out;
+    const c = num(d.c);
+    if (c < 1) return null;
+    const averages = {} as GeneralRatings["averages"];
+    for (const k of KEYS) averages[k] = num(d[`t_${k}`]) / c;
+    return { count: c, averages };
   },
 
   async hasRated(slug) {
     const user = await signedIn();
-    const snap = await getDoc(doc(getFirestore(app()), "games", slug, "ratings", user.uid));
+    const snap = await getDoc(doc(getFirestore(app()), "games", slug, "votes", user.uid));
     return snap.exists();
   },
 
   async submit(slug, r: NewRating) {
     const user = await signedIn();
     const db = getFirestore(app());
-    const hasStory = typeof r.story === "number";
     const batch = writeBatch(db);
-    batch.set(doc(db, "games", slug, "ratings", user.uid), {
+    batch.set(doc(db, "games", slug, "votes", user.uid), {
       fun: r.fun,
+      gameplay: r.gameplay,
       creativity: r.creativity,
       audio: r.audio,
-      art: r.art,
-      ...(hasStory ? { story: r.story } : {}),
+      visuals: r.visuals,
       createdAt: serverTimestamp(),
     });
     batch.set(
       doc(db, "games", slug),
       {
-        n: increment(1),
-        n_story: increment(hasStory ? 1 : 0),
-        s_fun: increment(r.fun),
-        s_story: increment(hasStory ? (r.story as number) : 0),
-        s_creativity: increment(r.creativity),
-        s_audio: increment(r.audio),
-        s_art: increment(r.art),
+        c: increment(1),
+        t_fun: increment(r.fun),
+        t_gameplay: increment(r.gameplay),
+        t_creativity: increment(r.creativity),
+        t_audio: increment(r.audio),
+        t_visuals: increment(r.visuals),
       },
       { merge: true },
     );
