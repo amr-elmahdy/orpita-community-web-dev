@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AVATAR_COUNT, COMMENT_NAME_MAX, COMMENT_TEXT_MAX, hasCommented, postComment } from "@/lib/comments";
-import Avatar, { AVATAR_NAMES } from "./Avatar";
+import Avatar from "./Avatar";
+import { AVATAR_NAMES } from "./AvatarGlyphs";
 
 /** Shown after rating: optional comment with a display name and one of the built-in avatars. */
 export default function CommentForm({ slug, startOpen = false, onCancel }: { slug: string; startOpen?: boolean; onCancel?: () => void }) {

@@ -1,3 +1,4 @@
+/** How we work section: the work-cycle intro and its phases. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";

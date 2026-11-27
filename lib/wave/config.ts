@@ -1,3 +1,4 @@
+/** Settings for the hero wave scene, sized by the viewport width. */
 import * as THREE from 'three';
 
 export function createWaveConfig(viewportWidth: number) {

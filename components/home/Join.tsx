@@ -1,3 +1,4 @@
+/** Closing section with the join call to action. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";

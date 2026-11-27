@@ -1,3 +1,4 @@
+/** Fixed top navigation with the language switch. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Link from "next/link";

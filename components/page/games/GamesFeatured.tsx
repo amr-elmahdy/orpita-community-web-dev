@@ -6,25 +6,10 @@ import Wreath from "../game/Wreath";
 import { PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
+import { readBannerTints } from "./panorama";
 
-const EVERY = 6500;
-
-/** Lifts a banner colour to a glow: keeps its hue, with enough saturation and a mid lightness. */
-function tint(r: number, g: number, b: number) {
-  const mx = Math.max(r, g, b) / 255;
-  const mn = Math.min(r, g, b) / 255;
-  const l = (mx + mn) / 2;
-  const d = mx - mn;
-  let h = 0;
-  if (d) {
-    if (mx * 255 === r) h = ((g - b) / 255 / d) % 6;
-    else if (mx * 255 === g) h = (b - r) / 255 / d + 2;
-    else h = (r - g) / 255 / d + 4;
-  }
-  h = Math.round((h * 60 + 360) % 360);
-  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-  return `hsl(${h} ${Math.round(Math.max(0.55, Math.min(0.9, sat)) * 100)}% ${Math.round(Math.max(0.42, Math.min(0.58, l + 0.12)) * 100)}%)`;
-}
+/** Time each featured game stays on screen before the slider advances. */
+const AUTO_ADVANCE_MS = 6500;
 
 type Labels = { platforms: Record<string, string>; plays: string; rating: string; jam: string; primary: string; secondary: string; dots: string; prev: string; next: string };
 
@@ -42,31 +27,20 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
   const root = useRef<HTMLDivElement>(null);
   const [tints, setTints] = useState<string[][]>([]);
 
-  // Panorama colours: three tints per banner (left, middle, right), read once from a tiny copy of the image.
+  // Panorama colours: three tints per banner (left, middle, right).
   useEffect(() => {
     let live = true;
     items.forEach((g, i) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement("canvas");
-          c.width = 3;
-          c.height = 1;
-          const x = c.getContext("2d", { willReadFrequently: true });
-          if (!x) return;
-          x.drawImage(img, 0, 0, 3, 1);
-          const d = x.getImageData(0, 0, 3, 1).data;
-          const out = [0, 1, 2].map((k) => tint(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]));
-          if (live) setTints((t) => { const n = [...t]; n[i] = out; return n; });
-        } catch {}
-      };
-      img.src = g.banner.src;
+      readBannerTints(g.banner.src, (out) => {
+        if (live) setTints((t) => { const next = [...t]; next[i] = out; return next; });
+      });
     });
     return () => {
       live = false;
     };
   }, [items]);
 
+  // Navigation: one move at a time; `busy` blocks clicks while a slide is still travelling.
   const busy = useRef(false);
   const busyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const move = useCallback((to: number | ((i: number) => number)) => {
@@ -80,10 +54,11 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
   const next = useCallback(() => move((i) => i + 1), [move]);
   const prev = useCallback(() => move((i) => i - 1), [move]);
 
+  // Auto-advance timer: re-armed after every slide change, off for reduced motion or while paused.
   const arm = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     if (reduced.current || paused.current || n < 2) return;
-    timer.current = setTimeout(next, EVERY);
+    timer.current = setTimeout(next, AUTO_ADVANCE_MS);
   }, [n, next]);
 
   useEffect(() => {
@@ -117,6 +92,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
     return () => cancelAnimationFrame(id);
   }, [instant]);
 
+  // Hover, focus and touch pause the auto-advance; leaving resumes it.
   const pause = () => {
     paused.current = true;
     if (timer.current) clearTimeout(timer.current);
@@ -126,6 +102,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
     arm();
   };
 
+  // Render data: slides with a clone at each end (see `idx`), and the real index of the visible one.
   const slides = [items[n - 1], ...items, items[0]];
   const cur = (((idx - 1) % n) + n) % n;
   return (

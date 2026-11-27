@@ -1,3 +1,4 @@
+/** Home page route: assembles the home sections for the locale. */
 import { notFound } from 'next/navigation';
 import Footer from '@/components/shared/Footer';
 import Games from '@/components/home/Games';

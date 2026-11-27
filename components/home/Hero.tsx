@@ -1,3 +1,4 @@
+/** Home hero: headline, intro and the animated word, wave and mascots. */
 import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
 import HeroMotion from "./HeroMotion";

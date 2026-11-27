@@ -1,3 +1,4 @@
+/** Decorative archive illustration (SVG). Each use needs its own gradient id. */
 export default function ArchiveArt({
   label,
   id,

@@ -1,5 +1,7 @@
 "use client";
 
+/** Client-side 3D mascot shown in the work-cycle section (scene lives in lib/mascot). */
+
 import { useEffect, useRef } from "react";
 
 export default function WorkMascot() {

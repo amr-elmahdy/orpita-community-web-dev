@@ -1,3 +1,4 @@
+/** News article route: one page per article and locale, built statically. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { articles, getArticle } from '@/content';
