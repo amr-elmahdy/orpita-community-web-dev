@@ -26,7 +26,7 @@ function tint(r: number, g: number, b: number) {
   return `hsl(${h} ${Math.round(Math.max(0.55, Math.min(0.9, sat)) * 100)}% ${Math.round(Math.max(0.42, Math.min(0.58, l + 0.12)) * 100)}%)`;
 }
 
-type Labels = { platforms: Record<string, string>; plays: string; rating: string; jam: string; primary: string; secondary: string; dots: string };
+type Labels = { platforms: Record<string, string>; plays: string; rating: string; jam: string; primary: string; secondary: string; dots: string; prev: string; next: string };
 
 /**
  * Featured games: one game at a time in a wide card. The slides move right to left inside the card.
@@ -34,7 +34,7 @@ type Labels = { platforms: Record<string, string>; plays: string; rating: string
  */
 export default function GamesFeatured({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
   const n = items.length;
-  const [idx, setIdx] = useState(0); // idx === n is the clone of slide 0
+  const [idx, setIdx] = useState(1); // position in [last clone, ...slides, first clone]; the real slides are 1..n
   const [instant, setInstant] = useState(false);
   const paused = useRef(false);
   const reduced = useRef(false);
@@ -67,26 +67,34 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
     };
   }, [items]);
 
-  const go = useCallback(
-    (to: number) => {
-      setInstant(false);
-      setIdx(to);
-    },
-    [],
-  );
+  const busy = useRef(false);
+  const busyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const move = useCallback((to: number | ((i: number) => number)) => {
+    if (busy.current) return;
+    busy.current = true;
+    if (busyTimer.current) clearTimeout(busyTimer.current);
+    busyTimer.current = setTimeout(() => (busy.current = false), 1100);
+    setInstant(false);
+    setIdx(to);
+  }, []);
+  const next = useCallback(() => move((i) => i + 1), [move]);
+  const prev = useCallback(() => move((i) => i - 1), [move]);
 
   const arm = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     if (reduced.current || paused.current || n < 2) return;
-    timer.current = setTimeout(() => {
-      setInstant(false);
-      setIdx((i) => (i >= n ? 1 : i + 1));
-    }, EVERY);
-  }, [n]);
+    timer.current = setTimeout(next, EVERY);
+  }, [n, next]);
 
   useEffect(() => {
     reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }, []);
+    // Decode every banner now so the first slide-in never waits for an image.
+    items.forEach((g) => {
+      const im = new Image();
+      im.src = g.banner.src;
+      im.decode?.().catch(() => {});
+    });
+  }, [items]);
   useEffect(() => {
     arm();
     return () => {
@@ -94,11 +102,14 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
     };
   }, [idx, arm]);
 
-  // After sliding onto the clone, jump back to the real first slide without animating.
+  // After sliding onto a clone, jump to the matching real slide without animating.
   const onEnd = (e: React.TransitionEvent) => {
-    if (e.target !== e.currentTarget || idx !== n) return;
-    setInstant(true);
-    setIdx(0);
+    if (e.target !== e.currentTarget) return;
+    busy.current = false;
+    if (idx === n + 1 || idx === 0) {
+      setInstant(true);
+      setIdx(idx === 0 ? n : 1);
+    }
   };
   useEffect(() => {
     if (!instant) return;
@@ -115,8 +126,8 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
     arm();
   };
 
-  const slides = [...items, items[0]];
-  const cur = idx % n;
+  const slides = [items[n - 1], ...items, items[0]];
+  const cur = (((idx - 1) % n) + n) % n;
   return (
     <div className="gm-feat" ref={root} onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && resume()} onTouchStart={pause}>
       <div className="gm-pano" aria-hidden="true">
@@ -125,12 +136,12 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
         ))}
       </div>
       <div className="gm-feat-view">
-        <div className={`gm-feat-track${instant ? " is-instant" : ""}`} style={{ transform: `translateX(-${idx * 100}%)` }} onTransitionEnd={onEnd}>
+        <div className={`gm-feat-track${instant ? " is-instant" : ""}`} style={{ transform: `translate3d(-${idx * 100}%, 0, 0)` }} onTransitionEnd={onEnd}>
           {slides.map((g, i) => {
-            const clone = i === n;
+            const clone = i === 0 || i === n + 1;
             return (
-              <article className="gm-slide" key={clone ? "clone" : g.slug} aria-hidden={clone || i !== cur ? true : undefined} {...(clone || i !== cur ? { inert: true } : {})} aria-roledescription="slide" aria-label={`${i + 1 > n ? 1 : i + 1} of ${n}`}>
-                <img className="gm-slide-bg" src={g.banner.src} width={g.banner.width} height={g.banner.height} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+              <article className="gm-slide" key={clone ? `clone${i}` : g.slug} aria-hidden={clone || i - 1 !== cur ? true : undefined} {...(clone || i - 1 !== cur ? { inert: true } : {})} aria-roledescription="slide" aria-label={`${cur + 1} of ${n}`}>
+                <img className="gm-slide-bg" src={g.banner.src} width={g.banner.width} height={g.banner.height} alt="" loading="eager" decoding="async" />
                 <div className="gm-slide-media">
                   <div className="gm-slide-id">
                     <img className="gm-slide-icon" src={g.icon} width={72} height={72} alt="" />
@@ -196,9 +207,23 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
           })}
         </div>
       </div>
+      {n > 1 && (
+        <>
+          <button type="button" className="gm-arrow gm-arrow-prev" aria-label={labels.prev} onMouseDown={(e) => e.preventDefault()} onClick={prev}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" className="gm-arrow gm-arrow-next" aria-label={labels.next} onMouseDown={(e) => e.preventDefault()} onClick={next}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </>
+      )}
       <div className="gm-dots" role="group" aria-label={labels.dots}>
         {items.map((g, i) => (
-          <button key={g.slug} type="button" className={i === cur ? "on" : undefined} aria-label={g.title} aria-current={i === cur ? "true" : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => go(i)} />
+          <button key={g.slug} type="button" className={i === cur ? "on" : undefined} aria-label={g.title} aria-current={i === cur ? "true" : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => move(i + 1)} />
         ))}
       </div>
     </div>

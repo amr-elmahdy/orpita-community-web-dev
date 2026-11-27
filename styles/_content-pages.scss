@@ -346,7 +346,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
   z-index: -2;
   /* Fade the banner into the page background instead of painting a colour over it. */
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
@@ -4930,8 +4930,9 @@ body:has(.ar) .prog {
 }
 .gm-feat-track {
   display: flex;
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+  transition: transform 0.85s cubic-bezier(0.45, 0, 0.15, 1);
   will-change: transform;
+  backface-visibility: hidden;
 }
 .gm-feat-track.is-instant {
   transition: none;
@@ -4953,7 +4954,7 @@ body:has(.ar) .prog {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
 }
 .gm-slide-media {
   position: relative;
@@ -4967,8 +4968,8 @@ body:has(.ar) .prog {
 }
 .gm-slide-panel {
   background: #0a0622a6;
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-top: 1px solid #ffffff1f;
 }
 .gm-rank {
@@ -4988,6 +4989,8 @@ body:has(.ar) .prog {
   width: 64px;
   height: 64px;
   flex: none;
+  object-fit: cover;
+  object-position: center;
   border-radius: 14px;
   border: 1px solid #ffffff33;
   box-shadow: 0 10px 30px #0008;
@@ -5088,7 +5091,6 @@ body:has(.ar) .prog {
   }
   .gm-rank .gp-wreath {
     max-width: 120px;
-    filter: drop-shadow(0 0 7px #a78bfa88);
   }
   .gm-rank .gp-wreath-inner b {
     font-size: 22px;
@@ -5130,6 +5132,8 @@ body:has(.ar) .prog {
 
 /* all games: filter, sort, grid */
 .gm-tools {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -5278,9 +5282,10 @@ body:has(.ar) .prog {
   z-index: 1;
   inset-inline-start: 14px;
   bottom: 12px;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 16px;
   border: 1px solid #ffffff33;
   box-shadow: 0 8px 24px #0008;
 }
@@ -5482,5 +5487,96 @@ body:has(.ar) .prog {
   }
   .gm-itch:hover > svg:last-child {
     transform: translate(2px, -2px);
+  }
+}
+
+.gm-pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.gm-pager button {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+  background: #ffffff0f;
+  color: #d3c9ff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.gm-pager button.on {
+  border-color: #a78bfa99;
+  background: linear-gradient(135deg, #6d4cf0cc, #3a22b8cc);
+  color: #fff;
+}
+.gm-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gm-pager svg {
+  width: 18px;
+  height: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gm-pager button:not(.on):not(:disabled):hover {
+    border-color: #a78bfa66;
+    background: #ffffff1c;
+    color: #fff;
+  }
+}
+
+.gm-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 28%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  background: #0a0622b3;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.gm-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.gm-arrow-prev {
+  inset-inline-start: 10px;
+}
+.gm-arrow-next {
+  inset-inline-end: 10px;
+}
+@media (min-width: 900px) {
+  .gm-arrow {
+    top: 32%;
+    width: 48px;
+    height: 48px;
+  }
+  .gm-arrow-prev {
+    inset-inline-start: 18px;
+  }
+  .gm-arrow-next {
+    inset-inline-end: 18px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .gm-arrow:hover {
+    background: #3a22b8cc;
+    border-color: #a78bfa99;
+    transform: scale(1.08);
   }
 }

@@ -47,7 +47,7 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
                 <b dir="ltr">{jams}</b>
               </li>
               <li>
-                <span>Players</span>
+                <span>Plays</span>
                 <b dir="ltr">{num(plays)}</b>
               </li>
             </ul>
@@ -56,7 +56,7 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
 
         <section className="gm-sec gm-sec-feat" aria-label="Featured games">
           <div className="wrap">
-            <GamesFeatured items={featured} labels={{ platforms, plays: "Players", rating: "Rating", jam: "Game jam", primary: "Explore the game", secondary: "How we made it", dots: "Featured games" }} />
+            <GamesFeatured items={featured} labels={{ platforms, plays: "Plays", rating: "Rating", jam: "Game jam", primary: "Explore the game", secondary: "How we made it", dots: "Featured games", prev: "Previous game", next: "Next game" }} />
           </div>
         </section>
 
@@ -71,13 +71,17 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
                 sortOptions: { new: "Newest", rating: "Top rated", plays: "Most played", az: "A to Z" },
                 filter: "Filter",
                 kinds: { all: "All games", jam: "Game jam games", original: "Original games" },
-                show: "Show",
+                show: "Per page",
                 counts: ["3", "6", "9", "12"],
-                plays: "players",
+                plays: "plays",
                 rating: "rating",
                 view: "See this game",
                 play: "Play",
                 empty: "No games here yet.",
+                pages: "Pages",
+                page: "Page",
+                prev: "Previous page",
+                next: "Next page",
               }}
             />
           </div>
