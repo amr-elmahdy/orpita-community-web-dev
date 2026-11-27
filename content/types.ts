@@ -126,9 +126,15 @@ export interface ArticleText {
   source?: Link;
 }
 
+/** What an article is about: a development log, an event we took part in or covered, or an update about one of our games. */
+export type ArticleKind = "devlog" | "event" | "game-update";
+
 export interface ArticleEntry {
   slug: string;
   hero: Img;
   published: string;
+  kind: ArticleKind;
+  /** Orpita season the article belongs to. Leave out for work outside any season (for example work by individual team members). */
+  season?: 1 | 2 | 3;
   text: Record<Locale, ArticleText>;
 }

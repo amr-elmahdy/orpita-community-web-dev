@@ -1,0 +1,229 @@
+@use "../../base/tokens" as *;
+/* v32 product dossier, contained scroll surface, unified actions */
+.game-dossier {
+  padding: 10px !important;
+  overflow: hidden !important;
+  border-radius: 24px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.dossier-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 17px 18px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #a38bb94d transparent;
+  scrollbar-gutter: stable;
+}
+.dossier-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.dossier-scroll::-webkit-scrollbar-thumb {
+  background: #a38bb94d;
+  border-radius: 8px;
+}
+.dossier-scroll:focus-visible {
+  outline: 1px solid #c3a0df70;
+  outline-offset: -1px;
+  border-radius: 13px;
+}
+.game-dossier h3 {
+  min-height: 0;
+  margin: 10px 0 13px;
+  font-size: 27px;
+  line-height: 1.2;
+  display: block;
+}
+.gd-lead {
+  min-height: 0;
+  font-size: 12px !important;
+  line-height: 1.85 !important;
+  margin: 0;
+}
+.product-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  border-top: 1px solid #c4a4df21;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.product-metrics span {
+  display: block;
+  font-size: 9px;
+  color: #9f90b1;
+  margin-bottom: 9px;
+}
+.product-metrics strong {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #d4b7ef;
+  letter-spacing: -0.035em;
+}
+.product-metrics strong.metric-text {
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 2.3;
+}
+.metrics-date {
+  font:
+    400 8px/1.8 "JetBrains Mono",
+    monospace;
+  color: #81728f;
+  margin-top: 12px;
+}
+.game-dossier .product-facts {
+  margin: 19px 0 22px;
+}
+.game-dossier .product-facts > div {
+  padding: 13px 0;
+  align-items: flex-start;
+}
+.game-dossier dt {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.game-dossier dd {
+  font-size: 11px;
+  max-width: 70%;
+  line-height: 1.7;
+}
+.platforms {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.platforms span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.platforms img {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.jam-details {
+  padding-top: 2px;
+}
+.jam-details h4 {
+  font-size: 12px;
+  color: #bd9fda;
+  line-height: 1.8;
+  font-weight: 500;
+  margin: 7px 0 14px;
+}
+.jam-results {
+  display: grid;
+  gap: 0;
+}
+.jam-results > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #c4a4df16;
+  font-size: 10px;
+  color: #afa0be;
+}
+.jam-results strong {
+  font-weight: 500;
+  color: #d1b5e9;
+}
+.jam-footnote,
+.jam-empty {
+  font-size: 9px !important;
+  line-height: 1.8 !important;
+  color: #887797 !important;
+  margin-top: 10px;
+}
+a.btn:not(.s) {
+  border: 1px solid #cfb5ef4a !important;
+  background: linear-gradient(135deg, #805bc9b0, #57348b96) !important;
+  box-shadow:
+    inset 0 1px #ffffff25,
+    0 12px 30px -20px #8e5ee566 !important;
+  color: #fff !important;
+  backdrop-filter: blur(16px);
+  gap: 14px;
+}
+.btn:before {
+  display: none !important;
+}
+.btn:hover:not(.s) {
+  border-color: #ddc6ff90 !important;
+  background-color: #8c5ac533 !important;
+}
+.btn .link-arrow {
+  display: block;
+  width: 16px !important;
+  height: 16px !important;
+  flex: none;
+  transition: transform 0.25s ease !important;
+  translate: none !important;
+}
+.btn:hover .link-arrow,
+.btn:focus-visible .link-arrow {
+  transform: translateX(4px);
+}
+.btn:hover .external-arrow {
+  transform: translate(3px, -3px);
+}
+.info .game-actions .btn {
+  gap: 10px;
+}
+.btn.s {
+  border: 1px solid #c4acd333 !important;
+  background: linear-gradient(135deg, #c3a5de13, #2f1c431f) !important;
+  box-shadow: inset 0 1px #ffffff0a !important;
+}
+.nav .btn .link-arrow {
+  width: 13px !important;
+  height: 13px !important;
+}
+.cta .btn {
+  color: #fff;
+}
+.game-actions .link-arrow {
+  width: 13px !important;
+  height: 13px !important;
+}
+@include below-desktop {
+  .btn .link-arrow {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .game-actions .link-arrow {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+@include reduced-motion {
+  .btn .link-arrow {
+    transition: none !important;
+  }
+  .btn:hover .link-arrow {
+    transform: none;
+  }
+}
+
+.rating-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.rating-value svg {
+  width: 17px;
+  height: 17px;
+  fill: #d2b4eb;
+  flex-shrink: 0;
+}
+.rating-value small {
+  font-size: 10px;
+  letter-spacing: 0;
+  color: #a99ab8;
+}

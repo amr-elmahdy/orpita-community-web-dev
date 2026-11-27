@@ -65,19 +65,20 @@ export const games: GameEntry[] = [
 ];
 
 type ArticleJson = { hero: string; published: string; text: unknown };
-const article = (slug: string, j: ArticleJson, width: number, height: number): ArticleEntry => ({
+const article = (slug: string, j: ArticleJson, width: number, height: number, meta: Pick<ArticleEntry, "kind" | "season">): ArticleEntry => ({
   slug,
+  ...meta,
   hero: { src: j.hero, width, height, alt: "" },
   published: j.published,
   text: j.text as Pair<ArticleText>,
 });
 
 export const articles: ArticleEntry[] = [
-  article("fcai-gd-club-jam-3", articleJson, 720, 540),
-  article("gmtk-game-jam-2026", gmtkJson, 960, 540),
-  article("brackeys-game-jam-2026-2", brackeysJson, 960, 480),
-  article("orpita-mini-game-jam-2026", miniJson, 960, 540),
-  article("orpita-joined-gmtk2025", joinedJson, 1080, 1080),
+  article("fcai-gd-club-jam-3", articleJson, 720, 540, { kind: "event", season: 2 }),
+  article("gmtk-game-jam-2026", gmtkJson, 960, 540, { kind: "devlog", season: 2 }),
+  article("brackeys-game-jam-2026-2", brackeysJson, 960, 480, { kind: "game-update", season: 2 }),
+  article("orpita-mini-game-jam-2026", miniJson, 960, 540, { kind: "event", season: 2 }),
+  article("orpita-joined-gmtk2025", joinedJson, 1080, 1080, { kind: "event", season: 1 }),
 ];
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);

@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
 import { app, signedIn } from "./firebase-app";
 import type { CommentsApi, GameComment } from "./comments";
 

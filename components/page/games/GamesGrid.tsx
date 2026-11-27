@@ -1,13 +1,17 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import Arrow from "../../Arrow";
+import { useMemo, useState } from "react";
+import Arrow from "../../shared/Arrow";
+import Select, { FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
+import Pager from "../../shared/Pager";
+import { useFlip } from "../../shared/useFlip";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
 
 type SortKey = "new" | "rating" | "plays" | "az";
-type Labels = { platforms: Record<string, string>; sort: string; sortOptions: Record<SortKey, string>; filter: string; all: string; plays: string; rating: string; view: string; play: string; none: string };
+type Kind = "all" | "jam" | "original";
+type Labels = { platforms: Record<string, string>; sort: string; sortOptions: Record<SortKey, string>; filter: string; kinds: Record<Kind, string>; show: string; counts: string[]; plays: string; rating: string; view: string; play: string; empty: string; pages: string; page: string; prev: string; next: string };
 
 const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
   new: (a, b) => b.time - a.time,
@@ -18,54 +22,33 @@ const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
 };
 
 /** All games, with a genre filter and four sort orders. Cards glide to their new place (transform only). */
-export default function GamesGrid({ items, genres, labels }: { items: OverviewGame[]; genres: string[]; labels: Labels }) {
+export default function GamesGrid({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
   const [sort, setSort] = useState<SortKey>("new");
-  const [genre, setGenre] = useState<string | null>(null);
-  const list = useMemo(() => items.filter((g) => !genre || g.badges[0] === genre).sort(cmp[sort]), [items, sort, genre]);
-  const refs = useRef(new Map<string, HTMLElement>());
-  const before = useRef(new Map<string, DOMRect>());
-
-  const snapshot = () => {
-    before.current = new Map();
-    refs.current.forEach((el, k) => before.current.set(k, el.getBoundingClientRect()));
+  const [kind, setKind] = useState<Kind>("all");
+  const [count, setCount] = useState("6");
+  const [page, setPage] = useState(0);
+  const sorted = useMemo(() => items.filter((g) => kind === "all" || g.kind === kind).sort(cmp[sort]), [items, sort, kind]);
+  const per = +count;
+  const pages = Math.max(1, Math.ceil(sorted.length / per));
+  const at = Math.min(page, pages - 1);
+  const go = (p: number) => {
+    snapshot();
+    setPage(p);
   };
-  useLayoutEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !before.current.size) return;
-    refs.current.forEach((el, k) => {
-      const a = before.current.get(k);
-      if (!a || !el.animate) return;
-      const b = el.getBoundingClientRect();
-      const dx = a.left - b.left;
-      const dy = a.top - b.top;
-      if (!dx && !dy) return;
-      el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
-    });
-    before.current = new Map();
-  }, [list]);
+  const list = useMemo(() => sorted.slice(at * per, at * per + per), [sorted, at, per]);
+  const { snapshot, track } = useFlip(list);
 
-  const keys = Object.keys(labels.sortOptions) as SortKey[];
   return (
     <div className="gm-all">
       <div className="gm-tools">
-        <div className="gm-chipset" role="group" aria-label={labels.filter}>
-          {[null, ...genres].map((g) => (
-            <button key={g ?? "all"} type="button" className={g === genre ? "on" : undefined} aria-pressed={g === genre} onMouseDown={(e) => e.preventDefault()} onClick={() => { snapshot(); setGenre(g); }}>
-              {g ?? labels.all}
-            </button>
-          ))}
-        </div>
-        <div className="gm-chipset gm-sort" role="group" aria-label={labels.sort}>
-          <span>{labels.sort}</span>
-          {keys.map((k) => (
-            <button key={k} type="button" className={k === sort ? "on" : undefined} aria-pressed={k === sort} onMouseDown={(e) => e.preventDefault()} onClick={() => { snapshot(); setSort(k); }}>
-              {labels.sortOptions[k]}
-            </button>
-          ))}
-        </div>
+        <Select label={labels.sort} icon={<SortIcon />} value={sort} options={(Object.keys(labels.sortOptions) as SortKey[]).map((k) => ({ value: k, label: labels.sortOptions[k] }))} onChange={(v) => { snapshot(); setSort(v); setPage(0); }} />
+        <Select label={labels.filter} icon={<FilterIcon />} value={kind} options={(Object.keys(labels.kinds) as Kind[]).map((k) => ({ value: k, label: labels.kinds[k] }))} onChange={(v) => { snapshot(); setKind(v); setPage(0); }} />
+        <Select label={labels.show} icon={<GridIcon />} value={count} options={labels.counts.map((c) => ({ value: c, label: c }))} onChange={(v) => { snapshot(); setCount(v); setPage(0); }} />
       </div>
+      {list.length === 0 && <p className="gm-empty">{labels.empty}</p>}
       <ul className="gm-grid">
         {list.map((g) => (
-          <li key={g.slug} ref={(el) => { if (el) refs.current.set(g.slug, el); else refs.current.delete(g.slug); }}>
+          <li key={g.slug} ref={track(g.slug)}>
             <article className="gm-card glass">
               <div className="gm-card-media">
                 <img src={g.banner.src} width={g.banner.width} height={g.banner.height} alt="" loading="lazy" decoding="async" />
@@ -112,6 +95,7 @@ export default function GamesGrid({ items, genres, labels }: { items: OverviewGa
           </li>
         ))}
       </ul>
+      <Pager page={at} pages={pages} onGo={go} labels={{ nav: labels.pages, page: labels.page, prev: labels.prev, next: labels.next }} />
     </div>
   );
 }

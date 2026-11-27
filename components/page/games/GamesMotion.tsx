@@ -14,9 +14,8 @@ export default function GamesMotion() {
       targets.push(h);
     };
     document.querySelectorAll(".gm-hero-body > *").forEach((c, i) => add(c, i));
-    document.querySelectorAll(".gm-feat, .gm-tools, .gm-cta, .gm-sec > h2, .gm-sec > .gm-lede").forEach((c) => add(c));
+    document.querySelectorAll(".gm-feat, .gm-tools, .gm-itch, .gm-sec > h2, .gm-sec > .gm-lede").forEach((c) => add(c));
     document.querySelectorAll(".gm-grid > li").forEach((c, i) => add(c, i % 3));
-    document.querySelectorAll(".gm-tl > li, .gm-res > li").forEach((c, i) => add(c, i % 3));
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

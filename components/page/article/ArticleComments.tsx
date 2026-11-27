@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { commentsConfigured } from "@/lib/comments";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 import Comments from "../game/Comments";
 import CommentForm from "../game/CommentForm";
 

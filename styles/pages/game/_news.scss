@@ -1,0 +1,64 @@
+@use "../../base/tokens";
+/* News on the game page: the home page card, one or a few in a row */
+.gp-news {
+  margin: 48px 0 40px;
+}
+.gp-news h2 {
+  margin: 0 0 4px;
+}
+.gp-news .news {
+  display: grid;
+  grid-template-columns: minmax(0, 360px);
+  gap: 16px;
+  margin-top: 20px;
+  overflow: visible;
+}
+@include tokens.tablet-up {
+  .gp-news .news {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
+    }
+}
+.gp-news .im {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.gp-news .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gp-news .nc-copy {
+  padding: 18px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.gp-news .nc-copy h3,
+.gp-news .nc-copy p {
+  margin: 0;
+}
+.gp-news .nc-copy .news-primary {
+  margin-top: 10px;
+}
+/* the image stays clear on the cards: no dark fade over its bottom edge */
+.gp-news .im:after {
+  display: none;
+}
+.gp-news .nc {
+  overflow: hidden;
+  border-radius: 22px;
+}
+.gp-news .nc-copy > .mono {
+  font-size: 11px;
+}
+.gp-news .nc-copy h3 {
+  font-size: 20px;
+}
+.gp-news .nc-copy p {
+  font-size: 13px;
+}
+.gp-news .news-primary {
+  font-size: 12px;
+}

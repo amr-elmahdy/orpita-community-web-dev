@@ -1,0 +1,6 @@
+@use "../../base/tokens";
+/* ===== News page: header additions (the header itself is shared with the Games overview: .gm-hero) ===== */
+.nw .gm-hero-stats b.nw-stat-date {
+  font-size: clamp(20px, 6vw, 32px);
+  white-space: nowrap;
+}

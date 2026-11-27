@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Arrow from "../../Arrow";
-import ExtArrow from "../../ExtArrow";
+import Arrow from "../../shared/Arrow";
+import ExtArrow from "../../shared/ExtArrow";
 
 type Props = {
   heading?: string;

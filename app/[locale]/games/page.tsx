@@ -1,3 +1,4 @@
+/** Games overview route (/en/games, /ar/games). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import GamesPage from '@/components/page/games/GamesPage';

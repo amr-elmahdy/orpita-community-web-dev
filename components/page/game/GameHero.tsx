@@ -3,7 +3,7 @@ import type { Platform } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 
 /** Banner with the game's icon, title, genre badges and platforms in front, then Play and Story buttons. */

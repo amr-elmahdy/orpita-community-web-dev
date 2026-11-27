@@ -2,7 +2,7 @@ import type { GameEntry } from "@/content/types";
 import { getGameFacts } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../Footer";
+import Footer from "../shared/Footer";
 import GameInfo from "./game/GameInfo";
 import GameHero from "./game/GameHero";
 import GameGallery from "./game/GameGallery";
