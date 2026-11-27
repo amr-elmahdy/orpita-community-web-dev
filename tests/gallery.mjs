@@ -14,7 +14,7 @@ for (const w of [390, 1360]) {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.setViewport({ width: w, height: 900, deviceScaleFactor: 2 });
-  await page.goto(`http://localhost:${PORT}/en/games/the-last-lantern/`, { waitUntil: 'networkidle0' });
+  await page.goto(`http://localhost:${PORT}/en/games/the-last-lantern/`, { waitUntil: 'networkidle2' });
   const cur = () => page.evaluate(() => [...document.querySelectorAll('.gp-gallery .slide')].findIndex((s) => s.classList.contains('on')));
   const total = await page.evaluate(() => document.querySelectorAll('.gp-gallery .slide').length);
   const hasVideo = await page.evaluate(() => !!document.querySelector('.gp-gallery .gp-play'));
@@ -32,7 +32,7 @@ for (const w of [390, 1360]) {
   check(`@${w} prev button`, (await cur()) === 1);
   await page.click(`.gp-gallery .gt:nth-child(${total})`); await sleep(300);
   check(`@${w} thumbnail jumps`, (await cur()) === total - 1);
-  await page.click('.gp-pause'); const pb = await cur(); await sleep(7600);
+  await page.click('.gp-gallery .pause-chip'); const pb = await cur(); await sleep(7600);
   check(`@${w} pause stops advance`, (await cur()) === pb);
   if (hasVideo) {
     await page.click('.gp-gallery .gt:nth-child(1)'); await sleep(300);

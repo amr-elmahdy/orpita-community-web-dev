@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Arrow from "../../shared/Arrow";
 import Select, { FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
 import Pager from "../../shared/Pager";
+import { useFlip } from "../../shared/useFlip";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
@@ -30,31 +31,12 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
   const per = +count;
   const pages = Math.max(1, Math.ceil(sorted.length / per));
   const at = Math.min(page, pages - 1);
-  const list = useMemo(() => sorted.slice(at * per, at * per + per), [sorted, at, per]);
   const go = (p: number) => {
     snapshot();
     setPage(p);
   };
-  const refs = useRef(new Map<string, HTMLElement>());
-  const before = useRef(new Map<string, DOMRect>());
-
-  const snapshot = () => {
-    before.current = new Map();
-    refs.current.forEach((el, k) => before.current.set(k, el.getBoundingClientRect()));
-  };
-  useLayoutEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !before.current.size) return;
-    refs.current.forEach((el, k) => {
-      const a = before.current.get(k);
-      if (!a || !el.animate) return;
-      const b = el.getBoundingClientRect();
-      const dx = a.left - b.left;
-      const dy = a.top - b.top;
-      if (!dx && !dy) return;
-      el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
-    });
-    before.current = new Map();
-  }, [list]);
+  const list = useMemo(() => sorted.slice(at * per, at * per + per), [sorted, at, per]);
+  const { snapshot, track } = useFlip(list);
 
   return (
     <div className="gm-all">
@@ -66,7 +48,7 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
       {list.length === 0 && <p className="gm-empty">{labels.empty}</p>}
       <ul className="gm-grid">
         {list.map((g) => (
-          <li key={g.slug} ref={(el) => { if (el) refs.current.set(g.slug, el); else refs.current.delete(g.slug); }}>
+          <li key={g.slug} ref={track(g.slug)}>
             <article className="gm-card glass">
               <div className="gm-card-media">
                 <img src={g.banner.src} width={g.banner.width} height={g.banner.height} alt="" loading="lazy" decoding="async" />

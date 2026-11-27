@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Arrow from "../../shared/Arrow";
 import Pager from "../../shared/Pager";
+import { useFlip } from "../../shared/useFlip";
 import Select, { CalendarIcon, FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
 import type { NewsRow } from "./data";
 import { KIND_LABELS, seasonLabel } from "./data";
@@ -42,7 +43,9 @@ export default function NewsGrid({ items }: { items: NewsRow[] }) {
   const pages = Math.max(1, Math.ceil(sorted.length / per));
   const at = Math.min(page, pages - 1);
   const list = sorted.slice(at * per, at * per + per);
+  const { snapshot, track } = useFlip(list);
   const reset = <T,>(set: (v: T) => void) => (v: T) => {
+    snapshot();
     set(v);
     setPage(0);
   };
@@ -57,7 +60,7 @@ export default function NewsGrid({ items }: { items: NewsRow[] }) {
       {list.length === 0 && <p className="gm-empty">No articles here yet.</p>}
       <ul className="gm-grid nw-grid">
         {list.map((a) => (
-          <li key={a.slug}>
+          <li key={a.slug} ref={track(a.slug)}>
             <article className="gm-card glass">
               <div className="gm-card-media">
                 <img src={a.image.src} width={a.image.width} height={a.image.height} alt="" loading="lazy" decoding="async" />
@@ -84,7 +87,7 @@ export default function NewsGrid({ items }: { items: NewsRow[] }) {
           </li>
         ))}
       </ul>
-      <Pager page={at} pages={pages} onGo={setPage} labels={{ nav: "News pages", page: "Page", prev: "Previous page", next: "Next page" }} />
+      <Pager page={at} pages={pages} onGo={(p) => { snapshot(); setPage(p); }} labels={{ nav: "News pages", page: "Page", prev: "Previous page", next: "Next page" }} />
     </div>
   );
 }

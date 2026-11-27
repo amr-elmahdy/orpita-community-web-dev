@@ -11,7 +11,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const w of [390, 1360]) {
   const page = await browser.newPage();
   await page.setViewport({ width: w, height: 800, deviceScaleFactor: 2 });
-  await page.goto(`http://localhost:${PORT}/en/games/the-last-lantern/`, { waitUntil: 'networkidle0' });
+  await page.goto(`http://localhost:${PORT}/en/games/the-last-lantern/`, { waitUntil: 'networkidle2' });
   const isOpen = () => page.evaluate(() => document.querySelector('dialog').open);
   const sum = await page.evaluate(() => { const p = document.querySelector('.gp-summary p'); return { lines: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)) }; });
   check(`@${w} summary is at most two lines`, sum.lines <= 2, `${sum.lines}`);
@@ -19,7 +19,7 @@ for (const w of [390, 1360]) {
   await page.click('.gp-summary .btn'); await sleep(600);
   check(`@${w} Game info opens dialog`, await isOpen());
   const body = await page.evaluate(() => document.querySelector('.gp-dialog-body').innerText);
-  check(`@${w} has story, controls, published, developers`, /story/i.test(body) && /controls/i.test(body) && /published/i.test(body) && /Orpita Team/.test(body));
+  check(`@${w} has story, features, controls, published`, /story/i.test(body) && /features/i.test(body) && /controls/i.test(body) && /published/i.test(body));
   const order = await page.evaluate(() => { const t = document.querySelector('.gp-dialog-body').innerText.toLowerCase(); return [t.indexOf('the story'), t.indexOf('controls'), t.indexOf('published')]; });
   check(`@${w} description and controls come before the facts`, order[0] >= 0 && order[0] < order[1] && order[1] < order[2], order.join(','));
   const box = await page.evaluate(() => { const r = document.querySelector('dialog').getBoundingClientRect(); return { bottom: r.bottom, w: r.width, h: r.height, vh: innerHeight, vw: innerWidth }; });

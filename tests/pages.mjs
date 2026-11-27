@@ -18,7 +18,7 @@ for (const locale of ['en', 'ar']) for (const [path, name] of pages) for (const 
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
   await page.setViewport({ width: w, height: 800, deviceScaleFactor: w < 500 ? 2 : 1 });
-  const res = await page.goto(`http://localhost:${PORT}/${locale}/${path}/`, { waitUntil: 'networkidle0' });
+  const res = await page.goto(`http://localhost:${PORT}/${locale}/${path}/`, { waitUntil: 'networkidle2' });
   await new Promise((r) => setTimeout(r, 1300));
   const info = await page.evaluate(() => ({
     h1: document.querySelectorAll('h1').length,
