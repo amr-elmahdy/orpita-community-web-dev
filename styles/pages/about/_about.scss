@@ -8,7 +8,7 @@
   color: #d9ccffcc;
 }
 .ab-sec {
-  padding: 6px 0 30px;
+  padding: 20px 0 28px;
 }
 .ab-pair {
   display: grid;
@@ -49,12 +49,11 @@
 }
 .ab-stats {
   list-style: none;
-  margin: 14px 0 0;
-  padding: 16px 4px;
+  margin: 20px 0 0;
+  padding: 0;
   display: flex;
-  border-radius: 20px;
-  background: #ffffff05;
-  box-shadow: inset 0 0 0 1px #ffffff12;
+  width: 100%;
+  max-width: 620px;
 }
 .ab-stats li {
   flex: 1 1 0;
@@ -67,7 +66,7 @@
   text-align: center;
 }
 .ab-stats li + li {
-  border-inline-start: 1px solid #ffffff1f;
+  border-inline-start: 1px solid #ffffffd9;
 }
 .ab-stats b {
   font-family: $font-display;
@@ -98,6 +97,11 @@
   line-height: 1.8;
   color: var(--mute);
 }
+.ab-team-note {
+  display: block;
+  margin-top: 16px;
+  color: #8f89b8;
+}
 .ab-grid {
   list-style: none;
   margin: 0;
@@ -122,42 +126,37 @@
 .ab-photo {
   position: relative;
   aspect-ratio: 4 / 5;
+  max-height: 240px;
   border-radius: 14px;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  background: radial-gradient(120% 95% at 50% 0%, #2a1a8c73, #0a0620 72%);
+  background:
+    radial-gradient(120% 95% at 50% 0%, #2a1a8c8c, #0a0620 72%);
   box-shadow: inset 0 0 0 1px #7c5cff33;
 }
-.ab-photo:before {
-  content: "";
+.ab-ring {
   position: absolute;
-  inset: 7px;
-  border: 1px dashed #7c5cff4d;
-  border-radius: 9px;
-  pointer-events: none;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #7c5cff3d;
+  box-shadow: 0 0 40px -8px #7c5cff33 inset;
 }
 .ab-initials {
+  position: relative;
+  z-index: 1;
   font-family: $font-display;
   font-size: clamp(19px, 5.4vw, 26px);
   font-weight: 600;
   letter-spacing: 0.1em;
   color: #cbbdff;
 }
-.ab-photo-note {
-  font: 500 8.5px/1 $font-mono;
-  font-style: normal;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8f89b8;
-}
 .ab-photo-filled {
   display: block;
 }
-.ab-photo-filled:before {
+.ab-photo-filled .ab-ring {
   display: none;
 }
 .ab-photo-filled img {
@@ -206,7 +205,10 @@
 }
 @include desktop-up {
   .ab-sec {
-    padding: 10px 0 40px;
+    padding: 64px 0 48px;
+  }
+  .ab-who {
+    padding-top: 24px;
   }
   .ab-grid {
     gap: 18px;

@@ -38,6 +38,14 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
               A game development community in Egypt. We learn together, make games together, and
               help each other get better at both.
             </p>
+            <ul className="ab-stats" aria-label="Community in numbers">
+              {STATS.map((stat) => (
+                <li key={stat.label}>
+                  <b dir="ltr">{stat.value}</b>
+                  <span>{stat.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </header>
 
@@ -75,14 +83,6 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                 </p>
               </article>
             </div>
-            <ul className="ab-stats" aria-label="Community in numbers">
-              {STATS.map((s) => (
-                <li key={s.label}>
-                  <b dir="ltr">{s.value}</b>
-                  <span>{s.label}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -98,6 +98,7 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                 The people who lead the committees and keep the seasons running. Every game page
                 carries the full credits of the people who made it.
               </p>
+              <span className="mono ab-team-note">Portraits are on the way</span>
             </div>
             <ul className="ab-grid">
               {team.map((member) => (
@@ -109,8 +110,8 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                       </div>
                     ) : (
                       <div className="ab-photo" aria-hidden="true">
+                        <span className="ab-ring" />
                         <span className="ab-initials">{initialsOf(member.name)}</span>
-                        <em className="ab-photo-note">Photo coming</em>
                       </div>
                     )}
                     <div className="ab-meta">
