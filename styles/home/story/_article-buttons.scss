@@ -1,0 +1,36 @@
+@use "../../base/tokens" as *;
+/* v41: deliberate article buttons and icon-corner role badges */
+#story .journey-news article.nc {
+  cursor: default;
+}
+#story .journey-news .news-primary {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 12px 16px;
+  font-size: 10px;
+  display: inline-flex;
+  text-decoration: none;
+}
+#story .journey-news .news-primary svg {
+  width: 15px;
+  height: 15px;
+}
+.roles-grid .role-icon {
+  position: relative;
+  overflow: visible;
+}
+.roles-grid .role-icon .role-new {
+  position: absolute;
+  right: -8px;
+  bottom: -5px;
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px solid #b899d063;
+  border-radius: 5px;
+  background: #281846;
+  color: #d9c2f3;
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  box-shadow: 0 3px 10px #0005;
+}

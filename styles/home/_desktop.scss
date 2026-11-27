@@ -1,4 +1,4 @@
-@use "tokens" as *;
+@use "../base/tokens" as *;
 // Desktop breakpoint rules for the original layout.
 /* ===== desktop ===== */
 @include desktop-up {

@@ -1,0 +1,247 @@
+@use "../../base/tokens" as *;
+/* v37: consistent typography, one decorative silhouette, glass archive previews */
+h2.section-title {
+  font-family: $font-display !important;
+  font-size: clamp(30px, 4.1vw, 52px) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.055em !important;
+  font-weight: 650 !important;
+  color: #cbb6ec !important;
+  margin: 0 !important;
+  text-align: left !important;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+}
+h2.section-title + p {
+  font-family: $font-display !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+  color: #a99dbb !important;
+  margin: 19px 0 0 !important;
+  max-width: 590px !important;
+  text-align: left !important;
+}
+.work-heading,
+.roles-heading,
+#story > .wrap > .sh {
+  padding-left: 0 !important;
+  text-align: left !important;
+}
+.cta h2.section-title,
+.cta h2.section-title + p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#community-mascot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 39px;
+  height: 30px;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: 40;
+  transform: none;
+  filter: none;
+}
+#community-mascot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.section-mascot {
+  display: none !important;
+}
+.archive-art {
+  height: 145px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #150e25;
+}
+.archive-art > svg {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.archive-caption {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 65%;
+  gap: 9px;
+}
+.archive-caption > span {
+  font:
+    6px/1.6 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.15em;
+  color: #a68cbd;
+}
+.archive-caption strong {
+  font:
+    600 22px/1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: #ddc9f5;
+}
+.archive-caption small {
+  font-size: 8px;
+  color: #a98cbd;
+}
+.timeline-floating {
+  animation: previewRise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+.timeline-floating .chapter-card {
+  background: linear-gradient(140deg, #74558a50, #20142ee8 60%, #120d23ee);
+  backdrop-filter: blur(30px) saturate(130%);
+  border: 1px solid #e3c7ff4a;
+  box-shadow:
+    inset 0 1px #f5e5ff26,
+    inset 0 0 22px #c3a0df08,
+    0 20px 50px #0007;
+  padding: 13px;
+}
+.timeline-floating .chapter-card > img {
+  height: 146px;
+  background: #100b1b;
+  object-fit: cover;
+}
+.timeline-floating .poster-card > img {
+  object-fit: contain;
+}
+.timeline-floating .chapter-card p {
+  color: #c0aecf;
+  font-size: 11px;
+  margin: 15px 5px;
+}
+.timeline-floating .chapter-card .btn {
+  margin: 0 5px 4px;
+}
+.journey-next {
+  width: 220px;
+  flex-basis: 220px;
+}
+.latest-step:first-of-type:before {
+  background: linear-gradient(90deg, transparent, #9b80b65c);
+}
+.latest-step .timeline-orb:after {
+  border-radius: 3px;
+  transform: rotate(45deg);
+  border-color: #c6b0e5;
+}
+.latest-step .timeline-node > .mono {
+  color: #bca1d4;
+}
+.journey-all {
+  margin-top: 24px;
+}
+.journey-step:nth-last-child(2):before {
+  background: #9b80b65c;
+}
+.journey-step:last-child:before {
+  display: none;
+}
+@keyframes previewRise {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+@include below-tablet {
+  h2.section-title {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+  h2.section-title + p {
+    font-size: 12px !important;
+    margin-top: 15px !important;
+    line-height: 1.85 !important;
+  }
+  .journey-next {
+    width: 180px;
+    flex-basis: 180px;
+  }
+  #community-mascot {
+    width: 27px;
+    height: 21px;
+    right: 15px;
+    bottom: 17px;
+    opacity: 0.43;
+  }
+  .archive-art {
+    height: 128px;
+  }
+  .archive-caption strong {
+    font-size: 19px;
+  }
+  .timeline-floating .chapter-card > img {
+    height: 130px;
+  }
+}
+@include reduced-motion {
+  .timeline-floating {
+    animation: none;
+  }
+}
+.journey-news {
+  margin-top: 42px;
+}
+.journey-news .news {
+  margin-top: 0;
+}
+@include below-desktop {
+  #hero12-mascots {
+    display: block;
+  }
+}
+@include below-tablet {
+  #story .journey-news .news {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+  }
+  #story .journey-news .nc {
+    flex: 0 0 82%;
+    min-width: 82%;
+    scroll-snap-align: start;
+  }
+  #story .journey-news .nc-copy {
+    padding: 17px;
+  }
+  #story .journey-news .nc-copy h3 {
+    font-size: 18px;
+  }
+  #story .journey-news .archive-art {
+    height: 160px;
+  }
+}
+
+#who-can-join .roles-heading {
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+#who-can-join .roles-heading h3.section-title {
+  text-align: center !important;
+  font-size: clamp(25px, 3vw, 36px) !important;
+}
+#who-can-join .roles-heading h3.section-title + p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 590px !important;
+}

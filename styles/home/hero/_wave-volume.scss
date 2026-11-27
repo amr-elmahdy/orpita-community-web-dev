@@ -1,0 +1,44 @@
+@use "../../base/tokens" as *;
+/* v11: full-hero wave volume, no boxed viewport edge. */
+#hero10-wave {
+  inset: 0 -24% -1px;
+  width: 148%;
+  height: 100%;
+  opacity: 0.54;
+  mask-image: linear-gradient(transparent 0%, transparent 43%, #000 74%);
+  -webkit-mask-image: linear-gradient(
+    transparent 0%,
+    transparent 43%,
+    #000 74%
+  );
+}
+.hero9 {
+  overflow: hidden;
+}
+.hero9-content {
+  z-index: 3;
+}
+.hero9:after {
+  background: radial-gradient(
+    ellipse 60% 70% at 50% 20%,
+    #05031ab8,
+    transparent 95%
+  );
+}
+@include below-desktop {
+  #hero10-wave {
+    inset: 0 -70% -1px;
+    width: 240%;
+    height: 100%;
+    opacity: 0.5;
+    mask-image: linear-gradient(transparent 0%, transparent 45%, #000 80%);
+    -webkit-mask-image: linear-gradient(
+      transparent 0%,
+      transparent 45%,
+      #000 80%
+    );
+  }
+  .hero9 {
+    min-height: 94svh;
+  }
+}

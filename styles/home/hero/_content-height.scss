@@ -1,0 +1,90 @@
+@use "../../base/tokens" as *;
+/* v22: the hero follows its content, never the screen height. */
+.hero9 {
+  height: auto;
+  min-height: 0;
+  padding: 145px 22px 100px;
+}
+.hero9.type-variant .h9-middle {
+  text-wrap: balance;
+}
+.h9-foot {
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  bottom: 17px;
+  gap: 0;
+  color: #b5a0dd;
+  text-decoration: none;
+  align-content: center;
+  justify-items: center;
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.h9-foot span {
+  position: absolute;
+  top: 1px;
+  height: 13px;
+  background: linear-gradient(transparent, #a089d688);
+}
+.h9-foot svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: scroll-cue 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.h9-foot:hover,
+.h9-foot:focus-visible {
+  background: #a78beb1c;
+  color: #e3d7ff;
+  outline: 1px solid #c9b2ff44;
+}
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+#how,
+#games,
+#join {
+  scroll-margin-top: 100px;
+}
+.mq .mqt {
+  animation-duration: 60s;
+}
+@include below-desktop {
+  .hero9 {
+    height: auto;
+    min-height: 0;
+    padding: 130px 18px 100px;
+  }
+  .hero9.type-variant .h9-middle {
+    font-size: 0.58em;
+  }
+  .h9-desc {
+    max-width: 345px;
+  }
+  .h9-foot {
+    bottom: 20px;
+  }
+}
+@include reduced-motion {
+  .h9-foot svg {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

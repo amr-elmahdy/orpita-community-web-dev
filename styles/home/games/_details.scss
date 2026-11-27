@@ -1,0 +1,272 @@
+@use "../../base/tokens" as *;
+// Games showcase and the selected-game dossier.
+/* v30: one persistent decoration; selected-game editorial details */
+.how-heading {
+  position: relative;
+  max-width: none;
+}
+.how-heading p {
+  max-width: 445px;
+}
+.how-heading .work-mini-mascot {
+  top: calc(100% + 55px - 102px);
+  right: 35px;
+}
+.games-heading {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+.games-heading h2 {
+  color: #b59bdf;
+}
+.games-heading p {
+  max-width: 490px;
+}
+.slide:after {
+  background: linear-gradient(
+    0deg,
+    #090615f7 0%,
+    #090615d9 14%,
+    #09061575 32%,
+    #09061512 51%,
+    transparent 66%
+  );
+}
+.info {
+  padding: 26px 28px;
+  gap: 9px;
+}
+.info h3 {
+  font-size: clamp(26px, 2.8vw, 39px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-shadow: 0 2px 20px #0009;
+}
+.info p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e0d7ec;
+  max-width: 340px;
+}
+.info .chip {
+  font-size: 8px;
+  padding: 5px 8px;
+  letter-spacing: 0.07em;
+}
+.info .btn {
+  font-size: 10px;
+  padding: 9px 13px;
+  min-height: 0;
+  justify-self: start;
+  margin-top: 4px;
+  gap: 12px;
+  background: #cbb6e31c;
+  border-color: #d8c7e342;
+  box-shadow: none;
+}
+.info .chip.a {
+  background: #72529aab;
+  border: 1px solid #d2b5ed42;
+}
+.game-dossier {
+  min-height: 100%;
+  padding: 30px 29px 24px;
+  border: 1px solid #c5a4e632;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #c9a5f00f, #a580d006);
+  box-shadow: inset 0 1px #ead9ff0d;
+  backdrop-filter: blur(24px);
+}
+.gd-eyebrow {
+  display: block;
+  font:
+    500 9px/1.8 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #a991c7;
+}
+.game-dossier h3 {
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  color: #d2b5f2;
+  margin: 13px 0 13px;
+}
+.gd-lead {
+  font-size: 12px !important;
+  line-height: 1.85 !important;
+  color: #b9aec9 !important;
+  max-width: 330px;
+}
+.gd-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  border-top: 1px solid #c4a4df21;
+  margin-top: 23px;
+  padding-top: 22px;
+}
+.gd-stats strong {
+  font-size: 31px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  color: #e1c9ff;
+  display: block;
+}
+.gd-stats span {
+  display: block;
+  font-size: 10px;
+  color: #b1a1c2;
+  margin-top: 8px;
+}
+.gd-context {
+  font:
+    400 8px/1.7 "JetBrains Mono",
+    monospace !important;
+  color: #8f809f !important;
+  margin-top: 14px !important;
+}
+.game-dossier dl {
+  margin: 20px 0 19px;
+  border-top: 1px solid #c4a4df21;
+}
+.game-dossier dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #c4a4df16;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.game-dossier dt {
+  color: #8e809f;
+}
+.game-dossier dd {
+  margin: 0;
+  text-align: right;
+  color: #c6b9d6;
+}
+.gd-source {
+  font-size: 9px;
+  color: #b79acc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gd-source:hover {
+  color: #e4caff;
+}
+@include desktop-up {
+  .gs {
+    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
+    gap: 25px;
+    align-items: start;
+  }
+  .gside {
+    align-self: stretch;
+    display: block;
+    padding-bottom: 48px;
+  }
+  .gstage {
+    aspect-ratio: 1.4;
+  }
+  .game-dossier {
+    height: 100%;
+  }
+  .gthumbs {
+    gap: 10px;
+  }
+  .gt {
+    aspect-ratio: 1.7;
+    border-radius: 11px;
+  }
+}
+@include below-desktop {
+  .info {
+    padding: 23px;
+    gap: 9px;
+  }
+  .info h3 {
+    font-size: 30px;
+  }
+  .info p {
+    font-size: 11px;
+    max-width: 270px;
+  }
+  .info .btn {
+    font-size: 10px;
+  }
+  .games-heading {
+    margin-bottom: 29px;
+  }
+  .games-heading h2 {
+    font-size: 39px;
+  }
+  .games-heading p {
+    font-size: 13px;
+    line-height: 1.85;
+    max-width: 310px;
+  }
+  .gside {
+    display: none;
+  }
+}
+@include below-tablet {
+  .how-heading h2 {
+    padding-right: 74px;
+  }
+  .how-heading .work-mini-mascot {
+    width: 70px;
+    height: 70px;
+    top: -14px;
+    right: -1px;
+  }
+  .how-heading .work-mini-mascot canvas {
+    width: 70px !important;
+    height: 70px !important;
+  }
+  .how-heading p {
+    max-width: 310px;
+  }
+  .games-heading h2 {
+    font-size: 39px;
+    max-width: 335px;
+  }
+  .games-heading {
+    margin-bottom: 29px;
+  }
+  #games {
+    padding-top: 68px;
+  }
+  .info .tag {
+    gap: 6px;
+  }
+  .info .chip {
+    font-size: 7px;
+  }
+  .slide:after {
+    background: linear-gradient(
+      0deg,
+      #090615fa 0%,
+      #090615df 15%,
+      #09061590 31%,
+      #09061524 48%,
+      transparent 65%
+    );
+  }
+  .info {
+    padding: 22px;
+  }
+  .info h3 {
+    font-size: 29px;
+  }
+  .info p {
+    max-width: 260px;
+  }
+  .gstage {
+    border-radius: 22px;
+  }
+}

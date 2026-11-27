@@ -1,0 +1,103 @@
+@use "../../base/tokens" as *;
+/* v40: one consistent news-card frame, full-bleed artwork, firmer timeline stations */
+#story .journey-news .nc {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid #c9a7eb24;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #25173977, #100c2177);
+  overflow: hidden;
+  box-shadow: inset 0 1px #e4ccff08;
+  backdrop-filter: blur(12px);
+  color: inherit;
+}
+#story .journey-news .im {
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  flex-shrink: 0;
+  margin: 0;
+  position: relative;
+  background: #150e25;
+}
+#story .journey-news .im:after {
+  display: none;
+}
+#story .journey-news .im > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+#story .journey-news .im .archive-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+#story .journey-news .archive-art > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+#story .journey-news .archive-caption {
+  inset: 22px;
+  max-width: 66%;
+  gap: 10px;
+}
+#story .journey-news .archive-caption strong {
+  font-size: 25px;
+}
+#story .journey-news .nc-copy {
+  padding: 23px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+#story .journey-news .nc-copy p {
+  margin: 0 0 20px;
+}
+#story .journey-news .news-read {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.timeline-scroll {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+}
+.timeline-scroll .journey-step,
+.timeline-scroll .journey-next {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@include below-desktop {
+  #hero12-mascots {
+    display: none !important;
+  }
+}
+@include below-tablet {
+  #story .journey-news .nc-copy {
+    padding: 19px;
+  }
+  #story .journey-news .nc-copy h3 {
+    font-size: 18px;
+    line-height: 1.45;
+    margin: 11px 0;
+  }
+  #story .journey-news .nc-copy p {
+    font-size: 12px;
+  }
+  #story .journey-news .news-read {
+    font-size: 10px;
+  }
+  #story .journey-news .archive-caption {
+    inset: 20px;
+  }
+  #story .journey-news .archive-caption strong {
+    font-size: 24px;
+  }
+}
