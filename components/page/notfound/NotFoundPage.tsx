@@ -32,7 +32,7 @@ function useDecode(text: string | null, reduced: boolean) {
 }
 
 /**
- * "Lost signal" 404: a page that failed to load. 4 0 4, with glitch bursts (on load, every few seconds, on tap),
+ * "Lost signal" 404: a game level that failed to load. 4 [planet] 4, with glitch bursts (on load, every few seconds, on tap),
  * RGB-split layers that follow the pointer, and the wrong address decoded below. No continuous loop: bursts only, paused when the tab is hidden.
  */
 export default function NotFoundPage() {
@@ -115,8 +115,10 @@ export default function NotFoundPage() {
         <div className="nf-body">
           <h1 className="nf-code" aria-label="404">
             <span className="nf-d" data-t="4" aria-hidden="true">4</span>
-            <button type="button" className="nf-d nf-zero" data-t="0" onClick={reboot} onMouseDown={(e) => e.preventDefault()} aria-label="Reboot the signal">
-              0
+            <button type="button" className="nf-planet" onClick={reboot} onMouseDown={(e) => e.preventDefault()} aria-label="Reboot the planet">
+              <img src="/images/orpita.webp" width={686} height={669} alt="" />
+              <img className="nf-p-a" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
+              <img className="nf-p-b" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
               {boom > 0 && (
                 <span className="nf-stars" key={boom} aria-hidden="true">
                   {STARS.map((s, i) => (
@@ -127,7 +129,7 @@ export default function NotFoundPage() {
             </button>
             <span className="nf-d" data-t="4" aria-hidden="true">4</span>
           </h1>
-          <p className="nf-title">This page doesn&apos;t exist (yet).</p>
+          <p className="nf-title">This level doesn&apos;t exist (yet).</p>
           <p className="nf-path" aria-live="off">
             <span>Signal lost at</span> <code dir="ltr">{decoded || "\u00a0"}</code>
           </p>
@@ -135,8 +137,8 @@ export default function NotFoundPage() {
             <a className="btn" href={`/${loc}/`}>
               Back to Orpita <Arrow />
             </a>
-            <a className="nf-ghost" href={`/${loc}/news/`}>
-              Read the news <Arrow />
+            <a className="nf-ghost" href={`/${loc}/games/`}>
+              Browse games <Arrow />
             </a>
           </div>
         </div>
