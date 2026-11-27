@@ -5,7 +5,7 @@ import type { JamResult } from "@/content/types";
 import type { GameFacts } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { GENERAL_CATEGORIES, loadGeneralRatings, ratingsConfigured, type GeneralRatings } from "@/lib/ratings/general";
+import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
 import Wreath from "./Wreath";

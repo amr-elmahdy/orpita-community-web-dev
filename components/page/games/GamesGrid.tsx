@@ -55,7 +55,6 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
     before.current = new Map();
   }, [list]);
 
-  const keys = Object.keys(labels.sortOptions) as SortKey[];
   return (
     <div className="gm-all">
       <div className="gm-tools">

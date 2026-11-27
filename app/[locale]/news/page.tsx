@@ -8,7 +8,7 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  await params;
   return {
     title: 'News | Orpita Community',
     robots: { index: false, follow: true },

@@ -283,7 +283,6 @@ export const AVATAR_NAMES = GLYPHS.map((g) => g.name);
 export default function Avatar({ value, size = 48 }: { value: number | string; size?: number }) {
   const id = useId();
   if (typeof value === "string") {
-    // eslint-disable-next-line @next/next/no-img-element
     return <img className="gp-avatar" src={value} width={size} height={size} alt="" loading="lazy" />;
   }
   const g = GLYPHS[value] ?? GLYPHS[0];
