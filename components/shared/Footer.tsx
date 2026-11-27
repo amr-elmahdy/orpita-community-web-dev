@@ -8,7 +8,6 @@ export default function Footer({ m }: { m: Messages }) {
     <footer>
       <div className="wrap">
         <span>{m.footer.copyright}</span>
-        <a className="foot-ai" href="/llms.txt" rel="alternate" type="text/plain">For AI agents</a>
         <span dir="ltr">{SITE.email}</span>
       </div>
     </footer>
