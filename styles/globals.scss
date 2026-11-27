@@ -43,4 +43,6 @@
 @use "pages/games/featured" as games-featured;
 @use "pages/games/grid" as games-grid;
 @use "pages/games/overview" as games-overview;
+@use "pages/news/overview" as news-overview;
+@use "pages/news/featured" as news-featured;
 @use "base/rtl";

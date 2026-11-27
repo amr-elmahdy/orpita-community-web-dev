@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 /** Panorama glow colours: read from a banner image so the glow behind the featured card follows the picture. */
 
 /** Lifts a banner colour to a glow: keeps its hue, with enough saturation and a mid lightness. */
@@ -35,4 +39,26 @@ export function readBannerTints(src: string, done: (tints: string[]) => void) {
     }
   };
   img.src = src;
+}
+
+/** Hook: panorama tints for a list of banner images (index-aligned), and every banner decoded ahead of the first slide-in. */
+export function useBannerTints(srcs: string[]) {
+  const [tints, setTints] = useState<string[][]>([]);
+  const key = srcs.join("|");
+  useEffect(() => {
+    let live = true;
+    srcs.forEach((src, i) => {
+      readBannerTints(src, (out) => {
+        if (live) setTints((t) => { const next = [...t]; next[i] = out; return next; });
+      });
+      const im = new Image();
+      im.src = src;
+      im.decode?.().catch(() => {});
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return tints;
 }

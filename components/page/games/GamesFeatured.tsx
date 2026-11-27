@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Arrow from "../../shared/Arrow";
 import Wreath from "../game/Wreath";
 import { PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
-import { readBannerTints } from "./panorama";
+import SliderControls from "../../shared/SliderControls";
+import { useBannerTints } from "../../shared/panorama";
+import { useLoopSlider } from "../../shared/useLoopSlider";
 
 /** Time each featured game stays on screen before the slider advances. */
 const AUTO_ADVANCE_MS = 6500;
@@ -19,94 +20,12 @@ type Labels = { platforms: Record<string, string>; plays: string; rating: string
  */
 export default function GamesFeatured({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
   const n = items.length;
-  const [idx, setIdx] = useState(1); // position in [last clone, ...slides, first clone]; the real slides are 1..n
-  const [instant, setInstant] = useState(false);
-  const paused = useRef(false);
-  const reduced = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const [tints, setTints] = useState<string[][]>([]);
+  const { idx, cur, instant, next, prev, goTo, onEnd, pause, resume } = useLoopSlider(n, AUTO_ADVANCE_MS);
+  const tints = useBannerTints(items.map((g) => g.banner.src));
 
-  // Panorama colours: three tints per banner (left, middle, right).
-  useEffect(() => {
-    let live = true;
-    items.forEach((g, i) => {
-      readBannerTints(g.banner.src, (out) => {
-        if (live) setTints((t) => { const next = [...t]; next[i] = out; return next; });
-      });
-    });
-    return () => {
-      live = false;
-    };
-  }, [items]);
-
-  // Navigation: one move at a time; `busy` blocks clicks while a slide is still travelling.
-  const busy = useRef(false);
-  const busyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const move = useCallback((to: number | ((i: number) => number)) => {
-    if (busy.current) return;
-    busy.current = true;
-    if (busyTimer.current) clearTimeout(busyTimer.current);
-    busyTimer.current = setTimeout(() => (busy.current = false), 1100);
-    setInstant(false);
-    setIdx(to);
-  }, []);
-  const next = useCallback(() => move((i) => i + 1), [move]);
-  const prev = useCallback(() => move((i) => i - 1), [move]);
-
-  // Auto-advance timer: re-armed after every slide change, off for reduced motion or while paused.
-  const arm = useCallback(() => {
-    if (timer.current) clearTimeout(timer.current);
-    if (reduced.current || paused.current || n < 2) return;
-    timer.current = setTimeout(next, AUTO_ADVANCE_MS);
-  }, [n, next]);
-
-  useEffect(() => {
-    reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Decode every banner now so the first slide-in never waits for an image.
-    items.forEach((g) => {
-      const im = new Image();
-      im.src = g.banner.src;
-      im.decode?.().catch(() => {});
-    });
-  }, [items]);
-  useEffect(() => {
-    arm();
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, [idx, arm]);
-
-  // After sliding onto a clone, jump to the matching real slide without animating.
-  const onEnd = (e: React.TransitionEvent) => {
-    if (e.target !== e.currentTarget) return;
-    busy.current = false;
-    if (idx === n + 1 || idx === 0) {
-      setInstant(true);
-      setIdx(idx === 0 ? n : 1);
-    }
-  };
-  useEffect(() => {
-    if (!instant) return;
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setInstant(false)));
-    return () => cancelAnimationFrame(id);
-  }, [instant]);
-
-  // Hover, focus and touch pause the auto-advance; leaving resumes it.
-  const pause = () => {
-    paused.current = true;
-    if (timer.current) clearTimeout(timer.current);
-  };
-  const resume = () => {
-    paused.current = false;
-    arm();
-  };
-
-  // Render data: slides with a clone at each end (see `idx`), and the real index of the visible one.
   const slides = [items[n - 1], ...items, items[0]];
-  const cur = (((idx - 1) % n) + n) % n;
   return (
-    <div className="gm-feat" ref={root} onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && resume()} onTouchStart={pause}>
+    <div className="gm-feat" onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && resume()} onTouchStart={pause}>
       <div className="gm-pano" aria-hidden="true">
         {items.map((g, i) => (
           <span key={g.slug} className={i === cur ? "on" : undefined} style={tints[i] ? ({ "--p1": tints[i][0], "--p2": tints[i][1], "--p3": tints[i][2] } as React.CSSProperties) : undefined} />
@@ -184,25 +103,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
           })}
         </div>
       </div>
-      {n > 1 && (
-        <>
-          <button type="button" className="gm-arrow gm-arrow-prev" aria-label={labels.prev} onMouseDown={(e) => e.preventDefault()} onClick={prev}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <button type="button" className="gm-arrow gm-arrow-next" aria-label={labels.next} onMouseDown={(e) => e.preventDefault()} onClick={next}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-        </>
-      )}
-      <div className="gm-dots" role="group" aria-label={labels.dots}>
-        {items.map((g, i) => (
-          <button key={g.slug} type="button" className={i === cur ? "on" : undefined} aria-label={g.title} aria-current={i === cur ? "true" : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => move(i + 1)} />
-        ))}
-      </div>
+      <SliderControls count={n} cur={cur} titles={items.map((g) => g.title)} labels={labels} onPrev={prev} onNext={next} onGo={goTo} />
     </div>
   );
 }
