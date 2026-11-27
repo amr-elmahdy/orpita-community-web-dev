@@ -1,0 +1,135 @@
+@use "../tokens";
+/* Round 5 */
+.gp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gp-title-row .gp-platforms {
+  flex: none;
+}
+.gp-id-text {
+  gap: 8px;
+}
+.gp-badges {
+  flex-wrap: nowrap;
+}
+.gp-badges li {
+  padding: 3px 8px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.gp-icon {
+  width: 96px;
+  height: 96px;
+}
+@include tokens.tablet-up {
+  .gp-icon {
+    width: 144px;
+    height: 144px;
+  }
+  .gp-badges li {
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
+}
+/* Liquid star */
+.gp-big-star .gp-liquid-star .gp-star-base {
+  fill: #7c5ce6;
+  opacity: 0.55;
+}
+.gp-liquid {
+  transform: translateY(0);
+}
+.gp-liquid-star.on .gp-liquid {
+  animation: gp-rise-liquid 1.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.gp-wave {
+  animation: gp-slosh 3.2s linear infinite;
+}
+.gp-wave-b {
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+}
+@keyframes gp-rise-liquid {
+  from {
+    transform: translateY(var(--lift));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes gp-slosh {
+  to {
+    transform: translateX(-12px);
+  }
+}
+.gp-liquid-star:not(.on) .gp-liquid {
+  transform: translateY(var(--lift));
+}
+@include tokens.reduced-motion {
+  .gp-wave,
+  .gp-liquid-star.on .gp-liquid {
+    animation: none;
+  }
+}
+/* Records: same border for every card, tilt + glow, sparkles */
+.gp-records li.is-overall {
+  border-color: #a78bfa44;
+  background: radial-gradient(120% 90% at 50% 0%, #a78bfa24, transparent 70%), #ffffff06;
+}
+.gp-records li {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease), border-color 0.35s, box-shadow 0.35s;
+  will-change: transform;
+}
+.gp-records li:active {
+  border-color: #c4b5fdaa;
+  box-shadow: 0 0 36px -8px #a78bfaaa;
+}
+.gp-records li:active:before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .gp-records li:hover {
+    transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+    box-shadow: 0 28px 50px -22px #a78bfadd, 0 0 34px -6px #a78bfa88, inset 0 1px #ffffff22;
+    animation: gp-ring 2.4s ease-in-out infinite;
+  }
+}
+@keyframes gp-ring {
+  50% {
+    border-color: #ddd0ff;
+    box-shadow: 0 28px 50px -22px #a78bfaee, 0 0 46px -4px #c4b5fdaa, inset 0 1px #ffffff33;
+  }
+}
+.gp-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: gp-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes gp-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+.gp-records li:hover .gp-spark {
+  animation-duration: 1.2s;
+}
+@include tokens.reduced-motion {
+  .gp-spark {
+    animation: none;
+    opacity: 0.6;
+  }
+  .gp-records li:hover {
+    animation: none;
+  }
+}

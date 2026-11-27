@@ -1,0 +1,121 @@
+/* ===== Games overview page ===== */
+.gm {
+  padding-bottom: 20px;
+}
+.gm .wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.gm .gm-narrow {
+  max-width: 760px;
+}
+.gm-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 104px 0 28px;
+  overflow: hidden;
+}
+.gm-hero-glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 420px;
+  z-index: -1;
+  background:
+    radial-gradient(50% 60% at 30% 30%, #5a3cff55, transparent 70%),
+    radial-gradient(40% 50% at 75% 20%, #7c5ce640, transparent 70%);
+  -webkit-mask: linear-gradient(#000 40%, transparent);
+  mask: linear-gradient(#000 40%, transparent);
+}
+.gm-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask: radial-gradient(70% 90% at 30% 0, #000, transparent 75%);
+  mask: radial-gradient(70% 90% at 30% 0, #000, transparent 75%);
+}
+.gm .gm-hero-body {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.gm-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 15vw, 96px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-shadow: 0 0 60px #7c5cff66;
+}
+.gm-intro {
+  margin: 0;
+  font-size: clamp(11px, 3.2vw, 17px);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #d9ccffcc;
+}
+.gm-hero-stats {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+}
+.gm-hero-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  text-align: center;
+}
+.gm-hero-stats li + li {
+  border-inline-start: 1px solid #ffffffd9;
+}
+.gm-hero-stats span {
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gm-hero-stats b {
+  font-size: clamp(26px, 8vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.gm-sec {
+  padding: 36px 0 0;
+}
+.gm-sec > .wrap > h2 {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.gm-sec-feat {
+  padding-top: 8px;
+}
+@media (min-width: 900px) {
+  .gm-hero {
+    padding-top: 140px;
+  }
+  .gm-sec {
+    padding-top: 64px;
+  }
+  .gm-sec-feat {
+    padding-top: 16px;
+  }
+}

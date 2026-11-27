@@ -1,0 +1,138 @@
+@use "../tokens";
+/* Summary and Game info dialog */
+.gp-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 24px;
+  max-width: 980px;
+}
+.gp-summary > p {
+  margin: 0;
+  color: var(--ink);
+  opacity: 0.88;
+  font-size: 17px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+html.gp-locked {
+  overflow: hidden;
+}
+.gp-dialog {
+  /* Phones: a sheet pinned to the bottom. */
+  margin: auto 0 0;
+  inset-inline: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  padding: 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid #ffffff22;
+  background: #0d0720;
+  color: var(--ink);
+  overflow: hidden;
+  flex-direction: column;
+}
+.gp-dialog[open] {
+  display: flex;
+  animation: gp-sheet 0.35s var(--ease);
+}
+.gp-dialog::backdrop {
+  background: #04010dcc;
+  backdrop-filter: blur(4px);
+}
+.gp-dialog:after {
+  display: none;
+}
+.gp-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.gp-dialog-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.gp-close {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  background: #ffffff0f;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+.gp-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gp-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gp-dialog-body .cp-block {
+  padding: 18px;
+}
+.gp-info {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.gp-info dt {
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+  margin-bottom: 6px;
+}
+.gp-info dd {
+  margin: 0;
+  color: var(--ink);
+}
+@keyframes gp-sheet {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@include tokens.tablet-up {
+  .gp-dialog {
+    margin: auto;
+    width: min(720px, calc(100% - 48px));
+    max-height: 84dvh;
+    border-radius: 28px;
+  }
+  .gp-info {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@include tokens.reduced-motion {
+  .gp-dialog[open] {
+    animation: none;
+  }
+}
+.gp-dialog-body .cp-block:not(.glass) {
+  padding: 0 4px;
+}

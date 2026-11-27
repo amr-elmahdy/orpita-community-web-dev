@@ -1,0 +1,280 @@
+@use "../tokens";
+/* Article page: hero, reading column, flowing text (prompt 1 of the article template) */
+.ar-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  max-height: 55svh;
+  padding: 128px 20px 30px;
+  color: #f3f0ff;
+  overflow: hidden;
+}
+/* all hero layers live in one media box that fades to transparent at the bottom, so the page background shows through */
+.ar-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+}
+.ar-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+}
+/* royal purple tint at the top and edges, fading into the page background at the bottom edge */
+.ar-hero-media:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background:
+    linear-gradient(90deg, #2a166acc 0%, #2a166a00 28%, #2a166a00 72%, #2a166acc 100%),
+    linear-gradient(180deg, #3b1f8cb3 0%, #2a166a66 38%, #1a0e4a33 60%, #1a0e4a00 100%);
+}
+/* bottom scrim for the title, ending on the page background so there is no hard cut */
+.ar-hero-media:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(0deg, #06030fe6 0%, #06030fe6 18%, #06030fb3 46%, #06030f40 74%, #06030f00 100%);
+}
+.ar-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
+}
+.ar-hero-glow {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  left: 50%;
+  bottom: -10%;
+  width: min(900px, 150%);
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 60%, #6d4cf055 0%, #4a2fe022 45%, transparent 70%);
+  filter: blur(40px);
+}
+.ar-hero-body {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.ar-back {
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  border: 1px solid #ffffff2e;
+  background: #0c071a66;
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ar-back .link-arrow {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+.ar-back:hover {
+  border-color: #c4b5fd88;
+}
+.ar-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(36px, 9.6vw, 64px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 28px #000b;
+  text-wrap: balance;
+}
+.ar-dek {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #d9ccffcc;
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px #000a;
+}
+.ar-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ar-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 9px;
+  border-radius: 999px;
+  border: 1px solid #ffffff26;
+  background: #ffffff12;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 500 10px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6dcff;
+}
+.ar-chips svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #b9a4ff;
+}
+/* entrance: once on load, staggered, no loop */
+@keyframes ar-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.ar-hero h1,
+.ar-dek,
+.ar-chips {
+  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+.ar-hero h1 {
+  animation-delay: 0.1s;
+}
+.ar-dek {
+  animation-delay: 0.22s;
+}
+.ar-chips {
+  animation-delay: 0.34s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-hero h1,
+  .ar-dek,
+  .ar-chips {
+    animation: none;
+  }
+}
+.ar-body {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.ar-text h2 {
+  position: relative;
+  margin: 0 0 18px;
+  padding-top: 18px;
+  font-size: clamp(28px, 7.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+/* purple accent bar above every section title */
+.ar-text h2:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--v3), #b9a4ff);
+  box-shadow: 0 0 18px #7c5cff88;
+}
+.ar-sec-kicker {
+  margin: 0 0 4px;
+  font: 500 11px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b9a4ff;
+}
+.ar-sec-kicker + h2 {
+  margin-top: 0;
+}
+.ar-text p {
+  margin: 0 0 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #f3f0ff;
+}
+.ar-text ul {
+  margin: 0 0 20px;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #f3f0ff;
+}
+.ar-text li::marker {
+  color: var(--v3);
+}
+@include tokens.tablet-up {
+  .ar-hero {
+    max-height: 65vh;
+    padding: 170px 40px 52px;
+  }
+  .ar-chips li {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 6px 12px 6px 10px;
+    gap: 7px;
+  }
+  .ar-back {
+    top: 96px;
+    left: max(40px, calc((100% - 720px) / 2));
+  }
+  .ar-dek {
+    font-size: 18px;
+  }
+  .ar-body {
+    padding: 56px 0 8px;
+    gap: 36px;
+  }
+  .ar-text p,
+  .ar-text ul {
+    font-size: 18px;
+  }
+  .ar-text p {
+    margin-bottom: 22px;
+  }
+}

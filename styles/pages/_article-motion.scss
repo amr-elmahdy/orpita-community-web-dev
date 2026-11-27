@@ -1,0 +1,74 @@
+/* Scroll reveal (transform and opacity only). The animation uses a backwards fill, so hover transforms still work afterwards. */
+.ar-rise:not(.in) {
+  opacity: 0;
+}
+.ar-rise.in {
+  animation: ar-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-rise:not(.in) {
+    opacity: 1;
+  }
+  .ar-rise.in {
+    animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ar-people li,
+  .ar-callout {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ar-people li:hover,
+  .ar-callout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
+}
+
+/* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
+.ar-comments .gp-ratecta-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 160% at 0 0, #5a3cff40, transparent 70%) padding-box,
+    linear-gradient(160deg, #150c3ad9, #0a0620eb) padding-box,
+    linear-gradient(135deg, #a78bfa99, #ffffff1a 45%, #4a2fe073) border-box;
+  box-shadow: 0 20px 50px -30px #5a3cff55;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ar-comments .gp-ratecta-card h2 {
+  color: #fff;
+}
+.ar-comments .gp-ratecta-card p {
+  color: #d3c9ff;
+}
+.ar-comments .gp-ratecta-card .btn {
+  flex: 0 0 auto;
+}
+@media (max-width: 520px) {
+  .ar-comments .gp-ratecta-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.ar-more .nc {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ar-more .nc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px #6d4cf040, 0 0 0 1px #a78bfa55;
+  }
+}

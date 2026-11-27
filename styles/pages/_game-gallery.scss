@@ -1,0 +1,107 @@
+/* Gallery: reuses the home showcase classes (.gs, .gstage, .slide, .gthumbs, .gt). Wider screens and no side panel. */
+.gs.gp-gallery {
+  display: block;
+  margin-top: 28px;
+  max-width: 980px;
+}
+.gp-gallery .gstage {
+  aspect-ratio: 16/9;
+  transform-style: flat;
+}
+.gp-gallery .slide:after {
+  display: none;
+}
+.gp-gallery .slide img {
+  object-fit: cover;
+}
+.gp-gallery .slide iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.gp-gallery .gthumbs {
+  gap: 6px;
+}
+.gp-gallery .gt {
+  aspect-ratio: 16/10;
+  min-height: 0;
+  border-radius: 10px;
+}
+.gp-play {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  margin: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid #ffffff55;
+  background: #0a0614b3;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.gp-play svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.gp-thumb-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+  filter: drop-shadow(0 1px 4px #000);
+  z-index: 2;
+}
+.gp-step {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff44;
+  background: #0a0614a6;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.gp-step svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-prev {
+  inset-inline-start: 10px;
+}
+.gp-next {
+  inset-inline-end: 10px;
+}
+[dir="rtl"] .gp-step svg {
+  transform: scaleX(-1);
+}
+.gp-pause {
+  margin-top: 10px;
+  background: none;
+  border: 0;
+  color: #a894ff;
+  cursor: pointer;
+  padding: 8px 0;
+  font: 500 12px Inter, sans-serif;
+}

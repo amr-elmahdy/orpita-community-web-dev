@@ -1,0 +1,179 @@
+@use "../tokens";
+/* Ratings */
+.gp-ratings {
+  margin-top: 36px;
+  max-width: 980px;
+}
+.gp-ratings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 20px;
+}
+.gp-overall {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--mute);
+}
+.gp-overall small {
+  color: var(--mute);
+}
+.gp-big-star {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.gp-big-star .gp-star {
+  grid-area: 1 / 1;
+}
+.gp-big-star b {
+  grid-area: 1 / 1;
+  font-size: 34px;
+  padding-top: 8px;
+  color: var(--ink);
+}
+.gp-cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+.gp-cats li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.gp-cats li:last-child {
+  border-bottom: 0;
+}
+.gp-cat-name {
+  flex: 1;
+}
+.gp-cats b {
+  font-size: 20px;
+}
+.gp-cats .gp-star {
+  align-self: center;
+}
+.gp-cats .gp-star-fill {
+  fill: var(--v4);
+}
+.gp-cats small {
+  min-width: 78px;
+  font-size: 12.5px;
+  color: var(--mute);
+  opacity: 0.8;
+}
+.gp-records {
+  margin-top: 24px;
+}
+.gp-records-title {
+  margin: 0 0 12px;
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gp-records li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.gp-wreath {
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+.gp-wreath svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gp-wreath-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.gp-wreath-inner b {
+  font-size: clamp(11px, 3.6vw, 15px);
+  color: var(--ink);
+  max-width: 52%;
+  line-height: 1.15;
+}
+.gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gp-record-rank {
+  color: var(--mute);
+  font-size: 14px;
+}
+.gp-records p {
+  margin: 16px 0 0;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.gp-records p a {
+  color: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+    flex-direction: row;
+    align-items: center;
+    padding: 32px 40px;
+    gap: 40px;
+  }
+  .gp-overall {
+    order: 0;
+    flex: 0 0 240px;
+  }
+}
+
+.gp-star-base {
+  fill: var(--v4);
+  opacity: 0.3;
+}
+.gp-big-star .gp-star-line {
+  stroke-width: 1.1;
+}
+
+.gp-big-star {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gp-big-star b {
+  padding-top: 0;
+  line-height: 1;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.2;
+}
+.gp-big-star .gp-star-base {
+  opacity: 0.12;
+}
