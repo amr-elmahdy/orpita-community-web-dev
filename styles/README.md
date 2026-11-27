@@ -17,7 +17,7 @@ styles/
     game/             game page: hero, gallery, info dialog, ratings, comments, credits, news
     article/          news article page: hero, facts, people, navigation (rail, steps), content, CTA
     ai/               For AI agents page (.ai-*)
-    notfound/         404 page ("Lost signal": glitch bursts, pointer split, star burst)
+    notfound/         404 page ("Signal scanner": glitch bursts, radar sweep, pointer lean)
     games/            Games overview page: featured slider, grid and controls, overview and hero
 ```
 

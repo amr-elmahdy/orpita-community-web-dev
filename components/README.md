@@ -40,6 +40,6 @@ Components are server components by default and are rendered to HTML at build ti
 `shared/useFlip` moves cards to their new place when a list changes (Games and News grids).
 `page/news/`: `NewsPage` (header, featured slider, all news), `NewsFeatured` (slider, reuses the Games slider classes and `shared/useLoopSlider` + `SliderControls`), `NewsGrid` (sort, type and season filters, page size, pagination), `data.ts` (article rows). Styles in `styles/pages/news/`.
 
-`page/notfound/NotFoundPage` is the 404 ("Lost signal"), rendered by `app/global-not-found.tsx` and exported as `404.html`. Glitch runs in bursts only; reduced motion shows it static.
+`page/notfound/NotFoundPage` is the 404 ("Signal scanner": 4 [radar] 4, terminal card with real routes, no game references), rendered by `app/global-not-found.tsx` and exported as `404.html`. Glitch runs in bursts only; reduced motion shows it static.
 
 `page/ai/`: the English-only "For AI agents" page (`AiPage`). `data.ts` builds the facts from the site's own data and feeds the page, `/llms.txt` (`app/llms.txt/route.ts`) and the JSON-LD, so all three agree. No play counts or ratings (they go stale). The footer links to it.

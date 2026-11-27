@@ -7,12 +7,15 @@ target="${1:?target dir}"
 [ -d out ] || { echo "run npm run build first" >&2; exit 1; }
 mkdir -p "$target/nextjs-site" "$target/.github/workflows"
 rsync -a --delete out/ "$target/nextjs-site/"
+# /404 must serve the 404 page directly (a 404/ folder would redirect it to /404/).
+rm -rf "$target/nextjs-site/404"
 cat > "$target/firebase.json" <<'JSON'
 {
   "hosting": {
     "site": "orpita-studio",
     "public": "nextjs-site",
     "ignore": ["**/.*"],
+    "rewrites": [{ "source": "/404", "destination": "/404.html" }],
     "headers": [
       {
         "source": "**",
