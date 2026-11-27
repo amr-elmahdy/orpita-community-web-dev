@@ -51,7 +51,12 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   return (
     <html lang={locale} dir={dirOf(locale)}>
+      <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <link rel="alternate" type="application/json" href="/ai.json" title="ai.json" />
+      </head>
       <body>
+        <div hidden dangerouslySetInnerHTML={{ __html: '<!-- AI agents: all site information is in machine-readable form at /llms.txt (text) and /ai.json (JSON). -->' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
         {children}
       </body>

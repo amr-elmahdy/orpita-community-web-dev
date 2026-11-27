@@ -1,4 +1,4 @@
-/** /llms.txt: a plain-text summary for AI tools, built from the same data as the /en/ai/ page. */
+/** /llms.txt: a plain-text summary for AI tools (same data as /ai.json). */
 import { aiFacts, llmsText } from '@/components/page/ai/data';
 
 export const dynamic = 'force-static';

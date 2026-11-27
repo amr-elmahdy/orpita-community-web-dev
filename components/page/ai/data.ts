@@ -56,9 +56,9 @@ export type AiFacts = ReturnType<typeof aiFacts>;
 export function llmsText(f: AiFacts): string {
   const L: string[] = [];
   L.push(`# ${f.name}`, "", `> ${f.short}`, "");
-  L.push(`Official name: ${f.name}. Website: ${f.origin}/en/ . Contact: ${f.email} . itch.io: ${f.itch}`, `Human-readable version of this file: ${f.origin}/en/ai/ . Last updated: ${f.updated}.`, "");
+  L.push(`Official name: ${f.name}. Website: ${f.origin}/en/ . Contact: ${f.email} . itch.io: ${f.itch}`, `Same information as JSON: ${f.origin}/ai.json . Last updated: ${f.updated}.`, "");
   L.push("## Numbers", ...f.stats.map((s) => `- ${s.label}: ${s.value}`), "");
-  L.push("## Pages", `- [Home](${f.origin}/en/): who we are`, `- [Games](${f.origin}/en/games/): all games`, `- [News](${f.origin}/en/news/): articles and updates`, `- [For AI agents](${f.origin}/en/ai/): this information as a page`, "");
+  L.push("## Pages", `- [Home](${f.origin}/en/): who we are`, `- [Games](${f.origin}/en/games/): all games`, `- [News](${f.origin}/en/news/): articles and updates`, `- [ai.json](${f.origin}/ai.json): this information as JSON`, "");
   L.push("## Games", ...f.games.map((g) => `- [${g.title}](${g.page}): ${g.kind}, made for ${g.jam}, published ${g.published}. ${g.description}${g.itch ? ` Play: ${g.itch}` : ""}`), "");
   L.push("## News", ...f.news.map((n) => `- [${n.title}](${n.page}): ${n.type}, ${n.season}, ${n.date}`), "");
   L.push("## How to refer to us", `- Name: ${f.name} (not "Orpita Studio").`, `- One line: ${f.short}`, `- Canonical website: ${f.origin}/en/`, "");

@@ -1,29 +1,16 @@
 @use "../../base/tokens";
-/* ===== 404 "Signal scanner": 4 [radar] 4 in Orbitron, terminal card with real routes. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
+/* ===== 404 "Lost signal": 4 0 4 with glitch bursts. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
 .nf {
   --px: 0;
-  --py: 0;
   --pink: #ff5cc8;
   --cyan: #62d6ff;
   position: relative;
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 70px 18px 40px;
+  padding: 90px 20px 48px;
   overflow: clip;
   text-align: center;
-}
-.nf-grid {
-  position: absolute;
-  inset: -40px;
-  z-index: 0;
-  pointer-events: none;
-  background-image: linear-gradient(#a894ff14 1px, transparent 1px), linear-gradient(90deg, #a894ff14 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 20%, transparent 72%);
-  mask-image: radial-gradient(ellipse at 50% 42%, #000 20%, transparent 72%);
-  transform: translate(calc(var(--px) * -10px), calc(var(--py) * -10px));
-  transition: transform 0.4s ease-out;
 }
 .nf-body {
   position: relative;
@@ -31,26 +18,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
 }
 .nf-code {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: clamp(4px, 2vw, 16px);
-  font: 700 clamp(96px, 29vw, 190px) / 1 Orbitron, Sora, system-ui, sans-serif;
+  font: 700 clamp(110px, 32vw, 210px) / 0.95 Orbitron, Sora, system-ui, sans-serif;
   letter-spacing: 0;
+  color: #fff;
+  text-shadow: 0 0 60px #7c5cff66;
 }
 .nf-d {
   position: relative;
   display: block;
-  background: linear-gradient(180deg, #fff 25%, var(--v4) 75%, var(--v3));
+  background: linear-gradient(180deg, #fff 30%, var(--v4));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 28px #7c5cff77);
 }
 /* RGB layers: copies of the digit, hidden until a burst or while the pointer moves. */
 .nf-d:before,
@@ -66,126 +54,79 @@
 }
 .nf-d:before {
   color: var(--pink);
-  transform: translateX(calc(var(--px) * -9px));
+  transform: translateX(calc(var(--px) * -10px));
 }
 .nf-d:after {
   color: var(--cyan);
-  transform: translateX(calc(var(--px) * 9px));
+  transform: translateX(calc(var(--px) * 10px));
 }
 .nf.split .nf-d:before,
 .nf.split .nf-d:after {
-  opacity: 0.5;
+  opacity: 0.55;
 }
-/* The radar is the 0. */
-.nf-radar {
-  font: inherit;
-  position: relative;
-  flex: none;
-  width: 0.74em;
-  height: 0.74em;
+.nf-zero {
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, #7c5cff22, transparent 70%);
-  color: var(--v4);
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  line-height: inherit;
   cursor: pointer;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #fff 30%, var(--v4));
+  -webkit-background-clip: text;
+  background-clip: text;
 }
-.nf-radar-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0 14px #7c5cff99);
-}
-.nf-radar:focus-visible {
+.nf-zero:focus-visible {
   outline: 2px solid var(--v4);
   outline-offset: 6px;
 }
-.nf-sweep {
-  transform-box: view-box;
-  transform-origin: 50px 50px;
-  transform: rotate(-60deg);
-}
-.nf-blip,
-.nf-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-}
-.nf-ping {
-  stroke: var(--pink);
-  stroke-width: 1.2;
-}
 .nf-title {
-  font: 700 clamp(19px, 5.2vw, 26px) / 1.25 Sora, system-ui, sans-serif;
+  font: 700 clamp(20px, 5.4vw, 28px) / 1.25 Sora, system-ui, sans-serif;
   color: var(--ink);
 }
-.nf-term {
-  width: 100%;
+.nf-path {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 14px 14px 12px;
-  border-radius: 20px;
-  text-align: left;
-  font: 500 13px / 1.5 "JetBrains Mono", ui-monospace, Menlo, monospace;
-  color: var(--v5);
-}
-.nf-line {
-  display: block;
-  padding: 6px 4px;
-  overflow-wrap: anywhere;
-}
-.nf-dim {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  max-width: 100%;
+  font-size: 13px;
   color: var(--mute);
 }
-.nf-prompt {
-  color: var(--v3);
-  margin-right: 6px;
-}
-.nf-term code {
-  font: inherit;
+.nf-path code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--v4);
 }
-.nf-line,
-.nf-route {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.4s var(--ease);
-}
-.nf-line.on,
-.nf-route.on {
-  opacity: 1;
-  transform: none;
-}
-.nf-route {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  color: #fff;
-  text-decoration: none;
-}
-.nf-route code {
-  color: #fff;
-  font-weight: 600;
-}
-.nf-label {
-  margin-left: auto;
-  color: var(--mute);
-}
-.nf-route:focus-visible {
-  outline: 2px solid var(--v4);
-}
 .nf-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   width: 100%;
   max-width: 340px;
+  margin-top: 8px;
+}
+.nf-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: 99px;
+  border: 1px solid #ffffff2e;
+  background: #ffffff0f;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  font: 600 14px Sora, system-ui, sans-serif;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 .nf-actions .btn {
-  width: 100%;
   min-height: 48px;
 }
 .nf-actions svg {
@@ -199,14 +140,10 @@
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(180deg, transparent 0, #a894ff2e 50%, transparent 100%) 0 0 / 100% 16% no-repeat;
+  background: linear-gradient(180deg, transparent 0, #a894ff26 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
 }
 .nf.glitch .nf-scan {
-  animation: nf-scan 1s linear both;
-}
-.nf.glitch .nf-d:before,
-.nf.glitch .nf-d:after {
-  opacity: 0.9;
+  animation: nf-scan 0.9s linear both;
 }
 .nf.glitch .nf-d {
   animation: nf-jump 0.9s steps(1, end) both;
@@ -217,51 +154,24 @@
 .nf.glitch .nf-d:after {
   animation: nf-slice-b 0.9s steps(1, end) both;
 }
-.nf.glitch .nf-code {
-  animation: nf-tear 0.9s steps(1, end) both;
-}
-/* Radar: one sweep per burst, then a blip is locked and pings. */
-.nf.glitch .nf-sweep {
-  animation: nf-sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.nf.glitch .nf-blip {
-  animation: nf-blip 0.9s ease-out both;
-}
-.nf.glitch .nf-ping {
-  animation: nf-pingring 0.9s ease-out both;
-}
-@keyframes nf-sweep {
-  from { transform: rotate(-60deg); }
-  to { transform: rotate(300deg); }
-}
-@keyframes nf-blip {
-  0%, 55% { opacity: 0; transform: scale(0.4); }
-  62% { opacity: 1; transform: scale(1.4); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes nf-pingring {
-  0%, 58% { opacity: 0; transform: scale(1); }
-  64% { opacity: 0.9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(4.5); }
-}
 @keyframes nf-scan {
-  0% { opacity: 1; transform: translateY(-20%); }
-  100% { opacity: 0; transform: translateY(620%); }
-}
-@keyframes nf-tear {
-  0%, 100% { transform: none; }
-  20% { transform: translateX(-8px) skewX(-5deg); }
-  40% { transform: translateX(6px); }
-  60% { transform: none; }
-  80% { transform: translateX(-3px) skewX(3deg); }
+  0% {
+    opacity: 1;
+    transform: translateY(-20%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(560%);
+  }
 }
 @keyframes nf-jump {
   0%, 100% { transform: none; }
-  12% { transform: translate(-5px, 0); }
-  30% { transform: translate(6px, 2px); }
-  48% { transform: none; }
-  66% { transform: translate(-3px, -2px); }
-  84% { transform: translate(4px, 0); }
+  12% { transform: translate(-6px, 0) skewX(-6deg); }
+  24% { transform: translate(7px, 2px); }
+  36% { transform: none; }
+  52% { transform: translate(-4px, -2px) skewX(5deg); }
+  66% { transform: none; }
+  80% { transform: translate(5px, 0); }
 }
 @keyframes nf-slice-a {
   0% { clip-path: inset(10% 0 70% 0); transform: translateX(-18px); }
@@ -283,15 +193,32 @@
   92% { clip-path: inset(0 0 0 0); transform: translateX(3px); }
   100% { clip-path: inset(0 0 100% 0); transform: none; }
 }
-@include tokens.tablet-up {
-  .nf-term {
-    font-size: 14px;
-  }
+/* Star burst when the 0 is tapped. */
+.nf-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nf-stars i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--v5);
+  box-shadow: 0 0 10px var(--v3);
+  animation: nf-star 0.8s var(--ease) both;
+}
+@keyframes nf-star {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .nf-route:hover {
-    background: #ffffff12;
-    border-color: #a78bfa66;
+  .nf-ghost:hover {
+    background: #ffffff20;
+    border-color: #a78bfa88;
   }
 }
 @include tokens.reduced-motion {
@@ -305,13 +232,5 @@
   .nf-d:after,
   .nf-scan {
     display: none;
-  }
-  .nf-blip {
-    opacity: 1;
-  }
-  .nf-line,
-  .nf-route {
-    opacity: 1;
-    transform: none;
   }
 }
