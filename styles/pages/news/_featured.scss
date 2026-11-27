@@ -31,3 +31,17 @@
     top: 24%;
   }
 }
+.nw-grid .gm-card-sum {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nw-card-date {
+  font-size: 13px;
+  color: #a99fd1;
+  white-space: nowrap;
+}
+.nw-grid .nw-chips {
+  margin: 0;
+}

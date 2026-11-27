@@ -2,7 +2,8 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Arrow from "../../shared/Arrow";
-import GamesSelect, { FilterIcon, GridIcon, SortIcon } from "./GamesSelect";
+import Select, { FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
+import Pager from "../../shared/Pager";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
@@ -58,9 +59,9 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
   return (
     <div className="gm-all">
       <div className="gm-tools">
-        <GamesSelect label={labels.sort} icon={<SortIcon />} value={sort} options={(Object.keys(labels.sortOptions) as SortKey[]).map((k) => ({ value: k, label: labels.sortOptions[k] }))} onChange={(v) => { snapshot(); setSort(v); setPage(0); }} />
-        <GamesSelect label={labels.filter} icon={<FilterIcon />} value={kind} options={(Object.keys(labels.kinds) as Kind[]).map((k) => ({ value: k, label: labels.kinds[k] }))} onChange={(v) => { snapshot(); setKind(v); setPage(0); }} />
-        <GamesSelect label={labels.show} icon={<GridIcon />} value={count} options={labels.counts.map((c) => ({ value: c, label: c }))} onChange={(v) => { snapshot(); setCount(v); setPage(0); }} />
+        <Select label={labels.sort} icon={<SortIcon />} value={sort} options={(Object.keys(labels.sortOptions) as SortKey[]).map((k) => ({ value: k, label: labels.sortOptions[k] }))} onChange={(v) => { snapshot(); setSort(v); setPage(0); }} />
+        <Select label={labels.filter} icon={<FilterIcon />} value={kind} options={(Object.keys(labels.kinds) as Kind[]).map((k) => ({ value: k, label: labels.kinds[k] }))} onChange={(v) => { snapshot(); setKind(v); setPage(0); }} />
+        <Select label={labels.show} icon={<GridIcon />} value={count} options={labels.counts.map((c) => ({ value: c, label: c }))} onChange={(v) => { snapshot(); setCount(v); setPage(0); }} />
       </div>
       {list.length === 0 && <p className="gm-empty">{labels.empty}</p>}
       <ul className="gm-grid">
@@ -112,25 +113,7 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
           </li>
         ))}
       </ul>
-      {pages > 1 && (
-        <nav className="gm-pager" aria-label={labels.pages}>
-          <button type="button" className="gm-pager-step" aria-label={labels.prev} disabled={at === 0} onMouseDown={(e) => e.preventDefault()} onClick={() => go(at - 1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          {Array.from({ length: pages }, (_, i) => (
-            <button key={i} type="button" className={i === at ? "on" : undefined} aria-label={`${labels.page} ${i + 1}`} aria-current={i === at ? "page" : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => go(i)}>
-              {i + 1}
-            </button>
-          ))}
-          <button type="button" className="gm-pager-step" aria-label={labels.next} disabled={at === pages - 1} onMouseDown={(e) => e.preventDefault()} onClick={() => go(at + 1)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-        </nav>
-      )}
+      <Pager page={at} pages={pages} onGo={go} labels={{ nav: labels.pages, page: labels.page, prev: labels.prev, next: labels.next }} />
     </div>
   );
 }

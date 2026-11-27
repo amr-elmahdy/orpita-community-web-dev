@@ -11,7 +11,7 @@ const Chevron = () => (
 );
 
 /** A drop-down box. The icon sits on the box only; the options are plain text. */
-export default function GamesSelect<T extends string>({ label, icon, value, options, onChange }: { label: string; icon: ReactNode; value: T; options: Opt<T>[]; onChange: (v: T) => void }) {
+export default function Select<T extends string>({ label, icon, value, options, onChange }: { label: string; icon: ReactNode; value: T; options: Opt<T>[]; onChange: (v: T) => void }) {
   const [open, setOpen] = useState(false);
   const [hot, setHot] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -86,5 +86,13 @@ export const GridIcon = () => (
     <rect width="7" height="7" x="14" y="3" rx="1" />
     <rect width="7" height="7" x="14" y="14" rx="1" />
     <rect width="7" height="7" x="3" y="14" rx="1" />
+  </Ico>
+);
+export const CalendarIcon = () => (
+  <Ico>
+    <path d="M8 2v4" />
+    <path d="M16 2v4" />
+    <rect width="18" height="18" x="3" y="4" rx="2" />
+    <path d="M3 10h18" />
   </Ico>
 );

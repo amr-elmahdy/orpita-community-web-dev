@@ -4,6 +4,7 @@ import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import GamesMotion from "../games/GamesMotion";
 import SubNav from "../SubNav";
+import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
 import { FEATURED_NEWS, newsRows, shortDate } from "./data";
 
@@ -51,6 +52,12 @@ export default function NewsPage({ locale, m }: { locale: Locale; m: Messages })
         <section className="gm-sec gm-sec-feat" aria-label="Featured articles">
           <div className="wrap">
             <NewsFeatured items={featured} labels={{ read: "Read the article", published: "Published", type: "Type", season: "Season", dots: "Featured articles", prev: "Previous article", next: "Next article" }} />
+          </div>
+        </section>
+        <section className="gm-sec" aria-labelledby="nw-all-title">
+          <div className="wrap">
+            <h2 id="nw-all-title">All news</h2>
+            <NewsGrid items={all} />
           </div>
         </section>
         <GamesMotion />

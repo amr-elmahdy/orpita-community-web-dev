@@ -35,4 +35,6 @@ Components are server components by default and are rendered to HTML at build ti
 
 ## Games overview page (`page/games/`)
 
-`GamesPage` assembles the page. `GamesFeatured` is the slider (clones at both ends for a seamless loop, arrow buttons, dots, auto-advance that pauses on hover, focus and touch). `panorama.ts` reads colours from the banner for the glow behind it. `GamesGrid` has sorting, filtering, page size and pagination. `GamesSelect` is the custom dropdown. `GamesMotion` adds the scroll-in motion. `data.ts` turns game entries into the rows this page shows.
+`GamesPage` assembles the page. `GamesFeatured` is the slider (clones at both ends for a seamless loop, arrow buttons, dots, auto-advance that pauses on hover, focus and touch). `panorama.ts` reads colours from the banner for the glow behind it. `GamesGrid` has sorting, filtering, page size and pagination. `shared/Select` is the custom dropdown and `shared/Pager` the page buttons (both also used by News). `GamesMotion` adds the scroll-in motion. `data.ts` turns game entries into the rows this page shows.
+
+`page/news/`: `NewsPage` (header, featured slider, all news), `NewsFeatured` (slider, reuses the Games slider classes and `shared/useLoopSlider` + `SliderControls`), `NewsGrid` (sort, type and season filters, page size, pagination), `data.ts` (article rows). Styles in `styles/pages/news/`.

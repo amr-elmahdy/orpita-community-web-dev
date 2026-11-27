@@ -4,7 +4,7 @@ The data for game pages and news articles. It is plain TypeScript and JSON, read
 
 ```
 content/
-  types.ts           the shapes: GameEntry, ArticleEntry, and the Block types that pages are made of
+  types.ts           the shapes: GameEntry, ArticleEntry (with `kind` and `season`), and the Block types that pages are made of
   index.ts           the registry: `games`, `articles`, `getGame(slug)`, `getArticle(slug)`
   more-games.ts      the other games (One More Day, Catastrophe, Rewind, Final Notice), added to `games`
   article-cards.ts   builds the small news cards shown on game pages
