@@ -1,3 +1,4 @@
+@use "../../base/tokens";
 /* ===== Games overview page ===== */
 .gm {
   padding-bottom: 20px;
@@ -110,12 +111,82 @@
 }
 @media (min-width: 900px) {
   .gm-hero {
-    padding-top: 140px;
-  }
+      padding-top: 140px;
+    }
   .gm-sec {
-    padding-top: 64px;
-  }
+      padding-top: 64px;
+    }
   .gm-sec-feat {
-    padding-top: 16px;
-  }
+      padding-top: 16px;
+    }
+}
+.gm-sec-cta {
+  padding-bottom: 8px;
+}
+.gm-hero .ar-back {
+  position: static;
+  margin-bottom: 10px;
+}
+/* panorama behind the featured card: colours read from the banner */
+.gm .gm-sec-feat {
+  position: relative;
+}
+.gm {
+  overflow-x: clip;
+}
+.gm-sec-cta .wrap {
+  display: flex;
+}
+.gm-itch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 22px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: #fff;
+  background:
+    radial-gradient(90% 200% at 0 0, #5a3cff55, transparent 70%) padding-box,
+    linear-gradient(160deg, #150c3af2, #0a0620f7) padding-box,
+    linear-gradient(135deg, #a78bfacc, #ffffff1f 45%, #4a2fe099) border-box;
+  box-shadow: 0 20px 50px -30px #5a3cff77;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.gm-itch-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6d4cf0, #3a22b8);
+  box-shadow: 0 8px 24px -8px #7c5cff;
+}
+.gm-itch-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.gm-itch-text {
+  flex: 1;
+  font-size: clamp(16px, 4.6vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.gm-itch > svg:last-child {
+  width: 20px;
+  height: 20px;
+  color: #cbbaff;
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gm-itch:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px #6d4cf055, 0 0 0 1px #a78bfa66;
+    }
+  .gm-itch:hover > svg:last-child {
+      transform: translate(2px, -2px);
+    }
 }

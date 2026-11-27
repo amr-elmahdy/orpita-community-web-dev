@@ -1,4 +1,4 @@
-@use "../base/tokens";
+@use "../../base/tokens";
 /* Article page: hero, reading column, flowing text (prompt 1 of the article template) */
 .ar-hero {
   position: relative;
@@ -126,48 +126,6 @@
   text-wrap: pretty;
   text-shadow: 0 1px 14px #000a;
 }
-.ar-chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ar-chips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px 6px 9px;
-  border-radius: 999px;
-  border: 1px solid #ffffff26;
-  background: #ffffff12;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font: 500 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e6dcff;
-}
-.ar-chips svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  color: #b9a4ff;
-}
-/* entrance: once on load, staggered, no loop */
-@keyframes ar-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
 .ar-hero h1,
 .ar-dek,
 .ar-chips {
@@ -179,102 +137,80 @@
 .ar-dek {
   animation-delay: 0.22s;
 }
-.ar-chips {
-  animation-delay: 0.34s;
-}
 @media (prefers-reduced-motion: reduce) {
   .ar-hero h1,
-  .ar-dek,
-  .ar-chips {
-    animation: none;
-  }
-}
-.ar-body {
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 36px 20px 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.ar-text h2 {
-  position: relative;
-  margin: 0 0 18px;
-  padding-top: 18px;
-  font-size: clamp(28px, 7.4vw, 40px);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-/* purple accent bar above every section title */
-.ar-text h2:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  width: 44px;
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--v3), #b9a4ff);
-  box-shadow: 0 0 18px #7c5cff88;
-}
-.ar-sec-kicker {
-  margin: 0 0 4px;
-  font: 500 11px/1.4 "JetBrains Mono", monospace;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #b9a4ff;
-}
-.ar-sec-kicker + h2 {
-  margin-top: 0;
-}
-.ar-text p {
-  margin: 0 0 20px;
-  font-size: 17px;
-  line-height: 1.7;
-  color: #f3f0ff;
-}
-.ar-text ul {
-  margin: 0 0 20px;
-  padding-inline-start: 22px;
-  display: grid;
-  gap: 10px;
-  font-size: 17px;
-  line-height: 1.7;
-  color: #f3f0ff;
-}
-.ar-text li::marker {
-  color: var(--v3);
+    .ar-dek,
+    .ar-chips {
+      animation: none;
+    }
 }
 @include tokens.tablet-up {
   .ar-hero {
-    max-height: 65vh;
-    padding: 170px 40px 52px;
-  }
-  .ar-chips li {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    padding: 6px 12px 6px 10px;
-    gap: 7px;
-  }
+      max-height: 65vh;
+      padding: 170px 40px 52px;
+    }
   .ar-back {
-    top: 96px;
-    left: max(40px, calc((100% - 720px) / 2));
-  }
+      top: 96px;
+      left: max(40px, calc((100% - 720px) / 2));
+    }
   .ar-dek {
-    font-size: 18px;
+      font-size: 18px;
+    }
+}
+/* first block: the strip sits on the hero's bottom edge */
+.ar-hero.has-lead {
+  padding-bottom: 84px;
+  max-height: calc(55svh + 60px);
+}
+@include tokens.tablet-up {
+  .ar-hero.has-lead {
+      padding-bottom: 110px;
+      max-height: calc(65vh + 70px);
+    }
+}
+.ar-source {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+.ar-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Article page atmosphere: the site's page-anchored purple blobs and grid, repeated down a long page, drifting slightly on scroll */
+.ar-bg {
+  background-image:
+    radial-gradient(circle 425px at 0% 600px, #4726af33, transparent 68%),
+    radial-gradient(circle 425px at 100% 1500px, #4726af33, transparent 68%),
+    linear-gradient(#ffffff05 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+  background-size:
+    100% 2400px,
+    100% 2400px,
+    64px 64px,
+    64px 64px;
+  background-repeat: repeat-y, repeat-y, repeat, repeat;
+}
+/* Scroll reveal (transform and opacity only). The animation uses a backwards fill, so hover transforms still work afterwards. */
+.ar-rise:not(.in) {
+  opacity: 0;
+}
+.ar-rise.in {
+  animation: ar-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
   }
-  .ar-body {
-    padding: 56px 0 8px;
-    gap: 36px;
-  }
-  .ar-text p,
-  .ar-text ul {
-    font-size: 18px;
-  }
-  .ar-text p {
-    margin-bottom: 22px;
-  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-rise:not(.in) {
+      opacity: 1;
+    }
+  .ar-rise.in {
+      animation: none;
+    }
 }

@@ -1,0 +1,156 @@
+@use "../../base/tokens";
+/* Article call to action and More articles */
+.ar-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 20px;
+  border-radius: 22px;
+  text-align: center;
+}
+.ar-cta .link-ext {
+  width: 18px;
+  height: 18px;
+}
+.ar-more {
+  margin-top: 56px;
+}
+.ar-more .wrap {
+  max-width: 1000px;
+}
+.ar-more .news {
+  grid-template-columns: minmax(0, 1fr);
+}
+@include tokens.tablet-up {
+  .ar-more .news {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.ar-comments .gp-comment-form > h3 {
+  display: none;
+}
+.ar-cta h2 {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ar-cta > p:not(.ar-source) {
+  margin: 0;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ddd6f0;
+}
+/* CTA banner v2: wide glass panel over a purple radial glow, gradient border, faint grid like the home call to action */
+.ar-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 40px 22px 32px;
+  border-radius: 28px;
+  border: 1px solid transparent;
+  text-align: center;
+  background:
+    radial-gradient(90% 130% at 50% 0, #5a3cff66, #2a1a8c33 50%, transparent 80%) padding-box,
+    linear-gradient(160deg, #150c3ae6, #0a0620f2) padding-box,
+    linear-gradient(135deg, #a78bfacc, #ffffff1f 40%, #4a2fe099) border-box;
+  box-shadow: 0 30px 80px -30px #5a3cff66;
+}
+.ar-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask: radial-gradient(circle at 50% 0, #000, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, #000, transparent 70%);
+}
+.ar-banner h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(24px, 6.6vw, 32px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+}
+.ar-banner-text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e0d9ff;
+}
+.ar-banner .btn {
+  background: #fff;
+  color: #2a1a8c;
+  box-shadow: 0 16px 40px -12px #0009;
+}
+.ar-banner .link-ext {
+  width: 18px;
+  height: 18px;
+}
+@include tokens.tablet-up {
+  .ar-banner {
+      width: min(1000px, calc(100vw - 80px));
+      margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
+      padding: 56px 40px 40px;
+      gap: 20px;
+    }
+  .ar-banner h2 {
+      max-width: 22ch;
+      font-size: 32px;
+    }
+}
+/* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
+.ar-comments .gp-ratecta-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 160% at 0 0, #5a3cff40, transparent 70%) padding-box,
+    linear-gradient(160deg, #150c3ad9, #0a0620eb) padding-box,
+    linear-gradient(135deg, #a78bfa99, #ffffff1a 45%, #4a2fe073) border-box;
+  box-shadow: 0 20px 50px -30px #5a3cff55;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ar-comments .gp-ratecta-card h2 {
+  color: #fff;
+}
+.ar-comments .gp-ratecta-card p {
+  color: #d3c9ff;
+}
+.ar-comments .gp-ratecta-card .btn {
+  flex: 0 0 auto;
+}
+@media (max-width: 520px) {
+  .ar-comments .gp-ratecta-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+}
+.ar-more .nc {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ar-more .nc:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px #6d4cf040, 0 0 0 1px #a78bfa55;
+    }
+}

@@ -1,0 +1,89 @@
+@use "../../base/tokens";
+/* Credits: framed by a line above and below, columns always side by side */
+.gp-credits {
+  margin-top: 48px;
+  padding: 36px 0;
+  border-top: 1px solid #c4b5fd44;
+  border-bottom: 1px solid #c4b5fd44;
+}
+.gp-credits h2 {
+  margin: 0 0 20px;
+}
+.gp-credits-ceo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 22px;
+}
+.gp-credits-ceo small {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--v4);
+}
+.gp-credits-ceo b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.gp-credits-ceo span {
+  font-size: 12px;
+  color: var(--v4);
+}
+.gp-credits-cols {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 40px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.gp-credits-cols::-webkit-scrollbar {
+  display: none;
+}
+.gp-credits-cols > li {
+  flex: 0 0 auto;
+  min-width: 210px;
+  scroll-snap-align: start;
+}
+@include tokens.desktop-up {
+  .gp-credits-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+  .gp-credits-cols > li {
+      min-width: 0;
+    }
+}
+.gp-credits-cols h3 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffffff1f;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v4);
+  white-space: nowrap;
+}
+.gp-credits-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.gp-credits-cols ul li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--ink);
+}
+.gp-credit span {
+  color: #d9ccff;
+}

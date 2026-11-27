@@ -1,0 +1,795 @@
+@use "../../base/tokens";
+.gp-star {
+  flex: none;
+}
+.gp-star {
+  flex: none;
+}
+html.gp-locked {
+  overflow: hidden;
+}
+/* Ratings */
+.gp-ratings {
+  margin-top: 36px;
+  max-width: 980px;
+}
+.gp-ratings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 20px;
+}
+.gp-overall {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--mute);
+}
+.gp-overall small {
+  color: var(--mute);
+}
+.gp-big-star {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.gp-big-star .gp-star {
+  grid-area: 1 / 1;
+}
+.gp-big-star b {
+  grid-area: 1 / 1;
+  font-size: 34px;
+  padding-top: 8px;
+  color: var(--ink);
+}
+.gp-cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+.gp-cats li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.gp-cats li:last-child {
+  border-bottom: 0;
+}
+.gp-cat-name {
+  flex: 1;
+}
+.gp-cats b {
+  font-size: 20px;
+}
+.gp-cats .gp-star {
+  align-self: center;
+}
+.gp-cats .gp-star-fill {
+  fill: var(--v4);
+}
+.gp-cats small {
+  min-width: 78px;
+  font-size: 12.5px;
+  color: var(--mute);
+  opacity: 0.8;
+}
+.gp-records {
+  margin-top: 24px;
+}
+.gp-records-title {
+  margin: 0 0 12px;
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gp-records li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.gp-wreath {
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+.gp-wreath svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gp-wreath-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.gp-wreath-inner b {
+  font-size: clamp(11px, 3.6vw, 15px);
+  color: var(--ink);
+  max-width: 52%;
+  line-height: 1.15;
+}
+.gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gp-record-rank {
+  color: var(--mute);
+  font-size: 14px;
+}
+.gp-records p {
+  margin: 16px 0 0;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.gp-records p a {
+  color: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+      flex-direction: row;
+      align-items: center;
+      padding: 32px 40px;
+      gap: 40px;
+    }
+  .gp-overall {
+      order: 0;
+      flex: 0 0 240px;
+    }
+}
+.gp-star-base {
+  fill: var(--v4);
+  opacity: 0.3;
+}
+.gp-big-star .gp-star-line {
+  stroke-width: 1.1;
+}
+.gp-big-star {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gp-big-star b {
+  padding-top: 0;
+  line-height: 1;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.2;
+}
+.gp-big-star .gp-star-base {
+  opacity: 0.12;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--v4);
+  stroke-opacity: 0.7;
+  stroke-width: 0.8;
+}
+.gp-ratings-grid {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 14px;
+}
+.gp-overall {
+  order: 0;
+  flex: 0 0 auto;
+  width: 112px;
+  text-align: center;
+  font-size: 12px;
+}
+.gp-big-star b {
+  font-size: 28px;
+}
+.gp-cats {
+  min-width: 0;
+  gap: 2px;
+}
+.gp-cats li {
+  display: block;
+  padding: 7px 0;
+}
+.gp-cat-name {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+.gp-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gp-bar {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 9px;
+  background: #ffffff1a;
+  overflow: hidden;
+}
+.gp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--v3), var(--v5));
+}
+.gp-cats b {
+  font-size: 15px;
+}
+.gp-cats small {
+  min-width: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+      padding: 32px 40px;
+      gap: 40px;
+    }
+  .gp-overall {
+      width: 240px;
+      flex: 0 0 240px;
+      font-size: 14px;
+    }
+  .gp-cat-name {
+      font-size: 13px;
+    }
+  .gp-cats b {
+      font-size: 18px;
+    }
+}
+/* Records */
+.gp-records ul {
+  gap: 10px;
+}
+.gp-records li {
+  padding: 10px 6px 12px;
+  border: 1px solid #a78bfa33;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #a78bfa14, transparent);
+}
+.gp-wreath-inner {
+  flex-direction: column;
+  gap: 1px;
+  align-content: center;
+}
+.gp-wreath-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gp-wreath-inner small {
+  font: 500 clamp(8px, 2.4vw, 10px) / 1 "JetBrains Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-wreath-inner b {
+  font-size: clamp(17px, 5.6vw, 24px);
+  max-width: none;
+}
+.gp-record-rank {
+  font-size: 11.5px;
+}
+.gp-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.gp-keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.gp-keys span {
+  display: inline-flex;
+  gap: 4px;
+}
+.gp-keys kbd {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid #a78bfa66;
+  border-bottom-width: 3px;
+  background: #a78bfa1a;
+  font: 600 13px/1 "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+.gp-star-base {
+  stroke: var(--v4);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.gp-big-star .gp-star {
+  filter: drop-shadow(0 6px 22px #a78bfa55);
+}
+.gp-big-star b {
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.gp-big-star b span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+  letter-spacing: 0;
+}
+.gp-overall small {
+  display: block;
+  font: 500 10.5px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.gp-cats li {
+  padding: 8px 0;
+}
+.gp-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.gp-cat-head .gp-cat-name {
+  flex: 1;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.gp-cat-head b {
+  font-size: 15px;
+}
+.gp-cat-head small {
+  font-size: 11px;
+  color: var(--mute);
+  min-width: 0;
+}
+.gp-bar {
+  display: block;
+  width: 100%;
+}
+.gp-bar i {
+  transform-origin: left center;
+  animation: gp-grow 0.9s var(--ease) both;
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .gp-cats li {
+      transition: transform 0.25s var(--ease);
+    }
+  .gp-cats li:hover {
+      transform: translateX(4px);
+    }
+  .gp-cats li:hover .gp-bar i {
+      filter: brightness(1.25);
+    }
+  .gp-big-star .gp-star {
+      transition: transform 0.5s var(--ease), filter 0.5s;
+    }
+  .gp-big-star:hover .gp-star {
+      transform: scale(1.08) rotate(-4deg);
+      filter: drop-shadow(0 8px 30px #a78bfa99);
+    }
+  .gp-records li {
+      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+    }
+  .gp-records li:hover {
+      transform: translateY(-6px);
+      border-color: #a78bfa88;
+      box-shadow: 0 22px 40px -22px #a78bfa99;
+    }
+  .gp-wreath svg {
+      transition: transform 0.5s var(--ease);
+    }
+  .gp-records li:hover .gp-wreath svg {
+      transform: scale(1.06);
+    }
+}
+@include tokens.reduced-motion {
+  .gp-bar i,
+    .gp-id h1,
+    .gp-icon,
+    .gp-meta,
+    .gp-actions .btn,
+    .gp-banner,
+    .gp-records li,
+    .gp-ratings-grid,
+    .gp-summary {
+      animation: none !important;
+    }
+}
+.gp-star-base {
+  opacity: 0.3;
+  fill: #a78bfa;
+}
+.gp-big-star .gp-star-line {
+  stroke-opacity: 0.3;
+}
+/* Round 4: tabs, overall rank, richer record cards */
+.gp-ratings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gp-ratings-head .cp-h2 {
+  margin: 0;
+}
+.gp-tabs {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 99px;
+  border: 1px solid #a78bfa44;
+  background: #ffffff0a;
+}
+.gp-tabs button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 7px 18px;
+  border-radius: 99px;
+  background: none;
+  color: var(--mute);
+  font: 600 13px/1 inherit;
+  transition: color 0.2s, background 0.3s, box-shadow 0.3s;
+}
+.gp-tabs button:hover {
+  color: var(--ink);
+}
+.gp-tabs button.on {
+  color: #fff;
+  background: linear-gradient(135deg, #805bc9, #57348b);
+  box-shadow: 0 6px 18px -6px #a78bfa99;
+}
+.gp-ratings-grid {
+  margin-top: 14px;
+}
+.gp-ratings-grid[data-empty] .gp-bar i {
+  width: 0 !important;
+}
+.gp-ratings-grid[data-empty] .gp-cat-head b {
+  color: var(--mute);
+}
+.gp-overall-rank {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid #a78bfa66;
+  background: #a78bfa1f;
+  box-shadow: 0 0 18px -4px #a78bfa88;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.gp-overall-rank.is-quiet {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--mute);
+  padding: 0;
+}
+.gp-records ul {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.gp-records li {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 14px 8px 16px;
+  border: 1px solid #a78bfa44;
+  border-radius: 22px;
+  background: radial-gradient(120% 90% at 50% 0%, #a78bfa24, transparent 70%), #ffffff06;
+  box-shadow: inset 0 1px #ffffff14;
+}
+.gp-records li.is-overall {
+  border-color: #c4b5fd88;
+  background: radial-gradient(120% 90% at 50% 0%, #c4b5fd38, transparent 70%), #ffffff08;
+}
+.gp-records li:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #c4b5fd55, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.gp-records li:after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  z-index: -1;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, #ffffff26, transparent);
+  opacity: 0;
+}
+.gp-wreath svg {
+  filter: drop-shadow(0 0 7px #a78bfa88);
+}
+.gp-wreath-inner {
+  gap: 2px;
+}
+.gp-wreath-inner b {
+  font-size: clamp(18px, 5.4vw, 26px);
+  text-shadow: 0 0 14px #c4b5fd99;
+}
+.gp-wreath-inner em {
+  font: 500 clamp(8.5px, 2.5vw, 10.5px) / 1 "JetBrains Mono", monospace;
+  font-style: normal;
+  color: var(--mute);
+}
+.gp-record-name {
+  font-size: 15px;
+}
+@include tokens.tablet-up {
+  .gp-records ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (hover: hover) {
+  .gp-records li {
+      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+    }
+  .gp-records li:hover {
+      transform: translateY(-6px);
+      border-color: #c4b5fdaa;
+      box-shadow: 0 24px 46px -22px #a78bfacc, 0 0 0 1px #c4b5fd44, inset 0 1px #ffffff22;
+    }
+  .gp-records li:hover:before {
+      opacity: 1;
+    }
+  .gp-records li:hover:after {
+      opacity: 1;
+      animation: gp-shine 0.9s var(--ease);
+    }
+  .gp-records li:hover .gp-wreath svg {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 20px #c4b5fde6);
+      animation: gp-breathe 2.2s ease-in-out infinite;
+    }
+}
+@include tokens.reduced-motion {
+  .gp-records li:hover:after,
+    .gp-records li:hover .gp-wreath svg {
+      animation: none;
+    }
+}
+/* Liquid star */
+.gp-big-star .gp-liquid-star .gp-star-base {
+  fill: #7c5ce6;
+  opacity: 0.55;
+}
+.gp-liquid {
+  transform: translateY(0);
+}
+.gp-liquid-star.on .gp-liquid {
+  animation: gp-rise-liquid 1.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.gp-wave {
+  animation: gp-slosh 3.2s linear infinite;
+}
+.gp-wave-b {
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+}
+.gp-liquid-star:not(.on) .gp-liquid {
+  transform: translateY(var(--lift));
+}
+@include tokens.reduced-motion {
+  .gp-wave,
+    .gp-liquid-star.on .gp-liquid {
+      animation: none;
+    }
+}
+/* Records: same border for every card, tilt + glow, sparkles */
+.gp-records li.is-overall {
+  border-color: #a78bfa44;
+  background: radial-gradient(120% 90% at 50% 0%, #a78bfa24, transparent 70%), #ffffff06;
+}
+.gp-records li {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease), border-color 0.35s, box-shadow 0.35s;
+  will-change: transform;
+}
+.gp-records li:active {
+  border-color: #c4b5fdaa;
+  box-shadow: 0 0 36px -8px #a78bfaaa;
+}
+.gp-records li:active:before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .gp-records li:hover {
+      transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+      box-shadow: 0 28px 50px -22px #a78bfadd, 0 0 34px -6px #a78bfa88, inset 0 1px #ffffff22;
+      animation: gp-ring 2.4s ease-in-out infinite;
+    }
+}
+.gp-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: gp-twinkle 2.6s ease-in-out infinite;
+}
+.gp-records li:hover .gp-spark {
+  animation-duration: 1.2s;
+}
+@include tokens.reduced-motion {
+  .gp-spark {
+      animation: none;
+      opacity: 0.6;
+    }
+  .gp-records li:hover {
+      animation: none;
+    }
+}
+/* Rate this game */
+.gp-rate,
+.gp-rate-thanks {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 22px;
+}
+.gp-rate-thanks {
+  text-align: center;
+  color: var(--ink);
+}
+.gp-rate h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.gp-rate ul {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gp-rate li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gp-rate-name small {
+  opacity: 0.6;
+}
+.gp-rate-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.gp-rate-stars button {
+  padding: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.gp-rate-stars svg path {
+  fill: #ffffff10;
+  stroke: var(--v4);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill 0.2s, transform 0.2s;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.gp-rate-stars button.on svg path {
+  fill: #a78bfa;
+}
+.gp-rate-stars button:hover svg path {
+  transform: scale(1.15);
+}
+.gp-rate .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gp-rate-err {
+  margin: 10px 0 0;
+  color: #fca5a5;
+}
+/* Same small purple tag as the role badges elsewhere on the site, a little larger for reading. */
+.gp-rank {
+  font-style: normal;
+  padding: 3px 7px;
+  border: 1px solid #b899d063;
+  border-radius: 5px;
+  background: #281846;
+  color: #d9c2f3;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Rating card: the overall rank gets its own full-width line under the bars and the star */
+.gp-ratings-grid {
+  flex-wrap: wrap;
+}
+.gp-ratings-grid .gp-cats {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.gp-overall small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 11px;
+}
+.gp-rankline {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "top name"
+    "top rank";
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff1f;
+}
+.gp-rankline b {
+  grid-area: top;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #a78bfa66;
+  background: #a78bfa1f;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.gp-rankline span {
+  grid-area: name;
+  align-self: end;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.gp-rankline em {
+  grid-area: rank;
+  align-self: start;
+  font-style: normal;
+  color: var(--mute);
+  font: 500 11px/1.3 "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+}
