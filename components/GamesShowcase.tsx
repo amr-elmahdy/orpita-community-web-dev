@@ -12,6 +12,7 @@ import type { Game } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { prefersReducedMotion } from "@/lib/motion";
+import PauseChip from "./PauseChip";
 import Arrow from "./Arrow";
 import GameDetails from "./GameDetails";
 
@@ -269,6 +270,7 @@ export default function GamesShowcase({
                   </div>
                 </div>
               ))}
+              <PauseChip paused={userPaused} onToggle={() => setPaused(!userPaused)} pauseLabel={t.pause} resumeLabel={t.resume} />
             </div>
             <div className="gthumbs" id="gth" ref={thumbsRef}>
               {list.map((g, i) => (
@@ -290,15 +292,6 @@ export default function GamesShowcase({
                 </button>
               ))}
             </div>
-            <button
-              id="pause"
-              type="button"
-              aria-pressed={userPaused}
-              style={PAUSE_STYLE}
-              onClick={() => setPaused(!userPaused)}
-            >
-              {userPaused ? t.resume : t.pause}
-            </button>
           </div>
           <aside
             aria-label={t.aside}
@@ -321,13 +314,3 @@ export default function GamesShowcase({
     </section>
   );
 }
-
-const PAUSE_STYLE: CSSProperties = {
-  marginTop: 12,
-  background: "none",
-  border: 0,
-  color: "#a894ff",
-  cursor: "pointer",
-  padding: "8px 0",
-  font: "500 12px Inter",
-};

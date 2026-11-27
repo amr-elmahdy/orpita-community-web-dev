@@ -2,10 +2,18 @@ import type { Locale } from "@/i18n/config";
 
 /** Building blocks shared by game pages and article pages. Add a block type here, then render it in components/page/Blocks.tsx. */
 export type Block =
-  | { type: "text"; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
+  | { type: "text"; kicker?: string; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
   | { type: "cards"; heading: string; items: { title: string; text: string }[] }
   | { type: "gallery"; heading: string; images: Img[] }
   | { type: "figures"; images: Img[] }
+  | { type: "quote"; text: string }
+  | { type: "steps"; items: string[] }
+  | { type: "people"; people: { name: string; initials: string; role: string }[] }
+  | { type: "callout"; heading: string; paragraphs: string[] }
+  | { type: "image"; image: Img }
+  | { type: "photos"; images: Img[]; credit?: string; video?: { id: string; title: string; thumb: string } }
+  | { type: "cta"; heading?: string; text?: string; label: string; href: string; external?: boolean; source?: Link }
+  | { type: "facts"; facts: { label: string; value: string; sub?: string }[] }
   | { type: "keys"; heading: string; items: { key: string; action: string }[] }
   | { type: "stats"; heading: string; items: { value: string; label: string }[]; note?: string }
   | { type: "quotes"; heading: string; items: { text: string; who: string }[]; note?: string }
@@ -28,7 +36,7 @@ export interface JamResult {
   /** Overall rank in the jam (from the jam's published results). Score is not published, so none is shown. */
   overall?: { rank: number };
   /** Ratings the game received in the jam. */
-  ratings: number;
+  ratings?: number;
   /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
   categories: { key: string; rank: number; score: number }[];
 }
@@ -51,6 +59,33 @@ export interface GameText {
 }
 
 /** One game page. Text lives per language; ids, images and links are shared. */
+/** One person in a credits column. `rank` shows a small badge next to the name. */
+export interface Credit {
+  name: string;
+  rank?: "Head" | "Vice Head" | "Lead";
+}
+export interface CreditGroup {
+  role: string;
+  people: Credit[];
+}
+export interface GameCredits {
+  /** Shown above the role columns. */
+  ceo: { name: string; title: string; note?: string };
+  groups: CreditGroup[];
+  source?: string;
+}
+
+/** A news card for the game page (same card style as the home page news). English text. */
+export interface GameNewsItem {
+  /** Article path under /news/, e.g. "gmtk-game-jam-2026". */
+  slug: string;
+  date: string;
+  title: string;
+  text: string;
+  image: string;
+  alt: string;
+}
+
 export interface GameEntry {
   slug: string;
   title: string;
@@ -68,6 +103,10 @@ export interface GameEntry {
   jam?: JamResult;
   /** Set to false for games without a story (arcade, puzzle): the Story rating is then hidden. Default true. */
   hasStory?: boolean;
+  /** Team credits for the Credits section. */
+  credits?: GameCredits;
+  /** Articles about this game, shown in the News section. */
+  news?: GameNewsItem[];
   text: Record<Locale, GameText>;
 }
 
@@ -82,7 +121,8 @@ export interface ArticleText {
   subtitle: string;
   description: string;
   blocks: Block[];
-  cta: Link;
+  /** Old-format call to action; new articles use a "cta" block instead. */
+  cta?: Link;
   source?: Link;
 }
 

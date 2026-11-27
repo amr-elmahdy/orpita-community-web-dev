@@ -78,7 +78,7 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
                 )}
                 {game.results.map(([category, rank, total]) => (
                   <div key={category}>
-                    <span>{game.categoryLabels[category]}</span>
+                    <span>{game.categoryLabels[category] ?? category}</span>
                     <strong>{fill(t.top, { value: ((rank / total) * 100).toFixed(1) })}</strong>
                   </div>
                 ))}

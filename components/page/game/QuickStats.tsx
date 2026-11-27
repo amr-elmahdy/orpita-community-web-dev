@@ -3,6 +3,7 @@ import type { GameFacts } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";
+import { jamBadgeOf } from "@/lib/jams";
 import Star from "./Star";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -11,6 +12,7 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 export default function QuickStats({ game, facts, m }: { game: GameEntry; facts: GameFacts; m: Messages }) {
   const size = sizeLabel(game.sizeMb);
   const rating = facts.rating;
+  const jam = jamBadgeOf(game.slug);
   return (
     <ul className="gp-stats wrap">
       {size && (
@@ -30,6 +32,12 @@ export default function QuickStats({ game, facts, m }: { game: GameEntry; facts:
             <Star value={rating.value} />
             {rating.value.toFixed(1)}
           </b>
+        </li>
+      )}
+      {jam && (
+        <li className="gp-stat-jam">
+          <span>Jam</span>
+          <img src={jam.logo} width={jam.width} height={jam.height} alt={jam.name} title={jam.name} decoding="async" />
         </li>
       )}
     </ul>
