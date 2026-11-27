@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { initialsOf, team } from "@/data/team";
+import { team, type TeamMember } from "@/data/team";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
@@ -13,6 +13,36 @@ const STATS = [
   { value: "5+", label: "Game jams" },
   { value: "35+", label: "Learning sessions" },
 ];
+
+/** One team card: portrait, name, role. Links to LinkedIn only when the profile is known. */
+function TeamCard({ member }: { member: TeamMember }) {
+  const body = (
+    <>
+      <img
+        className="ab-portrait"
+        src={member.photo}
+        alt={member.alt}
+        width={720}
+        height={766}
+        loading="lazy"
+      />
+      <h3 className="ab-name">{member.name}</h3>
+      <p className="ab-role">{member.role}</p>
+    </>
+  );
+  if (!member.linkedin) return <div className="ab-card">{body}</div>;
+  return (
+    <a
+      className="ab-card"
+      href={member.linkedin}
+      target="_blank"
+      rel="noopener"
+      aria-label={`${member.name} on LinkedIn`}
+    >
+      {body}
+    </a>
+  );
+}
 
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
 export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }) {
@@ -51,37 +81,34 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
 
         <section className="ab-sec ab-who" aria-labelledby="ab-who-title">
           <div className="wrap">
-            <div className="ab-pair">
-              <article className="ab-panel">
+            <div className="ab-split">
+              <div className="ab-media">
+                <div className="gstage ab-shot-logo">
+                  <img src="/images/orpita.webp" alt="Orpita Community logo" />
+                </div>
+                <div className="gstage ab-shot-fill">
+                  <img
+                    src="/images/games/the-last-lantern/the-last-lantern-banner.webp"
+                    alt="The Last Lantern, one of the games the community made"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div className="ab-copy">
                 <h2 className="section-title" id="ab-who-title">
                   Who we are
                 </h2>
                 <p>
-                  Orpita Community is a game development community in Egypt. Developers, artists,
-                  designers, writers, composers and organisers come together here to learn the
-                  craft and make games side by side.
+                  Orpita Community is a game development community in Egypt, run by a volunteer
+                  team. Committees for game design, development, art, audio, media, HR and PR each
+                  have their own leads, and everyone here learns by making.
                 </p>
                 <p>
-                  We started in May 2025 with one idea: you learn game development by making games
-                  with other people. We work in seasons, and each season ends with something
-                  finished to show for it.
+                  Together the team runs the seasons: training sessions, our own jams, entries in
+                  GMTK and Brackeys, partnerships and events, and the games we publish. The people
+                  below are the ones leading that work.
                 </p>
-              </article>
-              <article className="ab-panel">
-                <h2 className="section-title">What we do</h2>
-                <p>
-                  <b>We train.</b> Every committee, from game design and development to art, audio,
-                  media, HR and PR, runs its own learning sessions and grows its own people.
-                </p>
-                <p>
-                  <b>We make.</b> We enter game jams like GMTK and Brackeys, run our own Mini Game
-                  Jam, partner with clubs and communities on events, and publish the games we
-                  finish together.
-                </p>
-                <p>
-                  Season 3 adds the next step: original Orpita games, built outside a jam deadline.
-                </p>
-              </article>
+              </div>
             </div>
           </div>
         </section>
@@ -98,28 +125,11 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                 The people who lead the committees and keep the seasons running. Every game page
                 carries the full credits of the people who made it.
               </p>
-              <span className="mono ab-team-note">Portraits are on the way</span>
             </div>
             <ul className="ab-grid">
               {team.map((member) => (
                 <li key={member.slug}>
-                  <article className="ab-card">
-                    {member.photo ? (
-                      <div className="ab-photo ab-photo-filled">
-                        <img alt={member.name} src={member.photo} loading="lazy" />
-                      </div>
-                    ) : (
-                      <div className="ab-photo" aria-hidden="true">
-                        <span className="ab-ring" />
-                        <span className="ab-initials">{initialsOf(member.name)}</span>
-                      </div>
-                    )}
-                    <div className="ab-meta">
-                      <h3>{member.name}</h3>
-                      <p>{member.role}</p>
-                      {member.rank && <span className="ab-rank">{member.rank}</span>}
-                    </div>
-                  </article>
+                  <TeamCard member={member} />
                 </li>
               ))}
             </ul>

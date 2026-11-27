@@ -10,43 +10,54 @@
 .ab-sec {
   padding: 20px 0 28px;
 }
-.ab-pair {
+
+/* Who we are: media on one side, plain text on the other. No card, no box. */
+.ab-split {
   display: grid;
-  gap: 14px;
+  gap: 22px;
 }
-.ab-panel {
-  position: relative;
-  isolation: isolate;
-  padding: 22px 20px 24px;
-  border-radius: 24px;
-  overflow: hidden;
-  background: linear-gradient(165deg, #ffffff0a, #ffffff03);
-  box-shadow: inset 0 0 0 1px #ffffff14;
-  backdrop-filter: blur(10px);
+.ab-media {
+  display: grid;
+  gap: 12px;
 }
-.ab-panel:before {
-  content: "";
+/* The site's own media frame (.gstage), with a static image instead of the slider. */
+.ab-media .gstage {
+  width: 100%;
+}
+.ab-media .gstage img {
   position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #7c5cff88, transparent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.ab-panel h2.section-title {
-  margin-bottom: 14px !important;
+.ab-shot-logo {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(90% 90% at 50% 40%, #2a1a8c66, #0a0620 75%);
 }
-.ab-panel p {
+.ab-shot-logo img {
+  object-fit: contain;
+  padding: 13%;
+}
+.ab-shot-fill {
+  aspect-ratio: 16 / 9;
+}
+.ab-shot-fill img {
+  object-fit: cover;
+}
+.ab-copy p {
   margin: 0;
   color: var(--mute);
   font-size: 15px;
   line-height: 1.8;
 }
-.ab-panel p + p {
+.ab-copy p + p {
   margin-top: 12px;
 }
-.ab-panel p b {
-  color: var(--ink);
-  font-weight: 600;
+.ab-copy h2.section-title {
+  margin-bottom: 16px !important;
 }
+
+/* Header numbers, same treatment as the Games and News headers. */
 .ab-stats {
   list-style: none;
   margin: 20px 0 0;
@@ -82,25 +93,17 @@
   color: var(--mute);
   min-height: 2.2em;
 }
+
+/* The team */
 .ab-team-head {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
   margin-bottom: 20px;
-}
-.ab-team-head h2.section-title + p {
-  margin-top: 16px !important;
 }
 .ab-team-head p {
   max-width: 560px;
+  margin-top: 16px;
   font-size: 15px;
   line-height: 1.8;
   color: var(--mute);
-}
-.ab-team-note {
-  display: block;
-  margin-top: 16px;
-  color: #8f89b8;
 }
 .ab-grid {
   list-style: none;
@@ -108,99 +111,55 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 .ab-card {
+  display: block;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  padding: 9px 9px 14px;
-  border-radius: 20px;
-  background: linear-gradient(170deg, #ffffff0d, #ffffff03);
-  box-shadow: inset 0 0 0 1px #ffffff14;
+  padding-bottom: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0725;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  text-decoration: none;
   transition:
     transform 0.45s var(--ease),
     box-shadow 0.45s var(--ease);
 }
-.ab-photo {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  max-height: 240px;
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(120% 95% at 50% 0%, #2a1a8c8c, #0a0620 72%);
-  box-shadow: inset 0 0 0 1px #7c5cff33;
-}
-.ab-ring {
-  position: absolute;
-  width: 58%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #7c5cff3d;
-  box-shadow: 0 0 40px -8px #7c5cff33 inset;
-}
-.ab-initials {
-  position: relative;
-  z-index: 1;
-  font-family: $font-display;
-  font-size: clamp(19px, 5.4vw, 26px);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #cbbdff;
-}
-.ab-photo-filled {
+.ab-portrait {
   display: block;
-}
-.ab-photo-filled .ab-ring {
-  display: none;
-}
-.ab-photo-filled img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 720 / 766;
   object-fit: cover;
 }
-.ab-meta h3 {
-  font-size: 14.5px;
+.ab-name {
+  margin: 12px 12px 0;
+  font-size: 15px;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: #fff;
 }
-.ab-meta p {
-  margin-top: 3px;
+.ab-role {
+  margin: 4px 12px 0;
   font-size: 12px;
-  line-height: 1.4;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--mute);
 }
-.ab-rank {
-  display: inline-block;
-  margin-top: 7px;
-  padding: 3px 8px;
-  border-radius: 99px;
-  font: 500 9px/1 $font-mono;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #d9d0ff;
-  background: #7c5cff1f;
-  box-shadow: inset 0 0 0 1px #7c5cff40;
-}
+
 @include tablet-up {
+  .ab-split {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
   .ab-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
-  .ab-pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .ab-panel {
-    padding: 26px 24px 28px;
+  .ab-name {
+    font-size: 16px;
   }
 }
 @include desktop-up {
@@ -208,10 +167,10 @@
     padding: 64px 0 48px;
   }
   .ab-who {
-    padding-top: 24px;
+    padding-top: 28px;
   }
-  .ab-grid {
-    gap: 18px;
+  .ab-split {
+    gap: 48px;
   }
   .ab-card:hover {
     transform: translateY(-4px);
