@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Footer from "../../Footer";
 import Arrow from "../../Arrow";
-import CtaBanner from "../article/CtaBanner";
+import { ExternalIcon, ItchIcon } from "../Icons";
 import SubNav from "../SubNav";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
@@ -15,13 +15,10 @@ const ITCH_PROFILE = "https://orpita-community.itch.io/";
 export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }) {
   const all = overviewGames(locale);
   const featured = FEATURED.map((s) => all.find((g) => g.slug === s)!).filter(Boolean);
-  const genres = [...new Set(all.map((g) => g.badges[0]))];
-  const chronological = [...all].sort((a, b) => a.time - b.time);
   const jams = new Set(all.map((g) => g.jam)).size;
   const plays = all.reduce((s, g) => s + g.plays, 0);
-  const placed = chronological.filter((g) => g.placing);
   const platforms = m.games.platforms as Record<string, string>;
-  const year = new Date(chronological[0].time).getFullYear();
+  const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
   return (
     <>
       <div className="quiet-bg">
@@ -42,13 +39,16 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
             <p className="gm-intro">Games our community made in game jams since {year}.</p>
             <ul className="gm-hero-stats">
               <li>
-                <b>{all.length}</b> games
+                <span>Games</span>
+                <b dir="ltr">{all.length}</b>
               </li>
               <li>
-                <b>{jams}</b> game jams
+                <span>Game jams</span>
+                <b dir="ltr">{jams}</b>
               </li>
               <li>
-                <b>{num(plays)}</b> plays
+                <span>Players</span>
+                <b dir="ltr">{num(plays)}</b>
               </li>
             </ul>
           </div>
@@ -65,53 +65,33 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
             <h2 id="gm-all-title">All games</h2>
             <GamesGrid
               items={all}
-              genres={genres}
-              labels={{ platforms, sort: "Sort", sortOptions: { new: "Newest", rating: "Top rated", plays: "Most played", az: "A to Z" }, filter: "Filter by genre", all: "All", plays: "players", rating: "rating", view: "See this game", play: "Play", none: "" }}
+              labels={{
+                platforms,
+                sort: "Sort",
+                sortOptions: { new: "Newest", rating: "Top rated", plays: "Most played", az: "A to Z" },
+                filter: "Filter",
+                kinds: { all: "All games", jam: "Game jam games", original: "Original games" },
+                show: "Show",
+                counts: ["3", "6", "9", "12"],
+                plays: "players",
+                rating: "rating",
+                view: "See this game",
+                play: "Play",
+                empty: "No games here yet.",
+              }}
             />
           </div>
         </section>
 
-        <section className="gm-sec" aria-labelledby="gm-tl-title">
-          <div className="wrap gm-narrow">
-            <h2 id="gm-tl-title">Timeline</h2>
-            <ol className="gm-tl">
-              {chronological.map((g) => (
-                <li key={g.slug}>
-                  <span className="gm-tl-dot" aria-hidden="true" />
-                  <span className="gm-tl-date mono">{g.published}</span>
-                  <a className="gm-tl-card glass" href={g.gameHref}>
-                    <img src={g.icon} width={48} height={48} alt="" loading="lazy" />
-                    <span>
-                      <b>{g.title}</b>
-                      <small>{g.jam}</small>
-                    </span>
-                    <Arrow />
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="gm-sec" aria-labelledby="gm-res-title">
-          <div className="wrap gm-narrow">
-            <h2 id="gm-res-title">Jam results</h2>
-            <ul className="gm-res">
-              {placed.map((g) => (
-                <li key={g.slug} className="glass">
-                  <span className="gm-res-name">{g.title}</span>
-                  <strong>{g.placing!.text}</strong>
-                  <span className="gm-res-of">of {num(g.placing!.entries)} entries</span>
-                  <small>{g.jam}</small>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section className="gm-sec gm-sec-cta">
-          <div className="wrap gm-narrow">
-            <CtaBanner label="See all games on itch.io" href={ITCH_PROFILE} external sourceWord="Source" />
+          <div className="wrap">
+            <a className="gm-itch" href={ITCH_PROFILE} target="_blank" rel="noopener noreferrer">
+              <span className="gm-itch-ico">
+                <ItchIcon />
+              </span>
+              <span className="gm-itch-text">Visit our page on itch.io</span>
+              <ExternalIcon />
+            </a>
           </div>
         </section>
         <GamesMotion />

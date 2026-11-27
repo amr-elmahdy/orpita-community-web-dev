@@ -2,12 +2,14 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Arrow from "../../Arrow";
+import GamesSelect, { FilterIcon, GridIcon, SortIcon } from "./GamesSelect";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
 import { num } from "./data";
 
 type SortKey = "new" | "rating" | "plays" | "az";
-type Labels = { platforms: Record<string, string>; sort: string; sortOptions: Record<SortKey, string>; filter: string; all: string; plays: string; rating: string; view: string; play: string; none: string };
+type Kind = "all" | "jam" | "original";
+type Labels = { platforms: Record<string, string>; sort: string; sortOptions: Record<SortKey, string>; filter: string; kinds: Record<Kind, string>; show: string; counts: string[]; plays: string; rating: string; view: string; play: string; empty: string };
 
 const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
   new: (a, b) => b.time - a.time,
@@ -18,10 +20,11 @@ const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
 };
 
 /** All games, with a genre filter and four sort orders. Cards glide to their new place (transform only). */
-export default function GamesGrid({ items, genres, labels }: { items: OverviewGame[]; genres: string[]; labels: Labels }) {
+export default function GamesGrid({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
   const [sort, setSort] = useState<SortKey>("new");
-  const [genre, setGenre] = useState<string | null>(null);
-  const list = useMemo(() => items.filter((g) => !genre || g.badges[0] === genre).sort(cmp[sort]), [items, sort, genre]);
+  const [kind, setKind] = useState<Kind>("all");
+  const [count, setCount] = useState("6");
+  const list = useMemo(() => items.filter((g) => kind === "all" || g.kind === kind).sort(cmp[sort]).slice(0, +count), [items, sort, kind, count]);
   const refs = useRef(new Map<string, HTMLElement>());
   const before = useRef(new Map<string, DOMRect>());
 
@@ -47,22 +50,11 @@ export default function GamesGrid({ items, genres, labels }: { items: OverviewGa
   return (
     <div className="gm-all">
       <div className="gm-tools">
-        <div className="gm-chipset" role="group" aria-label={labels.filter}>
-          {[null, ...genres].map((g) => (
-            <button key={g ?? "all"} type="button" className={g === genre ? "on" : undefined} aria-pressed={g === genre} onMouseDown={(e) => e.preventDefault()} onClick={() => { snapshot(); setGenre(g); }}>
-              {g ?? labels.all}
-            </button>
-          ))}
-        </div>
-        <div className="gm-chipset gm-sort" role="group" aria-label={labels.sort}>
-          <span>{labels.sort}</span>
-          {keys.map((k) => (
-            <button key={k} type="button" className={k === sort ? "on" : undefined} aria-pressed={k === sort} onMouseDown={(e) => e.preventDefault()} onClick={() => { snapshot(); setSort(k); }}>
-              {labels.sortOptions[k]}
-            </button>
-          ))}
-        </div>
+        <GamesSelect label={labels.sort} icon={<SortIcon />} value={sort} options={(Object.keys(labels.sortOptions) as SortKey[]).map((k) => ({ value: k, label: labels.sortOptions[k] }))} onChange={(v) => { snapshot(); setSort(v); }} />
+        <GamesSelect label={labels.filter} icon={<FilterIcon />} value={kind} options={(Object.keys(labels.kinds) as Kind[]).map((k) => ({ value: k, label: labels.kinds[k] }))} onChange={(v) => { snapshot(); setKind(v); }} />
+        <GamesSelect label={labels.show} icon={<GridIcon />} value={count} options={labels.counts.map((c) => ({ value: c, label: c }))} onChange={(v) => { snapshot(); setCount(v); }} />
       </div>
+      {list.length === 0 && <p className="gm-empty">{labels.empty}</p>}
       <ul className="gm-grid">
         {list.map((g) => (
           <li key={g.slug} ref={(el) => { if (el) refs.current.set(g.slug, el); else refs.current.delete(g.slug); }}>

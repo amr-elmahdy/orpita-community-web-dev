@@ -2,6 +2,7 @@ import { games } from "@/content";
 import { getGameFacts, type Platform } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import { pageUrl } from "@/lib/site";
+import { RECORD_LIMIT, topPercent } from "@/lib/game-stats";
 
 /** Minimum number of ratings before a rating is shown or used for sorting. One-vote scores say nothing. */
 export const MIN_RATINGS = 10;
@@ -26,6 +27,10 @@ export interface OverviewGame {
   playUrl: string;
   /** Overall jam placing when the jam published one, else the best category placing. */
   placing: { text: string; entries: number } | null;
+  /** Best jam result for the record badge: the overall rank first, else the best category. Only when it is in the top 20%, like the game page. */
+  record: { top: number; rank: number; label: string } | null;
+  /** "jam" when the game was made for a game jam, "original" otherwise. */
+  kind: "jam" | "original";
 }
 
 export const FEATURED = ["the-last-lantern", "catastrophe"];
@@ -43,6 +48,13 @@ export function overviewGames(locale: Locale): OverviewGame[] {
     else if (g.jam?.categories.length) {
       const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
       placing = { text: `#${num(best.rank)} in ${best.key}`, entries: g.jam.entries };
+    }
+    let record: OverviewGame["record"] = null;
+    if (g.jam?.overall && topPercent(g.jam.overall.rank, g.jam.entries) <= RECORD_LIMIT) {
+      record = { top: topPercent(g.jam.overall.rank, g.jam.entries), rank: g.jam.overall.rank, label: "Overall" };
+    } else if (g.jam?.categories.length) {
+      const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
+      if (topPercent(best.rank, g.jam.entries) <= RECORD_LIMIT) record = { top: topPercent(best.rank, g.jam.entries), rank: best.rank, label: best.key };
     }
     return {
       slug: g.slug,
@@ -62,6 +74,8 @@ export function overviewGames(locale: Locale): OverviewGame[] {
       storyHref: g.articleSlug ? pageUrl(locale, `news/${g.articleSlug}/`) : null,
       playUrl: g.playUrl,
       placing,
+      record,
+      kind: t.jam ? "jam" : "original",
     };
   });
 }
