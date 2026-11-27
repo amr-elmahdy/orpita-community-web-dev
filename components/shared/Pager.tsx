@@ -4,9 +4,8 @@ const Chev = ({ d }: { d: string }) => (
   </svg>
 );
 
-/** Numbered page buttons with previous and next. Renders nothing for a single page. `page` is zero-based. */
+/** Numbered page buttons with previous and next. Always shown, so one page shows "1" with both steps disabled. `page` is zero-based. */
 export default function Pager({ page, pages, onGo, labels }: { page: number; pages: number; onGo: (p: number) => void; labels: { nav: string; page: string; prev: string; next: string } }) {
-  if (pages < 2) return null;
   return (
     <nav className="gm-pager" aria-label={labels.nav}>
       <button type="button" className="gm-pager-step" aria-label={labels.prev} disabled={page === 0} onMouseDown={(e) => e.preventDefault()} onClick={() => onGo(page - 1)}>
