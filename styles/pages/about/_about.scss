@@ -195,37 +195,6 @@
   margin-top: 26px;
 }
 
-/* When can I join */
-.ab-when-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-.ab-when-card {
-  padding: 20px 18px 22px;
-  border-radius: 20px;
-  background: linear-gradient(165deg, #ffffff0a, #ffffff03);
-  box-shadow: inset 0 0 0 1px #ffffff14;
-}
-.ab-when-card h3 {
-  font-size: 17px;
-  line-height: 1.3;
-  color: #fff;
-}
-.ab-when-card h3 span {
-  color: var(--mute);
-  font-weight: 400;
-  white-space: nowrap;
-}
-.ab-when-card p {
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--mute);
-}
-
 @include tablet-up {
   .ab-split {
     grid-template-columns: 1.05fr 1fr;
@@ -233,10 +202,6 @@
     align-items: center;
   }
   .ab-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .ab-when-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }

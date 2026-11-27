@@ -89,6 +89,25 @@ const en = {
     ],
     newTag: 'New',
     seeAll: 'Join Orpita',
+    whenTitle: 'When can I join Orpita?',
+    whenText: 'Three ways in, depending on what you are looking for right now.',
+    whenCards: [
+      {
+        title: 'At the start of the next season',
+        note: '(Season 3)',
+        text: 'Applications open when a new season begins. Season 3 is the next one, and this page will say when it opens.',
+      },
+      {
+        title: 'Looking for a team to join you in a jam?',
+        note: '',
+        text: 'Orpita enters game jams as a team. When a jam is coming, our people plan their entries together, so you can find a team that is entering or planning one and join them.',
+      },
+      {
+        title: 'Join an event: Orpita Online Game Jam',
+        note: '',
+        text: 'An online game jam organized by Orpita. Anyone can enter and take part.',
+      },
+    ],
   },
   games: {
     title: 'Our games',

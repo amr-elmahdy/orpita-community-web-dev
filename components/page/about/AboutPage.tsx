@@ -133,40 +133,6 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
           </div>
         </section>
 
-        <section className="ab-sec ab-when" id="when" aria-labelledby="ab-when-title">
-          <div className="wrap">
-            <div className="ab-team-head">
-              <h2 className="section-title" id="ab-when-title">
-                When can I join Orpita?
-              </h2>
-              <p>Three ways in, depending on what you are looking for right now.</p>
-            </div>
-            <ul className="ab-when-grid">
-              <li className="ab-when-card">
-                <h3>
-                  At the start of the next season <span>(Season 3)</span>
-                </h3>
-                <p>
-                  Applications open when a new season begins. Season 3 is the next one, and this
-                  page will say when it opens.
-                </p>
-              </li>
-              <li className="ab-when-card">
-                <h3>Looking for a team to join you in a jam?</h3>
-                <p>
-                  Orpita enters game jams as a team. When a jam is coming, our people plan their
-                  entries together, so you can find a team that is entering or planning one and
-                  join them.
-                </p>
-              </li>
-              <li className="ab-when-card">
-                <h3>Join an event: Orpita Online Game Jam</h3>
-                <p>An online game jam organized by Orpita. Anyone can enter and take part.</p>
-              </li>
-            </ul>
-          </div>
-        </section>
-
         <Join locale={locale} m={m} />
       </main>
       <Footer m={m} />

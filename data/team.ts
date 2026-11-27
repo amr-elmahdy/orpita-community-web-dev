@@ -2,8 +2,8 @@
  * Team cards on the About page. Portraits are cropped from Amr's own card artwork; the name and
  * role are rendered by the site, not part of the image.
  *
- * The Game Dev lead's identity is not public yet: the name stays as "?????" and the card uses a
- * neutral artwork, so no real name appears in this file, in alt text or in the file names.
+ * Amr confirmed on 28 Nov that the Game Dev lead is credited by name like everyone else, so the
+ * card shows "Mohamed Nasser" with the role and his own artwork.
  */
 export interface TeamMember {
   slug: string;
@@ -11,7 +11,7 @@ export interface TeamMember {
   role: string;
   /** Cropped portrait under public/, roughly 4:5. */
   photo: string;
-  /** Alt text; the Game Dev lead uses the role only, never a name. */
+  /** Alt text: name and role, matching the card. */
   alt: string;
   /** LinkedIn profile, opened in a new tab. Empty until Amr sends the URL: the card is then not a link. */
   linkedin?: string;
@@ -60,10 +60,10 @@ export const team: TeamMember[] = [
   },
   {
     slug: 'game-dev-lead',
-    name: '?????',
+    name: 'Mohamed Nasser',
     role: 'Leader of Game Dev',
     photo: '/images/team/game-dev-lead.webp',
-    alt: 'Portrait of the Game Dev lead',
+    alt: 'Mohamed Nasser, Leader of Game Dev',
     linkedin: '',
   },
 ];
