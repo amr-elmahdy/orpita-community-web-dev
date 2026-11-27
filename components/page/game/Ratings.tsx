@@ -7,7 +7,7 @@ import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
-import Star from "./Star";
+import LiquidStar from "./LiquidStar";
 import Wreath from "./Wreath";
 
 type Cats = Messages["games"]["categories"];
@@ -18,9 +18,18 @@ type Tab = "jam" | "general";
 
 /** Moves the glow on a record card with the pointer. */
 const glow = (e: React.PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-  e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  el.style.setProperty("--mx", `${x * 100}%`);
+  el.style.setProperty("--my", `${y * 100}%`);
+  el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+};
+const unglow = (e: React.PointerEvent<HTMLElement>) => {
+  e.currentTarget.style.setProperty("--ry", "0deg");
+  e.currentTarget.style.setProperty("--rx", "0deg");
 };
 
 /**
@@ -28,21 +37,32 @@ const glow = (e: React.PointerEvent<HTMLElement>) => {
  * Jam view: overall star, category bars with score and top %, and record badges for results in the top 20%.
  * General view: reads from the ratings source; shows an empty state until one is connected and has data.
  */
-export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
+export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
+  const [reload, setReload] = useState(0);
   useEffect(() => {
+    if (tab !== "general") return; // Firebase is only loaded once the General view is opened
     let live = true;
     loadGeneralRatings(slug).then((g) => live && setGeneral(g));
     return () => {
       live = false;
     };
-  }, [slug]);
+  }, [slug, reload, tab]);
+  useEffect(() => {
+    const on = () => setReload((n) => n + 1);
+    window.addEventListener("orpita:rated", on);
+    return () => window.removeEventListener("orpita:rated", on);
+  }, []);
   if (!rating && !jam) return null;
 
-  const categories = GENERAL_CATEGORIES.filter((c) => hasStory || !c.needsStory);
+  const categories = GENERAL_CATEGORIES;
+  const genVals = categories.map((c) => general?.averages[c.key]).filter((v): v is number => typeof v === "number");
+  const genAvg = genVals.length ? genVals.reduce((a, b) => a + b, 0) / genVals.length : null;
   const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
+  const catAvg = jam && jam.categories.length ? jam.categories.reduce((a, c) => a + c.score, 0) / jam.categories.length : 0;
+  const bigValue = rating && jam?.ratings != null ? rating.value : catAvg;
   const records = jam
     ? [
         ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
@@ -86,21 +106,25 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
                 </li>
               ))}
             </ul>
-            {rating && (
+            {(rating && jam.ratings != null) || jam.categories.length > 0 ? (
               <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
                 <div className="gp-big-star">
-                  <Star value={rating.value} size={104} />
+                  <LiquidStar value={bigValue} size={104} />
                   <b dir="ltr">
-                    {rating.value.toFixed(1)}
+                    {bigValue.toFixed(1)}
                     <span> / 5</span>
                   </b>
                 </div>
-                <small>{fill(m.pages.ratingsFrom, { count: rating.count })}</small>
-                {overallTop !== null && overallTop <= RECORD_LIMIT && (
-                  <span className="gp-overall-rank">
-                    Top {overallTop}% overall in {jam.name}
-                  </span>
-                )}
+                <small>{rating && jam.ratings != null ? fill(m.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
+              </div>
+            ) : null}
+            {overallTop !== null && overallTop <= RECORD_LIMIT && jam.overall && (
+              <div className="gp-rankline">
+                <b dir="ltr">Top {overallTop}%</b>
+                <span>overall in {jam.name}</span>
+                <em dir="ltr">
+                  #{fmt(jam.overall.rank)} of {fmt(jam.entries)} entries
+                </em>
               </div>
             )}
           </div>
@@ -109,7 +133,7 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
               <h3 className="gp-records-title">{m.pages.recordsTitle}</h3>
               <ul>
                 {records.map((r) => (
-                  <li key={r.key} onPointerMove={glow} className={r.key === "overall" ? "is-overall" : undefined}>
+                  <li key={r.key} onPointerMove={glow} onPointerLeave={unglow}>
                     <Wreath>
                       <small>{m.pages.recordTopWord}</small>
                       <b dir="ltr">{r.top}%</b>
@@ -151,13 +175,14 @@ export default function Ratings({ slug, facts, jam, hasStory = true, m }: { slug
           </ul>
           <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
             <div className="gp-big-star">
-              <Star value={0} size={104} />
+              <LiquidStar key={genAvg ?? "none"} value={genAvg ?? 0} size={104} />
               <b dir="ltr">
-                –<span> / 5</span>
+                {genAvg ? genAvg.toFixed(1) : "–"}
+                <span> / 5</span>
               </b>
             </div>
-            <small>No ratings yet</small>
-            <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>
+            <small>{general ? `${fmt(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
+            {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
           </div>
         </div>
       )}

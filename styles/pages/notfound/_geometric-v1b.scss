@@ -1,0 +1,236 @@
+@use "../../base/tokens";
+/* ===== 404 "Lost signal": 4 0 4 with glitch bursts. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
+.nf {
+  --px: 0;
+  --pink: #ff5cc8;
+  --cyan: #62d6ff;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 90px 20px 48px;
+  overflow: clip;
+  text-align: center;
+}
+.nf-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+}
+.nf-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 16px);
+  font: 700 clamp(110px, 32vw, 210px) / 0.95 Orbitron, Sora, system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+  text-shadow: 0 0 60px #7c5cff66;
+}
+.nf-d {
+  position: relative;
+  display: block;
+  background: linear-gradient(180deg, #fff 30%, var(--v4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* RGB layers: copies of the digit, hidden until a burst or while the pointer moves. */
+.nf-d:before,
+.nf-d:after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  -webkit-text-fill-color: currentColor;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.nf-d:before {
+  color: var(--pink);
+  transform: translateX(calc(var(--px) * -10px));
+}
+.nf-d:after {
+  color: var(--cyan);
+  transform: translateX(calc(var(--px) * 10px));
+}
+.nf.split .nf-d:before,
+.nf.split .nf-d:after {
+  opacity: 0.55;
+}
+.nf-zero {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #fff 30%, var(--v4));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.nf-zero:focus-visible {
+  outline: 2px solid var(--v4);
+  outline-offset: 6px;
+}
+.nf-title {
+  font: 700 clamp(20px, 5.4vw, 28px) / 1.25 Sora, system-ui, sans-serif;
+  color: var(--ink);
+}
+.nf-path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  max-width: 100%;
+  font-size: 13px;
+  color: var(--mute);
+}
+.nf-path code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--v4);
+}
+.nf-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 8px;
+}
+.nf-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: 99px;
+  border: 1px solid #ffffff2e;
+  background: #ffffff0f;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  font: 600 14px Sora, system-ui, sans-serif;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.nf-actions .btn {
+  min-height: 48px;
+}
+.nf-actions svg {
+  width: 16px;
+  height: 16px;
+}
+/* One scanline pass per burst. */
+.nf-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0, #a894ff26 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
+}
+.nf.glitch .nf-scan {
+  animation: nf-scan 0.9s linear both;
+}
+.nf.glitch .nf-d {
+  animation: nf-jump 0.9s steps(1, end) both;
+}
+.nf.glitch .nf-d:before {
+  animation: nf-slice-a 0.9s steps(1, end) both;
+}
+.nf.glitch .nf-d:after {
+  animation: nf-slice-b 0.9s steps(1, end) both;
+}
+@keyframes nf-scan {
+  0% {
+    opacity: 1;
+    transform: translateY(-20%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(560%);
+  }
+}
+@keyframes nf-jump {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-6px, 0) skewX(-6deg); }
+  24% { transform: translate(7px, 2px); }
+  36% { transform: none; }
+  52% { transform: translate(-4px, -2px) skewX(5deg); }
+  66% { transform: none; }
+  80% { transform: translate(5px, 0); }
+}
+@keyframes nf-slice-a {
+  0% { clip-path: inset(10% 0 70% 0); transform: translateX(-18px); }
+  15% { clip-path: inset(55% 0 20% 0); transform: translateX(14px); }
+  30% { clip-path: inset(0 0 85% 0); transform: translateX(-10px); }
+  45% { clip-path: inset(72% 0 5% 0); transform: translateX(22px); }
+  60% { clip-path: inset(30% 0 45% 0); transform: translateX(-16px); }
+  75% { clip-path: inset(85% 0 0 0); transform: translateX(8px); }
+  90% { clip-path: inset(0 0 0 0); transform: translateX(-4px); }
+  100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+@keyframes nf-slice-b {
+  0% { clip-path: inset(60% 0 15% 0); transform: translateX(16px); }
+  18% { clip-path: inset(5% 0 80% 0); transform: translateX(-20px); }
+  33% { clip-path: inset(40% 0 40% 0); transform: translateX(12px); }
+  48% { clip-path: inset(80% 0 0 0); transform: translateX(-14px); }
+  63% { clip-path: inset(15% 0 60% 0); transform: translateX(18px); }
+  78% { clip-path: inset(50% 0 30% 0); transform: translateX(-6px); }
+  92% { clip-path: inset(0 0 0 0); transform: translateX(3px); }
+  100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+/* Star burst when the 0 is tapped. */
+.nf-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nf-stars i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--v5);
+  box-shadow: 0 0 10px var(--v3);
+  animation: nf-star 0.8s var(--ease) both;
+}
+@keyframes nf-star {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .nf-ghost:hover {
+    background: #ffffff20;
+    border-color: #a78bfa88;
+  }
+}
+@include tokens.reduced-motion {
+  .nf *,
+  .nf *:before,
+  .nf *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nf-d:before,
+  .nf-d:after,
+  .nf-scan {
+    display: none;
+  }
+}

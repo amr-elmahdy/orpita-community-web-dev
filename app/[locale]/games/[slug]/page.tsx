@@ -1,3 +1,4 @@
+/** Game page route: one page per game and locale, built statically. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { games, getGame } from '@/content';

@@ -1,5 +1,6 @@
 "use client";
 
+import PauseChip from "../../shared/PauseChip";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
@@ -22,7 +23,7 @@ type Item = { kind: "video"; video: GalleryVideo } | { kind: "image"; image: Img
  * No text over the images. The video loads from youtube-nocookie.com only after the visitor presses play,
  * and auto-advance stops while it plays.
  */
-export default function GameGallery({ video, images, m }: { video?: GalleryVideo; images: Img[]; m: Messages }) {
+export default function GameGallery({ video, images, m, credit }: { video?: GalleryVideo; images: Img[]; m: Messages; credit?: string }) {
   const items: Item[] = [...(video ? [{ kind: "video" as const, video }] : []), ...images.map((image) => ({ kind: "image" as const, image }))];
   const n = items.length;
   const [cur, setCur] = useState(0);
@@ -162,6 +163,7 @@ export default function GameGallery({ video, images, m }: { video?: GalleryVideo
                 <path d="m9 5 7 7-7 7" />
               </svg>
             </button>
+            {!playing && <PauseChip paused={paused} onToggle={() => setPaused(!paused)} pauseLabel={m.games.pause} resumeLabel={m.games.resume} />}
           </>
         )}
       </div>
@@ -192,10 +194,13 @@ export default function GameGallery({ video, images, m }: { video?: GalleryVideo
               </button>
             ))}
           </div>
-          <button className="gp-pause" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-            {paused ? m.games.resume : m.games.pause}
-          </button>
         </>
+      )}
+      {(credit || (items[cur].kind === "image" && items[cur].image.caption)) && (
+        <p className="gp-credit">
+          {items[cur].kind === "image" && items[cur].image.caption && <span>{items[cur].image.caption} </span>}
+          {credit}
+        </p>
       )}
     </section>
   );

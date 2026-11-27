@@ -1,0 +1,252 @@
+@use "../../base/tokens" as *;
+// Hero refinements, wave volume, mascots and the stats row.
+/* v6: quiet, page-anchored light. No pointer tracking, particles or scan wave. */
+body {
+  position: relative;
+}
+.quiet-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(#ffffff05 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.quiet-bg i {
+  position: absolute;
+  width: 850px;
+  height: 850px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #4726af33, transparent 68%);
+}
+.quiet-bg i:nth-child(1) {
+  top: -300px;
+  left: -350px;
+}
+.quiet-bg i:nth-child(2) {
+  top: 1100px;
+  right: -400px;
+}
+.quiet-bg i:nth-child(3) {
+  top: 2700px;
+  left: -350px;
+}
+.quiet-bg i:nth-child(4) {
+  bottom: 0;
+  right: -400px;
+}
+.grad {
+  animation: none;
+  background: linear-gradient(100deg, #e8e2ff, #9e89ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.glass:after {
+  display: none;
+}
+.glass {
+  border-color: #ffffff18;
+  background: linear-gradient(145deg, #ffffff09, #ffffff03);
+  box-shadow: inset 0 1px #ffffff09;
+}
+.step,
+.step .bar i,
+.mqt,
+.pill b:before,
+.cta .mini {
+  animation: none;
+}
+.step .bar i {
+  transform: scaleX(1);
+  opacity: 0.35;
+}
+.mqt {
+  width: 100%;
+  justify-content: space-around;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.mqt span {
+  font: 500 12px Inter;
+  color: #8b84ad;
+  -webkit-text-stroke: 0;
+  padding: 0;
+  gap: 0;
+}
+.mqt span:after {
+  display: none;
+}
+.mqt span:nth-child(n + 6) {
+  display: none;
+}
+.sh {
+  position: relative;
+}
+.section-mascot {
+  position: absolute;
+  right: 0;
+  top: -8px;
+  width: 40px;
+  height: 34px;
+  opacity: 0.75;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 0 #130c37) drop-shadow(1px 1px 0 #60469d);
+}
+.section-mascot svg {
+  width: 100%;
+  height: 100%;
+}
+.cta:before {
+  opacity: 0.3;
+}
+.rv {
+  transform: translateY(14px);
+  filter: blur(5px);
+  transition-duration: 0.7s;
+}
+.sw i {
+  transform: translateY(8px);
+  filter: blur(4px);
+  transition-duration: 0.7s;
+}
+.hero-art {
+  position: relative;
+  order: -1;
+  height: 240px;
+  margin: 14px 0 10px;
+}
+.cover-main {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 78%;
+  height: 92%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  box-shadow: 0 20px 45px #0005;
+  transform: rotate(-3deg);
+}
+.cover-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-main > div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 18px;
+  background: linear-gradient(transparent, #0b0625 40%);
+}
+.cover-main h3 {
+  font-size: 24px;
+  margin: 12px 0 5px;
+}
+.cover-main p {
+  font-size: 11px;
+  color: #bdb5d8;
+}
+.cover-main .mono {
+  font-size: 8px;
+}
+.cover-small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  transform: rotate(5deg);
+  border: 1px solid #ffffff28;
+  box-shadow: 0 15px 35px #0008;
+}
+.cover-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-small span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, #0b0625);
+  font: 600 12px Sora;
+}
+@include desktop-up {
+  .hero-art {
+    order: 0;
+    height: 470px;
+  }
+  .cover-main {
+    width: 88%;
+    height: 87%;
+  }
+  .cover-main h3 {
+    font-size: 32px;
+  }
+  .cover-main .mono {
+    font-size: 10px;
+  }
+  .cover-main p {
+    font-size: 13px;
+  }
+  .hero {
+    min-height: 780px;
+  }
+  .hero .hg {
+    gap: 60px;
+  }
+  .section-mascot {
+    width: 50px;
+    right: -10px;
+    top: -12px;
+  }
+}
+@include below-desktop {
+  .hero {
+    padding-top: 78px;
+  }
+  .sh {
+    padding-right: 30px;
+  }
+  .section-mascot {
+    width: 28px;
+    right: 0;
+    top: 0;
+  }
+  .quiet-bg i {
+    width: 500px;
+    height: 500px;
+  }
+  .cover-main > div {
+    padding: 14px;
+  }
+  .hero-art {
+    height: 210px;
+  }
+  .hg {
+    gap: 22px;
+  }
+  h1 {
+    font-size: 44px;
+  }
+  .meta {
+    margin-top: 26px;
+  }
+  .mq {
+    padding: 16px 0;
+  }
+}
+@include reduced-motion {
+  .rv,
+  .sw i {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

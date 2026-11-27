@@ -124,7 +124,7 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   await sleep(7000);
   const idx = () => page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
   check('reduced motion: carousel stays on game 0 for 7s', (await idx()) === 0);
-  check('reduced motion: slideshow starts paused', await page.evaluate(() => document.querySelector('#pause').textContent === 'Resume slideshow'));
+  check('reduced motion: slideshow starts paused', await page.evaluate(() => document.querySelector('#games .pause-chip').getAttribute('aria-label') === 'Resume slideshow'));
   await page.focus('.gt');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
@@ -148,7 +148,7 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   await sleep(7500);
   const after = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
   check('focus pauses the carousel', before === after, `${before} -> ${after}`);
-  check('pause button reflects the paused state', await page.evaluate(() => document.querySelector('#pause').getAttribute('aria-pressed') === 'true'));
+  check('pause button reflects the paused state', await page.evaluate(() => document.querySelector('#games .pause-chip').getAttribute('aria-pressed') === 'true'));
   await page.close();
 }
 

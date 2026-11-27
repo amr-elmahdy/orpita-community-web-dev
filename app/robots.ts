@@ -1,3 +1,4 @@
+/** robots.txt */
 import type { MetadataRoute } from 'next';
 import { INDEXABLE, SITE } from '@/lib/site';
 

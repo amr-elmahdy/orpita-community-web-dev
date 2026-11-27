@@ -117,7 +117,7 @@ const en = {
     items: {
       'final-notice': {
         jam: 'Spooktober VN Jam 2026', brief: 'A quiet story, told one conversation at a time.',
-        lead: 'A quiet visual novel about people and kindness.', published: '2 Oct 2026', kind: 'Visual novel',
+        lead: 'A quiet visual novel about people and kindness.', published: 'Sep 2026', kind: 'Visual novel',
         emptyJamNote: 'A visual novel jam entry.',
       },
       catastrophe: {

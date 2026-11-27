@@ -1,0 +1,527 @@
+@use "../../base/tokens";
+/* ===== Game page ===== */
+.gp-hero {
+  position: relative;
+  isolation: isolate;
+  height: 400px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.gp-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  /* Fade the banner into the page background instead of painting a colour over it. */
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+.gp-hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #0a061499 0, transparent 22%);
+}
+.gp-id {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.gp-icon {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid #ffffff33;
+  box-shadow: 0 16px 40px -12px #000;
+}
+.gp-id-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gp-id h1 {
+  margin: 0;
+  font-size: clamp(28px, 8vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.gp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.gp-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gp-badges li {
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid #ffffff2b;
+  background: #ffffff12;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.gp-platforms {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.gp-platform svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.gp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.gp-actions .btn {
+  gap: 10px;
+}
+.gp-itch {
+  width: 18px;
+  height: 18px;
+}
+.gp-stats {
+  list-style: none;
+  display: flex;
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding: 0;
+  max-width: calc(1240px - 40px);
+  width: calc(100% - 40px);
+}
+.gp-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px;
+  text-align: center;
+  align-items: center;
+}
+.gp-stats li + li {
+  border-inline-start: 1px solid var(--line);
+}
+.gp-stats span {
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-stats b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  color: var(--ink);
+}
+.gp-star-line {
+  fill: none;
+  stroke: var(--v4);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.gp-star-fill {
+  fill: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-hero {
+      height: 520px;
+    }
+  .gp-id {
+      padding-bottom: 32px;
+      gap: 24px;
+    }
+  .gp-icon {
+      width: 128px;
+      height: 128px;
+      border-radius: 30px;
+    }
+  .gp-stats li {
+      padding: 20px 16px;
+    }
+  .gp-stats b {
+      font-size: 26px;
+    }
+}
+/* Round 5 */
+.gp-icon {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid #ffffff33;
+  box-shadow: 0 16px 40px -12px #000;
+}
+.gp-id-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gp-id h1 {
+  margin: 0;
+  font-size: clamp(28px, 8vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.gp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.gp-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gp-badges li {
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid #ffffff2b;
+  background: #ffffff12;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.gp-platforms {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.gp-platform svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.gp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.gp-actions .btn {
+  gap: 10px;
+}
+.gp-itch {
+  width: 18px;
+  height: 18px;
+}
+.gp-stats {
+  list-style: none;
+  display: flex;
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding: 0;
+  max-width: calc(1240px - 40px);
+  width: calc(100% - 40px);
+}
+.gp-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px;
+  text-align: center;
+  align-items: center;
+}
+.gp-stats li + li {
+  border-inline-start: 1px solid var(--line);
+}
+.gp-stats span {
+  font: 500 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-stats b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  color: var(--ink);
+}
+.gp-star-line {
+  fill: none;
+  stroke: var(--v4);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.gp-star-fill {
+  fill: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-hero {
+      height: 520px;
+    }
+  .gp-id {
+      padding-bottom: 32px;
+      gap: 24px;
+    }
+  .gp-icon {
+      width: 128px;
+      height: 128px;
+      border-radius: 30px;
+    }
+  .gp-stats li {
+      padding: 20px 16px;
+    }
+  .gp-stats b {
+      font-size: 26px;
+    }
+}
+.gp-play {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  margin: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid #ffffff55;
+  background: #0a0614b3;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.gp-play svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+/* Round 2 edits (Amr, Nov 26) */
+.gp-id h1 {
+  font-size: clamp(22px, 6.2vw, 52px);
+}
+.gp-badges li {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.gp-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+}
+.gp-id {
+  gap: 14px;
+}
+.gp-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+.gp-stats {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+.gp-stats:before,
+.gp-stats:after {
+  display: none;
+}
+.gp-star-line {
+  stroke: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-icon {
+      border-radius: 22px;
+    }
+  .gp-id h1 {
+      font-size: 52px;
+    }
+  .gp-badges li {
+      padding: 5px 11px;
+      font-size: 12.5px;
+    }
+  .gp-actions .btn {
+      flex: 0 0 auto;
+    }
+}
+/* Round 3: smoother star, compact rating rows, desktop motion (English preview only) */
+.gp-star-fill,
+.gp-star-line {
+  stroke-linejoin: round;
+}
+.gp-star-fill {
+  stroke: var(--v4);
+  stroke-width: 1.6;
+  fill: var(--v4);
+}
+.gp-star-line {
+  stroke-width: 0.9;
+  stroke-opacity: 0.55;
+}
+.gp-ext {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  overflow: visible;
+}
+.gp-ext-arrow {
+  transition: transform 0.28s var(--ease);
+}
+.btn:hover .gp-ext-arrow,
+.btn:focus-visible .gp-ext-arrow {
+  transform: translate(2px, -2px);
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .gp-id h1,
+    .gp-icon,
+    .gp-meta,
+    .gp-actions .btn {
+      animation: gp-rise 0.8s var(--ease) both;
+    }
+  .gp-icon {
+      animation-delay: 0.05s;
+    }
+  .gp-id h1 {
+      animation-delay: 0.12s;
+    }
+  .gp-meta {
+      animation-delay: 0.2s;
+    }
+  .gp-actions .btn:nth-child(1) {
+      animation-delay: 0.28s;
+    }
+  .gp-actions .btn:nth-child(2) {
+      animation-delay: 0.34s;
+    }
+  .gp-banner {
+      animation: gp-drift 14s ease-out both;
+    }
+  .gp-icon {
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+  .gp-icon:hover {
+      transform: translateY(-4px) rotate(-2deg) scale(1.04);
+      box-shadow: 0 24px 50px -14px #a78bfa88;
+    }
+  .gp-badges li {
+      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
+    }
+  .gp-badges li:hover {
+      transform: translateY(-2px);
+      background: #a78bfa26;
+      border-color: #a78bfa88;
+    }
+  .gp-platform svg {
+      transition: transform 0.25s var(--ease), opacity 0.25s;
+    }
+  .gp-platform:hover svg {
+      transform: scale(1.18);
+    }
+  .gp-actions .btn {
+      transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
+    }
+  .gp-actions .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px -18px #a78bfaaa !important;
+    }
+  .gp-stats li {
+      transition: background 0.3s, transform 0.3s var(--ease);
+      border-radius: 14px;
+    }
+  .gp-stats li:hover {
+      background: #a78bfa12;
+      transform: translateY(-2px);
+    }
+}
+.gp-star-line {
+  stroke-opacity: 0.3;
+}
+/* Round 5 */
+.gp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gp-title-row .gp-platforms {
+  flex: none;
+}
+.gp-id-text {
+  gap: 8px;
+}
+.gp-badges {
+  flex-wrap: nowrap;
+}
+.gp-badges li {
+  padding: 3px 8px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.gp-icon {
+  width: 96px;
+  height: 96px;
+}
+@include tokens.tablet-up {
+  .gp-icon {
+      width: 144px;
+      height: 144px;
+    }
+  .gp-badges li {
+      padding: 5px 11px;
+      font-size: 12.5px;
+    }
+}
+/* The jam cell: the jam's logo on a plain, neutral tile (no colored backdrop behind it) */
+.gp-stat-jam img {
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+@include tokens.tablet-up {
+  .gp-stat-jam img {
+      height: 64px;
+    }
+}
+.gp-stats b {
+  white-space: nowrap;
+}
+.gp-stats:has(.gp-stat-jam) li {
+  padding-inline: 6px;
+}
+.gp-stats:has(.gp-stat-jam) b {
+  font-size: 20px;
+}
+@include tokens.tablet-up {
+  .gp-stats:has(.gp-stat-jam) b {
+      font-size: 26px;
+    }
+}

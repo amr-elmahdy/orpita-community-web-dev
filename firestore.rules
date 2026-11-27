@@ -1,0 +1,142 @@
+rules_version = '2';
+
+// General player ratings.
+//   games/{slug}                  aggregate: c (count) and per-category sums t_* (readable by everyone)
+//   games/{slug}/votes/{uid}      one rating per visitor (anonymous auth uid is the document id)
+// A visitor submits one batched write: create their rating AND bump the aggregate.
+// The aggregate may only change when that rating is created in the same write, by exactly its values.
+// Votes can never be edited or deleted from the client.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function validSlug(slug) {
+      return slug.matches('^[a-z0-9-]{1,60}$');
+    }
+    function score(v) {
+      return v is int && v >= 1 && v <= 5;
+    }
+    function validRating(r) {
+      return r.keys().hasOnly(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
+        && r.keys().hasAll(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
+        && score(r.fun) && score(r.gameplay) && score(r.creativity) && score(r.audio) && score(r.visuals)
+        && r.createdAt == request.time;
+    }
+    function votePath(slug) {
+      return /databases/$(database)/documents/games/$(slug)/votes/$(request.auth.uid);
+    }
+    function prev(field) {
+      return resource == null || !(field in resource.data) ? 0 : resource.data[field];
+    }
+
+    function cvotePath(slug, cid) {
+      return /databases/$(database)/documents/games/$(slug)/comments/$(cid)/votes/$(request.auth.uid);
+    }
+    function cpath(slug, cid) {
+      return /databases/$(database)/documents/games/$(slug)/comments/$(cid);
+    }
+    // The visitor's like/dislike on a comment before and after this write: 0 none, 1 like, -1 dislike.
+    function vBefore(slug, cid) {
+      return exists(cvotePath(slug, cid)) ? get(cvotePath(slug, cid)).data.v : 0;
+    }
+    function vAfter(slug, cid) {
+      return existsAfter(cvotePath(slug, cid)) ? getAfter(cvotePath(slug, cid)).data.v : 0;
+    }
+    // The comment counters must move by exactly what the visitor's vote changed (undo, switch or first vote).
+    function countersMatch(slug, cid) {
+      return vBefore(slug, cid) != vAfter(slug, cid)
+        && getAfter(cpath(slug, cid)).data.likes
+             == get(cpath(slug, cid)).data.likes + (vAfter(slug, cid) == 1 ? 1 : 0) - (vBefore(slug, cid) == 1 ? 1 : 0)
+        && getAfter(cpath(slug, cid)).data.dislikes
+             == get(cpath(slug, cid)).data.dislikes + (vAfter(slug, cid) == -1 ? 1 : 0) - (vBefore(slug, cid) == -1 ? 1 : 0);
+    }
+    function validComment(c, slug) {
+      let v = get(votePath(slug)).data;
+      return c.keys().hasOnly(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
+        && c.keys().hasAll(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
+        && c.uid == request.auth.uid
+        && c.name is string && c.name.size() >= 1 && c.name.size() <= 40 && c.name.matches('(?s).*\\S.*')
+        && c.text is string && c.text.size() >= 1 && c.text.size() <= 400 && c.text.matches('(?s).*\\S.*')
+        && c.avatar is int && c.avatar >= 0 && c.avatar <= 7
+        && c.source == 'web'
+        && c.total == v.fun + v.gameplay + v.creativity + v.audio + v.visuals
+        && c.likes == 0 && c.dislikes == 0
+        && c.r is number && c.r >= 0 && c.r < 1
+        && c.createdAt == request.time;
+    }
+
+    match /games/{slug} {
+      allow read: if validSlug(slug);
+
+      // Aggregate: only together with the visitor's own new vote, by exactly its values.
+      // Fields from the first version (n, n_story, s_*) may still exist on old documents; they are ignored.
+      allow create, update: if validSlug(slug)
+        && request.auth != null
+        && !exists(votePath(slug))
+        && existsAfter(votePath(slug))
+        && request.resource.data.keys().hasOnly(['c', 't_fun', 't_gameplay', 't_creativity', 't_audio', 't_visuals',
+                                                  'n', 'n_story', 's_fun', 's_story', 's_creativity', 's_audio', 's_art'])
+        && request.resource.data.c == prev('c') + 1
+        && request.resource.data.t_fun == prev('t_fun') + getAfter(votePath(slug)).data.fun
+        && request.resource.data.t_gameplay == prev('t_gameplay') + getAfter(votePath(slug)).data.gameplay
+        && request.resource.data.t_creativity == prev('t_creativity') + getAfter(votePath(slug)).data.creativity
+        && request.resource.data.t_audio == prev('t_audio') + getAfter(votePath(slug)).data.audio
+        && request.resource.data.t_visuals == prev('t_visuals') + getAfter(votePath(slug)).data.visuals;
+
+      allow delete: if false;
+
+      match /votes/{uid} {
+        // A visitor may read only their own vote (to show "you rated this").
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow list: if false;
+        allow create: if validSlug(slug)
+          && request.auth != null
+          && request.auth.uid == uid
+          && validRating(request.resource.data);
+        allow update, delete: if false;
+      }
+
+      // Comments. Visitors who rated may post one (id = their uid, source web, no likes yet).
+      // Imported comments (source itch_*) are written only with admin credentials, never by clients.
+      // Comments can't be edited or deleted by clients; to take one down, delete it in the console.
+      match /comments/{cid} {
+        allow read: if validSlug(slug);
+        allow create: if validSlug(slug)
+          && request.auth != null
+          && request.auth.uid == cid
+          && exists(votePath(slug))
+          && validComment(request.resource.data, slug);
+        // The only allowed change: likes and dislikes move by exactly what the visitor's own vote document
+        // changed in the same write (first vote, undo, or switch between like and dislike).
+        allow update: if validSlug(slug)
+          && request.auth != null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes'])
+          && countersMatch(slug, cid);
+        allow delete: if false;
+
+        match /votes/{uid} {
+          allow get: if request.auth != null && request.auth.uid == uid;
+          allow list: if false;
+          // Every write to the vote must come with the matching counter change on the comment.
+          allow create: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
+            && request.resource.data.v in [1, -1]
+            && request.resource.data.createdAt == request.time
+            && countersMatch(slug, cid);
+          allow update: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
+            && request.resource.data.v in [1, -1]
+            && request.resource.data.createdAt == resource.data.createdAt
+            && countersMatch(slug, cid);
+          allow delete: if validSlug(slug)
+            && request.auth != null
+            && request.auth.uid == uid
+            && countersMatch(slug, cid);
+        }
+      }
+    }
+  }
+}

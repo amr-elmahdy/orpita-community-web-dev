@@ -1,0 +1,412 @@
+@use "../../base/tokens" as *;
+/* v27: shared purple accents, orbital phase diagrams and committee roles. */
+.work-heading h2 {
+  color: #b59bdf;
+}
+.work-panel h3 {
+  color: #c0a6e9;
+}
+.work-tab[aria-expanded="true"] {
+  color: #c4a6eb;
+}
+.work-tab[aria-expanded="true"] .num {
+  background: linear-gradient(145deg, #b28be43d, #72509c21);
+  color: #d6baff;
+  border-color: #c09ce778;
+}
+.work-panel .phase-label {
+  color: #ad91ce;
+}
+.workflow {
+  margin-top: 55px;
+}
+.season-cycle {
+  padding-bottom: 45px;
+}
+.work-mini-mascot {
+  position: absolute;
+  width: 115px;
+  height: 77px;
+  top: -57px;
+  right: 35px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+  animation: work-mascot-float 6s ease-in-out infinite;
+}
+.work-mini-mascot canvas {
+  width: 115px !important;
+  height: 115px !important;
+  display: block;
+}
+.work-panel {
+  overflow: visible;
+}
+.work-panel p {
+  position: relative;
+  z-index: 1;
+}
+@keyframes work-mascot-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.phase-diagram {
+  height: 137px;
+  position: relative;
+  margin-top: 25px;
+  color: #b399d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.phase-diagram:before,
+.phase-diagram:after {
+  content: "";
+  position: absolute;
+  width: 83%;
+  height: 78px;
+  border: 1px solid #b99add30;
+  border-radius: 50%;
+  transform: rotate(-9deg);
+  z-index: -1;
+}
+.phase-diagram:after {
+  width: 64%;
+  height: 100px;
+  transform: rotate(13deg);
+  border-color: #a985cc1b;
+}
+.diagram-core {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  color: #ccb2ed;
+  background: linear-gradient(140deg, #8c62b824, #79539b09);
+  border: 1px solid #c7a4e74d;
+  transform: rotate(-10deg);
+  box-shadow: 0 12px 32px -22px #a778e9;
+  position: relative;
+}
+.diagram-core svg {
+  width: 36px;
+  height: 36px;
+  transform: rotate(10deg);
+}
+.diagram-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #af96c9;
+  background: #151025d9;
+  border: 1px solid #bba0d32c;
+  border-radius: 50%;
+}
+.diagram-node svg {
+  width: 21px;
+  height: 21px;
+}
+.diagram-node.n1 {
+  left: 13%;
+  top: 21%;
+}
+.diagram-node.n2 {
+  left: 29%;
+  bottom: 7%;
+}
+.diagram-node.n3 {
+  right: 15%;
+  bottom: 16%;
+}
+.diagram-node.n4 {
+  right: 28%;
+  top: 3%;
+}
+.diagram-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b99cd7;
+  box-shadow: 0 0 12px #9d77c340;
+  left: 13%;
+  top: 66%;
+}
+.diagram-dot.d2 {
+  left: auto;
+  right: 14%;
+  top: 27%;
+}
+.jam-diagram {
+  height: 148px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.jam-diagram .phase-diagram {
+  width: 44%;
+  height: 125px;
+  margin: 0;
+}
+.jam-diagram .jam-art {
+  position: static !important;
+  width: 56% !important;
+  gap: 15px;
+  height: 120px;
+  margin: 0 !important;
+}
+.jam-diagram .jam-art img {
+  width: 44%;
+  height: 100px;
+}
+.phase-art {
+  filter: drop-shadow(0 0 12px #8c60b712);
+}
+.join-roles {
+  position: relative;
+  padding: 38px 0 60px;
+}
+.join-roles .roles-heading {
+  text-align: center;
+  margin: 0 auto 33px;
+  max-width: 500px;
+}
+.roles-heading h3 {
+  font-size: clamp(28px, 3vw, 39px);
+  line-height: 1.2;
+  color: #c4abeb;
+  letter-spacing: -0.04em;
+}
+.roles-heading p {
+  font-size: 13px;
+  color: #a99bbd;
+  line-height: 1.8;
+  max-width: 380px;
+  margin: 13px auto 0;
+}
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 17px;
+  max-width: 1160px;
+  margin: auto;
+}
+.role {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.role-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c2a1e333;
+  background: linear-gradient(140deg, #b28bd41b, #9474bd08);
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 12px 30px -23px #a580d670;
+  backdrop-filter: blur(22px);
+  color: #bfa0df;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.role-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.role:hover .role-icon {
+  transform: translateY(-4px);
+  border-color: #d1b3ef66;
+  box-shadow:
+    inset 0 1px #ffffff22,
+    0 13px 35px -20px #a580d690;
+}
+.role-label {
+  font:
+    500 11px/1.5 Sora,
+    sans-serif;
+  color: #c5b9d3;
+  max-width: 110px;
+}
+.role-new {
+  font:
+    500 8px/1.3 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #b393d5;
+  border: 1px solid #c29cdd36;
+  background: #a276c912;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-top: -7px;
+}
+@include tablet-up {
+  .work-panel .phase-diagram,
+  .work-panel .jam-diagram {
+    position: absolute;
+    bottom: 25px;
+    left: 44px;
+    width: calc(100% - 88px);
+    margin: 0;
+  }
+  .work-panel .jam-diagram .phase-diagram {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 44%;
+  }
+  .work-panel .jam-diagram .jam-art {
+    left: auto;
+    bottom: auto;
+  }
+  .work-panel .phase-art {
+    bottom: 23px;
+  }
+}
+@media (max-width: 1099px) {
+  .roles-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 26px 17px;
+    max-width: 720px;
+  }
+  .role-icon {
+    width: 68px;
+    height: 68px;
+  }
+}
+@include below-tablet {
+  .workflow {
+    margin-top: 28px;
+  }
+  .work-mini-mascot {
+    width: 76px;
+    height: 53px;
+    right: 15px;
+    top: -52px;
+  }
+  .work-mini-mascot canvas {
+    width: 76px !important;
+    height: 76px !important;
+  }
+  .work-panel {
+    overflow: visible;
+  }
+  .work-phase {
+    overflow: visible;
+  }
+  .work-tab {
+    border-radius: 15px;
+  }
+  .work-phase.is-active .work-tab {
+    border-radius: 15px 15px 0 0;
+  }
+  .work-panel {
+    border-radius: 0 0 15px 15px;
+  }
+  .work-panel h3 {
+    padding-right: 0;
+  }
+  .phase-diagram {
+    height: 105px;
+  }
+  .diagram-core {
+    width: 52px;
+    height: 52px;
+  }
+  .diagram-core svg {
+    width: 28px;
+    height: 28px;
+  }
+  .diagram-node {
+    width: 28px;
+    height: 28px;
+  }
+  .diagram-node svg {
+    width: 16px;
+    height: 16px;
+  }
+  .phase-diagram:before {
+    height: 58px;
+  }
+  .phase-diagram:after {
+    height: 78px;
+  }
+  .jam-diagram {
+    height: 130px;
+    gap: 15px;
+  }
+  .jam-diagram .phase-diagram {
+    width: 37%;
+    height: 100px;
+  }
+  .jam-diagram .diagram-node {
+    display: none;
+  }
+  .jam-diagram .jam-art {
+    width: 63% !important;
+    gap: 12px;
+    height: 105px;
+  }
+  .jam-diagram .jam-art img {
+    height: 85px;
+  }
+  .join-roles {
+    padding: 15px 0 42px;
+  }
+  .roles-heading h3 {
+    font-size: 29px;
+  }
+  .roles-heading p {
+    font-size: 12px;
+    max-width: 285px;
+  }
+  .join-roles .roles-heading {
+    margin-bottom: 28px;
+  }
+  .roles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px 13px;
+  }
+  .role-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+  .role-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .role-label {
+    font-size: 10px;
+  }
+  .role {
+    gap: 10px;
+  }
+  .role-new {
+    font-size: 7px;
+    margin-top: -4px;
+  }
+  .season-cycle {
+    padding-bottom: 38px;
+  }
+}
+@include reduced-motion {
+  .work-mini-mascot {
+    animation: none;
+  }
+  .role-icon {
+    transition: none;
+  }
+}
