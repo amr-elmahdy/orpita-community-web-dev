@@ -16,7 +16,7 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
  * Pages already built in this app. Links to these stay inside the new site;
  * every other game, news and about page still opens on the old site.
  */
-const BUILT_PAGES = new Set(['games/', 'news/', 'games/the-last-lantern/', 'games/one-more-day/', 'games/catastrophe/', 'games/rewind/', 'games/final-notice/', 'news/fcai-gd-club-jam-3/', 'news/gmtk-game-jam-2026/', 'news/brackeys-game-jam-2026-2/', 'news/orpita-mini-game-jam-2026/', 'news/orpita-joined-gmtk2025/']);
+const BUILT_PAGES = new Set(['games/', 'news/', 'games/the-last-lantern/', 'games/one-more-day/', 'games/catastrophe/', 'games/rewind/', 'games/final-notice/', 'news/fcai-gd-club-jam-3/', 'news/gmtk-game-jam-2026/', 'news/brackeys-game-jam-2026-2/', 'news/orpita-mini-game-jam-2026/', 'news/orpita-joined-gmtk2025/', 'ai/']);
 
 /** Link to a site page in one language: the new page when it exists, otherwise the old site. */
 export const pageUrl = (locale: Locale, path: string): string =>
