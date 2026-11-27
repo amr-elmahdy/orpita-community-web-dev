@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";
-import Arrow from "./Arrow";
+import Arrow from "../shared/Arrow";
 import RolesGrid from "./RolesGrid";
 import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";

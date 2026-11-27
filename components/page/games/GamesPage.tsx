@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../Footer";
-import Arrow from "../../Arrow";
+import Footer from "../../shared/Footer";
+import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon } from "../Icons";
 import SubNav from "../SubNav";
 import GamesFeatured from "./GamesFeatured";

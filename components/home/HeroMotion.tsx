@@ -6,7 +6,7 @@ import {
   createWordAnimator,
   type HeroWords,
   type WordAnimator,
-} from "@/lib/heroWord";
+} from "@/lib/hero-word";
 import { dispatchHeroMotion } from "@/lib/motion";
 
 /**

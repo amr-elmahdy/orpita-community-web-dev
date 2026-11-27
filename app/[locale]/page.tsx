@@ -1,13 +1,13 @@
 import { notFound } from 'next/navigation';
-import Footer from '@/components/Footer';
-import Games from '@/components/Games';
-import Hero from '@/components/Hero';
-import HowWeWork from '@/components/HowWeWork';
-import Join from '@/components/Join';
-import Nav from '@/components/Nav';
-import ScrollProgress from '@/components/ScrollProgress';
-import Story from '@/components/Story';
-import Ticker from '@/components/Ticker';
+import Footer from '@/components/shared/Footer';
+import Games from '@/components/home/Games';
+import Hero from '@/components/home/Hero';
+import HowWeWork from '@/components/home/HowWeWork';
+import Join from '@/components/home/Join';
+import Nav from '@/components/shared/Nav';
+import ScrollProgress from '@/components/shared/ScrollProgress';
+import Story from '@/components/home/Story';
+import Ticker from '@/components/home/Ticker';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 

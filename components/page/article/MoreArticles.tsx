@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { articleCards } from "@/content/article-cards";
 import { pageUrl } from "@/lib/site";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 
 /** The other articles, in the same card style as the game page News section. The card is not a link; the button is. */
 export default function MoreArticles({ current, locale, m }: { current: string; locale: Locale; m: Messages }) {

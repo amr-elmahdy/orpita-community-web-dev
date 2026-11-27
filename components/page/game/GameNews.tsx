@@ -2,7 +2,7 @@ import type { GameNewsItem } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 
 /** Articles about this game, in the same card style as the home page news. */
 export default function GameNews({ items, locale, m }: { items: GameNewsItem[]; locale: Locale; m: Messages }) {

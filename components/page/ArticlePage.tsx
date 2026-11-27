@@ -1,14 +1,14 @@
 import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../Arrow";
-import Footer from "../Footer";
+import Arrow from "../shared/Arrow";
+import Footer from "../shared/Footer";
 import ArticleBlocks, { readingMinutes } from "./article/ArticleBlocks";
 import ArticleComments from "./article/ArticleComments";
 import MoreArticles from "./article/MoreArticles";
 import ArticleMotion from "./article/ArticleMotion";
 import ArticleRail from "./article/ArticleRail";
-import ScrollProgress from "../ScrollProgress";
+import ScrollProgress from "../shared/ScrollProgress";
 import SubNav from "./SubNav";
 
 export default function ArticlePage({ article, locale, m }: { article: ArticleEntry; locale: Locale; m: Messages }) {

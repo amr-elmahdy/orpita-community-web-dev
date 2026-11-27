@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 import GamesSelect, { FilterIcon, GridIcon, SortIcon } from "./GamesSelect";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";

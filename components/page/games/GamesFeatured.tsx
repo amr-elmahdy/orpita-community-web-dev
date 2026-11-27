@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Arrow from "../../Arrow";
+import Arrow from "../../shared/Arrow";
 import Wreath from "../game/Wreath";
 import { PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";

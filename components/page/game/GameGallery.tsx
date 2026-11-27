@@ -1,6 +1,6 @@
 "use client";
 
-import PauseChip from "../../PauseChip";
+import PauseChip from "../../shared/PauseChip";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";

@@ -18,10 +18,11 @@ npm run test:visual # pixel compare with the v43 static page (set V43_DIR to its
 
 ```
 app/           layout (metadata, JSON-LD, noindex) and the home page
-components/    one file per section; Games, Timeline, WorkCycle, Hero* are client components
+components/    home/ (one file per home section; Games, Timeline, WorkCycle, Hero* are client components),
+               page/ (game, article and Games overview pages), shared/ (nav, footer, arrows, scroll progress)
 data/          games, timeline, ticker, phases, roles (rendered into the HTML at build time)
 lib/           wave and mascot Three.js scenes (with cleanup), hero word animation, timeline popovers
-styles/        SCSS partials, ordered as the original cascade
+styles/        SCSS partials, ordered as the original cascade; styles/pages/ holds the inner-page sections
 public/        fonts, images, game-metrics.json, og image, robots.txt
 tests/         browser tests and the v43 pixel comparison
 ```

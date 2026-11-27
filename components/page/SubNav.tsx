@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../Arrow";
+import Arrow from "../shared/Arrow";
 
 /** Top bar for inner pages: logo, link home, and a switch to the same page in the other language. */
 export default function SubNav({ locale, m, path }: { locale: Locale; m: Messages; path: string }) {

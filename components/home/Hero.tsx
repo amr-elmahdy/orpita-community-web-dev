@@ -1,5 +1,5 @@
 import type { Messages } from "@/i18n";
-import Arrow from "./Arrow";
+import Arrow from "../shared/Arrow";
 import HeroMotion from "./HeroMotion";
 import HeroMascots from "./HeroMascots";
 import HeroWave from "./HeroWave";

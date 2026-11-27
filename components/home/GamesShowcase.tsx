@@ -11,8 +11,8 @@ import type { Game } from "@/data/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { prefersReducedMotion } from "@/lib/motion";
-import PauseChip from "./PauseChip";
-import Arrow from "./Arrow";
+import PauseChip from "../shared/PauseChip";
+import Arrow from "../shared/Arrow";
 import GameDetails from "./GameDetails";
 
 const GAME_DURATION = 6500;

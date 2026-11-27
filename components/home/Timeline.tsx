@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Milestone } from "@/data/story";
 import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
-import Arrow from "./Arrow";
+import Arrow from "../shared/Arrow";
 import ArchiveArt from "./ArchiveArt";
 
 /** Horizontal milestone rail. Cards are in the server HTML and become floating previews on the client. */
