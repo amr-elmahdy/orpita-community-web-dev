@@ -16,6 +16,7 @@ styles/
     shell.scss        shared page shell (.cp-*) and rules that belong to no single component
     game/             game page: hero, gallery, info dialog, ratings, comments, credits, news
     article/          news article page: hero, facts, people, navigation (rail, steps), content, CTA
+    notfound/         404 page ("Lost signal": glitch bursts, pointer split, star burst)
     games/            Games overview page: featured slider, grid and controls, overview and hero
 ```
 
