@@ -1,0 +1,228 @@
+@use "../../base/tokens" as *;
+/* ===== About page: who we are, the shared How we work section, team cards ===== */
+.ab-lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.6;
+  color: #d9ccffcc;
+}
+.ab-sec {
+  padding: 6px 0 30px;
+}
+.ab-pair {
+  display: grid;
+  gap: 14px;
+}
+.ab-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 20px 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #ffffff0a, #ffffff03);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+  backdrop-filter: blur(10px);
+}
+.ab-panel:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7c5cff88, transparent);
+}
+.ab-panel h2.section-title {
+  margin-bottom: 14px !important;
+}
+.ab-panel p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.ab-panel p + p {
+  margin-top: 12px;
+}
+.ab-panel p b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ab-stats {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 16px 4px;
+  display: flex;
+  border-radius: 20px;
+  background: #ffffff05;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.ab-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  text-align: center;
+}
+.ab-stats li + li {
+  border-inline-start: 1px solid #ffffff1f;
+}
+.ab-stats b {
+  font-family: $font-display;
+  font-size: clamp(19px, 5vw, 26px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.ab-stats span {
+  font: 500 9.5px/1.2 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  min-height: 2.2em;
+}
+.ab-team-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 20px;
+}
+.ab-team-head h2.section-title + p {
+  margin-top: 16px !important;
+}
+.ab-team-head p {
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--mute);
+}
+.ab-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ab-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 9px 9px 14px;
+  border-radius: 20px;
+  background: linear-gradient(170deg, #ffffff0d, #ffffff03);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+.ab-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: radial-gradient(120% 95% at 50% 0%, #2a1a8c73, #0a0620 72%);
+  box-shadow: inset 0 0 0 1px #7c5cff33;
+}
+.ab-photo:before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed #7c5cff4d;
+  border-radius: 9px;
+  pointer-events: none;
+}
+.ab-initials {
+  font-family: $font-display;
+  font-size: clamp(19px, 5.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #cbbdff;
+}
+.ab-photo-note {
+  font: 500 8.5px/1 $font-mono;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f89b8;
+}
+.ab-photo-filled {
+  display: block;
+}
+.ab-photo-filled:before {
+  display: none;
+}
+.ab-photo-filled img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-meta h3 {
+  font-size: 14.5px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.ab-meta p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.ab-rank {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font: 500 9px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9d0ff;
+  background: #7c5cff1f;
+  box-shadow: inset 0 0 0 1px #7c5cff40;
+}
+@include tablet-up {
+  .ab-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ab-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ab-panel {
+    padding: 26px 24px 28px;
+  }
+}
+@include desktop-up {
+  .ab-sec {
+    padding: 10px 0 40px;
+  }
+  .ab-grid {
+    gap: 18px;
+  }
+  .ab-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px #7c5cff5c,
+      0 20px 44px -26px #000;
+  }
+}
+@include reduced-motion {
+  .ab-card {
+    transition: none;
+  }
+  .ab-card:hover {
+    transform: none;
+  }
+}
