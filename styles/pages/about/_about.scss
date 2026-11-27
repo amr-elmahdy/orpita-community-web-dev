@@ -18,7 +18,28 @@
 }
 .ab-media {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  justify-items: end;
+}
+.ab-stage {
+  width: 100%;
+  justify-self: stretch;
+  aspect-ratio: 4 / 3;
+}
+.ab-media-pause {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  color: var(--mute);
+  font: 500 9.5px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ab-media-pause:hover {
+  color: #fff;
 }
 /* The site's own media frame (.gstage), with a static image instead of the slider. */
 .ab-media .gstage {
@@ -147,6 +168,63 @@
   line-height: 1.35;
   color: var(--mute);
 }
+/* LinkedIn button: one icon, labelled for screen readers, hidden until the URL exists. */
+.ab-li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 10px 12px 0;
+  border-radius: 9px;
+  color: #cbbdff;
+  background: #7c5cff1f;
+  box-shadow: inset 0 0 0 1px #7c5cff3d;
+  transition: color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.ab-li svg {
+  width: 15px;
+  height: 15px;
+}
+.ab-li:hover,
+.ab-li:focus-visible {
+  color: #fff;
+  background: #7c5cff38;
+}
+.ab-team-action {
+  margin-top: 26px;
+}
+
+/* When can I join */
+.ab-when-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ab-when-card {
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #ffffff0a, #ffffff03);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+.ab-when-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  color: #fff;
+}
+.ab-when-card h3 span {
+  color: var(--mute);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.ab-when-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--mute);
+}
 
 @include tablet-up {
   .ab-split {
@@ -155,6 +233,10 @@
     align-items: center;
   }
   .ab-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ab-when-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }

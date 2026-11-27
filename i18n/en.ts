@@ -88,7 +88,7 @@ const en = {
       'Media & Marketing', 'PR (Public Relations)', 'PM (Project Management)',
     ],
     newTag: 'New',
-    seeAll: 'See all roles',
+    seeAll: 'Join Orpita',
   },
   games: {
     title: 'Our games',

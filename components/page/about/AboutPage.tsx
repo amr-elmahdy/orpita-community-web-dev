@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { team, type TeamMember } from "@/data/team";
+import { SITE } from "@/lib/site";
+import AboutMedia from "./AboutMedia";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
@@ -14,10 +16,10 @@ const STATS = [
   { value: "35+", label: "Learning sessions" },
 ];
 
-/** One team card: portrait, name, role. Links to LinkedIn only when the profile is known. */
+/** One team card: portrait, name, role, and a LinkedIn button when the profile is known. */
 function TeamCard({ member }: { member: TeamMember }) {
-  const body = (
-    <>
+  return (
+    <div className="ab-card">
       <img
         className="ab-portrait"
         src={member.photo}
@@ -28,19 +30,20 @@ function TeamCard({ member }: { member: TeamMember }) {
       />
       <h3 className="ab-name">{member.name}</h3>
       <p className="ab-role">{member.role}</p>
-    </>
-  );
-  if (!member.linkedin) return <div className="ab-card">{body}</div>;
-  return (
-    <a
-      className="ab-card"
-      href={member.linkedin}
-      target="_blank"
-      rel="noopener"
-      aria-label={`${member.name} on LinkedIn`}
-    >
-      {body}
-    </a>
+      {member.linkedin && (
+        <a
+          className="ab-li"
+          href={member.linkedin}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${member.name} on LinkedIn`}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.75 2.63 4.75 6.05V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
+          </svg>
+        </a>
+      )}
+    </div>
   );
 }
 
@@ -82,18 +85,6 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
         <section className="ab-sec ab-who" aria-labelledby="ab-who-title">
           <div className="wrap">
             <div className="ab-split">
-              <div className="ab-media">
-                <div className="gstage ab-shot-logo">
-                  <img src="/images/orpita.webp" alt="Orpita Community logo" />
-                </div>
-                <div className="gstage ab-shot-fill">
-                  <img
-                    src="/images/games/the-last-lantern/the-last-lantern-banner.webp"
-                    alt="The Last Lantern, one of the games the community made"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
               <div className="ab-copy">
                 <h2 className="section-title" id="ab-who-title">
                   Who we are
@@ -109,6 +100,7 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                   below are the ones leading that work.
                 </p>
               </div>
+              <AboutMedia />
             </div>
           </div>
         </section>
@@ -132,6 +124,45 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
                   <TeamCard member={member} />
                 </li>
               ))}
+            </ul>
+            <div className="section-action ab-team-action">
+              <a className="btn section-primary" href={`${SITE.origin}/${locale}/about/`}>
+                See all Orpita members <Arrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="ab-sec ab-when" id="when" aria-labelledby="ab-when-title">
+          <div className="wrap">
+            <div className="ab-team-head">
+              <h2 className="section-title" id="ab-when-title">
+                When can I join Orpita?
+              </h2>
+              <p>Three ways in, depending on what you are looking for right now.</p>
+            </div>
+            <ul className="ab-when-grid">
+              <li className="ab-when-card">
+                <h3>
+                  At the start of the next season <span>(Season 3)</span>
+                </h3>
+                <p>
+                  Applications open when a new season begins. Season 3 is the next one, and this
+                  page will say when it opens.
+                </p>
+              </li>
+              <li className="ab-when-card">
+                <h3>Looking for a team to join you in a jam?</h3>
+                <p>
+                  Orpita enters game jams as a team. When a jam is coming, our people plan their
+                  entries together, so you can find a team that is entering or planning one and
+                  join them.
+                </p>
+              </li>
+              <li className="ab-when-card">
+                <h3>Join an event: Orpita Online Game Jam</h3>
+                <p>An online game jam organized by Orpita. Anyone can enter and take part.</p>
+              </li>
             </ul>
           </div>
         </section>
