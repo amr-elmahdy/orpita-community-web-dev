@@ -1,0 +1,236 @@
+@use "../../base/tokens" as *;
+/* ===== About page: who we are, the shared How we work section, team cards ===== */
+.ab-lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.6;
+  color: #d9ccffcc;
+}
+.ab-sec {
+  padding: 20px 0 28px;
+}
+
+/* Who we are: media on one side, plain text on the other. No card, no box. */
+.ab-split {
+  display: grid;
+  gap: 22px;
+}
+.ab-media {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+.ab-stage {
+  width: 100%;
+  justify-self: stretch;
+  aspect-ratio: 4 / 3;
+}
+.ab-media-pause {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  color: var(--mute);
+  font: 500 9.5px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ab-media-pause:hover {
+  color: #fff;
+}
+/* The site's own media frame (.gstage), with a static image instead of the slider. */
+.ab-media .gstage {
+  width: 100%;
+}
+.ab-media .gstage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ab-shot-logo {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(90% 90% at 50% 40%, #2a1a8c66, #0a0620 75%);
+}
+.ab-shot-logo img {
+  object-fit: contain;
+  padding: 13%;
+}
+.ab-shot-fill {
+  aspect-ratio: 16 / 9;
+}
+.ab-shot-fill img {
+  object-fit: cover;
+}
+.ab-copy p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.ab-copy p + p {
+  margin-top: 12px;
+}
+.ab-copy h2.section-title {
+  margin-bottom: 16px !important;
+}
+
+/* Header numbers, same treatment as the Games and News headers. */
+.ab-stats {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  width: 100%;
+  max-width: 620px;
+}
+.ab-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  text-align: center;
+}
+.ab-stats li + li {
+  border-inline-start: 1px solid #ffffffd9;
+}
+.ab-stats b {
+  font-family: $font-display;
+  font-size: clamp(19px, 5vw, 26px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.ab-stats span {
+  font: 500 9.5px/1.2 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  min-height: 2.2em;
+}
+
+/* The team */
+.ab-team-head {
+  margin-bottom: 20px;
+}
+.ab-team-head p {
+  max-width: 560px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--mute);
+}
+.ab-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ab-card {
+  display: block;
+  height: 100%;
+  padding-bottom: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0725;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  text-decoration: none;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+.ab-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 766;
+  object-fit: cover;
+}
+.ab-name {
+  margin: 12px 12px 0;
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.ab-role {
+  margin: 4px 12px 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--mute);
+}
+/* LinkedIn button: one icon, labelled for screen readers, hidden until the URL exists. */
+.ab-li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 10px 12px 0;
+  border-radius: 9px;
+  color: #cbbdff;
+  background: #7c5cff1f;
+  box-shadow: inset 0 0 0 1px #7c5cff3d;
+  transition: color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.ab-li svg {
+  width: 15px;
+  height: 15px;
+}
+.ab-li:hover,
+.ab-li:focus-visible {
+  color: #fff;
+  background: #7c5cff38;
+}
+.ab-team-action {
+  margin-top: 26px;
+}
+
+@include tablet-up {
+  .ab-split {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .ab-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ab-name {
+    font-size: 16px;
+  }
+}
+@include desktop-up {
+  .ab-sec {
+    padding: 64px 0 48px;
+  }
+  .ab-who {
+    padding-top: 28px;
+  }
+  .ab-split {
+    gap: 48px;
+  }
+  .ab-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px #7c5cff5c,
+      0 20px 44px -26px #000;
+  }
+}
+@include reduced-motion {
+  .ab-card {
+    transition: none;
+  }
+  .ab-card:hover {
+    transform: none;
+  }
+}

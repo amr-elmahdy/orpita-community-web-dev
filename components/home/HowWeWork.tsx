@@ -6,6 +6,7 @@ import Arrow from "../shared/Arrow";
 import RolesGrid from "./RolesGrid";
 import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";
+import WhenCanIJoin from "../shared/WhenCanIJoin";
 
 export default function HowWeWork({ locale, m }: { locale: Locale; m: Messages }) {
   const t = m.how;
@@ -26,6 +27,7 @@ export default function HowWeWork({ locale, m }: { locale: Locale; m: Messages }
             <p>{t.whoText}</p>
           </div>
           <RolesGrid labels={t.roles} newTag={t.newTag} />
+          <WhenCanIJoin m={m} />
           <div className="section-action">
             <a
               className="btn section-primary"
