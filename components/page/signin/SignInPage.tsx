@@ -50,7 +50,8 @@ const friendly = (code: string): string => {
     case "auth/network-request-failed":
       return "No connection. Check your network and try again.";
     case "auth/too-many-requests":
-      return "Too many attempts. Wait a minute and try again.";
+    case "auth/quota-exceeded":
+      return "Email sign-in hit its daily limit. Google sign-in still works.";
     case "auth/operation-not-allowed":
       return "This sign-in method is not enabled yet.";
     default:
@@ -69,6 +70,7 @@ async function sendLink(auth: Auth, email: string, locale: Locale) {
 export default function SignInPage({ locale, m }: { locale: Locale; m: Messages }) {
   const [stage, setStage] = useState<Stage>({ kind: "busy" });
   const [email, setEmail] = useState("");
+  const [emailOpen, setEmailOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
   const configured = profilesConfigured();
@@ -203,38 +205,50 @@ export default function SignInPage({ locale, m }: { locale: Locale; m: Messages 
 
           {configured && (stage.kind === "form" || stage.kind === "error") && (
             <>
-              <button type="button" className="btn s ac-google" onClick={google}>
+              <button type="button" className="btn ac-google" onClick={google}>
                 <GoogleMark />
                 Continue with Google
               </button>
-              <div className="ac-or">
-                <span />
-                or
-                <span />
-              </div>
-              <label className="ac-field">
-                <span>Email</span>
-                <input
-                  ref={emailRef}
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && sendEmail()}
-                />
-              </label>
-              {stage.kind === "error" && (
-                <p className="ac-error" role="alert">
-                  {stage.message}
-                </p>
+              {!emailOpen && (
+                <button type="button" className="ac-textbtn" onClick={() => setEmailOpen(true)}>
+                  No Google account? Sign in with an email link
+                </button>
               )}
-              <button type="button" className="btn" disabled={sending} onClick={sendEmail}>
-                {sending ? "Sending..." : "Email me a sign-in link"}
-                <Arrow />
-              </button>
-              <p className="ac-dim ac-small">We only use your email to sign you in.</p>
+              {emailOpen && (
+                <>
+                  <div className="ac-or">
+                    <span />
+                    or
+                    <span />
+                  </div>
+                  <label className="ac-field">
+                    <span>Email</span>
+                    <input
+                      ref={emailRef}
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && sendEmail()}
+                    />
+                  </label>
+                  {stage.kind === "error" && (
+                    <p className="ac-error" role="alert">
+                      {stage.message}
+                    </p>
+                  )}
+                  <button type="button" className="btn s" disabled={sending} onClick={sendEmail}>
+                    {sending ? "Sending..." : "Email me a sign-in link"}
+                    <Arrow />
+                  </button>
+                  <p className="ac-dim ac-small">
+                    Email links are limited to a few per day, so Google is the reliable way in. We
+                    only use your email to sign you in.
+                  </p>
+                </>
+              )}
             </>
           )}
 

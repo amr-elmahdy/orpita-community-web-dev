@@ -30,9 +30,9 @@ function papp(): FirebaseApp {
   if (!cached) cached = getApps().find((a) => a.name === APP_NAME) ?? initializeApp(config, APP_NAME);
   if (!wired && process.env.NEXT_PUBLIC_FIREBASE_PROFILES_EMULATOR) {
     wired = true;
-    // Local testing only: the Firebase Emulator Suite. Ports match firebase.json.
+    // Local testing only: the Firebase Emulator Suite. Ports match firebase.dev.json.
     connectAuthEmulator(getAuth(cached), "http://127.0.0.1:9099", { disableWarnings: true });
-    connectFirestoreEmulator(getFirestore(cached), "127.0.0.1", 8080);
+    connectFirestoreEmulator(getFirestore(cached), "127.0.0.1", 8085);
   }
   return cached;
 }

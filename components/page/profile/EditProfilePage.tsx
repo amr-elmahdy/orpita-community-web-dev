@@ -136,6 +136,7 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
   const [contactEmail, setContactEmail] = useState("");
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState(0);
+  const [justCreated, setJustCreated] = useState(false);
   const [error, setError] = useState("");
   const [claimDraft, setClaimDraft] = useState<ClaimDraft>({ role: "", committee: "", seasons: [], note: "" });
   const [claimOpen, setClaimOpen] = useState(false);
@@ -201,9 +202,11 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
         }
         await createProfile(db, user.uid, draft);
         setSlugFixed(true);
+        setJustCreated(true);
         setLoad({ kind: "ready", user, hasProfile: true });
       } else {
         await updateProfile(db, user.uid, draft);
+        setJustCreated(false);
       }
       await saveContactEmail(db, user.uid, contactEmail.trim());
       setSavedAt(Date.now());
@@ -688,7 +691,7 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
               )}
               {savedAt > 0 && !error && (
                 <p className="ac-saved" role="status">
-                  Saved. {isCreate ? "Your profile is created." : "Your changes are in."} It appears on
+                  Saved. {justCreated ? "Your profile is created." : "Your changes are in."} It appears on
                   the members page after the next site publish.
                 </p>
               )}
