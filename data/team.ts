@@ -24,7 +24,7 @@ export const team: TeamMember[] = [
     role: 'Community Founder',
     photo: '/images/team/amr-elmahdy.webp',
     alt: 'Amr Elmahdy, Community Founder',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/amrelmahdy001',
   },
   {
     slug: 'norhan-amr',
