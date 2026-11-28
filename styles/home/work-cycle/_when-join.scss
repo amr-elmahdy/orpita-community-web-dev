@@ -1,0 +1,122 @@
+@use "../../base/tokens" as *;
+/* When can I join: three ways in, shared by the Home and About pages. Card build follows the
+   games cards: image band on top, then title and short text. */
+.when-join {
+  margin-top: 30px;
+}
+.when-join-head h3.section-title {
+  font-size: clamp(19px, 5vw, 24px);
+}
+.when-join-head p {
+  margin-top: 10px;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+.when-join-grid {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.when-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #100a2e;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.when-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.when-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.when-card-media:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, #100a2ef2);
+}
+.when-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 8px;
+  padding: 14px 16px 18px;
+}
+.when-card h4 {
+  margin: 0;
+  font-family: $font-display;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.when-card h4 span {
+  display: inline-block;
+  margin-inline-start: 5px;
+  font-weight: 400;
+  color: #b9b0dc;
+  white-space: nowrap;
+}
+.when-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #b9b0dc;
+}
+@media (hover: hover) and (pointer: fine) {
+  .when-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px #7c5cff5c,
+      0 16px 40px #6d4cf040;
+  }
+  .when-card:hover .when-card-media img {
+    transform: scale(1.05);
+  }
+}
+@include tablet-up {
+  .when-join {
+    margin-top: 34px;
+  }
+  .when-join-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .when-card h4 {
+    font-size: 17px;
+  }
+}
+@include desktop-up {
+  .when-join {
+    margin-top: 44px;
+  }
+  .when-join-head p {
+    font-size: 15px;
+  }
+}
+@include reduced-motion {
+  .when-card,
+  .when-card-media img {
+    transition: none;
+  }
+  .when-card:hover,
+  .when-card:hover .when-card-media img {
+    transform: none;
+  }
+}
