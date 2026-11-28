@@ -19,6 +19,8 @@ import {
   validateClaim,
   validateDraft,
   withdrawClaim,
+  listWorks,
+  saveWorks,
 } from "@/lib/profiles/api";
 import {
   CLAIM_SEASON_OPTIONS,
@@ -28,9 +30,12 @@ import {
   SPEC_LABEL,
   draftFromProfile,
   emptyDraft,
+  validateWork,
   type ClaimDraft,
   type ProfileDraft,
+  type WorkDraft,
 } from "@/lib/profiles/draft";
+import { WorksEditor } from "./WorksEditor";
 import {
   COMMITTEES,
   LIMITS,
@@ -113,11 +118,22 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
         return;
       }
       const db = profilesDb();
-      const [profile, claim, contact] = await Promise.all([
+      const [profile, claim, contact, loadedWorks] = await Promise.all([
         loadProfile(db, user.uid),
         loadClaim(db, user.uid),
         loadContactEmail(db, user.uid),
+        listWorks(db, user.uid).catch(() => []),
       ]);
+      setWorks(
+        loadedWorks.map((w) => ({
+          id: w.id,
+          title: w.title,
+          description: w.description ?? "",
+          link: w.link,
+          imageUrl: w.imageUrl ?? "",
+        })),
+      );
+      setWorksOriginalIds(new Set(loadedWorks.map((w) => w.id)));
       setDraft(profile ? draftFromProfile(profile) : emptyDraft());
       setSlugFixed(Boolean(profile));
       setClaim(profile || claim ? claim : null);
@@ -142,6 +158,11 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
   const [claimOpen, setClaimOpen] = useState(false);
   const [claimBusy, setClaimBusy] = useState(false);
   const [claimMsg, setClaimMsg] = useState("");
+  const [works, setWorks] = useState<WorkDraft[]>([]);
+  const [worksOriginalIds, setWorksOriginalIds] = useState<Set<string>>(new Set());
+  const [worksSaving, setWorksSaving] = useState(false);
+  const [worksError, setWorksError] = useState("");
+  const [worksSavedAt, setWorksSavedAt] = useState(0);
 
   const user = load.kind === "ready" ? load.user : null;
   const isCreate = load.kind === "ready" && !load.hasProfile;
@@ -168,6 +189,49 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
       slug: !slugFixed && !slugTouched ? suggestSlug(v) : d.slug,
     }));
     setSavedAt(0);
+  };
+
+  /** Real-image decode check: every work image link must load as an image before saving. */
+  const imageDecodes = (url: string) =>
+    new Promise<boolean>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+
+  const saveAllWorks = async () => {
+    if (!user) return;
+    for (const w of works) {
+      const msg = validateWork(w);
+      if (msg) {
+        setWorksError(msg);
+        return;
+      }
+    }
+    setWorksSaving(true);
+    setWorksError("");
+    try {
+      const checks = await Promise.all(works.map((w) => (w.imageUrl.trim() ? imageDecodes(w.imageUrl.trim()) : true)));
+      if (checks.some((ok) => !ok)) {
+        setWorksError("One of the image links does not load as an image. Check it points at a real image file.");
+        setWorksSaving(false);
+        return;
+      }
+      const db = profilesDb();
+      await saveWorks(db, user.uid, works, worksOriginalIds);
+      const fresh = await listWorks(db, user.uid);
+      setWorks(
+        fresh.map((w) => ({ id: w.id, title: w.title, description: w.description ?? "", link: w.link, imageUrl: w.imageUrl ?? "" })),
+      );
+      setWorksOriginalIds(new Set(fresh.map((w) => w.id)));
+      setWorksSavedAt(Date.now());
+    } catch {
+      setWorksError(
+        "Could not save the works. If you have edited a lot today, the daily edit limit may be reached; try again tomorrow.",
+      );
+    }
+    setWorksSaving(false);
   };
 
   const save = async () => {
@@ -700,6 +764,31 @@ export default function EditProfilePage({ locale, m }: { locale: Locale; m: Mess
                 <Arrow />
               </button>
             </div>
+
+            {!isCreate && (
+              <section className="ac-card">
+                <h2>Works</h2>
+                <p className="ac-dim">
+                  Games, art, tools, anything you made. Up to {LIMITS.maxWorks} works, each with a link; images
+                  only from the allowed hosts.
+                </p>
+                <WorksEditor works={works} onChange={setWorks} />
+                {worksError && (
+                  <p className="ac-error" role="alert">
+                    {worksError}
+                  </p>
+                )}
+                {worksSavedAt > 0 && !worksError && (
+                  <p className="ac-saved" role="status">
+                    Works saved. They appear on your profile after the next site publish.
+                  </p>
+                )}
+                <button type="button" className="btn" disabled={worksSaving} onClick={saveAllWorks}>
+                  {worksSaving ? "Saving..." : "Save works"}
+                  <Arrow />
+                </button>
+              </section>
+            )}
           </>
         )}
       </main>

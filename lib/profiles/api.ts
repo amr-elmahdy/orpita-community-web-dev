@@ -16,9 +16,13 @@ import {
   LINK_KEYS,
   SLUG_RE,
   SPECIALIZATIONS,
+  WORK_ID_RE,
   type ClaimDoc,
   type ProfileDoc,
+  type WorkDoc,
 } from "./model";
+import { bumpRateLimit } from "./rate";
+import type { WorkDraft } from "./draft";
 import type { ClaimDraft, ProfileDraft } from "./draft";
 
 /**
@@ -188,7 +192,79 @@ export async function createProfile(db: Firestore, uid: string, draft: ProfileDr
 
 /** Owner update: editable fields only, updatedAt on every write. Slug never changes. */
 export async function updateProfile(db: Firestore, uid: string, draft: ProfileDraft): Promise<void> {
-  await setDoc(profileRef(db, uid), draftData(draft, false), { merge: true });
+  // The rules require the rate-limit bump in the same batch as owner updates.
+  const batch = writeBatch(db);
+  await bumpRateLimit(db, batch, uid);
+  batch.set(profileRef(db, uid), { ...draftData(draft, false), updatedAt: serverTimestamp() }, { merge: true });
+  await batch.commit();
+}
+
+/* ---------- works (Phase 3): profiles/{uid}/works/{workId} ---------- */
+
+export type WorkView = Omit<WorkDoc, "createdAt" | "updatedAt"> & { id: string };
+
+const worksRef = (db: Firestore, uid: string) => collection(profileRef(db, uid), "works");
+
+/** Kebab-case work id from a title, unique within the given set. */
+export function workIdFromTitle(title: string, taken: Set<string>): string {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/^(?=[0-9-])/, "w-")
+    .slice(0, 40)
+    .replace(/-+$/, "");
+  let id = WORK_ID_RE.test(base) ? base : `work-${base || "entry"}`;
+  let n = 2;
+  while (taken.has(id)) id = `${id.slice(0, 36)}-${n++}`;
+  return id;
+}
+
+/** Owner or public read of a profile's works. */
+export async function listWorks(db: Firestore, uid: string): Promise<WorkView[]> {
+  const snap = await getDocs(worksRef(db, uid));
+  const out: WorkView[] = [];
+  snap.forEach((d) => {
+    const { createdAt: _c, updatedAt: _u, ...rest } = d.data() as WorkDoc;
+    out.push({ ...rest, id: d.id });
+  });
+  return out;
+}
+
+/**
+ * Save the works list in one batch: creates (new entries get their id from the
+ * title), updates (only the fields the rules let an owner change), deletes
+ * (entries missing from the list), and the required rate-limit bump. Deleting
+ * alone is free, but the bump is harmless within the daily cap.
+ */
+export async function saveWorks(db: Firestore, uid: string, drafts: WorkDraft[], originalIds: Set<string>): Promise<void> {
+  if (drafts.length > LIMITS.maxWorks) throw new Error(`At most ${LIMITS.maxWorks} works per profile.`);
+  const batch = writeBatch(db);
+  const taken = new Set<string>();
+  let writes = 0;
+  for (const d of drafts) {
+    const data: Record<string, unknown> = {
+      title: d.title.trim(),
+      link: d.link.trim(),
+      updatedAt: serverTimestamp(),
+    };
+    if (d.description.trim()) data.description = d.description.trim();
+    if (d.imageUrl.trim()) data.imageUrl = d.imageUrl.trim();
+    if (d.id && originalIds.has(d.id)) {
+      batch.update(doc(worksRef(db, uid), d.id), data);
+      taken.add(d.id);
+    } else {
+      const id = workIdFromTitle(d.title, taken);
+      taken.add(id);
+      batch.set(doc(worksRef(db, uid), id), { ...data, createdAt: serverTimestamp() });
+    }
+    writes++;
+  }
+  for (const id of originalIds) {
+    if (!taken.has(id)) batch.delete(doc(worksRef(db, uid), id));
+  }
+  if (writes > 0) await bumpRateLimit(db, batch, uid);
+  await batch.commit();
 }
 
 /** Delete the profile and release its slug, in one batch. */

@@ -8,9 +8,11 @@ rules_version = '2';
 //   slugs/{slug}                       unique slug reservation, same batch as profile creation
 //   claims/{uid}                       Orpita affiliation claim, private until an admin approves it
 //   reports/{reporterUid}_{targetUid}  abuse reports, admin-only after creation
+//   profiles/{uid}/works/{workId}      one work entry per doc; public only while the profile is active
+//   rateLimits/{uid}                   per-user write counter, bumped in the same batch as owner writes
 //
-// ADMIN_UIDS below is a DEV PLACEHOLDER: replace with the real admin uid(s) of the dev
-// project, and with the live admin uids only when profiles ship (Phase 4).
+// ADMIN_UIDS below lists the dev project's admin uid(s); swap in the live project's
+// admin uid(s) only when profiles ship (Phase 4).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -53,7 +55,7 @@ service cloud.firestore {
     function slugPath(slug) { return /databases/$(database)/documents/slugs/$(slug); }
 
     function profileKeys() {
-      return ['displayName', 'slug', 'headline', 'specializations', 'bio', 'avatarUrl', 'links', 'status', 'createdAt', 'updatedAt'];
+      return ['displayName', 'slug', 'headline', 'specializations', 'bio', 'avatarUrl', 'links', 'status', 'createdAt', 'updatedAt', 'orpita'];
     }
     function profileFieldShape(d) {
       return nonBlank(d.displayName, 2, 60)
@@ -68,6 +70,7 @@ service cloud.firestore {
       let d = request.resource.data;
       return d.keys().hasOnly(profileKeys())
         && d.keys().hasAll(['displayName', 'slug', 'specializations', 'status', 'createdAt', 'updatedAt'])
+        && !d.keys().hasAny(['orpita'])
         && profileFieldShape(d)
         && d.status == 'active'
         && d.createdAt == request.time
@@ -78,9 +81,67 @@ service cloud.firestore {
     function validOwnerProfileUpdate() {
       let diff = request.resource.data.diff(resource.data);
       return request.resource.data.keys().hasOnly(profileKeys())
-        && diff.changedKeys().hasOnly(['displayName', 'headline', 'specializations', 'bio', 'avatarUrl', 'links', 'updatedAt'])
+        && diff.affectedKeys().hasOnly(['displayName', 'headline', 'specializations', 'bio', 'avatarUrl', 'links', 'updatedAt'])
         && profileFieldShape(request.resource.data)
         && request.resource.data.updatedAt == request.time;
+    }
+
+    // Per-user write counter (Phase 3 rate limits): rateLimits/{uid} holds
+    // {windowStart, count}; owner writes to profiles and works must bump it in
+    // the same batch, at most 30 writes per 24h window. Admin writes are exempt.
+    function ratePath(uid) { return /databases/$(database)/documents/rateLimits/$(uid); }
+    // The counter must CHANGE in the same batch: existsAfter alone also passes
+    // when the rate doc already existed before the batch.
+    function rateBumped(uid) {
+      let p = ratePath(uid);
+      return existsAfter(p)
+        && (!exists(p)
+            || getAfter(p).data.count != get(p).data.count
+            || getAfter(p).data.windowStart != get(p).data.windowStart);
+    }
+    function validRateCreate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['windowStart', 'count'])
+        && d.count == 1
+        && d.windowStart == request.time;
+    }
+    function validRateUpdate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['windowStart', 'count'])
+        && d.count is int
+        && d.count <= 30
+        && ((d.windowStart == resource.data.windowStart
+              && d.count == resource.data.count + 1
+              && request.time < resource.data.windowStart + duration.value(1, 'd'))
+            || (d.count == 1
+              && d.windowStart == request.time
+              && request.time >= resource.data.windowStart + duration.value(1, 'd')));
+    }
+
+    // Works (Phase 3): one doc per entry so the rules can validate each field.
+    function validWorkId(workId) { return validSlug(workId); }
+    function validWorkDoc() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'description', 'link', 'imageUrl', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['title', 'link', 'createdAt', 'updatedAt'])
+        && nonBlank(d.title, 2, 80)
+        && (!d.keys().hasAny(['description']) || nonBlank(d.description, 1, 300))
+        && httpsUrl(d.link)
+        && (!d.keys().hasAny(['imageUrl']) || imageUrl(d.imageUrl))
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
+    }
+    function validWorkUpdate() {
+      let d = request.resource.data;
+      let diff = request.resource.data.diff(resource.data);
+      return d.keys().hasOnly(['title', 'description', 'link', 'imageUrl', 'createdAt', 'updatedAt'])
+        && diff.affectedKeys().hasOnly(['title', 'description', 'link', 'imageUrl', 'updatedAt'])
+        && nonBlank(d.title, 2, 80)
+        && (!d.keys().hasAny(['description']) || nonBlank(d.description, 1, 300))
+        && httpsUrl(d.link)
+        && (!d.keys().hasAny(['imageUrl']) || imageUrl(d.imageUrl))
+        && d.createdAt == resource.data.createdAt
+        && d.updatedAt == request.time;
     }
     function validOrpita(o) {
       return o is map
@@ -94,17 +155,19 @@ service cloud.firestore {
     function validAdminProfileUpdate() {
       let diff = request.resource.data.diff(resource.data);
       let d = request.resource.data;
-      return diff.changedKeys().hasOnly(['orpita', 'status', 'updatedAt'])
+      return diff.affectedKeys().hasOnly(['orpita', 'status', 'updatedAt'])
         && d.updatedAt == request.time
-        && (!diff.changedKeys().hasAny(['status']) || d.status in ['active', 'suspended'])
-        && (!diff.changedKeys().hasAny(['orpita']) || validOrpita(d.orpita));
+        && (!diff.affectedKeys().hasAny(['status']) || d.status in ['active', 'suspended'])
+        && (!diff.affectedKeys().hasAny(['orpita'])
+            || !request.resource.data.keys().hasAny(['orpita'])  // admin may clear the mark
+            || validOrpita(d.orpita));
     }
 
     match /profiles/{uid} {
       allow get: if resource.data.status == 'active' || isOwner(uid) || isAdmin();
       allow list: if resource.data.status == 'active' || isAdmin();
       allow create: if isOwner(uid) && validNewProfile(uid);
-      allow update: if (isOwner(uid) && validOwnerProfileUpdate()) || (isAdmin() && validAdminProfileUpdate());
+      allow update: if (isOwner(uid) && validOwnerProfileUpdate() && rateBumped(uid)) || (isAdmin() && validAdminProfileUpdate());
       // Deleting the profile requires deleting its slug reservation in the same write.
       allow delete: if isOwner(uid) && !existsAfter(slugPath(resource.data.slug));
 
@@ -118,6 +181,22 @@ service cloud.firestore {
           && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
         allow delete: if isOwner(uid);
       }
+
+      match /works/{workId} {
+        // Works are public only while the parent profile is active.
+        allow get, list: if get(profilePath(uid)).data.status == 'active' || isOwner(uid) || isAdmin();
+        allow create: if isOwner(uid) && validWorkId(workId) && validWorkDoc() && rateBumped(uid);
+        allow update: if isOwner(uid) && validWorkUpdate() && rateBumped(uid);
+        allow delete: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    match /rateLimits/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if false;
+      allow create: if isOwner(uid) && validRateCreate();
+      allow update: if isOwner(uid) && validRateUpdate();
+      allow delete: if false;
     }
 
     match /slugs/{slug} {
@@ -155,7 +234,7 @@ service cloud.firestore {
     function validOwnerClaimUpdate() {
       let diff = request.resource.data.diff(resource.data);
       return resource.data.status == 'pending'
-        && diff.changedKeys().hasOnly(['role', 'committee', 'seasons', 'note', 'updatedAt'])
+        && diff.affectedKeys().hasOnly(['role', 'committee', 'seasons', 'note', 'updatedAt'])
         && claimFieldShape(request.resource.data)
         && request.resource.data.updatedAt == request.time;
     }
@@ -163,7 +242,7 @@ service cloud.firestore {
       let diff = request.resource.data.diff(resource.data);
       let d = request.resource.data;
       return resource.data.status == 'pending'
-        && diff.changedKeys().hasOnly(['status', 'reviewedBy', 'reviewNote', 'updatedAt'])
+        && diff.affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewNote', 'updatedAt'])
         && d.status in ['approved', 'rejected']
         && d.reviewedBy == request.auth.uid
         && (!d.keys().hasAny(['reviewNote']) || nonBlank(d.reviewNote, 1, 300))
@@ -185,16 +264,18 @@ service cloud.firestore {
       allow get, list: if isAdmin();
       allow create: if signedIn()
         && reportId == request.auth.uid + '_' + request.resource.data.targetUid
-        && request.resource.data.keys().hasOnly(['targetUid', 'kind', 'details', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['targetUid', 'kind', 'details', 'status', 'createdAt', 'workId'])
         && request.resource.data.keys().hasAll(['targetUid', 'kind', 'details', 'status', 'createdAt'])
         && request.resource.data.targetUid is string
         && request.resource.data.targetUid.size() >= 1 && request.resource.data.targetUid.size() <= 128
+        && (!request.resource.data.keys().hasAny(['workId'])
+            || (request.resource.data.workId is string && request.resource.data.workId.size() <= 40))
         && request.resource.data.kind in ['profile', 'image', 'impersonation', 'other']
         && nonBlank(request.resource.data.details, 1, 500)
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time;
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'resolved', 'dismissed']
         && request.resource.data.updatedAt == request.time;
       allow delete: if isAdmin();

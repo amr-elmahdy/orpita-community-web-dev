@@ -5,16 +5,17 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { profilesAuth, profilesConfigured, profilesDb } from "@/lib/profiles/firebase";
-import { getProfileBySlug, type DirectoryProfile } from "@/lib/profiles/api";
+import { getProfileBySlug, listWorks, type DirectoryProfile } from "@/lib/profiles/api";
 import { submitReport } from "@/lib/profiles/admin";
 import { REPORT_KINDS, REPORT_KIND_LABEL, validateReport } from "@/lib/profiles/draft";
-import type { PublicProfile } from "@/lib/profiles/server";
+import type { PublicProfile, PublicWork } from "@/lib/profiles/server";
 import type { ReportKind } from "@/lib/profiles/model";
 import { COMMITTEE_LABEL, LINK_LABEL, SPEC_LABEL } from "@/lib/profiles/draft";
 import { LINK_KEYS, type Committee, type LinkKey, type Specialization } from "@/lib/profiles/model";
 import SubNav from "../SubNav";
 import Footer from "../../shared/Footer";
 import { VerifiedBadge } from "./VerifiedBadge";
+import WorksGallery from "./WorksGallery";
 
 /** Brand marks from Simple Icons (CC0). See public/licenses. */
 const LINK_ICON: Record<LinkKey, string> = {
@@ -48,7 +49,7 @@ function LinkIcon({ k }: { k: LinkKey }) {
 
 type View = Pick<
   PublicProfile,
-  "uid" | "displayName" | "slug" | "headline" | "specializations" | "bio" | "avatarUrl" | "links" | "orpita"
+  "uid" | "displayName" | "slug" | "headline" | "specializations" | "bio" | "avatarUrl" | "links" | "orpita" | "works"
 >;
 
 type ReportState =
@@ -70,6 +71,7 @@ export default function MemberProfilePage({
 }) {
   const configured = profilesConfigured();
   const [profile, setProfile] = useState<View>(initial);
+  const [works, setWorks] = useState<PublicWork[]>(initial.works ?? []);
   const [user, setUser] = useState<User | null>(null);
   const [report, setReport] = useState<ReportState>({ kind: "closed" });
   const [reportKind, setReportKind] = useState<ReportKind>("profile");
@@ -79,9 +81,15 @@ export default function MemberProfilePage({
   useEffect(() => {
     if (!configured) return;
     let live = true;
-    getProfileBySlug(profilesDb(), initial.slug)
+    const db = profilesDb();
+    getProfileBySlug(db, initial.slug)
       .then((fresh: DirectoryProfile | null) => {
         if (live && fresh) setProfile(fresh);
+      })
+      .catch(() => {});
+    listWorks(db, initial.uid)
+      .then((rows) => {
+        if (live) setWorks(rows);
       })
       .catch(() => {});
     const off = onAuthStateChanged(profilesAuth(), (u) => setUser(u));
@@ -174,6 +182,8 @@ export default function MemberProfilePage({
           )}
 
           {profile.bio && <p className="mp-bio">{profile.bio}</p>}
+
+          <WorksGallery works={works} />
 
           {links.length > 0 && (
             <ul className="mp-links">

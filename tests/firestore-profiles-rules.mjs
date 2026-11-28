@@ -2,7 +2,7 @@
 //   npx firebase emulators:exec --config firebase.dev.json --only firestore --project demo-orpita-dev "node tests/firestore-profiles-rules.mjs"
 // (needs firebase-tools and @firebase/rules-unit-testing, both devDependencies)
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, query, where, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, writeBatch, collection, getDocs, query, where, serverTimestamp } from 'firebase/firestore';
 import fs from 'node:fs';
 
 const env = await initializeTestEnvironment({
@@ -30,6 +30,22 @@ const createProfile = (db, uid, over = {}, slugOver = {}) => {
 const CLAIM = { role: 'Game Designer', committee: 'game-design', seasons: [2], note: 'Designed Catastrophe.', status: 'pending' };
 const createClaim = (db, uid, over = {}) =>
   setDoc(doc(db, 'claims', uid), { ...CLAIM, ...over, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+
+// Phase 3: owner writes to profiles and works must bump rateLimits/{uid} in the same batch.
+async function bump(db, uid) {
+  const ref = doc(db, 'rateLimits', uid);
+  const snap = await getDoc(ref);
+  const b = writeBatch(db);
+  if (!snap.exists()) b.set(ref, { windowStart: serverTimestamp(), count: 1 });
+  else if (Date.now() >= snap.data().windowStart.toMillis() + 86400000) b.set(ref, { windowStart: serverTimestamp(), count: 1 });
+  else b.update(ref, { count: snap.data().count + 1 });
+  return b;
+}
+const bumpProfileUpdate = async (db, uid, fields) => {
+  const b = await bump(db, uid);
+  b.update(doc(db, 'profiles', uid), { ...fields, updatedAt: serverTimestamp() });
+  return b.commit();
+};
 
 // ---- profiles: create ----
 await T('valid profile + slug batch succeeds', () => createProfile(alice, 'alice'), true);
@@ -67,11 +83,16 @@ await T('client-side timestamp rejected', () => {
 }, false);
 
 // ---- profiles: update / delete / read ----
-await T('owner updates own profile', () => updateDoc(doc(alice, 'profiles', 'alice'), { displayName: 'Alice Updated', updatedAt: serverTimestamp() }), true);
-await T('stale updatedAt rejected', () => updateDoc(doc(alice, 'profiles', 'alice'), { displayName: 'Again', updatedAt: new Date('2020-01-01') }), false);
-await T('owner cannot change slug', () => updateDoc(doc(alice, 'profiles', 'alice'), { slug: 'new-slug', updatedAt: serverTimestamp() }), false);
-await T('owner cannot change status', () => updateDoc(doc(alice, 'profiles', 'alice'), { status: 'suspended', updatedAt: serverTimestamp() }), false);
-await T('owner cannot add orpita mark', () => updateDoc(doc(alice, 'profiles', 'alice'), { orpita: { role: 'Lead', committee: 'game-dev' }, updatedAt: serverTimestamp() }), false);
+await T('owner updates own profile (with rate bump)', () => bumpProfileUpdate(alice, 'alice', { displayName: 'Alice Updated' }), true);
+await T('owner update without rate bump rejected', () => updateDoc(doc(alice, 'profiles', 'alice'), { displayName: 'No Bump', updatedAt: serverTimestamp() }), false);
+await T('stale updatedAt rejected', async () => {
+  const b = await bump(alice, 'alice');
+  b.update(doc(alice, 'profiles', 'alice'), { displayName: 'Again', updatedAt: new Date('2020-01-01') });
+  return b.commit();
+}, false);
+await T('owner cannot change slug', () => bumpProfileUpdate(alice, 'alice', { slug: 'new-slug' }), false);
+await T('owner cannot change status', () => bumpProfileUpdate(alice, 'alice', { status: 'suspended' }), false);
+await T('owner cannot add orpita mark', () => bumpProfileUpdate(alice, 'alice', { orpita: { role: 'Lead', committee: 'game-dev' } }), false);
 await T('other user cannot update profile', () => updateDoc(doc(bob, 'profiles', 'alice'), { displayName: 'Hax', updatedAt: serverTimestamp() }), false);
 await T('anonymous read of active profile succeeds', () => getDoc(doc(anon, 'profiles', 'alice')), true);
 await T('public list with status filter succeeds', () => getDocs(query(collection(anon, 'profiles'), where('status', '==', 'active'))), true);
@@ -126,6 +147,52 @@ await T('reporter cannot read own report', () => getDoc(doc(bob, 'reports', 'bob
 await T('admin reads report', () => getDoc(doc(admin, 'reports', 'bob_alice')), true);
 await T('admin resolves report', () => updateDoc(doc(admin, 'reports', 'bob_alice'), { status: 'resolved', updatedAt: serverTimestamp() }), true);
 await T('reporter cannot update report', () => updateDoc(doc(bob, 'reports', 'bob_alice'), { status: 'dismissed', updatedAt: serverTimestamp() }), false);
+
+// ---- moderation (Phase 2) ----
+await T('admin suspends profile', () => updateDoc(doc(admin, 'profiles', 'alice'), { status: 'suspended', updatedAt: serverTimestamp() }), true);
+await T('anonymous cannot read suspended profile', () => getDoc(doc(anon, 'profiles', 'alice')), false);
+await T('admin reactivates profile', () => updateDoc(doc(admin, 'profiles', 'alice'), { status: 'active', updatedAt: serverTimestamp() }), true);
+await T('anonymous reads reactivated profile', () => getDoc(doc(anon, 'profiles', 'alice')), true);
+await T('admin edits orpita mark directly', () => updateDoc(doc(admin, 'profiles', 'alice'), { orpita: { role: 'Lead', committee: 'game-dev' }, updatedAt: serverTimestamp() }), true);
+await T('admin clears orpita mark', () => updateDoc(doc(admin, 'profiles', 'alice'), { orpita: deleteField(), updatedAt: serverTimestamp() }), true);
+await T('owner files claim, admin rejects with note', async () => {
+  await createClaim(bob, 'bob');
+  await updateDoc(doc(admin, 'claims', 'bob'), { status: 'rejected', reviewedBy: ADMIN, reviewNote: 'Not this season.', updatedAt: serverTimestamp() });
+}, true);
+await T('admin cannot re-decide rejected claim', () => updateDoc(doc(admin, 'claims', 'bob'), { status: 'approved', reviewedBy: ADMIN, updatedAt: serverTimestamp() }), false);
+await T('owner cannot edit rejected claim', () => updateDoc(doc(bob, 'claims', 'bob'), { note: 'changed', updatedAt: serverTimestamp() }), false);
+await T('owner deletes rejected claim', () => deleteDoc(doc(bob, 'claims', 'bob')), true);
+await T('duplicate report id rejected for reporter', () => setDoc(doc(bob, 'reports', 'bob_alice'),
+  { targetUid: 'alice', kind: 'other', details: 'again', status: 'open', createdAt: serverTimestamp() }), false);
+
+// ---- works + rate limits (Phase 3) ----
+const WORK = { title: 'Rewind', description: 'A puzzle game.', link: 'https://itch.io/game/rewind', imageUrl: 'https://img.itch.zone/aW1hZ2UvMS8x.png' };
+const addWork = async (db, uid, workId, over = {}) => {
+  const b = await bump(db, uid);
+  b.set(doc(db, 'profiles', uid, 'works', workId), { ...WORK, ...over, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+  return b.commit();
+};
+await T('owner adds work with rate bump', () => addWork(alice, 'alice', 'rewind'), true);
+await T('work without rate bump rejected', () => setDoc(doc(alice, 'profiles', 'alice', 'works', 'nobump'), { ...WORK, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }), false);
+await T('work with http link rejected', () => addWork(alice, 'alice', 'badlink', { link: 'http://itch.io/game/x' }), false);
+await T('work with non-allowlisted image rejected', () => addWork(alice, 'alice', 'badimg', { imageUrl: 'https://evil.example/x.png' }), false);
+await T('work with blank title rejected', () => addWork(alice, 'alice', 'blankt', { title: '  ' }), false);
+await T('work with bad id rejected', () => addWork(alice, 'alice', 'Bad Id!'), false);
+await T('other user cannot add work', () => addWork(bob, 'alice', 'stolen'), false);
+await T('public lists works of active profile', () => getDocs(collection(anon, 'profiles', 'alice', 'works')), true);
+await T('owner updates work (with rate bump)', async () => {
+  const b = await bump(alice, 'alice');
+  b.update(doc(alice, 'profiles', 'alice', 'works', 'rewind'), { title: 'Rewind HD', updatedAt: serverTimestamp() });
+  return b.commit();
+}, true);
+await T('admin deletes work', () => deleteDoc(doc(admin, 'profiles', 'alice', 'works', 'rewind')), true);
+await T('31st write in a window rejected (rate limit)', async () => {
+  // alice has used 3 writes so far; push her to the 30/day cap, then expect failure.
+  for (let i = 4; i <= 30; i++) await bumpProfileUpdate(alice, 'alice', { bio: 'b' + i });
+  return bumpProfileUpdate(alice, 'alice', { bio: 'over the cap' });
+}, false);
+await T('report can reference a work', () => setDoc(doc(bob, 'reports', 'bob_carol'),
+  { targetUid: 'carol', kind: 'image', workId: 'rewind', details: 'Stolen art.', status: 'open', createdAt: serverTimestamp() }), true);
 
 // ---- default deny ----
 await T('random collection write rejected', () => setDoc(doc(alice, 'whatever', 'x'), { a: 1 }), false);

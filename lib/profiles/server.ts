@@ -14,6 +14,15 @@
 
 import type { Committee, LinkKey, Specialization } from "./model";
 
+/** One public work entry (profiles/{uid}/works/{workId}). */
+export interface PublicWork {
+  id: string;
+  title: string;
+  description?: string;
+  link: string;
+  imageUrl?: string;
+}
+
 /** Serializable public view of a profile: what a member page may render. */
 export interface PublicProfile {
   uid: string;
@@ -29,9 +38,14 @@ export interface PublicProfile {
   /** ISO strings, for sitemap lastmod and "member since". */
   createdAt?: string;
   updatedAt?: string;
+  /** Present on single-profile reads (fetchActiveProfileBySlug). */
+  works?: PublicWork[];
 }
 
-const REST = "https://firestore.googleapis.com/v1";
+function restBase(): string {
+  const emu = process.env.FIRESTORE_EMULATOR_HOST;
+  return emu ? `http://${emu}/v1` : "https://firestore.googleapis.com/v1";
+}
 
 function projectId(): string {
   const id = process.env.NEXT_PUBLIC_FIREBASE_PROFILES_PROJECT_ID;
@@ -69,7 +83,7 @@ function decodeDoc(doc: { name: string; fields?: Record<string, FirestoreValue> 
 
 async function runQuery(field: string, value: string): Promise<PublicProfile[]> {
   const res = await fetch(
-    `${REST}/projects/${projectId()}/databases/(default)/documents:runQuery`,
+    `${restBase()}/projects/${projectId()}/databases/(default)/documents:runQuery`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -104,10 +118,31 @@ export async function fetchActiveProfiles(): Promise<PublicProfile[]> {
   return profiles.sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
-/** One active profile by slug, for /members/[slug]. Undefined when absent or not active. */
+/** One active profile by slug, for /members/[slug], with its works. Undefined when absent or not active. */
 export async function fetchActiveProfileBySlug(slug: string): Promise<PublicProfile | undefined> {
   const profiles = await runQuery("slug", slug);
-  return profiles[0];
+  const p = profiles[0];
+  if (p) p.works = await fetchWorks(p.uid);
+  return p;
+}
+
+/** A profile's works. Rules expose them only while the parent profile is active. */
+export async function fetchWorks(uid: string): Promise<PublicWork[]> {
+  const res = await fetch(
+    `${restBase()}/projects/${projectId()}/databases/(default)/documents/profiles/${uid}/works?pageSize=100`
+  );
+  if (!res.ok) {
+    if (res.status === 403) return [];
+    throw new Error(`Firestore REST works read failed: ${res.status} ${await res.text()}`);
+  }
+  const body = (await res.json()) as { documents?: Array<{ name: string; fields?: Record<string, FirestoreValue> }> };
+  return (body.documents ?? []).map((d) => {
+    const out: Record<string, unknown> = { id: d.name.split("/").pop() };
+    for (const [k, v] of Object.entries(d.fields ?? {})) out[k] = decodeValue(v);
+    delete out.createdAt;
+    delete out.updatedAt;
+    return out as unknown as PublicWork;
+  });
 }
 
 /** Active profiles with a verified Orpita mark, for the About team cards (Phase 4). */

@@ -7,6 +7,8 @@
  *   slugs/{slug}                       unique slug reservation, written in the same batch as profile creation
  *   claims/{uid}                       Orpita affiliation claim; private until an admin approves it
  *   reports/{reporterUid}_{targetUid}  abuse reports; readable only by admins
+ *   profiles/{uid}/works/{workId}      one work entry per doc; public only while the profile is active
+ *   rateLimits/{uid}                   per-user write counter (Phase 3 rate limits)
  *
  * Keep every constant and validator here in sync with firestore.profiles.rules;
  * tests/firestore-profiles-rules.mjs is the source of truth for what passes.
@@ -52,11 +54,17 @@ export const LIMITS = {
   orpitaNote: { min: 1, max: 200 },
   reviewNote: { min: 1, max: 300 },
   reportDetails: { min: 1, max: 500 },
+  workTitle: { min: 2, max: 80 },
+  workDescription: { min: 1, max: 300 },
   maxSpecializations: 4,
   maxSeasons: 10,
+  maxWorks: 12,
   urlMax: 300,
   imageUrlMax: 500,
 } as const;
+
+/** Per-user write limits (Phase 3), enforced by the rateLimits/{uid} rules. */
+export const RATE_LIMIT = { maxWritesPerDay: 30 } as const;
 
 /** Keep in sync with validSlug() in firestore.profiles.rules. */
 export const SLUG_RE = /^[a-z0-9](-?[a-z0-9]){2,39}$/;
@@ -68,6 +76,8 @@ export const IMAGE_HOST_RE =
 export type ProfileStatus = "active" | "suspended";
 export type ClaimStatus = "pending" | "approved" | "rejected";
 export type ReportKind = "profile" | "image" | "impersonation" | "other";
+/** Keep in sync with validWorkId() in the rules (same shape as validSlug). */
+export const WORK_ID_RE = SLUG_RE;
 export type ReportStatus = "open" | "resolved" | "dismissed";
 
 export type ProfileLinks = Partial<Record<LinkKey, string>>;
@@ -97,6 +107,22 @@ export interface ProfileDoc {
   orpita?: OrpitaMark;
 }
 
+/** profiles/{uid}/works/{workId}: one work entry. Public with the parent profile. */
+export interface WorkDoc {
+  title: string;
+  description?: string;
+  link: string;
+  imageUrl?: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+}
+
+/** rateLimits/{uid}: write counter, bumped in the same batch as owner writes. */
+export interface RateLimitDoc {
+  windowStart: Timestamp;
+  count: number;
+}
+
 /** claims/{uid}: private affiliation claim. Never publicly readable. */
 export interface ClaimDoc {
   role: string;
@@ -115,6 +141,8 @@ export interface ReportDoc {
   targetUid: string;
   kind: ReportKind;
   details: string;
+  /** Optional: the specific work entry being reported. */
+  workId?: string;
   status: ReportStatus;
   createdAt: Timestamp;
   updatedAt?: Timestamp;

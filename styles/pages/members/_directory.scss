@@ -463,3 +463,131 @@
   font-size: 12.5px;
   font-style: normal;
 }
+
+/* ---------- works gallery + editor (Phase 3) ---------- */
+
+.wk-section {
+  margin-top: 6px;
+}
+
+.wk-title {
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+
+.wk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wk-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff06;
+}
+
+.wk-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #ffffff08;
+}
+
+.wk-body {
+  padding: 14px 16px 16px;
+}
+
+.wk-name {
+  font-size: 15.5px;
+  margin: 0 0 6px;
+}
+
+.wk-desc {
+  color: var(--mute);
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+}
+
+.wk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a78bfa;
+  font-size: 13.5px;
+  text-decoration: none;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.wke-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wke-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wke-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wke-num {
+  font-size: 12.5px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wke-add {
+  align-self: flex-start;
+}
+
+/* About core-member cards fed by approved profiles (Phase 4) */
+.ab-portrait-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 600;
+  color: #c4b5fd;
+  background: linear-gradient(145deg, #7c3aed33, #6d28d911);
+  aspect-ratio: 720 / 766;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.ab-name a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,7 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { team, type TeamMember } from "@/data/team";
-import { SITE } from "@/lib/site";
 import AboutMedia from "./AboutMedia";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
@@ -15,6 +14,46 @@ const STATS = [
   { value: "5+", label: "Game jams" },
   { value: "35+", label: "Learning sessions" },
 ];
+
+/** A verified core member's card, sourced from their approved profile. */
+export interface CoreMemberCard {
+  slug: string;
+  name: string;
+  role: string;
+  photo?: string;
+  linkedin?: string;
+}
+
+function CoreCard({ member }: { member: CoreMemberCard }) {
+  return (
+    <div className="ab-card">
+      {member.photo ? (
+        <img className="ab-portrait" src={member.photo} alt={`${member.name}, ${member.role}`} loading="lazy" referrerPolicy="no-referrer" />
+      ) : (
+        <span className="ab-portrait ab-portrait-fallback" aria-hidden="true">
+          {member.name.trim().charAt(0).toUpperCase() || "?"}
+        </span>
+      )}
+      <h3 className="ab-name">
+        <a href={`/en/members/${member.slug}/`}>{member.name}</a>
+      </h3>
+      <p className="ab-role">{member.role}</p>
+      {member.linkedin && (
+        <a
+          className="ab-li"
+          href={member.linkedin}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${member.name} on LinkedIn`}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.75 2.63 4.75 6.05V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
+          </svg>
+        </a>
+      )}
+    </div>
+  );
+}
 
 /** One team card: portrait, name, role, and a LinkedIn button when the profile is known. */
 function TeamCard({ member }: { member: TeamMember }) {
@@ -48,7 +87,15 @@ function TeamCard({ member }: { member: TeamMember }) {
 }
 
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
-export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function AboutPage({
+  locale,
+  m,
+  coreMembers = [],
+}: {
+  locale: Locale;
+  m: Messages;
+  coreMembers?: CoreMemberCard[];
+}) {
   return (
     <>
       <div className="quiet-bg">
@@ -119,14 +166,20 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
               </p>
             </div>
             <ul className="ab-grid">
-              {team.map((member) => (
-                <li key={member.slug}>
-                  <TeamCard member={member} />
-                </li>
-              ))}
+              {coreMembers.length > 0
+                ? coreMembers.map((member) => (
+                    <li key={member.slug}>
+                      <CoreCard member={member} />
+                    </li>
+                  ))
+                : team.map((member) => (
+                    <li key={member.slug}>
+                      <TeamCard member={member} />
+                    </li>
+                  ))}
             </ul>
             <div className="section-action ab-team-action">
-              <a className="btn section-primary" href={`${SITE.origin}/${locale}/about/`}>
+              <a className="btn section-primary" href={`/${locale}/members/`}>
                 See all Orpita members <Arrow />
               </a>
             </div>

@@ -1,4 +1,5 @@
 import {
+  IMAGE_HOST_RE,
   LIMITS,
   type Committee,
   type LinkKey,
@@ -127,3 +128,36 @@ export const validateReviewNote = (note: string): string | null => {
     return `Review note needs ${LIMITS.reviewNote.min}-${LIMITS.reviewNote.max} characters.`;
   return null;
 };
+
+/* ---------- Phase 3: works editor UI (contract: profiles/{uid}/works/{workId}) ---------- */
+
+export interface WorkDraft {
+  /** Present for works already saved; new works get their id from the title on save. */
+  id?: string;
+  title: string;
+  description: string;
+  link: string;
+  imageUrl: string;
+}
+
+export const emptyWork = (): WorkDraft => ({ title: "", description: "", link: "", imageUrl: "" });
+
+export const WORK_LIMITS = {
+  title: { min: 2, max: 80 },
+  description: { max: 300 },
+} as const;
+
+/** Per-work validation, mirrors validWorkDoc() in the rules. */
+export function validateWork(w: WorkDraft): string | null {
+  const title = w.title.trim();
+  if (title.length < WORK_LIMITS.title.min || title.length > WORK_LIMITS.title.max)
+    return `Every work needs a title of ${WORK_LIMITS.title.min}-${WORK_LIMITS.title.max} characters.`;
+  if (w.description.trim().length > WORK_LIMITS.description.max)
+    return `Work descriptions stay under ${WORK_LIMITS.description.max} characters.`;
+  const link = w.link.trim();
+  if (!/^https:\/\/\S+$/.test(link) || link.length > LIMITS.urlMax) return "Every work needs an https link.";
+  const img = w.imageUrl.trim();
+  if (img && (img.length > LIMITS.imageUrlMax || !IMAGE_HOST_RE.test(img)))
+    return "Work images must be https links on an allowed host (imgur, postimg, GitHub, itch.io, Google).";
+  return null;
+}

@@ -55,4 +55,36 @@ await put('claims/alice', {
   updatedAt: ts(),
 });
 
-console.log('seeded: alice (active+claim), bob (active), carol (suspended)');
+// works for bob (gallery render test)
+await put('profiles/bob/works/pixel-pack', {
+  title: s('Pixel Pack Vol. 1'),
+  description: s('200 free sprites for jam games.'),
+  link: s('https://bob.example.com/pixel-pack'),
+  createdAt: ts(),
+  updatedAt: ts(),
+});
+
+// eve: approved core member (About team cards test)
+await put('profiles/eve', {
+  displayName: s('Eve Nassar'),
+  headline: s('Audio lead'),
+  specializations: arr(['audio']),
+  slug: s('eve-nassar'),
+  status: s('active'),
+  links: strMap({ linkedin: 'https://www.linkedin.com/in/eve' }),
+  orpita: { mapValue: { fields: { role: s('Audio Lead'), committee: s('audio'), seasons: { arrayValue: { values: [{ integerValue: '1' }, { integerValue: '2' }] } } } } },
+  createdAt: ts(),
+  updatedAt: ts(),
+});
+await put('slugs/eve-nassar', { uid: s('eve'), createdAt: ts() });
+
+// frank: pre-created auth user (batchCreate in the pipeline) + seeded profile,
+// so the works editor test can sign in to an existing profile whose public page
+// was statically generated at build time.
+await profile('frankuid00000000000000000001', 'frank-hany', {
+  displayName: s('Frank Hany'),
+  headline: s('Composer and sound designer'),
+  specializations: arr(['audio']),
+});
+
+console.log('seeded: alice (active+claim), bob (active+work), carol (suspended), eve (core member), frank (editor user)');
