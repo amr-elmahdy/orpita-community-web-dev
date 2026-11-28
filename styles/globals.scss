@@ -48,5 +48,6 @@
 @use "pages/news/featured" as news-featured;
 @use "pages/about/about" as about;
 @use "pages/members/account" as members-account;
+@use "pages/members/directory" as members-directory;
 @use "pages/notfound/notfound" as notfound;
 @use "base/rtl";

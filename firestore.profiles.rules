@@ -16,7 +16,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ---------- helpers ----------
-    function adminUids() { return ['orpita-dev-admin']; }
+    function adminUids() { return ['yvfvLo3dovasLhfNzwYsZAtH9oh1']; }
     function isAdmin() { return request.auth != null && request.auth.uid in adminUids(); }
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
