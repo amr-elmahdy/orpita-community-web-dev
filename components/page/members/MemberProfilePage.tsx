@@ -5,15 +5,10 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { profilesAuth, profilesConfigured, profilesDb } from "@/lib/profiles/firebase";
-import {
-  getProfileBySlug,
-  submitReport,
-  validateReport,
-  REPORT_KINDS,
-  REPORT_KIND_LABEL,
-  type DirectoryProfile,
-} from "@/lib/profiles/api";
-import type { StaticProfile } from "@/lib/profiles/static-data";
+import { getProfileBySlug, type DirectoryProfile } from "@/lib/profiles/api";
+import { submitReport } from "@/lib/profiles/admin";
+import { REPORT_KINDS, REPORT_KIND_LABEL, validateReport } from "@/lib/profiles/draft";
+import type { PublicProfile } from "@/lib/profiles/server";
 import type { ReportKind } from "@/lib/profiles/model";
 import { COMMITTEE_LABEL, LINK_LABEL, SPEC_LABEL } from "@/lib/profiles/draft";
 import { LINK_KEYS, type Committee, type LinkKey, type Specialization } from "@/lib/profiles/model";
@@ -52,7 +47,7 @@ function LinkIcon({ k }: { k: LinkKey }) {
 }
 
 type View = Pick<
-  StaticProfile,
+  PublicProfile,
   "uid" | "displayName" | "slug" | "headline" | "specializations" | "bio" | "avatarUrl" | "links" | "orpita"
 >;
 

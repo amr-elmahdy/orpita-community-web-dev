@@ -101,3 +101,29 @@ export const LIMITS_UI = {
   claimRoleMax: LIMITS.claimRole.max,
   claimNoteMax: LIMITS.claimNote.max,
 } as const;
+
+/* ---------- Phase 2: report + admin review UI ---------- */
+import type { ReportKind } from "./model";
+
+export const REPORT_KINDS: ReportKind[] = ["profile", "image", "impersonation", "other"];
+export const REPORT_KIND_LABEL: Record<ReportKind, string> = {
+  profile: "Profile content",
+  image: "Avatar or image",
+  impersonation: "Impersonation",
+  other: "Something else",
+};
+
+export function validateReport(kind: ReportKind, details: string): string | null {
+  if (!REPORT_KINDS.includes(kind)) return "Pick what is wrong with this profile.";
+  const n = details.trim().length;
+  if (n < LIMITS.reportDetails.min) return "Say what is wrong in a few words.";
+  if (n > LIMITS.reportDetails.max) return `Keep it under ${LIMITS.reportDetails.max} characters.`;
+  return null;
+}
+
+export const validateReviewNote = (note: string): string | null => {
+  const n = note.trim().length;
+  if (n < LIMITS.reviewNote.min || n > LIMITS.reviewNote.max)
+    return `Review note needs ${LIMITS.reviewNote.min}-${LIMITS.reviewNote.max} characters.`;
+  return null;
+};

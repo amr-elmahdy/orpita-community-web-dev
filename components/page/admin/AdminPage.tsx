@@ -5,23 +5,21 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { profilesAuth, profilesConfigured, profilesDb } from "@/lib/profiles/firebase";
+import { isAdminUid } from "@/lib/profiles/api";
 import {
-  adminApproveClaim,
-  adminListClaims,
-  adminListProfiles,
-  adminListReports,
-  adminRejectClaim,
-  adminSetProfileStatus,
-  adminSetReportStatus,
-  isAdminUid,
-  validateOrpitaMark,
-  validateReviewNote,
-  type AdminClaim,
-  type AdminProfile,
-  type AdminReport,
-} from "@/lib/profiles/api";
+  approveClaim,
+  listAllProfiles,
+  listOpenReports,
+  listPendingClaims,
+  markFromClaim,
+  rejectClaim,
+  setProfileStatus,
+  setReportStatus,
+  type WithId,
+} from "@/lib/profiles/admin";
+import { validateReviewNote } from "@/lib/profiles/draft";
 import { COMMITTEE_LABEL } from "@/lib/profiles/draft";
-import { COMMITTEES, LIMITS, type Committee } from "@/lib/profiles/model";
+import { COMMITTEES, LIMITS, type ClaimDoc, type Committee, type ProfileDoc, type ReportDoc } from "@/lib/profiles/model";
 import SubNav from "../SubNav";
 import Footer from "../../shared/Footer";
 
@@ -38,14 +36,12 @@ function ClaimCard({
   adminUid,
   onDone,
 }: {
-  claim: AdminClaim;
-  profile?: AdminProfile;
+  claim: WithId<ClaimDoc>;
+  profile?: WithId<ProfileDoc>;
   adminUid: string;
   onDone: () => void;
 }) {
-  const [role, setRole] = useState(claim.role);
   const [committee, setCommittee] = useState<Committee>(claim.committee ?? "game-dev");
-  const [note, setNote] = useState(claim.note ?? "");
   const [reviewNote, setReviewNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,27 +59,27 @@ function ClaimCard({
   };
 
   const approve = () => {
-    const mark = {
-      role,
-      committee,
-      ...(claim.seasons && claim.seasons.length ? { seasons: claim.seasons } : {}),
-      ...(note.trim() ? { note } : {}),
-    };
-    const err = validateOrpitaMark(mark) ?? validateReviewNote(reviewNote);
+    const err = validateReviewNote(reviewNote);
     if (err) return setError(err);
-    return run(() => adminApproveClaim(profilesDb(), claim.uid, mark, reviewNote, adminUid));
+    let mark;
+    try {
+      mark = markFromClaim(claim, claim.committee ? undefined : committee);
+    } catch (e) {
+      return setError(e instanceof Error ? e.message : "Pick a committee.");
+    }
+    return run(() => approveClaim(profilesDb(), adminUid, claim.id, mark, reviewNote.trim()));
   };
 
   const reject = () => {
     const err = validateReviewNote(reviewNote);
     if (err) return setError(err);
-    return run(() => adminRejectClaim(profilesDb(), claim.uid, reviewNote, adminUid));
+    return run(() => rejectClaim(profilesDb(), adminUid, claim.id, reviewNote.trim()));
   };
 
   return (
     <li className="ad-claim">
       <p className="ad-claimwho">
-        <strong>{profile?.displayName ?? claim.uid}</strong>
+        <strong>{profile?.displayName ?? claim.id}</strong>
         {profile && (
           <>
             {" "}
@@ -97,24 +93,18 @@ function ClaimCard({
       {claim.note && <p className="ad-claimnote">Their note: {claim.note}</p>}
 
       <div className="ad-fields">
-        <label className="ac-field">
-          <span>Public role</span>
-          <input type="text" value={role} maxLength={LIMITS.orpitaRole.max} onChange={(e) => setRole(e.target.value)} />
-        </label>
-        <label className="ac-field">
-          <span>Committee</span>
-          <select value={committee} onChange={(e) => setCommittee(e.target.value as Committee)}>
-            {COMMITTEES.map((c) => (
-              <option key={c} value={c}>
-                {COMMITTEE_LABEL[c]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="ac-field">
-          <span>Public note (optional)</span>
-          <input type="text" value={note} maxLength={LIMITS.orpitaNote.max} onChange={(e) => setNote(e.target.value)} />
-        </label>
+        {!claim.committee && (
+          <label className="ac-field">
+            <span>Committee (their claim has none; pick one)</span>
+            <select value={committee} onChange={(e) => setCommittee(e.target.value as Committee)}>
+              {COMMITTEES.map((c) => (
+                <option key={c} value={c}>
+                  {COMMITTEE_LABEL[c]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="ac-field">
           <span>Review note (required, private)</span>
           <textarea
@@ -147,14 +137,14 @@ function ClaimCard({
 export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }) {
   const configured = profilesConfigured();
   const [load, setLoad] = useState<Load>({ kind: "busy" });
-  const [claims, setClaims] = useState<AdminClaim[]>([]);
-  const [reports, setReports] = useState<AdminReport[]>([]);
-  const [profiles, setProfiles] = useState<AdminProfile[]>([]);
+  const [claims, setClaims] = useState<WithId<ClaimDoc>[]>([]);
+  const [reports, setReports] = useState<WithId<ReportDoc>[]>([]);
+  const [profiles, setProfiles] = useState<WithId<ProfileDoc>[]>([]);
   const [flash, setFlash] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     const db = profilesDb();
-    const [c, r, p] = await Promise.all([adminListClaims(db), adminListReports(db), adminListProfiles(db)]);
+    const [c, r, p] = await Promise.all([listPendingClaims(db), listOpenReports(db), listAllProfiles(db)]);
     setClaims(c);
     setReports(r);
     setProfiles(p);
@@ -178,7 +168,7 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
     return off;
   }, [configured, refresh]);
 
-  const profileByUid = useMemo(() => new Map(profiles.map((p) => [p.uid, p])), [profiles]);
+  const profileByUid = useMemo(() => new Map(profiles.map((p) => [p.id, p])), [profiles]);
 
   const act = async (fn: () => Promise<void>, done: string) => {
     await fn();
@@ -209,9 +199,7 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
             <a href={`/${locale}/signin/`}>Sign in</a> with the admin account to review profiles.
           </p>
         )}
-        {load.kind === "denied" && (
-          <p className="ac-dim">This page is only for the community admin account.</p>
-        )}
+        {load.kind === "denied" && <p className="ac-dim">This page is only for the community admin account.</p>}
 
         {load.kind === "ready" && (
           <>
@@ -229,9 +217,9 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
                 <ul className="ad-list">
                   {claims.map((c) => (
                     <ClaimCard
-                      key={c.uid}
+                      key={c.id}
                       claim={c}
-                      profile={profileByUid.get(c.uid)}
+                      profile={profileByUid.get(c.id)}
                       adminUid={load.user.uid}
                       onDone={() => void act(async () => {}, "Claim reviewed.")}
                     />
@@ -263,14 +251,14 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
                           <button
                             type="button"
                             className="btn"
-                            onClick={() => void act(() => adminSetReportStatus(profilesDb(), r.id, "resolved"), "Report resolved.")}
+                            onClick={() => void act(() => setReportStatus(profilesDb(), r.id, "resolved"), "Report resolved.")}
                           >
                             Resolve
                           </button>
                           <button
                             type="button"
                             className="ad-reject"
-                            onClick={() => void act(() => adminSetReportStatus(profilesDb(), r.id, "dismissed"), "Report dismissed.")}
+                            onClick={() => void act(() => setReportStatus(profilesDb(), r.id, "dismissed"), "Report dismissed.")}
                           >
                             Dismiss
                           </button>
@@ -286,7 +274,7 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
               <h2>Profiles ({profiles.length})</h2>
               <ul className="ad-list">
                 {profiles.map((p) => (
-                  <li key={p.uid} className="ad-profile">
+                  <li key={p.id} className="ad-profile">
                     <span>
                       <a href={`/${locale}/members/${p.slug}/`}>{p.displayName}</a>
                       {p.status === "suspended" && <em className="ad-hidden-tag"> hidden</em>}
@@ -297,7 +285,7 @@ export default function AdminPage({ locale, m }: { locale: Locale; m: Messages }
                       className="ac-textbtn"
                       onClick={() =>
                         void act(
-                          () => adminSetProfileStatus(profilesDb(), p.uid, p.status === "suspended" ? "active" : "suspended"),
+                          () => setProfileStatus(profilesDb(), p.id, p.status === "suspended" ? "active" : "suspended"),
                           p.status === "suspended" ? "Profile is visible again." : "Profile hidden.",
                         )
                       }

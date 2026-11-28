@@ -236,21 +236,12 @@ export async function submitClaim(db: Firestore, uid: string, draft: ClaimDraft,
 export const withdrawClaim = (db: Firestore, uid: string): Promise<void> => deleteDoc(claimRef(db, uid));
 
 /* ---------- Phase 2: directory, reports, admin ---------- */
-import { getDocs, query, updateDoc, where, limit } from "firebase/firestore";
-import type {
-  Committee,
-  OrpitaMark,
-  ReportDoc,
-  ReportKind,
-  ReportStatus,
-} from "./model";
+import { getDocs, query, where, limit } from "firebase/firestore";
 
-/**
- * Dev-project admin uid(s), same constant as adminUids() in firestore.profiles.rules.
- * Used ONLY to gate the admin UI; the rules do the real enforcement.
- */
-export const ADMIN_UIDS: readonly string[] = ["yvfvLo3dovasLhfNzwYsZAtH9oh1"];
-export const isAdminUid = (uid: string | undefined): boolean => Boolean(uid && ADMIN_UIDS.includes(uid));
+/* ---------- Phase 2: public directory reads (client-side refetch) ----------
+   Build-time reads and admin writes live in the backend-owned modules
+   lib/profiles/server.ts and lib/profiles/admin.ts. These two stay because the
+   client refetch needs the SDK's emulator wiring. */
 
 /** One card/row in the directory: the public profile plus its owner uid. */
 export type DirectoryProfile = ProfileView & { uid: string };
@@ -278,139 +269,9 @@ export async function getProfileBySlug(db: Firestore, slug: string): Promise<Dir
   return { ...rest, uid: d.id };
 }
 
-/* ---------- reports ---------- */
-
-export const REPORT_KINDS: ReportKind[] = ["profile", "image", "impersonation", "other"];
-export const REPORT_KIND_LABEL: Record<ReportKind, string> = {
-  profile: "Profile content",
-  image: "Avatar or image",
-  impersonation: "Impersonation",
-  other: "Something else",
-};
-
-export function validateReport(kind: ReportKind, details: string): string | null {
-  if (!REPORT_KINDS.includes(kind)) return "Pick what is wrong with this profile.";
-  const n = details.trim().length;
-  if (n < LIMITS.reportDetails.min) return "Say what is wrong in a few words.";
-  if (n > LIMITS.reportDetails.max) return `Keep it under ${LIMITS.reportDetails.max} characters.`;
-  return null;
-}
-
 /**
- * File an abuse report. One report per reporter per profile: the document id
- * is reporterUid_targetUid, so a second report fails and the UI shows that.
+ * Dev-project admin uid(s), same constant as adminUids() in firestore.profiles.rules.
+ * Used ONLY to gate the admin UI; the rules do the real enforcement.
  */
-export async function submitReport(
-  db: Firestore,
-  reporterUid: string,
-  targetUid: string,
-  kind: ReportKind,
-  details: string,
-): Promise<void> {
-  await setDoc(doc(db, "reports", `${reporterUid}_${targetUid}`), {
-    targetUid,
-    kind,
-    details: details.trim(),
-    status: "open",
-    createdAt: serverTimestamp(),
-  });
-}
-
-/* ---------- admin (Amr's uid only; the rules enforce it) ---------- */
-
-export type AdminClaim = ClaimDoc & { uid: string };
-export type AdminReport = ReportDoc & { id: string };
-export type AdminProfile = ProfileView & { uid: string };
-
-export async function adminListClaims(db: Firestore): Promise<AdminClaim[]> {
-  const snap = await getDocs(query(collection(db, "claims"), where("status", "==", "pending")));
-  const out: AdminClaim[] = [];
-  snap.forEach((d) => out.push({ ...(d.data() as ClaimDoc), uid: d.id }));
-  return out;
-}
-
-export async function adminListReports(db: Firestore): Promise<AdminReport[]> {
-  const snap = await getDocs(query(collection(db, "reports"), where("status", "==", "open")));
-  const out: AdminReport[] = [];
-  snap.forEach((d) => out.push({ ...(d.data() as ReportDoc), id: d.id }));
-  return out;
-}
-
-/** Admin sees every profile, including suspended ones. */
-export async function adminListProfiles(db: Firestore): Promise<AdminProfile[]> {
-  const snap = await getDocs(collection(db, "profiles"));
-  const out: AdminProfile[] = [];
-  snap.forEach((d) => {
-    const { createdAt: _c, updatedAt: _u, ...rest } = d.data() as ProfileDoc;
-    out.push({ ...rest, uid: d.id });
-  });
-  out.sort((a, b) => a.displayName.localeCompare(b.displayName));
-  return out;
-}
-
-export function validateOrpitaMark(mark: OrpitaMark): string | null {
-  const role = mark.role.trim();
-  if (role.length < LIMITS.orpitaRole.min || role.length > LIMITS.orpitaRole.max)
-    return `Role needs ${LIMITS.orpitaRole.min}-${LIMITS.orpitaRole.max} characters.`;
-  if (!COMMITTEES.includes(mark.committee as Committee)) return "Pick a committee.";
-  if (mark.note !== undefined && mark.note.trim() !== "") {
-    const n = mark.note.trim().length;
-    if (n < LIMITS.orpitaNote.min || n > LIMITS.orpitaNote.max)
-      return `Note needs ${LIMITS.orpitaNote.min}-${LIMITS.orpitaNote.max} characters, or leave it empty.`;
-  }
-  if (mark.seasons && (mark.seasons.length < 1 || mark.seasons.length > LIMITS.maxSeasons)) return "Seasons list is too long.";
-  return null;
-}
-
-export const validateReviewNote = (note: string): string | null => {
-  const n = note.trim().length;
-  if (n < LIMITS.reviewNote.min || n > LIMITS.reviewNote.max)
-    return `Review note needs ${LIMITS.reviewNote.min}-${LIMITS.reviewNote.max} characters.`;
-  return null;
-};
-
-/**
- * Approve an affiliation claim. The rules require the claim approval and the
- * public orpita mark on the profile to land in ONE batch, so both go together.
- */
-export async function adminApproveClaim(
-  db: Firestore,
-  uid: string,
-  mark: OrpitaMark,
-  reviewNote: string,
-  adminUid: string,
-): Promise<void> {
-  const clean: OrpitaMark = { role: mark.role.trim(), committee: mark.committee };
-  if (mark.seasons && mark.seasons.length) clean.seasons = mark.seasons;
-  if (mark.note && mark.note.trim()) clean.note = mark.note.trim();
-  const batch = writeBatch(db);
-  batch.update(claimRef(db, uid), {
-    status: "approved",
-    reviewedBy: adminUid,
-    reviewNote: reviewNote.trim(),
-    updatedAt: serverTimestamp(),
-  });
-  batch.update(profileRef(db, uid), { orpita: clean, updatedAt: serverTimestamp() });
-  await batch.commit();
-}
-
-export async function adminRejectClaim(
-  db: Firestore,
-  uid: string,
-  reviewNote: string,
-  adminUid: string,
-): Promise<void> {
-  await updateDoc(claimRef(db, uid), {
-    status: "rejected",
-    reviewedBy: adminUid,
-    reviewNote: reviewNote.trim(),
-    updatedAt: serverTimestamp(),
-  });
-}
-
-/** Hide (suspend) or restore a profile. */
-export const adminSetProfileStatus = (db: Firestore, uid: string, status: "active" | "suspended"): Promise<void> =>
-  updateDoc(profileRef(db, uid), { status, updatedAt: serverTimestamp() });
-
-export const adminSetReportStatus = (db: Firestore, reportId: string, status: ReportStatus): Promise<void> =>
-  updateDoc(doc(db, "reports", reportId), { status, updatedAt: serverTimestamp() });
+export const ADMIN_UIDS: readonly string[] = ["yvfvLo3dovasLhfNzwYsZAtH9oh1"];
+export const isAdminUid = (uid: string | undefined): boolean => Boolean(uid && ADMIN_UIDS.includes(uid));

@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { profilesConfigured, profilesDb } from "@/lib/profiles/firebase";
 import { listActiveProfiles, type DirectoryProfile } from "@/lib/profiles/api";
-import type { StaticProfile } from "@/lib/profiles/static-data";
+import type { PublicProfile } from "@/lib/profiles/server";
 import { SPEC_LABEL } from "@/lib/profiles/draft";
 import { SPECIALIZATIONS, type Specialization } from "@/lib/profiles/model";
 import SubNav from "../SubNav";
@@ -13,17 +13,17 @@ import Footer from "../../shared/Footer";
 import { VerifiedBadge } from "./VerifiedBadge";
 
 export type DirectoryEntry = Pick<
-  StaticProfile,
+  PublicProfile,
   "uid" | "displayName" | "slug" | "headline" | "specializations" | "avatarUrl" | "orpita"
 >;
 
-function toEntry(p: StaticProfile | DirectoryProfile): DirectoryEntry {
+function toEntry(p: PublicProfile | DirectoryProfile): DirectoryEntry {
   return {
     uid: p.uid,
     displayName: p.displayName,
     slug: p.slug,
     headline: p.headline,
-    specializations: p.specializations as string[],
+    specializations: p.specializations,
     avatarUrl: p.avatarUrl,
     orpita: p.orpita as DirectoryEntry["orpita"],
   };

@@ -5,7 +5,7 @@ import MembersPage from "@/components/page/members/MembersPage";
 import { isLocale, locales } from "@/i18n/config";
 import { getMessages } from "@/i18n";
 import { pageMetadata } from "@/lib/site";
-import { fetchActiveProfiles } from "@/lib/profiles/static-data";
+import { fetchActiveProfiles } from "@/lib/profiles/server";
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
@@ -29,6 +29,7 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   // Build-time snapshot; the page refetches fresh data in the browser on mount.
-  const initial = await fetchActiveProfiles();
+  // A failed read never breaks the build: the client refetch fills in.
+  const initial = await fetchActiveProfiles().catch(() => []);
   return <MembersPage locale={locale} m={getMessages(locale)} initial={initial} />;
 }
