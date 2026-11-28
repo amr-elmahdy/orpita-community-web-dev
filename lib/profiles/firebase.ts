@@ -1,4 +1,5 @@
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { connectAuthEmulator, getAuth, type Auth } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore";
 
@@ -25,6 +26,7 @@ export const profilesProjectId = (): string => config.projectId ?? "";
 const APP_NAME = "profiles";
 let cached: FirebaseApp | null = null;
 let wired = false;
+let appCheckWired = false;
 
 function papp(): FirebaseApp {
   if (!cached) cached = getApps().find((a) => a.name === APP_NAME) ?? initializeApp(config, APP_NAME);
@@ -33,6 +35,17 @@ function papp(): FirebaseApp {
     // Local testing only: the Firebase Emulator Suite. Ports match firebase.dev.json.
     connectAuthEmulator(getAuth(cached), "http://127.0.0.1:9099", { disableWarnings: true });
     connectFirestoreEmulator(getFirestore(cached), "127.0.0.1", 8085);
+  }
+  // App Check (reCAPTCHA Enterprise, monitor mode on the dev project) protects the
+  // profiles app only. Skipped under the emulator and whenever no site key is
+  // configured, so local testing keeps working without it.
+  const siteKey = process.env.NEXT_PUBLIC_FIREBASE_PROFILES_APPCHECK_SITE_KEY;
+  if (!appCheckWired && !wired && siteKey && typeof window !== "undefined") {
+    appCheckWired = true;
+    initializeAppCheck(cached, {
+      provider: new ReCaptchaEnterpriseProvider(siteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
   }
   return cached;
 }
