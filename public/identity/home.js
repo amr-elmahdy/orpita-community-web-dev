@@ -273,7 +273,7 @@ window.__orpBuildFoot = function (L, copy) {
     cancelAnimationFrame(raf);
     var from = { t: cur.t, b: cur.b },
       st = performance.now(),
-      D = 480;
+      D = 260;
     (function step(n) {
       var p = clamp((n - st) / D),
         e = ease(p);
@@ -347,7 +347,7 @@ window.__orpBuildFoot = function (L, copy) {
     }, 400);
     setTimeout(function () {
       p._orpBusy = false;
-    }, 480);
+    }, 260);
   }
   function init() {
     var w = document.querySelector(".workflow");
