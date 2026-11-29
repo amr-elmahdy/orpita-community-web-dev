@@ -1,5 +1,4 @@
 /** Site footer. */
-import Link from "next/link";
 import { SITE } from "@/lib/site";
 import type { Messages } from "@/i18n";
 
