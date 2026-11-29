@@ -77,7 +77,7 @@ export default function HeroMotion({ words, pause, resume }: { words: HeroWords;
             <rect x="7.5" y="1" width="3" height="10" rx="1" />
           </>
         ) : (
-          <path d="M2.5 1.4v9.2a.6.6 0 0 0 .92.5l7-4.6a.6.6 0 0 0 0-1l-7-4.6a.6.6 0 0 0-.92.5" />
+          <path d="M2.5 1.4v9.2a.6.6 0 0 0 .92.5l7-4.6a.6.6 0 0 0 0-1l-7-4.6a.6.6 0 0 0-.92.5z" />
         )}
       </svg>
       <span className="vh">{isRunning ? pause : resume}</span>
