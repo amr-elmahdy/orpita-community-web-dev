@@ -104,7 +104,7 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
           </div>
         </section>
 
-        <HowWeWork locale={locale} m={m} />
+        <HowWeWork locale={locale} m={m} cycle={false} />
 
         <section className="ab-sec ab-team" id="team" aria-labelledby="ab-team-title">
           <div className="wrap">
