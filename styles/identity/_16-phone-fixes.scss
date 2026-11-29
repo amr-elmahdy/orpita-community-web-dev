@@ -1,16 +1,67 @@
 /* v29 home fixes (phone) */
-@media(max-width:759px){
-body:has(.hero9,nav) :is(#zz,main) :is(.phase-label,.closing-intro,.closing-path,.journey-next .mono){font-size:11px!important}
-body:has(.hero9,nav) :is(#zz,main) :is(.tab-note,.timeline-node .mono,.journey-next p,.upcoming-tag,.nc-copy .mono){font-size:10.5px!important}
-body:has(.hero9,nav) :is(#zz,main) .role-new{font-size:8.5px!important}
-body:has(.hero9,nav) :is(#zz,main) .btn.sm{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center}
-body:has(.hero9,nav) :is(#zz,main) .slide .btn.sm{font-size:12px!important;padding:8px 16px}
-body:has(.hero9,nav) nav .btn.sm{min-height:40px!important}
-body:has(.hero9,nav) nav .lang a{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
-body:has(.hero9,nav) :is(#zz,main) .pause-chip{position:relative}
-body:has(.hero9,nav) :is(#zz,main) .pause-chip::after{content:"";position:absolute;inset:-6px;border-radius:50%}
-body:has(.hero9,nav) :is(#zz,main) .orp-roles{grid-template-columns:repeat(2,minmax(0,1fr))!important;-webkit-mask-image:none!important;mask-image:none!important}
-body:has(.hero9,nav) :is(#zz,main) .orp-roles .orp-role:nth-child(n+5){display:none!important}
-body:has(.hero9,nav) :is(#zz,main) #games .slide img{object-fit:contain!important;object-position:50% 12%!important;background:#05041a}
+@media (max-width: 759px) {
+  body:has(.hero9, nav)
+    :is(#zz, main)
+    :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
+    font-size: 11px !important;
+  }
+  body:has(.hero9, nav)
+    :is(#zz, main)
+    :is(
+      .tab-note,
+      .timeline-node .mono,
+      .journey-next p,
+      .upcoming-tag,
+      .nc-copy .mono
+    ) {
+    font-size: 10.5px !important;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .role-new {
+    font-size: 8.5px !important;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .btn.sm {
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .slide .btn.sm {
+    font-size: 12px !important;
+    padding: 8px 16px;
+  }
+  body:has(.hero9, nav) nav .btn.sm {
+    min-height: 40px !important;
+  }
+  body:has(.hero9, nav) nav .lang a {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .pause-chip {
+    position: relative;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .pause-chip::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .orp-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  body:has(.hero9, nav) :is(#zz, main) .orp-roles .orp-role:nth-child(n + 5) {
+    display: none !important;
+  }
+  body:has(.hero9, nav) :is(#zz, main) #games .slide img {
+    object-fit: contain !important;
+    object-position: 50% 12% !important;
+    background: #05041a;
+  }
 }
-nav>a:has(>img)+.orp-word{margin-inline-start:2px}
+nav > a:has(> img) + .orp-word {
+  margin-inline-start: 2px;
+}

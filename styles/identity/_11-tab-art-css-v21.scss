@@ -1,35 +1,265 @@
 /* v21 tab illustration motion: transform/opacity only, one panel at a time */
-@keyframes orpLit{0%,100%{opacity:.62;transform:scale(1)}18%,32%{opacity:1;transform:scale(1.14)}50%{opacity:.8;transform:scale(1)}}
-@keyframes orpDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes orpTravel{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
-@keyframes orpSweep{to{transform:rotate(360deg)}}
-@keyframes orpPiece1{0%,8%{transform:translate(-150px,-70px) scale(.7);opacity:0}22%,62%{transform:translate(-46px,-40px) scale(1);opacity:1}78%,100%{transform:translate(-120px,-60px) scale(.8);opacity:0}}
-@keyframes orpPiece2{0%,8%{transform:translate(150px,-50px) scale(.7);opacity:0}24%,62%{transform:translate(30px,-40px) scale(1);opacity:1}80%,100%{transform:translate(130px,-70px) scale(.8);opacity:0}}
-@keyframes orpPiece3{0%,8%{transform:translate(0,90px) scale(.7);opacity:0}26%,62%{transform:translate(-16px,18px) scale(1);opacity:1}82%,100%{transform:translate(20px,90px) scale(.8);opacity:0}}
-@media(prefers-reduced-motion:no-preference){
-body:has(.hero9,nav) .work-panel>.phase-diagram{isolation:isolate}
-body:has(.hero9,nav) .work-panel>.phase-diagram::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 763 137' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 20 250 140 380 70 S640 10 763 60' fill='none' stroke='%23C9B8FF' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;animation:orpDraw 1s cubic-bezier(.645,.045,.355,1) .35s both}
-body:has(.hero9,nav) .work-panel>.phase-diagram::after{content:"";position:absolute;left:0;top:0;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:#E6DCFF;box-shadow:0 0 12px rgba(201,184,255,.8);offset-path:path("M0 100 C150 20 250 140 380 70 S640 10 763 60");offset-rotate:0deg;opacity:0;animation:orpTravel 8s ease-in-out 1.5s infinite;pointer-events:none}
-body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node{animation:orpLit 8s ease-in-out infinite}
-body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node.n1{animation-delay:.8s}
-body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node.n2{animation-delay:2.4s}
-body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node.n3{animation-delay:4s}
-body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node.n4{animation-delay:5.6s}
-/* jams: ring that fills with an orbiting marker */
-body:has(.hero9,nav) .jam-diagram .phase-diagram{isolation:isolate}
-body:has(.hero9,nav) .jam-diagram .phase-diagram::before{content:"";position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,rgba(201,184,255,0) 0,rgba(201,184,255,.1) 60%,rgba(201,184,255,.75) 100%);-webkit-mask:radial-gradient(circle,transparent 47px,#000 48px,#000 53px,transparent 54px);mask:radial-gradient(circle,transparent 47px,#000 48px,#000 53px,transparent 54px);animation:orpSweep 10s linear infinite}
-body:has(.hero9,nav) .jam-diagram .phase-diagram::after{content:"";position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;pointer-events:none;background:radial-gradient(circle at 50% 3px,#fff 0,#E6DCFF 3px,rgba(201,184,255,0) 6px);animation:orpSweep 10s linear infinite}
-/* games: three pixel pieces assemble, hold, drift apart */
-body:has(.hero9,nav) .work-panel.upcoming{isolation:isolate}
-body:has(.hero9,nav) .work-panel.upcoming::before,body:has(.hero9,nav) .work-panel.upcoming::after,body:has(.hero9,nav) .work-panel.upcoming .phase-label::after{content:"";position:absolute;pointer-events:none;width:16px;height:16px;border-radius:4px;background:#C9B8FF;opacity:0;z-index:1}
-body:has(.hero9,nav) .work-panel.upcoming::before{left:50%;bottom:92px;background:#8E6BE0;animation:orpPiece1 14s ease-in-out infinite}
-body:has(.hero9,nav) .work-panel.upcoming::after{left:50%;bottom:92px;animation:orpPiece2 14s ease-in-out infinite}
-body:has(.hero9,nav) .work-panel.upcoming .phase-label::after{right:26%;bottom:-1px;position:fixed;display:none}
+@keyframes orpLit {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  18%,
+  32% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
 }
-@media(max-width:759px){body:has(.hero9,nav) .work-panel>.phase-diagram::after{display:none}}
-html.orp-wf-off .work-panel *,html.orp-wf-off .work-panel::before,html.orp-wf-off .work-panel::after,html.orp-wf-off .work-panel *::before,html.orp-wf-off .work-panel *::after{animation-play-state:paused!important}
+@keyframes orpDraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes orpTravel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes orpSweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orpPiece1 {
+  0%,
+  8% {
+    transform: translate(-150px, -70px) scale(0.7);
+    opacity: 0;
+  }
+  22%,
+  62% {
+    transform: translate(-46px, -40px) scale(1);
+    opacity: 1;
+  }
+  78%,
+  100% {
+    transform: translate(-120px, -60px) scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes orpPiece2 {
+  0%,
+  8% {
+    transform: translate(150px, -50px) scale(0.7);
+    opacity: 0;
+  }
+  24%,
+  62% {
+    transform: translate(30px, -40px) scale(1);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translate(130px, -70px) scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes orpPiece3 {
+  0%,
+  8% {
+    transform: translate(0, 90px) scale(0.7);
+    opacity: 0;
+  }
+  26%,
+  62% {
+    transform: translate(-16px, 18px) scale(1);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translate(20px, 90px) scale(0.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.hero9, nav) .work-panel > .phase-diagram {
+    isolation: isolate;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 763 137' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C150 20 250 140 380 70 S640 10 763 60' fill='none' stroke='%23C9B8FF' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      0 0/100% 100% no-repeat;
+    animation: orpDraw 1s cubic-bezier(0.645, 0.045, 0.355, 1) 0.35s both;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #e6dcff;
+    box-shadow: 0 0 12px rgba(201, 184, 255, 0.8);
+    offset-path: path("M0 100 C150 20 250 140 380 70 S640 10 763 60");
+    offset-rotate: 0deg;
+    opacity: 0;
+    animation: orpTravel 8s ease-in-out 1.5s infinite;
+    pointer-events: none;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node {
+    animation: orpLit 8s ease-in-out infinite;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n1 {
+    animation-delay: 0.8s;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n2 {
+    animation-delay: 2.4s;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n3 {
+    animation-delay: 4s;
+  }
+  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n4 {
+    animation-delay: 5.6s;
+  }
+  /* jams: ring that fills with an orbiting marker */
+  body:has(.hero9, nav) .jam-diagram .phase-diagram {
+    isolation: isolate;
+  }
+  body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    background: conic-gradient(
+      from 0deg,
+      rgba(201, 184, 255, 0) 0,
+      rgba(201, 184, 255, 0.1) 60%,
+      rgba(201, 184, 255, 0.75) 100%
+    );
+    -webkit-mask: radial-gradient(
+      circle,
+      transparent 47px,
+      #000 48px,
+      #000 53px,
+      transparent 54px
+    );
+    mask: radial-gradient(
+      circle,
+      transparent 47px,
+      #000 48px,
+      #000 53px,
+      transparent 54px
+    );
+    animation: orpSweep 10s linear infinite;
+  }
+  body:has(.hero9, nav) .jam-diagram .phase-diagram::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 3px,
+      #fff 0,
+      #e6dcff 3px,
+      rgba(201, 184, 255, 0) 6px
+    );
+    animation: orpSweep 10s linear infinite;
+  }
+  /* games: three pixel pieces assemble, hold, drift apart */
+  body:has(.hero9, nav) .work-panel.upcoming {
+    isolation: isolate;
+  }
+  body:has(.hero9, nav) .work-panel.upcoming::before,
+  body:has(.hero9, nav) .work-panel.upcoming::after,
+  body:has(.hero9, nav) .work-panel.upcoming .phase-label::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #c9b8ff;
+    opacity: 0;
+    z-index: 1;
+  }
+  body:has(.hero9, nav) .work-panel.upcoming::before {
+    left: 50%;
+    bottom: 92px;
+    background: #8e6be0;
+    animation: orpPiece1 14s ease-in-out infinite;
+  }
+  body:has(.hero9, nav) .work-panel.upcoming::after {
+    left: 50%;
+    bottom: 92px;
+    animation: orpPiece2 14s ease-in-out infinite;
+  }
+  body:has(.hero9, nav) .work-panel.upcoming .phase-label::after {
+    right: 26%;
+    bottom: -1px;
+    position: fixed;
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  body:has(.hero9, nav) .work-panel > .phase-diagram::after {
+    display: none;
+  }
+}
+html.orp-wf-off .work-panel *,
+html.orp-wf-off .work-panel::before,
+html.orp-wf-off .work-panel::after,
+html.orp-wf-off .work-panel *::before,
+html.orp-wf-off .work-panel *::after {
+  animation-play-state: paused !important;
+}
 /* v21 ticker glued to the hero, original thickness; token gap only after it */
-body:has(.hero9,nav) main>:is(.mq,#zz){margin-top:0!important;padding-top:20px!important;padding-bottom:20px!important}
-@media(max-width:759px){body:has(.hero9,nav) main>:is(.mq,#zz){padding-top:16px!important;padding-bottom:16px!important}}
-body:has(.hero9,nav) main>:is(.hero9,#zz)+:is(.mq,#zy){margin-top:0!important}
-@media(max-width:759px){body:has(.hero9,nav) .work-panel.upcoming::before,body:has(.hero9,nav) .work-panel.upcoming::after{bottom:46px}}
+body:has(.hero9, nav) main > :is(.mq, #zz) {
+  margin-top: 0 !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+@media (max-width: 759px) {
+  body:has(.hero9, nav) main > :is(.mq, #zz) {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+}
+body:has(.hero9, nav) main > :is(.hero9, #zz) + :is(.mq, #zy) {
+  margin-top: 0 !important;
+}
+@media (max-width: 759px) {
+  body:has(.hero9, nav) .work-panel.upcoming::before,
+  body:has(.hero9, nav) .work-panel.upcoming::after {
+    bottom: 46px;
+  }
+}
