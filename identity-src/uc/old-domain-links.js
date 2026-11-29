@@ -7,6 +7,7 @@
     "/en/news/": 1,
     "/en/about/": 1,
     "/en/join/": 1,
+    "/en/seasons/": 1,
     "/en/news/brackeys-game-jam-2026-2/": 1,
     "/en/news/gmtk-game-jam-2026/": 1,
     "/en/news/orpita-mini-game-jam-2026/": 1,

@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "identity": "node scripts/build-identity.mjs",
-    "test": "node tests/run.mjs && node tests/ar.mjs && node tests/pages.mjs && node tests/gallery.mjs && node tests/info.mjs",
+    "test": "node tests/run.mjs && node tests/ar.mjs && node tests/pages.mjs && node tests/seasons.mjs && node tests/gallery.mjs && node tests/info.mjs",
     "test:visual": "V43_DIR=../orpita-studio-web/preview-site node tests/compare-with-v43.mjs",
     "serve": "node tests/static-server.mjs out 4100"
   },
