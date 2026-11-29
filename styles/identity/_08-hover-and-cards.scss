@@ -1,0 +1,26 @@
+/* v15 hover: only on clickable elements; cards that are not links do not react */
+@media(hover:hover){
+body:has(.hero9,nav) .work-tab,body:has(.hero9,nav) .role,body:has(.hero9,nav) .gt,body:has(.hero9,nav) .hero10-pause,body:has(.hero9,nav) .chapter-card{transition:transform .25s ease,background-color .25s ease,color .25s ease,filter .25s ease,box-shadow .25s ease}
+body:has(.hero9,nav) .work-tab[aria-expanded=false]:hover .tab-name{color:#E6E0F5!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=false]:hover .num{color:#E6E0F5!important;background-color:rgba(255,255,255,.1)!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=false]:hover{transform:translateY(-1px)}
+body:has(.hero9,nav) .role:hover{transform:translateY(-2px)}
+body:has(.hero9,nav) .role:hover svg{color:#fff}
+body:has(.hero9,nav) .gt:not(.on):hover{transform:translateY(-2px)}
+body:has(.hero9,nav) .gt:not(.on):hover img{transform:scale(1.04)}
+body:has(.hero9,nav) .gt img{transition:transform .35s ease,opacity .25s ease,filter .25s ease}
+body:has(.hero9,nav) .timeline-node:hover .timeline-orb{transform:scale(1.12)}
+body:has(.hero9,nav) .timeline-orb{transition:transform .25s ease,border-color .2s}
+body:has(.hero9,nav) .chapter-card:hover,body:has(.hero9,nav) .timeline-live:hover{transform:translateY(-2px)!important}
+body:has(.hero9,nav) .mqt span{transition:-webkit-text-stroke-color .25s ease,color .25s ease}
+body:has(.hero9,nav) .mqt span:hover{-webkit-text-stroke-color:rgba(255,255,255,.75)!important}
+body:has(.hero9,nav) .hero9 .hero10-pause:hover{transform:scale(1.07)!important;background:rgba(255,255,255,.1)!important}}
+@media(prefers-reduced-motion:reduce){body:has(.hero9,nav) :is(.work-tab,.role,.gt,.chapter-card,.hero10-pause):hover{transform:none!important}}
+/* v24 cards react on hover; links/buttons inside stay in place (individual translate property counters the lift) */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+body:has(.hero9,nav) :is(.nc,.closing-path,.game-dossier){transition:translate .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
+body:has(.hero9,nav) :is(#zz,main) :is(.nc,.closing-path,.game-dossier):hover{translate:0 -4px;box-shadow:0 26px 50px -22px rgba(124,89,210,.55),inset 0 1px 0 rgba(255,255,255,.14)!important}
+body:has(.hero9,nav) :is(#zz,main) :is(.nc,.closing-path,.game-dossier) :is(a,button){translate:0 0;transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease,color .25s ease,translate .28s cubic-bezier(.2,.7,.2,1)!important}
+body:has(.hero9,nav) :is(#zz,main) :is(.nc,.closing-path,.game-dossier):hover :is(a,button){translate:0 4px}
+body:has(.hero9,nav) .work-panel{transition:box-shadow .3s ease}
+body:has(.hero9,nav) :is(#zz,main) .work-panel:hover{box-shadow:0 30px 60px -28px rgba(124,89,210,.5),inset 0 1px 0 rgba(255,255,255,.1)!important}}

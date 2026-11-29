@@ -1,0 +1,6 @@
+/* v25 WebGL tab art: one shared canvas, behind the panel content; v21 CSS art is the fallback when it is not running */
+.orp-gl-cv{pointer-events:none;z-index:-1;border-radius:0}
+html.orp-gl .work-panel{isolation:isolate}
+html.orp-gl body:has(.hero9,nav) :is(.work-panel>.phase-diagram,.jam-diagram .phase-diagram)::before,html.orp-gl body:has(.hero9,nav) :is(.work-panel>.phase-diagram,.jam-diagram .phase-diagram)::after,html.orp-gl body:has(.hero9,nav) .work-panel.upcoming::before,html.orp-gl body:has(.hero9,nav) .work-panel.upcoming::after{display:none!important}
+html.orp-gl body:has(.hero9,nav) svg.phase-art path:nth-of-type(2),html.orp-gl body:has(.hero9,nav) svg.phase-art path:nth-of-type(3){opacity:0}
+html.orp-gl body:has(.hero9,nav) .work-panel>.phase-diagram .diagram-node{animation:none!important;opacity:calc(.55 + .45*var(--lit,0));transform:scale(calc(1 + .14*var(--lit,0)))}

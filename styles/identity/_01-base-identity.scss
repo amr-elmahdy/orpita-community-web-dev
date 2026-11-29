@@ -1,0 +1,78 @@
+body:has(.hero9,nav){--bg:#040316;--ink:#F5F0F8;--mute:#D2D3DA;--line:rgba(255,255,255,.14);--v1:rgba(34,27,78,.6);--v2:rgba(46,37,104,.6);--v3:#6A46B8;--v4:#B9A4FF;--v5:#EDE8FF;background-color:#040316!important;background-image:radial-gradient(75% 40% at 100% 100%,rgba(91,63,208,.14),transparent 72%)!important}
+body:has(.hero9,nav) h1,body:has(.hero9,nav) h2,body:has(.hero9,nav) h3,body:has(.hero9,nav) h4,body:has(.hero9,nav) h2.section-title,body:has(.hero9,nav) .games-heading h2,body:has(.hero9,nav) .work-panel h3,body:has(.hero9,nav) .work-heading,body:has(.hero9,nav) .game-dossier h3,body:has(.hero9,nav) .journey-title,body:has(.hero9,nav) .journey-step:nth-last-child(2) .timeline-node .journey-title,body:has(.hero9,nav) #join .closing-path h3,body:has(.hero9,nav) .when-card h4{color:#FFFFFF!important}
+body:has(.hero9,nav) h2.section-title+p,body:has(.hero9,nav) .sh p,body:has(.hero9,nav) .when-join-head p,body:has(.hero9,nav) #story>.wrap>.sh p,body:has(.hero9,nav) .journey-news .sh p{color:#D2D3DA!important}
+body:has(.hero9,nav) .hero9 .h9-desc,body:has(.hero9,nav) .hero9 p,body:has(.hero9,nav) .work-panel p,body:has(.hero9,nav) .step p,body:has(.hero9,nav) .nc p,body:has(.hero9,nav) .nc-copy p,body:has(.hero9,nav) .journey-news .nc-copy p,body:has(.hero9,nav) .chapter-card p,body:has(.hero9,nav) .journey-next p,body:has(.hero9,nav) .when-card p,body:has(.hero9,nav) .when-card h4 span,body:has(.hero9,nav) #join .closing-path p,body:has(.hero9,nav) .cta p{color:#F5F0F8!important}
+body:has(.hero9,nav) .game-dossier dt,body:has(.hero9,nav) .product-metrics span,body:has(.hero9,nav) .jam-results>div,body:has(.hero9,nav) .jam-footnote{color:#D2D3DA!important}
+body:has(.hero9,nav) .game-dossier dd,body:has(.hero9,nav) .product-metrics strong,body:has(.hero9,nav) .role-label{color:#F5F0F8!important}
+body:has(.hero9,nav) .mono,body:has(.hero9,nav) .gd-eyebrow,body:has(.hero9,nav) .timeline-node>.mono,body:has(.hero9,nav) #join .closing-intro>.mono,body:has(.hero9,nav) #join .closing-path>.mono,body:has(.hero9,nav) .work-panel .phase-label,body:has(.hero9,nav) .hero9 .h21-stats span{color:#D2D3DA!important}
+body:has(.hero9,nav) footer,body:has(.hero9,nav) footer a{color:#D2D3DA!important}
+body:has(.hero9,nav) .hero9:before{background:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(106,70,184,.07),transparent 74%),radial-gradient(ellipse 80% 60% at 50% 70%,rgba(58,37,138,.05),transparent 75%)!important}
+body:has(.hero9,nav) .hero9:after{background:radial-gradient(ellipse 60% 70% at 50% 20%,rgba(4,3,22,.72),transparent 95%)!important}
+body:has(.hero9,nav) .hero9 .grad,body:has(.hero9,nav) .hero9 .h9-final,body:has(.hero9,nav) .h9-middle span{color:#E6DDFF!important}
+body:has(.hero9,nav) .hero10-pause,body:has(.hero9,nav) .ticker-toggle{color:#D2D3DA!important;border-color:rgba(255,255,255,.25)!important}
+body:has(.hero9,nav) .btn:not(.s){background:#6A46B8!important;color:#fff!important;border:0!important;box-shadow:0 14px 34px -14px rgba(106,70,184,.8),inset 0 1px rgba(255,255,255,.25)!important}
+body:has(.hero9,nav) .btn.s,body:has(.hero9,nav) .section-action .btn,body:has(.hero9,nav) .journey-news .btn,body:has(.hero9,nav) #story .btn:not(.s),body:has(.hero9,nav) .info .btn{background:rgba(106,70,184,.22)!important;color:#fff!important;border:1px solid rgba(201,184,255,.4)!important;box-shadow:none!important}
+body:has(.hero9,nav) .when-join .section-action .btn{background:#6A46B8!important;color:#fff!important;border:0!important;box-shadow:0 14px 34px -14px rgba(106,70,184,.8)!important}
+body:has(.hero9,nav) .info .game-actions .btn:not(.s){background:#6A46B8!important;color:#fff!important;border:0!important}
+body:has(.hero9,nav) #join .closing-path .closing-business,body:has(.hero9,nav) #join .closing-path:last-child .btn{background:rgba(106,70,184,.22)!important;color:#fff!important;border:1px solid rgba(201,184,255,.4)!important;box-shadow:none!important}
+body:has(.hero9,nav) .mq{background:linear-gradient(90deg,#040316,rgba(106,70,184,.10) 50%,#040316)!important;border-block:1px solid rgba(201,184,255,.22)!important}
+body:has(.hero9,nav) .mq .mqt span,body:has(.hero9,nav) .mq .mqt span:nth-child(n+6){color:#D2D3DA!important}
+body:has(.hero9,nav) .mqt span:after{background:#9B7BE6!important;box-shadow:0 0 14px #9B7BE6!important}
+body:has(.hero9,nav) .work-tab{color:#F5F0F8!important}
+body:has(.hero9,nav) .work-tab .num{color:#fff!important;border:1px solid rgba(201,184,255,.4)!important;background:rgba(34,27,78,.6)!important}
+body:has(.hero9,nav) .work-tab .tab-note{color:#D2D3DA!important}
+body:has(.hero9,nav) .work-tab:not([aria-expanded=true]):after{background:linear-gradient(135deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important;border:1px solid rgba(201,184,255,.22)!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true]{background:#6A46B8!important;color:#fff!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true] .num{background:#fff!important;color:rgba(46,37,104,.6)!important;border-color:#fff!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true] .tab-note{color:#fff!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true]:before{background:#fff!important;box-shadow:none!important}
+body:has(.hero9,nav) .work-panel,body:has(.hero9,nav) .work-panel.upcoming{background:linear-gradient(135deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important;border:1px solid rgba(201,184,255,.25)!important;border-radius:23px}
+body:has(.hero9,nav) .work-phase{background:rgba(255,255,255,.06)!important;border-color:rgba(201,184,255,.25)!important}
+body:has(.hero9,nav) .diagram-node{color:#fff!important;border-color:rgba(201,184,255,.45)!important;background:rgba(34,27,78,.6)!important}
+body:has(.hero9,nav) .diagram-dot{background:#C9B8FF!important;box-shadow:0 0 12px rgba(201,184,255,.5)!important}
+body:has(.hero9,nav) .work-tab .tab-icon{color:#D2D3DA!important}
+body:has(.hero9,nav) .role-icon{color:#fff!important;border:1px solid rgba(201,184,255,.3)!important;background:linear-gradient(135deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important}
+body:has(.hero9,nav) .role-new,body:has(.hero9,nav) .roles-grid .role-icon .role-new{background:rgba(201,184,255,.24)!important;color:#fff!important;border:1px solid rgba(201,184,255,.45)!important}
+body:has(.hero9,nav) .when-card{background:linear-gradient(180deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important;box-shadow:inset 0 0 0 1px rgba(201,184,255,.22)!important}
+body:has(.hero9,nav) .when-card-media:after{background:linear-gradient(transparent 50%,rgba(43,27,107,.95))!important}
+body:has(.hero9,nav) .gstage{background:#040316!important;border-color:rgba(201,184,255,.22)!important;box-shadow:0 50px 100px -40px rgba(106,70,184,.6)!important}
+body:has(.hero9,nav) .game-dossier{border:1px solid rgba(201,184,255,.25)!important;background:linear-gradient(140deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important}
+body:has(.hero9,nav) .game-dossier dl,body:has(.hero9,nav) .product-metrics,body:has(.hero9,nav) .game-dossier dl>div,body:has(.hero9,nav) .jam-results>div{border-color:rgba(201,184,255,.18)!important}
+body:has(.hero9,nav) .jam-results strong{color:#fff!important}
+body:has(.hero9,nav) .gt.on{border-color:#6A46B8!important;box-shadow:0 10px 28px -14px rgba(106,70,184,.8)!important}
+body:has(.hero9,nav) .thumb-progress rect{stroke:#C9B8FF!important}
+body:has(.hero9,nav) .journey:before{background:linear-gradient(#6A46B8,rgba(58,37,138,.3))!important}
+body:has(.hero9,nav) .timeline-orb:after{border-color:#9B7BE6!important;background:#040316!important}
+body:has(.hero9,nav) .timeline-node:hover .timeline-orb:after,body:has(.hero9,nav) .timeline-node[aria-expanded=true] .timeline-orb:after{background:#6A46B8!important;border-color:#C9B8FF!important;box-shadow:0 0 18px rgba(106,70,184,.7)!important}
+body:has(.hero9,nav) .journey-next h3{color:#fff!important}
+body:has(.hero9,nav) .upcoming-tag,body:has(.hero9,nav) .work-panel.upcoming .phase-label{color:#D2D3DA!important;border-color:rgba(201,184,255,.5)!important}
+body:has(.hero9,nav) .journey-next .journey-dot{border-color:#C9B8FF!important}
+body:has(.hero9,nav) .journey-next:before{border-top-color:rgba(201,184,255,.5)!important}
+body:has(.hero9,nav) .chapter-card{background:linear-gradient(140deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important;border:1px solid rgba(201,184,255,.3)!important}
+body:has(.hero9,nav) #story .journey-news .nc{background:linear-gradient(145deg,rgba(60,47,130,.58),rgba(34,27,78,.58))!important;border:1px solid rgba(201,184,255,.25)!important}
+body:has(.hero9,nav) #story .journey-news .im,body:has(.hero9,nav) .nc .im:after{background-color:rgba(34,27,78,.6)!important}
+body:has(.hero9,nav) #story .journey-news .nc .mono{color:#D2D3DA!important}
+body:has(.hero9,nav) .cta,body:has(.hero9,nav) #join.closing-connect{background:radial-gradient(70% 110% at 20% 0,#41358A,rgba(46,37,104,.6) 55%,#120E3C)!important;border-color:rgba(201,184,255,.3)!important}
+body:has(.hero9,nav) #join .closing-path{background:rgba(4,3,22,.5)!important;border-color:rgba(201,184,255,.3)!important}
+body:has(.hero9,nav) .prog{background:linear-gradient(90deg,rgba(46,37,104,.6),#6A46B8)!important}
+body:has(.hero9,nav) .work-panel,body:has(.hero9,nav) .work-panel.upcoming{background:rgba(46,37,104,.6)!important;border:0!important;box-shadow:none!important;border-radius:0 23px 23px 23px!important}
+body:has(.hero9,nav) .work-phase:nth-last-child(2) .work-panel{border-radius:23px!important}
+body:has(.hero9,nav) .work-phase:nth-last-child(1) .work-panel{border-radius:23px 23px 23px 0!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true]{background:linear-gradient(90deg,rgba(70,56,146,.62),rgba(46,37,104,.6) 88%)!important;border-radius:23px 0 0 23px!important;color:#fff!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true]:after{display:none!important}
+@media(max-width:759px){
+body:has(.hero9,nav) .work-phase{background:none!important;border-color:transparent!important;box-shadow:none!important}
+body:has(.hero9,nav) .work-phase:nth-child(n) .work-panel{border-radius:0 0 23px 23px!important}
+}
+
+body:has(.hero9,nav) #roles p,body:has(.hero9,nav) .sh>p,body:has(.hero9,nav) section>.wrap>p{color:#D2D3DA!important}
+
+
+body:has(.hero9,nav) .work-panel,body:has(.hero9,nav) .work-tab[aria-expanded=true],body:has(.hero9,nav) .when-card,body:has(.hero9,nav) .game-dossier,body:has(.hero9,nav) .chapter-card,body:has(.hero9,nav) #story .journey-news .nc,body:has(.hero9,nav) .role-icon,body:has(.hero9,nav) .work-tab:not([aria-expanded=true]):after,body:has(.hero9,nav) #join .closing-path{-webkit-backdrop-filter:blur(20px) saturate(1.2)!important;backdrop-filter:blur(20px) saturate(1.2)!important}
+body:has(.hero9,nav) .work-tab[aria-expanded=true]{border:0!important;outline:0!important}
+
+body:has(.hero9,nav){position:relative}
+body:has(.hero9,nav)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(214,203,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(214,203,255,.075) 1px,transparent 1px);background-size:56px 56px;background-position:-28px 0}
+body:has(.hero9,nav)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(4,3,22,0) 0,rgba(4,3,22,.65) 45%,#040316 90%)}
+body:has(.hero9,nav) .hero9{background:linear-gradient(to top,rgba(4,3,22,.97) 0,rgba(4,3,22,.82) 32%,rgba(4,3,22,.4) 60%,rgba(4,3,22,0) 85%)!important}
+
