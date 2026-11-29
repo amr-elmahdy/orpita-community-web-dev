@@ -1,0 +1,7 @@
+[
+  "shared/footer-builder.js",
+  "uc/build-footer.js",
+  "shared/nav-menu.js",
+  "uc/old-domain-links.js",
+  "uc/build-nav.js"
+]

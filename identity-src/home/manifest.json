@@ -1,0 +1,17 @@
+[
+  "shared/footer-builder.js",
+  "home/02-nav-indicator.js",
+  "home/03-archive-art-label.js",
+  "home/04-timeline-snap.js",
+  "home/05-work-tab-motion.js",
+  "home/06-hero-foot-link.js",
+  "home/07-join-roles-carousel.js",
+  "home/08-footer-swap.js",
+  "home/09-hero-offscreen-pause.js",
+  "home/10-roles-edge-fade.js",
+  "home/11-hero-height-var.js",
+  "home/12-workflow-offscreen-pause.js",
+  "home/13-vendor-ogl-and-tab-art.js",
+  "shared/nav-menu.js",
+  "shared/old-domain-links.js"
+]

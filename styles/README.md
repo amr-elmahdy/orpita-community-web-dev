@@ -33,3 +33,11 @@ styles/
 ## Notes on the layered files
 
 The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep the history of the design: each file is one design round that refines or overrides the earlier ones. They are split by topic but still depend on their order. Merging them into one rule per component is possible but needs a visual check after every merge.
+
+## Identity scripts
+
+The scripts served from `public/identity/` are built from readable parts in `identity-src/`
+(`home`, `site` and `uc` each have a `manifest.json`; shared parts are in `identity-src/shared/`).
+Edit the parts, then run `npm run identity`. `node scripts/build-identity.mjs --check` fails when a
+served file is out of date. The OGL WebGL library and the tab-art shaders are in
+`identity-src/home/13-vendor-ogl-and-tab-art.js` and are not edited by hand.

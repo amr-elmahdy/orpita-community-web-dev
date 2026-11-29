@@ -1,0 +1,6 @@
+[
+  "shared/footer-builder.js",
+  "site/hydration-gated-nav.js",
+  "site/nav-menu-inner-pages.js",
+  "shared/old-domain-links.js"
+]
