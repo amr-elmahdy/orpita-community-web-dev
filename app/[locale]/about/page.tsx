@@ -1,9 +1,7 @@
 /** About page route (/en/about, /ar/about). English copy on both routes until the Arabic text exists. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import AboutPage, { type CoreMemberCard } from '@/components/page/about/AboutPage';
-import { team } from '@/data/team';
-import { fetchCoreMembers } from '@/lib/profiles/server';
+import AboutPage from '@/components/page/about/AboutPage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
@@ -29,23 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  // Approved core members (verified orpita mark) lead the team cards; a failed
-  // read or an empty list falls back to the static team in data/team. Curated
-  // data/team entries enrich role and portrait when the slug matches: the mark
-  // decides who shows and links the profile, the curated copy keeps its wording.
-  const core: CoreMemberCard[] = await fetchCoreMembers()
-    .then((rows) =>
-      rows.map((p) => {
-        const curated = team.find((t) => t.slug === p.slug);
-        return {
-          slug: p.slug,
-          name: p.displayName,
-          role: curated?.role ?? p.orpita!.role,
-          photo: p.avatarUrl ?? curated?.photo,
-          linkedin: p.links?.linkedin ?? curated?.linkedin,
-        };
-      }),
-    )
-    .catch(() => []);
-  return <AboutPage locale={locale} m={getMessages(locale)} coreMembers={core} />;
+  // Profiles are parked: the team section shows the full curated board from
+  // data/team again. The core-member cards from the profiles project stay in
+  // AboutPage behind a non-empty coreMembers prop for when profiles launch.
+  return <AboutPage locale={locale} m={getMessages(locale)} />;
 }

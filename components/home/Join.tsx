@@ -18,7 +18,7 @@ export default function Join({ locale, m }: { locale: Locale; m: Messages }) {
           <span className="mono">{t.memberEyebrow}</span>
           <h3>{t.memberTitle}</h3>
           <p>{t.memberText}</p>
-          <a className="btn" href={`${SITE.origin}/${locale}/about/join-us/`}>
+          <a className="btn" href={`/${locale}/join/`}>
             {t.memberCta}
             <Arrow />
           </a>

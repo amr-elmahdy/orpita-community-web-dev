@@ -1,0 +1,35 @@
+/* Hero pause button as a round icon button, and larger stat labels. Loaded after the older hero rules. */
+.hero9 .h21-stats span {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.hero9 .hero10-pause {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #ffffff1f;
+  color: #a99ac2;
+  font-size: 0;
+}
+.hero9 .hero10-pause:focus-visible,
+.hero9 .hero10-pause:hover {
+  color: #e3d7ff;
+  border-color: #c9b2ff66;
+}
+.hero9 .hero10-pause svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.hero9 .hero10-pause .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

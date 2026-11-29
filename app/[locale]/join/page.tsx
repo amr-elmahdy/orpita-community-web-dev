@@ -1,7 +1,7 @@
-/** Sign-in route (/en/signin, /ar/signin). English copy on both routes until Arabic text exists. */
+/** Join page route (/en/join, /ar/join). English copy on both routes until the Arabic text exists. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SignInPage from '@/components/page/signin/SignInPage';
+import JoinPage from '@/components/page/join/JoinPage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
@@ -15,10 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   return pageMetadata({
     locale,
-    path: 'signin/',
-    title: 'Sign in to Orpita Community',
-    description: 'Sign in with Google or an email link to create and manage your Orpita Community member profile.',
-    image: '/images/games/the-last-lantern/the-last-lantern-banner.webp',
+    path: 'join/',
+    title: 'Join Orpita Team',
+    description:
+      'Apply to join Orpita Community: the season countdown, our committees, the four steps to join, and answers to common questions.',
+    image: '/images/orpita.webp',
     type: 'website',
   });
 }
@@ -26,5 +27,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <SignInPage locale={locale} m={getMessages(locale)} />;
+  return <JoinPage locale={locale} m={getMessages(locale)} />;
 }

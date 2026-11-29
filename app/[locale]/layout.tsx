@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { dirOf, isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { canonicalFor, INDEXABLE, jsonLdFor, SITE } from '@/lib/site';
+import Script from 'next/script';
 import '@/styles/globals.scss';
 
 export const dynamicParams = false;
@@ -54,6 +55,7 @@ export default async function LocaleLayout({
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
         {children}
+        <Script src="/identity/boot.js" strategy="afterInteractive" />
       </body>
     </html>
   );
