@@ -2,37 +2,71 @@
  * Seasons page (/en/seasons, /ar/seasons). English copy on both routes until the Arabic text exists.
  *
  * The record of every season: what each one ran, what it made, where it competed, who it worked
- * with and what was written about it. The three-phase explanation of a season stays on the Join
- * page; this page links there instead of repeating it.
+ * with and who led it. The three-phase explanation of a season stays on the Join page; this page
+ * links there instead of repeating it.
  */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import SubNav from "../SubNav";
-import { getArticle, getGame } from "@/content";
+import { getGame } from "@/content";
+import { getGameFacts } from "@/data/games";
 import { seasons } from "@/data/seasons";
+import { team } from "@/data/team";
+import { newsRows, type NewsRow } from "../news/data";
 import SeasonTabs, { type SeasonView } from "./SeasonTabs";
+import SeasonsMotion from "./SeasonsMotion";
 
-/** Turn the season data into view models, pulling game and article titles from the content registry. */
-const views: SeasonView[] = seasons.map((s) => ({
-  number: s.number,
-  label: `Season ${s.number}`,
-  range: s.range,
-  badge: s.badge,
-  tagline: s.tagline,
-  summary: s.summary,
-  notes: s.notes,
-  games: s.games.map((g) => ({ slug: g.slug, title: getGame(g.slug)?.title ?? g.slug, note: g.note })),
-  jams: s.jams,
-  partners: s.partners,
-  articles: s.articles.map((slug) => ({ slug, title: getArticle(slug)?.text.en.title ?? slug })),
-}));
+/** Banner sizes under /images/games/, measured from the files. Keyed by slug. */
+const GAME_IMG: Record<string, { width: number; height: number }> = {
+  "one-more-day": { width: 1350, height: 675 },
+  "the-last-lantern": { width: 960, height: 534 },
+  catastrophe: { width: 960, height: 540 },
+  "final-notice": { width: 960, height: 540 },
+  rewind: { width: 960, height: 540 },
+};
+
+/** Turn the season data into view models, pulling game, article and team details from their registries. */
+const buildViews = (locale: Locale): SeasonView[] => {
+  const news = newsRows(locale);
+  const newsBySlug = new Map<string, NewsRow>(news.map((n) => [n.slug, n]));
+  return seasons.map((s) => ({
+    number: s.number,
+    label: `Season ${s.number}`,
+    range: s.range,
+    badge: s.badge,
+    tagline: s.tagline,
+    summary: s.summary,
+    notes: s.notes,
+    members: s.members,
+    poster: s.poster,
+    board: (s.board ?? team).map((b) => ({
+      name: b.name,
+      role: b.role,
+      photo: "photo" in b ? b.photo : undefined,
+      alt: "alt" in b ? b.alt : undefined,
+      linkedin: "linkedin" in b ? b.linkedin : undefined,
+    })),
+    best: s.best,
+    games: s.games.map((g) => ({
+      slug: g.slug,
+      title: getGame(g.slug)?.title ?? g.slug,
+      note: g.note,
+      href: `/${locale}/games/${g.slug}/`,
+      image: { src: getGameFacts(g.slug)?.image ?? "", ...(GAME_IMG[g.slug] ?? { width: 960, height: 540 }) },
+    })),
+    jams: s.jams,
+    partners: s.partners,
+    articles: s.articles.map((slug) => newsBySlug.get(slug)).filter((a): a is NewsRow => Boolean(a)),
+  }));
+};
 
 const gameCount = new Set(seasons.flatMap((s) => s.games.map((g) => g.slug))).size;
 const jamCount = new Set(seasons.flatMap((s) => s.jams.map((j) => j.name))).size;
 
 export default function SeasonsPage({ locale, m }: { locale: Locale; m: Messages }) {
+  const views = buildViews(locale);
   return (
     <>
       <div className="quiet-bg">
@@ -104,6 +138,7 @@ export default function SeasonsPage({ locale, m }: { locale: Locale; m: Messages
         </section>
       </main>
       <Footer m={m} />
+      <SeasonsMotion />
     </>
   );
 }

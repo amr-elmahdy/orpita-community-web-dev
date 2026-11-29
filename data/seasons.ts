@@ -11,6 +11,13 @@
  *
  * Months are shown, not exact days, because the public posts give the call and the closing, not a
  * "season begins" announcement. Counts are the ones already published on the site; nothing is estimated.
+ *
+ * People:
+ * - Season 1's board is as Amr listed it (30 Nov 2026). Season 2 and 3 use the current team board
+ *   from data/team.ts (resolved in SeasonsPage).
+ * - Season 2's best members: the 4 Nov 2026 post names 9 members, but the names live in poster
+ *   images we could not verify. PENDING AMR: he sends the 9 names, they go into `best` below and
+ *   the section appears. Never photos, names only (his standing rule).
  */
 
 export type SeasonState = "closed" | "upcoming";
@@ -27,11 +34,30 @@ export interface SeasonJam {
   /** The entry Orpita put in, by title. */
   entry: string;
   result: string;
+  /** Jam logo under /images/jams/, shown on the jam card. */
+  image: { src: string; width: number; height: number };
 }
 
 export interface SeasonPartner {
   name: string;
   note: string;
+}
+
+export interface SeasonPoster {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+export interface SeasonBoardMember {
+  name: string;
+  role: string;
+  /** When empty, the card is a monogram, never a photo. */
+  photo?: string;
+  alt?: string;
+  linkedin?: string;
 }
 
 export interface SeasonEntry {
@@ -45,6 +71,13 @@ export interface SeasonEntry {
   summary: string;
   /** Extra lines for a season that has no games or jams yet. */
   notes: string[];
+  /** Members that season, as Amr stated it ("22", "48+"). Undefined when not known. */
+  members?: string;
+  poster?: SeasonPoster;
+  /** Historical board. Undefined means the current team board (data/team.ts). */
+  board?: SeasonBoardMember[];
+  /** Best members of the season, names only. Empty until confirmed; the section stays hidden. */
+  best: { name: string; note?: string }[];
   games: SeasonGame[];
   jams: SeasonJam[];
   partners: SeasonPartner[];
@@ -70,6 +103,7 @@ export const seasons: SeasonEntry[] = [
       "Two committees join the eight: PR and Project Management.",
       "Applications stay open all year. A late application keeps your place in line for the next season.",
     ],
+    best: [],
     games: [],
     jams: [],
     partners: [],
@@ -84,6 +118,15 @@ export const seasons: SeasonEntry[] = [
     summary:
       "Season 2 opened its call for members on 1 February 2026 and closed in November. The team trained inside its committees, ran its own jam as practice, then entered three jams in one year. Two collaborations and a community partnership ran alongside the games.",
     notes: [],
+    members: "48+",
+    poster: {
+      src: "/images/seasons/season-2-call.webp",
+      width: 700,
+      height: 900,
+      alt: "The Season 2 call for members poster",
+      caption: "The post that opened Season 2, February 2026",
+    },
+    best: [],
     games: [
       { slug: "rewind", note: "Made in the community's own mini game jam" },
       { slug: "the-last-lantern", note: "Made for GMTK Game Jam 2026" },
@@ -91,10 +134,30 @@ export const seasons: SeasonEntry[] = [
       { slug: "final-notice", note: "Made for the Spooktober visual novel jam" },
     ],
     jams: [
-      { name: "Orpita Mini Game Jam 2026", entry: "Rewind", result: "The team's own jam, run as training before GMTK" },
-      { name: "GMTK Game Jam 2026", entry: "The Last Lantern", result: "#569 of 10,000+ entries, around the top 5.5%" },
-      { name: "Brackeys Game Jam 2026.2", entry: "Catastrophe", result: "Top 11% of more than 2,300 games, #46 in Visuals" },
-      { name: "Spooktober VN Jam 2026", entry: "Final Notice", result: "Story top 40%, Cinematography top 42.9%, Music top 43.1%" },
+      {
+        name: "Orpita Mini Game Jam 2026",
+        entry: "Rewind",
+        result: "The team's own jam, run as training before GMTK",
+        image: { src: "/images/jams/orpita.webp", width: 135, height: 132 },
+      },
+      {
+        name: "GMTK Game Jam 2026",
+        entry: "The Last Lantern",
+        result: "#569 of 10,000+ entries, around the top 5.5%",
+        image: { src: "/images/jams/gmtk-2026.webp", width: 166, height: 132 },
+      },
+      {
+        name: "Brackeys Game Jam 2026.2",
+        entry: "Catastrophe",
+        result: "Top 11% of more than 2,300 games, #46 in Visuals",
+        image: { src: "/images/jams/brackeys-2026-2.webp", width: 168, height: 132 },
+      },
+      {
+        name: "Spooktober VN Jam 2026",
+        entry: "Final Notice",
+        result: "Story top 40%, Cinematography top 42.9%, Music top 43.1%",
+        image: { src: "/images/jams/spooktober-2026.webp", width: 235, height: 132 },
+      },
     ],
     partners: [
       { name: "Paradox Team", note: "A joint game design project about space science and games" },
@@ -112,8 +175,30 @@ export const seasons: SeasonEntry[] = [
     summary:
       "Orpita began in May 2025 as a volunteer team learning in the open. The first season set the shape everything since has followed: training inside a track, then a jam to put it to use. It closed with the Training of Trainers certificates in September 2025.",
     notes: [],
+    members: "22",
+    poster: {
+      src: "/images/seasons/season-1-certificates.webp",
+      width: 800,
+      height: 746,
+      alt: "The Training of Trainers certificates poster that closed Season 1",
+      caption: "The certificates that closed Season 1, September 2025",
+    },
+    board: [
+      { name: "Amr Elmahdy", role: "Head of Game Design" },
+      { name: "Youssef Amr", role: "Head of Game Dev" },
+      { name: "Esraa Adel", role: "Head of Game Art" },
+      { name: "Maryam Ayman", role: "Head of HR" },
+    ],
+    best: [],
     games: [{ slug: "one-more-day", note: "Made in under 96 hours for GMTK Game Jam 2025" }],
-    jams: [{ name: "GMTK Game Jam 2025", entry: "One More Day", result: "The community's first jam entry" }],
+    jams: [
+      {
+        name: "GMTK Game Jam 2025",
+        entry: "One More Day",
+        result: "The community's first jam entry",
+        image: { src: "/images/jams/gmtk-2025.webp", width: 166, height: 132 },
+      },
+    ],
     partners: [],
     articles: ["orpita-joined-gmtk2025"],
   },

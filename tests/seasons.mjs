@@ -38,8 +38,10 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
       panels: panels.length,
       visible: panels.filter((p) => !p.hidden).length,
       hiddenText: panels.filter((p) => p.hidden).map((p) => p.textContent.length).every((n) => n > 200),
-      games: document.querySelectorAll('[role=tabpanel]:not([hidden]) .sn-block a[href*="/games/"]').length,
-      emptyBlocks: document.querySelectorAll('.sn-block:empty').length,
+      games: document.querySelectorAll('[role=tabpanel]:not([hidden]) .gm-grid a[href*="/games/"]').length,
+      emptyBlocks: document.querySelectorAll('.sn-part:empty').length,
+      picks: document.querySelectorAll('.sn-pick').length,
+      bestSections: document.querySelectorAll('.sn-best').length,
     };
   });
 
@@ -48,9 +50,10 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
   check(`${t} canonical`, info.canon?.endsWith(`/${locale}/seasons/`), info.canon);
   check(`${t} noindex`, /noindex/.test(info.robots || ''));
-  check(`${t} three season tabs, one selected`, info.tabs === 3 && info.selected === 1, `${info.tabs}/${info.selected}`);
+  check(`${t} three season selector cards, one selected`, info.tabs === 3 && info.selected === 1 && info.picks === 3, `${info.tabs}/${info.selected}`);
   check(`${t} three panels, one visible`, info.panels === 3 && info.visible === 1, `${info.panels}/${info.visible}`);
   check(`${t} hidden panels still carry text`, info.hiddenText);
+  check(`${t} best members section held back until names confirmed`, info.bestSections === 0);
   check(`${t} no horizontal overflow`, info.sw <= info.cw, `${info.sw}/${info.cw}`);
   check(`${t} no broken images`, info.broken === 0);
   check(`${t} no console errors`, errors.length === 0, errors.join(' | '));
@@ -66,13 +69,37 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
     return {
       id: panel?.id,
       games: panel?.querySelectorAll('a[href*="/games/"]').length ?? 0,
-      jams: panel?.querySelectorAll('.sn-list li').length ?? 0,
+      jams: panel?.querySelectorAll('.sn-jam').length ?? 0,
+      articles: panel?.querySelectorAll('a[href*="/news/"]').length ?? 0,
+      board: panel?.querySelectorAll('.sn-board .ab-card').length ?? 0,
+      portraits: panel?.querySelectorAll('.sn-board .ab-portrait').length ?? 0,
       h2: panel?.querySelector('h2')?.textContent?.trim() ?? '',
     };
   });
   check(`${t} Season 2 panel opens`, s2.id === 'season-panel-2', s2.id);
   check(`${t} Season 2 has four game links`, s2.games === 4, String(s2.games));
+  check(`${t} Season 2 has four jam cards`, s2.jams === 4, String(s2.jams));
+  check(`${t} Season 2 has four article links`, s2.articles === 4, String(s2.articles));
+  check(`${t} Season 2 team board of six with portraits`, s2.board === 6 && s2.portraits === 6, `${s2.board}/${s2.portraits}`);
   check(`${t} Season 2 heading`, s2.h2.length > 5, s2.h2);
+
+  // Switch to Season 1 and check its historical board (monograms, no photos).
+  await page.evaluate(() => {
+    const tab = [...document.querySelectorAll('[role=tab]')].find((b) => /Season 1/.test(b.textContent || ''));
+    tab?.click();
+  });
+  await new Promise((r) => setTimeout(r, 350));
+  const s1 = await page.evaluate(() => {
+    const panel = [...document.querySelectorAll('[role=tabpanel]')].find((p) => !p.hidden);
+    return {
+      id: panel?.id,
+      board: panel?.querySelectorAll('.sn-board .ab-card').length ?? 0,
+      monos: panel?.querySelectorAll('.sn-board .sn-mono').length ?? 0,
+      photos: panel?.querySelectorAll('.sn-board .ab-portrait').length ?? 0,
+    };
+  });
+  check(`${t} Season 1 panel opens`, s1.id === 'season-panel-1', s1.id);
+  check(`${t} Season 1 board of four, monograms only`, s1.board === 4 && s1.monos === 4 && s1.photos === 0, `${s1.board}/${s1.monos}/${s1.photos}`);
 
   await page.screenshot({ path: `${shots}/${locale}-seasons-${w}.png`, fullPage: true });
   await page.screenshot({ path: `${shots}/${locale}-seasons-${w}-top.png` });
