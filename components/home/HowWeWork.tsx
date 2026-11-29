@@ -8,18 +8,26 @@ import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";
 import WhenCanIJoin from "../shared/WhenCanIJoin";
 
-export default function HowWeWork({ locale, m }: { locale: Locale; m: Messages }) {
+export default function HowWeWork({
+  locale,
+  m,
+}: {
+  locale: Locale;
+  m: Messages;
+}) {
   const t = m.how;
   return (
-    <section className="season-cycle" id="how">
-      <div className="wrap">
-        <div className="work-heading how-heading">
-          <WorkMascot />
-          <h2 className="section-title">{t.title}</h2>
-          <p>{t.text}</p>
+    <>
+      <section className="season-cycle" id="how">
+        <div className="wrap">
+          <div className="work-heading how-heading">
+            <WorkMascot />
+            <h2 className="section-title">{t.title}</h2>
+            <p>{t.text}</p>
+          </div>
+          <WorkCycle label={t.cycleLabel} phases={t.phases} />
         </div>
-        <WorkCycle label={t.cycleLabel} phases={t.phases} />
-      </div>
+      </section>
       <div className="join-roles" id="who-can-join">
         <div className="wrap">
           <div className="roles-heading">
@@ -29,15 +37,12 @@ export default function HowWeWork({ locale, m }: { locale: Locale; m: Messages }
           <RolesGrid labels={t.roles} newTag={t.newTag} />
           <WhenCanIJoin m={m} />
           <div className="section-action">
-            <a
-              className="btn section-primary"
-              href={`${SITE.origin}/${locale}/about/join-us/#open-position`}
-            >
+            <a className="btn section-primary" href={`/${locale}/join/`}>
               {t.seeAll} <Arrow />
             </a>
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

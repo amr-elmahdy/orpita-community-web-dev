@@ -88,8 +88,11 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   check('hero pause label and state', await page.evaluate(() => { const b = document.querySelector('#pause-hero'); return b.textContent === 'Resume hero motion' && b.getAttribute('aria-pressed') === 'true' && document.documentElement.classList.contains('hero-motion-paused'); }));
   await page.click('#pause-hero');
   check('hero resume', await page.evaluate(() => document.querySelector('#pause-hero').textContent === 'Pause hero motion'));
+  // The identity layer hides the ticker toggle on the home page, so only test it while it is shown.
+  if (await page.evaluate(() => document.querySelector('.ticker-toggle').getClientRects().length > 0)) {
   await page.click('.ticker-toggle');
   check('ticker toggle', await page.evaluate(() => document.querySelector('.ticker-toggle').getAttribute('aria-pressed') === 'true' && document.querySelector('.mq').classList.contains('ticker-paused')));
+  }
 
   // work tabs
   await page.evaluate(() => document.querySelector('#how').scrollIntoView());

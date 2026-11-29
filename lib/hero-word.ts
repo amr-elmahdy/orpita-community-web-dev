@@ -66,8 +66,8 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
     const eased = enter ? curve(p, 0.16, 1, 0.3, 1) : curve(p, 0.55, 0, 0.9, 0.45);
     const visible = enter ? eased : 1 - eased;
     word.style.opacity = String(0.18 + 0.82 * visible);
-    word.style.filter = `blur(${12 * (1 - visible)}px)`;
-    word.style.transform = `translateY(${(enter ? 30 : -30) * (1 - visible)}px) scale(${0.94 + 0.06 * visible})`;
+    word.style.filter = `blur(${16 * (1 - visible)}px)`;
+    word.style.transform = `translateY(${(enter ? 18 : -18) * (1 - visible)}px) scale(${0.94 + 0.06 * visible})`;
   };
 
   function frame(now: number) {
@@ -92,14 +92,14 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
       else if (q < seg.exit + seg.enter) paint(seg.txt, (q - seg.exit) / seg.enter, true);
       else rest(seg.txt);
     } else {
-      const span = 3560;
+      const span = 4200;
       const idx = Math.floor(t / span);
       const q = t % span;
       const prev = idx ? STEADY[(idx - 1) % STEADY.length] : HOME;
       const next = STEADY[idx % STEADY.length];
-      if (q < 2800) rest(prev);
-      else if (q < 3100) paint(prev, (q - 2800) / 300, false);
-      else paint(next, (q - 3100) / 460, true);
+      if (q < 3000) rest(prev);
+      else if (q < 3650) paint(prev, (q - 3000) / 650, false);
+      else paint(next, (q - 3650) / 550, true);
     }
   }
 
@@ -118,7 +118,8 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
   return {
     start(entrance) {
       running = true;
-      phase = entrance ? 'entrance' : 'steady';
+      phase = 'steady'; // the entrance sequence is not replayed on the identity design
+      void entrance;
       start = performance.now();
       kick();
     },
