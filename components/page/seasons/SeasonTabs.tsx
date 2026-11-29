@@ -35,15 +35,17 @@ const initials = (name: string) =>
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
 
-/** One person card: portrait when the board made one, a monogram otherwise. Never an unapproved photo. */
+/** One person card: portrait when the board made one, a monogram in the same frame otherwise. Never an unapproved photo. */
 function PersonCard({ p }: { p: SeasonView["board"][number] }) {
   return (
-    <div className={p.photo ? "ab-card" : "ab-card sn-mono-card"}>
+    <div className="ab-card">
       {p.photo ? (
         <img className="ab-portrait" src={p.photo} alt={p.alt ?? `${p.name}, ${p.role}`} width={720} height={766} loading="lazy" />
       ) : (
-        <span className="sn-mono" aria-hidden="true">
-          {initials(p.name)}
+        <span className="ab-portrait sn-frame" role="img" aria-label={`${p.name}, ${p.role}`}>
+          <span className="sn-mono" aria-hidden="true">
+            {initials(p.name)}
+          </span>
         </span>
       )}
       <h3 className="ab-name">{p.name}</h3>

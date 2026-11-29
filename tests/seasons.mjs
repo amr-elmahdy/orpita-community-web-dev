@@ -72,7 +72,8 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
       jams: panel?.querySelectorAll('.sn-jam').length ?? 0,
       articles: panel?.querySelectorAll('a[href*="/news/"]').length ?? 0,
       board: panel?.querySelectorAll('.sn-board .ab-card').length ?? 0,
-      portraits: panel?.querySelectorAll('.sn-board .ab-portrait').length ?? 0,
+      portraits: panel?.querySelectorAll('.sn-board img.ab-portrait').length ?? 0,
+      frames: panel?.querySelectorAll('.sn-board .sn-frame').length ?? 0,
       h2: panel?.querySelector('h2')?.textContent?.trim() ?? '',
     };
   });
@@ -80,10 +81,10 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   check(`${t} Season 2 has four game links`, s2.games === 4, String(s2.games));
   check(`${t} Season 2 has four jam cards`, s2.jams === 4, String(s2.jams));
   check(`${t} Season 2 has four article links`, s2.articles === 4, String(s2.articles));
-  check(`${t} Season 2 team board of six with portraits`, s2.board === 6 && s2.portraits === 6, `${s2.board}/${s2.portraits}`);
+  check(`${t} Season 2 team board of eight, six portraits`, s2.board === 8 && s2.portraits === 6 && s2.frames === 2, `${s2.board}/${s2.portraits}/${s2.frames}`);
   check(`${t} Season 2 heading`, s2.h2.length > 5, s2.h2);
 
-  // Switch to Season 1 and check its historical board (monograms, no photos).
+  // Switch to Season 1 and check its historical board: two real portraits, two monogram frames.
   await page.evaluate(() => {
     const tab = [...document.querySelectorAll('[role=tab]')].find((b) => /Season 1/.test(b.textContent || ''));
     tab?.click();
@@ -94,12 +95,25 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
     return {
       id: panel?.id,
       board: panel?.querySelectorAll('.sn-board .ab-card').length ?? 0,
-      monos: panel?.querySelectorAll('.sn-board .sn-mono').length ?? 0,
-      photos: panel?.querySelectorAll('.sn-board .ab-portrait').length ?? 0,
+      portraits: panel?.querySelectorAll('.sn-board img.ab-portrait').length ?? 0,
+      frames: panel?.querySelectorAll('.sn-board .sn-frame').length ?? 0,
+      founder: !![...document.querySelectorAll('#season-panel-1 .sn-board .ab-role')].find((r) => /Founder, Head of Game Design/.test(r.textContent || '')),
     };
   });
   check(`${t} Season 1 panel opens`, s1.id === 'season-panel-1', s1.id);
-  check(`${t} Season 1 board of four, monograms only`, s1.board === 4 && s1.monos === 4 && s1.photos === 0, `${s1.board}/${s1.monos}/${s1.photos}`);
+  check(`${t} Season 1 board of four: two portraits, two frames`, s1.board === 4 && s1.portraits === 2 && s1.frames === 2, `${s1.board}/${s1.portraits}/${s1.frames}`);
+  check(`${t} Season 1 lists Amr as Founder, Head of Game Design`, s1.founder);
+
+  // Season 3's board stays hidden until its heads are public.
+  const s3 = await page.evaluate(() => {
+    const tab = [...document.querySelectorAll('[role=tab]')].find((b) => /Season 3/.test(b.textContent || ''));
+    tab?.click();
+    return new Promise((r) => setTimeout(() => {
+      const panel = [...document.querySelectorAll('[role=tabpanel]')].find((p) => !p.hidden);
+      r({ id: panel?.id, board: panel?.querySelectorAll('.sn-board').length ?? 0 });
+    }, 350));
+  });
+  check(`${t} Season 3 has no board section`, s3.id === 'season-panel-3' && s3.board === 0, `${s3.id}/${s3.board}`);
 
   await page.screenshot({ path: `${shots}/${locale}-seasons-${w}.png`, fullPage: true });
   await page.screenshot({ path: `${shots}/${locale}-seasons-${w}-top.png` });

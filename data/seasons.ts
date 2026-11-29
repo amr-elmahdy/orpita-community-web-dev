@@ -76,6 +76,8 @@ export interface SeasonEntry {
   poster?: SeasonPoster;
   /** Historical board. Undefined means the current team board (data/team.ts). */
   board?: SeasonBoardMember[];
+  /** Extra board members on top of the current team board (e.g. heads who left before S3). */
+  boardExtra?: SeasonBoardMember[];
   /** Best members of the season, names only. Empty until confirmed; the section stays hidden. */
   best: { name: string; note?: string }[];
   games: SeasonGame[];
@@ -104,6 +106,7 @@ export const seasons: SeasonEntry[] = [
       "Applications stay open all year. A late application keeps your place in line for the next season.",
     ],
     best: [],
+    board: [],
     games: [],
     jams: [],
     partners: [],
@@ -126,6 +129,10 @@ export const seasons: SeasonEntry[] = [
       alt: "The Season 2 call for members poster",
       caption: "The post that opened Season 2, February 2026",
     },
+    boardExtra: [
+      { name: "Mark Saad", role: "Head of Game Dev" },
+      { name: "Omar Mahmoud", role: "Head of HR" },
+    ],
     best: [],
     games: [
       { slug: "rewind", note: "Made in the community's own mini game jam" },
@@ -184,9 +191,20 @@ export const seasons: SeasonEntry[] = [
       caption: "The certificates that closed Season 1, September 2025",
     },
     board: [
-      { name: "Amr Elmahdy", role: "Head of Game Design" },
+      {
+        name: "Amr Elmahdy",
+        role: "Founder, Head of Game Design",
+        photo: "/images/team/amr-elmahdy.webp",
+        alt: "Amr Elmahdy, Founder, Head of Game Design",
+        linkedin: "https://www.linkedin.com/in/amrelmahdy001",
+      },
       { name: "Youssef Amr", role: "Head of Game Dev" },
-      { name: "Esraa Adel", role: "Head of Game Art" },
+      {
+        name: "Esraa Adel",
+        role: "Head of Game Art",
+        photo: "/images/team/esraa-adel.webp",
+        alt: "Esraa Adel, Head of Game Art",
+      },
       { name: "Maryam Ayman", role: "Head of HR" },
     ],
     best: [],

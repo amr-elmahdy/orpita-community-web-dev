@@ -413,13 +413,24 @@
   color: var(--mute);
 }
 
-/* People: the board and the best members. Cards come from About; monograms are the no-photo variant. */
+/* People: the board and the best members. Cards come from About; members without an approved
+   portrait get a monogram in the same portrait frame, so the grid stays even. */
 .sn-board {
   margin: 0;
 }
 
-.sn-mono-card {
-  text-align: center;
+.sn-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 720 / 766;
+  width: 100%;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(113, 70, 232, 0.4), transparent 60%),
+    linear-gradient(160deg, #241457, #0d0826 75%);
+}
+
+.sn-frame .sn-mono {
+  margin: 0;
 }
 
 .sn-mono {
@@ -436,6 +447,12 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #e9e3ff;
+}
+
+.sn-frame .sn-mono {
+  width: 84px;
+  height: 84px;
+  font-size: 28px;
 }
 
 .sn-join {

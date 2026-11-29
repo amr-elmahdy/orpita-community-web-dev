@@ -41,7 +41,7 @@ const buildViews = (locale: Locale): SeasonView[] => {
     notes: s.notes,
     members: s.members,
     poster: s.poster,
-    board: (s.board ?? team).map((b) => ({
+    board: [...(s.board ?? team), ...(s.boardExtra ?? [])].map((b) => ({
       name: b.name,
       role: b.role,
       photo: "photo" in b ? b.photo : undefined,
