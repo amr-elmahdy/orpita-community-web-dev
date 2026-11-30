@@ -1,0 +1,27 @@
+name: Read deployed Firestore rules
+# Read-only audit. Never publishes rules or changes Firebase data/settings.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read active ruleset
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          mkdir -p "$RUNNER_TEMP/audit"
+          cd "$RUNNER_TEMP/audit"
+          npm init -y
+          npm install google-auth-library
+          cp "$GITHUB_WORKSPACE/scripts/audit-deployed-rules.mjs" .
+          node audit-deployed-rules.mjs
+          rm -f "$RUNNER_TEMP/sa.json"

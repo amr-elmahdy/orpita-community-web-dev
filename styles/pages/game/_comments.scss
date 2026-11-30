@@ -391,3 +391,13 @@
 .gp-ratedialog .gp-dialog-body {
   gap: 12px;
 }
+
+/* Readable disclosure in both rating and article-comment dialogs. */
+.gp-ratedialog .gp-dialog-body .gp-interaction-privacy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted, #c4bfd1);
+  text-align: left;
+}
+.gp-interaction-privacy a { text-decoration: underline; text-underline-offset: 3px; }

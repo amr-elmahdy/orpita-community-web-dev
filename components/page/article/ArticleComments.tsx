@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import InteractionPrivacy from "../game/InteractionPrivacy";
 import { commentsConfigured } from "@/lib/comments";
 import Arrow from "../../shared/Arrow";
 import Comments from "../game/Comments";
@@ -53,6 +54,7 @@ export default function ArticleComments({ slug }: { slug: string }) {
             </button>
           </div>
           <div className="gp-dialog-body">
+          <InteractionPrivacy />
             <CommentForm slug={key} startOpen onCancel={close} />
           </div>
         </dialog>

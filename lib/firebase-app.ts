@@ -1,3 +1,4 @@
+import { setupAppCheck } from "./app-check";
 import { initializeApp, getApps } from "firebase/app";
 import { browserLocalPersistence, connectAuthEmulator, getAuth, indexedDBLocalPersistence, initializeAuth, signInAnonymously, type Auth, type User } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
@@ -27,6 +28,7 @@ function authOf(a: ReturnType<typeof initializeApp>): Auth {
 /** The shared Firebase app (ratings and comments). */
 export const app = () => {
   const a = getApps()[0] ?? initializeApp(config);
+  setupAppCheck(a);
   // Local testing only: point at the Firebase emulators when this build flag is set.
   if (!wired && process.env.NEXT_PUBLIC_FIREBASE_EMULATOR) {
     wired = true;

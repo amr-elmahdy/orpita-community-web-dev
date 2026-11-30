@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import InteractionPrivacy from "./InteractionPrivacy";
 import { ratingsConfigured } from "@/lib/ratings/general";
 import RateForm from "./RateForm";
 
@@ -49,6 +50,7 @@ export default function RateComment({ slug }: { slug: string }) {
           </button>
         </div>
         <div className="gp-dialog-body">
+          <InteractionPrivacy />
           <RateForm slug={slug} onSaved={() => window.dispatchEvent(new CustomEvent("orpita:rated"))} />
         </div>
       </dialog>
