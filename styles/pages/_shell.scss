@@ -239,7 +239,7 @@
 }
 @keyframes gp-breathe {
   50% {
-    filter: drop-shadow(0 0 16px #c4b5fdcc);
+    filter: drop-shadow(0 0 16px color-mix(in srgb, var(--v4) 80%, transparent));
   }
 }
 @keyframes gp-rise-liquid {
@@ -257,8 +257,8 @@
 }
 @keyframes gp-ring {
   50% {
-    border-color: #ddd0ff;
-    box-shadow: 0 28px 50px -22px #a78bfaee, 0 0 46px -4px #c4b5fdaa, inset 0 1px #ffffff33;
+    border-color: var(--v5);
+    box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 93%, transparent), 0 0 46px -4px color-mix(in srgb, var(--v4) 67%, transparent), inset 0 1px #ffffff33;
   }
 }
 @keyframes gp-twinkle {
@@ -323,6 +323,6 @@
 /* Reading progress bar (article pages): above the header, soft glow on the fill edge */
 body:has(.ar) .prog {
   height: 3px;
-  background: linear-gradient(90deg, #4a2fe0, #8b6bff 70%, #c4b5fd);
-  box-shadow: 0 0 12px 1px #8b6bffaa;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 70%, var(--v4));
+  box-shadow: 0 0 12px 1px color-mix(in srgb, var(--accent) 67%, transparent);
 }

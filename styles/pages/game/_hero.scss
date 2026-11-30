@@ -25,7 +25,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #0a061499 0, transparent 22%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent) 0, transparent 22%);
 }
 .gp-id {
   width: 100%;
@@ -175,7 +175,7 @@
   height: 72px;
   border-radius: 50%;
   border: 1px solid #ffffff55;
-  background: #0a0614b3;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(8px);
   color: #fff;
   cursor: pointer;
@@ -295,15 +295,15 @@
     }
   .gp-icon:hover {
       transform: translateY(-4px) rotate(-2deg) scale(1.04);
-      box-shadow: 0 24px 50px -14px #a78bfa88;
+      box-shadow: 0 24px 50px -14px color-mix(in srgb, var(--v4) 53%, transparent);
     }
   .gp-badges li {
       transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
     }
   .gp-badges li:hover {
       transform: translateY(-2px);
-      background: #a78bfa26;
-      border-color: #a78bfa88;
+      background: color-mix(in srgb, var(--v4) 15%, transparent);
+      border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
   .gp-platform svg {
       transition: transform 0.25s var(--ease), opacity 0.25s;
@@ -316,14 +316,14 @@
     }
   .gp-actions .btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px -18px #a78bfaaa !important;
+      box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent) !important;
     }
   .gp-stats li {
       transition: background 0.3s, transform 0.3s var(--ease);
       border-radius: 14px;
     }
   .gp-stats li:hover {
-      background: #a78bfa12;
+      background: color-mix(in srgb, var(--v4) 7%, transparent);
       transform: translateY(-2px);
     }
 }

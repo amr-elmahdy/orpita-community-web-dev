@@ -1,20 +1,4 @@
-body:has(.hero9, nav) {
-  --bg: #040316;
-  --ink: #f5f0f8;
-  --mute: #d2d3da;
-  --line: rgba(255, 255, 255, 0.14);
-  --v1: rgba(34, 27, 78, 0.6);
-  --v2: rgba(46, 37, 104, 0.6);
-  --v3: #6a46b8;
-  --v4: #b9a4ff;
-  --v5: #ede8ff;
-  background-color: #040316 !important;
-  background-image: radial-gradient(
-    75% 40% at 100% 100%,
-    rgba(91, 63, 208, 0.14),
-    transparent 72%
-  ) !important;
-}
+/* The palette lives once in base/_foundation.scss :root; no overrides here. */
 body:has(.hero9, nav) h1,
 body:has(.hero9, nav) h2,
 body:has(.hero9, nav) h3,
@@ -38,7 +22,7 @@ body:has(.hero9, nav) .sh p,
 body:has(.hero9, nav) .when-join-head p,
 body:has(.hero9, nav) #story > .wrap > .sh p,
 body:has(.hero9, nav) .journey-news .sh p {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .hero9 .h9-desc,
 body:has(.hero9, nav) .hero9 p,
@@ -53,18 +37,18 @@ body:has(.hero9, nav) .when-card p,
 body:has(.hero9, nav) .when-card h4 span,
 body:has(.hero9, nav) #join .closing-path p,
 body:has(.hero9, nav) .cta p {
-  color: #f5f0f8 !important;
+  color: var(--ink) !important;
 }
 body:has(.hero9, nav) .game-dossier dt,
 body:has(.hero9, nav) .product-metrics span,
 body:has(.hero9, nav) .jam-results > div,
 body:has(.hero9, nav) .jam-footnote {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .game-dossier dd,
 body:has(.hero9, nav) .product-metrics strong,
 body:has(.hero9, nav) .role-label {
-  color: #f5f0f8 !important;
+  color: var(--ink) !important;
 }
 body:has(.hero9, nav) .mono,
 body:has(.hero9, nav) .gd-eyebrow,
@@ -73,11 +57,11 @@ body:has(.hero9, nav) #join .closing-intro > .mono,
 body:has(.hero9, nav) #join .closing-path > .mono,
 body:has(.hero9, nav) .work-panel .phase-label,
 body:has(.hero9, nav) .hero9 .h21-stats span {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) footer,
 body:has(.hero9, nav) footer a {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .hero9:before {
   background:
@@ -106,11 +90,11 @@ body:has(.hero9, nav) .h9-middle span {
 }
 body:has(.hero9, nav) .hero10-pause,
 body:has(.hero9, nav) .ticker-toggle {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 body:has(.hero9, nav) .btn:not(.s) {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
   box-shadow:
@@ -128,13 +112,13 @@ body:has(.hero9, nav) .info .btn {
   box-shadow: none !important;
 }
 body:has(.hero9, nav) .when-join .section-action .btn {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
   box-shadow: 0 14px 34px -14px rgba(106, 70, 184, 0.8) !important;
 }
 body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
 }
@@ -148,46 +132,46 @@ body:has(.hero9, nav) #join .closing-path:last-child .btn {
 body:has(.hero9, nav) .mq {
   background: linear-gradient(
     90deg,
-    #040316,
+    var(--bg),
     rgba(106, 70, 184, 0.1) 50%,
-    #040316
+    var(--bg)
   ) !important;
   border-block: 1px solid rgba(201, 184, 255, 0.22) !important;
 }
 body:has(.hero9, nav) .mq .mqt span,
 body:has(.hero9, nav) .mq .mqt span:nth-child(n + 6) {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .mqt span:after {
   background: #9b7be6 !important;
   box-shadow: 0 0 14px #9b7be6 !important;
 }
 body:has(.hero9, nav) .work-tab {
-  color: #f5f0f8 !important;
+  color: var(--ink) !important;
 }
 body:has(.hero9, nav) .work-tab .num {
   color: #fff !important;
   border: 1px solid rgba(201, 184, 255, 0.4) !important;
-  background: rgba(34, 27, 78, 0.6) !important;
+  background: var(--v1) !important;
 }
 body:has(.hero9, nav) .work-tab .tab-note {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
   border: 1px solid rgba(201, 184, 255, 0.22) !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] .num {
   background: #fff !important;
-  color: rgba(46, 37, 104, 0.6) !important;
+  color: var(--v2) !important;
   border-color: #fff !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] .tab-note {
@@ -202,7 +186,7 @@ body:has(.hero9, nav) .work-panel.upcoming {
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
   border: 1px solid rgba(201, 184, 255, 0.25) !important;
   border-radius: 23px;
@@ -214,14 +198,14 @@ body:has(.hero9, nav) .work-phase {
 body:has(.hero9, nav) .diagram-node {
   color: #fff !important;
   border-color: rgba(201, 184, 255, 0.45) !important;
-  background: rgba(34, 27, 78, 0.6) !important;
+  background: var(--v1) !important;
 }
 body:has(.hero9, nav) .diagram-dot {
   background: #c9b8ff !important;
   box-shadow: 0 0 12px rgba(201, 184, 255, 0.5) !important;
 }
 body:has(.hero9, nav) .work-tab .tab-icon {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .role-icon {
   color: #fff !important;
@@ -229,7 +213,7 @@ body:has(.hero9, nav) .role-icon {
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
 }
 body:has(.hero9, nav) .role-new,
@@ -242,7 +226,7 @@ body:has(.hero9, nav) .when-card {
   background: linear-gradient(
     180deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
   box-shadow: inset 0 0 0 1px rgba(201, 184, 255, 0.22) !important;
 }
@@ -253,7 +237,7 @@ body:has(.hero9, nav) .when-card-media:after {
   ) !important;
 }
 body:has(.hero9, nav) .gstage {
-  background: #040316 !important;
+  background: var(--bg) !important;
   border-color: rgba(201, 184, 255, 0.22) !important;
   box-shadow: 0 50px 100px -40px rgba(106, 70, 184, 0.6) !important;
 }
@@ -262,7 +246,7 @@ body:has(.hero9, nav) .game-dossier {
   background: linear-gradient(
     140deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
 }
 body:has(.hero9, nav) .game-dossier dl,
@@ -275,22 +259,22 @@ body:has(.hero9, nav) .jam-results strong {
   color: #fff !important;
 }
 body:has(.hero9, nav) .gt.on {
-  border-color: #6a46b8 !important;
+  border-color: var(--v3) !important;
   box-shadow: 0 10px 28px -14px rgba(106, 70, 184, 0.8) !important;
 }
 body:has(.hero9, nav) .thumb-progress rect {
   stroke: #c9b8ff !important;
 }
 body:has(.hero9, nav) .journey:before {
-  background: linear-gradient(#6a46b8, rgba(58, 37, 138, 0.3)) !important;
+  background: linear-gradient(var(--v3), rgba(58, 37, 138, 0.3)) !important;
 }
 body:has(.hero9, nav) .timeline-orb:after {
   border-color: #9b7be6 !important;
-  background: #040316 !important;
+  background: var(--bg) !important;
 }
 body:has(.hero9, nav) .timeline-node:hover .timeline-orb:after,
 body:has(.hero9, nav) .timeline-node[aria-expanded="true"] .timeline-orb:after {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   border-color: #c9b8ff !important;
   box-shadow: 0 0 18px rgba(106, 70, 184, 0.7) !important;
 }
@@ -299,7 +283,7 @@ body:has(.hero9, nav) .journey-next h3 {
 }
 body:has(.hero9, nav) .upcoming-tag,
 body:has(.hero9, nav) .work-panel.upcoming .phase-label {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
   border-color: rgba(201, 184, 255, 0.5) !important;
 }
 body:has(.hero9, nav) .journey-next .journey-dot {
@@ -312,7 +296,7 @@ body:has(.hero9, nav) .chapter-card {
   background: linear-gradient(
     140deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
   border: 1px solid rgba(201, 184, 255, 0.3) !important;
 }
@@ -320,23 +304,23 @@ body:has(.hero9, nav) #story .journey-news .nc {
   background: linear-gradient(
     145deg,
     rgba(60, 47, 130, 0.58),
-    rgba(34, 27, 78, 0.58)
+    var(--v1)
   ) !important;
   border: 1px solid rgba(201, 184, 255, 0.25) !important;
 }
 body:has(.hero9, nav) #story .journey-news .im,
 body:has(.hero9, nav) .nc .im:after {
-  background-color: rgba(34, 27, 78, 0.6) !important;
+  background-color: var(--v1) !important;
 }
 body:has(.hero9, nav) #story .journey-news .nc .mono {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 body:has(.hero9, nav) .cta,
 body:has(.hero9, nav) #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
     #41358a,
-    rgba(46, 37, 104, 0.6) 55%,
+    var(--v2) 55%,
     #120e3c
   ) !important;
   border-color: rgba(201, 184, 255, 0.3) !important;
@@ -348,13 +332,13 @@ body:has(.hero9, nav) #join .closing-path {
 body:has(.hero9, nav) .prog {
   background: linear-gradient(
     90deg,
-    rgba(46, 37, 104, 0.6),
-    #6a46b8
+    var(--v2),
+    var(--v3)
   ) !important;
 }
 body:has(.hero9, nav) .work-panel,
 body:has(.hero9, nav) .work-panel.upcoming {
-  background: rgba(46, 37, 104, 0.6) !important;
+  background: var(--v2) !important;
   border: 0 !important;
   box-shadow: none !important;
   border-radius: 0 23px 23px 23px !important;
@@ -369,7 +353,7 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   background: linear-gradient(
     90deg,
     rgba(70, 56, 146, 0.62),
-    rgba(46, 37, 104, 0.6) 88%
+    var(--v2) 88%
   ) !important;
   border-radius: 23px 0 0 23px !important;
   color: #fff !important;
@@ -391,7 +375,7 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"]:after {
 body:has(.hero9, nav) #roles p,
 body:has(.hero9, nav) .sh > p,
 body:has(.hero9, nav) section > .wrap > p {
-  color: #d2d3da !important;
+  color: var(--mute) !important;
 }
 
 body:has(.hero9, nav) .work-panel,
@@ -436,7 +420,7 @@ body:has(.hero9, nav)::after {
     to top,
     rgba(4, 3, 22, 0) 0,
     rgba(4, 3, 22, 0.65) 45%,
-    #040316 90%
+    var(--bg) 90%
   );
 }
 body:has(.hero9, nav) .hero9 {

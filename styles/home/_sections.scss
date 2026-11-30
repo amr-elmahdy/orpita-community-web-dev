@@ -42,8 +42,8 @@ h2 {
   32% {
     box-shadow:
       inset 0 1px #ffffff33,
-      0 0 0 1px #7c5cff77,
-      0 20px 80px -20px #7c5cffaa;
+      0 0 0 1px color-mix(in srgb, var(--accent) 47%, transparent),
+      0 20px 80px -20px color-mix(in srgb, var(--accent) 67%, transparent);
   }
 }
 .step .n {
@@ -143,8 +143,8 @@ h2 {
   inset: 0;
   background: linear-gradient(
     to top,
-    #05031af2 0,
-    #05031a88 35%,
+    color-mix(in srgb, var(--bg) 95%, transparent) 0,
+    color-mix(in srgb, var(--bg) 53%, transparent) 35%,
     transparent 65%
   );
 }
@@ -229,9 +229,9 @@ h2 {
   filter: none;
 }
 .gt.on {
-  border-color: #7c5cffaa;
+  border-color: color-mix(in srgb, var(--accent) 67%, transparent);
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px -10px #7c5cff99;
+  box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .gt i {
   position: absolute;
@@ -291,7 +291,7 @@ h2 {
   border-radius: 50%;
   background: radial-gradient(circle, #fff, var(--v4) 40%, var(--v2));
   box-shadow:
-    0 0 0 6px #7c5cff33,
+    0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent),
     0 0 30px var(--v3);
   transition: left 2.4s var(--ease) 0.3s;
 }
@@ -371,7 +371,7 @@ h2 {
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(80% 120% at 50% 0, #5a3cff, #2a1a8c 55%, #0f0a4a);
+  background: radial-gradient(80% 120% at 50% 0, #5a3cff, var(--deep) 55%, #0f0a4a);
   border: 1px solid #ffffff2a;
 }
 .cta:before {
@@ -404,7 +404,7 @@ h2 {
 }
 .cta .btn {
   background: #fff;
-  color: #2a1a8c;
+  color: var(--deep);
   box-shadow: 0 16px 40px -12px #0009;
 }
 footer {
@@ -434,7 +434,7 @@ footer .wrap {
 }
 .kick .mini {
   width: 38px;
-  filter: drop-shadow(0 0 14px #7c5cffcc);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 80%, transparent));
   animation: bob 3.5s ease-in-out infinite;
 }
 .kick .say {

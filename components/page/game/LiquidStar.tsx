@@ -26,13 +26,13 @@ export default function LiquidStar({ value, size = 104 }: { value: number; size?
         </clipPath>
         <linearGradient id={`${id}f`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="var(--v3)" />
-          <stop offset="1" stopColor="#c4b5fd" />
+          <stop offset="1" stopColor="var(--v4-hi)" />
         </linearGradient>
       </defs>
       <path d={STAR_PATH} className="gp-star-base" />
       <g clipPath={`url(#${id})`}>
         <g className="gp-liquid" style={{ ["--lift" as string]: `${26 - y}px` }}>
-          <path className="gp-wave gp-wave-b" d={wave(y, 1.1)} fill="#a78bfa" opacity=".9" />
+          <path className="gp-wave gp-wave-b" d={wave(y, 1.1)} fill="var(--v4)" opacity=".9" />
           <path className="gp-wave gp-wave-a" d={wave(y + 0.5, 1.5)} fill={`url(#${id}f)`} />
         </g>
       </g>

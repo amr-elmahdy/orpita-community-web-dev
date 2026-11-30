@@ -30,7 +30,7 @@
   font: 800 clamp(120px, 38vw, 230px) / 0.9 Sora, system-ui, sans-serif;
   letter-spacing: -0.06em;
   color: #fff;
-  text-shadow: 0 0 60px #7c5cff66;
+  text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .nf-d {
   position: relative;
@@ -82,7 +82,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 0 30px #7c5cffaa);
+  filter: drop-shadow(0 0 30px color-mix(in srgb, var(--accent) 67%, transparent));
 }
 .nf-planet .nf-p-a,
 .nf-planet .nf-p-b {
@@ -161,7 +161,7 @@
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(180deg, transparent 0, #a894ff26 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
+  background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--v4) 15%, transparent) 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
 }
 .nf.glitch .nf-scan {
   animation: nf-scan 0.9s linear both;
@@ -254,7 +254,7 @@
 @media (hover: hover) and (pointer: fine) {
   .nf-ghost:hover {
     background: #ffffff20;
-    border-color: #a78bfa88;
+    border-color: color-mix(in srgb, var(--v4) 53%, transparent);
   }
 }
 @include tokens.reduced-motion {

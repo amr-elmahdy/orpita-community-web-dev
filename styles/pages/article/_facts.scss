@@ -20,8 +20,8 @@
   text-align: center;
   border: 1px solid transparent;
   background:
-    linear-gradient(160deg, #1a1040e6, #0d0824e6) padding-box,
-    linear-gradient(135deg, #8b6bff99, #ffffff14 42%, #4a2fe066) border-box;
+    linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), #ffffff14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition:
@@ -31,12 +31,12 @@
 .ar-fact-icon {
   width: 20px;
   height: 20px;
-  color: #a78bfa;
+  color: var(--v4);
 }
 @media (hover: hover) and (pointer: fine) {
   .ar-facts li:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
     }
 }
 .ar-facts-lead {
@@ -56,8 +56,8 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #b9a4ff;
-  text-shadow: 0 0 22px #7c5cff66;
+  color: var(--v4);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 40%, transparent);
   white-space: nowrap;
 }
 /* an odd last tile on the phone grid spans the full row */

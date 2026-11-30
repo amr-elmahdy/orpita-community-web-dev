@@ -93,7 +93,7 @@ body:has(.hero9, nav) .orp-foot {
   color: #fff;
 }
 .orp-uc p {
-  color: #d2d3da;
+  color: var(--mute);
   line-height: 1.7;
   margin: 0 0 28px;
 }

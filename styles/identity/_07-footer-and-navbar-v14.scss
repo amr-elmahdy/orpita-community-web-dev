@@ -45,7 +45,7 @@ body:has(.hero9, nav) .orp-foot {
   margin: 10px 0 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #d2d3da;
+  color: var(--mute);
   max-width: 280px;
 }
 .orp-foot h4 {
@@ -174,7 +174,7 @@ body:has(.hero9, nav) nav .nl a {
   z-index: 1;
   padding: 9px 16px;
   border-radius: 99px;
-  color: #d2d3da !important;
+  color: var(--mute) !important;
   transition: color 0.25s ease;
 }
 body:has(.hero9, nav) nav .nl a:is(:hover, :focus-visible, .orp-on) {
@@ -204,7 +204,7 @@ body:has(.hero9, nav) nav .lang {
 }
 body:has(.hero9, nav) nav .lang a {
   padding: 6px 12px;
-  color: #d2d3da !important;
+  color: var(--mute) !important;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;

@@ -18,7 +18,7 @@
   width: 200px;
   cursor: pointer;
   animation: bob 4.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 40px #7c5cffaa) drop-shadow(0 20px 30px #0008);
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 67%, transparent)) drop-shadow(0 20px 30px #0008);
   transition: transform 0.3s;
   user-select: none;
 }
@@ -231,7 +231,7 @@ h1 {
   border-block: 1px solid var(--line);
   padding: 20px 0;
   overflow: hidden;
-  background: linear-gradient(90deg, #05031a, #ffffff05, #05031a);
+  background: linear-gradient(90deg, var(--bg), #ffffff05, var(--bg));
 }
 .mqw {
   will-change: transform;

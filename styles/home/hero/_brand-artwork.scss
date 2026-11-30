@@ -378,7 +378,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(ellipse at 50% 34%, #05031a60, transparent 65%);
+  background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--bg) 38%, transparent), transparent 65%);
 }
 .hero10-pause {
   position: absolute;
