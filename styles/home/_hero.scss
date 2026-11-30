@@ -81,11 +81,6 @@
     rotate: 360deg;
   }
 }
-.r1 {
-  width: 290px;
-  height: 290px;
-  --t: 26s;
-}
 .r2 {
   width: 380px;
   height: 380px;
@@ -192,10 +187,6 @@ h1 {
 .meta > div > span {
   font-size: 13px;
   color: var(--mute);
-}
-.meta b .cnt {
-  font: inherit;
-  color: inherit;
 }
 .scroll {
   position: absolute;

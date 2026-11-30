@@ -156,39 +156,6 @@
 .journey-step:last-of-type:before {
   background: none;
 }
-.timeline-floating .chapter-card {
-  display: block;
-  margin: 0;
-  padding: 12px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #24183af7, #110b20fa);
-  border: 1px solid #ba96dd4a;
-  backdrop-filter: blur(20px);
-}
-.timeline-floating .chapter-card > img {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 11px;
-  display: block;
-}
-.timeline-floating .chapter-card > .orbit-mark {
-  height: 110px;
-}
-.timeline-floating .chapter-card p {
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 13px 4px;
-}
-.timeline-floating .chapter-card .btn {
-  font-size: 9px;
-  padding: 10px 14px;
-  margin: 0 4px 4px;
-}
-.timeline-floating .chapter-card .link-arrow {
-  width: 13px;
-  height: 13px;
-}
 .journey-step > .timeline-popover {
   display: none !important;
 }
@@ -249,14 +216,6 @@
     min-width: 0;
   }
   .journey-news .im,
-  .journey-news .im > .orbit-mark {
-    height: 94px;
-  }
-  .journey-news .orbit-mark > span {
-    width: 52px;
-    height: 52px;
-    font-size: 33px;
-  }
   .journey-news .nc-copy {
     padding: 12px 9px;
   }
@@ -272,21 +231,6 @@
   .journey-news .nc-copy p {
     font-size: 8px;
     line-height: 1.7;
-  }
-  .news-read {
-    font-size: 7px;
-    gap: 4px;
-    margin-top: 12px;
-  }
-  .news-read svg {
-    width: 11px;
-    height: 11px;
-  }
-  .timeline-floating .chapter-card > img {
-    height: 120px;
-  }
-  .timeline-floating .chapter-card p {
-    font-size: 10px;
   }
   .journey-all {
     margin-top: 25px;
@@ -314,23 +258,6 @@
 .timeline-node > .mono {
   color: #a992c5;
 }
-.timeline-floating .chapter-card {
-  text-decoration: none;
-  color: inherit;
-  box-shadow: inset 0 1px #e2cbff0d;
-}
-.timeline-floating .chapter-card:hover {
-  border-color: #d1aff078;
-}
-.timeline-floating .chapter-card .btn {
-  display: inline-flex;
-}
-.timeline-floating .chapter-card > img {
-  transition: filter 0.25s;
-}
-.timeline-floating .chapter-card:hover > img {
-  filter: brightness(1.08);
-}
 .journey-news > .sh {
   scroll-margin-top: 100px;
 }
@@ -346,16 +273,6 @@
 }
 .journey-step:nth-last-child(2) .timeline-node .journey-title {
   color: #e1c8f3;
-}
-
-.timeline-floating .chapter-card .btn {
-  background: linear-gradient(
-    135deg,
-    rgba(128, 91, 201, 0.69),
-    rgba(87, 52, 139, 0.59)
-  );
-  border: 1px solid rgba(207, 181, 239, 0.29);
-  box-shadow: inset 0 1px #ebd3ff1f;
 }
 .timeline-node .journey-title,
 .journey-next p {

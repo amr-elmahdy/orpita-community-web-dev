@@ -1,8 +1,4 @@
 @use "../../base/tokens";
-.ar-cta .link-ext {
-  width: 18px;
-  height: 18px;
-}
 .ar-more {
   margin-top: 56px;
 }
@@ -19,13 +15,6 @@
 }
 .ar-comments .gp-comment-form > h3 {
   display: none;
-}
-.ar-cta > p:not(.ar-source) {
-  margin: 0;
-  max-width: 520px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #ddd6f0;
 }
 /* CTA banner v2: wide glass panel over a purple radial glow, gradient border, faint grid like the home call to action */
 .ar-banner {

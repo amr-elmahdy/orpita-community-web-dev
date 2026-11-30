@@ -61,10 +61,6 @@
 #story .journey-news .nc-copy p {
   margin: 0 0 20px;
 }
-#story .journey-news .news-read {
-  margin-top: auto;
-  padding-top: 8px;
-}
 .timeline-scroll {
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 6px;
@@ -90,9 +86,6 @@
   }
   #story .journey-news .nc-copy p {
     font-size: 12px;
-  }
-  #story .journey-news .news-read {
-    font-size: 10px;
   }
   #story .journey-news .archive-caption {
     inset: 20px;

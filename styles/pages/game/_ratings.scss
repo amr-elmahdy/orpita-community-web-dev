@@ -512,10 +512,6 @@ html.gp-locked {
   background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
   box-shadow: inset 0 1px #ffffff14;
 }
-.gp-records li.is-overall {
-  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
-  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 22%, transparent), transparent 70%), #ffffff08;
-}
 .gp-records li:before {
   content: "";
   position: absolute;
@@ -614,10 +610,6 @@ html.gp-locked {
     }
 }
 /* Records: same border for every card, tilt + glow, sparkles */
-.gp-records li.is-overall {
-  border-color: color-mix(in srgb, var(--v4) 27%, transparent);
-  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
-}
 .gp-records li {
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.25s var(--ease), border-color 0.35s, box-shadow 0.35s;
