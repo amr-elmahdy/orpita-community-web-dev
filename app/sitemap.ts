@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const home = locales.map((locale) => ({ url: canonicalFor(locale), alternates: { languages } }));
   const paths = [
     'about/',
+    'privacy/',
     'join/',
     'games/',
     ...games.map((g) => `games/${g.slug}/`),
