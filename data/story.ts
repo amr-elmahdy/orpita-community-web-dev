@@ -27,16 +27,16 @@ export interface NewsItem {
 /** Language-independent parts of each timeline milestone, in the same order as i18n story.milestones. */
 const milestoneFacts: { path: string; kind: "article" | "game"; poster: boolean; image?: string; art?: boolean }[] = [
   { path: "news/one-year-in-orbit/", kind: "article", poster: true, image: "/images/story/original-orpita-introduction-poster.webp" },
-  { path: "news/gmtk-game-jam-2025/", kind: "article", poster: false, image: "/images/games/one-more-day.webp" },
+  { path: "news/gmtk-game-jam-2025/", kind: "article", poster: false, image: "/images/games/one-more-day/one-more-day-cover.webp" },
   { path: "news/end-of-season-1/", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
   { path: "news/season-2-new-members/", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
   { path: "news/one-year-in-orbit/", kind: "article", poster: false, image: "/images/story/one-year-in-orbit.webp" },
   { path: "news/orpita-x-paradox/", kind: "article", poster: false, image: "/images/story/orpita-x-paradox.webp" },
-  { path: "news/orpita-mini-game-jam-2026/", kind: "article", poster: false, image: "/images/games/rewind.webp" },
+  { path: "news/orpita-mini-game-jam-2026/", kind: "article", poster: false, image: "/images/games/rewind/rewind-cover.webp" },
   { path: "games/the-last-lantern/", kind: "game", poster: false, image: "/images/games/the-last-lantern.webp" },
   { path: "news/fcai-gd-club-jam-3/", kind: "article", poster: false, image: "/images/story/a-community-partnership.webp" },
   { path: "news/brackeys-game-jam-2026-2/", kind: "article", poster: false, image: "/images/games/catastrophe.webp" },
-  { path: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice.webp" },
+  { path: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice/final-notice-cover.webp" },
   { path: "news/season-2-best-members/", kind: "article", poster: false, art: true },
 ];
 

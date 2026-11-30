@@ -1,5 +1,5 @@
 {
- "hero": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+ "hero": "/images/story/a-community-partnership.webp",
  "published": "2026-08-24",
  "text": {
   "en": {
@@ -132,7 +132,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+      "src": "/images/story/a-community-partnership.webp",
       "width": 720,
       "height": 540,
       "alt": "Group photo of participants and organizers at the FCAI GD Club Jam 3 closing event, with the Orpita logo among the partners",
@@ -247,7 +247,7 @@
      "type": "figures",
      "images": [
       {
-       "src": "/images/news/fcai-gd-club-jam-3/event-group.webp",
+       "src": "/images/story/a-community-partnership.webp",
        "width": 720,
        "height": 540,
        "alt": "صورة جماعية للمشاركين والمنظمين في الحفل الختامي لـ FCAI GD Club Jam 3 مع شعار Orpita بين الشركاء",

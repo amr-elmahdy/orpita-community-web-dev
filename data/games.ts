@@ -33,7 +33,7 @@ export interface Game extends GameFacts {
 const facts: GameFacts[] = [
   {
     slug: "final-notice",
-    image: "/images/games/final-notice.webp",
+    image: "/images/games/final-notice/final-notice-cover.webp",
     story: null,
     platforms: ["Browser"],
     results: [
@@ -75,7 +75,7 @@ const facts: GameFacts[] = [
   },
   {
     slug: "rewind",
-    image: "/images/games/rewind.webp",
+    image: "/images/games/rewind/rewind-cover.webp",
     story: "news/orpita-mini-game-jam-2026/",
     platforms: ["Browser"],
     results: [],
@@ -85,7 +85,7 @@ const facts: GameFacts[] = [
   },
   {
     slug: "one-more-day",
-    image: "/images/games/one-more-day.webp",
+    image: "/images/games/one-more-day/one-more-day-cover.webp",
     story: "news/gmtk-game-jam-2025/",
     platforms: ["Windows", "Android"],
     results: [["Narrative", 1694, 9513], ["Artwork", 2704, 9513], ["Audio", 3488, 9513]],

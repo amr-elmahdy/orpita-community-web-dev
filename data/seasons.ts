@@ -125,7 +125,7 @@ export const seasons: SeasonEntry[] = [
     notes: [],
     members: "48+",
     poster: {
-      src: "/images/seasons/season-2-call.webp",
+      src: "/images/story/orpita-recruitment-announcement.webp",
       width: 700,
       height: 900,
       alt: "The Season 2 call for members poster",
@@ -193,7 +193,7 @@ export const seasons: SeasonEntry[] = [
     notes: [],
     members: "22",
     poster: {
-      src: "/images/seasons/season-1-certificates.webp",
+      src: "/images/story/season-1-training-certificates-poster.webp",
       width: 800,
       height: 746,
       alt: "The Training of Trainers certificates poster that closed Season 1",

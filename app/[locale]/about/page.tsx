@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'About Orpita Community',
     description:
       'Who Orpita Community is, what we do, how we work, and the people leading our committees in Egypt.',
-    image: '/images/games/the-last-lantern/the-last-lantern-banner.webp',
+    image: '/images/games/the-last-lantern/the-last-lantern-cover.webp',
     type: 'website',
   });
 }

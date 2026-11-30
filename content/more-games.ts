@@ -40,7 +40,7 @@ export const moreGames: GameEntry[] = [
   {
     slug: "catastrophe",
     title: "Catastrophe",
-    banner: {"src":"/images/games/catastrophe/catastrophe-banner.webp","width":960,"height":480,"alt":""},
+    banner: {"src":"/images/games/catastrophe/catastrophe-cover.webp","width":960,"height":480,"alt":""},
     icon: icon("catastrophe"),
     playUrl: "https://orpita-community.itch.io/catastrophe",
     articleSlug: "brackeys-game-jam-2026-2",
