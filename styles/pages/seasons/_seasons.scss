@@ -321,6 +321,68 @@
   color: #d9ccff;
 }
 
+/* Best members: the posters Amr sent, shown as-is (never stretched or recropped). */
+.sn-best-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-best-card {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0725;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.sn-best-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.sn-best-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px 12px;
+}
+
+.sn-best-name {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 14px;
+  font-weight: 650;
+  color: #efeafcff;
+}
+
+.sn-best-track {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+@media (hover: hover) {
+  .sn-best-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px #7c5cff5c,
+      0 20px 44px -26px #000;
+  }
+}
+
+@media (max-width: 700px) {
+  .sn-best-grid {
+    gap: 10px;
+  }
+}
+
 /* Jams: logo left, facts right. */
 .sn-jams {
   display: grid;

@@ -17,7 +17,7 @@ export interface SeasonView {
   members?: string;
   poster?: { src: string; width: number; height: number; alt: string; caption: string };
   board: { name: string; role: string; photo?: string; alt?: string; linkedin?: string }[];
-  best: { name: string; note?: string }[];
+  best: { name: string; note?: string; track?: string; poster?: string }[];
   games: { slug: string; title: string; note: string; href: string; image: { src: string; width: number; height: number } }[];
   jams: { name: string; entry: string; result: string; image: { src: string; width: number; height: number } }[];
   partners: { name: string; note: string }[];
@@ -319,10 +319,20 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
               <h3 className="sn-part-title">
                 Best members <span className="sn-count">{s.best.length}</span>
               </h3>
-              <ul className="ab-grid sn-board">
+              <ul className="sn-best-grid">
                 {s.best.map((p) => (
                   <li key={p.name}>
-                    <PersonCard p={{ name: p.name, role: p.note ?? `Best member of ${s.label}` }} />
+                    {p.poster ? (
+                      <figure className="sn-best-card">
+                        <img src={p.poster} alt={`${p.name}, ${p.track ?? "best member"} - ${s.label} best member poster`} width={900} height={900} loading="lazy" />
+                        <figcaption>
+                          <span className="sn-best-name">{p.name}</span>
+                          {p.track && <span className="sn-best-track">{p.track}</span>}
+                        </figcaption>
+                      </figure>
+                    ) : (
+                      <PersonCard p={{ name: p.name, role: p.note ?? `Best member of ${s.label}` }} />
+                    )}
                   </li>
                 ))}
               </ul>

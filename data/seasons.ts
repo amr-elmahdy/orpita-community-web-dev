@@ -78,8 +78,8 @@ export interface SeasonEntry {
   board?: SeasonBoardMember[];
   /** Extra board members on top of the current team board (e.g. heads who left before S3). */
   boardExtra?: SeasonBoardMember[];
-  /** Best members of the season, names only. Empty until confirmed; the section stays hidden. */
-  best: { name: string; note?: string }[];
+  /** Best members of the season. Poster cards come from the posters Amr sent; empty keeps the section hidden. */
+  best: { name: string; note?: string; track?: string; poster?: string }[];
   games: SeasonGame[];
   jams: SeasonJam[];
   partners: SeasonPartner[];
@@ -130,10 +130,20 @@ export const seasons: SeasonEntry[] = [
       caption: "The post that opened Season 2, February 2026",
     },
     boardExtra: [
-      { name: "Mark Saad", role: "Head of Game Dev" },
-      { name: "Omar Mahmoud", role: "Head of HR" },
+      { name: "Mark Asaad", role: "Head of Game Dev", photo: "/images/team/mark-asaad.webp" },
+      { name: "Omar Mahamad", role: "Head of HR", photo: "/images/team/omar-mahamad.webp" },
     ],
-    best: [],
+    best: [
+      { name: "Mayar Mohammed", track: "Game Artist", poster: "/images/seasons/best/s2-mayar-mohammed.webp" },
+      { name: "Esraa Anas", track: "Game Artist", poster: "/images/seasons/best/s2-esraa-anas.webp" },
+      { name: "Bassam Tello", track: "Game Artist", poster: "/images/seasons/best/s2-bassam-tello.webp" },
+      { name: "Kerolos Nabil", track: "Game Developer", poster: "/images/seasons/best/s2-kerolos-nabil.webp" },
+      { name: "Lama Ahmad", track: "Game Designer + Game Artist", poster: "/images/seasons/best/s2-lama-ahmad.webp" },
+      { name: "Omar Tantawy", track: "Game Developer", poster: "/images/seasons/best/s2-omar-tantawy.webp" },
+      { name: "Maya Ahmad", track: "Game Designer + Audio Producer", poster: "/images/seasons/best/s2-maya-ahmad.webp" },
+      { name: "Rewan Abdallah", track: "Human Resources", poster: "/images/seasons/best/s2-rewan-abdallah.webp" },
+      { name: "Jana Hamdy", track: "Game Designer + Audio Producer", poster: "/images/seasons/best/s2-jana-hamdy.webp" },
+    ],
     games: [
       { slug: "rewind", note: "Made in the community's own mini game jam" },
       { slug: "the-last-lantern", note: "Made for GMTK Game Jam 2026" },

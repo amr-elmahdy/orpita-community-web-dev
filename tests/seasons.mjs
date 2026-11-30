@@ -42,6 +42,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
       emptyBlocks: document.querySelectorAll('.sn-part:empty').length,
       picks: document.querySelectorAll('.sn-pick').length,
       bestSections: document.querySelectorAll('.sn-best').length,
+      bestCards: document.querySelectorAll('.sn-best-card').length,
     };
   });
 
@@ -53,7 +54,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   check(`${t} three season selector cards, one selected`, info.tabs === 3 && info.selected === 1 && info.picks === 3, `${info.tabs}/${info.selected}`);
   check(`${t} three panels, one visible`, info.panels === 3 && info.visible === 1, `${info.panels}/${info.visible}`);
   check(`${t} hidden panels still carry text`, info.hiddenText);
-  check(`${t} best members section held back until names confirmed`, info.bestSections === 0);
+  check(`${t} Season 2 best members: nine poster cards, no other season has the section`, info.bestSections === 1 && info.bestCards === 9, `${info.bestSections}/${info.bestCards}`);
   check(`${t} no horizontal overflow`, info.sw <= info.cw, `${info.sw}/${info.cw}`);
   check(`${t} no broken images`, info.broken === 0);
   check(`${t} no console errors`, errors.length === 0, errors.join(' | '));
@@ -81,7 +82,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   check(`${t} Season 2 has four game links`, s2.games === 4, String(s2.games));
   check(`${t} Season 2 has four jam cards`, s2.jams === 4, String(s2.jams));
   check(`${t} Season 2 has four article links`, s2.articles === 4, String(s2.articles));
-  check(`${t} Season 2 team board of eight, six portraits`, s2.board === 8 && s2.portraits === 6 && s2.frames === 2, `${s2.board}/${s2.portraits}/${s2.frames}`);
+  check(`${t} Season 2 team board of eight, all with portraits`, s2.board === 8 && s2.portraits === 8 && s2.frames === 0, `${s2.board}/${s2.portraits}/${s2.frames}`);
   check(`${t} Season 2 heading`, s2.h2.length > 5, s2.h2);
 
   // Switch to Season 1 and check its historical board: two real portraits, two monogram frames.
