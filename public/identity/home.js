@@ -44,6 +44,7 @@ window.__orpBuildFoot = function (L, copy) {
     story: "Our Story",
     about: "About",
     join: "Join Orpita",
+    seasons: "Seasons",
     collab: "Collaboration",
     jam: "Orpita Game Jam",
     res: "Game-dev research",
@@ -97,6 +98,7 @@ window.__orpBuildFoot = function (L, copy) {
     T.cm +
     "</h4>" +
     a(B + "join/", T.join) +
+    a(B + "seasons/", T.seasons) +
     a(UC, T.collab) +
     a(UC, T.jam) +
     "</div>" +
@@ -273,7 +275,7 @@ window.__orpBuildFoot = function (L, copy) {
     cancelAnimationFrame(raf);
     var from = { t: cur.t, b: cur.b },
       st = performance.now(),
-      D = 480;
+      D = 260;
     (function step(n) {
       var p = clamp((n - st) / D),
         e = ease(p);
@@ -347,7 +349,7 @@ window.__orpBuildFoot = function (L, copy) {
     }, 400);
     setTimeout(function () {
       p._orpBusy = false;
-    }, 480);
+    }, 260);
   }
   function init() {
     var w = document.querySelector(".workflow");
@@ -4745,6 +4747,7 @@ ${re(r)}`)),
       k: "cm",
       t: "Community",
       i: [
+        ["Seasons", B + "seasons/"],
         ["Orpita Game Jam", UC],
         ["Collaboration", UC],
       ],
@@ -5065,10 +5068,11 @@ ${re(r)}`)),
     "/en/news/": 1,
     "/en/about/": 1,
     "/en/join/": 1,
+    "/en/seasons/": 1,
     "/en/news/brackeys-game-jam-2026-2/": 1,
     "/en/news/gmtk-game-jam-2026/": 1,
     "/en/news/orpita-mini-game-jam-2026/": 1,
-    "/en/news/orpita-joined-gmtk2025/": 1,
+    "/en/news/gmtk-game-jam-2025/": 1,
     "/en/news/fcai-gd-club-jam-3/": 1,
   };
   var RE = /^https?:\/\/orpita-studio\.web\.app(\/[^#?]*)?([#?].*)?$/,

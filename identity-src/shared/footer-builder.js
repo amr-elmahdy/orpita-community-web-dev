@@ -44,6 +44,7 @@ window.__orpBuildFoot = function (L, copy) {
     story: "Our Story",
     about: "About",
     join: "Join Orpita",
+    seasons: "Seasons",
     collab: "Collaboration",
     jam: "Orpita Game Jam",
     res: "Game-dev research",
@@ -97,6 +98,7 @@ window.__orpBuildFoot = function (L, copy) {
     T.cm +
     "</h4>" +
     a(B + "join/", T.join) +
+    a(B + "seasons/", T.seasons) +
     a(UC, T.collab) +
     a(UC, T.jam) +
     "</div>" +

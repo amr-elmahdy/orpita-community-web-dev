@@ -86,7 +86,7 @@ const facts: GameFacts[] = [
   {
     slug: "one-more-day",
     image: "/images/games/one-more-day.webp",
-    story: "news/orpita-joined-gmtk2025/",
+    story: "news/gmtk-game-jam-2025/",
     platforms: ["Windows", "Android"],
     results: [["Narrative", 1694, 9513], ["Artwork", 2704, 9513], ["Audio", 3488, 9513]],
     gameId: 3775315,

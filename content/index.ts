@@ -5,7 +5,7 @@ import articleJson from "./news/fcai-gd-club-jam-3.json";
 import gmtkJson from "./news/gmtk-game-jam-2026.json";
 import brackeysJson from "./news/brackeys-game-jam-2026-2.json";
 import miniJson from "./news/orpita-mini-game-jam-2026.json";
-import joinedJson from "./news/orpita-joined-gmtk2025.json";
+import joinedJson from "./news/gmtk-game-jam-2025.json";
 
 type Pair<T> = Record<"en" | "ar", T>;
 
@@ -78,7 +78,7 @@ export const articles: ArticleEntry[] = [
   article("gmtk-game-jam-2026", gmtkJson, 960, 540, { kind: "devlog", season: 2 }),
   article("brackeys-game-jam-2026-2", brackeysJson, 960, 480, { kind: "game-update", season: 2 }),
   article("orpita-mini-game-jam-2026", miniJson, 960, 540, { kind: "event", season: 2 }),
-  article("orpita-joined-gmtk2025", joinedJson, 1080, 1080, { kind: "event", season: 1 }),
+  article("gmtk-game-jam-2025", joinedJson, 1080, 1080, { kind: "event", season: 1 }),
 ];
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);

@@ -56,6 +56,15 @@ export default function NewsPage({ locale, m }: { locale: Locale; m: Messages })
         </section>
         <section className="gm-sec" aria-labelledby="nw-all-title">
           <div className="wrap">
+            <aside className="nw-seasons" aria-label="Seasons">
+              <p>
+                News tells you what happened. Seasons show what each one added up to: the games, the
+                jams, the partnerships and the articles that came out of it.
+              </p>
+              <a className="btn sm" href={`/${locale}/seasons/`}>
+                Browse the seasons <Arrow />
+              </a>
+            </aside>
             <h2 id="nw-all-title">All news</h2>
             <NewsGrid items={all} />
           </div>

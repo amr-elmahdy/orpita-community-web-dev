@@ -3,17 +3,25 @@
 import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** Filler artwork until Amr sends the images he wants here. */
+/**
+ * Amr's own images for this frame are still to come. Until he sends them, it rotates Orpita's
+ * event photos from the FCAI GD Club Jam 3, where Orpita was the community partner: people
+ * playing the entries, the group photo, and the closing ceremony. Nothing is drawn over the
+ * picture by the site.
+ */
 const IMAGES = [
   {
-    src: "/images/games/the-last-lantern/the-last-lantern-banner.webp",
-    alt: "The Last Lantern, one of the games the community made",
+    src: "/images/news/fcai-gd-club-jam-3/event-laptop.webp",
+    alt: "Participants trying a game on a laptop at the FCAI GD Club Jam 3 game fair",
   },
   {
-    src: "/images/games/catastrophe/catastrophe-banner.webp",
-    alt: "Catastrophe, a card game made for Brackeys Game Jam 2026.2",
+    src: "/images/news/fcai-gd-club-jam-3/event-group.webp",
+    alt: "Participants and organizers at the FCAI GD Club Jam 3 closing event",
   },
-  { src: "/images/orpita.webp", alt: "Orpita Community logo" },
+  {
+    src: "/images/news/fcai-gd-club-jam-3/closing-event.webp",
+    alt: "The closing event of FCAI GD Club Jam 3, with the top teams on stage",
+  },
 ];
 
 const DWELL = 5000;

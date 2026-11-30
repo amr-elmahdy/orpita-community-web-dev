@@ -12,6 +12,7 @@
       k: "cm",
       t: "Community",
       i: [
+        ["Seasons", B + "seasons/"],
         ["Orpita Game Jam", UC],
         ["Collaboration", UC],
       ],
