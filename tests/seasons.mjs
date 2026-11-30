@@ -102,7 +102,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
     };
   });
   check(`${t} Season 1 panel opens`, s1.id === 'season-panel-1', s1.id);
-  check(`${t} Season 1 board of four: two portraits, two frames`, s1.board === 4 && s1.portraits === 2 && s1.frames === 2, `${s1.board}/${s1.portraits}/${s1.frames}`);
+  check(`${t} Season 1 board of four: three portraits, one frame`, s1.board === 4 && s1.portraits === 3 && s1.frames === 1, `${s1.board}/${s1.portraits}/${s1.frames}`);
   check(`${t} Season 1 lists Amr as Founder, Head of Game Design`, s1.founder);
 
   // Season 3's board stays hidden until its heads are public.

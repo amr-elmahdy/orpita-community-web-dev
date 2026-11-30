@@ -208,7 +208,7 @@ export const seasons: SeasonEntry[] = [
         alt: "Amr Elmahdy, Founder, Head of Game Design",
         linkedin: "https://www.linkedin.com/in/amrelmahdy001",
       },
-      { name: "Youssef Amr", role: "Head of Game Dev" },
+      { name: "Youssef Amr", role: "Head of Game Dev", photo: "/images/team/youssef-amr.webp", alt: "Youssef Amr's profile icon, a hunter's hat" },
       {
         name: "Esraa Adel",
         role: "Head of Game Art",
