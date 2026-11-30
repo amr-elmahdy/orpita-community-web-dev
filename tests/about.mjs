@@ -75,7 +75,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   check(`${t} noindex`, /noindex/.test(info.robots || ''));
   check(`${t} Who we are has two paragraphs of text`, info.whoText > 400, String(info.whoText));
   check(`${t} Who we are rotates three photos`, info.whoSlides === 3 && info.whoPhotos.length === 3, `${info.whoSlides}/${info.whoPhotos.length}`);
-  check(`${t} Who we are photos are event photos, not game art`, info.whoPhotos.every((s) => /fcai-gd-club-jam-3/.test(s || '')), info.whoPhotos.join(','));
+  check(`${t} Who we are photos are event photos, not game art`, info.whoPhotos.every((s) => /fcai-gd-club-jam-3|story\/a-community-partnership/.test(s || '')), info.whoPhotos.join(','));
   check(`${t} team section is "The team board"`, /team board/i.test(info.boardTitle), info.boardTitle);
   check(`${t} board of eight, all with portraits`, info.cards === 8 && info.portraits === 8 && info.frames === 0, `${info.cards}/${info.portraits}/${info.frames}`);
   check(`${t} board has the Season 2 heads`, ['Mark Asaad', 'Omar Mahamad'].every((n) => info.names.includes(n)), info.names.join(', '));
