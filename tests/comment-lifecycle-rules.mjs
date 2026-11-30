@@ -53,6 +53,18 @@ for(const k of ['games','articles']){
  await T(k+' react hidden denied',false,()=>react('another',k,owner,0,1));
  await T(k+' recreate tombstone denied',false,()=>post(owner,k));
  await T(k+' unhide denied',false,()=>edit(owner,k,owner,{hidden:false}));
+ await T(k+' other user cannot repost over tombstone',false,()=>edit('bob',k,owner,{hidden:false,text:'Bob wrote this'}));
+ await T(k+' repost with blank text denied',false,()=>edit(owner,k,owner,{hidden:false,text:'   '}));
+ await T(k+' repost with old text denied',false,()=>edit(owner,k,owner,{hidden:false,text:'Edited'}));
+ await T(k+' repost with extra field denied',false,()=>updateDoc(cref(db(owner),k,owner),{hidden:false,text:'Sneaky',version:5,updatedAt:serverTimestamp(),likes:99}));
+ await T(k+' repost without history denied',false,()=>edit(owner,k,owner,{hidden:false,text:'Second try'},{noHistory:true}));
+ await T(k+' repost with new text and history',true,()=>edit(owner,k,owner,{hidden:false,text:'Second comment'}));
+ await T(k+' reposted comment is public in hidden==false query',true,async()=>{const s=await getDocs(query(collection(anon,k,'test','comments'),where('hidden','==',false)));if(!s.docs.some(d=>d.id===owner&&d.data().text==='Second comment'))throw Error('missing')});
+ await T(k+' second visible post denied',false,()=>post(owner,k));
+ await T(k+' reaction on reposted comment',true,()=>react('another',k,owner,0,1));
+ await T(k+' hide reposted comment again',true,()=>edit(owner,k,owner,{hidden:true}));
+ await T(k+' third post after second hide',true,()=>edit(owner,k,owner,{hidden:false,text:'Third comment'}));
+ await T(k+' hidden original still not readable by others',false,()=>getDoc(doc(cref(db('bob'),k,owner),'history','4')));
  await env.withSecurityRulesDisabled(async c=>{const d=c.firestore(),one=(await getDoc(doc(cref(d,k,owner),'history','1'))).data(),two=(await getDoc(doc(cref(d,k,owner),'history','2'))).data(),three=(await getDoc(doc(cref(d,k,owner),'history','3'))).data();if(one.snapshot.text!=='Original'||two.snapshot.text!=='Edited'||three.snapshot.name!=='New name')throw Error('bad snapshots')});
 }
 await env.cleanup();console.log({passed,failed});process.exit(failed?1:0);

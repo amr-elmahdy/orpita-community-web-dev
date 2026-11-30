@@ -19,9 +19,13 @@ export default function CommentForm({ slug, startOpen = false, onCancel, editing
   useEffect(() => {
     setName((current) => current || readCommentName());
     let live = true;
-    if (!editing) hasCommented(slug).then((c) => live && c && setDone(true));
+    const check = () => hasCommented(slug).then((c) => live && setDone(c));
+    if (!editing) check();
+    // After the visitor deletes their comment the form is available again.
+    window.addEventListener("orpita:comment-posted", check);
     return () => {
       live = false;
+      window.removeEventListener("orpita:comment-posted", check);
     };
   }, [slug, editing]);
 

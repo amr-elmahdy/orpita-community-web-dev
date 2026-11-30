@@ -107,12 +107,12 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
       </div>
       {c.own && commentLifecycleEnabled && !editing && <div className="gp-comment-manage">
         {confirmDelete ? <>
-          <span>Hide this comment? You cannot post another one here.</span>
+          <span>Delete this comment? This can&apos;t be undone, and it won&apos;t be visible again. You can write a new comment afterwards.</span>
           <button type="button" disabled={busy} onClick={async () => {
             setBusy(true); setError("");
-            try { await removeComment(slug, c.id); } catch { setError("Could not hide your comment. Please try again."); }
+            try { await removeComment(slug, c.id); } catch { setError("Could not delete your comment. Please try again."); }
             setBusy(false);
-          }}>Hide comment</button>
+          }}>Delete comment</button>
           <button type="button" onClick={() => setConfirmDelete(false)}>Cancel</button>
         </> : <>
           <button type="button" onClick={() => setEditing(true)}>Edit</button>

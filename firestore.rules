@@ -66,12 +66,16 @@ service cloud.firestore {
       let old = resource.data;
       let next = request.resource.data;
       let hp = historyPath(k,s,c,next.version);
-      return request.auth.uid == c && old.uid == request.auth.uid && old.source == 'web' && old.hidden == false
+      // Visible comment: edit it or hide it. Hidden comment: only a new post, which needs different text and
+      // makes the same document visible again. Restoring the old text unchanged is not allowed.
+      return request.auth.uid == c && old.uid == request.auth.uid && old.source == 'web'
         && next.diff(old).affectedKeys().hasOnly(['name','text','avatar','hidden','version','updatedAt'])
         && next.version is int && next.version == old.version + 1 && next.updatedAt == request.time
         && next.hidden is bool && validContent(next)
-        && (next.hidden == true ? (next.name == old.name && next.text == old.text && next.avatar == old.avatar)
-             : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
+        && (old.hidden == false
+             ? (next.hidden == true ? (next.name == old.name && next.text == old.text && next.avatar == old.avatar)
+                  : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
+             : (old.hidden == true && next.hidden == false && next.text != old.text))
         && !exists(hp) && getAfter(hp).data.snapshot == old && getAfter(hp).data.savedAt == request.time;
     }
     match /games/{slug} {
@@ -104,7 +108,6 @@ service cloud.firestore {
           && request.resource.data.savedAt == request.time
           && request.resource.data.snapshot == get(commentPath(kind,slug,cid)).data
           && get(commentPath(kind,slug,cid)).data.uid == request.auth.uid
-          && get(commentPath(kind,slug,cid)).data.hidden == false
           && getAfter(commentPath(kind,slug,cid)).data.version == get(commentPath(kind,slug,cid)).data.version + 1
           && version == string(getAfter(commentPath(kind,slug,cid)).data.version)
           && getAfter(commentPath(kind,slug,cid)).data.updatedAt == request.time;

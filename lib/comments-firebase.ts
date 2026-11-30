@@ -80,7 +80,9 @@ export const commentsApi: CommentsApi = {
   async hasCommented(slug) {
     const user = await existingUser();
     if (!user) return false;
-    return (await getDoc(doc(getFirestore(app()), ...root(slug), "comments", user.uid))).exists();
+    const d = await getDoc(doc(getFirestore(app()), ...root(slug), "comments", user.uid));
+    // A hidden (deleted) comment does not count: the visitor can post a new one.
+    return d.exists() && d.data().hidden !== true;
   },
 
   async post(slug, c) {
@@ -94,8 +96,25 @@ export const commentsApi: CommentsApi = {
       const v = vote.data();
       total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
     }
+    const ref = doc(db, ...root(slug), "comments", user.uid);
+    if (commentLifecycleEnabled) {
+      // The comment document id is the visitor's id, so a visitor has exactly one document per page. After a delete
+      // it stays hidden; posting again turns that same document visible with the new text, keeping a history snapshot.
+      const reposted = await runTransaction(db, async tx => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return false;
+        const old = snap.data();
+        if (old.hidden !== true) throw new Error("already-commented");
+        if (old.text === c.text) throw new Error("same-text");
+        const version = num(old.version) + 1;
+        tx.set(doc(ref, "history", String(version)), { snapshot: old, savedAt: serverTimestamp() });
+        tx.update(ref, { name: c.name, text: c.text, avatar: c.avatar, hidden: false, version, updatedAt: serverTimestamp() });
+        return true;
+      });
+      if (reposted) return;
+    }
     const batch = writeBatch(db);
-    batch.set(doc(db, ...root(slug), "comments", user.uid), {
+    batch.set(ref, {
       uid: user.uid,
       name: c.name,
       text: c.text,
