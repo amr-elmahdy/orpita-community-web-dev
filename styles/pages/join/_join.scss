@@ -280,24 +280,6 @@
   color:var(--mute)
 }
 
-.jn-apply-card {
-  display:grid;
-  grid-gap:8px;
-  gap:8px;
-  margin:16px 0 4px;
-  padding:18px;
-  border-radius:18px;
-  background:rgba(255,255,255,.0196078431);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0705882353)
-}
-
-.jn-apply-card p {
-  margin:0;
-  font-size:14px;
-  line-height:1.6;
-  color:var(--mute)
-}
-
 .jn-faq-list {
   display:grid;
   grid-gap:9px;
@@ -420,16 +402,6 @@
   }
   .jn-panel {
     padding:30px 32px
-  }
-  .jn-steps-track {
-    max-width:1240px;
-    margin:0 auto;
-    padding:4px 20px 22px;
-    gap:16px
-  }
-  .jn-step {
-    flex:1 1;
-    max-width:320px
   }
   .jn-faq-a {
     padding:0 24px 22px 43px
