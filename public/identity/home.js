@@ -5072,7 +5072,7 @@ ${re(r)}`)),
     "/en/news/brackeys-game-jam-2026-2/": 1,
     "/en/news/gmtk-game-jam-2026/": 1,
     "/en/news/orpita-mini-game-jam-2026/": 1,
-    "/en/news/orpita-joined-gmtk2025/": 1,
+    "/en/news/gmtk-game-jam-2025/": 1,
     "/en/news/fcai-gd-club-jam-3/": 1,
   };
   var RE = /^https?:\/\/orpita-studio\.web\.app(\/[^#?]*)?([#?].*)?$/,

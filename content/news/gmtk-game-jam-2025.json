@@ -1,5 +1,5 @@
 {
- "hero": "/images/news/orpita-joined-gmtk2025/orpita-joined-gmtk2025.webp",
+ "hero": "/images/news/gmtk-game-jam-2025/gmtk-game-jam-2025.webp",
  "published": "2025-08",
  "text": {
   "en": {
@@ -47,7 +47,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/meeting.webp",
+      "src": "/images/news/gmtk-game-jam-2025/meeting.webp",
       "width": 1920,
       "height": 890,
       "alt": "Orpita Strategic Planning"
@@ -72,7 +72,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/gake-assets.webp",
+      "src": "/images/news/gmtk-game-jam-2025/gake-assets.webp",
       "width": 1920,
       "height": 724,
       "alt": "Game Development Phase"
@@ -104,7 +104,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/gmtk2025-result.webp",
+      "src": "/images/news/gmtk-game-jam-2025/gmtk2025-result.webp",
       "width": 1163,
       "height": 895,
       "alt": "Final Submission Result"
@@ -241,7 +241,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/meeting.webp",
+      "src": "/images/news/gmtk-game-jam-2025/meeting.webp",
       "width": 1920,
       "height": 890,
       "alt": "تخطيط استراتيجي في Orpita"
@@ -266,7 +266,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/gake-assets.webp",
+      "src": "/images/news/gmtk-game-jam-2025/gake-assets.webp",
       "width": 1920,
       "height": 724,
       "alt": "مرحلة تطوير اللعبة"
@@ -290,7 +290,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/orpita-joined-gmtk2025/gmtk2025-result.webp",
+      "src": "/images/news/gmtk-game-jam-2025/gmtk2025-result.webp",
       "width": 1163,
       "height": 895,
       "alt": "نتيجة المشاركة النهائية"

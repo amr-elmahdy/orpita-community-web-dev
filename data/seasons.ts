@@ -227,6 +227,6 @@ export const seasons: SeasonEntry[] = [
       },
     ],
     partners: [],
-    articles: ["orpita-joined-gmtk2025"],
+    articles: ["gmtk-game-jam-2025"],
   },
 ];

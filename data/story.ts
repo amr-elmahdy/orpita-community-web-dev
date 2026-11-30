@@ -27,7 +27,7 @@ export interface NewsItem {
 /** Language-independent parts of each timeline milestone, in the same order as i18n story.milestones. */
 const milestoneFacts: { path: string; kind: "article" | "game"; poster: boolean; image?: string; art?: boolean }[] = [
   { path: "news/one-year-in-orbit/", kind: "article", poster: true, image: "/images/story/original-orpita-introduction-poster.webp" },
-  { path: "news/orpita-joined-gmtk2025/", kind: "article", poster: false, image: "/images/games/one-more-day.webp" },
+  { path: "news/gmtk-game-jam-2025/", kind: "article", poster: false, image: "/images/games/one-more-day.webp" },
   { path: "news/end-of-season-1/", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
   { path: "news/season-2-new-members/", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
   { path: "news/one-year-in-orbit/", kind: "article", poster: false, image: "/images/story/one-year-in-orbit.webp" },
