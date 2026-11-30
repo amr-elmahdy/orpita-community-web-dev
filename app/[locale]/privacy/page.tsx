@@ -10,7 +10,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata({ locale, path: "privacy/", title: "Privacy | Orpita Community", description: "How Orpita Community handles ratings, comments and browser storage.", image: "/images/orpita.webp", type: "website" });
+  return pageMetadata({ locale, path: "privacy/", title: "Privacy", description: "How Orpita Community handles ratings, comments and browser storage.", image: "/images/orpita.webp", type: "website" });
 }
 export default async function Page({ params }: Props) {
   const { locale } = await params;

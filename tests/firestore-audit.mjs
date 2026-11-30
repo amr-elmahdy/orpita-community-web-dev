@@ -1,7 +1,7 @@
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, setDoc, updateDoc, getDoc, writeBatch, increment, serverTimestamp } from 'firebase/firestore';
 import fs from 'node:fs';
-const env=await initializeTestEnvironment({projectId:'demo-orpita',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync('firestore.rules','utf8')}});
+const env=await initializeTestEnvironment({projectId:'demo-orpita',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync(process.env.RULES_PATH || 'firestore.rules','utf8')}});
 let pass=0,fail=0;
 const db=u=>env.authenticatedContext(u).firestore();
 const R={fun:5,gameplay:2,creativity:4,audio:3,visuals:4};

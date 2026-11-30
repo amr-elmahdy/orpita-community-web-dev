@@ -34,6 +34,6 @@ The active rules remain within the limit even without assuming caching: rating a
 
 ## Tests
 
-Local Firestore emulator tests against the exact hosted rules whose hash matches the active release: 25 checks passed. Covered valid atomic rating/comment/like, duplicates, ranges, extra fields, ownership, name/text limits, blank values, forged total/source, content edits, and the admitted gaps above. No test wrote to the real database.
+Run `tests/firestore-audit.mjs` with `RULES_PATH` pointing to the audited hosted rules, not the differing dev rules. Local Firestore emulator tests against the exact hosted rules whose hash matches the active release: 25 checks passed. Covered valid atomic rating/comment/like, duplicates, ranges, extra fields, ownership, name/text limits, blank values, forged total/source, content edits, and the admitted gaps above. No test wrote to the real database.
 
 Reference for atomic validation and limits: https://firebase.google.com/docs/firestore/security/rules-conditions
