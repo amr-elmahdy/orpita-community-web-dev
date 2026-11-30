@@ -5,6 +5,21 @@ import { commentLifecycleEnabled, type CommentsApi, type GameComment } from "./c
 /** A comments key is a game slug, or "article:<slug>" for an article. They live in separate top-level collections so they never mix. */
 const root = (key: string): [string, string] => (key.startsWith("article:") ? ["articles", key.slice(8)] : ["games", key]);
 
+/**
+ * Each visitor has one marker per page: commenters/{uid} = { cid, n, active }. The first comment's document id is the
+ * visitor id (also how older comments are keyed), later ones are <uid>_<n>. A new comment is only allowed when the marker
+ * says the previous one is hidden, so a visitor never has two visible comments, and a new comment starts with no reactions.
+ */
+const commentId = (uid: string, n: number) => (n === 1 ? uid : `${uid}_${n}`);
+
+/** The visitor's current comment id on this page, or null. Handles comments written before markers existed. */
+async function ownCommentId(db: ReturnType<typeof getFirestore>, slug: string, uid: string): Promise<string | null> {
+  const marker = await getDoc(doc(db, ...root(slug), "commenters", uid));
+  if (marker.exists()) return marker.data().active === true ? String(marker.data().cid) : null;
+  const old = await getDoc(doc(db, ...root(slug), "comments", uid));
+  return old.exists() && old.data().hidden !== true ? uid : null;
+}
+
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
 
 function toComment(id: string, d: Record<string, unknown>): GameComment {
@@ -32,7 +47,8 @@ export const commentsApi: CommentsApi = {
     const db = getFirestore(app());
     const col = collection(db, ...root(slug), "comments");
     const user = await existingUser();
-    const own = user ? await getDoc(doc(col, user.uid)).catch(() => null) : null;
+    const ownId = user ? await ownCommentId(db, slug, user.uid).catch(() => null) : null;
+    const own = ownId ? await getDoc(doc(col, ownId)).catch(() => null) : null;
     const visible = commentLifecycleEnabled ? [where("hidden", "==", false)] : [];
     // Top by reach = likes + dislikes (the kind does not matter). Firestore cannot sort by a sum, so take the most
     // liked and the most disliked and rank the union by the sum.
@@ -80,9 +96,9 @@ export const commentsApi: CommentsApi = {
   async hasCommented(slug) {
     const user = await existingUser();
     if (!user) return false;
-    const d = await getDoc(doc(getFirestore(app()), ...root(slug), "comments", user.uid));
-    // A hidden (deleted) comment does not count: the visitor can post a new one.
-    return d.exists() && d.data().hidden !== true;
+    const db = getFirestore(app());
+    if (!commentLifecycleEnabled) return (await getDoc(doc(db, ...root(slug), "comments", user.uid))).exists();
+    return (await ownCommentId(db, slug, user.uid)) !== null;
   },
 
   async post(slug, c) {
@@ -96,25 +112,7 @@ export const commentsApi: CommentsApi = {
       const v = vote.data();
       total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
     }
-    const ref = doc(db, ...root(slug), "comments", user.uid);
-    if (commentLifecycleEnabled) {
-      // The comment document id is the visitor's id, so a visitor has exactly one document per page. After a delete
-      // it stays hidden; posting again turns that same document visible with the new text, keeping a history snapshot.
-      const reposted = await runTransaction(db, async tx => {
-        const snap = await tx.get(ref);
-        if (!snap.exists()) return false;
-        const old = snap.data();
-        if (old.hidden !== true) throw new Error("already-commented");
-        if (old.text === c.text) throw new Error("same-text");
-        const version = num(old.version) + 1;
-        tx.set(doc(ref, "history", String(version)), { snapshot: old, savedAt: serverTimestamp() });
-        tx.update(ref, { name: c.name, text: c.text, avatar: c.avatar, hidden: false, version, updatedAt: serverTimestamp() });
-        return true;
-      });
-      if (reposted) return;
-    }
-    const batch = writeBatch(db);
-    batch.set(ref, {
+    const fresh = () => ({
       uid: user.uid,
       name: c.name,
       text: c.text,
@@ -127,7 +125,30 @@ export const commentsApi: CommentsApi = {
       createdAt: serverTimestamp(),
       ...(commentLifecycleEnabled ? { hidden: false, version: 0 } : {}),
     });
-    await batch.commit();
+    if (!commentLifecycleEnabled) {
+      const batch = writeBatch(db);
+      batch.set(doc(db, ...root(slug), "comments", user.uid), fresh());
+      await batch.commit();
+      return;
+    }
+    const markerRef = doc(db, ...root(slug), "commenters", user.uid);
+    await runTransaction(db, async tx => {
+      const marker = await tx.get(markerRef);
+      let n: number, update = false;
+      if (marker.exists()) {
+        if (marker.data().active === true) throw new Error("already-commented");
+        n = num(marker.data().n) + 1; update = true;
+      } else {
+        const old = await tx.get(doc(db, ...root(slug), "comments", user.uid));
+        if (!old.exists()) n = 1;
+        else if (old.data().hidden === true) n = 2; // hidden before markers existed
+        else throw new Error("already-commented");
+      }
+      const id = commentId(user.uid, n);
+      tx.set(doc(db, ...root(slug), "comments", id), fresh());
+      const next = { cid: id, n, active: true, updatedAt: serverTimestamp() };
+      if (update) tx.update(markerRef, next); else tx.set(markerRef, next);
+    });
   },
 
   async myVote(slug, id) {
@@ -168,14 +189,20 @@ export const commentsApi: CommentsApi = {
 
 async function changeOwnComment(slug: string, id: string, changes: { name: string; text: string; avatar: number } | { hidden: true }) {
   const user = await signedIn();
-  if (id !== user.uid) throw new Error("not-owner");
   const db = getFirestore(app()), ref = doc(db, ...root(slug), "comments", id);
+  const markerRef = doc(db, ...root(slug), "commenters", user.uid);
   await runTransaction(db, async tx => {
     const snap = await tx.get(ref);
-    if (!snap.exists() || snap.data().hidden === true) throw new Error("comment-unavailable");
+    const marker = "hidden" in changes ? await tx.get(markerRef) : null;
+    if (!snap.exists() || snap.data().hidden === true || snap.data().uid !== user.uid) throw new Error("comment-unavailable");
     const old = snap.data(), version = num(old.version) + 1;
     if (!("hidden" in changes) && old.name === changes.name && old.text === changes.text && old.avatar === changes.avatar) return;
     tx.set(doc(ref, "history", String(version)), { snapshot: old, savedAt: serverTimestamp() });
     tx.update(ref, { ...changes, version, updatedAt: serverTimestamp() });
+    if (marker) {
+      // Hiding also marks the visitor as free to write a new comment. Older comments (no marker yet) get marker number 1.
+      const next = { cid: id, n: marker.exists() ? num(marker.data().n) : 1, active: false, updatedAt: serverTimestamp() };
+      if (marker.exists()) tx.update(markerRef, next); else tx.set(markerRef, next);
+    }
   });
 }

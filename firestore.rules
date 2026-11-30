@@ -9,6 +9,7 @@ service cloud.firestore {
     function gamePath(s) { return /databases/$(database)/documents/games/$(s); }
     function commentPath(k,s,c) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c); }
     function reactionPath(k,s,c) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c)/votes/$(request.auth.uid); }
+    function markerPath(k,s,u) { return /databases/$(database)/documents/$(k)/$(s)/commenters/$(u); }
     function historyPath(k,s,c,v) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c)/history/$(string(v)); }
     function validRating(r) {
       return r.keys().hasOnly(['fun','gameplay','creativity','audio','visuals','createdAt'])
@@ -46,6 +47,29 @@ service cloud.firestore {
       let r = get(ratingPath(s)).data;
       return c.total == r.fun + r.gameplay + r.creativity + r.audio + r.visuals;
     }
+    function validMarker(u,m) {
+      return m.keys().hasOnly(['cid','n','active','updatedAt'])
+        && m.n is int && m.n >= 1 && m.n <= 100 && m.active is bool && m.cid == cidFor(u,m.n) && m.updatedAt == request.time;
+    }
+    function ownVisible(k,s,u,c) {
+      return getAfter(commentPath(k,s,c)).data.uid == u && getAfter(commentPath(k,s,c)).data.hidden == false;
+    }
+    function markerCreate(k,s,u,m) {
+      let first = commentPath(k,s,u);
+      // First comment ever: the comment is created in the same batch.
+      return (m.n == 1 && m.active && !exists(first) && ownVisible(k,s,u,u))
+        // Older visible comment (no marker yet) is being hidden in this batch.
+        || (m.n == 1 && !m.active && exists(first) && get(first).data.uid == u && get(first).data.hidden == false
+            && getAfter(first).data.hidden == true)
+        // Older comment that was hidden before markers existed: the visitor writes comment number 2.
+        || (m.n == 2 && m.active && exists(first) && get(first).data.uid == u && get(first).data.hidden == true
+            && !exists(commentPath(k,s,m.cid)) && ownVisible(k,s,u,m.cid));
+    }
+    function markerUpdate(k,s,u,old,m) {
+      return (!old.active && m.active && m.n == old.n + 1 && !exists(commentPath(k,s,m.cid)) && ownVisible(k,s,u,m.cid))
+        || (old.active && !m.active && m.n == old.n && m.cid == old.cid
+            && get(commentPath(k,s,old.cid)).data.hidden == false && getAfter(commentPath(k,s,old.cid)).data.hidden == true);
+    }
     function reactionValue(p,after) {
       return after ? (existsAfter(p) ? getAfter(p).data.v : 0) : (exists(p) ? get(p).data.v : 0);
     }
@@ -62,20 +86,25 @@ service cloud.firestore {
         && next.likes == old.likes + (after == 1 ? 1 : 0) - (before == 1 ? 1 : 0)
         && next.dislikes == old.dislikes + (after == -1 ? 1 : 0) - (before == -1 ? 1 : 0);
     }
+    // One marker per visitor per page tracks the visitor's current comment. The first comment keeps the visitor id as its
+    // document id (this is also how older comments are keyed). Later comments use <uid>_<n>. A visitor may only
+    // write a new comment when the marker says the previous one is hidden, so at most one is visible.
+    function cidFor(u,n) { return n == 1 ? u : u + '_' + string(n); }
+    function markerStamped(k,s,c) {
+      let m = getAfter(markerPath(k,s,request.auth.uid)).data;
+      return m.cid == c && m.updatedAt == request.time;
+    }
     function ownerChange(k,s,c) {
       let old = resource.data;
       let next = request.resource.data;
       let hp = historyPath(k,s,c,next.version);
-      // Visible comment: edit it or hide it. Hidden comment: only a new post, which needs different text and
-      // makes the same document visible again. Restoring the old text unchanged is not allowed.
-      return request.auth.uid == c && old.uid == request.auth.uid && old.source == 'web'
+      return old.uid == request.auth.uid && old.source == 'web' && old.hidden == false
         && next.diff(old).affectedKeys().hasOnly(['name','text','avatar','hidden','version','updatedAt'])
         && next.version is int && next.version == old.version + 1 && next.updatedAt == request.time
         && next.hidden is bool && validContent(next)
-        && (old.hidden == false
-             ? (next.hidden == true ? (next.name == old.name && next.text == old.text && next.avatar == old.avatar)
-                  : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
-             : (old.hidden == true && next.hidden == false && next.text != old.text))
+        && (next.hidden == true ? (next.name == old.name && next.text == old.text && next.avatar == old.avatar
+               && markerStamped(k,s,c) && getAfter(markerPath(k,s,request.auth.uid)).data.active == false)
+             : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
         && !exists(hp) && getAfter(hp).data.snapshot == old && getAfter(hp).data.savedAt == request.time;
     }
     match /games/{slug} {
@@ -91,23 +120,33 @@ service cloud.firestore {
         allow update,delete: if false;
       }
     }
+    match /{kind}/{slug}/commenters/{uid} {
+      allow get: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug);
+      allow list, delete: if false;
+      allow create: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug)
+        && validMarker(uid,request.resource.data) && markerCreate(kind,slug,uid,request.resource.data);
+      allow update: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug)
+        && validMarker(uid,request.resource.data) && markerUpdate(kind,slug,uid,resource.data,request.resource.data);
+    }
     match /{kind}/{slug}/comments/{cid} {
       // Queries must filter hidden == false. Owners can also look up their own tombstone.
       allow get: if validKind(kind) && validSlug(slug)
-        && ((signed() && request.auth.uid == cid) || resource.data.hidden == false);
+        && (resource == null || (signed() && resource.data.uid == request.auth.uid) || resource.data.hidden == false);
       allow list: if validKind(kind) && validSlug(slug) && resource.data.hidden == false;
-      allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == cid
-        && validComment(kind,slug,request.resource.data);
+      allow create: if signed() && validKind(kind) && validSlug(slug)
+        && validComment(kind,slug,request.resource.data)
+        && markerStamped(kind,slug,cid) && getAfter(markerPath(kind,slug,request.auth.uid)).data.active == true;
       allow update: if signed() && validKind(kind) && validSlug(slug)
         && (ownerChange(kind,slug,cid) || reactionMatches(kind,slug,cid));
       allow delete: if false;
       match /history/{version} {
         allow read,update,delete: if false;
-        allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == cid
+        allow create: if signed() && validKind(kind) && validSlug(slug)
           && request.resource.data.keys().hasOnly(['snapshot','savedAt'])
           && request.resource.data.savedAt == request.time
           && request.resource.data.snapshot == get(commentPath(kind,slug,cid)).data
           && get(commentPath(kind,slug,cid)).data.uid == request.auth.uid
+          && get(commentPath(kind,slug,cid)).data.hidden == false
           && getAfter(commentPath(kind,slug,cid)).data.version == get(commentPath(kind,slug,cid)).data.version + 1
           && version == string(getAfter(commentPath(kind,slug,cid)).data.version)
           && getAfter(commentPath(kind,slug,cid)).data.updatedAt == request.time;

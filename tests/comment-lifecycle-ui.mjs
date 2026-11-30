@@ -21,6 +21,7 @@ try{
  await wait(1200);await p.click('.gp-comment-manage button');await p.waitForSelector('.gp-comment-form textarea');await p.$eval('.gp-comment-form',e=>e.scrollIntoView({block:'center'}));await p.screenshot({path:'/tmp/o/lifecycle-shots/edit-form.png'});await p.$eval('.gp-comment-form textarea',e=>e.focus());await p.keyboard.down('Control');await p.keyboard.press('KeyA');await p.keyboard.up('Control');await p.keyboard.type('Edited local comment');await p.click('.gp-comment-form button[type=submit]');
  await p.waitForFunction(()=>document.querySelector('.gp-comment-text')?.textContent==='Edited local comment');
  await p.setViewport({width:390,height:900});await p.$eval('.gp-comments',e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-110));await wait(300);await p.screenshot({path:'/tmp/o/lifecycle-shots/edited-mobile.png'});
+ await p.click('.gp-comment-votes button[aria-label=Like]');await p.waitForFunction(()=>document.querySelector('.gp-comment-votes button[aria-label=Like]')?.getAttribute('aria-pressed')==='true');await wait(800);
  await p.click('.gp-comment-manage button:nth-child(2)');await p.screenshot({path:'/tmp/o/lifecycle-shots/delete-confirm.png'});await p.click('.gp-comment-manage button');
  await p.waitForFunction(()=>!document.querySelector('.gp-comment-text'));
  await p.reload({waitUntil:'networkidle2'});await p.click('.ar-comments .gp-ratecta button');
@@ -30,6 +31,7 @@ try{
  await p.click('.gp-dialog .gp-close');
  await p.reload({waitUntil:'networkidle2'});await p.waitForFunction(()=>document.querySelector('.gp-comments-track li:first-child')?.textContent.includes('Second local comment'),{timeout:15000});
  assert.equal(await p.$$eval('.gp-comment-text',e=>e.length),1,'exactly one visible comment');
+ assert.equal(await p.$eval('.gp-comment-votes button[aria-label=Like] span',e=>e.textContent.trim()),'0','new comment starts at 0 likes');assert.equal(await p.$eval('.gp-comment-votes button[aria-label=Like]',e=>e.getAttribute('aria-pressed')),'false');
  await p.click('.ar-comments .gp-ratecta button').catch(()=>{});
  assert.equal(errors.length,0,errors.join('\n'));
  console.log('PASS actual client article post, own first, like/switch/undo, edit, soft-delete, delete, then post a new comment on the same page (one visible), no page errors');
