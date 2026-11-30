@@ -1,9 +1,4 @@
 @use "../../base/tokens" as *;
-.hero8-orbit.second {
-  transform: rotate(26deg);
-  border-style: dashed;
-  opacity: 0.35;
-}
 @keyframes brand-in {
   from {
     opacity: 0;
@@ -16,66 +11,6 @@
     filter: blur(0);
   }
 }
-@include below-desktop {
-  .hero7-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .hero7 h1 {
-    font-size: 43px;
-    max-width: 360px;
-  }
-  .hero7-intro {
-    font-size: 14px;
-    line-height: 1.85;
-    margin: 22px 0 24px;
-  }
-  .hero8-art {
-    height: 250px;
-  }
-  .hero8-word {
-    font-size: 46px;
-    top: 18px;
-  }
-  .hero8-word span {
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    margin-top: 8px;
-  }
-  .hero8-art > img {
-    width: 49%;
-    height: 65%;
-    left: 38%;
-    top: 19%;
-  }
-  .hero8-orbit {
-    width: 75%;
-    left: 23%;
-    height: 30%;
-    top: 38%;
-  }
-  .hero8-bottom {
-    font-size: 8px;
-    bottom: 15px;
-  }
-  .hero7 {
-    padding-bottom: 38px;
-  }
-}
-@include small-screen {
-  .hero7 h1 {
-    font-size: 37px;
-  }
-  .hero8-word {
-    font-size: 39px;
-  }
-}
-@include reduced-motion {
-  .hero8-art > img {
-    animation: none;
-  }
-}
-
 @font-face {
   font-family: Orbitron;
   src: url(/fonts/orbitron-700.woff2);

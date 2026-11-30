@@ -12,7 +12,6 @@
     min-height: 480px;
   }
   .work-panel .phase-art,
-  .work-panel .track-art,
   .work-panel .jam-art {
     position: absolute;
     bottom: 26px;
@@ -28,28 +27,6 @@
   animation: rise9 0.8s 1.45s both;
 }
 @include below-tablet {
-  .track-art {
-    height: 105px;
-    gap: 8px;
-    margin-top: 22px;
-  }
-  .track-icon {
-    width: 44px;
-    height: 48px;
-    border-radius: 12px;
-  }
-  .track-icon svg {
-    height: 23px;
-    width: 23px;
-  }
-  .track-icon:nth-child(3) {
-    width: 53px;
-    height: 60px;
-  }
-  .track-icon:nth-child(2),
-  .track-icon:nth-child(4) {
-    transform: translateY(-6px);
-  }
   .jam-art {
     height: 130px;
     gap: 26px;

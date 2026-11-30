@@ -1,13 +1,4 @@
 @use "../../base/tokens" as *;
-.hero7 .grad {
-  color: #b3a1ee;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-}
-.hero7 .acts {
-  align-items: center;
-  gap: 26px;
-}
 @keyframes hero-line {
   from {
     transform: scaleX(0);
@@ -59,97 +50,12 @@
   animation-play-state: paused;
 }
 @include below-desktop {
-  .hero7 {
-    padding: 106px 0 46px;
-    min-height: 0;
-  }
-  .hero7-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .hero7 h1 {
-    font-size: 47px;
-    line-height: 1.08;
-    letter-spacing: -0.05em;
-  }
-  .hero7-intro {
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 22px 0 25px;
-    max-width: 340px;
-  }
-  .hero7 .acts {
-    gap: 22px;
-  }
-  .hero7 .btn {
-    padding: 14px 18px;
-    font-size: 12px;
-  }
-  .hero7-link {
-    font-size: 12px;
-    gap: 8px;
-  }
-  .hero7-note {
-    margin-top: 26px;
-    gap: 12px;
-  }
-  .hero7-note p {
-    font-size: 11px;
-  }
-  .hero7-visual {
-    padding: 15px 18px 34px 0;
-    max-width: 440px;
-    width: 100%;
-  }
-  .hero7-photo {
-    aspect-ratio: 1.65;
-    border-radius: 52px 14px 50px 14px;
-  }
-  .hero7-photo figcaption {
-    left: 20px;
-    bottom: 21px;
-    font-size: 8px;
-  }
-  .hero7-photo figcaption span {
-    font-size: 11px;
-    margin-top: 6px;
-  }
-  .hero7-frame {
-    inset: 0 0 50px 18px;
-    border-radius: 54px 16px 50px 16px;
-  }
-  .hero7-collab {
-    left: 36px;
-    bottom: 13px;
-    padding: 13px 14px;
-    font-size: 10px;
-    right: 0;
-    border-radius: 12px;
-  }
-  .hero7-mascot {
-    width: 25px;
-    top: -5px;
-  }
   .mq .mqt span {
     font-size: 11px;
     padding-right: 42px;
   }
 }
-@include small-screen {
-  .hero7 h1 {
-    font-size: 39px;
-  }
-  .hero7 .acts {
-    gap: 14px;
-  }
-  .hero7-grid {
-    gap: 24px;
-  }
-}
 @include reduced-motion {
-  .hero7-photo img,
-  .hero7-line,
-  .hero7-collab i,
   .mq .mqt {
     animation: none;
   }

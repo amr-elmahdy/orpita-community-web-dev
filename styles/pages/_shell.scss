@@ -9,12 +9,6 @@
   max-width: 100%;
 }
 .cp-block > p,
-.cp-cta > p {
-  margin: 0 0 14px;
-  color: var(--mute);
-  font-size: 16px;
-  line-height: 1.75;
-}
 .cp-block > p:last-child {
   margin-bottom: 0;
 }
@@ -172,10 +166,6 @@
   .cp-figures:has(figure:nth-child(2)) {
       grid-template-columns: 1fr 1fr;
     }
-  .cp-hero {
-      min-height: 520px;
-      padding: 120px 32px 48px;
-    }
   .cp-block {
       padding: 36px 40px;
     }
@@ -188,18 +178,8 @@
   .cp-gallery {
       grid-template-columns: 1fr 1fr;
     }
-  .cp-facts {
-      grid-template-columns: repeat(4, 1fr);
-    }
   .cp-team {
       grid-template-columns: repeat(2, 1fr);
-    }
-  .cp-body {
-      max-width: 880px;
-    }
-  .cp-related img {
-      width: 140px;
-      height: 140px;
     }
 }
 .cp-block > .cp-note {

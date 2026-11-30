@@ -59,19 +59,12 @@
     0 0 0 5px #b696d71a,
     0 0 20px #b696d744;
 }
-.journey-summary > .mono {
-  padding-top: 7px;
-  font-size: 9px;
-}
 .journey-title {
   font-size: 22px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.04em;
   color: #d5c5eb;
-}
-.journey-step details[open] .journey-hint > span {
-  transform: rotate(45deg);
 }
 .chapter-card {
   display: grid;
@@ -171,9 +164,6 @@
   width: 100%;
   object-fit: cover;
 }
-.journey-news .orbit-mark {
-  height: 190px;
-}
 .journey-all {
   text-align: center;
   margin-top: 35px;
@@ -212,21 +202,8 @@
     padding: 12px 8px;
     min-height: 100px;
   }
-  .journey-summary {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .journey-summary > .mono {
-    font-size: 8px;
-    padding: 0;
-  }
   .journey-title {
     font-size: 18px;
-  }
-  .journey-hint {
-    grid-column: 1;
-    font-size: 8px;
-    padding-top: 0;
   }
   .chapter-card {
     grid-template-columns: 86px 1fr;
@@ -239,14 +216,6 @@
     width: 86px;
     height: 120px;
     object-fit: cover;
-  }
-  .chapter-card .orbit-mark {
-    height: 100px;
-  }
-  .chapter-card .orbit-mark > span {
-    width: 70px;
-    height: 70px;
-    font-size: 44px;
   }
   .chapter-card p {
     font-size: 10px;
@@ -301,9 +270,6 @@
   .journey-news .im {
     height: 160px;
   }
-  .journey-news .orbit-mark {
-    height: 160px;
-  }
   #story > .wrap > .sh p,
   .journey-news .sh p {
     font-size: 12px;
@@ -330,9 +296,6 @@
   min-width: 100%;
   max-width: none;
   object-position: center;
-}
-.journey-news .im > .orbit-mark {
-  width: 100%;
 }
 .journey-step summary {
   scroll-margin-top: 110px;

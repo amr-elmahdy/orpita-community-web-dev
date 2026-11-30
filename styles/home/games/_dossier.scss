@@ -62,11 +62,6 @@
   color: #d4b7ef;
   letter-spacing: -0.035em;
 }
-.product-metrics strong.metric-text {
-  font-size: 12px;
-  letter-spacing: 0;
-  line-height: 2.3;
-}
 .game-dossier .product-facts {
   margin: 19px 0 22px;
 }
@@ -161,9 +156,6 @@ a.btn:not(.s) {
 .btn:hover .link-arrow,
 .btn:focus-visible .link-arrow {
   transform: translateX(4px);
-}
-.btn:hover .external-arrow {
-  transform: translate(3px, -3px);
 }
 .info .game-actions .btn {
   gap: 10px;

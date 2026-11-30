@@ -1,4 +1,4 @@
-// Section layouts: pipeline, games, bento, story, news, call to action.
+// Section layouts: pipeline, games, story, news, call to action.
 /* ===== sections ===== */
 section {
   padding: 90px 0 0;
@@ -16,12 +16,6 @@ h2 {
   font-size: clamp(32px, 8.4vw, 60px);
   font-weight: 700;
   margin-top: 14px;
-}
-/* pipeline */
-.pipe {
-  display: grid;
-  gap: 14px;
-  position: relative;
 }
 .step {
   padding: 26px;
@@ -280,23 +274,6 @@ h2 {
   height: 4px;
   border-radius: 4px;
   background: #ffffff14;
-}
-.rank .mk {
-  position: absolute;
-  top: 8px;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff, var(--v4) 40%, var(--v2));
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent),
-    0 0 30px var(--v3);
-  transition: left 2.4s var(--ease) 0.3s;
-}
-.in .rank .mk {
-  left: 5.5%;
 }
 .rank .fl {
   position: absolute;
