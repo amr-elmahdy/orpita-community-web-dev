@@ -26,5 +26,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <GamesPage locale={locale} m={getMessages(locale)} />;
+  return <GamesPage locale={locale} messages={getMessages(locale)} />;
 }

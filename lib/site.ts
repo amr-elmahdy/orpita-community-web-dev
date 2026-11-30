@@ -25,7 +25,7 @@ export const pageUrl = (locale: Locale, path: string): string =>
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
 
-export function jsonLdFor(locale: Locale, m: Messages) {
+export function jsonLdFor(locale: Locale, messages: Messages) {
   const url = canonicalFor(locale);
   return {
     '@context': 'https://schema.org',
@@ -35,7 +35,7 @@ export function jsonLdFor(locale: Locale, m: Messages) {
         '@id': `${SITE.origin}/#organization`,
         name: 'Orpita Community',
         url,
-        description: m.meta.organizationDescription,
+        description: messages.meta.organizationDescription,
         email: SITE.email,
       },
       {
@@ -49,7 +49,7 @@ export function jsonLdFor(locale: Locale, m: Messages) {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
-        name: m.meta.title,
+        name: messages.meta.title,
         inLanguage: locale,
         isPartOf: { '@id': `${SITE.origin}/#website` },
         about: { '@id': `${SITE.origin}/#organization` },

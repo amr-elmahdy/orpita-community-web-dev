@@ -27,5 +27,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <SeasonsPage locale={locale} m={getMessages(locale)} />;
+  return <SeasonsPage locale={locale} messages={getMessages(locale)} />;
 }

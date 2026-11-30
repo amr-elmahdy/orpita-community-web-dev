@@ -15,11 +15,11 @@ import { getMessages } from '@/i18n';
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const m = getMessages(locale);
+  const messages = getMessages(locale);
   return (
     <>
       <a className="skip-link" href="#main-content">
-        {m.skip}
+        {messages.skip}
       </a>
       <ScrollProgress />
       <div className="quiet-bg">
@@ -28,16 +28,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <i />
         <i />
       </div>
-      <Nav locale={locale} m={m} />
+      <Nav locale={locale} messages={messages} />
       <main id="main-content" tabIndex={-1}>
-        <Hero m={m} />
-        <Ticker t={m.ticker} />
-        <HowWeWork locale={locale} m={m} />
-        <Games locale={locale} m={m} />
-        <Story locale={locale} m={m} />
-        <Join locale={locale} m={m} />
+        <Hero messages={messages} />
+        <Ticker t={messages.ticker} />
+        <HowWeWork locale={locale} messages={messages} />
+        <Games locale={locale} messages={messages} />
+        <Story locale={locale} messages={messages} />
+        <Join locale={locale} messages={messages} />
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

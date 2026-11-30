@@ -82,7 +82,7 @@ const CARDS: { kicker: string; title: string; text: string; actions: CardAction[
 ];
 
 /** Contact page: four routing cards (one per audience) and the social links strip. */
-export default function ContactPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function ContactPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
       <div className="quiet-bg">
@@ -91,13 +91,13 @@ export default function ContactPage({ locale, m }: { locale: Locale; m: Messages
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="contact/" />
+      <SubNav locale={locale} messages={messages} path="contact/" />
       <main id="main-content" className="cp gm ct" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <span className="mono">Contact</span>
             <h1>Contact Orpita</h1>
@@ -153,7 +153,7 @@ export default function ContactPage({ locale, m }: { locale: Locale; m: Messages
           </div>
         </section>
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

@@ -46,8 +46,8 @@ const ALTERNATIVES = [
 ];
 
 /** Join page: season countdown, how the season works, committees, the four steps and the FAQ. */
-export default function JoinPage({ locale, m }: { locale: Locale; m: Messages }) {
-  const t = m.how;
+export default function JoinPage({ locale, messages }: { locale: Locale; messages: Messages }) {
+  const t = messages.how;
   return (
     <>
       <div className="quiet-bg">
@@ -56,13 +56,13 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="join/" />
+      <SubNav locale={locale} messages={messages} path="join/" />
       <main id="main-content" className="cp gm jn" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <span className="mono">Season 3 · Applications open</span>
             <h1>Join Orpita Team</h1>
@@ -170,7 +170,7 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
           </div>
         </section>
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

@@ -65,7 +65,7 @@ const buildViews = (locale: Locale): SeasonView[] => {
 const gameCount = new Set(seasons.flatMap((s) => s.games.map((g) => g.slug))).size;
 const jamCount = new Set(seasons.flatMap((s) => s.jams.map((j) => j.name))).size;
 
-export default function SeasonsPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function SeasonsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const views = buildViews(locale);
   return (
     <>
@@ -75,13 +75,13 @@ export default function SeasonsPage({ locale, m }: { locale: Locale; m: Messages
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="seasons/" />
+      <SubNav locale={locale} messages={messages} path="seasons/" />
       <main id="main-content" className="cp gm sn" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <span className="mono">Seasons</span>
             <h1>Seasons of Orpita</h1>
@@ -137,7 +137,7 @@ export default function SeasonsPage({ locale, m }: { locale: Locale; m: Messages
           </div>
         </section>
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
       <SeasonsMotion />
     </>
   );

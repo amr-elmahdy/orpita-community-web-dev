@@ -7,9 +7,9 @@ import Arrow from "../shared/Arrow";
 import ArchiveArt from "./ArchiveArt";
 import Timeline from "./Timeline";
 
-export default function Story({ locale, m }: { locale: Locale; m: Messages }) {
-  const t = m.story;
-  const news = getNews(locale, m);
+export default function Story({ locale, messages }: { locale: Locale; messages: Messages }) {
+  const t = messages.story;
+  const news = getNews(locale, messages);
   return (
     <section id="story">
       <div className="wrap">
@@ -19,7 +19,7 @@ export default function Story({ locale, m }: { locale: Locale; m: Messages }) {
             <p>{t.text}</p>
           </div>
         </div>
-        <Timeline milestones={getMilestones(locale, m)} t={t} />
+        <Timeline milestones={getMilestones(locale, messages)} t={t} />
         <div className="journey-news" id="news">
           <div className="news">
             {news.map((item) => (

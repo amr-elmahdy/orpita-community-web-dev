@@ -13,8 +13,8 @@ const SHOTS = [
   "/images/when/game-jam.webp",
 ];
 
-export default function WhenCanIJoin({ m }: { m: Messages }) {
-  const t = m.how;
+export default function WhenCanIJoin({ messages }: { messages: Messages }) {
+  const t = messages.how;
   return (
     <section className="when-join" aria-labelledby="when-join-title">
       <div className="when-join-head">

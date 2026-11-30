@@ -107,17 +107,17 @@ const titles: Record<string, string> = {
 };
 
 /** Games in the page language. Game and jam names stay in English in both languages. */
-export function getGames(locale: Locale, m: Messages): Game[] {
+export function getGames(locale: Locale, messages: Messages): Game[] {
   return facts.map((g) => {
-    const text = m.games.items[g.slug];
+    const text = messages.games.items[g.slug];
     return {
       ...g,
       ...text,
       title: titles[g.slug],
       url: pageUrl(locale, `games/${g.slug}/`),
       story: g.story ? pageUrl(locale, g.story) : null,
-      platformLabels: m.games.platforms,
-      categoryLabels: m.games.categories,
+      platformLabels: messages.games.platforms,
+      categoryLabels: messages.games.categories,
     };
   });
 }

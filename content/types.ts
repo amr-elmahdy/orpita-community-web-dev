@@ -64,7 +64,7 @@ export interface Credit {
   name: string;
   rank?: "Head" | "Vice Head" | "Lead";
 }
-export interface CreditGroup {
+interface CreditGroup {
   role: string;
   people: Credit[];
 }
@@ -110,7 +110,7 @@ export interface GameEntry {
   text: Record<Locale, GameText>;
 }
 
-export interface Link {
+interface Link {
   label: string;
   href: string;
   external?: boolean;

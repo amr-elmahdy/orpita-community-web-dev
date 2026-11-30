@@ -40,7 +40,7 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 
 ## Identity layer
 
-`styles/identity/` (16 SCSS partials, loaded last in `styles/globals.scss`) and `public/identity/` (`boot.js`, `home.js`, `site.js`) carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, WebGL tab art with a static fallback. `app/[locale]/layout.tsx` loads `boot.js`, which picks `home.js` (/en/ and /ar/) or `site.js` (other /en pages). Known gap: the `/en/join/` page of the deployed preview is not in this source.
+`styles/identity/` (16 SCSS partials, loaded last in `styles/globals.scss`) and `public/identity/` (`boot.js`, `home.js`, `site.js`) carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, WebGL tab art with a static fallback. `app/[locale]/layout.tsx` loads `boot.js`, which picks `home.js` (/en/ and /ar/) or `site.js` (other /en pages).
 
 
 ## App Check (preview preparation)
@@ -54,8 +54,8 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 - Current Firebase guidance recommends reCAPTCHA Enterprise for new projects. This integration now uses its Enterprise provider: https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider
 
 
-## Staged comment lifecycle (not released)
+## Comment lifecycle
 
-`NEXT_PUBLIC_COMMENT_LIFECYCLE=true` enables new hidden-filtered queries, owner edit/soft-delete, versioned private history, and new document fields. It is deliberately OFF in the hosted preview while the real database still uses the old rules. Own-comment-first and accurate rating errors work without this flag.
+`NEXT_PUBLIC_COMMENT_LIFECYCLE=true` enables hidden-filtered queries, owner edit/soft-delete, versioned private history, and new document fields. It is ON in the hosted preview after the owner-approved rules release. Own-comment-first and accurate rating errors work without this flag.
 
-Read `docs/comment-lifecycle-rollout.md` before any rules/index/data release. Do not enable the flag first. No rules deploy is wired into the preview hosting workflow.
+Read `docs/comment-lifecycle-rollout.md` before any rules/index/data release. No rules deploy is wired into the preview hosting workflow.

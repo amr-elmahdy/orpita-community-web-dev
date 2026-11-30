@@ -67,7 +67,7 @@ function PopupBlocks({ blocks }: { blocks: Block[] }) {
  * publish date, last update and developers. It is a native <dialog>, so Escape, focus trapping and the
  * backdrop come from the browser. On phones it rises from the bottom as a sheet.
  */
-export default function GameInfo({ title, text, m }: { title: string; text: GameText; m: Messages }) {
+export default function GameInfo({ title, text, messages }: { title: string; text: GameText; messages: Messages }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
 
@@ -93,7 +93,7 @@ export default function GameInfo({ title, text, m }: { title: string; text: Game
     <section className="gp-summary wrap">
       <p>{text.summary}</p>
       <button className="btn s sm" type="button" ref={opener} onClick={open} aria-haspopup="dialog">
-        {m.pages.gameInfo}
+        {messages.pages.gameInfo}
       </button>
       <dialog
         className="gp-dialog glass"
@@ -103,7 +103,7 @@ export default function GameInfo({ title, text, m }: { title: string; text: Game
       >
         <div className="gp-dialog-head">
           <h2 id="gp-dialog-title">{title}</h2>
-          <button className="gp-close" type="button" onClick={close} aria-label={m.pages.close}>
+          <button className="gp-close" type="button" onClick={close} aria-label={messages.pages.close}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
@@ -114,17 +114,17 @@ export default function GameInfo({ title, text, m }: { title: string; text: Game
           <table className="gp-info">
             <tbody>
               <tr>
-                <th scope="row">{m.pages.published}</th>
+                <th scope="row">{messages.pages.published}</th>
                 <td>{info.published}</td>
               </tr>
               {info.updated && (
                 <tr>
-                  <th scope="row">{m.pages.updated}</th>
+                  <th scope="row">{messages.pages.updated}</th>
                   <td>{info.updated}</td>
                 </tr>
               )}
               <tr>
-                <th scope="row">{m.pages.developers}</th>
+                <th scope="row">{messages.pages.developers}</th>
                 <td>{info.developers}</td>
               </tr>
             </tbody>

@@ -15,7 +15,7 @@ import GameNews from "./game/GameNews";
 import SubNav from "./SubNav";
 
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
-export default function GamePage({ game, locale, m }: { game: GameEntry; locale: Locale; m: Messages }) {
+export default function GamePage({ game, locale, messages }: { game: GameEntry; locale: Locale; messages: Messages }) {
   const facts = getGameFacts(game.slug);
   if (!facts) throw new Error(`No verified facts for game "${game.slug}" in data/games.ts`);
   const t = game.text[locale];
@@ -28,19 +28,19 @@ export default function GamePage({ game, locale, m }: { game: GameEntry; locale:
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path={`games/${game.slug}/`} />
+      <SubNav locale={locale} messages={messages} path={`games/${game.slug}/`} />
       <main id="main-content" className="cp gp">
-        <GameHero game={game} platforms={facts.platforms} locale={locale} m={m} />
-        <QuickStats game={game} facts={facts} m={m} />
-        <GameGallery video={game.youtube} images={images} m={m} />
-        <GameInfo title={game.title} text={t} m={m} />
-        <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} m={m} />
+        <GameHero game={game} platforms={facts.platforms} locale={locale} messages={messages} />
+        <QuickStats game={game} facts={facts} messages={messages} />
+        <GameGallery video={game.youtube} images={images} messages={messages} />
+        <GameInfo title={game.title} text={t} messages={messages} />
+        <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} messages={messages} />
         <Comments slug={game.slug} />
         <RateComment slug={game.slug} />
         {game.credits && <Credits credits={game.credits} />}
-        {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} m={m} />}
+        {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} messages={messages} />}
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

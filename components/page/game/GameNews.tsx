@@ -5,7 +5,7 @@ import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
 
 /** Articles about this game, in the same card style as the home page news. */
-export default function GameNews({ items, locale, m }: { items: GameNewsItem[]; locale: Locale; m: Messages }) {
+export default function GameNews({ items, locale, messages }: { items: GameNewsItem[]; locale: Locale; messages: Messages }) {
   return (
     <section className="gp-news journey-news" aria-labelledby="gp-news-title">
       <div className="wrap">
@@ -21,7 +21,7 @@ export default function GameNews({ items, locale, m }: { items: GameNewsItem[]; 
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
                 <a className="btn news-primary" href={pageUrl(locale, `news/${item.slug}/`)}>
-                  {m.story.readArticle} <Arrow />
+                  {messages.story.readArticle} <Arrow />
                 </a>
               </div>
             </article>

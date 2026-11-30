@@ -5,7 +5,7 @@ import { pageUrl } from "@/lib/site";
 import { RECORD_LIMIT, topPercent } from "@/lib/game-stats";
 
 /** Minimum number of ratings before a rating is shown or used for sorting. One-vote scores say nothing. */
-export const MIN_RATINGS = 10;
+const MIN_RATINGS = 10;
 
 export interface OverviewGame {
   slug: string;

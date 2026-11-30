@@ -11,7 +11,7 @@ import ArticleRail from "./article/ArticleRail";
 import ScrollProgress from "../shared/ScrollProgress";
 import SubNav from "./SubNav";
 
-export default function ArticlePage({ article, locale, m }: { article: ArticleEntry; locale: Locale; m: Messages }) {
+export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
   // Older (Arabic) text still carries cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
@@ -30,7 +30,7 @@ export default function ArticlePage({ article, locale, m }: { article: ArticleEn
         <i />
       </div>
       <ScrollProgress />
-      <SubNav locale={locale} m={m} path={`news/${article.slug}/`} />
+      <SubNav locale={locale} messages={messages} path={`news/${article.slug}/`} />
       <main id="main-content" className="cp cp-article ar">
         <header className={blocks[0]?.type === "facts" ? "ar-hero has-lead" : "ar-hero"}>
           <div className="ar-hero-media" aria-hidden="true">
@@ -69,7 +69,7 @@ export default function ArticlePage({ article, locale, m }: { article: ArticleEn
                   <path d="M16 13H8" />
                   <path d="M16 17H8" />
                 </svg>
-                {m.pages.articleLabel}
+                {messages.pages.articleLabel}
               </li>
             </ul>
           </div>
@@ -77,12 +77,12 @@ export default function ArticlePage({ article, locale, m }: { article: ArticleEn
         <ArticleRail facts={railFacts} />
         <ArticleMotion />
         <article className="ar-body">
-          <ArticleBlocks blocks={blocks} m={m} />
+          <ArticleBlocks blocks={blocks} messages={messages} />
         </article>
         <ArticleComments slug={article.slug} />
-        <MoreArticles current={article.slug} locale={locale} m={m} />
+        <MoreArticles current={article.slug} locale={locale} messages={messages} />
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

@@ -5,7 +5,7 @@ import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
 
 /** The other articles, in the same card style as the game page News section. The card is not a link; the button is. */
-export default function MoreArticles({ current, locale, m }: { current: string; locale: Locale; m: Messages }) {
+export default function MoreArticles({ current, locale, messages }: { current: string; locale: Locale; messages: Messages }) {
   const items = articleCards().filter((c) => c.slug !== current);
   if (items.length === 0) return null;
   return (
@@ -23,7 +23,7 @@ export default function MoreArticles({ current, locale, m }: { current: string; 
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
                 <a className="btn news-primary" href={pageUrl(locale, `news/${item.slug}/`)}>
-                  {m.story.readArticle} <Arrow />
+                  {messages.story.readArticle} <Arrow />
                 </a>
               </div>
             </article>

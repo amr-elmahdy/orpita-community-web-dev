@@ -22,16 +22,16 @@
 
 import { seasonTwoHeads } from './team';
 
-export type SeasonState = "closed" | "upcoming";
+type SeasonState = "closed" | "upcoming";
 
-export interface SeasonGame {
+interface SeasonGame {
   /** Slug in content/index.ts, so the card links to the game page. */
   slug: string;
   /** One line on what the game was made for. */
   note: string;
 }
 
-export interface SeasonJam {
+interface SeasonJam {
   name: string;
   /** The entry Orpita put in, by title. */
   entry: string;
@@ -40,12 +40,12 @@ export interface SeasonJam {
   image: { src: string; width: number; height: number };
 }
 
-export interface SeasonPartner {
+interface SeasonPartner {
   name: string;
   note: string;
 }
 
-export interface SeasonPoster {
+interface SeasonPoster {
   src: string;
   width: number;
   height: number;
@@ -53,7 +53,7 @@ export interface SeasonPoster {
   caption: string;
 }
 
-export interface SeasonBoardMember {
+interface SeasonBoardMember {
   name: string;
   role: string;
   /** When empty, the card is a monogram, never a photo. */

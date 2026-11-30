@@ -46,23 +46,22 @@ const newsFacts: { path: string; image?: string; art?: boolean }[] = [
   { path: "news/fcai-gd-club-jam-3/", image: "/images/story/a-community-partnership.webp" },
 ];
 
-const at = pageUrl;
 
-export function getMilestones(locale: Locale, m: Messages): Milestone[] {
+export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
   return milestoneFacts.map((f, i) => ({
-    ...m.story.milestones[i],
-    href: at(locale, f.path),
-    cta: f.kind === "game" ? m.story.exploreGame : m.story.readArticle,
+    ...messages.story.milestones[i],
+    href: pageUrl(locale, f.path),
+    cta: f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle,
     poster: f.poster,
     image: f.image,
     art: f.art,
   }));
 }
 
-export function getNews(locale: Locale, m: Messages): NewsItem[] {
+export function getNews(locale: Locale, messages: Messages): NewsItem[] {
   return newsFacts.map((f, i) => ({
-    ...m.story.news[i],
-    href: at(locale, f.path),
+    ...messages.story.news[i],
+    href: pageUrl(locale, f.path),
     image: f.image,
     art: f.art,
   }));
