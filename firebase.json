@@ -1,0 +1,22 @@
+{
+  "hosting": {
+    "site": "orpita-community-preview",
+    "public": "out",
+    "cleanUrls": false,
+    "trailingSlash": true,
+    "ignore": [
+      "**/.*"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      }
+    ]
+  }
+}
