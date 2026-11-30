@@ -46,15 +46,6 @@
 .gp-next {
   inset-inline-end: 10px;
 }
-.gp-pause {
-  margin-top: 10px;
-  background: none;
-  border: 0;
-  color: #a894ff;
-  cursor: pointer;
-  padding: 8px 0;
-  font: 500 12px Inter, sans-serif;
-}
 @media (hover: hover) and (min-width: 1024px) {
   .gp-gallery .gt {
       transition: transform 0.25s var(--ease), filter 0.25s;

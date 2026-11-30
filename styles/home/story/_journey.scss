@@ -59,13 +59,6 @@
     0 0 0 5px #b696d71a,
     0 0 20px #b696d744;
 }
-.journey-summary {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  column-gap: 20px;
-  width: 100%;
-  align-items: start;
-}
 .journey-summary > .mono {
   padding-top: 7px;
   font-size: 9px;
@@ -76,20 +69,6 @@
   line-height: 1.4;
   letter-spacing: -0.04em;
   color: #d5c5eb;
-}
-.journey-hint {
-  grid-column: 2;
-  font-size: 9px;
-  letter-spacing: 0.03em;
-  color: #8d7c9f;
-  padding-top: 8px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-}
-.journey-hint > span {
-  font-size: 17px;
-  line-height: 12px;
 }
 .journey-step details[open] .journey-hint > span {
   transform: rotate(45deg);
@@ -119,25 +98,6 @@
 }
 .chapter-card .btn {
   font-size: 10px;
-}
-.orbit-mark {
-  height: 132px;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse, #a27bc125, transparent 70%);
-  border-radius: 12px;
-}
-.orbit-mark > span {
-  font-size: 64px;
-  font-weight: 300;
-  color: #b99bd5;
-  border: 1px solid #bda3df40;
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transform: rotate(-18deg);
 }
 .journey-next {
   position: relative;
@@ -202,18 +162,6 @@
   font-size: 12px;
   line-height: 1.85;
   color: #a99bb9;
-}
-.news-read {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 20px;
-  color: #c0a6dd;
-  font-size: 10px;
-}
-.news-read svg {
-  width: 16px;
-  height: 16px;
 }
 .journey-news .im {
   height: 190px;

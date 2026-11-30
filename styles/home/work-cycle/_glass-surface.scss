@@ -78,22 +78,6 @@
 .work-panel p {
   color: #bab0c8;
 }
-.track-icon {
-  color: #b6a8cb;
-  background: linear-gradient(145deg, #d2bceb0c, #bca4d204);
-  border-color: #cdb8df2b;
-  box-shadow: inset 0 1px #ffffff0c;
-}
-.track-icon:nth-child(3) {
-  background: linear-gradient(145deg, #c2a6de19, #bca4d207);
-  border-color: #cab5e143;
-  box-shadow: inset 0 1px #ffffff0c;
-}
-.jam-art img {
-  filter: grayscale(1) sepia(0.15) hue-rotate(220deg) saturate(0.35)
-    brightness(0.9);
-  opacity: 0.85;
-}
 .work-glass {
   position: absolute;
   inset: 0;

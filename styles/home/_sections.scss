@@ -164,15 +164,6 @@ h2 {
   gap: 8px;
   align-items: center;
 }
-.chip {
-  font: 500 10px "JetBrains Mono";
-  letter-spacing: 0.12em;
-  padding: 6px 9px;
-  border-radius: 99px;
-  border: 1px solid #ffffff33;
-  background: #ffffff14;
-  backdrop-filter: blur(10px);
-}
 .chip.a {
   background: linear-gradient(135deg, var(--v3), var(--v2));
   border: 0;
@@ -261,11 +252,6 @@ h2 {
 .gside {
   display: none;
 }
-/* community bento */
-.bento {
-  display: grid;
-  gap: 14px;
-}
 .cell {
   padding: 26px;
   overflow: hidden;
@@ -332,96 +318,8 @@ h2 {
   font: 500 11px "JetBrains Mono";
   color: var(--mute);
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-.chips span {
-  padding: 9px 14px;
-  border-radius: 99px;
-  border: 1px solid #ffffff1f;
-  background: #ffffff08;
-  font: 500 14px Sora;
-  transition: 0.4s var(--ease);
-}
-.chips span:hover {
-  background: #7c5cff33;
-  border-color: var(--v3);
-  transform: translateY(-3px);
-}
-.posters {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 6px;
-}
-.posters img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 14px;
-  border: 1px solid #ffffff1f;
-  transition: 0.6s var(--ease);
-}
-.posters img:nth-child(2) {
-  translate: 0 14px;
-}
-.posters:hover img {
-  transform: translateY(-6px) rotate(-1.5deg);
-}
-.posters:hover img:nth-child(2) {
-  transform: translateY(-14px) rotate(1.5deg);
-}
-/* story */
-.tl {
-  display: grid;
-  gap: 0;
-  position: relative;
-  padding-left: 26px;
-}
-.tl:before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(var(--v3), #ffffff10);
-  transform-origin: 50% 0;
-  transform: scaleY(0);
-  transition: transform 2s var(--ease);
-}
 .tl.in:before {
   transform: none;
-}
-.ti {
-  position: relative;
-  padding: 0 0 34px;
-}
-.ti:before {
-  content: "";
-  position: absolute;
-  left: -26px;
-  top: 6px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--v3);
-  box-shadow:
-    0 0 0 6px #7c5cff22,
-    0 0 18px var(--v3);
-}
-.ti h3 {
-  font-size: 22px;
-  margin: 10px 0 6px;
-}
-.ti p {
-  color: var(--mute);
-  font-size: 15px;
-  max-width: 340px;
 }
 /* news */
 .news {

@@ -102,79 +102,13 @@ body {
 .cta:before {
   opacity: 0.3;
 }
-.rv {
-  transform: translateY(14px);
-  filter: blur(5px);
-  transition-duration: 0.7s;
-}
 .sw i {
   transform: translateY(8px);
   filter: blur(4px);
   transition-duration: 0.7s;
 }
-.hero-art {
-  position: relative;
-  order: -1;
-  height: 240px;
-  margin: 14px 0 10px;
-}
-.cover-main {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 78%;
-  height: 92%;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid #ffffff24;
-  box-shadow: 0 20px 45px #0005;
-  transform: rotate(-3deg);
-}
-.cover-main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cover-main > div {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 18px;
-  background: linear-gradient(transparent, #0b0625 40%);
-}
-.cover-main h3 {
-  font-size: 24px;
-  margin: 12px 0 5px;
-}
-.cover-main p {
-  font-size: 11px;
-  color: #bdb5d8;
-}
 .cover-main .mono {
   font-size: 8px;
-}
-.cover-small {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40%;
-  aspect-ratio: 1;
-  border-radius: 14px;
-  overflow: hidden;
-  transform: rotate(5deg);
-  border: 1px solid #ffffff28;
-  box-shadow: 0 15px 35px #0008;
-}
-.cover-small img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cover-small span {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 24px 12px 10px;
-  background: linear-gradient(transparent, #0b0625);
-  font: 600 12px Sora;
 }
 @include desktop-up {
   .hero-art {

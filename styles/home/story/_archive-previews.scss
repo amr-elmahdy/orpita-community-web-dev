@@ -94,10 +94,6 @@ h2.section-title + p {
   font-size: 8px;
   color: #a98cbd;
 }
-.timeline-floating {
-  animation: previewRise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  will-change: transform, opacity;
-}
 .timeline-floating .chapter-card {
   background: linear-gradient(140deg, #74558a50, #20142ee8 60%, #120d23ee);
   backdrop-filter: blur(30px) saturate(130%);
@@ -127,9 +123,6 @@ h2.section-title + p {
 .journey-next {
   width: 220px;
   flex-basis: 220px;
-}
-.latest-step:first-of-type:before {
-  background: linear-gradient(90deg, transparent, #9b80b65c);
 }
 .latest-step .timeline-orb:after {
   border-radius: 3px;
