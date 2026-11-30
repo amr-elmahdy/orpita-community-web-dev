@@ -1,5 +1,5 @@
 import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
-import { app, signedIn } from "./firebase-app";
+import { app, existingUser, signedIn } from "./firebase-app";
 import type { CommentsApi, GameComment } from "./comments";
 
 /** A comments key is a game slug, or "article:<slug>" for an article. They live in separate top-level collections so they never mix. */
@@ -69,7 +69,8 @@ export const commentsApi: CommentsApi = {
   },
 
   async hasCommented(slug) {
-    const user = await signedIn();
+    const user = await existingUser();
+    if (!user) return false;
     return (await getDoc(doc(getFirestore(app()), ...root(slug), "comments", user.uid))).exists();
   },
 
@@ -101,7 +102,8 @@ export const commentsApi: CommentsApi = {
   },
 
   async myVote(slug, id) {
-    const user = await signedIn();
+    const user = await existingUser();
+    if (!user) return 0;
     const d = await getDoc(doc(getFirestore(app()), ...root(slug), "comments", id, "votes", user.uid));
     return d.exists() && (d.data().v === 1 || d.data().v === -1) ? d.data().v : 0;
   },

@@ -1,5 +1,5 @@
 import { doc, getDoc, getFirestore, increment, serverTimestamp, writeBatch } from "firebase/firestore";
-import { app, signedIn } from "../firebase-app";
+import { app, existingUser, signedIn } from "../firebase-app";
 import type { GeneralRatings, NewRating, RatingsSource } from "./general";
 
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
@@ -23,7 +23,8 @@ export const firebaseSource: RatingsSource = {
   },
 
   async hasRated(slug) {
-    const user = await signedIn();
+    const user = await existingUser();
+    if (!user) return false;
     const snap = await getDoc(doc(getFirestore(app()), "games", slug, "votes", user.uid));
     return snap.exists();
   },

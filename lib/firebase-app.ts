@@ -22,7 +22,17 @@ export const app = () => {
   return a;
 };
 
-/** Silent anonymous sign-in. The uid is the visitor's identity for one-rating, one-comment and one-vote rules. */
+/**
+ * The visitor who is already signed in (restored from storage), or null. Never creates an account, so reading
+ * "did I already rate or comment" on page load does not add an anonymous user.
+ */
+export async function existingUser(): Promise<User | null> {
+  const auth = getAuth(app());
+  await auth.authStateReady();
+  return auth.currentUser;
+}
+
+/** Anonymous sign-in, only for the moment a visitor actually rates, comments or votes on a comment. The uid is the visitor's identity for one-rating, one-comment and one-vote rules. */
 export function signedIn(): Promise<User> {
   const auth = getAuth(app());
   if (auth.currentUser) return Promise.resolve(auth.currentUser);
