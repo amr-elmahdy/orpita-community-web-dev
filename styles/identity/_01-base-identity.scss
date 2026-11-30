@@ -421,8 +421,8 @@ body:has(.hero9, nav)::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(214, 203, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(214, 203, 255, 0.075) 1px, transparent 1px);
+    linear-gradient(rgba(214, 203, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 203, 255, 0.15) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: -28px 0;
 }
