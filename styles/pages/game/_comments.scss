@@ -392,12 +392,12 @@
   gap: 12px;
 }
 
-/* Readable disclosure in both rating and article-comment dialogs. */
-.gp-ratedialog .gp-dialog-body .gp-interaction-privacy {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--muted, #c4bfd1);
-  text-align: left;
+
+.privacy-content {
+  max-width: 800px;
+  padding-bottom: 80px;
 }
-.gp-interaction-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.privacy-content section { margin: 0 0 36px; }
+.privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 12px; }
+.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: #d4d0df; }
+.privacy-content a { color: #c7b4ff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

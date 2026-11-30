@@ -107,6 +107,7 @@ window.__orpBuildFoot = function (L, copy) {
     "</h4>" +
     a(UC, T.res) +
     a(UC, T.press) +
+    a("/en/privacy/", "Privacy") +
     "</div>" +
     "</div>" +
     '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';

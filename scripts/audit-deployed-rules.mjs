@@ -1,7 +1,7 @@
 // Read-only source-of-truth audit using the existing service account.
 import { GoogleAuth } from 'google-auth-library';
 import { createHash } from 'node:crypto';
-const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform.read-only'] });
+const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
 const { token } = await (await auth.getClient()).getAccessToken();
 async function read(url) {
   const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AVATAR_COUNT, COMMENT_NAME_MAX, COMMENT_TEXT_MAX, hasCommented, postComment } from "@/lib/comments";
 import Avatar from "./Avatar";
+import { readCommentName, rememberCommentName } from "@/lib/comment-name";
 import { AVATAR_NAMES } from "./AvatarGlyphs";
 
 /** Shown after rating: optional comment with a display name and one of the built-in avatars. */
@@ -16,6 +17,7 @@ export default function CommentForm({ slug, startOpen = false, onCancel }: { slu
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
   useEffect(() => {
+    setName((current) => current || readCommentName());
     let live = true;
     hasCommented(slug).then((c) => live && c && setDone(true));
     return () => {
@@ -51,6 +53,7 @@ export default function CommentForm({ slug, startOpen = false, onCancel }: { slu
         setErr(false);
         try {
           await postComment(slug, { name: name.trim(), text: text.trim(), avatar });
+          rememberCommentName(name);
           setDone(true);
         } catch {
           setErr(true);
