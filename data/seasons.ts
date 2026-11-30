@@ -20,6 +20,8 @@
  *   the section appears. Never photos, names only (his standing rule).
  */
 
+import { seasonTwoHeads } from './team';
+
 export type SeasonState = "closed" | "upcoming";
 
 export interface SeasonGame {
@@ -129,10 +131,7 @@ export const seasons: SeasonEntry[] = [
       alt: "The Season 2 call for members poster",
       caption: "The post that opened Season 2, February 2026",
     },
-    boardExtra: [
-      { name: "Mark Asaad", role: "Head of Game Dev", photo: "/images/team/mark-asaad.webp" },
-      { name: "Omar Mahamad", role: "Head of HR", photo: "/images/team/omar-mahamad.webp" },
-    ],
+    boardExtra: seasonTwoHeads,
     best: [
       { name: "Mayar Mohammed", track: "Game Artist", poster: "/images/seasons/best/s2-mayar-mohammed.webp" },
       { name: "Esraa Anas", track: "Game Artist", poster: "/images/seasons/best/s2-esraa-anas.webp" },

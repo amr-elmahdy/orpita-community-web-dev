@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
 import { KIND_LABELS, seasonLabel } from "../news/data";
 import type { NewsRow } from "../news/data";
@@ -26,40 +27,6 @@ export interface SeasonView {
 
 const panelId = (n: number) => `season-panel-${n}`;
 const tabId = (n: number) => `season-tab-${n}`;
-
-/** Initials for a monogram card: first letters of the first two words. */
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
-
-/** One person card: portrait when the board made one, a monogram in the same frame otherwise. Never an unapproved photo. */
-function PersonCard({ p }: { p: SeasonView["board"][number] }) {
-  return (
-    <div className="ab-card">
-      {p.photo ? (
-        <img className="ab-portrait" src={p.photo} alt={p.alt ?? `${p.name}, ${p.role}`} width={720} height={766} loading="lazy" />
-      ) : (
-        <span className="ab-portrait sn-frame" role="img" aria-label={`${p.name}, ${p.role}`}>
-          <span className="sn-mono" aria-hidden="true">
-            {initials(p.name)}
-          </span>
-        </span>
-      )}
-      <h3 className="ab-name">{p.name}</h3>
-      <p className="ab-role">{p.role}</p>
-      {p.linkedin && (
-        <a className="ab-li" href={p.linkedin} target="_blank" rel="noopener" aria-label={`${p.name} on LinkedIn`}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.75 2.63 4.75 6.05V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
-          </svg>
-        </a>
-      )}
-    </div>
-  );
-}
 
 /**
  * Season switcher: one large card per season, newest first, and one chapter per season below.
@@ -307,7 +274,7 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
               <ul className="ab-grid sn-board">
                 {s.board.map((p) => (
                   <li key={p.name}>
-                    <PersonCard p={p} />
+                    <TeamCard member={p} />
                   </li>
                 ))}
               </ul>
@@ -331,7 +298,7 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
                         </figcaption>
                       </figure>
                     ) : (
-                      <PersonCard p={{ name: p.name, role: p.note ?? `Best member of ${s.label}` }} />
+                      <TeamCard member={{ name: p.name, role: p.note ?? `Best member of ${s.label}` }} />
                     )}
                   </li>
                 ))}
