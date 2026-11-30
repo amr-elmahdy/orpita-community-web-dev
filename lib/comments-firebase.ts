@@ -1,6 +1,7 @@
 import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, runTransaction, serverTimestamp, where, writeBatch } from "firebase/firestore";
 import { app, existingUser, signedIn } from "./firebase-app";
 import { commentLifecycleEnabled, type CommentsApi, type GameComment } from "./comments";
+import { asNumber } from "./format";
 
 /** A comments key is a game slug, or "article:<slug>" for an article. They live in separate top-level collections so they never mix. */
 const root = (key: string): [string, string] => (key.startsWith("article:") ? ["articles", key.slice(8)] : ["games", key]);
@@ -20,14 +21,14 @@ async function ownCommentId(db: ReturnType<typeof getFirestore>, slug: string, u
   return old.exists() && old.data().hidden !== true ? uid : null;
 }
 
-const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
+
 
 function toComment(id: string, d: Record<string, unknown>): GameComment {
-  const total = num(d.total);
+  const total = asNumber(d.total);
   return {
     id,
-    version: num(d.version),
-    edited: num(d.version) > 0,
+    version: asNumber(d.version),
+    edited: asNumber(d.version) > 0,
     name: String(d.name ?? ""),
     text: String(d.text ?? ""),
     avatar: typeof d.avatar === "number" || typeof d.avatar === "string" ? d.avatar : 0,
@@ -36,8 +37,8 @@ function toComment(id: string, d: Record<string, unknown>): GameComment {
     ...(Array.isArray(d.thread) && d.thread.length
       ? { thread: (d.thread as Record<string, unknown>[]).map((t) => ({ by: String(t.by ?? ""), team: t.team === true, text: String(t.text ?? "") })) }
       : {}),
-    likes: num(d.likes),
-    dislikes: num(d.dislikes),
+    likes: asNumber(d.likes),
+    dislikes: asNumber(d.dislikes),
     ...(d.hidden === true ? { hidden: true } : {}),
   };
 }
@@ -110,7 +111,7 @@ export const commentsApi: CommentsApi = {
       const vote = await getDoc(doc(db, "games", slug, "votes", user.uid));
       if (!vote.exists()) throw new Error("rate-first");
       const v = vote.data();
-      total = num(v.fun) + num(v.gameplay) + num(v.creativity) + num(v.audio) + num(v.visuals);
+      total = asNumber(v.fun) + asNumber(v.gameplay) + asNumber(v.creativity) + asNumber(v.audio) + asNumber(v.visuals);
     }
     const fresh = () => ({
       uid: user.uid,
@@ -137,7 +138,7 @@ export const commentsApi: CommentsApi = {
       let n: number, update = false;
       if (marker.exists()) {
         if (marker.data().active === true) throw new Error("already-commented");
-        n = num(marker.data().n) + 1; update = true;
+        n = asNumber(marker.data().n) + 1; update = true;
       } else {
         const old = await tx.get(doc(db, ...root(slug), "comments", user.uid));
         if (!old.exists()) n = 1;
@@ -195,13 +196,13 @@ async function changeOwnComment(slug: string, id: string, changes: { name: strin
     const snap = await tx.get(ref);
     const marker = "hidden" in changes ? await tx.get(markerRef) : null;
     if (!snap.exists() || snap.data().hidden === true || snap.data().uid !== user.uid) throw new Error("comment-unavailable");
-    const old = snap.data(), version = num(old.version) + 1;
+    const old = snap.data(), version = asNumber(old.version) + 1;
     if (!("hidden" in changes) && old.name === changes.name && old.text === changes.text && old.avatar === changes.avatar) return;
     tx.set(doc(ref, "history", String(version)), { snapshot: old, savedAt: serverTimestamp() });
     tx.update(ref, { ...changes, version, updatedAt: serverTimestamp() });
     if (marker) {
       // Hiding also marks the visitor as free to write a new comment. Older comments (no marker yet) get marker number 1.
-      const next = { cid: id, n: marker.exists() ? num(marker.data().n) : 1, active: false, updatedAt: serverTimestamp() };
+      const next = { cid: id, n: marker.exists() ? asNumber(marker.data().n) : 1, active: false, updatedAt: serverTimestamp() };
       if (marker.exists()) tx.update(markerRef, next); else tx.set(markerRef, next);
     }
   });

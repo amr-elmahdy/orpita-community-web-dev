@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { commentLifecycleEnabled, removeComment, commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
 import CommentForm from "./CommentForm";
+import { STAR_PATH } from "./star-path";
 
 function Thumb({ up }: { up: boolean }) {
   return (
@@ -92,7 +93,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         {c.avg != null && (
           <span className="gp-comment-rate" dir="ltr" aria-label={`Rated ${c.avg.toFixed(1)} out of 5`}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path d="M12.00,3.60 L14.70,9.18 L20.84,10.03 L16.37,14.32 L17.47,20.42 L12.00,17.50 L6.53,20.42 L7.63,14.32 L3.16,10.03 L9.30,9.18 Z" />
+              <path d={STAR_PATH} />
             </svg>
             {c.avg.toFixed(1)}
           </span>

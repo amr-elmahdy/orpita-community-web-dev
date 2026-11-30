@@ -6,8 +6,9 @@ import { ExternalIcon, ItchIcon } from "../Icons";
 import SubNav from "../SubNav";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
-import GamesMotion from "./GamesMotion";
-import { FEATURED, num, overviewGames } from "./data";
+import RevealMotion from "../../shared/RevealMotion";
+import { FEATURED, overviewGames } from "./data";
+import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";
 
@@ -48,7 +49,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
               </li>
               <li>
                 <span>Plays</span>
-                <b dir="ltr">{num(plays)}</b>
+                <b dir="ltr">{formatNumber(plays)}</b>
               </li>
             </ul>
           </div>
@@ -98,7 +99,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
             </a>
           </div>
         </section>
-        <GamesMotion />
+        <RevealMotion variant="games" />
       </main>
       <Footer messages={messages} />
     </>

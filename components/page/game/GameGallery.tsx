@@ -6,8 +6,9 @@ import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { prefersReducedMotion } from "@/lib/motion";
+import { AUTO_ADVANCE_MS } from "@/lib/motion";
 
-const DWELL = 6500;
+
 
 export interface GalleryVideo {
   id: string;
@@ -32,12 +33,12 @@ export default function GameGallery({ video, images, messages, credit }: { video
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const clock = useRef({ cur: 0, remaining: DWELL, last: 0, visible: false, hovered: false, focused: false, paused: false, playing: false });
+  const clock = useRef({ cur: 0, remaining: AUTO_ADVANCE_MS, last: 0, visible: false, hovered: false, focused: false, paused: false, playing: false });
 
   const show = useCallback((i: number) => {
     const c = clock.current;
     c.cur = i;
-    c.remaining = DWELL;
+    c.remaining = AUTO_ADVANCE_MS;
     c.last = 0;
     c.playing = false;
     setPlaying(false);
@@ -70,7 +71,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
         if (c.remaining === 0) show((c.cur + 1) % n);
       }
       c.last = running ? t : 0;
-      const elapsed = 1 - c.remaining / DWELL;
+      const elapsed = 1 - c.remaining / AUTO_ADVANCE_MS;
       thumbRefs.current.forEach((el, k) => el?.style.setProperty("--game-progress", String(k === c.cur ? elapsed : 0)));
       raf = requestAnimationFrame(tick);
     };

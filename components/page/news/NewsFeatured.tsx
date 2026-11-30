@@ -5,9 +5,9 @@ import SliderControls from "../../shared/SliderControls";
 import { useBannerTints } from "../../shared/panorama";
 import { useLoopSlider } from "../../shared/useLoopSlider";
 import { KIND_LABELS, seasonLabel, type NewsRow } from "./data";
+import { AUTO_ADVANCE_MS } from "@/lib/motion";
 
 /** Time each featured article stays on screen before the slider advances. */
-const AUTO_ADVANCE_MS = 6500;
 
 type Labels = { read: string; published: string; type: string; season: string; dots: string; prev: string; next: string };
 

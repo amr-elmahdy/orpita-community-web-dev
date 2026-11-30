@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import GamesMotion from "../games/GamesMotion";
+import RevealMotion from "../../shared/RevealMotion";
 import SubNav from "../SubNav";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
@@ -69,7 +69,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
             <NewsGrid items={all} />
           </div>
         </section>
-        <GamesMotion />
+        <RevealMotion variant="games" />
       </main>
       <Footer messages={messages} />
     </>

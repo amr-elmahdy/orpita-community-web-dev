@@ -2,19 +2,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AboutPage from '@/components/page/about/AboutPage';
-import { isLocale, locales } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
-import { pageMetadata } from '@/lib/site';
+import { localeMetadata, staticLocaleParams } from '@/lib/site';
 
-export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+export const generateStaticParams = staticLocaleParams;
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  return pageMetadata({
-    locale,
+  return localeMetadata(params, {
     path: 'about/',
     title: 'About Orpita Community',
     description:

@@ -5,8 +5,9 @@ import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";
 import { jamBadgeOf } from "@/lib/jams";
 import Star from "./Star";
+import { formatNumber } from "@/lib/format";
 
-const fmt = (n: number) => n.toLocaleString("en-US");
+
 
 /** Size, players and rating in one row with dividers. Each cell is left out when the game has no data for it. */
 export default function QuickStats({ game, facts, messages }: { game: GameEntry; facts: GameFacts; messages: Messages }) {
@@ -23,7 +24,7 @@ export default function QuickStats({ game, facts, messages }: { game: GameEntry;
       )}
       <li>
         <span>{messages.pages.statPlayers}</span>
-        <b dir="ltr">{fmt(facts.playCount)}</b>
+        <b dir="ltr">{formatNumber(facts.playCount)}</b>
       </li>
       {rating && (
         <li>

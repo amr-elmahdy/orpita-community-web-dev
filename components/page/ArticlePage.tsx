@@ -6,7 +6,7 @@ import Footer from "../shared/Footer";
 import ArticleBlocks, { readingMinutes } from "./article/ArticleBlocks";
 import ArticleComments from "./article/ArticleComments";
 import MoreArticles from "./article/MoreArticles";
-import ArticleMotion from "./article/ArticleMotion";
+import RevealMotion from "../shared/RevealMotion";
 import ArticleRail from "./article/ArticleRail";
 import ScrollProgress from "../shared/ScrollProgress";
 import SubNav from "./SubNav";
@@ -75,7 +75,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
           </div>
         </header>
         <ArticleRail facts={railFacts} />
-        <ArticleMotion />
+        <RevealMotion variant="article" />
         <article className="ar-body">
           <ArticleBlocks blocks={blocks} messages={messages} />
         </article>

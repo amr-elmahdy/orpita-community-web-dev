@@ -1,4 +1,5 @@
-import type { Locale } from '@/i18n/config';
+import type { Metadata } from 'next';
+import { isLocale, locales, type Locale } from '@/i18n/config';
 import type { Messages } from '@/i18n';
 
 /** Public identifiers shared by every language. Page text lives in i18n/. */
@@ -56,6 +57,19 @@ export function jsonLdFor(locale: Locale, messages: Messages) {
       },
     ],
   };
+}
+
+/** One static params list for every [locale] route. */
+export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
+
+/** generateMetadata for the simple [locale] routes: validates the locale, then pageMetadata. */
+export async function localeMetadata(
+  params: Promise<{ locale: string }>,
+  opts: { path: string; title: string; description: string; image: string; type: 'article' | 'website' },
+): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return pageMetadata({ locale, ...opts });
 }
 
 /** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */

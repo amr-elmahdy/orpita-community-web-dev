@@ -9,10 +9,11 @@ import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/l
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
 import Wreath from "./Wreath";
+import { formatNumber } from "@/lib/format";
 
 type Cats = Messages["games"]["categories"];
 const label = (messages: Messages, key: string) => messages.games.categories[key as keyof Cats] ?? key;
-const fmt = (n: number) => n.toLocaleString("en-US");
+
 
 type Tab = "jam" | "general";
 
@@ -123,7 +124,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                 <b dir="ltr">Top {overallTop}%</b>
                 <span>overall in {jam.name}</span>
                 <em dir="ltr">
-                  #{fmt(jam.overall.rank)} of {fmt(jam.entries)} entries
+                  #{formatNumber(jam.overall.rank)} of {formatNumber(jam.entries)} entries
                 </em>
               </div>
             )}
@@ -137,11 +138,11 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                     <Wreath>
                       <small>{messages.pages.recordTopWord}</small>
                       <b dir="ltr">{r.top}%</b>
-                      <em dir="ltr">#{fmt(r.rank)}</em>
+                      <em dir="ltr">#{formatNumber(r.rank)}</em>
                     </Wreath>
                     <span className="gp-record-name">{r.name}</span>
                     <span className="gp-record-rank" dir="ltr">
-                      of {fmt(jam.entries)} entries
+                      of {formatNumber(jam.entries)} entries
                     </span>
                   </li>
                 ))}
@@ -181,7 +182,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                 <span> / 5</span>
               </b>
             </div>
-            <small>{general ? `${fmt(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
+            <small>{general ? `${formatNumber(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
             {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
           </div>
         </div>
