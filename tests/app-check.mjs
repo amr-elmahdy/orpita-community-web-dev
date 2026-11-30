@@ -6,7 +6,7 @@ const source = ts.transpileModule(fs.readFileSync('lib/app-check.ts', 'utf8'), {
 let passed = 0;
 function run({ key, host = 'localhost', mode = 'development', debug, emulator, ssr = false, fail = false } = {}) {
   const calls = [], warnings = [];
-  const context = { exports: {}, process: { env: { NODE_ENV: mode, NEXT_PUBLIC_APPCHECK_SITE_KEY: key, NEXT_PUBLIC_APPCHECK_DEBUG: debug, NEXT_PUBLIC_FIREBASE_EMULATOR: emulator } }, console: { warn: x => warnings.push(x) }, require: () => ({ ReCaptchaV3Provider: class { constructor(k) { this.key = k; } }, initializeAppCheck: (app, options) => { calls.push({ app, options }); if (fail) throw Error('unavailable'); } }) };
+  const context = { exports: {}, process: { env: { NODE_ENV: mode, NEXT_PUBLIC_APPCHECK_SITE_KEY: key, NEXT_PUBLIC_APPCHECK_DEBUG: debug, NEXT_PUBLIC_FIREBASE_EMULATOR: emulator } }, console: { warn: x => warnings.push(x) }, require: () => ({ ReCaptchaEnterpriseProvider: class { constructor(k) { this.key = k; } }, initializeAppCheck: (app, options) => { calls.push({ app, options }); if (fail) throw Error('unavailable'); } }) };
   if (!ssr) context.window = { location: { hostname: host } };
   vm.runInNewContext(source, context);
   context.exports.setupAppCheck({ name: 'test' });
@@ -16,7 +16,7 @@ function run({ key, host = 'localhost', mode = 'development', debug, emulator, s
 const check = (name, f) => { f(); passed++; console.log('PASS', name); };
 check('no site key: no initialization', () => assert.equal(run().calls.length, 0));
 check('SSR safe', () => assert.equal(run({key:'public-test',ssr:true}).calls.length,0));
-check('initializes once with v3 key and auto refresh', () => { const r=run({key:'public-test'}); assert.equal(r.calls.length,1); assert.equal(r.calls[0].options.provider.key,'public-test'); assert.equal(r.calls[0].options.isTokenAutoRefreshEnabled,true); });
+check('initializes once with Enterprise key and auto refresh', () => { const r=run({key:'public-test'}); assert.equal(r.calls.length,1); assert.equal(r.calls[0].options.provider.key,'public-test'); assert.equal(r.calls[0].options.isTokenAutoRefreshEnabled,true); });
 check('local debug opt-in uses generated token, never a supplied secret', () => assert.equal(run({key:'public-test',debug:'true'}).debugToken,true));
 check('debug not enabled by default', () => assert.equal(run({key:'public-test'}).debugToken,undefined));
 check('production build refuses debug mode', () => assert.equal(run({key:'public-test',debug:'true',mode:'production'}).debugToken,undefined));

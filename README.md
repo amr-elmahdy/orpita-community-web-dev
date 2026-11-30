@@ -45,13 +45,13 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 
 ## App Check (preview preparation)
 
-- `lib/app-check.ts` initializes `ReCaptchaV3Provider` before Auth or Firestore, with automatic token refresh.
-- Set the public `NEXT_PUBLIC_APPCHECK_SITE_KEY` at build time only after registering its matching secret in Firebase App Check. Static exports require a rebuild. No key is committed yet. Without a key, initialization is skipped and the current unenforced site continues working.
+- `lib/app-check.ts` initializes `ReCaptchaEnterpriseProvider` before Auth or Firestore, with automatic token refresh.
+- Set the public `NEXT_PUBLIC_APPCHECK_SITE_KEY` at build time only after registering its matching secret in Firebase App Check. Static exports require a rebuild. The public Fraud Defense key is configured for the preview; matching Firebase App Check registration is still required. Without a key, initialization is skipped and the current unenforced site continues working.
 - Initialization errors do not crash the UI. This is not a bypass: once enforcement is enabled, Firebase rejects missing/invalid tokens. Do not enable enforcement until every legitimate client is registered and metrics are checked. Enforcement and rules releases need separate owner approval.
 - Local development only: put the public site key and `NEXT_PUBLIC_APPCHECK_DEBUG=true` in an untracked `.env.local`, then run `npm run dev` on localhost. Register the generated debug token privately in the Firebase console. No token strings go in source, chat or NEXT_PUBLIC variables. Debug mode is disabled in production builds and off localhost; emulator builds skip App Check.
 - The English Privacy page covers browser storage, public comments, and reCAPTCHA only when configured. No disclosure is inserted beside comment forms.
 - The anonymous Auth account remains the only voting identity. No visitorId, fingerprint library or device registry is used. Clearing storage, incognito, a different browser or device can create a new account. App Check reduces automated abuse; it does not guarantee one human or device per vote.
-- Current Firebase guidance recommends reCAPTCHA Enterprise for new projects. This integration uses reCAPTCHA v3 as requested: https://firebase.google.com/docs/app-check/web/recaptcha-provider
+- Current Firebase guidance recommends reCAPTCHA Enterprise for new projects. This integration now uses its Enterprise provider: https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider
 
 
 ## Staged comment lifecycle (not released)

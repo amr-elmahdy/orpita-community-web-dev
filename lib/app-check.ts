@@ -1,4 +1,4 @@
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import type { FirebaseApp } from "firebase/app";
 
 let initialized = false;
@@ -18,7 +18,7 @@ export function setupAppCheck(app: FirebaseApp): void {
 
   try {
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(key),
+      provider: new ReCaptchaEnterpriseProvider(key),
       isTokenAutoRefreshEnabled: true,
     });
     initialized = true;
