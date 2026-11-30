@@ -37,9 +37,9 @@ export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () 
       await submitGeneralRating(slug, r);
       setState("done");
       onSaved();
-    } catch (e) {
-      const denied = String((e as { code?: string })?.code ?? "").includes("permission");
-      setState(denied ? "already" : "error");
+    } catch {
+      const rated = await hasRatedGeneral(slug).catch(() => false);
+      setState(rated ? "already" : "error");
     }
   };
   return (

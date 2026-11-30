@@ -1,141 +1,126 @@
 rules_version = '2';
-
-// General player ratings.
-//   games/{slug}                  aggregate: c (count) and per-category sums t_* (readable by everyone)
-//   games/{slug}/votes/{uid}      one rating per visitor (anonymous auth uid is the document id)
-// A visitor submits one batched write: create their rating AND bump the aggregate.
-// The aggregate may only change when that rating is created in the same write, by exactly its values.
-// Votes can never be edited or deleted from the client.
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    function validSlug(slug) {
-      return slug.matches('^[a-z0-9-]{1,60}$');
-    }
-    function score(v) {
-      return v is int && v >= 1 && v <= 5;
-    }
+    function signed() { return request.auth != null; }
+    function validSlug(s) { return s.matches('^[a-z0-9-]{1,60}$'); }
+    function validKind(k) { return k in ['games', 'articles']; }
+    function score(v) { return v is int && v >= 1 && v <= 5; }
+    function ratingPath(s) { return /databases/$(database)/documents/games/$(s)/votes/$(request.auth.uid); }
+    function gamePath(s) { return /databases/$(database)/documents/games/$(s); }
+    function commentPath(k,s,c) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c); }
+    function reactionPath(k,s,c) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c)/votes/$(request.auth.uid); }
+    function historyPath(k,s,c,v) { return /databases/$(database)/documents/$(k)/$(s)/comments/$(c)/history/$(string(v)); }
     function validRating(r) {
-      return r.keys().hasOnly(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
-        && r.keys().hasAll(['fun', 'gameplay', 'creativity', 'audio', 'visuals', 'createdAt'])
+      return r.keys().hasOnly(['fun','gameplay','creativity','audio','visuals','createdAt'])
         && score(r.fun) && score(r.gameplay) && score(r.creativity) && score(r.audio) && score(r.visuals)
         && r.createdAt == request.time;
     }
-    function votePath(slug) {
-      return /databases/$(database)/documents/games/$(slug)/votes/$(request.auth.uid);
+    function oldValue(d,f) { return d == null || !(f in d) ? 0 : d[f]; }
+    function aggregateMatches(s,r) {
+      let p = gamePath(s);
+      let before = exists(p) ? get(p).data : null;
+      let after = getAfter(p).data;
+      return (before == null
+          ? after.keys().hasOnly(['c','t_fun','t_gameplay','t_creativity','t_audio','t_visuals'])
+          : after.diff(before).affectedKeys().hasOnly(['c','t_fun','t_gameplay','t_creativity','t_audio','t_visuals']))
+        && after.c == oldValue(before,'c') + 1
+        && after.t_fun == oldValue(before,'t_fun') + r.fun
+        && after.t_gameplay == oldValue(before,'t_gameplay') + r.gameplay
+        && after.t_creativity == oldValue(before,'t_creativity') + r.creativity
+        && after.t_audio == oldValue(before,'t_audio') + r.audio
+        && after.t_visuals == oldValue(before,'t_visuals') + r.visuals;
     }
-    function prev(field) {
-      return resource == null || !(field in resource.data) ? 0 : resource.data[field];
-    }
-
-    function cvotePath(slug, cid) {
-      return /databases/$(database)/documents/games/$(slug)/comments/$(cid)/votes/$(request.auth.uid);
-    }
-    function cpath(slug, cid) {
-      return /databases/$(database)/documents/games/$(slug)/comments/$(cid);
-    }
-    // The visitor's like/dislike on a comment before and after this write: 0 none, 1 like, -1 dislike.
-    function vBefore(slug, cid) {
-      return exists(cvotePath(slug, cid)) ? get(cvotePath(slug, cid)).data.v : 0;
-    }
-    function vAfter(slug, cid) {
-      return existsAfter(cvotePath(slug, cid)) ? getAfter(cvotePath(slug, cid)).data.v : 0;
-    }
-    // The comment counters must move by exactly what the visitor's vote changed (undo, switch or first vote).
-    function countersMatch(slug, cid) {
-      return vBefore(slug, cid) != vAfter(slug, cid)
-        && getAfter(cpath(slug, cid)).data.likes
-             == get(cpath(slug, cid)).data.likes + (vAfter(slug, cid) == 1 ? 1 : 0) - (vBefore(slug, cid) == 1 ? 1 : 0)
-        && getAfter(cpath(slug, cid)).data.dislikes
-             == get(cpath(slug, cid)).data.dislikes + (vAfter(slug, cid) == -1 ? 1 : 0) - (vBefore(slug, cid) == -1 ? 1 : 0);
-    }
-    function validComment(c, slug) {
-      let v = get(votePath(slug)).data;
-      return c.keys().hasOnly(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
-        && c.keys().hasAll(['uid', 'name', 'text', 'avatar', 'source', 'total', 'likes', 'dislikes', 'r', 'createdAt'])
-        && c.uid == request.auth.uid
-        && c.name is string && c.name.size() >= 1 && c.name.size() <= 40 && c.name.matches('(?s).*\\S.*')
+    function validContent(c) {
+      return c.name is string && c.name.size() >= 1 && c.name.size() <= 40 && c.name.matches('(?s).*\\S.*')
         && c.text is string && c.text.size() >= 1 && c.text.size() <= 400 && c.text.matches('(?s).*\\S.*')
-        && c.avatar is int && c.avatar >= 0 && c.avatar <= 7
-        && c.source == 'web'
-        && c.total == v.fun + v.gameplay + v.creativity + v.audio + v.visuals
-        && c.likes == 0 && c.dislikes == 0
-        && c.r is number && c.r >= 0 && c.r < 1
-        && c.createdAt == request.time;
+        && c.avatar is int && c.avatar >= 0 && c.avatar <= 7;
     }
-
+    function validComment(k,s,c) {
+      return c.keys().hasOnly(['uid','name','text','avatar','source','total','likes','dislikes','r','createdAt','hidden','version'])
+        && c.uid == request.auth.uid && validContent(c) && c.source == 'web'
+        && c.likes == 0 && c.dislikes == 0 && c.r is number && c.r >= 0 && c.r < 1
+        && c.createdAt == request.time && c.hidden == false && c.version is int && c.version == 0
+        && (k == 'articles' ? !('total' in c) : validGameTotal(s,c));
+    }
+    function validGameTotal(s,c) {
+      let r = get(ratingPath(s)).data;
+      return c.total == r.fun + r.gameplay + r.creativity + r.audio + r.visuals;
+    }
+    function reactionValue(p,after) {
+      return after ? (existsAfter(p) ? getAfter(p).data.v : 0) : (exists(p) ? get(p).data.v : 0);
+    }
+    function reactionMatches(k,s,c) {
+      let p = reactionPath(k,s,c);
+      let before = reactionValue(p,false);
+      let after = reactionValue(p,true);
+      let parent = commentPath(k,s,c);
+      let old = get(parent).data;
+      let next = getAfter(parent).data;
+      return old.hidden == false && before != after
+        && next.diff(old).affectedKeys().hasOnly(['likes','dislikes'])
+        && next.likes is int && next.dislikes is int && next.likes >= 0 && next.dislikes >= 0
+        && next.likes == old.likes + (after == 1 ? 1 : 0) - (before == 1 ? 1 : 0)
+        && next.dislikes == old.dislikes + (after == -1 ? 1 : 0) - (before == -1 ? 1 : 0);
+    }
+    function ownerChange(k,s,c) {
+      let old = resource.data;
+      let next = request.resource.data;
+      let hp = historyPath(k,s,c,next.version);
+      return request.auth.uid == c && old.uid == request.auth.uid && old.source == 'web' && old.hidden == false
+        && next.diff(old).affectedKeys().hasOnly(['name','text','avatar','hidden','version','updatedAt'])
+        && next.version is int && next.version == old.version + 1 && next.updatedAt == request.time
+        && next.hidden is bool && validContent(next)
+        && (next.hidden == true ? (next.name == old.name && next.text == old.text && next.avatar == old.avatar)
+             : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
+        && !exists(hp) && getAfter(hp).data.snapshot == old && getAfter(hp).data.savedAt == request.time;
+    }
     match /games/{slug} {
       allow read: if validSlug(slug);
-
-      // Aggregate: only together with the visitor's own new vote, by exactly its values.
-      // Fields from the first version (n, n_story, s_*) may still exist on old documents; they are ignored.
-      allow create, update: if validSlug(slug)
-        && request.auth != null
-        && !exists(votePath(slug))
-        && existsAfter(votePath(slug))
-        && request.resource.data.keys().hasOnly(['c', 't_fun', 't_gameplay', 't_creativity', 't_audio', 't_visuals',
-                                                  'n', 'n_story', 's_fun', 's_story', 's_creativity', 's_audio', 's_art'])
-        && request.resource.data.c == prev('c') + 1
-        && request.resource.data.t_fun == prev('t_fun') + getAfter(votePath(slug)).data.fun
-        && request.resource.data.t_gameplay == prev('t_gameplay') + getAfter(votePath(slug)).data.gameplay
-        && request.resource.data.t_creativity == prev('t_creativity') + getAfter(votePath(slug)).data.creativity
-        && request.resource.data.t_audio == prev('t_audio') + getAfter(votePath(slug)).data.audio
-        && request.resource.data.t_visuals == prev('t_visuals') + getAfter(votePath(slug)).data.visuals;
-
+      allow create, update: if signed() && validSlug(slug) && !exists(ratingPath(slug))
+        && aggregateMatches(slug,getAfter(ratingPath(slug)).data);
       allow delete: if false;
-
       match /votes/{uid} {
-        // A visitor may read only their own vote (to show "you rated this").
-        allow get: if request.auth != null && request.auth.uid == uid;
+        allow get: if signed() && request.auth.uid == uid;
         allow list: if false;
-        allow create: if validSlug(slug)
-          && request.auth != null
-          && request.auth.uid == uid
-          && validRating(request.resource.data);
-        allow update, delete: if false;
+        allow create: if signed() && request.auth.uid == uid && validSlug(slug)
+          && validRating(request.resource.data) && aggregateMatches(slug,request.resource.data);
+        allow update,delete: if false;
       }
-
-      // Comments. Visitors who rated may post one (id = their uid, source web, no likes yet).
-      // Imported comments (source itch_*) are written only with admin credentials, never by clients.
-      // Comments can't be edited or deleted by clients; to take one down, delete it in the console.
-      match /comments/{cid} {
-        allow read: if validSlug(slug);
-        allow create: if validSlug(slug)
-          && request.auth != null
-          && request.auth.uid == cid
-          && exists(votePath(slug))
-          && validComment(request.resource.data, slug);
-        // The only allowed change: likes and dislikes move by exactly what the visitor's own vote document
-        // changed in the same write (first vote, undo, or switch between like and dislike).
-        allow update: if validSlug(slug)
-          && request.auth != null
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes'])
-          && countersMatch(slug, cid);
-        allow delete: if false;
-
-        match /votes/{uid} {
-          allow get: if request.auth != null && request.auth.uid == uid;
-          allow list: if false;
-          // Every write to the vote must come with the matching counter change on the comment.
-          allow create: if validSlug(slug)
-            && request.auth != null
-            && request.auth.uid == uid
-            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
-            && request.resource.data.v in [1, -1]
-            && request.resource.data.createdAt == request.time
-            && countersMatch(slug, cid);
-          allow update: if validSlug(slug)
-            && request.auth != null
-            && request.auth.uid == uid
-            && request.resource.data.keys().hasOnly(['v', 'createdAt'])
-            && request.resource.data.v in [1, -1]
-            && request.resource.data.createdAt == resource.data.createdAt
-            && countersMatch(slug, cid);
-          allow delete: if validSlug(slug)
-            && request.auth != null
-            && request.auth.uid == uid
-            && countersMatch(slug, cid);
-        }
+    }
+    match /{kind}/{slug}/comments/{cid} {
+      // Queries must filter hidden == false. Owners can also look up their own tombstone.
+      allow get: if validKind(kind) && validSlug(slug)
+        && ((signed() && request.auth.uid == cid) || resource.data.hidden == false);
+      allow list: if validKind(kind) && validSlug(slug) && resource.data.hidden == false;
+      allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == cid
+        && validComment(kind,slug,request.resource.data);
+      allow update: if signed() && validKind(kind) && validSlug(slug)
+        && (ownerChange(kind,slug,cid) || reactionMatches(kind,slug,cid));
+      allow delete: if false;
+      match /history/{version} {
+        allow read,update,delete: if false;
+        allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == cid
+          && request.resource.data.keys().hasOnly(['snapshot','savedAt'])
+          && request.resource.data.savedAt == request.time
+          && request.resource.data.snapshot == get(commentPath(kind,slug,cid)).data
+          && get(commentPath(kind,slug,cid)).data.uid == request.auth.uid
+          && get(commentPath(kind,slug,cid)).data.hidden == false
+          && getAfter(commentPath(kind,slug,cid)).data.version == get(commentPath(kind,slug,cid)).data.version + 1
+          && version == string(getAfter(commentPath(kind,slug,cid)).data.version)
+          && getAfter(commentPath(kind,slug,cid)).data.updatedAt == request.time;
+      }
+      match /votes/{uid} {
+        allow get: if signed() && request.auth.uid == uid;
+        allow list: if false;
+        allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['v','createdAt'])
+          && request.resource.data.v is int && request.resource.data.v in [1,-1]
+          && request.resource.data.createdAt == request.time && reactionMatches(kind,slug,cid);
+        allow update: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v'])
+          && request.resource.data.v is int && request.resource.data.v in [1,-1] && reactionMatches(kind,slug,cid);
+        allow delete: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+          && reactionMatches(kind,slug,cid);
       }
     }
   }

@@ -1,6 +1,6 @@
-import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, serverTimestamp, where, writeBatch } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, getFirestore, increment, limit, orderBy, query, runTransaction, serverTimestamp, where, writeBatch } from "firebase/firestore";
 import { app, existingUser, signedIn } from "./firebase-app";
-import type { CommentsApi, GameComment } from "./comments";
+import { commentLifecycleEnabled, type CommentsApi, type GameComment } from "./comments";
 
 /** A comments key is a game slug, or "article:<slug>" for an article. They live in separate top-level collections so they never mix. */
 const root = (key: string): [string, string] => (key.startsWith("article:") ? ["articles", key.slice(8)] : ["games", key]);
@@ -11,6 +11,8 @@ function toComment(id: string, d: Record<string, unknown>): GameComment {
   const total = num(d.total);
   return {
     id,
+    version: num(d.version),
+    edited: num(d.version) > 0,
     name: String(d.name ?? ""),
     text: String(d.text ?? ""),
     avatar: typeof d.avatar === "number" || typeof d.avatar === "string" ? d.avatar : 0,
@@ -29,11 +31,14 @@ export const commentsApi: CommentsApi = {
   async load(slug, top, random) {
     const db = getFirestore(app());
     const col = collection(db, ...root(slug), "comments");
+    const user = await existingUser();
+    const own = user ? await getDoc(doc(col, user.uid)).catch(() => null) : null;
+    const visible = commentLifecycleEnabled ? [where("hidden", "==", false)] : [];
     // Top by reach = likes + dislikes (the kind does not matter). Firestore cannot sort by a sum, so take the most
     // liked and the most disliked and rank the union by the sum.
     const [byLikes, byDislikes] = await Promise.all([
-      getDocs(query(col, orderBy("likes", "desc"), limit(top + 3))),
-      getDocs(query(col, orderBy("dislikes", "desc"), limit(top + 3))),
+      getDocs(query(col, ...visible, orderBy("likes", "desc"), limit(top + 3))),
+      getDocs(query(col, ...visible, orderBy("dislikes", "desc"), limit(top + 3))),
     ]);
     const pool = new Map<string, GameComment>();
     for (const snap of [byLikes, byDislikes]) snap.forEach((s) => pool.set(s.id, toComment(s.id, s.data())));
@@ -45,9 +50,9 @@ export const commentsApi: CommentsApi = {
     // Random picks: each comment stores r in [0,1). Take the next ones after a random point, wrapping around.
     const x = Math.random();
     const ask = random + top + 3;
-    let rs = await getDocs(query(col, where("r", ">=", x), orderBy("r"), limit(ask)));
+    let rs = await getDocs(query(col, ...visible, where("r", ">=", x), orderBy("r"), limit(ask)));
     if (rs.size < ask) {
-      const more = await getDocs(query(col, where("r", "<", x), orderBy("r"), limit(ask - rs.size)));
+      const more = await getDocs(query(col, ...visible, where("r", "<", x), orderBy("r"), limit(ask - rs.size)));
       const all = [...rs.docs, ...more.docs];
       rs = { docs: all } as typeof rs;
     }
@@ -65,7 +70,11 @@ export const commentsApi: CommentsApi = {
       const j = Math.floor(Math.random() * (i + 1));
       [rest[i], rest[j]] = [rest[j], rest[i]];
     }
-    return [...all.slice(0, reach.length), ...rest];
+    const result = [...all.slice(0, reach.length), ...rest];
+    if (own?.exists() && own.data().hidden !== true) {
+      return [{ ...toComment(own.id, own.data()), own: true }, ...result.filter(c => c.id !== own.id)];
+    }
+    return result;
   },
 
   async hasCommented(slug) {
@@ -97,6 +106,7 @@ export const commentsApi: CommentsApi = {
       dislikes: 0,
       r: Math.random(),
       createdAt: serverTimestamp(),
+      ...(commentLifecycleEnabled ? { hidden: false, version: 0 } : {}),
     });
     await batch.commit();
   },
@@ -108,21 +118,45 @@ export const commentsApi: CommentsApi = {
     return d.exists() && (d.data().v === 1 || d.data().v === -1) ? d.data().v : 0;
   },
 
-  async vote(slug, id, prev, next) {
-    if (prev === next) return;
+  async edit(slug, id, changes) {
+    if (!commentLifecycleEnabled) throw new Error("not-enabled");
+    await changeOwnComment(slug, id, changes);
+  },
+  async remove(slug, id) {
+    if (!commentLifecycleEnabled) throw new Error("not-enabled");
+    await changeOwnComment(slug, id, { hidden: true });
+  },
+  async vote(slug, id, _prev, next) {
     const user = await signedIn();
     const db = getFirestore(app());
-    const batch = writeBatch(db);
     const vref = doc(db, ...root(slug), "comments", id, "votes", user.uid);
-    if (prev === 0) batch.set(vref, { v: next, createdAt: serverTimestamp() });
-    else if (next === 0) batch.delete(vref);
-    else batch.update(vref, { v: next });
-    const dl = (next === 1 ? 1 : 0) - (prev === 1 ? 1 : 0);
-    const dd = (next === -1 ? 1 : 0) - (prev === -1 ? 1 : 0);
-    batch.update(doc(db, ...root(slug), "comments", id), {
-      ...(dl ? { likes: increment(dl) } : {}),
-      ...(dd ? { dislikes: increment(dd) } : {}),
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(vref);
+      const prev = snap.exists() ? snap.data().v as 1 | -1 : 0;
+      if (prev === next) return;
+      if (next === 0) tx.delete(vref);
+      else if (prev === 0) tx.set(vref, { v: next, createdAt: serverTimestamp() });
+      else tx.update(vref, { v: next });
+      const dl = (next === 1 ? 1 : 0) - (prev === 1 ? 1 : 0);
+      const dd = (next === -1 ? 1 : 0) - (prev === -1 ? 1 : 0);
+      tx.update(doc(db, ...root(slug), "comments", id), {
+        ...(dl ? { likes: increment(dl) } : {}),
+        ...(dd ? { dislikes: increment(dd) } : {}),
+      });
     });
-    await batch.commit();
   },
 };
+
+async function changeOwnComment(slug: string, id: string, changes: { name: string; text: string; avatar: number } | { hidden: true }) {
+  const user = await signedIn();
+  if (id !== user.uid) throw new Error("not-owner");
+  const db = getFirestore(app()), ref = doc(db, ...root(slug), "comments", id);
+  await runTransaction(db, async tx => {
+    const snap = await tx.get(ref);
+    if (!snap.exists() || snap.data().hidden === true) throw new Error("comment-unavailable");
+    const old = snap.data(), version = num(old.version) + 1;
+    if (!("hidden" in changes) && old.name === changes.name && old.text === changes.text && old.avatar === changes.avatar) return;
+    tx.set(doc(ref, "history", String(version)), { snapshot: old, savedAt: serverTimestamp() });
+    tx.update(ref, { ...changes, version, updatedAt: serverTimestamp() });
+  });
+}

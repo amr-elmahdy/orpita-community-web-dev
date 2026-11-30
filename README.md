@@ -52,3 +52,10 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 - The English Privacy page covers browser storage, public comments, and reCAPTCHA only when configured. No disclosure is inserted beside comment forms.
 - The anonymous Auth account remains the only voting identity. No visitorId, fingerprint library or device registry is used. Clearing storage, incognito, a different browser or device can create a new account. App Check reduces automated abuse; it does not guarantee one human or device per vote.
 - Current Firebase guidance recommends reCAPTCHA Enterprise for new projects. This integration uses reCAPTCHA v3 as requested: https://firebase.google.com/docs/app-check/web/recaptcha-provider
+
+
+## Staged comment lifecycle (not released)
+
+`NEXT_PUBLIC_COMMENT_LIFECYCLE=true` enables new hidden-filtered queries, owner edit/soft-delete, versioned private history, and new document fields. It is deliberately OFF in the hosted preview while the real database still uses the old rules. Own-comment-first and accurate rating errors work without this flag.
+
+Read `docs/comment-lifecycle-rollout.md` before any rules/index/data release. Do not enable the flag first. No rules deploy is wired into the preview hosting workflow.

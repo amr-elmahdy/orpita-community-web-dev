@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
+import { commentLifecycleEnabled, removeComment, commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
+import CommentForm from "./CommentForm";
 
 function Thumb({ up }: { up: boolean }) {
   return (
@@ -33,10 +34,14 @@ function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
 
 function Card({ c, slug }: { c: GameComment; slug: string }) {
   const [mine, setMine] = useState<0 | 1 | -1>(0);
+  const [editing, setEditing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [likes, setLikes] = useState(c.likes);
   const [dislikes, setDislikes] = useState(c.dislikes);
-  // The visitor's own vote is read from the database, so it survives a reload or cleared storage.
+  useEffect(() => { setLikes(c.likes); setDislikes(c.dislikes); }, [c.likes, c.dislikes]);
+  // Saved reactions survive reload while the same anonymous account is recognized.
   // Read lazily, only for cards that come into view, to keep database reads low.
   const li = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -61,14 +66,17 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
     const prev = mine;
     const next = prev === v ? 0 : v;
     setBusy(true);
+    setError("");
     try {
       await voteComment(slug, c.id, prev, next);
       setMine(next);
+      window.dispatchEvent(new CustomEvent("orpita:comment-posted"));
       if (prev === 1) setLikes((n) => n - 1);
       if (prev === -1) setDislikes((n) => n - 1);
       if (next === 1) setLikes((n) => n + 1);
       if (next === -1) setDislikes((n) => n + 1);
     } catch {
+      setError("Could not save your reaction. Please try again.");
       myCommentVote(slug, c.id).then(setMine);
     }
     setBusy(false);
@@ -79,7 +87,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         <Avatar value={c.avatar} size={48} />
         <div className="gp-comment-who">
           <b>{c.name}</b>
-          <small>{SOURCE_LABEL[c.source]}</small>
+          <small>{c.own ? "Your comment" : SOURCE_LABEL[c.source]}{c.edited ? " · edited" : ""}</small>
         </div>
         {c.avg != null && (
           <span className="gp-comment-rate" dir="ltr" aria-label={`Rated ${c.avg.toFixed(1)} out of 5`}>
@@ -91,9 +99,27 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         )}
       </div>
       <div className="gp-comment-scroll" tabIndex={0}>
+        {editing ? <CommentForm slug={slug} editing={c} startOpen onCancel={() => setEditing(false)} onSaved={() => setEditing(false)} /> : <>
+
         <p className="gp-comment-text">{c.text}</p>
         {c.thread && <Thread thread={c.thread} />}
+        </>}
       </div>
+      {c.own && commentLifecycleEnabled && !editing && <div className="gp-comment-manage">
+        {confirmDelete ? <>
+          <span>Hide this comment? You cannot post another one here.</span>
+          <button type="button" disabled={busy} onClick={async () => {
+            setBusy(true); setError("");
+            try { await removeComment(slug, c.id); } catch { setError("Could not hide your comment. Please try again."); }
+            setBusy(false);
+          }}>Hide comment</button>
+          <button type="button" onClick={() => setConfirmDelete(false)}>Cancel</button>
+        </> : <>
+          <button type="button" onClick={() => setEditing(true)}>Edit</button>
+          <button type="button" onClick={() => setConfirmDelete(true)}>Delete</button>
+        </>}
+      </div>}
+      {error && <p role="alert" className="gp-comment-error">{error}</p>}
       <div className="gp-comment-votes">
         <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">
           <Thumb up /> <span dir="ltr">{likes}</span>
@@ -172,7 +198,7 @@ export default function Comments({ slug, empty = "No comments yet. Rate the game
           onBlur={() => (paused.current = false)}
         >
           {items.map((c) => (
-            <Card key={c.id} c={c} slug={slug} />
+            <Card key={`${c.id}:${c.version ?? 0}`} c={c} slug={slug} />
           ))}
         </ul>
       )}

@@ -1,0 +1,8 @@
+{
+  "indexes": [
+    { "collectionGroup": "comments", "queryScope": "COLLECTION", "fields": [ { "fieldPath": "hidden", "order": "ASCENDING" }, { "fieldPath": "likes", "order": "DESCENDING" } ] },
+    { "collectionGroup": "comments", "queryScope": "COLLECTION", "fields": [ { "fieldPath": "hidden", "order": "ASCENDING" }, { "fieldPath": "dislikes", "order": "DESCENDING" } ] },
+    { "collectionGroup": "comments", "queryScope": "COLLECTION", "fields": [ { "fieldPath": "hidden", "order": "ASCENDING" }, { "fieldPath": "r", "order": "ASCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}

@@ -8,6 +8,9 @@ export type CommentSource = "web" | "itch_page" | "itch_jam";
 
 export interface GameComment {
   id: string;
+  own?: boolean;
+  version?: number;
+  edited?: boolean;
   name: string;
   text: string;
   /** Number 0..7 = built-in SVG avatar. String = image URL (imported comments). */
@@ -23,6 +26,8 @@ export interface GameComment {
   hidden?: boolean;
 }
 
+export const commentLifecycleEnabled = process.env.NEXT_PUBLIC_COMMENT_LIFECYCLE === "true";
+
 export const COMMENT_NAME_MAX = 40;
 export const COMMENT_TEXT_MAX = 400;
 export const AVATAR_COUNT = 8;
@@ -36,6 +41,8 @@ export const SOURCE_LABEL: Record<CommentSource, string> = {
 export interface CommentsApi {
   /** Top liked comments (likes above 0) plus random others, up to `total`. */
   load(slug: string, top: number, random: number): Promise<GameComment[]>;
+  edit(slug: string, id: string, changes: { name: string; text: string; avatar: number }): Promise<void>;
+  remove(slug: string, id: string): Promise<void>;
   hasCommented(slug: string): Promise<boolean>;
   post(slug: string, c: { name: string; text: string; avatar: number }): Promise<void>;
   /** The visitor's current vote on a comment: 1 like, -1 dislike, 0 none. */
@@ -83,4 +90,15 @@ export async function voteComment(slug: string, id: string, prev: 0 | 1 | -1, ne
   const a = await getApi();
   if (!a) throw new Error("not-configured");
   await a.vote(slug, id, prev, next);
+}
+
+export async function editComment(slug: string, id: string, changes: { name: string; text: string; avatar: number }): Promise<void> {
+  const a = await getApi(); if (!a || !commentLifecycleEnabled) throw new Error("not-enabled");
+  await a.edit(slug, id, changes);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("orpita:comment-posted"));
+}
+export async function removeComment(slug: string, id: string): Promise<void> {
+  const a = await getApi(); if (!a || !commentLifecycleEnabled) throw new Error("not-enabled");
+  await a.remove(slug, id);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("orpita:comment-posted"));
 }
