@@ -67,3 +67,42 @@ export const team: TeamMember[] = [
     linkedin: '',
   },
 ];
+
+/** One card on a team board: the current team (About) or a season's board (Seasons). */
+export interface BoardMember {
+  name: string;
+  role: string;
+  /** Empty means the card shows a monogram in the portrait frame, never an unapproved photo. */
+  photo?: string;
+  alt?: string;
+  /** LinkedIn profile, opened in a new tab. Empty until Amr sends the URL. */
+  linkedin?: string;
+}
+
+/**
+ * The two heads who joined the board for Season 2. Their portraits are cropped from the
+ * 1-year-in-orbit posters Amr sent (30 Nov 2026); the posters themselves are not shown.
+ */
+export const seasonTwoHeads: BoardMember[] = [
+  {
+    name: 'Mark Asaad',
+    role: 'Head of Game Dev',
+    photo: '/images/team/mark-asaad.webp',
+    alt: 'Mark Asaad, Head of Game Dev',
+  },
+  {
+    name: 'Omar Mahamad',
+    role: 'Head of HR',
+    photo: '/images/team/omar-mahamad.webp',
+    alt: 'Omar Mahamad, Head of HR',
+  },
+];
+
+/**
+ * The board the About page shows: the current team plus the Season 2 heads, the same eight
+ * people as the Season 2 board on Seasons.
+ */
+export const teamBoard: BoardMember[] = [
+  ...team.map(({ name, role, photo, alt, linkedin }) => ({ name, role, photo, alt, linkedin })),
+  ...seasonTwoHeads,
+];

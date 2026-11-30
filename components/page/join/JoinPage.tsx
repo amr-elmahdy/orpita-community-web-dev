@@ -155,21 +155,6 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
               </li>
             ))}
           </ol>
-          <div className="wrap">
-            <div className="jn-apply">
-              <a className="btn" href="#apply-form">
-                Join us now <Arrow />
-              </a>
-              <small>Applications stay open all year, before and after the season starts.</small>
-            </div>
-            <div className="jn-apply-card" id="apply-form">
-              <span className="mono">Application form</span>
-              <p>
-                The form is not live yet. It opens here before Season 3 starts, and nothing is
-                collected on this preview.
-              </p>
-            </div>
-          </div>
         </section>
 
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">

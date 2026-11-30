@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-/** Season 3 starts 15 January 2027 at 00:00 Cairo time (22:00 UTC the day before). */
-const SEASON_START = Date.UTC(2027, 0, 14, 22, 0, 0);
+import { SEASON_START } from "@/data/seasons";
 
 function remaining() {
   const total = Math.floor(Math.max(0, SEASON_START - Date.now()) / 1000);

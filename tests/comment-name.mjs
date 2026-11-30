@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import ts from 'typescript';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+let saved = new Map();
+const source=ts.transpileModule(fs.readFileSync('lib/comment-name.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const c={exports:{},require:()=>({COMMENT_NAME_MAX:40}),localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)}};
+vm.runInNewContext(source,c);
+assert.equal(c.exports.readCommentName(),'');
+c.exports.rememberCommentName('  Visitor  ');assert.equal(c.exports.readCommentName(),'Visitor');
+c.exports.rememberCommentName('Next visitor');assert.equal(c.exports.readCommentName(),'Next visitor');
+c.exports.rememberCommentName('x'.repeat(80));assert.equal(c.exports.readCommentName().length,40);
+c.localStorage.getItem=()=>{throw Error('blocked')};c.localStorage.setItem=()=>{throw Error('blocked')};
+assert.equal(c.exports.readCommentName(),'');assert.doesNotThrow(()=>c.exports.rememberCommentName('Hi'));
+const form=fs.readFileSync('components/page/game/CommentForm.tsx','utf8');assert.ok(form.indexOf('rememberCommentName(name)')>form.indexOf('await postComment'));
+console.log('PASS name read, trim, edit, length limit, blocked storage, save only after successful comment');

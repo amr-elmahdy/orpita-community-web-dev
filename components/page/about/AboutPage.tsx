@@ -1,8 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { team, type TeamMember } from "@/data/team";
+import { teamBoard } from "@/data/team";
 import AboutMedia from "./AboutMedia";
 import Arrow from "../../shared/Arrow";
+import TeamCard from "../../shared/TeamCard";
 import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
 import Join from "../../home/Join";
@@ -14,37 +15,6 @@ const STATS = [
   { value: "5+", label: "Game jams" },
   { value: "35+", label: "Learning sessions" },
 ];
-
-/** One team card: portrait, name, role, and a LinkedIn button when the profile is known. */
-function TeamCard({ member }: { member: TeamMember }) {
-  return (
-    <div className="ab-card">
-      <img
-        className="ab-portrait"
-        src={member.photo}
-        alt={member.alt}
-        width={720}
-        height={766}
-        loading="lazy"
-      />
-      <h3 className="ab-name">{member.name}</h3>
-      <p className="ab-role">{member.role}</p>
-      {member.linkedin && (
-        <a
-          className="ab-li"
-          href={member.linkedin}
-          target="_blank"
-          rel="noopener"
-          aria-label={`${member.name} on LinkedIn`}
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.75 2.63 4.75 6.05V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z" />
-          </svg>
-        </a>
-      )}
-    </div>
-  );
-}
 
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
 export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }) {
@@ -118,8 +88,8 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
               </p>
             </div>
             <ul className="ab-grid">
-              {team.map((member) => (
-                <li key={member.slug}>
+              {teamBoard.map((member) => (
+                <li key={member.name}>
                   <TeamCard member={member} />
                 </li>
               ))}

@@ -1,0 +1,588 @@
+/* ===== Seasons page: the season selector and one rich chapter per season ===== */
+.sn-lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.6;
+  color: rgba(217, 204, 255, 0.8);
+}
+
+.sn-sec {
+  padding: 26px 0 10px;
+}
+
+/* --- Selector: three big season cards. A snap-scroll row on a phone, a grid from tablet up. --- */
+.sn-picks {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0 -16px 16px;
+  padding: 4px 16px 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.sn-picks::-webkit-scrollbar {
+  display: none;
+}
+
+.sn-pick {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 76%;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  padding: 16px 16px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(27, 17, 69, 0.9), rgba(10, 6, 32, 0.94) 75%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sn-pick > * {
+  position: relative;
+}
+
+.sn-pick-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 82%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 82%);
+  pointer-events: none;
+}
+
+.sn-pick:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.38), 0 14px 34px rgba(6, 3, 20, 0.55);
+}
+
+.sn-pick.on {
+  background: linear-gradient(165deg, rgba(56, 32, 122, 0.92), rgba(16, 9, 44, 0.96) 75%);
+  box-shadow: inset 0 0 0 1.5px rgba(155, 123, 255, 0.7), 0 16px 40px rgba(88, 50, 190, 0.28);
+}
+
+.sn-pick:focus-visible {
+  outline: 2px solid #9b7bff;
+  outline-offset: 2px;
+}
+
+.sn-pick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sn-pick-tag {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #e9e3ff;
+}
+
+.sn-pick-range {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.sn-pick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 2px;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: rgba(217, 204, 255, 0.6);
+}
+
+.sn-pick-stats span:before {
+  content: "·";
+  margin-right: 6px;
+  color: #9b7bff;
+}
+
+.sn-pick-stats span:first-child:before {
+  content: "";
+  margin: 0;
+}
+
+/* --- Chapter --- */
+.sn-chapter {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #1b1145, #0a0620 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1019607843);
+}
+
+.sn-chapter:before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: -38%;
+  width: 80%;
+  height: 60%;
+  background: rgba(113, 70, 232, 0.22);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.sn-chapter > * {
+  position: relative;
+}
+
+.sn-chapter:focus-visible {
+  outline: 2px solid #9b7bff;
+  outline-offset: 3px;
+}
+
+.sn-chapter.anim {
+  animation: sn-in 0.5s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+}
+
+@keyframes sn-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sn-chapter-head {
+  display: grid;
+  gap: 18px;
+}
+
+.sn-chapter-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sn-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1019607843);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.sn-badge.next {
+  background: rgba(113, 70, 232, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.5);
+  color: #d9ccff;
+}
+
+.sn-chapter-head h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(22px, 5.6vw, 32px);
+  line-height: 1.15;
+  color: #cfc4f2;
+}
+
+.sn-chapter-head p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.sn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-chips li {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(113, 70, 232, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.3);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(217, 204, 255, 0.88);
+}
+
+.sn-poster {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.sn-poster img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(4, 2, 14, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.sn-poster:hover img {
+  transform: rotate(-1.2deg) scale(1.015);
+}
+
+.sn-poster figcaption {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+}
+
+/* --- Numbers of the season --- */
+.sn-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-stats li {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.sn-stats b {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #e9e3ff;
+}
+
+.sn-stats span {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* --- One section inside a chapter --- */
+.sn-part {
+  margin-top: 26px;
+}
+
+.sn-part-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 17px;
+  font-weight: 650;
+  color: #cfc4f2;
+}
+
+.sn-count {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(113, 70, 232, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.4);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  font-weight: 400;
+  color: #d9ccff;
+}
+
+/* Best members: the posters Amr sent, shown as-is (never stretched or recropped). */
+.sn-best-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-best-card {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0725;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.sn-best-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.sn-best-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px 12px;
+}
+
+.sn-best-name {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 14px;
+  font-weight: 650;
+  color: #efeafcff;
+}
+
+.sn-best-track {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+@media (hover: hover) {
+  .sn-best-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px #7c5cff5c,
+      0 20px 44px -26px #000;
+  }
+}
+
+@media (max-width: 700px) {
+  .sn-best-grid {
+    gap: 10px;
+  }
+}
+
+/* Jams: logo left, facts right. */
+.sn-jams {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-jam {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sn-jam:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.35), 0 10px 26px rgba(6, 3, 20, 0.5);
+}
+
+.sn-jam img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+}
+
+.sn-jam-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sn-jam-body b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9e3ff;
+}
+
+.sn-jam-entry {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: rgba(217, 204, 255, 0.72);
+}
+
+.sn-jam-result {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(217, 204, 255, 0.58);
+}
+
+/* Partners: small cards. */
+.sn-partners {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-partners li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 14px;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sn-partners li:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.35), 0 10px 26px rgba(6, 3, 20, 0.5);
+}
+
+.sn-partners b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9e3ff;
+}
+
+.sn-partners span {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* People: the board and the best members. Cards come from About; members without an approved
+   portrait get a monogram in the same portrait frame, so the grid stays even. */
+.sn-board {
+  margin: 0;
+}
+
+/* The monogram frame for a card without a portrait lives with the shared card: styles/pages/about/_about.scss. */
+
+.sn-join {
+  margin-top: 22px;
+}
+
+/* Closing: two ways on from here. */
+.sn-next {
+  padding: 26px 0 34px;
+}
+
+.sn-next-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.sn-next-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: #0d0826;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.0784313725);
+}
+
+.sn-next-card h2 {
+  margin: 0;
+  font-size: clamp(18px, 4.6vw, 22px);
+  color: #cfc4f2;
+}
+
+.sn-next-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.sn-next-card .btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+@media (min-width: 760px) {
+  .sn-picks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    overflow: visible;
+    margin: 0 0 18px;
+    padding: 4px 0 10px;
+  }
+
+  .sn-pick {
+    flex: none;
+    padding: 18px 18px 16px;
+  }
+
+  .sn-chapter {
+    padding: 28px 26px 26px;
+  }
+
+  .sn-chapter-head {
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .sn-part {
+    margin-top: 30px;
+  }
+
+  .sn-jams {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sn-partners {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sn-next-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-chapter.anim {
+    animation: none;
+  }
+
+  .sn-pick,
+  .sn-jam,
+  .sn-partners li,
+  .sn-poster img {
+    transition: none;
+  }
+
+  .sn-pick:hover,
+  .sn-jam:hover,
+  .sn-partners li:hover,
+  .sn-poster:hover img {
+    transform: none;
+  }
+}
