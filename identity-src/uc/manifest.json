@@ -1,7 +1,8 @@
 [
-  "shared/footer-builder.js",
-  "uc/build-footer.js",
-  "shared/nav-menu.js",
-  "uc/old-domain-links.js",
-  "uc/build-nav.js"
+  "shared/footer-builder.ts",
+  "uc/build-footer.ts",
+  "shared/nav-builder.ts",
+  "shared/nav-menu.ts",
+  "uc/old-domain-links.ts",
+  "uc/build-nav.ts"
 ]

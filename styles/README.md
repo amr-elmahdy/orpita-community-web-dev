@@ -38,6 +38,8 @@ The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep t
 
 The scripts served from `public/identity/` are built from readable parts in `identity-src/`
 (`home`, `site` and `uc` each have a `manifest.json`; shared parts are in `identity-src/shared/`).
-Edit the parts, then run `npm run identity`. `node scripts/build-identity.mjs --check` fails when a
-served file is out of date. The OGL WebGL library and the tab-art shaders are in
+The parts are TypeScript: edit them, then run `npm run identity` to rebuild the served files.
+Types are checked with `tsc -p identity-src`, and `node scripts/build-identity.mjs --check` fails
+when a served file is out of date; `npm run typecheck` runs both. `identity-src/README.md` explains
+how the bundles are put together. The OGL WebGL library and the tab-art shaders are in
 `identity-src/home/13-vendor-ogl-and-tab-art.js` and are not edited by hand.

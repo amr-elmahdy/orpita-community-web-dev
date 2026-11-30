@@ -1,731 +1,748 @@
-window.__orpBuildFoot = function (L, copy) {
-  var AR = false,
-    B = "/" + L + "/",
-    UC = "/en/under-construction/";
-  var I = {
-    fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
-    ig: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
-    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-    itch: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/>',
-    gh: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-    yt: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
-    li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-  };
-  function ic(k) {
-    return (
-      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-      I[k] +
-      "</svg>"
-    );
-  }
-  function a(h, t, x) {
-    return '<a href="' + h + '"' + (x || "") + ">" + t + "</a>";
-  }
-  function s(h, t, k, ext) {
-    return (
-      '<a class="of-soc" href="' +
-      h +
-      '"' +
-      (ext ? ' target="_blank" rel="noopener noreferrer"' : "") +
-      ">" +
-      ic(k) +
-      "<span>" +
-      t +
-      "</span></a>"
-    );
-  }
-  var T = {
-    ex: "Explore",
-    cm: "Community",
-    rs: "Resources",
-    ct: "Connect",
-    games: "Games",
-    news: "News",
-    story: "Our Story",
-    about: "About",
-    join: "Join Orpita",
-    seasons: "Seasons",
-    collab: "Collaboration",
-    jam: "Orpita Game Jam",
-    res: "Game-dev research",
-    press: "Presskit",
-    mail: "Email",
-    top: "Back to top",
-    tag: "A community for game makers",
-    name: "Orpita Community",
-  };
-  var el = document.createElement("div");
-  el.className = "orp-foot";
-  el.innerHTML =
-    '<div class="of-top"><div class="of-brand"><img src="/images/orpita.webp" alt="Orpita"><b>' +
-    T.name +
-    "</b><p>" +
-    T.tag +
-    "</p>" +
-    '<div class="of-icons">' +
-    '<a class="of-ic" href="mailto:orpitastudios@gmail.com" aria-label="Email" title="Email">' +
-    ic("mail") +
-    "</a>" +
-    '<a class="of-ic" href="https://www.facebook.com/OrpitaCommunity" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">' +
-    ic("fb") +
-    "</a>" +
-    '<a class="of-ic" href="https://www.instagram.com/orpita_community/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">' +
-    ic("ig") +
-    "</a>" +
-    '<a class="of-ic" href="https://www.linkedin.com/company/orpita-community/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">' +
-    ic("li") +
-    "</a>" +
-    '<a class="of-ic" href="https://www.youtube.com/@orpita-community" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">' +
-    ic("yt") +
-    "</a>" +
-    '<a class="of-ic" href="https://orpita-community.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io" title="itch.io">' +
-    ic("itch") +
-    "</a>" +
-    '<a class="of-ic" href="https://github.com/Orpita-Community" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' +
-    ic("gh") +
-    "</a>" +
-    "</div>" +
-    "</div>" +
-    '<div class="of-col"><h4>' +
-    T.ex +
-    "</h4>" +
-    a(B + "games/", T.games) +
-    a(B + "news/", T.news) +
-    a(B + "#story", T.story) +
-    a(B + "about/", T.about) +
-    "</div>" +
-    '<div class="of-col"><h4>' +
-    T.cm +
-    "</h4>" +
-    a(B + "join/", T.join) +
-    a(B + "seasons/", T.seasons) +
-    a(UC, T.collab) +
-    a(UC, T.jam) +
-    "</div>" +
-    '<div class="of-col"><h4>' +
-    T.rs +
-    "</h4>" +
-    a(UC, T.res) +
-    a(UC, T.press) +
-    a("/en/privacy/", "Privacy") +
-    "</div>" +
-    "</div>" +
-    '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';
-  el.querySelector(".of-bot span").textContent = copy || "© " + T.name;
-  var up = el.querySelector(".of-up");
-  up.textContent = T.top;
-  up.addEventListener("click", function (e) {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  });
-  return el;
-};
-(function () {
-  var R = 23,
-    r = 16,
-    cur = null,
-    raf = 0,
-    RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
-  function f(n) {
-    return Math.round(n * 100) / 100;
-  }
-  function clamp(x) {
-    return x < 0 ? 0 : x > 1 ? 1 : x;
-  }
-  function build(W, H, c, t, b) {
-    var kt = clamp(t / (R + r)),
-      kb = clamp((H - b) / (R + r)),
-      Rt = R * kt,
-      rt = r * kt,
-      Rb = R * kb,
-      rb = r * kb;
-    var d =
-      "M " +
-      f(c + Rt) +
-      ",0 H " +
-      f(W - R) +
-      " A " +
-      R +
-      " " +
-      R +
-      " 0 0 1 " +
-      W +
-      "," +
-      R +
-      " V " +
-      f(H - R) +
-      " A " +
-      R +
-      " " +
-      R +
-      " 0 0 1 " +
-      f(W - R) +
-      "," +
-      H +
-      " H " +
-      f(c + Rb) +
-      " A " +
-      f(Rb) +
-      " " +
-      f(Rb) +
-      " 0 0 1 " +
-      c +
-      "," +
-      f(H - Rb) +
-      " V " +
-      f(b + rb) +
-      " A " +
-      f(rb) +
-      " " +
-      f(rb) +
-      " 0 0 0 " +
-      f(c - rb) +
-      "," +
-      f(b) +
-      " H " +
-      R +
-      " A " +
-      R +
-      " " +
-      R +
-      " 0 0 1 0," +
-      f(b - R) +
-      " V " +
-      f(t + R) +
-      " A " +
-      R +
-      " " +
-      R +
-      " 0 0 1 " +
-      R +
-      "," +
-      f(t) +
-      " H " +
-      f(c - rt) +
-      " A " +
-      f(rt) +
-      " " +
-      f(rt) +
-      " 0 0 0 " +
-      c +
-      "," +
-      f(t - rt) +
-      " V " +
-      f(Rt) +
-      " A " +
-      f(Rt) +
-      " " +
-      f(Rt) +
-      " 0 0 1 " +
-      f(c + Rt) +
-      ",0 Z";
-    return d;
-  }
-  function set(w, g) {
-    w.style.setProperty(
-      "--shape",
-      'path("' + build(g.W, g.H, g.c, g.t, g.b) + '")',
-    );
-  }
-  function ease(x) {
-    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  }
-  function upd() {
-    var w = document.querySelector(".workflow");
-    if (!w) return;
-    var a = w.querySelector('.work-tab[aria-expanded="true"]');
-    if (!a || window.innerWidth < 760) {
-      w.style.removeProperty("--shape");
-      cur = null;
-      return;
-    }
-    var wr = w.getBoundingClientRect(),
-      ar = a.getBoundingClientRect();
-    var g = {
-      W: wr.width,
-      H: wr.height,
-      t: ar.top - wr.top,
-      b: ar.bottom - wr.top,
-      c: ar.right - wr.left,
+"use strict";
+/**
+ * Builds the site footer: brand block, social icons, link columns and the bottom line.
+ * Used by every page, so the markup lives here instead of in each page component.
+ */
+window.__orpBuildFoot = function (locale, copy) {
+    const base = "/" + locale + "/";
+    const UNDER_CONSTRUCTION = "/en/under-construction/";
+    const ICONS = {
+        fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+        ig: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+        mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        itch: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/>',
+        gh: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+        yt: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+        li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
     };
-    if (g.W < g.c + 2 * R || g.H <= 0) return;
-    if (g.t <= 1) g.t = 0;
-    if (g.b >= g.H - 1) g.b = g.H;
-    if (
-      !cur ||
-      (RM && RM.matches) ||
-      Math.abs(cur.W - g.W) > 1 ||
-      Math.abs(cur.H - g.H) > 1 ||
-      Math.abs(cur.c - g.c) > 1
-    ) {
-      cancelAnimationFrame(raf);
-      cur = g;
-      set(w, g);
-      return;
+    const SOCIALS = [
+        ["mail", "mailto:orpitastudios@gmail.com", "Email"],
+        ["fb", "https://www.facebook.com/OrpitaCommunity", "Facebook"],
+        ["ig", "https://www.instagram.com/orpita_community/", "Instagram"],
+        ["li", "https://www.linkedin.com/company/orpita-community/", "LinkedIn"],
+        ["yt", "https://www.youtube.com/@orpita-community", "YouTube"],
+        ["itch", "https://orpita-community.itch.io/", "itch.io"],
+        ["gh", "https://github.com/Orpita-Community", "GitHub"],
+    ];
+    function icon(key) {
+        return ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+            ICONS[key] +
+            "</svg>");
     }
-    if (Math.abs(cur.t - g.t) < 0.5 && Math.abs(cur.b - g.b) < 0.5) {
-      cur = g;
-      set(w, g);
-      return;
+    function column(title, links) {
+        return '<div class="of-col"><h4>' + title + "</h4>" + links + "</div>";
     }
-    cancelAnimationFrame(raf);
-    var from = { t: cur.t, b: cur.b },
-      st = performance.now(),
-      D = 260;
-    (function step(n) {
-      var p = clamp((n - st) / D),
-        e = ease(p);
-      cur = {
-        W: g.W,
-        H: g.H,
-        c: g.c,
-        t: from.t + (g.t - from.t) * e,
-        b: from.b + (g.b - from.b) * e,
-      };
-      set(w, cur);
-      if (p < 1) raf = requestAnimationFrame(step);
-      else {
-        cur = g;
-        set(w, g);
-      }
-    })(st);
-  }
-  function phone() {
-    return window.innerWidth < 760;
-  }
-  var openH = new WeakMap();
-  function snap() {
-    document
-      .querySelectorAll(".work-panel:not([hidden])")
-      .forEach(function (p) {
-        openH.set(p, p.getBoundingClientRect().height);
-      });
-  }
-  function expand(p) {
-    if ((RM && RM.matches) || !phone()) return;
-    var h = p.scrollHeight;
-    p.style.overflow = "hidden";
-    p.style.height = "0px";
-    p.style.minHeight = "0px";
-    p.style.opacity = "0";
-    void p.offsetHeight;
-    p.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
-    p.style.height = h + "px";
-    p.style.opacity = "1";
-    setTimeout(function () {
-      ["overflow", "height", "minHeight", "opacity", "transition"].forEach(
-        function (k) {
-          p.style[k] = "";
-        },
-      );
-    }, 420);
-  }
-  function collapse(p) {
-    var h = openH.get(p);
-    if ((RM && RM.matches) || !phone() || !h) return;
-    var ph = p.closest(".work-phase");
-    var tab = ph && ph.querySelector(".work-tab");
-    p._orpBusy = true;
-    p.removeAttribute("hidden");
-    p.style.overflow = "hidden";
-    p.style.minHeight = "0px";
-    p.style.height = h + "px";
-    void p.offsetHeight;
-    p.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
-    p.style.height = "0px";
-    p.style.opacity = "0";
-    setTimeout(function () {
-      ["overflow", "height", "minHeight", "opacity", "transition"].forEach(
-        function (k) {
-          p.style[k] = "";
-        },
-      );
-      if (tab && tab.getAttribute("aria-expanded") !== "true")
-        p.setAttribute("hidden", "");
-    }, 400);
-    setTimeout(function () {
-      p._orpBusy = false;
-    }, 260);
-  }
-  function init() {
-    var w = document.querySelector(".workflow");
-    if (!w) {
-      return setTimeout(init, 300);
+    function link(href, text) {
+        return '<a href="' + href + '">' + text + "</a>";
     }
-    upd();
-    w.addEventListener(
-      "click",
-      function (e) {
-        if (e.target.closest && e.target.closest(".work-tab")) snap();
-      },
-      true,
-    );
-    new MutationObserver(function (ms) {
-      var ph = 0;
-      ms.forEach(function (m) {
-        if (
-          m.attributeName === "hidden" &&
-          m.target.classList &&
-          m.target.classList.contains("work-panel")
-        ) {
-          if (m.target.hasAttribute("hidden")) {
-            if (!m.target._orpBusy) collapse(m.target);
-          } else if (!m.target._orpBusy) expand(m.target);
-        } else ph = 1;
-      });
-      upd();
-    }).observe(w, {
-      attributes: true,
-      subtree: true,
-      attributeFilter: ["aria-expanded", "class", "hidden"],
-    });
-    if (window.ResizeObserver) new ResizeObserver(upd).observe(w);
-    window.addEventListener("resize", upd);
-    if (window.visualViewport) visualViewport.addEventListener("resize", upd);
-    window.addEventListener("orientationchange", upd);
-    setTimeout(upd, 500);
-    setTimeout(upd, 1500);
-    setInterval(upd, 700);
-  }
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", init);
-  else init();
-})();
-(function () {
-  function fix() {
-    document.querySelectorAll(".archive-art").forEach(function (e) {
-      e.setAttribute("aria-label", "Orpita logo");
-    });
-  }
-  fix();
-  setTimeout(fix, 800);
-  setTimeout(fix, 2500);
-})();
-(function () {
-  var d = 0;
-  function al() {
-    var s = document.querySelector(".timeline-scroll");
-    if (!s) {
-      return setTimeout(al, 300);
-    }
-    function go() {
-      var sl = s.getBoundingClientRect().left + 6,
-        best = null,
-        bd = 1e9;
-      s.querySelectorAll(".journey-step").forEach(function (c) {
-        var x = c.getBoundingClientRect().left - sl;
-        if (x < -1 && Math.abs(x) < bd) {
-          bd = Math.abs(x);
-          best = x;
-        } else if (x >= -1 && x < bd && best === null) {
-        }
-      });
-      var near = null,
-        nd = 1e9;
-      s.querySelectorAll(".journey-step").forEach(function (c) {
-        var x = c.getBoundingClientRect().left - sl;
-        if (Math.abs(x) < nd) {
-          nd = Math.abs(x);
-          near = x;
-        }
-      });
-      if (near !== null && nd < 90 && nd > 0.5) {
-        s.scrollLeft += near;
-      }
-    }
-    var t = 0,
-      iv = setInterval(function () {
-        t++;
-        if (s.scrollLeft > 0 && !d) {
-          go();
-          d = 1;
-        }
-        if (t > 20) clearInterval(iv);
-      }, 300);
-  }
-  al();
-})();
-(function () {
-  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"),
-    pass = false;
-  function hook() {
-    var w = document.querySelector(".workflow");
-    if (!w) return setTimeout(hook, 300);
-    w.addEventListener(
-      "click",
-      function (e) {
-        var t = e.target.closest && e.target.closest(".work-tab");
-        if (
-          !t ||
-          pass ||
-          window.innerWidth < 760 ||
-          (RM && RM.matches) ||
-          t.getAttribute("aria-expanded") === "true"
-        )
-          return;
-        var p = w.querySelector(".work-panel:not([hidden])");
-        if (!p) return;
-        var wr = w.getBoundingClientRect(),
-          pr = p.getBoundingClientRect(),
-          g = p.cloneNode(true);
-        g.removeAttribute("id");
-        g.setAttribute("aria-hidden", "true");
-        g.classList.add("orp-ghost");
-        g.style.cssText =
-          "position:absolute;left:" +
-          (pr.left - wr.left) +
-          "px;top:" +
-          (pr.top - wr.top) +
-          "px;width:" +
-          pr.width +
-          "px;height:" +
-          pr.height +
-          "px;margin:0;pointer-events:none;z-index:3";
-        w.appendChild(g);
-        var gr = g.getBoundingClientRect();
-        g.style.left = parseFloat(g.style.left) + pr.left - gr.left + "px";
-        g.style.top = parseFloat(g.style.top) + pr.top - gr.top + "px";
-        setTimeout(function () {
-          g.remove();
-        }, 200);
-      },
-      true,
-    );
-  }
-  hook();
-})();
-(function () {
-  function f() {
-    var e = document.querySelector(".hero9 .h9-foot");
-    if (e) {
-      e.setAttribute("tabindex", "-1");
-      e.setAttribute("aria-hidden", "true");
-    }
-  }
-  f();
-  setTimeout(f, 800);
-  setTimeout(f, 2500);
-})();
-(function () {
-  function hyd(e) {
-    for (var k in e) if (k.indexOf("__reactFiber") === 0) return true;
-    return false;
-  }
-  function b() {
-    var a = document.querySelector("#join .closing-path:first-child");
-    if (!a || a.querySelector(".orp-roles")) return true;
-    if (!hyd(a)) return false;
-    var rs = document.querySelectorAll(".join-roles .role");
-    if (!rs.length) return false;
-    var w = document.createElement("div");
-    w.className = "orp-roles";
-    w.setAttribute("aria-hidden", "true");
-    rs.forEach(function (r) {
-      var ic = r.querySelector(".role-icon"),
-        lb = r.querySelector(".role-label");
-      if (!ic || !lb) return;
-      var s = document.createElement("span");
-      s.className = "orp-role";
-      s.appendChild(ic.querySelector("svg").cloneNode(true));
-      var t = document.createElement("b");
-      t.textContent = lb.textContent.replace(/\s*\(.*\)\s*$/, "");
-      s.appendChild(t);
-      w.appendChild(s);
-    });
-    var btn = a.querySelector(".btn");
-    a.insertBefore(w, btn);
-    return true;
-  }
-  var n = 0,
-    iv = setInterval(function () {
-      n++;
-      if (b() || n > 75) clearInterval(iv);
-    }, 200);
-})();
-(function () {
-  function hyd(e) {
-    for (var k in e) if (k.indexOf("__reactFiber") === 0) return true;
-    return false;
-  }
-  var AR = location.pathname.indexOf("/ar") === 0,
-    L = AR ? "ar" : "en";
-  function foot() {
-    var f = document.querySelector("footer");
-    if (!f) return true;
-    if (f.querySelector(".orp-foot")) return true;
-    if (!hyd(f)) return false;
-    var sp = f.querySelectorAll(".wrap>span");
-    if (sp.length < 2) return false;
-    f.appendChild(window.__orpBuildFoot(L, sp[0].textContent));
-    f.classList.add("orp-footed");
-    return true;
-  }
-  function nav() {
-    var n = document.querySelector("nav");
-    if (!n) return true;
-    if (n.querySelector(".orp-word")) return true;
-    if (!hyd(n)) return false;
-    var img = n.querySelector("img"),
-      nl = n.querySelector(".nl");
-    if (!img || !nl) return false;
-    var w = document.createElement("span");
-    w.className = "orp-word";
-    w.setAttribute("aria-hidden", "true");
-    w.textContent = "Orpita Community";
-    img.insertAdjacentElement("afterend", w);
-    var pill = document.createElement("i");
-    pill.className = "orp-pill";
-    pill.setAttribute("aria-hidden", "true");
-    nl.insertBefore(pill, nl.firstChild);
-    nl.style.position = "relative";
-    var links = [].slice.call(nl.querySelectorAll("a")),
-      act = null,
-      hov = null;
-    function go(a) {
-      if (!a) {
-        pill.style.opacity = 0;
-        return;
-      }
-      pill.style.opacity = 1;
-      pill.style.width = a.offsetWidth + "px";
-      pill.style.transform = "translateX(" + a.offsetLeft + "px)";
-    }
-    function show() {
-      go(hov || act);
-    }
-    links.forEach(function (a) {
-      a.addEventListener("mouseenter", function () {
-        hov = a;
-        show();
-      });
-      a.addEventListener("mouseleave", function () {
-        hov = null;
-        show();
-      });
-      a.addEventListener("focus", function () {
-        hov = a;
-        show();
-      });
-      a.addEventListener("blur", function () {
-        hov = null;
-        show();
-      });
-    });
-    function spy() {
-      var best = null,
-        y = innerHeight * 0.4;
-      links.forEach(function (a) {
-        var id = (a.getAttribute("href") || "").replace("#", ""),
-          s = id && document.getElementById(id);
-        if (!s) return;
-        var r = s.getBoundingClientRect();
-        if (r.top <= y && r.bottom > y) best = a;
-      });
-      if (best !== act) {
-        act = best;
-        links.forEach(function (a) {
-          a.classList.toggle("orp-on", a === act);
+    const socials = SOCIALS.map(([key, href, label]) => {
+        const external = href.indexOf("http") === 0;
+        return ('<a class="of-ic" href="' +
+            href +
+            '"' +
+            (external ? ' target="_blank" rel="noopener noreferrer"' : "") +
+            ' aria-label="' +
+            label +
+            '" title="' +
+            label +
+            '">' +
+            icon(key) +
+            "</a>");
+    }).join("");
+    const element = document.createElement("div");
+    element.className = "orp-foot";
+    element.innerHTML =
+        '<div class="of-top"><div class="of-brand"><img src="/images/orpita.webp" alt="Orpita"><b>Orpita Community</b><p>A community for game makers</p><div class="of-icons">' +
+            socials +
+            "</div></div>" +
+            column("Explore", link(base + "games/", "Games") +
+                link(base + "news/", "News") +
+                link(base + "#story", "Our Story") +
+                link(base + "about/", "About")) +
+            column("Community", link(base + "join/", "Join Orpita") +
+                link(base + "seasons/", "Seasons") +
+                link(UNDER_CONSTRUCTION, "Collaboration") +
+                link(UNDER_CONSTRUCTION, "Orpita Game Jam")) +
+            column("Resources", link(UNDER_CONSTRUCTION, "Game-dev research") +
+                link(UNDER_CONSTRUCTION, "Presskit") +
+                link("/en/privacy/", "Privacy")) +
+            "</div>" +
+            '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';
+    const copyLine = element.querySelector(".of-bot span");
+    if (copyLine)
+        copyLine.textContent = copy || "© Orpita Community";
+    const toTop = element.querySelector(".of-up");
+    if (toTop) {
+        toTop.textContent = "Back to top";
+        toTop.addEventListener("click", (event) => {
+            event.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            });
         });
-        show();
-      }
     }
-    window.addEventListener("scroll", spy, { passive: true });
-    window.addEventListener("resize", function () {
-      show();
-    });
-    spy();
-    return true;
-  }
-  var n = 0,
-    iv = setInterval(function () {
-      n++;
-      var a = foot(),
-        b = nav();
-      if ((a && b) || n > 75) clearInterval(iv);
+    return element;
+};
+"use strict";
+/**
+ * Home page: draws the rounded outline that follows the open "how we work" tab, animating
+ * between tabs on desktop. The outline is a CSS path() custom property on .workflow, so it
+ * scales with the section and needs no extra element.
+ */
+(function () {
+    const TOP_RADIUS = 23;
+    const TAB_RADIUS = 16;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    /** Panel heights remembered before a tab opens, used by the phone collapse animation. */
+    const openHeights = new WeakMap();
+    let current = null;
+    let frame = 0;
+    /** Rounds to two decimals so the generated path stays short. */
+    function round(value) {
+        return Math.round(value * 100) / 100;
+    }
+    function clamp(value) {
+        return value < 0 ? 0 : value > 1 ? 1 : value;
+    }
+    /** Builds the outline path around the open tab. */
+    function build(W, H, c, t, b) {
+        const kt = clamp(t / (TOP_RADIUS + TAB_RADIUS));
+        const kb = clamp((H - b) / (TOP_RADIUS + TAB_RADIUS));
+        const Rt = TOP_RADIUS * kt;
+        const rt = TAB_RADIUS * kt;
+        const Rb = TOP_RADIUS * kb;
+        const rb = TAB_RADIUS * kb;
+        return ("M " +
+            round(c + Rt) +
+            ",0 H " +
+            round(W - TOP_RADIUS) +
+            " A " +
+            TOP_RADIUS +
+            " " +
+            TOP_RADIUS +
+            " 0 0 1 " +
+            W +
+            "," +
+            TOP_RADIUS +
+            " V " +
+            round(H - TOP_RADIUS) +
+            " A " +
+            TOP_RADIUS +
+            " " +
+            TOP_RADIUS +
+            " 0 0 1 " +
+            round(W - TOP_RADIUS) +
+            "," +
+            H +
+            " H " +
+            round(c + Rb) +
+            " A " +
+            round(Rb) +
+            " " +
+            round(Rb) +
+            " 0 0 1 " +
+            c +
+            "," +
+            round(H - Rb) +
+            " V " +
+            round(b + rb) +
+            " A " +
+            round(rb) +
+            " " +
+            round(rb) +
+            " 0 0 0 " +
+            round(c - rb) +
+            "," +
+            round(b) +
+            " H " +
+            TOP_RADIUS +
+            " A " +
+            TOP_RADIUS +
+            " " +
+            TOP_RADIUS +
+            " 0 0 1 0," +
+            round(b - TOP_RADIUS) +
+            " V " +
+            round(t + TOP_RADIUS) +
+            " A " +
+            TOP_RADIUS +
+            " " +
+            TOP_RADIUS +
+            " 0 0 1 " +
+            TOP_RADIUS +
+            "," +
+            round(t) +
+            " H " +
+            round(c - rt) +
+            " A " +
+            round(rt) +
+            " " +
+            round(rt) +
+            " 0 0 0 " +
+            c +
+            "," +
+            round(t - rt) +
+            " V " +
+            round(Rt) +
+            " A " +
+            round(Rt) +
+            " " +
+            round(Rt) +
+            " 0 0 1 " +
+            round(c + Rt) +
+            ",0 Z");
+    }
+    function paint(section, shape) {
+        section.style.setProperty("--shape", 'path("' + build(shape.W, shape.H, shape.c, shape.t, shape.b) + '")');
+    }
+    function ease(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+    /** Measures the open tab and either snaps the outline or animates it there. */
+    function update() {
+        const section = document.querySelector(".workflow");
+        if (!section)
+            return;
+        const tab = section.querySelector('.work-tab[aria-expanded="true"]');
+        if (!tab || window.innerWidth < 760) {
+            section.style.removeProperty("--shape");
+            current = null;
+            return;
+        }
+        const sectionBox = section.getBoundingClientRect();
+        const tabBox = tab.getBoundingClientRect();
+        const shape = {
+            W: sectionBox.width,
+            H: sectionBox.height,
+            t: tabBox.top - sectionBox.top,
+            b: tabBox.bottom - sectionBox.top,
+            c: tabBox.right - sectionBox.left,
+        };
+        if (shape.W < shape.c + 2 * TOP_RADIUS || shape.H <= 0)
+            return;
+        if (shape.t <= 1)
+            shape.t = 0;
+        if (shape.b >= shape.H - 1)
+            shape.b = shape.H;
+        const previous = current;
+        const moved = !previous ||
+            Math.abs(previous.W - shape.W) > 1 ||
+            Math.abs(previous.H - shape.H) > 1 ||
+            Math.abs(previous.c - shape.c) > 1;
+        if (moved || reduced.matches) {
+            cancelAnimationFrame(frame);
+            current = shape;
+            paint(section, shape);
+            return;
+        }
+        if (Math.abs(previous.t - shape.t) < 0.5 && Math.abs(previous.b - shape.b) < 0.5) {
+            current = shape;
+            paint(section, shape);
+            return;
+        }
+        cancelAnimationFrame(frame);
+        const from = { t: previous.t, b: previous.b };
+        const started = performance.now();
+        const duration = 260;
+        const step = (now) => {
+            const progress = clamp((now - started) / duration);
+            const eased = ease(progress);
+            current = {
+                W: shape.W,
+                H: shape.H,
+                c: shape.c,
+                t: from.t + (shape.t - from.t) * eased,
+                b: from.b + (shape.b - from.b) * eased,
+            };
+            paint(section, current);
+            if (progress < 1)
+                frame = requestAnimationFrame(step);
+            else {
+                current = shape;
+                paint(section, shape);
+            }
+        };
+        frame = requestAnimationFrame(step);
+    }
+    function isPhone() {
+        return window.innerWidth < 760;
+    }
+    /** Remembers how tall each open panel was, so collapsing can animate from that height. */
+    function rememberHeights() {
+        document.querySelectorAll(".work-panel:not([hidden])").forEach((panel) => {
+            openHeights.set(panel, panel.getBoundingClientRect().height);
+        });
+    }
+    function expand(panel) {
+        if (reduced.matches || !isPhone())
+            return;
+        const height = panel.scrollHeight;
+        panel.style.overflow = "hidden";
+        panel.style.height = "0px";
+        panel.style.minHeight = "0px";
+        panel.style.opacity = "0";
+        void panel.offsetHeight;
+        panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
+        panel.style.height = height + "px";
+        panel.style.opacity = "1";
+        setTimeout(() => clearInlineStyles(panel), 420);
+    }
+    function collapse(panel) {
+        const height = openHeights.get(panel);
+        if (reduced.matches || !isPhone() || !height)
+            return;
+        const phase = panel.closest(".work-phase");
+        const tab = phase === null || phase === void 0 ? void 0 : phase.querySelector(".work-tab");
+        panel._orpBusy = true;
+        panel.removeAttribute("hidden");
+        panel.style.overflow = "hidden";
+        panel.style.minHeight = "0px";
+        panel.style.height = height + "px";
+        void panel.offsetHeight;
+        panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
+        panel.style.height = "0px";
+        panel.style.opacity = "0";
+        setTimeout(() => {
+            clearInlineStyles(panel);
+            if (tab && tab.getAttribute("aria-expanded") !== "true")
+                panel.setAttribute("hidden", "");
+        }, 400);
+        setTimeout(() => {
+            panel._orpBusy = false;
+        }, 260);
+    }
+    function clearInlineStyles(panel) {
+        for (const key of ["overflow", "height", "minHeight", "opacity", "transition"]) {
+            panel.style[key] = "";
+        }
+    }
+    function init() {
+        var _a;
+        const section = document.querySelector(".workflow");
+        if (!section) {
+            setTimeout(init, 300);
+            return;
+        }
+        update();
+        section.addEventListener("click", (event) => {
+            var _a;
+            if ((_a = event.target) === null || _a === void 0 ? void 0 : _a.closest(".work-tab"))
+                rememberHeights();
+        }, true);
+        new MutationObserver((records) => {
+            records.forEach((record) => {
+                const target = record.target;
+                if (record.attributeName === "hidden" && target.classList.contains("work-panel")) {
+                    if (target.hasAttribute("hidden")) {
+                        if (!target._orpBusy)
+                            collapse(target);
+                    }
+                    else if (!target._orpBusy)
+                        expand(target);
+                }
+            });
+            update();
+        }).observe(section, {
+            attributes: true,
+            subtree: true,
+            attributeFilter: ["aria-expanded", "class", "hidden"],
+        });
+        if (window.ResizeObserver)
+            new ResizeObserver(update).observe(section);
+        window.addEventListener("resize", update);
+        (_a = window.visualViewport) === null || _a === void 0 ? void 0 : _a.addEventListener("resize", update);
+        window.addEventListener("orientationchange", update);
+        setTimeout(update, 500);
+        setTimeout(update, 1500);
+        setInterval(update, 700);
+    }
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", init);
+    else
+        init();
+})();
+"use strict";
+/** Labels the story-section artwork so screen readers do not announce it as an unnamed image. */
+(function () {
+    function fix() {
+        document.querySelectorAll(".archive-art").forEach((art) => {
+            art.setAttribute("aria-label", "Orpita logo");
+        });
+    }
+    fix();
+    setTimeout(fix, 800);
+    setTimeout(fix, 2500);
+})();
+"use strict";
+/**
+ * Story timeline: on the first scroll that moves the rail, pull the nearest step to the
+ * start of the visible area so the section opens on a whole card.
+ */
+(function () {
+    let snapped = false;
+    function start() {
+        const rail = document.querySelector(".timeline-scroll");
+        if (!rail) {
+            setTimeout(start, 300);
+            return;
+        }
+        const scroller = rail;
+        function snap() {
+            const origin = scroller.getBoundingClientRect().left + 6;
+            let nearest = null;
+            let nearestDistance = Number.POSITIVE_INFINITY;
+            for (const step of scroller.querySelectorAll(".journey-step")) {
+                const offset = step.getBoundingClientRect().left - origin;
+                const distance = Math.abs(offset);
+                if (distance < nearestDistance) {
+                    nearestDistance = distance;
+                    nearest = offset;
+                }
+            }
+            if (nearest !== null && nearestDistance < 90 && nearestDistance > 0.5) {
+                scroller.scrollLeft += nearest;
+            }
+        }
+        let ticks = 0;
+        const timer = setInterval(() => {
+            ticks += 1;
+            if (scroller.scrollLeft > 0 && !snapped) {
+                snap();
+                snapped = true;
+            }
+            if (ticks > 20)
+                clearInterval(timer);
+        }, 300);
+    }
+    start();
+})();
+"use strict";
+/**
+ * How-we-work tabs: keeps a ghost copy of the outgoing panel in place for one frame so the
+ * height change animates instead of jumping. Skipped on phones and with reduced motion.
+ */
+(function () {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let busy = false;
+    function hook() {
+        const section = document.querySelector(".workflow");
+        if (!section) {
+            setTimeout(hook, 300);
+            return;
+        }
+        section.addEventListener("click", (event) => {
+            var _a, _b;
+            const target = event.target;
+            const tab = (_b = (_a = target === null || target === void 0 ? void 0 : target.closest) === null || _a === void 0 ? void 0 : _a.call(target, ".work-tab")) !== null && _b !== void 0 ? _b : null;
+            if (!tab ||
+                busy ||
+                window.innerWidth < 760 ||
+                reduced.matches ||
+                tab.getAttribute("aria-expanded") === "true")
+                return;
+            const panel = section.querySelector(".work-panel:not([hidden])");
+            if (!panel)
+                return;
+            const sectionBox = section.getBoundingClientRect();
+            const panelBox = panel.getBoundingClientRect();
+            const ghost = panel.cloneNode(true);
+            ghost.removeAttribute("id");
+            ghost.setAttribute("aria-hidden", "true");
+            ghost.classList.add("orp-ghost");
+            ghost.style.cssText =
+                "position:absolute;left:" +
+                    (panelBox.left - sectionBox.left) +
+                    "px;top:" +
+                    (panelBox.top - sectionBox.top) +
+                    "px;width:" +
+                    panelBox.width +
+                    "px;height:" +
+                    panelBox.height +
+                    "px;margin:0;pointer-events:none;z-index:3";
+            section.appendChild(ghost);
+            const ghostBox = ghost.getBoundingClientRect();
+            ghost.style.left = parseFloat(ghost.style.left) + panelBox.left - ghostBox.left + "px";
+            ghost.style.top = parseFloat(ghost.style.top) + panelBox.top - ghostBox.top + "px";
+            busy = true;
+            setTimeout(() => {
+                ghost.remove();
+                busy = false;
+            }, 200);
+        }, true);
+    }
+    hook();
+})();
+"use strict";
+/** Takes the hero foot link out of the tab order and the accessibility tree. */
+(function () {
+    function fix() {
+        const foot = document.querySelector(".hero9 .h9-foot");
+        if (!foot)
+            return;
+        foot.setAttribute("tabindex", "-1");
+        foot.setAttribute("aria-hidden", "true");
+    }
+    fix();
+    setTimeout(fix, 800);
+    setTimeout(fix, 2500);
+})();
+"use strict";
+/**
+ * Join section: copies the role icons and labels into one horizontal rail above the button,
+ * replacing the stacked list with a phone-friendly carousel.
+ */
+(function () {
+    /** True once React has taken over the element, so the copy is not overwritten. */
+    function hydrated(el) {
+        for (const key in el)
+            if (key.indexOf("__reactFiber") === 0)
+                return true;
+        return false;
+    }
+    function build() {
+        const card = document.querySelector("#join .closing-path:first-child");
+        if (!card || card.querySelector(".orp-roles"))
+            return true;
+        if (!hydrated(card))
+            return false;
+        const roles = document.querySelectorAll(".join-roles .role");
+        if (!roles.length)
+            return false;
+        const rail = document.createElement("div");
+        rail.className = "orp-roles";
+        rail.setAttribute("aria-hidden", "true");
+        roles.forEach((role) => {
+            var _a;
+            const icon = role.querySelector(".role-icon");
+            const label = role.querySelector(".role-label");
+            const svg = icon === null || icon === void 0 ? void 0 : icon.querySelector("svg");
+            if (!label || !svg)
+                return;
+            const item = document.createElement("span");
+            item.className = "orp-role";
+            item.appendChild(svg.cloneNode(true));
+            const text = document.createElement("b");
+            text.textContent = ((_a = label.textContent) !== null && _a !== void 0 ? _a : "").replace(/\s*\(.*\)\s*$/, "");
+            item.appendChild(text);
+            rail.appendChild(item);
+        });
+        const button = card.querySelector(".btn");
+        card.insertBefore(rail, button);
+        return true;
+    }
+    let tries = 0;
+    const timer = setInterval(() => {
+        tries += 1;
+        if (build() || tries > 75)
+            clearInterval(timer);
     }, 200);
 })();
+"use strict";
+/**
+ * Home page: swaps in the shared footer and the navigation wordmark once React has rendered
+ * them, then adds the moving pill behind the nav links and keeps it on the section in view.
+ */
 (function () {
-  function go() {
-    var h = document.querySelector(".hero9");
-    if (!h || !window.IntersectionObserver) return setTimeout(go, 400);
-    new IntersectionObserver(
-      function (es) {
-        var on = es[0].isIntersecting;
-        document.documentElement.classList.toggle("orp-hero-off", !on);
-        var st = document.getElementById("orp-hoff");
-        if (!on && !st) {
-          st = document.createElement("style");
-          st.id = "orp-hoff";
-          st.textContent =
-            "#hero10-wave,#hero12-mascots{display:none!important}";
-          document.head.appendChild(st);
-        } else if (on && st) st.remove();
-        if (on)
-          setTimeout(function () {
-            window.dispatchEvent(new Event("resize"));
-          }, 60);
-      },
-      { rootMargin: "0px" },
-    ).observe(h);
-  }
-  go();
+    /** True once React has taken over the element, so it is safe to add to it. */
+    function hydrated(el) {
+        for (const key in el)
+            if (key.indexOf("__reactFiber") === 0)
+                return true;
+        return false;
+    }
+    const locale = location.pathname.indexOf("/ar") === 0 ? "ar" : "en";
+    function footer() {
+        var _a;
+        const foot = document.querySelector("footer");
+        if (!foot)
+            return true;
+        if (foot.querySelector(".orp-foot"))
+            return true;
+        if (!hydrated(foot))
+            return false;
+        const lines = foot.querySelectorAll(".wrap>span");
+        if (lines.length < 2)
+            return false;
+        foot.appendChild(window.__orpBuildFoot(locale, (_a = lines[0].textContent) !== null && _a !== void 0 ? _a : undefined));
+        foot.classList.add("orp-footed");
+        return true;
+    }
+    function nav() {
+        const bar = document.querySelector("nav");
+        if (!bar)
+            return true;
+        if (bar.querySelector(".orp-word"))
+            return true;
+        if (!hydrated(bar))
+            return false;
+        const logo = bar.querySelector("img");
+        const links = bar.querySelector(".nl");
+        if (!logo || !links)
+            return false;
+        const word = document.createElement("span");
+        word.className = "orp-word";
+        word.setAttribute("aria-hidden", "true");
+        word.textContent = "Orpita Community";
+        logo.insertAdjacentElement("afterend", word);
+        const pill = document.createElement("i");
+        pill.className = "orp-pill";
+        pill.setAttribute("aria-hidden", "true");
+        links.insertBefore(pill, links.firstChild);
+        links.style.position = "relative";
+        const items = Array.from(links.querySelectorAll("a"));
+        let active = null;
+        let hovered = null;
+        function moveTo(link) {
+            if (!link) {
+                pill.style.opacity = "0";
+                return;
+            }
+            pill.style.opacity = "1";
+            pill.style.width = link.offsetWidth + "px";
+            pill.style.transform = "translateX(" + link.offsetLeft + "px)";
+        }
+        function show() {
+            moveTo(hovered || active);
+        }
+        items.forEach((link) => {
+            link.addEventListener("mouseenter", () => {
+                hovered = link;
+                show();
+            });
+            link.addEventListener("mouseleave", () => {
+                hovered = null;
+                show();
+            });
+            link.addEventListener("focus", () => {
+                hovered = link;
+                show();
+            });
+            link.addEventListener("blur", () => {
+                hovered = null;
+                show();
+            });
+        });
+        /** Marks the link whose section crosses the upper part of the screen. */
+        function spy() {
+            let best = null;
+            const line = innerHeight * 0.4;
+            items.forEach((link) => {
+                const id = (link.getAttribute("href") || "").replace("#", "");
+                const section = id ? document.getElementById(id) : null;
+                if (!section)
+                    return;
+                const box = section.getBoundingClientRect();
+                if (box.top <= line && box.bottom > line)
+                    best = link;
+            });
+            if (best !== active) {
+                active = best;
+                items.forEach((link) => {
+                    link.classList.toggle("orp-on", link === active);
+                });
+                show();
+            }
+        }
+        window.addEventListener("scroll", spy, { passive: true });
+        window.addEventListener("resize", show);
+        spy();
+        return true;
+    }
+    let tries = 0;
+    const timer = setInterval(() => {
+        tries += 1;
+        const footDone = footer();
+        const navDone = nav();
+        if ((footDone && navDone) || tries > 75)
+            clearInterval(timer);
+    }, 200);
 })();
+"use strict";
+/**
+ * Home hero: stops the WebGL wave and the mascot renderer while the hero is off screen,
+ * and asks the renderers to resize when it comes back.
+ */
 (function () {
-  function u() {
-    var c = document.querySelector("#join .orp-roles");
-    if (!c) return;
-    var o = c.scrollWidth > c.clientWidth + 2,
-      e = c.scrollLeft + c.clientWidth >= c.scrollWidth - 2;
-    c.classList.toggle("orp-fade", o && !e);
-  }
-  document.addEventListener("scroll", u, true);
-  window.addEventListener("resize", u);
-  var n = 0,
-    iv = setInterval(function () {
-      u();
-      if (++n > 12) clearInterval(iv);
+    function start() {
+        const hero = document.querySelector(".hero9");
+        if (!hero || !window.IntersectionObserver) {
+            setTimeout(start, 400);
+            return;
+        }
+        new IntersectionObserver((entries) => {
+            const onScreen = entries[0].isIntersecting;
+            document.documentElement.classList.toggle("orp-hero-off", !onScreen);
+            let paused = document.getElementById("orp-hoff");
+            if (!onScreen && !paused) {
+                paused = document.createElement("style");
+                paused.id = "orp-hoff";
+                paused.textContent = "#hero10-wave,#hero12-mascots{display:none!important}";
+                document.head.appendChild(paused);
+            }
+            else if (onScreen && paused)
+                paused.remove();
+            if (onScreen)
+                setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+        }, { rootMargin: "0px" }).observe(hero);
+    }
+    start();
+})();
+"use strict";
+/** Join section: fades the right edge of the roles rail only while it has more to scroll. */
+(function () {
+    function update() {
+        const rail = document.querySelector("#join .orp-roles");
+        if (!rail)
+            return;
+        const scrollable = rail.scrollWidth > rail.clientWidth + 2;
+        const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+        rail.classList.toggle("orp-fade", scrollable && !atEnd);
+    }
+    document.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    let ticks = 0;
+    const timer = setInterval(() => {
+        update();
+        ticks += 1;
+        if (ticks > 12)
+            clearInterval(timer);
     }, 500);
 })();
+"use strict";
+/** Publishes the home hero height as --orp-hh, which the background grid fades in below. */
 (function () {
-  function go() {
-    var h = document.querySelector(".hero9");
-    if (!h) return setTimeout(go, 400);
-    function s() {
-      document.documentElement.style.setProperty(
-        "--orp-hh",
-        Math.round(
-          h.getBoundingClientRect().height +
-            scrollY +
-            h.getBoundingClientRect().top * 0,
-        ) + "px",
-      );
+    function start() {
+        const hero = document.querySelector(".hero9");
+        if (!hero) {
+            setTimeout(start, 400);
+            return;
+        }
+        const element = hero;
+        function publish() {
+            document.documentElement.style.setProperty("--orp-hh", Math.round(element.getBoundingClientRect().height + scrollY) + "px");
+        }
+        publish();
+        if (window.ResizeObserver)
+            new ResizeObserver(publish).observe(element);
+        window.addEventListener("resize", publish);
     }
-    s();
-    if (window.ResizeObserver) new ResizeObserver(s).observe(h);
-    window.addEventListener("resize", s);
-  }
-  go();
+    start();
 })();
+"use strict";
+/** How-we-work section: pauses its motion while the section is off screen. */
 (function () {
-  function go() {
-    var w = document.querySelector(".workflow");
-    if (!w || !window.IntersectionObserver) return setTimeout(go, 500);
-    new IntersectionObserver(
-      function (es) {
-        document.documentElement.classList.toggle(
-          "orp-wf-off",
-          !es[0].isIntersecting,
-        );
-      },
-      { rootMargin: "80px" },
-    ).observe(w);
-  }
-  setTimeout(go, 1500);
+    function start() {
+        const section = document.querySelector(".workflow");
+        if (!section || !window.IntersectionObserver) {
+            setTimeout(start, 500);
+            return;
+        }
+        new IntersectionObserver((entries) => {
+            document.documentElement.classList.toggle("orp-wf-off", !entries[0].isIntersecting);
+        }, { rootMargin: "80px" }).observe(section);
+    }
+    setTimeout(start, 1500);
 })();
 /* WebGL by OGL, https://github.com/oframe/ogl , license declared as Unlicense (public domain) in its package.json. Tab art shaders: Orpita. */
 (() => {
@@ -4734,370 +4751,410 @@ ${re(r)}`)),
         });
   })();
 })();
+"use strict";
+/**
+ * The site navigation, built from the server-rendered bar: link groups with dropdowns, the
+ * phone menu button and its sheet, keyboard and pointer behaviour, and the scroll-spy dot.
+ *
+ * Both navigation bundles use this: the home page (shared/nav-menu.ts) and the inner pages
+ * (site/nav-menu-inner-pages.ts). The inner pages pass createLinks because some of them
+ * render the bar without a link list.
+ */
 (function () {
-  function hyd(e) {
-    for (var k in e) if (k.indexOf("__reactFiber") === 0) return true;
-    return false;
-  }
-  var UC = "/en/under-construction/",
-    B = "/en/";
-  var G = [
-    { k: "gm", t: "Games", l: B + "games/" },
-    { k: "nw", t: "News", l: B + "news/" },
-    {
-      k: "cm",
-      t: "Community",
-      i: [
-        ["Seasons", B + "seasons/"],
-        ["Orpita Game Jam", UC],
-        ["Collaboration", UC],
-      ],
-    },
-    { k: "ab", t: "About", l: B + "about/" },
-    /* kept for later, hidden from the nav: Resources returns when Presskit and Research exist */
-    {
-      k: "rs",
-      t: "Resources",
-      h: 1,
-      i: [
-        ["Game-dev research", UC],
-        ["Presskit", UC],
-      ],
-    },
-    { k: "ct", t: "Connect", h: 1, soc: true, i: [] },
-  ].filter(function (g) {
-    return !g.h;
-  });
-  var CH =
-    '<svg class="orp-ch" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  }
-  function socials() {
-    var o = [];
-    [].slice
-      .call(document.querySelectorAll(".orp-foot a.of-ic"))
-      .forEach(function (a) {
-        var s = a.querySelector("svg");
-        o.push({
-          h: a.getAttribute("href"),
-          t: a.getAttribute("aria-label") || a.title,
-          s: s ? s.outerHTML : "",
+    const UNDER_CONSTRUCTION = "/en/under-construction/";
+    const BASE = "/en/";
+    const CHEVRON = '<svg class="orp-ch" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const GROUPS = [
+        { k: "gm", t: "Games", l: BASE + "games/", i: [] },
+        { k: "nw", t: "News", l: BASE + "news/", i: [] },
+        {
+            k: "cm",
+            t: "Community",
+            i: [
+                ["Seasons", BASE + "seasons/"],
+                ["Orpita Game Jam", UNDER_CONSTRUCTION],
+                ["Collaboration", UNDER_CONSTRUCTION],
+            ],
+        },
+        { k: "ab", t: "About", l: BASE + "about/", i: [] },
+        /* kept for later, hidden from the nav: Resources returns when Presskit and Research exist */
+        {
+            k: "rs",
+            t: "Resources",
+            h: 1,
+            i: [
+                ["Game-dev research", UNDER_CONSTRUCTION],
+                ["Presskit", UNDER_CONSTRUCTION],
+            ],
+        },
+        { k: "ct", t: "Connect", h: 1, soc: true, i: [] },
+    ].filter((group) => !group.h);
+    function escapeHtml(value) {
+        return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    }
+    /** Reads the social icons the footer builder has already rendered. */
+    function socials() {
+        return Array.from(document.querySelectorAll(".orp-foot a.of-ic")).map((link) => {
+            var _a;
+            const icon = link.querySelector("svg");
+            return {
+                h: (_a = link.getAttribute("href")) !== null && _a !== void 0 ? _a : "",
+                t: link.getAttribute("aria-label") || link.title,
+                s: icon ? icon.outerHTML : "",
+            };
         });
-      });
-    return o;
-  }
-  function items(g, soc, cls) {
-    var h = "";
-    if (g.soc) {
-      soc.forEach(function (x) {
-        var ext = /^https?:/.test(x.h);
-        h +=
-          '<a class="' +
-          cls +
-          ' orp-soc" href="' +
-          esc(x.h) +
-          '"' +
-          (ext ? ' target="_blank" rel="noopener noreferrer"' : "") +
-          ">" +
-          x.s +
-          "<span>" +
-          esc(x.t) +
-          "</span></a>";
-      });
-    } else
-      g.i.forEach(function (x) {
-        h += '<a class="' + cls + '" href="' + x[1] + '">' + esc(x[0]) + "</a>";
-      });
-    return h;
-  }
-  window.__orpBuildNav = function () {
-    if (location.pathname.indexOf("/ar") === 0) return true;
-    var nav = document.querySelector("nav");
-    if (!nav || nav.querySelector(".orp-nm")) return true;
-    var nl = nav.querySelector(".nl"),
-      nr = nav.querySelector(".nr");
-    if (!nl || !nr) return false;
-    var soc = socials();
-    if (!soc.length) return false;
-    var nm = document.createElement("div");
-    nm.className = "orp-nm";
-    var html = "";
-    G.forEach(function (g, n) {
-      if (g.l) {
-        html +=
-          '<div class="orp-g" data-g="' +
-          g.k +
-          '"><a class="orp-tr orp-ln" href="' +
-          g.l +
-          '">' +
-          g.t +
-          "</a></div>";
-        return;
-      }
-      html +=
-        '<div class="orp-g" data-g="' +
-        g.k +
-        '"><button type="button" class="orp-tr" aria-expanded="false" aria-controls="orp-dd-' +
-        g.k +
-        '">' +
-        g.t +
-        CH +
-        '</button><div class="orp-dd" id="orp-dd-' +
-        g.k +
-        '" role="group" aria-label="' +
-        g.t +
-        '">' +
-        items(g, soc, "orp-di") +
-        "</div></div>";
-    });
-    nm.innerHTML = html;
-    nl.insertAdjacentElement("afterend", nm);
-    /* phone menu button + sheet */
-    var mb = document.createElement("button");
-    mb.type = "button";
-    mb.className = "orp-mb";
-    mb.setAttribute("aria-label", "Menu");
-    mb.setAttribute("aria-expanded", "false");
-    mb.setAttribute("aria-controls", "orp-sheet");
-    mb.innerHTML =
-      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>';
-    nr.insertAdjacentElement("beforebegin", mb);
-    var sh = document.createElement("div");
-    sh.className = "orp-sheet";
-    sh.id = "orp-sheet";
-    sh.setAttribute("role", "dialog");
-    sh.setAttribute("aria-modal", "true");
-    sh.setAttribute("aria-label", "Menu");
-    var sj =
-      '<div class="orp-sh-top"><span class="orp-sh-name">Orpita Community</span><button type="button" class="orp-sh-x" aria-label="Close menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="orp-sh-body">';
-    G.forEach(function (g) {
-      if (g.l) {
-        sj += '<a class="orp-sat orp-sln" href="' + g.l + '">' + g.t + "</a>";
-        return;
-      }
-      sj +=
-        '<div class="orp-sa" data-g="' +
-        g.k +
-        '"><button type="button" class="orp-sat" aria-expanded="false" aria-controls="orp-sp-' +
-        g.k +
-        '">' +
-        g.t +
-        CH +
-        '</button><div class="orp-sap" id="orp-sp-' +
-        g.k +
-        '" role="region" aria-label="' +
-        g.t +
-        '"><div class="orp-sapi' +
-        (g.soc ? " orp-sg" : "") +
-        '">' +
-        items(g, soc, "orp-si") +
-        "</div></div></div>";
-    });
-    sh.innerHTML =
-      sj +
-      '</div><div class="orp-sh-foot"><a class="orp-sh-join" href="' +
-      B +
-      '#join">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
-    document.body.appendChild(sh);
-    var open = null,
-      tOpen = 0,
-      tClose = 0,
-      fine = matchMedia("(hover:hover) and (pointer:fine)");
-    function setG(g, on) {
-      var b = g.querySelector(".orp-tr");
-      if (on) g.setAttribute("data-open", "");
-      else g.removeAttribute("data-open");
-      b.setAttribute("aria-expanded", on ? "true" : "false");
     }
-    function openG(g) {
-      clearTimeout(tClose);
-      if (open && open !== g) setG(open, false);
-      setG(g, true);
-      open = g;
-    }
-    function closeG(ret) {
-      if (!open) return;
-      var g = open;
-      setG(g, false);
-      open = null;
-      if (ret) g.querySelector(".orp-tr").focus();
-    }
-    [].slice.call(nm.querySelectorAll(".orp-g")).forEach(function (g) {
-      var b = g.querySelector(".orp-tr");
-      if (g.querySelector(".orp-ln")) return;
-      b.addEventListener("click", function () {
-        if (g === open) closeG(false);
-        else openG(g);
-      });
-      g.addEventListener("pointerenter", function (e) {
-        if (e.pointerType === "touch" || !fine.matches) return;
-        clearTimeout(tClose);
-        clearTimeout(tOpen);
-        tOpen = setTimeout(function () {
-          openG(g);
-        }, 90);
-      });
-      g.addEventListener("pointerleave", function (e) {
-        if (e.pointerType === "touch" || !fine.matches) return;
-        clearTimeout(tOpen);
-        tClose = setTimeout(function () {
-          if (open === g) closeG(false);
-        }, 220);
-      });
-      g.addEventListener("focusout", function (e) {
-        if (!g.contains(e.relatedTarget) && open === g) closeG(false);
-      });
-      g.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && open === g) {
-          e.stopPropagation();
-          closeG(true);
+    /** Renders the entries of one group, either social icons or links. */
+    function items(group, social, className) {
+        if (group.soc) {
+            return social
+                .map((entry) => {
+                const external = /^https?:/.test(entry.h);
+                return ('<a class="' +
+                    className +
+                    ' orp-soc" href="' +
+                    escapeHtml(entry.h) +
+                    '"' +
+                    (external ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                    ">" +
+                    entry.s +
+                    "<span>" +
+                    escapeHtml(entry.t) +
+                    "</span></a>");
+            })
+                .join("");
         }
-      });
-    });
-    document.addEventListener("pointerdown", function (e) {
-      if (open && !open.contains(e.target)) closeG(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (open) closeG(true);
-        else if (sh.classList.contains("on")) closeS();
-      }
-    });
-    var lastF = null;
-    function openS() {
-      lastF = document.activeElement;
-      sh.classList.add("on");
-      document.documentElement.classList.add("orp-sh-lock");
-      mb.setAttribute("aria-expanded", "true");
-      setTimeout(function () {
-        var x = sh.querySelector(".orp-sh-x");
-        x && x.focus();
-      }, 30);
+        return group.i
+            .map((entry) => '<a class="' + className + '" href="' + entry[1] + '">' + escapeHtml(entry[0]) + "</a>")
+            .join("");
     }
-    function closeS() {
-      sh.classList.remove("on");
-      document.documentElement.classList.remove("orp-sh-lock");
-      mb.setAttribute("aria-expanded", "false");
-      if (lastF && lastF.focus) lastF.focus();
-    }
-    mb.addEventListener("click", function () {
-      sh.classList.contains("on") ? closeS() : openS();
-    });
-    sh.querySelector(".orp-sh-x").addEventListener("click", closeS);
-    sh.addEventListener("click", function (e) {
-      if (e.target.closest("a")) closeS();
-    });
-    sh.addEventListener("keydown", function (e) {
-      if (e.key !== "Tab") return;
-      var f = [].slice
-        .call(sh.querySelectorAll("button,a[href]"))
-        .filter(function (x) {
-          return x.offsetParent !== null;
-        });
-      if (!f.length) return;
-      var a = f[0],
-        z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) {
-        e.preventDefault();
-        z.focus();
-      } else if (!e.shiftKey && document.activeElement === z) {
-        e.preventDefault();
-        a.focus();
-      }
-    });
-    [].slice.call(sh.querySelectorAll(".orp-sat")).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var a = b.parentNode,
-          on = !a.hasAttribute("data-open");
-        [].slice.call(sh.querySelectorAll(".orp-sa")).forEach(function (o) {
-          o.removeAttribute("data-open");
-          o.querySelector(".orp-sat").setAttribute("aria-expanded", "false");
-        });
-        if (on) {
-          a.setAttribute("data-open", "");
-          b.setAttribute("aria-expanded", "true");
+    window.__orpBuildNavCore = function (options) {
+        var _a, _b;
+        if (options.skipArabic && location.pathname.indexOf("/ar") === 0)
+            return true;
+        const nav = document.querySelector("nav");
+        if (!nav || nav.querySelector(".orp-nm"))
+            return true;
+        let links = nav.querySelector(".nl");
+        const right = nav.querySelector(".nr");
+        if (!right)
+            return false;
+        if (!links) {
+            if (!options.createLinks)
+                return false;
+            const created = document.createElement("div");
+            created.className = "nl orp-nl0";
+            created.style.display = "none";
+            right.insertAdjacentElement("beforebegin", created);
+            links = created;
+            const join = right.querySelector("a.btn");
+            if (join && /^Home/.test((_a = join.textContent) !== null && _a !== void 0 ? _a : "")) {
+                join.setAttribute("href", BASE + "#join");
+                if (join.firstChild)
+                    join.firstChild.textContent = "Join";
+            }
         }
-      });
-    });
-    matchMedia("(min-width:760px)").addEventListener("change", function (m) {
-      if (m.matches && sh.classList.contains("on")) closeS();
-    });
-    /* scroll-spy dot on Explore (reuses the original spy class on the hidden links) */
-    var ex = nm.querySelector("[data-g=gm] .orp-tr"),
-      tk = 0;
-    function spy() {
-      tk = 0;
-      var on = !!nav.querySelector('.nl a[href="#games"].orp-on');
-      ex.classList.toggle("orp-on", on);
+        const social = socials();
+        if (!social.length)
+            return false;
+        /* desktop dropdowns */
+        const menu = document.createElement("div");
+        menu.className = "orp-nm";
+        menu.innerHTML = GROUPS.map((group) => {
+            if (group.l) {
+                return '<div class="orp-g" data-g="' + group.k + '"><a class="orp-tr orp-ln" href="' + group.l + '">' + group.t + "</a></div>";
+            }
+            return ('<div class="orp-g" data-g="' +
+                group.k +
+                '"><button type="button" class="orp-tr" aria-expanded="false" aria-controls="orp-dd-' +
+                group.k +
+                '">' +
+                group.t +
+                CHEVRON +
+                '</button><div class="orp-dd" id="orp-dd-' +
+                group.k +
+                '" role="group" aria-label="' +
+                group.t +
+                '">' +
+                items(group, social, "orp-di") +
+                "</div></div>");
+        }).join("");
+        links.insertAdjacentElement("afterend", menu);
+        /* phone menu button + sheet */
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "orp-mb";
+        button.setAttribute("aria-label", "Menu");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-controls", "orp-sheet");
+        button.innerHTML =
+            '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>';
+        right.insertAdjacentElement("beforebegin", button);
+        const sheet = document.createElement("div");
+        sheet.className = "orp-sheet";
+        sheet.id = "orp-sheet";
+        sheet.setAttribute("role", "dialog");
+        sheet.setAttribute("aria-modal", "true");
+        sheet.setAttribute("aria-label", "Menu");
+        const sheetTop = '<div class="orp-sh-top"><span class="orp-sh-name">Orpita Community</span><button type="button" class="orp-sh-x" aria-label="Close menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="orp-sh-body">';
+        const sheetGroups = GROUPS.map((group) => {
+            if (group.l)
+                return '<a class="orp-sat orp-sln" href="' + group.l + '">' + group.t + "</a>";
+            return ('<div class="orp-sa" data-g="' +
+                group.k +
+                '"><button type="button" class="orp-sat" aria-expanded="false" aria-controls="orp-sp-' +
+                group.k +
+                '">' +
+                group.t +
+                CHEVRON +
+                '</button><div class="orp-sap" id="orp-sp-' +
+                group.k +
+                '" role="region" aria-label="' +
+                group.t +
+                '"><div class="orp-sapi' +
+                (group.soc ? " orp-sg" : "") +
+                '">' +
+                items(group, social, "orp-si") +
+                "</div></div></div>");
+        }).join("");
+        sheet.innerHTML =
+            sheetTop +
+                sheetGroups +
+                '</div><div class="orp-sh-foot"><a class="orp-sh-join" href="' +
+                BASE +
+                '#join">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
+        document.body.appendChild(sheet);
+        /* one dropdown open at a time */
+        let open = null;
+        let openTimer = 0;
+        let closeTimer = 0;
+        const pointerFine = matchMedia("(hover:hover) and (pointer:fine)");
+        function setGroup(group, on) {
+            const trigger = group.querySelector(".orp-tr");
+            if (on)
+                group.setAttribute("data-open", "");
+            else
+                group.removeAttribute("data-open");
+            trigger === null || trigger === void 0 ? void 0 : trigger.setAttribute("aria-expanded", on ? "true" : "false");
+        }
+        function openGroup(group) {
+            clearTimeout(closeTimer);
+            if (open && open !== group)
+                setGroup(open, false);
+            setGroup(group, true);
+            open = group;
+        }
+        function closeGroup(returnFocus) {
+            var _a;
+            if (!open)
+                return;
+            const group = open;
+            setGroup(group, false);
+            open = null;
+            if (returnFocus)
+                (_a = group.querySelector(".orp-tr")) === null || _a === void 0 ? void 0 : _a.focus();
+        }
+        menu.querySelectorAll(".orp-g").forEach((group) => {
+            const trigger = group.querySelector(".orp-tr");
+            if (!trigger || group.querySelector(".orp-ln"))
+                return;
+            trigger.addEventListener("click", () => {
+                if (group === open)
+                    closeGroup(false);
+                else
+                    openGroup(group);
+            });
+            group.addEventListener("pointerenter", (event) => {
+                if (event.pointerType === "touch" || !pointerFine.matches)
+                    return;
+                clearTimeout(closeTimer);
+                clearTimeout(openTimer);
+                openTimer = window.setTimeout(() => openGroup(group), 90);
+            });
+            group.addEventListener("pointerleave", (event) => {
+                if (event.pointerType === "touch" || !pointerFine.matches)
+                    return;
+                clearTimeout(openTimer);
+                closeTimer = window.setTimeout(() => {
+                    if (open === group)
+                        closeGroup(false);
+                }, 220);
+            });
+            group.addEventListener("focusout", (event) => {
+                if (!group.contains(event.relatedTarget) && open === group)
+                    closeGroup(false);
+            });
+            group.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && open === group) {
+                    event.stopPropagation();
+                    closeGroup(true);
+                }
+            });
+        });
+        document.addEventListener("pointerdown", (event) => {
+            if (open && !open.contains(event.target))
+                closeGroup(false);
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape")
+                return;
+            if (open)
+                closeGroup(true);
+            else if (sheet.classList.contains("on"))
+                closeSheet();
+        });
+        /* the sheet */
+        let lastFocus = null;
+        function openSheet() {
+            lastFocus = document.activeElement;
+            sheet.classList.add("on");
+            document.documentElement.classList.add("orp-sh-lock");
+            button.setAttribute("aria-expanded", "true");
+            setTimeout(() => { var _a; return (_a = sheet.querySelector(".orp-sh-x")) === null || _a === void 0 ? void 0 : _a.focus(); }, 30);
+        }
+        function closeSheet() {
+            sheet.classList.remove("on");
+            document.documentElement.classList.remove("orp-sh-lock");
+            button.setAttribute("aria-expanded", "false");
+            lastFocus === null || lastFocus === void 0 ? void 0 : lastFocus.focus();
+        }
+        button.addEventListener("click", () => {
+            if (sheet.classList.contains("on"))
+                closeSheet();
+            else
+                openSheet();
+        });
+        (_b = sheet.querySelector(".orp-sh-x")) === null || _b === void 0 ? void 0 : _b.addEventListener("click", closeSheet);
+        sheet.addEventListener("click", (event) => {
+            var _a;
+            if ((_a = event.target) === null || _a === void 0 ? void 0 : _a.closest("a"))
+                closeSheet();
+        });
+        sheet.addEventListener("keydown", (event) => {
+            if (event.key !== "Tab")
+                return;
+            const focusable = Array.from(sheet.querySelectorAll("button,a[href]")).filter((el) => el.offsetParent !== null);
+            if (!focusable.length)
+                return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            }
+            else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+        sheet.querySelectorAll(".orp-sat").forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                const group = trigger.parentElement;
+                if (!group)
+                    return;
+                const opening = !group.hasAttribute("data-open");
+                sheet.querySelectorAll(".orp-sa").forEach((other) => {
+                    var _a;
+                    other.removeAttribute("data-open");
+                    (_a = other.querySelector(".orp-sat")) === null || _a === void 0 ? void 0 : _a.setAttribute("aria-expanded", "false");
+                });
+                if (opening) {
+                    group.setAttribute("data-open", "");
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+        matchMedia("(min-width:760px)").addEventListener("change", (event) => {
+            if (event.matches && sheet.classList.contains("on"))
+                closeSheet();
+        });
+        /* scroll-spy dot on Explore (reuses the original spy class on the hidden links) */
+        const bar = nav;
+        const explore = menu.querySelector("[data-g=gm] .orp-tr");
+        let spyFrame = 0;
+        function spy() {
+            spyFrame = 0;
+            if (!explore)
+                return;
+            explore.classList.toggle("orp-on", !!bar.querySelector('.nl a[href="#games"].orp-on'));
+        }
+        addEventListener("scroll", () => {
+            if (!spyFrame)
+                spyFrame = requestAnimationFrame(spy);
+        }, { passive: true });
+        spy();
+        return true;
+    };
+    /* Wait for React to render the bar and the footer before building on them. */
+    if (document.querySelector("main") && !document.querySelector(".orp-uc")) {
+        let tries = 0;
+        const timer = setInterval(() => {
+            tries += 1;
+            let built = false;
+            try {
+                const nav = document.querySelector("nav");
+                built = !!nav && hydrated(nav) && !!document.querySelector(".orp-foot") && window.__orpBuildNav();
+            }
+            catch {
+                built = false;
+            }
+            if (built || tries > 100)
+                clearInterval(timer);
+        }, 200);
     }
-    addEventListener(
-      "scroll",
-      function () {
-        if (!tk) tk = requestAnimationFrame(spy);
-      },
-      { passive: true },
-    );
-    spy();
-    return true;
-  };
-  var ho =
-    document.querySelector(".hero9") || document.querySelector(".orp-uc");
-  if (document.querySelector("main") && !document.querySelector(".orp-uc")) {
-    var n = 0,
-      iv = setInterval(function () {
-        n++;
-        var nav = document.querySelector("nav"),
-          ok = false;
-        try {
-          ok =
-            nav &&
-            hyd(nav) &&
-            document.querySelector(".orp-foot") &&
-            window.__orpBuildNav();
-        } catch (e) {}
-        if (ok || n > 100) clearInterval(iv);
-      }, 200);
-  }
+    /** True once React has taken over the element, so it is safe to add to it. */
+    function hydrated(el) {
+        for (const key in el)
+            if (key.indexOf("__reactFiber") === 0)
+                return true;
+        return false;
+    }
 })();
+"use strict";
+/**
+ * Home page and under-construction: the shared navigation, built on the bar the page already
+ * renders. Arabic pages keep their server navigation.
+ */
+window.__orpBuildNav = () => window.__orpBuildNavCore({ skipArabic: true });
+"use strict";
+/**
+ * Old-domain links: pages that exist on this site stay local, the rest go to the
+ * under-construction page. Runs again whenever React adds or replaces links.
+ */
 (function () {
-  /* old-domain links: pages that exist on this site stay local, the rest go to the under-construction page */
-  var OK = {
-    "/en/": 1,
-    "/ar/": 1,
-    "/en/games/": 1,
-    "/en/news/": 1,
-    "/en/about/": 1,
-    "/en/join/": 1,
-    "/en/seasons/": 1,
-    "/en/news/brackeys-game-jam-2026-2/": 1,
-    "/en/news/gmtk-game-jam-2026/": 1,
-    "/en/news/orpita-mini-game-jam-2026/": 1,
-    "/en/news/gmtk-game-jam-2025/": 1,
-    "/en/news/fcai-gd-club-jam-3/": 1,
-  };
-  var RE = /^https?:\/\/orpita-studio\.web\.app(\/[^#?]*)?([#?].*)?$/,
-    tm = 0;
-  function fix() {
-    tm = 0;
-    [].slice
-      .call(document.querySelectorAll('a[href*="orpita-studio.web.app"]'))
-      .forEach(function (a) {
-        var m = RE.exec(a.getAttribute("href") || "");
-        if (!m) return;
-        var p = m[1] || "/";
-        a.setAttribute(
-          "href",
-          OK[p] ? p + (m[2] || "") : "/en/under-construction/",
-        );
-      });
-  }
-  function sched() {
-    if (!tm) tm = setTimeout(fix, 60);
-  }
-  fix();
-  new MutationObserver(sched).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
+    const PAGES = {
+        "/en/": true,
+        "/ar/": true,
+        "/en/games/": true,
+        "/en/news/": true,
+        "/en/about/": true,
+        "/en/join/": true,
+        "/en/seasons/": true,
+        "/en/news/brackeys-game-jam-2026-2/": true,
+        "/en/news/gmtk-game-jam-2026/": true,
+        "/en/news/orpita-mini-game-jam-2026/": true,
+        "/en/news/gmtk-game-jam-2025/": true,
+        "/en/news/fcai-gd-club-jam-3/": true,
+    };
+    const OLD_DOMAIN = /^https?:\/\/orpita-studio\.web\.app(\/[^#?]*)?([#?].*)?$/;
+    let pending = 0;
+    function fix() {
+        pending = 0;
+        document
+            .querySelectorAll('a[href*="orpita-studio.web.app"]')
+            .forEach((link) => {
+            var _a;
+            const match = OLD_DOMAIN.exec((_a = link.getAttribute("href")) !== null && _a !== void 0 ? _a : "");
+            if (!match)
+                return;
+            const path = match[1] || "/";
+            link.setAttribute("href", PAGES[path] ? path + (match[2] || "") : "/en/under-construction/");
+        });
+    }
+    function schedule() {
+        if (!pending)
+            pending = window.setTimeout(fix, 60);
+    }
+    fix();
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
 })();

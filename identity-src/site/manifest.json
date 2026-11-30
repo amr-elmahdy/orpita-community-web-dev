@@ -1,6 +1,7 @@
 [
-  "shared/footer-builder.js",
-  "site/hydration-gated-nav.js",
-  "site/nav-menu-inner-pages.js",
-  "shared/old-domain-links.js"
+  "shared/footer-builder.ts",
+  "site/hydration-gated-nav.ts",
+  "shared/nav-builder.ts",
+  "site/nav-menu-inner-pages.ts",
+  "shared/old-domain-links.ts"
 ]
