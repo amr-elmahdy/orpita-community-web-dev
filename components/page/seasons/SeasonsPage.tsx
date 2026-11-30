@@ -119,7 +119,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
                 <span className="mono">Next</span>
                 <h2 id="sn-next-title">Join the next season</h2>
                 <p>
-                  Committees, the four steps to join and the answers people ask for before applying.
+                  Committees, the season countdown and the questions people ask before joining.
                 </p>
                 <a className="btn sm" href={`/${locale}/join/`}>
                   Join page <Arrow />
