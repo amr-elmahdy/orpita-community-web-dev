@@ -22,7 +22,7 @@ function tint(r: number, g: number, b: number) {
 }
 
 /** Reads three tints (left, middle, right) from a tiny 3x1 copy of the image. Calls back once; silent if the image can't be read. */
-export function readBannerTints(src: string, done: (tints: string[]) => void) {
+function readBannerTints(src: string, done: (tints: string[]) => void) {
   const img = new Image();
   img.onload = () => {
     try {

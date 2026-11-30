@@ -156,14 +156,6 @@
 .journey-step:last-of-type:before {
   background: none;
 }
-.timeline-floating {
-  position: fixed;
-  z-index: 1000;
-  filter: drop-shadow(0 14px 28px #0007);
-}
-.timeline-floating[hidden] {
-  display: none;
-}
 .timeline-floating .chapter-card {
   display: block;
   margin: 0;

@@ -52,8 +52,6 @@
 @use "pages/about/about" as about;
 @use "pages/seasons/seasons" as seasons;
 @use "pages/news/seasons-link" as news-seasons;
-@use "pages/members/account" as members-account;
-@use "pages/members/directory" as members-directory;
 @use "pages/notfound/notfound" as notfound;
 @use "base/rtl";
 @use "identity/01-base-identity" as id01;

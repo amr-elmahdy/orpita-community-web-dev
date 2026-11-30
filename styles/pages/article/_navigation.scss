@@ -49,10 +49,10 @@
       transition: color 0.2s ease;
     }
   .ar-rail li a:hover {
-      color: #e6dcff;
+      color: var(--v5);
     }
   .ar-rail li a.on {
-      color: #c9b8ff;
+      color: var(--v4-hi);
       font-weight: 600;
     }
   .ar-rail li a.on:before {
@@ -63,8 +63,8 @@
       bottom: 5px;
       width: 2px;
       border-radius: 2px;
-      background: linear-gradient(180deg, #8b6bff, #c4b5fd);
-      box-shadow: 0 0 8px #8b6bff99;
+      background: linear-gradient(180deg, var(--accent), var(--v4));
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
     }
   .ar-rail-facts {
       margin: 18px 0 0;
@@ -87,7 +87,7 @@
       margin: 0;
       font-size: 13px;
       font-weight: 600;
-      color: #d9ccff;
+      color: var(--v5);
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -114,8 +114,8 @@
   border-radius: 20px;
   border: 1px solid transparent;
   background:
-    linear-gradient(160deg, #1a1040e6, #0d0824e6) padding-box,
-    linear-gradient(135deg, #8b6bff99, #ffffff14 42%, #4a2fe066) border-box;
+    linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), #ffffff14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -126,7 +126,7 @@
   font-variant-numeric: tabular-nums;
   font-style: normal;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #8b6bff, #d9ccff);
+  background: linear-gradient(135deg, var(--accent), var(--v5));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -134,7 +134,7 @@
 .ar-steps span {
   font-size: 16px;
   line-height: 1.45;
-  color: #f3f0ff;
+  color: var(--ink);
 }
 .ar-steps li:last-child:nth-child(odd) {
   grid-column: auto;
@@ -142,7 +142,7 @@
 @media (hover: hover) and (pointer: fine) {
   .ar-steps li:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
     }
 }
 @include tokens.tablet-up {

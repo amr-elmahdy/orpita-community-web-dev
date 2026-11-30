@@ -22,16 +22,16 @@
 
 import { seasonTwoHeads } from './team';
 
-export type SeasonState = "closed" | "upcoming";
+type SeasonState = "closed" | "upcoming";
 
-export interface SeasonGame {
+interface SeasonGame {
   /** Slug in content/index.ts, so the card links to the game page. */
   slug: string;
   /** One line on what the game was made for. */
   note: string;
 }
 
-export interface SeasonJam {
+interface SeasonJam {
   name: string;
   /** The entry Orpita put in, by title. */
   entry: string;
@@ -40,12 +40,12 @@ export interface SeasonJam {
   image: { src: string; width: number; height: number };
 }
 
-export interface SeasonPartner {
+interface SeasonPartner {
   name: string;
   note: string;
 }
 
-export interface SeasonPoster {
+interface SeasonPoster {
   src: string;
   width: number;
   height: number;
@@ -53,7 +53,7 @@ export interface SeasonPoster {
   caption: string;
 }
 
-export interface SeasonBoardMember {
+interface SeasonBoardMember {
   name: string;
   role: string;
   /** When empty, the card is a monogram, never a photo. */
@@ -105,7 +105,7 @@ export const seasons: SeasonEntry[] = [
     notes: [
       "Build beyond the jam: original Orpita games, new in Season 3.",
       "Two committees join the eight: PR and Project Management.",
-      "Applications stay open all year. A late application keeps your place in line for the next season.",
+      "Joining opens at the season start. The Join page says so the moment it does.",
     ],
     best: [],
     board: [],
@@ -125,7 +125,7 @@ export const seasons: SeasonEntry[] = [
     notes: [],
     members: "48+",
     poster: {
-      src: "/images/seasons/season-2-call.webp",
+      src: "/images/story/orpita-recruitment-announcement.webp",
       width: 700,
       height: 900,
       alt: "The Season 2 call for members poster",
@@ -193,7 +193,7 @@ export const seasons: SeasonEntry[] = [
     notes: [],
     members: "22",
     poster: {
-      src: "/images/seasons/season-1-certificates.webp",
+      src: "/images/story/season-1-training-certificates-poster.webp",
       width: 800,
       height: 746,
       alt: "The Training of Trainers certificates poster that closed Season 1",

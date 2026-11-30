@@ -98,7 +98,7 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
               {s.games.length > 0 && <span>{s.games.length} games</span>}
               {s.jams.length > 0 && <span>{s.jams.length} jams</span>}
               {s.articles.length > 0 && <span>{s.articles.length} reads</span>}
-              {s.games.length === 0 && s.jams.length === 0 && <span>Applications open</span>}
+              {s.games.length === 0 && s.jams.length === 0 && <span>Starting soon</span>}
             </span>
           </button>
         ))}

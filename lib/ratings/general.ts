@@ -39,11 +39,6 @@ export const ratingsConfigured = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJEC
 
 let source: RatingsSource | null = null;
 
-/** Override the source (tests, or another backend). */
-export const setRatingsSource = (s: RatingsSource | null) => {
-  source = s;
-};
-
 async function getSource(): Promise<RatingsSource | null> {
   if (source) return source;
   if (!ratingsConfigured) return null;

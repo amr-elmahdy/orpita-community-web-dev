@@ -3,9 +3,10 @@ import { getGameFacts, type Platform } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import { pageUrl } from "@/lib/site";
 import { RECORD_LIMIT, topPercent } from "@/lib/game-stats";
+import { formatNumber } from "@/lib/format";
 
 /** Minimum number of ratings before a rating is shown or used for sorting. One-vote scores say nothing. */
-export const MIN_RATINGS = 10;
+const MIN_RATINGS = 10;
 
 export interface OverviewGame {
   slug: string;
@@ -35,7 +36,7 @@ export interface OverviewGame {
 
 export const FEATURED = ["the-last-lantern", "catastrophe"];
 
-const num = (n: number) => n.toLocaleString("en-US");
+
 
 /** Everything the overview page shows, built from the same verified data as the game pages. */
 export function overviewGames(locale: Locale): OverviewGame[] {
@@ -44,10 +45,10 @@ export function overviewGames(locale: Locale): OverviewGame[] {
     if (!f) throw new Error(`No verified facts for "${g.slug}"`);
     const t = g.text.en;
     let placing: OverviewGame["placing"] = null;
-    if (g.jam?.overall) placing = { text: `#${num(g.jam.overall.rank)} overall`, entries: g.jam.entries };
+    if (g.jam?.overall) placing = { text: `#${formatNumber(g.jam.overall.rank)} overall`, entries: g.jam.entries };
     else if (g.jam?.categories.length) {
       const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
-      placing = { text: `#${num(best.rank)} in ${best.key}`, entries: g.jam.entries };
+      placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: g.jam.entries };
     }
     let record: OverviewGame["record"] = null;
     if (g.jam?.overall && topPercent(g.jam.overall.rank, g.jam.entries) <= RECORD_LIMIT) {
@@ -79,5 +80,3 @@ export function overviewGames(locale: Locale): OverviewGame[] {
     };
   });
 }
-
-export { num };

@@ -9,10 +9,11 @@ import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/l
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
 import Wreath from "./Wreath";
+import { formatNumber } from "@/lib/format";
 
 type Cats = Messages["games"]["categories"];
-const label = (m: Messages, key: string) => m.games.categories[key as keyof Cats] ?? key;
-const fmt = (n: number) => n.toLocaleString("en-US");
+const label = (messages: Messages, key: string) => messages.games.categories[key as keyof Cats] ?? key;
+
 
 type Tab = "jam" | "general";
 
@@ -37,7 +38,7 @@ const unglow = (e: React.PointerEvent<HTMLElement>) => {
  * Jam view: overall star, category bars with score and top %, and record badges for results in the top 20%.
  * General view: reads from the ratings source; shows an empty state until one is connected and has data.
  */
-export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; m: Messages }) {
+export default function Ratings({ slug, facts, jam, messages }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; messages: Messages }) {
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
@@ -68,7 +69,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
         ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
           ? [{ key: "overall", rank: jam.overall.rank, top: overallTop, name: "Overall" }]
           : []),
-        ...recordsOf(jam.categories, jam.entries).map((r) => ({ key: r.key, rank: r.rank, top: r.top, name: label(m, r.key) })),
+        ...recordsOf(jam.categories, jam.entries).map((r) => ({ key: r.key, rank: r.rank, top: r.top, name: label(messages, r.key) })),
       ]
     : [];
 
@@ -76,10 +77,10 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
     <section className="gp-ratings wrap" aria-labelledby="gp-ratings-title">
       <div className="gp-ratings-head">
         <h2 id="gp-ratings-title" className="cp-h2">
-          {m.pages.ratingsTitle}
+          {messages.pages.ratingsTitle}
         </h2>
         {jam && (
-          <div className="gp-tabs" role="tablist" aria-label={m.pages.ratingsTitle}>
+          <div className="gp-tabs" role="tablist" aria-label={messages.pages.ratingsTitle}>
             {(["jam", "general"] as const).map((t) => (
               <button key={t} role="tab" type="button" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
                 {t === "jam" ? "Jam" : "General"}
@@ -96,9 +97,9 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
               {jam.categories.map((c) => (
                 <li key={c.key}>
                   <div className="gp-cat-head">
-                    <span className="gp-cat-name">{label(m, c.key)}</span>
+                    <span className="gp-cat-name">{label(messages, c.key)}</span>
                     <b dir="ltr">{c.score.toFixed(1)}</b>
-                    <small>({fill(m.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
+                    <small>({fill(messages.pages.topPct, { value: topPercent(c.rank, jam.entries) })})</small>
                   </div>
                   <span className="gp-bar" role="img" aria-label={`${c.score.toFixed(1)} / 5`}>
                     <i style={{ width: `${(c.score / 5) * 100}%` }} />
@@ -107,7 +108,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
               ))}
             </ul>
             {(rating && jam.ratings != null) || jam.categories.length > 0 ? (
-              <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
+              <div className="gp-overall" role="group" aria-label={messages.pages.overallRating}>
                 <div className="gp-big-star">
                   <LiquidStar value={bigValue} size={104} />
                   <b dir="ltr">
@@ -115,7 +116,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                     <span> / 5</span>
                   </b>
                 </div>
-                <small>{rating && jam.ratings != null ? fill(m.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
+                <small>{rating && jam.ratings != null ? fill(messages.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
               </div>
             ) : null}
             {overallTop !== null && overallTop <= RECORD_LIMIT && jam.overall && (
@@ -123,31 +124,31 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                 <b dir="ltr">Top {overallTop}%</b>
                 <span>overall in {jam.name}</span>
                 <em dir="ltr">
-                  #{fmt(jam.overall.rank)} of {fmt(jam.entries)} entries
+                  #{formatNumber(jam.overall.rank)} of {formatNumber(jam.entries)} entries
                 </em>
               </div>
             )}
           </div>
           {records.length > 0 && (
             <div className="gp-records">
-              <h3 className="gp-records-title">{m.pages.recordsTitle}</h3>
+              <h3 className="gp-records-title">{messages.pages.recordsTitle}</h3>
               <ul>
                 {records.map((r) => (
                   <li key={r.key} onPointerMove={glow} onPointerLeave={unglow}>
                     <Wreath>
-                      <small>{m.pages.recordTopWord}</small>
+                      <small>{messages.pages.recordTopWord}</small>
                       <b dir="ltr">{r.top}%</b>
-                      <em dir="ltr">#{fmt(r.rank)}</em>
+                      <em dir="ltr">#{formatNumber(r.rank)}</em>
                     </Wreath>
                     <span className="gp-record-name">{r.name}</span>
                     <span className="gp-record-rank" dir="ltr">
-                      of {fmt(jam.entries)} entries
+                      of {formatNumber(jam.entries)} entries
                     </span>
                   </li>
                 ))}
               </ul>
               <p>
-                {m.pages.recordSource}{" "}
+                {messages.pages.recordSource}{" "}
                 <a href={jam.url} target="_blank" rel="noopener noreferrer">
                   {jam.name}
                 </a>
@@ -173,7 +174,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
               );
             })}
           </ul>
-          <div className="gp-overall" role="group" aria-label={m.pages.overallRating}>
+          <div className="gp-overall" role="group" aria-label={messages.pages.overallRating}>
             <div className="gp-big-star">
               <LiquidStar key={genAvg ?? "none"} value={genAvg ?? 0} size={104} />
               <b dir="ltr">
@@ -181,7 +182,7 @@ export default function Ratings({ slug, facts, jam, m }: { slug: string; facts: 
                 <span> / 5</span>
               </b>
             </div>
-            <small>{general ? `${fmt(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
+            <small>{general ? `${formatNumber(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
             {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
           </div>
         </div>

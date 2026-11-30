@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: 'join/',
     title: 'Join Orpita Team',
     description:
-      'Apply to join Orpita Community: the season countdown, our committees, the four steps to join, and answers to common questions.',
+      'Join Orpita Community: the season countdown, our committees, how joining works, and answers to common questions.',
     image: '/images/orpita.webp',
     type: 'website',
   });
@@ -27,5 +27,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <JoinPage locale={locale} m={getMessages(locale)} />;
+  return <JoinPage locale={locale} messages={getMessages(locale)} />;
 }

@@ -81,14 +81,6 @@ export const faqs: Faq[] = [
     a: "It changes with the committee and the week. Your lead tells you what the season expects before you start, so you decide with real numbers in front of you.",
   },
   {
-    q: "Can I apply for more than one committee?",
-    a: "Apply for the committee you want most. If you are torn between two, say so in the application and we will look at both.",
-  },
-  {
-    q: "What if I miss the season start?",
-    a: "You can apply at any time. An application that arrives after the season starts is kept for the next one, so you are first in line.",
-  },
-  {
     q: "When does the next season start?",
     a: "Season 3 starts on 15 January 2027.",
   },

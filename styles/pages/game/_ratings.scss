@@ -219,11 +219,6 @@ html.gp-locked {
   color: var(--mute);
   margin-bottom: 4px;
 }
-.gp-cat-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .gp-bar {
   flex: 1;
   min-width: 0;
@@ -269,9 +264,9 @@ html.gp-locked {
 }
 .gp-records li {
   padding: 10px 6px 12px;
-  border: 1px solid #a78bfa33;
+  border: 1px solid color-mix(in srgb, var(--v4) 20%, transparent);
   border-radius: 18px;
-  background: linear-gradient(180deg, #a78bfa14, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
 }
 .gp-wreath-inner {
   flex-direction: column;
@@ -321,9 +316,9 @@ html.gp-locked {
   display: inline-grid;
   place-items: center;
   border-radius: 9px;
-  border: 1px solid #a78bfa66;
+  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
   border-bottom-width: 3px;
-  background: #a78bfa1a;
+  background: color-mix(in srgb, var(--v4) 10%, transparent);
   font: 600 13px/1 "JetBrains Mono", monospace;
   color: var(--ink);
 }
@@ -333,7 +328,7 @@ html.gp-locked {
   stroke-linejoin: round;
 }
 .gp-big-star .gp-star {
-  filter: drop-shadow(0 6px 22px #a78bfa55);
+  filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--v4) 33%, transparent));
 }
 .gp-big-star b {
   font-size: 34px;
@@ -400,15 +395,15 @@ html.gp-locked {
     }
   .gp-big-star:hover .gp-star {
       transform: scale(1.08) rotate(-4deg);
-      filter: drop-shadow(0 8px 30px #a78bfa99);
+      filter: drop-shadow(0 8px 30px color-mix(in srgb, var(--v4) 60%, transparent));
     }
   .gp-records li {
       transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
     }
   .gp-records li:hover {
       transform: translateY(-6px);
-      border-color: #a78bfa88;
-      box-shadow: 0 22px 40px -22px #a78bfa99;
+      border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+      box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--v4) 60%, transparent);
     }
   .gp-wreath svg {
       transition: transform 0.5s var(--ease);
@@ -432,7 +427,7 @@ html.gp-locked {
 }
 .gp-star-base {
   opacity: 0.3;
-  fill: #a78bfa;
+  fill: var(--v4);
 }
 .gp-big-star .gp-star-line {
   stroke-opacity: 0.3;
@@ -453,7 +448,7 @@ html.gp-locked {
   padding: 4px;
   gap: 2px;
   border-radius: 99px;
-  border: 1px solid #a78bfa44;
+  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
   background: #ffffff0a;
 }
 .gp-tabs button {
@@ -473,7 +468,7 @@ html.gp-locked {
 .gp-tabs button.on {
   color: #fff;
   background: linear-gradient(135deg, #805bc9, #57348b);
-  box-shadow: 0 6px 18px -6px #a78bfa99;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 .gp-ratings-grid {
   margin-top: 14px;
@@ -489,9 +484,9 @@ html.gp-locked {
   margin-top: 10px;
   padding: 6px 12px;
   border-radius: 99px;
-  border: 1px solid #a78bfa66;
-  background: #a78bfa1f;
-  box-shadow: 0 0 18px -4px #a78bfa88;
+  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
+  background: color-mix(in srgb, var(--v4) 12%, transparent);
+  box-shadow: 0 0 18px -4px color-mix(in srgb, var(--v4) 53%, transparent);
   color: var(--ink);
   font-size: 12px;
   line-height: 1.35;
@@ -512,21 +507,21 @@ html.gp-locked {
   overflow: hidden;
   isolation: isolate;
   padding: 14px 8px 16px;
-  border: 1px solid #a78bfa44;
+  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
   border-radius: 22px;
-  background: radial-gradient(120% 90% at 50% 0%, #a78bfa24, transparent 70%), #ffffff06;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
   box-shadow: inset 0 1px #ffffff14;
 }
 .gp-records li.is-overall {
-  border-color: #c4b5fd88;
-  background: radial-gradient(120% 90% at 50% 0%, #c4b5fd38, transparent 70%), #ffffff08;
+  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 22%, transparent), transparent 70%), #ffffff08;
 }
 .gp-records li:before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #c4b5fd55, transparent 65%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--v4) 33%, transparent), transparent 65%);
   opacity: 0;
   transition: opacity 0.35s;
 }
@@ -541,14 +536,14 @@ html.gp-locked {
   opacity: 0;
 }
 .gp-wreath svg {
-  filter: drop-shadow(0 0 7px #a78bfa88);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--v4) 53%, transparent));
 }
 .gp-wreath-inner {
   gap: 2px;
 }
 .gp-wreath-inner b {
   font-size: clamp(18px, 5.4vw, 26px);
-  text-shadow: 0 0 14px #c4b5fd99;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 .gp-wreath-inner em {
   font: 500 clamp(8.5px, 2.5vw, 10.5px) / 1 "JetBrains Mono", monospace;
@@ -569,8 +564,8 @@ html.gp-locked {
     }
   .gp-records li:hover {
       transform: translateY(-6px);
-      border-color: #c4b5fdaa;
-      box-shadow: 0 24px 46px -22px #a78bfacc, 0 0 0 1px #c4b5fd44, inset 0 1px #ffffff22;
+      border-color: color-mix(in srgb, var(--v4) 67%, transparent);
+      box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px #ffffff22;
     }
   .gp-records li:hover:before {
       opacity: 1;
@@ -581,7 +576,7 @@ html.gp-locked {
     }
   .gp-records li:hover .gp-wreath svg {
       transform: scale(1.07);
-      filter: drop-shadow(0 0 20px #c4b5fde6);
+      filter: drop-shadow(0 0 20px color-mix(in srgb, var(--v4) 90%, transparent));
       animation: gp-breathe 2.2s ease-in-out infinite;
     }
 }
@@ -593,7 +588,7 @@ html.gp-locked {
 }
 /* Liquid star */
 .gp-big-star .gp-liquid-star .gp-star-base {
-  fill: #7c5ce6;
+  fill: var(--accent);
   opacity: 0.55;
 }
 .gp-liquid {
@@ -620,8 +615,8 @@ html.gp-locked {
 }
 /* Records: same border for every card, tilt + glow, sparkles */
 .gp-records li.is-overall {
-  border-color: #a78bfa44;
-  background: radial-gradient(120% 90% at 50% 0%, #a78bfa24, transparent 70%), #ffffff06;
+  border-color: color-mix(in srgb, var(--v4) 27%, transparent);
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
 }
 .gp-records li {
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -629,8 +624,8 @@ html.gp-locked {
   will-change: transform;
 }
 .gp-records li:active {
-  border-color: #c4b5fdaa;
-  box-shadow: 0 0 36px -8px #a78bfaaa;
+  border-color: color-mix(in srgb, var(--v4) 67%, transparent);
+  box-shadow: 0 0 36px -8px color-mix(in srgb, var(--v4) 67%, transparent);
 }
 .gp-records li:active:before {
   opacity: 1;
@@ -638,7 +633,7 @@ html.gp-locked {
 @media (hover: hover) {
   .gp-records li:hover {
       transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
-      box-shadow: 0 28px 50px -22px #a78bfadd, 0 0 34px -6px #a78bfa88, inset 0 1px #ffffff22;
+      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px #ffffff22;
       animation: gp-ring 2.4s ease-in-out infinite;
     }
 }
@@ -713,7 +708,7 @@ html.gp-locked {
   transform-box: fill-box;
 }
 .gp-rate-stars button.on svg path {
-  fill: #a78bfa;
+  fill: var(--v4);
 }
 .gp-rate-stars button:hover svg path {
   transform: scale(1.15);
@@ -771,8 +766,8 @@ html.gp-locked {
   grid-area: top;
   padding: 10px 14px;
   border-radius: 14px;
-  border: 1px solid #a78bfa66;
-  background: #a78bfa1f;
+  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
+  background: color-mix(in srgb, var(--v4) 12%, transparent);
   color: var(--ink);
   font-size: 20px;
   line-height: 1;

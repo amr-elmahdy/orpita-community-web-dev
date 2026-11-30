@@ -11,7 +11,7 @@
     line-height: 1.7 !important;
     margin: 22px 0 0 !important;
     max-width: 440px !important;
-    color: #d2d3da !important;
+    color: var(--mute) !important;
   }
   body:has(.hero9, nav) #join .closing-intro {
     margin: 0 0 40px !important;
@@ -35,7 +35,7 @@
     font-size: 13px !important;
     max-width: 340px;
     margin: 0 0 22px;
-    color: #d2d3da !important;
+    color: var(--mute) !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child .btn {
     padding: 12px 20px !important;

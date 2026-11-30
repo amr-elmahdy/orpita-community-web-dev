@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { ratingsConfigured } from "@/lib/ratings/general";
 import RateForm from "./RateForm";
+import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
 
 /**
  * The entry point to rate the game and leave a comment, right after the Comments section. The form lives in a
@@ -10,24 +10,8 @@ import RateForm from "./RateForm";
  * Rules are unchanged: one rating per visitor, a comment only after rating, one comment each, 400 characters.
  */
 export default function RateComment({ slug }: { slug: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    const onClose = () => {
-      document.documentElement.classList.remove("gp-locked");
-      opener.current?.focus();
-    };
-    d.addEventListener("close", onClose);
-    return () => d.removeEventListener("close", onClose);
-  }, []);
+  const { dialog, opener, open, close } = useModalDialog();
   if (!ratingsConfigured) return null;
-  const open = () => {
-    document.documentElement.classList.add("gp-locked");
-    dialog.current?.showModal();
-  };
-  const close = () => dialog.current?.close();
   return (
     <section className="wrap gp-ratecta" aria-label="Rate and comment">
       <div className="gp-ratecta-card glass">
@@ -39,19 +23,9 @@ export default function RateComment({ slug }: { slug: string }) {
           Rate and comment
         </button>
       </div>
-      <dialog className="gp-dialog gp-ratedialog glass" ref={dialog} aria-labelledby="gp-rate-dialog-title" onClick={(e) => e.target === dialog.current && close()}>
-        <div className="gp-dialog-head">
-          <h2 id="gp-rate-dialog-title">Rate and comment</h2>
-          <button className="gp-close" type="button" onClick={close} aria-label="Close">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-        <div className="gp-dialog-body">
-          <RateForm slug={slug} onSaved={() => window.dispatchEvent(new CustomEvent("orpita:rated"))} />
-        </div>
-      </dialog>
+      <DialogShell dialog={dialog} labelledBy="gp-rate-dialog-title" title="Rate and comment" closeLabel="Close" className="gp-ratedialog" onClose={close}>
+        <RateForm slug={slug} onSaved={() => window.dispatchEvent(new CustomEvent("orpita:rated"))} />
+      </DialogShell>
     </section>
   );
 }

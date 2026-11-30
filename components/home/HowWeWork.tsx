@@ -9,15 +9,15 @@ import WhenCanIJoin from "../shared/WhenCanIJoin";
 
 export default function HowWeWork({
   locale,
-  m,
+  messages,
   cycle = true,
 }: {
   locale: Locale;
-  m: Messages;
+  messages: Messages;
   /** Show the season cycle. The About page only shows the "Who can join?" block. */
   cycle?: boolean;
 }) {
-  const t = m.how;
+  const t = messages.how;
   return (
     <>
       {cycle && (
@@ -39,7 +39,7 @@ export default function HowWeWork({
             <p>{t.whoText}</p>
           </div>
           <RolesGrid labels={t.roles} newTag={t.newTag} />
-          <WhenCanIJoin m={m} />
+          <WhenCanIJoin messages={messages} />
           <div className="section-action">
             <a className="btn section-primary" href={`/${locale}/join/`}>
               {t.seeAll} <Arrow />

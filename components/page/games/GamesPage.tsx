@@ -6,18 +6,19 @@ import { ExternalIcon, ItchIcon } from "../Icons";
 import SubNav from "../SubNav";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
-import GamesMotion from "./GamesMotion";
-import { FEATURED, num, overviewGames } from "./data";
+import RevealMotion from "../../shared/RevealMotion";
+import { FEATURED, overviewGames } from "./data";
+import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";
 
 /** Games overview: hero, two featured games, all games with filter and sort, timeline, jam placings, closing banner. English text on both language routes until the Arabic text exists. */
-export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function GamesPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = overviewGames(locale);
   const featured = FEATURED.map((s) => all.find((g) => g.slug === s)!).filter(Boolean);
   const jams = new Set(all.map((g) => g.jam)).size;
   const plays = all.reduce((s, g) => s + g.plays, 0);
-  const platforms = m.games.platforms as Record<string, string>;
+  const platforms = messages.games.platforms as Record<string, string>;
   const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
   return (
     <>
@@ -27,13 +28,13 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="games/" />
+      <SubNav locale={locale} messages={messages} path="games/" />
       <main id="main-content" className="cp gm">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <h1>Games</h1>
             <p className="gm-intro">Games our community made in game jams since {year}.</p>
@@ -48,7 +49,7 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
               </li>
               <li>
                 <span>Plays</span>
-                <b dir="ltr">{num(plays)}</b>
+                <b dir="ltr">{formatNumber(plays)}</b>
               </li>
             </ul>
           </div>
@@ -98,9 +99,9 @@ export default function GamesPage({ locale, m }: { locale: Locale; m: Messages }
             </a>
           </div>
         </section>
-        <GamesMotion />
+        <RevealMotion variant="games" />
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

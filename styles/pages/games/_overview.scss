@@ -23,8 +23,8 @@
   height: 420px;
   z-index: -1;
   background:
-    radial-gradient(50% 60% at 30% 30%, #5a3cff55, transparent 70%),
-    radial-gradient(40% 50% at 75% 20%, #7c5ce640, transparent 70%);
+    radial-gradient(50% 60% at 30% 30%, color-mix(in srgb, var(--accent-deep) 33%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 75% 20%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%);
   -webkit-mask: linear-gradient(#000 40%, transparent);
   mask: linear-gradient(#000 40%, transparent);
 }
@@ -54,14 +54,14 @@
   font-weight: 800;
   letter-spacing: -0.04em;
   color: #fff;
-  text-shadow: 0 0 60px #7c5cff66;
+  text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .gm-intro {
   margin: 0;
   font-size: clamp(11px, 3.2vw, 17px);
   line-height: 1.5;
   white-space: nowrap;
-  color: #d9ccffcc;
+  color: color-mix(in srgb, var(--v5) 80%, transparent);
 }
 .gm-hero-stats {
   list-style: none;
@@ -149,10 +149,10 @@
   text-decoration: none;
   color: #fff;
   background:
-    radial-gradient(90% 200% at 0 0, #5a3cff55, transparent 70%) padding-box,
-    linear-gradient(160deg, #150c3af2, #0a0620f7) padding-box,
-    linear-gradient(135deg, #a78bfacc, #ffffff1f 45%, #4a2fe099) border-box;
-  box-shadow: 0 20px 50px -30px #5a3cff77;
+    radial-gradient(90% 200% at 0 0, color-mix(in srgb, var(--accent-deep) 33%, transparent), transparent 70%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 95%, transparent), color-mix(in srgb, var(--bg) 97%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), #ffffff1f 45%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
+  box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--accent-deep) 47%, transparent);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 .gm-itch-ico {
@@ -162,8 +162,8 @@
   height: 46px;
   flex: none;
   border-radius: 14px;
-  background: linear-gradient(135deg, #6d4cf0, #3a22b8);
-  box-shadow: 0 8px 24px -8px #7c5cff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 8px 24px -8px var(--accent);
 }
 .gm-itch-ico svg {
   width: 24px;
@@ -178,13 +178,13 @@
 .gm-itch > svg:last-child {
   width: 20px;
   height: 20px;
-  color: #cbbaff;
+  color: var(--v4-hi);
   transition: transform 0.3s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .gm-itch:hover {
       transform: translateY(-3px);
-      box-shadow: 0 16px 40px #6d4cf055, 0 0 0 1px #a78bfa66;
+      box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 33%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 40%, transparent);
     }
   .gm-itch:hover > svg:last-child {
       transform: translate(2px, -2px);

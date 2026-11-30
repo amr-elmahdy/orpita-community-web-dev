@@ -59,30 +59,9 @@
   min-height: 68px;
   margin: 0;
 }
-.gd-stats {
-  margin-top: 15px;
-  padding: 18px 0 0;
-  gap: 16px;
-  min-height: 82px;
-}
-.gd-stats span {
-  margin: 0 0 10px;
-  font-size: 9px;
-}
-.gd-stats strong {
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-  min-height: 48px;
-}
 .game-dossier:focus-visible {
   outline: 1px solid #d4b1f2;
   outline-offset: 3px;
-}
-.gd-stats .is-unconfirmed strong {
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  color: #978aa8;
 }
 .game-dossier dl {
   margin: 18px 0;
@@ -102,9 +81,6 @@
 }
 .game-dossier dd.is-unconfirmed {
   color: #82758e;
-}
-.gd-source {
-  min-height: 27px;
 }
 .gside {
   padding-bottom: 0;

@@ -5,8 +5,8 @@ import HeroMotion from "./HeroMotion";
 import HeroMascots from "./HeroMascots";
 import HeroWave from "./HeroWave";
 
-export default function Hero({ m }: { m: Messages }) {
-  const t = m.hero;
+export default function Hero({ messages }: { messages: Messages }) {
+  const t = messages.hero;
   return (
     <header className="hero hero9 type-variant">
       <HeroMascots />

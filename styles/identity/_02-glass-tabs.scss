@@ -55,7 +55,7 @@ body:has(.hero9, nav) .info .btn:not(:first-child) {
 }
 body:has(.hero9, nav) .when-join .section-action .btn,
 body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
 }
 body:has(.hero9, nav) .work-tab .num {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -191,12 +191,12 @@ body:has(.hero9, nav) .when-join + .section-action {
   margin-top: 32px;
 }
 body:has(.hero9, nav) .when-join + .section-action .btn {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
 }
 body:has(.hero9, nav) .archive-art {
-  background: #040316 url(/images/orpita.webp) center/auto 82% no-repeat !important;
+  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat !important;
 }
 body:has(.hero9, nav) .archive-art > * {
   display: none !important;
@@ -306,7 +306,7 @@ body:has(.hero9, nav) #who-can-join .role-label {
   font-size: 12px !important;
   max-width: none !important;
   line-height: 1.35;
-  color: #f5f0f8 !important;
+  color: var(--ink) !important;
 }
 body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   right: 10px !important;
@@ -386,7 +386,7 @@ body:has(.hero9, nav) .work-tab:after {
 body:has(.hero9, nav) .games-all .btn,
 body:has(.hero9, nav) .journey-all .btn,
 body:has(.hero9, nav) #who-can-join .section-action .btn {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
   padding: 15px 24px !important;
@@ -415,7 +415,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   font-size: 6.5px !important;
   padding: 3px 4px !important;
   border-radius: 4px !important;
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   letter-spacing: 0.06em;
 }
