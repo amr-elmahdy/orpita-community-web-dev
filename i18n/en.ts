@@ -95,7 +95,7 @@ const en = {
       {
         title: 'At the start of the next season',
         note: '(Season 3)',
-        text: 'Applications open when a new season begins. Season 3 is the next one, and this page will say when it opens.',
+        text: 'Joining opens when a new season begins. Season 3 is the next one, and this page will say when it opens.',
       },
       {
         title: 'Looking for a team to join you in a jam?',
@@ -174,7 +174,7 @@ const en = {
       { date: 'May 2025', title: 'Orpita begins', text: 'A community starts with a shared idea: learn by making games.', alt: 'Original Orpita introduction poster' },
       { date: 'Aug 2025', title: 'One More Day', text: 'Our first GMTK entry, made in under 96 hours.', alt: 'One More Day' },
       { date: 'Sep 2025', title: 'Season 1 comes to a close', text: 'One game and the foundations for what comes next.', alt: 'Season 1 training certificates poster' },
-      { date: 'Feb 2026', title: 'New people, new possibilities', text: 'Applications open for a new season of making together.', alt: 'Orpita recruitment announcement' },
+      { date: 'Feb 2026', title: 'New people, new possibilities', text: 'The call for members opens for a new season of making together.', alt: 'Orpita recruitment announcement' },
       { date: 'May 2026', title: 'One year in orbit', text: 'A year of learning and building, step by step.', alt: 'One year in orbit' },
       { date: 'Jul 2026', title: 'Orpita x Paradox', text: 'A public collaboration connecting space science and game development.', alt: 'Orpita x Paradox' },
       { date: 'Jul 2026', title: 'Practice becomes Rewind', text: 'Our internal Mini Game Jam turns training into a shared game.', alt: 'Practice becomes Rewind' },

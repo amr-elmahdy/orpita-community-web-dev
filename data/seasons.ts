@@ -105,7 +105,7 @@ export const seasons: SeasonEntry[] = [
     notes: [
       "Build beyond the jam: original Orpita games, new in Season 3.",
       "Two committees join the eight: PR and Project Management.",
-      "Applications stay open all year. A late application keeps your place in line for the next season.",
+      "Joining opens at the season start. The Join page says so the moment it does.",
     ],
     best: [],
     board: [],

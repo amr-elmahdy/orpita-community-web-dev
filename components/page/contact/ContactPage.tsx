@@ -61,7 +61,7 @@ const CARDS: { kicker: string; title: string; text: string; actions: CardAction[
   {
     kicker: "Want to join?",
     title: "Join the Orpita team",
-    text: "Everything about the season, the committees and the four joining steps is on the Join page. Questions? Message us on Instagram, Facebook or LinkedIn.",
+    text: "Everything about the season, the committees and how joining works is on the Join page. Questions? Message us on Instagram, Facebook or LinkedIn.",
     actions: [{ label: "Join page", href: "join/", internal: true }],
   },
   {

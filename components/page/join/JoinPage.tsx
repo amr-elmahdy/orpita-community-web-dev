@@ -23,7 +23,7 @@ const ALTERNATIVES = [
   },
 ];
 
-/** Join page: season countdown, how the season works, committees, the four steps and the FAQ. */
+/** Join page: season countdown, how the season works, committees and the FAQ. */
 export default function JoinPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.how;
   return (
