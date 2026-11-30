@@ -1,0 +1,34 @@
+import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import { doc, setDoc, updateDoc, getDoc, writeBatch, increment, serverTimestamp } from 'firebase/firestore';
+import fs from 'node:fs';
+const env=await initializeTestEnvironment({projectId:'demo-orpita',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync('firestore.rules','utf8')}});
+let pass=0,fail=0;
+const db=u=>env.authenticatedContext(u).firestore();
+const R={fun:5,gameplay:2,creativity:4,audio:3,visuals:4};
+const A={c:increment(1),t_fun:increment(5),t_gameplay:increment(2),t_creativity:increment(4),t_audio:increment(3),t_visuals:increment(4)};
+async function attempt(name,expected,fn){let allowed;try{await fn();allowed=true;}catch{allowed=false;}console.log(allowed===expected?'PASS':'FAIL',name,allowed?'ALLOWED':'DENIED');allowed===expected?pass++:fail++;}
+async function rating(uid,slug,extra={},agg={}){const d=db(uid),b=writeBatch(d);b.set(doc(d,'games',slug,'votes',uid),{...R,createdAt:serverTimestamp(),...extra});b.set(doc(d,'games',slug),{...A,...agg},{merge:true});await b.commit();}
+const comment=(uid,extra={})=>setDoc(doc(db(uid),'games','g1','comments',uid),{uid,name:'Visitor',text:'Test',avatar:0,source:'web',total:18,likes:0,dislikes:0,r:0.4,createdAt:serverTimestamp(),...extra});
+await attempt('valid atomic rating',true,()=>rating('alice','g1'));
+await attempt('duplicate rating',false,()=>rating('alice','g1'));
+await attempt('extra rating field',false,()=>rating('bob','g1',{evil:1}));
+await attempt('rating over range',false,()=>rating('bob','g1',{fun:6}));
+await attempt('rating float',false,()=>rating('bob','g1',{fun:1.5}));
+await attempt('aggregate without guard',false,()=>setDoc(doc(db('eve'),'games','badagg'),{c:1,t_fun:5,t_gameplay:2,t_creativity:4,t_audio:3,t_visuals:4}));
+await attempt('valid comment',true,()=>comment('alice'));
+await attempt('comment duplicate',false,()=>comment('alice'));
+await attempt('comment non-rater',false,()=>comment('bob'));
+await rating('bob','g1');
+for(const [name,extra]of [['long text',{text:'x'.repeat(401)}],['long name',{name:'x'.repeat(41)}],['blank text',{text:'   '}],['blank name',{name:'   '}],['invalid avatar',{avatar:8}],['imported source',{source:'itch_page'}],['forged uid',{uid:'alice'}],['forged total',{total:25}],['extra field',{fingerprint:'forged'}]])await attempt(name,false,()=>comment('bob',extra));
+await attempt('edit comment text',false,()=>updateDoc(doc(db('alice'),'games','g1','comments','alice'),{text:'Changed'}));
+// Explicitly document admitted audit gaps, rather than expecting hardened behavior from current rules.
+await attempt('GAP rating guard alone is accepted',true,()=>setDoc(doc(db('guard-only'),'games','g1','votes','guard-only'),{...R,createdAt:serverTimestamp()}));
+await attempt('GAP rating can modify legacy aggregate fields',true,()=>rating('legacy-editor','g1',{}, {n:999,s_fun:-123}));
+await attempt('GAP article comment has no matching rules',false,()=>setDoc(doc(db('article-user'),'articles','fcai-gd-club-jam-3','comments','article-user'),{uid:'article-user',name:'Reader',text:'Hi',avatar:0,source:'web',likes:0,dislikes:0,r:0.4,createdAt:serverTimestamp()}));
+const vote=(u)=>doc(db(u),'games','g1','comments','alice','votes',u);
+await attempt('GAP comment vote alone is accepted',true,()=>setDoc(vote('vote-only'),{v:1,createdAt:serverTimestamp()}));
+const d=db('voter'),batch=writeBatch(d);batch.set(doc(d,'games','g1','comments','alice','votes','voter'),{v:1,createdAt:serverTimestamp()});batch.update(doc(d,'games','g1','comments','alice'),{likes:increment(1)});
+await attempt('valid atomic like',true,()=>batch.commit());
+const undo=writeBatch(d);undo.delete(doc(d,'games','g1','comments','alice','votes','voter'));undo.update(doc(d,'games','g1','comments','alice'),{likes:increment(-1)});
+await attempt('GAP UI undo blocked by deployed rules',false,()=>undo.commit());
+await env.cleanup();console.log({pass,fail});process.exit(fail?1:0);
