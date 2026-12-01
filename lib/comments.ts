@@ -59,12 +59,11 @@ async function getApi(): Promise<CommentsApi | null> {
 
 export const commentsConfigured = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_API_KEY);
 
+/** Loads the comments for a page. Throws when the load fails, so the UI can show an error instead of a wrong "no comments yet". */
 export async function loadComments(slug: string): Promise<GameComment[]> {
-  try {
-    return (await (await getApi())?.load(slug, 3, 12)) ?? [];
-  } catch {
-    return [];
-  }
+  const a = await getApi();
+  if (!a) return [];
+  return a.load(slug, 3, 12);
 }
 export async function hasCommented(slug: string): Promise<boolean> {
   try {

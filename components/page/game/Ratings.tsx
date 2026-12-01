@@ -42,11 +42,21 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
+  // The general tab is loading until the first read returns; null general after that means nobody rated yet.
+  const [generalState, setGeneralState] = useState<"loading" | "error" | "ready">("loading");
   const [reload, setReload] = useState(0);
   useEffect(() => {
     if (tab !== "general") return; // Firebase is only loaded once the General view is opened
     let live = true;
-    loadGeneralRatings(slug).then((g) => live && setGeneral(g));
+    setGeneralState("loading");
+    loadGeneralRatings(slug).then(
+      (g) => {
+        if (!live) return;
+        setGeneral(g);
+        setGeneralState("ready");
+      },
+      () => live && setGeneralState("error"),
+    );
     return () => {
       live = false;
     };
@@ -156,6 +166,35 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
             </div>
           )}
         </>
+      ) : generalState === "loading" ? (
+        <div className="gp-ratings-grid glass">
+          <ul className="gp-cats" aria-busy="true" aria-label={messages.pages.ratingsLoading}>
+            {categories.map((c) => (
+              <li key={c.key}>
+                <div className="gp-cat-head">
+                  <span className="gp-cat-name">{c.label}</span>
+                </div>
+                <span className="gp-bar gp-skel-bar" aria-hidden="true">
+                  <i />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="gp-overall" aria-hidden="true">
+            <div className="gp-big-star">
+              <span className="gp-skel-star" />
+            </div>
+          </div>
+        </div>
+      ) : generalState === "error" ? (
+        <div className="gp-ratings-grid glass" data-empty="">
+          <p className="gp-ratings-error" role="alert">
+            {messages.pages.ratingsError}{" "}
+            <button type="button" className="gp-retry" onClick={() => setReload((n) => n + 1)}>
+              {messages.pages.retry}
+            </button>
+          </p>
+        </div>
       ) : (
         <div className="gp-ratings-grid glass" data-empty={general ? undefined : ""}>
           <ul className="gp-cats" aria-label="General ratings">
