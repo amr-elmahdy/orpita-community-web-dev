@@ -52,10 +52,13 @@ export const commentsApi: CommentsApi = {
     const own = ownId ? await getDoc(doc(col, ownId)).catch(() => null) : null;
     const visible = commentLifecycleEnabled ? [where("hidden", "==", false)] : [];
     // Top by reach = likes + dislikes (the kind does not matter). Firestore cannot sort by a sum, so take the most
-    // liked and the most disliked and rank the union by the sum.
+    // liked and the most disliked and rank the union by the sum. With the lifecycle filter on, hidden comments are
+    // excluded by the query itself and a zero-reach comment can never outrank a reacted one, so no buffer is needed;
+    // without it, keep a small buffer for hidden comments filtered client-side.
+    const topLimit = commentLifecycleEnabled ? top : top + 3;
     const [byLikes, byDislikes] = await Promise.all([
-      getDocs(query(col, ...visible, orderBy("likes", "desc"), limit(top + 3))),
-      getDocs(query(col, ...visible, orderBy("dislikes", "desc"), limit(top + 3))),
+      getDocs(query(col, ...visible, orderBy("likes", "desc"), limit(topLimit))),
+      getDocs(query(col, ...visible, orderBy("dislikes", "desc"), limit(topLimit))),
     ]);
     const pool = new Map<string, GameComment>();
     for (const snap of [byLikes, byDislikes]) snap.forEach((s) => pool.set(s.id, toComment(s.id, s.data())));
@@ -65,8 +68,9 @@ export const commentsApi: CommentsApi = {
       .slice(0, top);
     const picked = new Map<string, GameComment>(reach.map((c) => [c.id, c]));
     // Random picks: each comment stores r in [0,1). Take the next ones after a random point, wrapping around.
+    // The window is exactly random + top: at most `top` of them repeat the top picks, so `random` fresh ones remain.
     const x = Math.random();
-    const ask = random + top + 3;
+    const ask = random + top;
     let rs = await getDocs(query(col, ...visible, where("r", ">=", x), orderBy("r"), limit(ask)));
     if (rs.size < ask) {
       const more = await getDocs(query(col, ...visible, where("r", "<", x), orderBy("r"), limit(ask - rs.size)));

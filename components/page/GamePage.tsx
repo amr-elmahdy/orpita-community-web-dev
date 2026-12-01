@@ -35,7 +35,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
         <GameGallery video={game.youtube} images={images} messages={messages} />
         <GameInfo title={game.title} text={t} messages={messages} />
         <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} messages={messages} />
-        <Comments slug={game.slug} />
+        <Comments slug={game.slug} loadingLabel={messages.pages.commentsLoading} loadError={messages.pages.commentsError} retry={messages.pages.retry} />
         <RateComment slug={game.slug} />
         {game.credits && <Credits credits={game.credits} />}
         {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} messages={messages} />}

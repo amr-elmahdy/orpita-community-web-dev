@@ -134,13 +134,33 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
 }
 
 /** Side-scrolling comments: the 3 most liked plus 2 random. Auto-advances until hovered or focused; never on touch devices. */
-export default function Comments({ slug, empty = "No comments yet. Rate the game and be the first to leave one." }: { slug: string; empty?: string }) {
+export default function Comments({
+  slug,
+  empty = "No comments yet. Rate the game and be the first to leave one.",
+  loadingLabel = "Loading comments",
+  loadError = "Comments could not be loaded.",
+  retry = "Try again",
+}: {
+  slug: string;
+  empty?: string;
+  loadingLabel?: string;
+  loadError?: string;
+  retry?: string;
+}) {
   const [items, setItems] = useState<GameComment[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const paused = useRef(false);
   const load = useCallback(() => {
-    loadComments(slug).then(setItems);
+    loadComments(slug).then(
+      (cs) => {
+        setItems(cs);
+        setFailed(false);
+      },
+      // A failed reload keeps the comments already on screen; only a failed first load shows the error.
+      () => setFailed(true),
+    );
   }, [slug]);
 
   useEffect(() => {
@@ -186,6 +206,25 @@ export default function Comments({ slug, empty = "No comments yet. Rate the game
           </span>
         )}
       </div>
+      {items === null && !failed && (
+        <ul className="gp-comments-track" aria-busy="true" aria-label={loadingLabel}>
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="gp-skel glass" aria-hidden="true">
+              <span className="gp-skel-line" />
+              <span className="gp-skel-line" />
+              <span className="gp-skel-line short" />
+            </li>
+          ))}
+        </ul>
+      )}
+      {items === null && failed && (
+        <p className="gp-comments-empty glass" role="alert">
+          {loadError}{" "}
+          <button type="button" className="gp-retry" onClick={() => { setFailed(false); load(); }}>
+            {retry}
+          </button>
+        </p>
+      )}
       {items && items.length === 0 && (
         <p className="gp-comments-empty glass">{empty}</p>
       )}
