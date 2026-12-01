@@ -1,0 +1,33 @@
+name: Comments-loading branch preview
+# Builds the comments-loading branch and deploys it to an ephemeral preview channel on the
+# dedicated preview site (noindex). The channel URL is
+# orpita-community-preview--comments-loading-<hash>.web.app: it never touches
+# orpita-community.web.app and never replaces orpita-community-preview.web.app (the
+# preview site's live channel, which only the main-branch workflow deploys).
+on:
+  push:
+    branches: [comments-loading]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run identity
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: orpita-community
+          channelId: comments-loading
+          expires: 30d
