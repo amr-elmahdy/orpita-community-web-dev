@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- the locale and hash links are full
+   navigations on purpose, and /identity/uc.js enhances these plain anchors after load. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";

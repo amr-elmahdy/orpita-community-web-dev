@@ -143,8 +143,12 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   const { page } = await open(1360, 900);
   await page.evaluate(() => document.querySelector('#games').scrollIntoView());
   await page.mouse.move(5, 5);
-  await sleep(14000);
-  const idx = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
+  // Poll instead of a fixed wait: hydration plus the rAF clock can take well over 14 s on slow machines.
+  let idx = -1;
+  for (let waited = 0; waited < 30000 && idx < 1; waited += 1000) {
+    await sleep(1000);
+    idx = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
+  }
   check('normal motion: carousel advances', idx >= 1, `index ${idx}`);
   await page.focus('.gt');
   const before = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
