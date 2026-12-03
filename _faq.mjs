@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844 });
+await p.goto('http://localhost:8099/en/join/', { waitUntil: 'networkidle0' });
+await sleep(1200);
+await p.evaluate(() => document.querySelector('#faq')?.scrollIntoView({ block: 'start' }));
+await sleep(600);
+const h = () => p.evaluate(() => Math.round(document.querySelectorAll('.jn-faq-a')[2].getBoundingClientRect().height));
+const before = await h();
+await p.evaluate(() => document.querySelectorAll('.jn-faq-q')[2].click());
+await sleep(80);
+const mid = await h();
+await sleep(600);
+const after = await h();
+console.log(JSON.stringify({ before, mid, after }));
+await b.close();
