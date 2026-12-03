@@ -26,7 +26,7 @@ body:has(.hero9, nav) .orp-foot {
 }
 .orp-foot .of-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 1.25fr;
   gap: 40px;
 }
 .orp-foot .of-brand img {
@@ -118,6 +118,9 @@ body:has(.hero9, nav) .orp-foot {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
     gap: 26px 18px;
+  }
+  .orp-foot .of-dc {
+    grid-column: 1/-1;
   }
   .orp-foot .of-brand {
     grid-column: 1/-1;
@@ -246,4 +249,75 @@ body:has(.hero9, nav) nav .lang a {
     padding: 10px 14px !important;
     white-space: nowrap;
   }
+}
+
+
+/* ===== Discord server block, far right of the footer ===== */
+.orp-foot .of-dc {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(124, 92, 255, 0.22), transparent 70%),
+    rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.orp-foot .of-dc-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #fff !important;
+}
+.orp-foot .of-dc-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #cbb9ff;
+  background: rgba(124, 92, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  flex: none;
+}
+.orp-foot .of-dc-logo svg {
+  width: 20px;
+  height: 20px;
+}
+.orp-foot .of-dc-txt {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.orp-foot .of-dc-txt b {
+  font: 600 14px/1.2 Sora, sans-serif;
+}
+.orp-foot .of-dc-txt small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #a99ad6;
+}
+.orp-foot .of-dc-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #a99ad6;
+}
+.orp-foot .of-dc-btn {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font: 600 13px/1 Sora, sans-serif;
+  color: #fff !important;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7c5cff, #4a2fe0);
+  box-shadow: 0 12px 26px -14px rgba(106, 76, 255, 0.9), inset 0 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.orp-foot .of-dc-btn:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
