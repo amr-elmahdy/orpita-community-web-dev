@@ -118,6 +118,23 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           </div>
         </section>
 
+        <section className="jn-sec jn-close" aria-labelledby="jn-close-title">
+          <div className="wrap">
+            <div className="jn-close-box">
+              <h2 className="section-title" id="jn-close-title">
+                Ready to apply?
+              </h2>
+              <p className="jn-close-line">
+                The form takes under five minutes, and you can send it any time before
+                Season 3 starts.
+              </p>
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                Open the form <Arrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer messages={messages} />
     </>
