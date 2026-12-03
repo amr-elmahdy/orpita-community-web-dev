@@ -153,9 +153,12 @@
   align-items: flex-start;
   min-height: 190px;
 }
+.cg .cg-stage {
+  background: linear-gradient(135deg, #2a1a52, #150a2e);
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
 .cg-stage {
   position: relative;
-  box-shadow: inset 0 0 0 1px #ffffff1f;
   width: 220px;
   height: 130px;
   border-radius: 16px;
