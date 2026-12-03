@@ -30,14 +30,20 @@
     padding: 8px 16px;
   }
   body:has(.hero9, nav) nav .btn.sm {
-    min-height: 40px !important;
+    min-height: 44px !important;
   }
   body:has(.hero9, nav) nav .lang a {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+  /* Footer Discord join button: a full touch target on a phone. */
+  .orp-foot .of-dc-btn {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
   }
   body:has(.hero9, nav) :is(#zz, main) .pause-chip {
     position: relative;

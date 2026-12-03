@@ -1,405 +1,726 @@
-/* ===== Join page: season countdown, committee tabs, steps, FAQ ===== */
+@use "../../base/tokens" as *;
+/* ===== Join page: hero, countdown, committees, FAQ. Mobile first. ===== */
 .jn-lead {
-  margin:0;
-  max-width:620px;
-  font-size:clamp(14px,3.6vw,17px);
-  line-height:1.6;
-  color:rgba(217,204,255,.8)
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.6;
+  color: rgba(217, 204, 255, 0.8);
 }
-
 .jn-sec {
-  padding:26px 0 10px
+  padding: 44px 0 24px;
 }
-
+/* The season outline keeps its own padding on the home page; here it follows the page rhythm. */
+.jn .season-cycle {
+  padding: 44px 0 44px;
+}
+/* In-page links (#roles, #season and the section ids) clear the fixed nav. */
 .jn [id] {
-  scroll-margin-top:96px
+  scroll-margin-top: 96px;
+}
+.jn .section-title {
+  font-size: clamp(28px, 7.2vw, 46px);
+  line-height: 1.08;
+}
+/* One muted line under a section heading: same gap under every H2 on the page.
+   The site's global heading rules are !important, so these match them in kind. */
+.jn .section-title:not(.jn-count-title) {
+  margin: 0 0 24px !important;
+}
+.jn-sec-lead {
+  max-width: 60ch;
+}
+.jn .section-title + p.jn-sec-lead,
+.jn .section-title + p.jn-apply-lead {
+  margin: 12px 0 24px !important;
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  color: var(--mute) !important;
 }
 
-.jn-head {
-  display:grid;
-  grid-gap:10px;
-  gap:10px;
-  max-width:620px;
-  margin-bottom:22px
+/* ===== hero ===== */
+.jn-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 116px 0 26px;
+  overflow: hidden;
+}
+.jn-hero-glow {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 460px;
+  background: radial-gradient(60% 60% at 50% 40%, #6a4cff47 0%, transparent 70%);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+}
+.jn-hero-body {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.jn-hero h1 {
+  font: 700 clamp(38px, 10.4vw, 76px)/0.98 $font-display;
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+}
+.jn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.jn-hero-actions .btn {
+  padding: 15px 26px;
 }
 
-.jn-head h2 {
-  font-size:clamp(28px,7.2vw,46px);
-  line-height:1.08
-}
-
-.jn-head p {
-  margin:0;
-  font-size:15px;
-  line-height:1.7;
-  color:var(--mute)
-}
-
+/* ===== countdown: numbers on the page, no box around them ===== */
 .jn-count-card {
-  position:relative;
-  overflow:hidden;
-  padding:26px 18px 22px;
-  border-radius:24px;
-  background:linear-gradient(165deg,#1b1145,#0a0620 72%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1019607843)
+  display: grid;
+  gap: 18px;
 }
-
-.jn-count-card:before {
-  content:"";
-  position:absolute;
-  left:12%;
-  top:-34%;
-  width:76%;
-  height:62%;
-  background:rgba(113,70,232,.2392156863);
-  filter:blur(64px);
-  pointer-events:none
-}
-
-.jn-count-card>* {
-  position:relative
-}
-
 .jn-count-title {
-  font-size:clamp(20px,5.4vw,26px);
-  color:var(--v5)
+  margin: 0;
 }
-
 .jn-clock {
-  display:flex;
-  gap:7px;
-  margin:16px 0 0
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0;
+  flex-wrap: wrap;
 }
-
 .jn-unit {
-  flex:1 1;
-  display:grid;
-  grid-gap:7px;
-  gap:7px;
-  justify-items:center;
-  padding:14px 2px 12px;
-  border-radius:16px;
-  background:rgba(255,255,255,.031372549);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
+  display: grid;
+  gap: 8px;
+  justify-items: start;
 }
-
+.jn-unit + .jn-unit {
+  padding-left: 16px;
+  border-left: 1px solid #ffffff14;
+}
 .jn-unit b {
-  font:600 clamp(24px,7.4vw,38px)/1 Sora,sans-serif;
-  letter-spacing:-.03em;
-  font-feature-settings:"tnum";
-  font-variant-numeric:tabular-nums;
-  color:#fff
+  font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
 }
-
 .jn-unit span {
-  font:500 9px/1 JetBrains Mono,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--mute)
+  font: 500 11px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
 }
-
 .jn-count-date {
-  margin:14px 0 0;
-  font:500 10.5px/1.4 JetBrains Mono,monospace;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:#a99ad6
+  margin: 0;
+  font: 500 12px/1.4 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a99ad6;
 }
 
-.jn-note {
-  margin:12px 0 0;
-  font-size:13px;
-  line-height:1.65;
-  color:var(--mute)
-}
-
+/* ===== the two jams ===== */
 .jn-alt {
-  margin-top:20px
+  margin-top: 20px;
 }
-
 .jn-alt-head {
-  margin:0 0 12px;
-  font:500 11px/1.4 JetBrains Mono,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--v4)
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mute);
 }
-
 .jn-alt-grid {
-  display:grid;
-  grid-gap:10px;
-  gap:10px;
-  margin:0;
-  padding:0;
-  list-style:none
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
 .jn-alt-card {
-  display:grid;
-  grid-gap:9px;
-  gap:9px;
-  padding:18px;
-  border-radius:18px;
-  background:var(--bg);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px #ffffff14;
 }
-
 .jn-alt-card h3 {
-  font-size:17px;
-  line-height:1.25
+  font-size: 17px;
+  line-height: 1.25;
 }
-
 .jn-alt-card p {
-  margin:0;
-  font-size:14px;
-  line-height:1.6;
-  color:var(--mute)
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mute);
 }
-
 .jn-soon {
-  justify-self:flex-start;
-  padding:7px 11px;
-  border-radius:99px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1215686275);
-  font:500 9.5px/1 JetBrains Mono,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--v4)
+  justify-self: flex-start;
+  margin-top: 2px;
+  padding: 7px 11px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  font: 500 11px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v4);
 }
 
-.jn-tabs {
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  margin:0 -20px;
-  padding:4px 20px 14px;
-  scrollbar-width:none
+/* ===== committees: icon tabs over one shared panel ===== */
+.jn-roles .section-title,
+.jn-faq .section-title {
+  margin-bottom: 24px;
+}
+.cb {
+  display: grid;
+  gap: 0;
+}
+.cb-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 0 0 -1px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.cb-tab {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: #ffffff05;
+  color: #cbb6ec;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.cb-tab:hover {
+  background: #ffffff0d;
+  color: #fff;
+}
+.cb-tab:focus-visible {
+  outline: 2px solid #a98bff;
+  outline-offset: -2px;
+}
+.cb-ico {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.cb-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.cb-name {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 14px/1 Sora, sans-serif;
+  opacity: 0;
+  transition:
+    max-width 0.4s var(--ease),
+    margin-left 0.4s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.cb-tab[data-active="true"] {
+  background: #150f36;
+  color: #fff;
+}
+.cb-tab[data-active="true"] .cb-name {
+  max-width: 200px;
+  margin-left: 10px;
+  opacity: 1;
+}
+/* The open tab curls into the panel's top edge: concave cuts either side of it. */
+.cb-tab[data-active="true"]::before,
+.cb-tab[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  pointer-events: none;
+}
+.cb-tab[data-active="true"]::before {
+  left: -14px;
+  border-bottom-right-radius: 14px;
+}
+.cb-tab[data-active="true"]::after {
+  right: -14px;
+  border-bottom-left-radius: 14px;
+}
+.cb-panel {
+  position: relative;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: #150f36;
+}
+.cb-panel-inner {
+  display: grid;
+  gap: 16px;
+}
+.cb-panel-art {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #b9a6ff;
+  background: linear-gradient(150deg, #ffffff0f, #ffffff03);
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+}
+.cb-panel-art svg {
+  width: 26px;
+  height: 26px;
+}
+.cb-panel h3 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 5.4vw, 26px);
+  color: #fff;
+}
+.cb-panel p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #c9bce4;
+}
+.cb-min {
+  margin: 14px 0 0 !important;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff12;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #a99ad6 !important;
+}
+.cb-min strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #cdbcf3;
 }
 
-.jn-tabs::-webkit-scrollbar {
-  display:none
-}
-
-.jn-tab {
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  padding:12px;
-  border:0;
-  border-radius:16px;
-  background:rgba(255,255,255,.0235294118);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725);
-  color:#8f84a8;
-  cursor:pointer;
-  transition:color .3s,background .3s,box-shadow .3s
-}
-
-.jn-tab-icon {
-  display:grid;
-  place-items:center
-}
-
-.jn-tab-icon,.jn-tab-icon svg {
-  width:22px;
-  height:22px
-}
-
-.jn-tab-name {
-  max-width:0;
-  overflow:hidden;
-  opacity:0;
-  white-space:nowrap;
-  font:500 13px/1 Sora,sans-serif;
-  transition:max-width .4s var(--ease),opacity .25s,margin-left .4s var(--ease)
-}
-
-.jn-tab[aria-selected=true] {
-  color:#fff;
-  background:linear-gradient(135deg,rgba(42,26,140,.6),rgba(74,47,224,.2392156863));
-  box-shadow:inset 0 0 0 1px rgba(124,92,255,.4),0 14px 34px -18px rgba(106,76,255,.6666666667)
-}
-
-.jn-tab[aria-selected=true] .jn-tab-name {
-  max-width:180px;
-  opacity:1;
-  margin-left:10px
-}
-
-.jn-tab:focus-visible {
-  outline:2px solid var(--v3);
-  outline-offset:2px
-}
-
-.jn-panel {
-  display:grid;
-  grid-gap:13px;
-  gap:13px;
-  padding:22px 18px;
-  border-radius:20px;
-  background:var(--bg);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
-}
-
-.jn-panel h3 {
-  font-size:22px
-}
-
-.jn-panel-lead {
-  margin:0;
-  font-size:15px;
-  line-height:1.65;
-  color:rgba(217,204,255,.8)
-}
-
-.jn-min {
-  display:grid;
-  grid-gap:6px;
-  gap:6px;
-  margin:0;
-  padding:14px 16px;
-  border-radius:14px;
-  background:rgba(255,255,255,.0235294118);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.062745098)
-}
-
-.jn-min dt {
-  font:500 9.5px/1 JetBrains Mono,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--v4)
-}
-
-.jn-min dd {
-  margin:0;
-  font-size:14px;
-  line-height:1.6;
-  color:var(--mute)
-}
-
+/* ===== FAQ ===== */
 .jn-faq-list {
-  display:grid;
-  grid-gap:9px;
-  gap:9px
+  display: grid;
+  gap: 9px;
 }
-
 .jn-faq-item {
-  border-radius:16px;
-  background:rgba(255,255,255,.0196078431);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0705882353);
-  overflow:hidden;
-  transition:background .3s,box-shadow .3s
+  border-radius: 16px;
+  background: #ffffff05;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  overflow: hidden;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
 }
-
 .jn-faq-q {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  width:100%;
-  padding:16px;
-  border:0;
-  background:none;
-  color:#cfc6e8;
-  text-align:left;
-  font:500 15px/1.4 Sora,sans-serif;
-  cursor:pointer
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: none;
+  color: #cfc6e8;
+  text-align: left;
+  font: 500 15px/1.4 $font-display;
+  cursor: pointer;
 }
-
 .jn-faq-q .num {
-  font:500 10px/1 JetBrains Mono,monospace;
-  letter-spacing:.1em;
-  color:#817198
+  font: 500 10px/1 $font-mono;
+  letter-spacing: 0.1em;
+  color: #817198;
 }
-
 .jn-faq-q .q {
-  flex:1 1
+  flex: 1 1 auto;
 }
-
 .jn-faq-q .chev {
-  display:grid;
-  place-items:center;
-  color:#817198;
-  transition:transform .3s var(--ease),color .3s
+  display: grid;
+  place-items: center;
+  color: #817198;
+  transition: transform 0.35s var(--ease), color 0.3s;
 }
-
-.jn-faq-q .chev,.jn-faq-q .chev svg {
-  width:18px;
-  height:18px
+.jn-faq-q .chev,
+.jn-faq-q .chev svg {
+  width: 18px;
+  height: 18px;
 }
-
 .jn-faq-item.open {
-  background:linear-gradient(135deg,#1b1145,#0c0724 80%);
-  box-shadow:inset 0 0 0 1px rgba(124,92,255,.3019607843)
+  background: linear-gradient(135deg, #1b1145, #0c0724 80%);
+  box-shadow: inset 0 0 0 1px #7c5cff4d;
 }
-
 .jn-faq-item.open .jn-faq-q {
-  color:#fff
+  color: #fff;
 }
-
 .jn-faq-item.open .chev {
-  transform:rotate(180deg);
-  color:var(--v4)
+  transform: rotate(180deg);
+  color: var(--v4);
 }
-
 .jn-faq-a {
-  padding:0 16px 18px 39px
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--ease),
+    opacity 0.32s ease;
 }
-
+.jn-faq-a[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.jn-faq-a-inner {
+  overflow: hidden;
+}
 .jn-faq-a p {
-  margin:0;
-  font-size:14.5px;
-  line-height:1.7;
-  color:var(--mute)
+  margin: 0;
+  padding: 0 16px 18px 39px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+@include reduced-motion {
+  .jn-faq-a,
+  .cb-panel,
+  .cb-panel-inner {
+    transition: none;
+  }
 }
 
-@media(min-width:900px) {
+/* ===== desktop ===== */
+@include desktop-up {
   .jn-sec {
-    padding:40px 0 14px
+    padding: 72px 0 40px;
+  }
+  .jn .season-cycle {
+    padding: 72px 0 40px;
+  }
+  .jn-hero {
+    padding: 132px 0 34px;
+  }
+  .jn-hero-actions {
+    margin-top: 12px;
   }
   .jn-count-card {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(260px,360px);
-    grid-column-gap:44px;
-    column-gap:44px;
-    align-items:flex-start;
-    padding:38px 40px 34px
-  }
-  .jn-clock,.jn-count-date,.jn-count-title {
-    grid-column:1
-  }
-  .jn-note {
-    grid-column:2;
-    grid-row:1/span 3;
-    align-self:center;
-    margin:0;
-    padding-left:26px;
-    border-left:1px solid rgba(255,255,255,.0784313725);
-    font-size:13.5px
-  }
-  .jn-clock {
-    gap:12px;
-    max-width:640px
-  }
-  .jn-unit {
-    padding:20px 8px 16px
+    gap: 20px;
   }
   .jn-alt-grid {
-    grid-template-columns:1fr 1fr;
-    gap:14px
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
   .jn-alt-card {
-    padding:22px
+    padding: 22px;
   }
-  .jn-tabs {
-    margin:0;
-    padding:4px 0 18px
+
+  /* Committees: wider strip, panel with the art beside the copy. */
+  .cb-tabs {
+    margin: 0 0 -1px;
+    padding: 0;
   }
-  .jn-tab {
-    padding:13px
+  .cb-tab {
+    height: 56px;
+    padding: 0 14px;
   }
-  .jn-panel {
-    padding:30px 32px
+  .cb-ico svg {
+    width: 24px;
+    height: 24px;
   }
-  .jn-faq-a {
-    padding:0 24px 22px 43px
+  .cb-name {
+    font-size: 15px;
+  }
+  .cb-tab[data-active="true"] .cb-name {
+    max-width: 240px;
+  }
+  .cb-panel {
+    padding: 34px 34px 30px;
+    border-radius: 20px;
+  }
+  .cb-panel-inner {
+    grid-template-columns: 132px minmax(0, 1fr) minmax(0, 290px);
+    align-items: center;
+    gap: 30px;
+  }
+  .cb-panel-art {
+    width: 132px;
+    height: 132px;
+    border-radius: 24px;
+  }
+  .cb-panel-art svg {
+    width: 54px;
+    height: 54px;
+  }
+  .cb-panel h3 {
+    font-size: clamp(24px, 2.4vw, 32px);
+  }
+  .cb-panel p {
+    font-size: 15px;
+    max-width: 56ch;
+  }
+  .cb-min {
+    margin: 0 !important;
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    padding: 18px 20px;
+    border-top: 0;
+    border-radius: 16px;
+    background: #ffffff06;
+    box-shadow: inset 0 0 0 1px #ffffff12;
+  }
+  .jn-faq-a p {
+    padding: 0 24px 22px 43px;
+  }
+}
+
+/* ===== How to apply: stage cards in a transparent, sideways-scrolling track ===== */
+.as-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.jn-apply-lead {
+  margin: 10px 0 26px;
+  max-width: 60ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+/* The slider arrows, reused: they sit in the heading row instead of over the track. */
+.as-nav {
+  display: none;
+  gap: 8px;
+  padding-bottom: 26px;
+}
+.as-nav .gm-arrow {
+  position: static;
+  inset: auto;
+  flex: none;
+}
+.as-track {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 2px 0 20px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.as-track::-webkit-scrollbar {
+  display: none;
+}
+.as-card {
+  position: relative;
+  flex: 0 0 min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #191140, #120c2e);
+  box-shadow:
+    inset 0 0 0 1px #ffffff12,
+    0 18px 40px -30px #000;
+  scroll-snap-align: start;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.as-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px #cbb6ff33,
+    0 24px 46px -28px #000;
+}
+/* A quiet arrow in the gap points on to the next stage. */
+.as-card::after {
+  content: "";
+  position: absolute;
+  top: 46px;
+  right: -13px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #6f5fa0;
+  border-right: 1.5px solid #6f5fa0;
+  transform: rotate(45deg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.as-card:last-child::after {
+  display: none;
+}
+.as-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.as-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  color: #cbb6ff;
+  background: radial-gradient(circle at 35% 30%, #7c59d240, #ffffff06 70%);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.as-step {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font: 600 10px/1 $font-mono;
+  letter-spacing: 0.02em;
+  color: #d9caff;
+  background: #241a52;
+  box-shadow: 0 0 0 2px #120c2e;
+}
+.as-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.as-card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #fff;
+}
+.as-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+}
+.as-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #c4b7e0;
+}
+.as-card p a {
+  color: #d9caff;
+  text-decoration: underline;
+  text-decoration-color: #7c59d280;
+  text-underline-offset: 2px;
+}
+.as-card p a:is(:hover, :focus-visible) {
+  color: #fff;
+}
+/* The card button is the site button; this only pins it to the bottom of the card. */
+.as-cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.as-card .btn {
+  min-height: 44px;
+}
+@include desktop-up {
+  /* The closing call to action ends this page too: intro on top, the two routes side by side. */
+  body:has(.hero9, nav) main.jn #join.closing-connect {
+    display: block !important;
+  }
+  body:has(.hero9, nav) main.jn #join.closing-connect > .closing-paths {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch;
+  }
+  body:has(.hero9, nav) main.jn #join .closing-intro {
+    margin: 0 0 28px !important;
+  }
+  .as-nav {
+    display: flex;
+  }
+  .jn-apply-lead {
+    margin-bottom: 30px;
+  }
+  .as-card .btn {
+    min-height: 0;
+  }
+  .as-track {
+    gap: 20px;
+  }
+  .as-card {
+    flex-basis: 336px;
+    padding: 26px 24px 24px;
+  }
+  .as-card h3 {
+    font-size: 20px;
+  }
+  .as-ico {
+    width: 58px;
+    height: 58px;
+  }
+  .as-ico svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ===== the season outline panel =====
+   The panel's entrance animations belong to the home bundle: on this page they leave the
+   copy painted at the start of the reveal, so the panel renders in its finished state and
+   the text is always readable. */
+.jn .work-panel,
+.jn .work-panel * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.jn .work-panel {
+  isolation: auto;
+}
+
+/* ===== closing call to action: the site heading and button in the closing glass ===== */
+.jn-close .section-title {
+  margin: 0 !important;
+}
+.jn-close-box {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: 34px 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
+  box-shadow:
+    inset 0 1px #ead5ff12,
+    inset 0 0 0 1px #c7a5ec30;
+}
+.jn-close-line {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.jn-close-box .btn {
+  margin-top: 6px;
+}
+@include desktop-up {
+  .jn-close-box {
+    padding: 48px;
+    border-radius: 28px;
   }
 }

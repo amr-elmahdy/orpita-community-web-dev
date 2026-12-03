@@ -6,6 +6,11 @@ import type { Messages } from '@/i18n';
 export const SITE = {
   origin: 'https://orpita-studio.web.app',
   email: 'orpitastudios@gmail.com',
+  /** Public channels the site already links to: Discord invite and Instagram profile. */
+  social: {
+    discord: 'https://discord.gg/9afUNNWVM6',
+    instagram: 'https://www.instagram.com/orpita_community/',
+  },
   /** Origin that serves /og-community.webp. Set NEXT_PUBLIC_ASSET_ORIGIN for a preview deploy. */
   assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-studio.web.app',
 } as const;

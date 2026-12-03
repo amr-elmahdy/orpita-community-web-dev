@@ -20,7 +20,6 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
         role="region"
         aria-label={fill(t.detailsLabel, { title: game.title })}
       >
-        <span className="gd-eyebrow">{game.kind}</span>
         <h3>{game.title}</h3>
         <p className="gd-lead">{game.lead}</p>
         <div className="product-metrics">
@@ -66,7 +65,6 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
           </div>
         </dl>
         <div className="jam-details">
-          <span className="gd-eyebrow">{t.madeForJam}</span>
           <h4>{game.jam}</h4>
           {game.results.length ? (
             <>

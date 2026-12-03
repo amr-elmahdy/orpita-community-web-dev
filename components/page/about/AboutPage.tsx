@@ -34,7 +34,6 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
             <a className="ar-back" href={`/${locale}/`}>
               <Arrow /> {messages.pages.home}
             </a>
-            <span className="mono">Orpita Community</span>
             <h1>About Orpita Community</h1>
             <p className="ab-lead">
               A game development community in Egypt. We learn together, make games together, and

@@ -1,5 +1,6 @@
 [
   "shared/footer-builder.ts",
+  "shared/workflow-outline.ts",
   "site/hydration-gated-nav.ts",
   "shared/nav-builder.ts",
   "site/nav-menu-inner-pages.ts",

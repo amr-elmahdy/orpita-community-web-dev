@@ -83,7 +83,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
             <a className="ar-back" href={`/${locale}/`}>
               <Arrow /> {messages.pages.home}
             </a>
-            <span className="mono">Seasons</span>
             <h1>Seasons of Orpita</h1>
             <p className="sn-lead">
               Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves
@@ -116,7 +115,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
           <div className="wrap">
             <div className="sn-next-grid">
               <div className="sn-next-card">
-                <span className="mono">Next</span>
                 <h2 id="sn-next-title">Join the next season</h2>
                 <p>
                   Committees, the season countdown and the questions people ask before joining.
@@ -126,7 +124,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
                 </a>
               </div>
               <div className="sn-next-card">
-                <span className="mono">The cycle</span>
                 <h2>How a season works</h2>
                 <p>Learn and train, take it into jams, then build original games. The full cycle.</p>
                 <a className="btn sm s" href={`/${locale}/join/#how`}>

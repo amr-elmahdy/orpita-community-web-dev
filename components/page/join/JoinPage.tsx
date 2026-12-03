@@ -5,25 +5,26 @@ import Footer from "../../shared/Footer";
 import WorkCycle from "../../home/WorkCycle";
 import WorkMascot from "../../home/WorkMascot";
 import SubNav from "../SubNav";
-import Committees from "./Committees";
+import ApplySteps from "./ApplySteps";
+import CommitteeBoard from "./CommitteeBoard";
 import Countdown from "./Countdown";
 import Faq from "./Faq";
 
+/** The old Orpita application form on Tally, still the live intake. */
+const APPLY_URL = "https://tally.so/r/Ekd5V2";
 
 const ALTERNATIVES = [
   {
-    tag: "Season game jam",
-    title: "Join Orpita\u2019s entry in a season game jam",
-    text: "Orpita enters game jams as a team. When a jam comes, our people plan their entries together, and you can join a team that is entering.",
+    title: "Join Orpita's entry in a season game jam",
+    text: "When a jam comes, our people enter as a team and you can join one.",
   },
   {
-    tag: "Orpita game jam",
     title: "Take part in the Orpita Game Jam",
-    text: "An online game jam organised by Orpita. Anyone can enter and take part.",
+    text: "Our own online jam. Anyone can enter.",
   },
 ];
 
-/** Join page: season countdown, how the season works, committees and the FAQ. */
+/** Join page: how to apply, the season cycle, the committees and the FAQ. */
 export default function JoinPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.how;
   return (
@@ -35,40 +36,40 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <i />
       </div>
       <SubNav locale={locale} messages={messages} path="join/" />
-      <main id="main-content" className="cp gm jn" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <span className="mono">Season 3</span>
-            <h1>Join Orpita Team</h1>
+      <main id="main-content" className="cp jn" lang="en" dir="ltr">
+        <header className="jn-hero">
+          <span className="jn-hero-glow" aria-hidden="true" />
+          <div className="jn-hero-body wrap">
+            <h1>Join the Orpita team</h1>
             <p className="jn-lead">
-              Thinking about joining the Orpita team? Don’t worry, everything you need to know is
-              right here.
+              A community of game makers who build and ship together. Applications for Season
+              3 are open now.
             </p>
+            <div className="jn-hero-actions">
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                Join the team <Arrow />
+              </a>
+              <a className="btn s" href="#roles">
+                See the committees
+              </a>
+            </div>
           </div>
         </header>
 
         <section className="jn-sec jn-count" id="season" aria-labelledby="jn-count-title">
           <div className="wrap">
             <div className="jn-count-card">
-              <h2 className="jn-count-title" id="jn-count-title">
+              <h2 className="section-title jn-count-title" id="jn-count-title">
                 Season 3 starts in
               </h2>
               <Countdown />
-              <p className="jn-count-date">Season start: 15 January 2027 · Cairo time</p>
-              <p className="jn-note">
-                There is nothing to fill in. When joining opens for the season, this page says so.
-              </p>
+              <p className="jn-count-date">15 January 2027 · Cairo time</p>
             </div>
             <div className="jn-alt">
-              <p className="jn-alt-head">Not joining this season? You can still take part:</p>
+              <p className="jn-alt-head">Want to join a jam instead?</p>
               <ul className="jn-alt-grid">
                 {ALTERNATIVES.map((a) => (
-                  <li className="jn-alt-card" key={a.tag}>
-                    <span className="mono">{a.tag}</span>
+                  <li className="jn-alt-card" key={a.title}>
                     <h3>{a.title}</h3>
                     <p>{a.text}</p>
                     <span className="jn-soon">Portal opens soon</span>
@@ -79,7 +80,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           </div>
         </section>
 
-        <section className="season-cycle" id="how">
+        <section className="season-cycle" id="how-season">
           <div className="wrap">
             <div className="work-heading how-heading">
               <WorkMascot />
@@ -92,32 +93,48 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
 
         <section className="jn-sec jn-roles" id="roles" aria-labelledby="jn-roles-title">
           <div className="wrap">
-            <div className="jn-head">
-              <span className="mono">The team</span>
-              <h2 className="section-title" id="jn-roles-title">
-                Find your committee
-              </h2>
-              <p>
-                Eight committees run the seasons. Pick the one that fits what you like doing, not
-                what you have a certificate for.
-              </p>
-            </div>
-            <Committees />
+            <h2 className="section-title" id="jn-roles-title">
+              Find your committee
+            </h2>
+            <p className="jn-sec-lead">
+              Eight committees, each with its own work. Pick the one that fits what you
+              already do.
+            </p>
+            <CommitteeBoard />
           </div>
         </section>
 
+        <ApplySteps />
+
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
-            <div className="jn-head">
-              <span className="mono">Questions</span>
-              <h2 className="section-title" id="jn-faq-title">
-                FAQ
-              </h2>
-              <p>The things people ask us about joining.</p>
-            </div>
+            <h2 className="section-title" id="jn-faq-title">
+              FAQ
+            </h2>
+            <p className="jn-sec-lead">
+              The questions people ask us most before they apply.
+            </p>
             <Faq />
           </div>
         </section>
+
+        <section className="jn-sec jn-close" aria-labelledby="jn-close-title">
+          <div className="wrap">
+            <div className="jn-close-box">
+              <h2 className="section-title" id="jn-close-title">
+                Ready to apply?
+              </h2>
+              <p className="jn-close-line">
+                The form takes under five minutes, and you can send it any time before
+                Season 3 starts.
+              </p>
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                Open the form <Arrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer messages={messages} />
     </>

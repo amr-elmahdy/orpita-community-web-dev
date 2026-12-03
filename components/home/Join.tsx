@@ -4,27 +4,40 @@ import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";
 import Arrow from "../shared/Arrow";
 
-export default function Join({ locale, messages }: { locale: Locale; messages: Messages }) {
+export default function Join({
+  locale,
+  messages,
+  memberHref,
+  memberCta,
+  memberOnly,
+}: {
+  locale: Locale;
+  messages: Messages;
+  /** Where the member button goes. Defaults to the join page; the join page itself sends it to the form. */
+  memberHref?: string;
+  /** Label for the member button. */
+  memberCta?: string;
+  /** Leave out the business route, for pages whose only job is applications. */
+  memberOnly?: boolean;
+}) {
   const t = messages.join;
   return (
     <section className="cta closing-connect" id="join">
       <div className="closing-intro">
-        <span className="mono">{t.eyebrow}</span>
         <h2 className="section-title">{t.title}</h2>
         <p>{t.text}</p>
       </div>
       <div className="closing-paths">
         <article className="closing-path">
-          <span className="mono">{t.memberEyebrow}</span>
           <h3>{t.memberTitle}</h3>
           <p>{t.memberText}</p>
-          <a className="btn" href={`/${locale}/join/`}>
-            {t.memberCta}
+          <a className="btn" href={memberHref ?? `/${locale}/join/`}>
+            {memberCta ?? t.memberCta}
             <Arrow />
           </a>
         </article>
+        {!memberOnly && (
         <article className="closing-path">
-          <span className="mono">{t.businessEyebrow}</span>
           <h3>{t.businessTitle}</h3>
           <p>{t.businessText}</p>
           <a className="btn closing-business" href={`mailto:${SITE.email}`}>
@@ -32,6 +45,7 @@ export default function Join({ locale, messages }: { locale: Locale; messages: M
             <Arrow />
           </a>
         </article>
+        )}
       </div>
     </section>
   );
