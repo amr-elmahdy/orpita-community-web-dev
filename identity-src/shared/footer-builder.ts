@@ -103,26 +103,41 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
     '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';
 
   /* Discord's own server widget, embedded as the frame Discord publishes for it. The frame
-     is only loaded once the footer comes near the viewport, and the plain join button takes
-     its place if the frame cannot load. */
+     is only requested once the footer comes near the viewport, and only when Discord's widget
+     data answers; otherwise the plain join button takes its place. */
   const dcFrame = element.querySelector<HTMLIFrameElement>("[data-of-dc-frame]");
   const dcFallback = element.querySelector<HTMLAnchorElement>("[data-of-dc-fallback]");
   if (dcFrame && dcFallback) {
-    let started = false;
-    let failed = false;
+    let settled = false;
     const showFallback = (): void => {
-      failed = true;
+      if (settled) return;
+      settled = true;
+      dcFrame.removeAttribute("src");
       dcFrame.hidden = true;
       dcFallback.hidden = false;
     };
-    const load = (): void => {
-      if (started || failed) return;
-      started = true;
+    const showFrame = (): void => {
+      if (settled) return;
+      settled = true;
       dcFrame.src = "https://discord.com/widget?id=" + DISCORD_SERVER_ID + "&theme=dark";
       dcFrame.hidden = false;
       dcFallback.hidden = true;
-      const timer = window.setTimeout(showFallback, 12000);
-      dcFrame.addEventListener("load", () => window.clearTimeout(timer), { once: true });
+    };
+    const start = (): void => {
+      const control = new AbortController();
+      const timer = window.setTimeout(() => control.abort(), 6000);
+      fetch("https://discord.com/api/guilds/" + DISCORD_SERVER_ID + "/widget.json", {
+        signal: control.signal,
+      })
+        .then((res) => {
+          window.clearTimeout(timer);
+          if (res.ok) showFrame();
+          else showFallback();
+        })
+        .catch(() => {
+          window.clearTimeout(timer);
+          showFallback();
+        });
     };
     dcFrame.addEventListener("error", showFallback);
     if ("IntersectionObserver" in window) {
@@ -130,14 +145,14 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
         (entries) => {
           if (entries.some((entry) => entry.isIntersecting)) {
             io.disconnect();
-            load();
+            start();
           }
         },
         { rootMargin: "400px" },
       );
       io.observe(dcFrame);
     } else {
-      load();
+      start();
     }
   }
 
