@@ -3,6 +3,6 @@
   "uc/build-footer.ts",
   "shared/nav-builder.ts",
   "shared/nav-menu.ts",
-  "uc/old-domain-links.ts",
+  "shared/old-domain-links.ts",
   "uc/build-nav.ts"
 ]

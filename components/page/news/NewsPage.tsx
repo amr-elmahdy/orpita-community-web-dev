@@ -2,14 +2,14 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import GamesMotion from "../games/GamesMotion";
+import RevealMotion from "../../shared/RevealMotion";
 import SubNav from "../SubNav";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
 import { FEATURED_NEWS, newsRows, shortDate } from "./data";
 
 /** News index: header with numbers, featured articles, then (next batch) all news with filters. English text on both language routes for now. */
-export default function NewsPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function NewsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = newsRows(locale);
   const featured = FEATURED_NEWS.map((s) => all.find((a) => a.slug === s)!).filter(Boolean);
   const events = all.filter((a) => a.kind === "event").length;
@@ -22,13 +22,13 @@ export default function NewsPage({ locale, m }: { locale: Locale; m: Messages })
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="news/" />
+      <SubNav locale={locale} messages={messages} path="news/" />
       <main id="main-content" className="cp gm nw">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <h1>News</h1>
             <p className="gm-intro">Events, game news and devlogs from Orpita.</p>
@@ -69,9 +69,9 @@ export default function NewsPage({ locale, m }: { locale: Locale; m: Messages })
             <NewsGrid items={all} />
           </div>
         </section>
-        <GamesMotion />
+        <RevealMotion variant="games" />
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

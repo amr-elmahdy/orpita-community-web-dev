@@ -6,8 +6,9 @@ import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { prefersReducedMotion } from "@/lib/motion";
+import { AUTO_ADVANCE_MS } from "@/lib/motion";
 
-const DWELL = 6500;
+
 
 export interface GalleryVideo {
   id: string;
@@ -23,7 +24,7 @@ type Item = { kind: "video"; video: GalleryVideo } | { kind: "image"; image: Img
  * No text over the images. The video loads from youtube-nocookie.com only after the visitor presses play,
  * and auto-advance stops while it plays.
  */
-export default function GameGallery({ video, images, m, credit }: { video?: GalleryVideo; images: Img[]; m: Messages; credit?: string }) {
+export default function GameGallery({ video, images, messages, credit }: { video?: GalleryVideo; images: Img[]; messages: Messages; credit?: string }) {
   const items: Item[] = [...(video ? [{ kind: "video" as const, video }] : []), ...images.map((image) => ({ kind: "image" as const, image }))];
   const n = items.length;
   const [cur, setCur] = useState(0);
@@ -32,12 +33,12 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const clock = useRef({ cur: 0, remaining: DWELL, last: 0, visible: false, hovered: false, focused: false, paused: false, playing: false });
+  const clock = useRef({ cur: 0, remaining: AUTO_ADVANCE_MS, last: 0, visible: false, hovered: false, focused: false, paused: false, playing: false });
 
   const show = useCallback((i: number) => {
     const c = clock.current;
     c.cur = i;
-    c.remaining = DWELL;
+    c.remaining = AUTO_ADVANCE_MS;
     c.last = 0;
     c.playing = false;
     setPlaying(false);
@@ -70,7 +71,7 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
         if (c.remaining === 0) show((c.cur + 1) % n);
       }
       c.last = running ? t : 0;
-      const elapsed = 1 - c.remaining / DWELL;
+      const elapsed = 1 - c.remaining / AUTO_ADVANCE_MS;
       thumbRefs.current.forEach((el, k) => el?.style.setProperty("--game-progress", String(k === c.cur ? elapsed : 0)));
       raf = requestAnimationFrame(tick);
     };
@@ -124,11 +125,11 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
   const thumbSrc = (it: Item) => (it.kind === "video" ? it.video.thumb : it.image.src);
 
   return (
-    <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription="carousel" aria-label={m.pages.galleryLabel} onKeyDown={onKey}>
+    <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription="carousel" aria-label={messages.pages.galleryLabel} onKeyDown={onKey}>
       <div className="amb" style={{ backgroundImage: `url(${thumbSrc(items[cur])})` }} />
       <div className="gstage" ref={stageRef}>
         {items.map((it, i) => (
-          <div className={i === cur ? "slide on" : "slide"} inert={i !== cur} key={i} aria-label={fill(m.pages.showSlide, { n: i + 1, total: n })}>
+          <div className={i === cur ? "slide on" : "slide"} inert={i !== cur} key={i} aria-label={fill(messages.pages.showSlide, { n: i + 1, total: n })}>
             {it.kind === "image" ? (
               <img src={it.image.src} width={it.image.width} height={it.image.height} alt={it.image.alt} loading={i === 0 ? "eager" : "lazy"} />
             ) : playing && i === cur ? (
@@ -142,7 +143,7 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
             ) : (
               <>
                 <img src={it.video.thumb} alt="" />
-                <button className="gp-play" type="button" onClick={play} aria-label={fill(m.pages.playVideo, { title: it.video.title })}>
+                <button className="gp-play" type="button" onClick={play} aria-label={fill(messages.pages.playVideo, { title: it.video.title })}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5Z" />
                   </svg>
@@ -153,17 +154,17 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
         ))}
         {n > 1 && (
           <>
-            <button className="gp-step gp-prev" type="button" onClick={() => step(-1)} aria-label={m.pages.prevSlide}>
+            <button className="gp-step gp-prev" type="button" onClick={() => step(-1)} aria-label={messages.pages.prevSlide}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m15 5-7 7 7 7" />
               </svg>
             </button>
-            <button className="gp-step gp-next" type="button" onClick={() => step(1)} aria-label={m.pages.nextSlide}>
+            <button className="gp-step gp-next" type="button" onClick={() => step(1)} aria-label={messages.pages.nextSlide}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 5 7 7-7 7" />
               </svg>
             </button>
-            {!playing && <PauseChip paused={paused} onToggle={() => setPaused(!paused)} pauseLabel={m.games.pause} resumeLabel={m.games.resume} />}
+            {!playing && <PauseChip paused={paused} onToggle={() => setPaused(!paused)} pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />}
           </>
         )}
       </div>
@@ -175,7 +176,7 @@ export default function GameGallery({ video, images, m, credit }: { video?: Gall
                 className={i === cur ? "gt on" : "gt"}
                 type="button"
                 key={i}
-                aria-label={fill(m.pages.showSlide, { n: i + 1, total: n })}
+                aria-label={fill(messages.pages.showSlide, { n: i + 1, total: n })}
                 aria-pressed={i === cur}
                 ref={(el) => {
                   thumbRefs.current[i] = el;

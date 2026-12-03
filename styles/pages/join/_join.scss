@@ -62,7 +62,7 @@
 
 .jn-count-title {
   font-size:clamp(20px,5.4vw,26px);
-  color:#cfc4f2
+  color:var(--v5)
 }
 
 .jn-clock {
@@ -96,10 +96,6 @@
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--mute)
-}
-
-.jn-days b {
-  color:var(--v4)
 }
 
 .jn-count-date {
@@ -144,7 +140,7 @@
   gap:9px;
   padding:18px;
   border-radius:18px;
-  background:#0d0826;
+  background:var(--bg);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
 }
 
@@ -240,7 +236,7 @@
   gap:13px;
   padding:22px 18px;
   border-radius:20px;
-  background:#0d0826;
+  background:var(--bg);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
 }
 
@@ -274,108 +270,6 @@
 }
 
 .jn-min dd {
-  margin:0;
-  font-size:14px;
-  line-height:1.6;
-  color:var(--mute)
-}
-
-.jn-steps-track {
-  display:flex;
-  gap:12px;
-  overflow-x:auto;
-  margin:0;
-  padding:2px 20px 18px;
-  list-style:none;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:none
-}
-
-.jn-steps-track::-webkit-scrollbar {
-  display:none
-}
-
-.jn-step {
-  flex:0 0 84%;
-  max-width:350px;
-  display:flex;
-  flex-direction:column;
-  scroll-snap-align:start;
-  border-radius:20px;
-  overflow:hidden;
-  background:linear-gradient(170deg,#170f3c,#0a0620 78%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0784313725)
-}
-
-.jn-step-top {
-  display:grid;
-  grid-gap:8px;
-  gap:8px;
-  padding:20px 18px 16px;
-  border-bottom:1px solid rgba(255,255,255,.062745098)
-}
-
-.jn-step-top .num {
-  font:500 10px/1 JetBrains Mono,monospace;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--v3)
-}
-
-.jn-step-top h3 {
-  font-size:20px
-}
-
-.jn-step-body {
-  display:grid;
-  grid-gap:10px;
-  gap:10px;
-  padding:16px 18px 20px
-}
-
-.jn-step-body p {
-  margin:0;
-  font-size:14.5px;
-  line-height:1.65;
-  color:var(--mute)
-}
-
-.jn-step-body .jn-why {
-  font-size:13px;
-  color:#b9aede
-}
-
-.jn-why b {
-  font-weight:600;
-  color:var(--v4)
-}
-
-.jn-apply {
-  display:grid;
-  justify-items:flex-start;
-  grid-gap:10px;
-  gap:10px;
-  margin-top:8px
-}
-
-.jn-apply small {
-  font-size:12.5px;
-  line-height:1.5;
-  color:var(--mute)
-}
-
-.jn-apply-card {
-  display:grid;
-  grid-gap:8px;
-  gap:8px;
-  margin:16px 0 4px;
-  padding:18px;
-  border-radius:18px;
-  background:rgba(255,255,255,.0196078431);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0705882353)
-}
-
-.jn-apply-card p {
   margin:0;
   font-size:14px;
   line-height:1.6;
@@ -504,16 +398,6 @@
   }
   .jn-panel {
     padding:30px 32px
-  }
-  .jn-steps-track {
-    max-width:1240px;
-    margin:0 auto;
-    padding:4px 20px 22px;
-    gap:16px
-  }
-  .jn-step {
-    flex:1 1;
-    max-width:320px
   }
   .jn-faq-a {
     padding:0 24px 22px 43px

@@ -33,7 +33,7 @@ export interface Game extends GameFacts {
 const facts: GameFacts[] = [
   {
     slug: "final-notice",
-    image: "/images/games/final-notice.webp",
+    image: "/images/games/final-notice/final-notice-cover.webp",
     story: null,
     platforms: ["Browser"],
     results: [
@@ -75,7 +75,7 @@ const facts: GameFacts[] = [
   },
   {
     slug: "rewind",
-    image: "/images/games/rewind.webp",
+    image: "/images/games/rewind/rewind-cover.webp",
     story: "news/orpita-mini-game-jam-2026/",
     platforms: ["Browser"],
     results: [],
@@ -85,7 +85,7 @@ const facts: GameFacts[] = [
   },
   {
     slug: "one-more-day",
-    image: "/images/games/one-more-day.webp",
+    image: "/images/games/one-more-day/one-more-day-cover.webp",
     story: "news/gmtk-game-jam-2025/",
     platforms: ["Windows", "Android"],
     results: [["Narrative", 1694, 9513], ["Artwork", 2704, 9513], ["Audio", 3488, 9513]],
@@ -107,17 +107,17 @@ const titles: Record<string, string> = {
 };
 
 /** Games in the page language. Game and jam names stay in English in both languages. */
-export function getGames(locale: Locale, m: Messages): Game[] {
+export function getGames(locale: Locale, messages: Messages): Game[] {
   return facts.map((g) => {
-    const text = m.games.items[g.slug];
+    const text = messages.games.items[g.slug];
     return {
       ...g,
       ...text,
       title: titles[g.slug],
       url: pageUrl(locale, `games/${g.slug}/`),
       story: g.story ? pageUrl(locale, g.story) : null,
-      platformLabels: m.games.platforms,
-      categoryLabels: m.games.categories,
+      platformLabels: messages.games.platforms,
+      categoryLabels: messages.games.categories,
     };
   });
 }

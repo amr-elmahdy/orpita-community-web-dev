@@ -7,7 +7,7 @@ import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 
 /** Banner with the game's icon, title, genre badges and platforms in front, then Play and Story buttons. */
-export default function GameHero({ game, platforms, locale, m }: { game: GameEntry; platforms: Platform[]; locale: Locale; m: Messages }) {
+export default function GameHero({ game, platforms, locale, messages }: { game: GameEntry; platforms: Platform[]; locale: Locale; messages: Messages }) {
   const t = game.text[locale];
   return (
     <>
@@ -25,7 +25,7 @@ export default function GameHero({ game, platforms, locale, m }: { game: GameEnt
               </ul>
               <span className="gp-platforms">
                 {platforms.map((p) => (
-                  <PlatformIcon key={p} platform={p} label={m.games.platforms[p]} />
+                  <PlatformIcon key={p} platform={p} label={messages.games.platforms[p]} />
                 ))}
               </span>
             </div>
@@ -35,12 +35,12 @@ export default function GameHero({ game, platforms, locale, m }: { game: GameEnt
       <div className="wrap gp-actions">
         <a className="btn" href={game.playUrl} target="_blank" rel="noopener noreferrer">
           <ItchIcon />
-          {m.pages.playNow}
+          {messages.pages.playNow}
           <ExternalIcon />
         </a>
         {game.articleSlug && (
           <a className="btn s" href={pageUrl(locale, `news/${game.articleSlug}/`)}>
-            {m.pages.storyBehind}
+            {messages.pages.storyBehind}
             <Arrow />
           </a>
         )}

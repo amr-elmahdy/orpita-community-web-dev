@@ -68,7 +68,7 @@ body:has(.hero9, nav) #hero9-word {
     100deg,
     #4b34d8 0%,
     #7b4dff 22%,
-    #b9a4ff 45%,
+    var(--v4) 45%,
     #6f8bff 68%,
     #9b6bff 85%,
     #4b34d8 100%

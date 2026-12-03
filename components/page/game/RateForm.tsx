@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import CommentForm from "./CommentForm";
 import { GENERAL_CATEGORIES, hasRatedGeneral, submitGeneralRating, type GeneralCategory, type NewRating } from "@/lib/ratings/general";
+import { STAR_PATH } from "./star-path";
 
 type State = "idle" | "sending" | "done" | "already" | "error";
 
@@ -69,7 +70,7 @@ export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () 
                   onClick={() => setVals((v) => ({ ...v, [c.key]: n }))}
                 >
                   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                    <path d="M12.00,3.60 L14.70,9.18 L20.84,10.03 L16.37,14.32 L17.47,20.42 L12.00,17.50 L6.53,20.42 L7.63,14.32 L3.16,10.03 L9.30,9.18 Z" />
+                    <path d={STAR_PATH} />
                   </svg>
                 </button>
               ))}

@@ -20,13 +20,13 @@
   font: 500 10px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e6dcff;
+  color: var(--v5);
 }
 .ar-chips svg {
   width: 14px;
   height: 14px;
   flex: none;
-  color: #b9a4ff;
+  color: var(--v4);
 }
 .ar-chips {
   animation-delay: 0.34s;
@@ -59,15 +59,15 @@
   width: 44px;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--v3), #b9a4ff);
-  box-shadow: 0 0 18px #7c5cff88;
+  background: linear-gradient(90deg, var(--v3), var(--v4));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 53%, transparent);
 }
 .ar-sec-kicker {
   margin: 0 0 4px;
   font: 500 11px/1.4 "JetBrains Mono", monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #b9a4ff;
+  color: var(--v4);
 }
 .ar-sec-kicker + h2 {
   margin-top: 0;
@@ -76,7 +76,7 @@
   margin: 0 0 20px;
   font-size: 17px;
   line-height: 1.7;
-  color: #f3f0ff;
+  color: var(--ink);
 }
 .ar-text ul {
   margin: 0 0 20px;
@@ -85,7 +85,7 @@
   gap: 10px;
   font-size: 17px;
   line-height: 1.7;
-  color: #f3f0ff;
+  color: var(--ink);
 }
 .ar-text li::marker {
   color: var(--v3);
@@ -180,10 +180,10 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  color: #c9b8ff;
-  border: 1px solid #a78bfa44;
-  background: linear-gradient(145deg, #4a2fe055, #7c5cff22);
-  box-shadow: 0 0 18px #7c5cff33;
+  color: var(--v4-hi);
+  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 .ar-sec-chip svg {
   width: 18px;
@@ -196,7 +196,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #8b6bffcc 50%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 80%, transparent) 50%, transparent);
 }
 .ar-sx-div:after {
   content: "";
@@ -207,8 +207,8 @@
   height: 7px;
   margin-left: -3.5px;
   border-radius: 50%;
-  background: #b9a4ff;
-  box-shadow: 0 0 12px 3px #7c5cffaa;
+  background: var(--v4);
+  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--accent) 67%, transparent);
 }
 @include tokens.tablet-up {
   .ar-sec-head {
@@ -244,8 +244,8 @@
   bottom: 6px;
   width: 4px;
   border-radius: 4px;
-  background: linear-gradient(180deg, #c4b5fd, #7c5cff 55%, #4a2fe0);
-  box-shadow: 0 0 22px #7c5cffaa;
+  background: linear-gradient(180deg, var(--v4), var(--accent) 55%, var(--accent-deep));
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 67%, transparent);
 }
 .ar-pull:after {
   content: "\201C";
@@ -253,7 +253,7 @@
   left: 22px;
   top: -34px;
   font: 800 120px/1 Sora, sans-serif;
-  color: #7c5cff33;
+  color: color-mix(in srgb, var(--accent) 20%, transparent);
   pointer-events: none;
 }
 .ar-pull p {
@@ -262,7 +262,7 @@
   font: 700 clamp(24px, 6.6vw, 28px) / 1.28 Sora, sans-serif;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  background: linear-gradient(100deg, #f3efff, #b9a4ff);
+  background: linear-gradient(100deg, var(--ink), var(--v4));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

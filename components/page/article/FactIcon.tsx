@@ -1,5 +1,5 @@
 /** Small icon for a facts tile, picked from the tile's label. Paths are from the Lucide icon set (ISC licence). */
-const P = {
+const PATHS = {
   calendar: (
     <>
       <path d="M8 2v4" />
@@ -96,7 +96,7 @@ const P = {
   ),
 };
 
-type Name = keyof typeof P;
+type Name = keyof typeof PATHS;
 
 /** First matching keyword wins. */
 const RULES: [RegExp, Name][] = [
@@ -122,7 +122,7 @@ export default function FactIcon({ label }: { label: string }) {
   const name: Name = RULES.find(([re]) => re.test(l))?.[1] ?? "star";
   return (
     <svg aria-hidden="true" className="ar-fact-icon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
-      {P[name]}
+      {PATHS[name]}
     </svg>
   );
 }

@@ -1,5 +1,6 @@
 import type { Game } from "@/data/games";
 import { fill, type Messages } from "@/i18n";
+import { formatNumber } from "@/lib/format";
 
 const platformIcon = {
   Browser: "globe",
@@ -7,7 +8,7 @@ const platformIcon = {
   Android: "smartphone",
   iOS: "smartphone",
 } as const;
-const fmt = (n: number) => n.toLocaleString("en-US");
+
 
 /** Selected-game dossier. Rendered on the server for the first game, swapped on the client. */
 export default function GameDetails({ game, t }: { game: Game; t: Messages["games"] }) {
@@ -25,7 +26,7 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
         <div className="product-metrics">
           <div>
             <span>{t.playCount}</span>
-            <strong dir="ltr">{fmt(game.playCount)}</strong>
+            <strong dir="ltr">{formatNumber(game.playCount)}</strong>
           </div>
           {game.rating && (
             <div>
@@ -39,7 +40,7 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
                   <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" />
                 </svg>
                 {game.rating.value.toFixed(2)}{" "}
-                <small>({fmt(game.rating.count)})</small>
+                <small>({formatNumber(game.rating.count)})</small>
               </strong>
             </div>
           )}

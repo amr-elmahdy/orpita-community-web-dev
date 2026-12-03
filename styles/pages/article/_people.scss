@@ -30,8 +30,8 @@
   font-style: normal;
   letter-spacing: 0.02em;
   color: #fff;
-  background: linear-gradient(135deg, #4a2fe0, #9b7bff);
-  box-shadow: 0 8px 22px -8px #7c5cffcc, inset 0 0 0 1px #ffffff2e;
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 0 0 1px #ffffff2e;
 }
 .ar-people b {
   font-size: 17px;
@@ -55,8 +55,8 @@
   inset-block: 0;
   inset-inline-start: 0;
   width: 5px;
-  background: linear-gradient(180deg, #b9a4ff, var(--v2));
-  box-shadow: 0 0 18px #7c5cffaa;
+  background: linear-gradient(180deg, var(--v4), var(--v2));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 67%, transparent);
 }
 .ar-callout h2 {
   margin: 0 0 12px;
@@ -70,7 +70,7 @@
   margin: 0 0 16px;
   font-size: 17px;
   line-height: 1.7;
-  color: #f3f0ff;
+  color: var(--ink);
 }
 @include tokens.tablet-up {
   .ar-people {
@@ -105,6 +105,6 @@
   .ar-people li:hover,
     .ar-callout:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 30px #6d4cf040, 0 0 0 1px #a78bfa55;
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
     }
 }

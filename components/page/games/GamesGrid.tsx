@@ -7,7 +7,7 @@ import Pager from "../../shared/Pager";
 import { useFlip } from "../../shared/useFlip";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
-import { num } from "./data";
+import { formatNumber } from "@/lib/format";
 
 type SortKey = "new" | "rating" | "plays" | "az";
 type Kind = "all" | "jam" | "original";
@@ -73,7 +73,7 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
                 </div>
                 <p className="gm-card-stats">
                   <span>
-                    <b>{num(g.plays)}</b> {labels.plays}
+                    <b>{formatNumber(g.plays)}</b> {labels.plays}
                   </span>
                   {g.rating && (
                     <span>

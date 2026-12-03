@@ -9,7 +9,7 @@ import GameGallery from "../game/GameGallery";
  * Renders an article from its blocks array. "text" is the article's own flowing text (heading and paragraphs, no card).
  * Other block types fall back to the shared renderer until they get their own article design.
  */
-export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messages }) {
+export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; messages: Messages }) {
   let n = 0; // section counter for the numbered kickers
   return (
     <>
@@ -116,12 +116,12 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
         if (b.type === "photos") {
           return (
             <div className="ar-photos" key={i}>
-              <GameGallery video={b.video} images={b.images} m={m} credit={b.credit} />
+              <GameGallery video={b.video} images={b.images} messages={messages} credit={b.credit} />
             </div>
           );
         }
         if (b.type === "cta") {
-          return <CtaBanner key={i} heading={b.heading} text={b.text} label={b.label} href={b.href} external={b.external} source={b.source} sourceWord={m.pages.source} />;
+          return <CtaBanner key={i} heading={b.heading} text={b.text} label={b.label} href={b.href} external={b.external} source={b.source} sourceWord={messages.pages.source} />;
         }
         return <Blocks blocks={[b]} key={i} />;
       })}
@@ -130,7 +130,7 @@ export default function ArticleBlocks({ blocks, m }: { blocks: Block[]; m: Messa
 }
 
 /** All text a reader sees in a block, so the reading time and the word count use the same words. */
-export function blockText(b: Block): string[] {
+function blockText(b: Block): string[] {
   switch (b.type) {
     case "text":
       return [b.kicker ?? "", b.heading, b.quote ?? "", ...b.paragraphs, ...(b.list ?? [])];
@@ -167,7 +167,7 @@ export function blockText(b: Block): string[] {
   }
 }
 
-export function wordCount(blocks: Block[]): number {
+function wordCount(blocks: Block[]): number {
   return blocks.reduce((n, b) => n + blockText(b).join(" ").split(/\s+/).filter(Boolean).length, 0);
 }
 

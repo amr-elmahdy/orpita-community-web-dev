@@ -15,7 +15,7 @@ const IMAGES = [
     alt: "Participants trying a game on a laptop at the FCAI GD Club Jam 3 game fair",
   },
   {
-    src: "/images/news/fcai-gd-club-jam-3/event-group.webp",
+    src: "/images/story/a-community-partnership.webp",
     alt: "Participants and organizers at the FCAI GD Club Jam 3 closing event",
   },
   {

@@ -13,12 +13,12 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const m = getMessages(locale);
+  const messages = getMessages(locale);
   const image = `${SITE.assetOrigin}/og-community.webp`;
   const url = canonicalFor(locale);
   return {
-    title: m.meta.title,
-    description: m.meta.description,
+    title: messages.meta.title,
+    description: messages.meta.description,
     // Previews stay out of search results; only a production build with NEXT_PUBLIC_INDEXABLE=1 is indexable.
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: {
       type: 'website',
-      locale: m.meta.ogLocale,
+      locale: messages.meta.ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => getMessages(l).meta.ogLocale),
-      siteName: m.meta.siteName,
-      title: m.meta.title,
-      description: m.meta.socialDescription,
+      siteName: messages.meta.siteName,
+      title: messages.meta.title,
+      description: messages.meta.socialDescription,
       url,
-      images: [{ url: image, width: 1200, height: 630, alt: m.meta.siteName }],
+      images: [{ url: image, width: 1200, height: 630, alt: messages.meta.siteName }],
     },
-    twitter: { card: 'summary_large_image', title: m.meta.title, description: m.meta.twitterDescription, images: [image] },
+    twitter: { card: 'summary_large_image', title: messages.meta.title, description: messages.meta.twitterDescription, images: [image] },
   };
 }
 

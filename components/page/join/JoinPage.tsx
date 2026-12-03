@@ -9,28 +9,6 @@ import Committees from "./Committees";
 import Countdown from "./Countdown";
 import Faq from "./Faq";
 
-const STEPS = [
-  {
-    title: "Apply",
-    body: "A short application: who you are, the committee you want, and what you have made or tried so far. A few minutes, on a phone.",
-    why: "It is how we know which committee should look at you, and what to ask you about.",
-  },
-  {
-    title: "We read it",
-    body: "A lead from your committee reads every application. You hear back from us either way.",
-    why: "Nobody gets filtered out by a form alone.",
-  },
-  {
-    title: "A short conversation",
-    body: "Around 15-20 minutes with the committee lead: what you want to do, what you have tried, and what the season asks of you.",
-    why: "It is a two-way check, not an exam.",
-  },
-  {
-    title: "Start the season",
-    body: "You join your committee, get the season plan, and start with the first training sessions.",
-    why: "You begin with your track from day one instead of finding your way alone.",
-  },
-];
 
 const ALTERNATIVES = [
   {
@@ -45,9 +23,9 @@ const ALTERNATIVES = [
   },
 ];
 
-/** Join page: season countdown, how the season works, committees, the four steps and the FAQ. */
-export default function JoinPage({ locale, m }: { locale: Locale; m: Messages }) {
-  const t = m.how;
+/** Join page: season countdown, how the season works, committees and the FAQ. */
+export default function JoinPage({ locale, messages }: { locale: Locale; messages: Messages }) {
+  const t = messages.how;
   return (
     <>
       <div className="quiet-bg">
@@ -56,15 +34,15 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="join/" />
+      <SubNav locale={locale} messages={messages} path="join/" />
       <main id="main-content" className="cp gm jn" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
-            <span className="mono">Season 3 · Applications open</span>
+            <span className="mono">Season 3</span>
             <h1>Join Orpita Team</h1>
             <p className="jn-lead">
               Thinking about joining the Orpita team? Don’t worry, everything you need to know is
@@ -82,8 +60,7 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
               <Countdown />
               <p className="jn-count-date">Season start: 15 January 2027 · Cairo time</p>
               <p className="jn-note">
-                Even if you miss the season start, you can apply at any time. That keeps your place
-                in line to be one of the first people we bring in for the next season.
+                There is nothing to fill in. When joining opens for the season, this page says so.
               </p>
             </div>
             <div className="jn-alt">
@@ -129,34 +106,6 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
           </div>
         </section>
 
-        <section className="jn-sec jn-steps" id="steps" aria-labelledby="jn-steps-title">
-          <div className="wrap">
-            <div className="jn-head">
-              <span className="mono">How to join</span>
-              <h2 className="section-title" id="jn-steps-title">
-                From application to your first session
-              </h2>
-              <p>Four steps. The whole thing is built to be short and human.</p>
-            </div>
-          </div>
-          <ol className="jn-steps-track">
-            {STEPS.map((s, i) => (
-              <li className="jn-step" key={s.title}>
-                <div className="jn-step-top">
-                  <span className="num">Step {String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.title}</h3>
-                </div>
-                <div className="jn-step-body">
-                  <p>{s.body}</p>
-                  <p className="jn-why">
-                    <b>Why it matters:</b> {s.why}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
             <div className="jn-head">
@@ -164,13 +113,13 @@ export default function JoinPage({ locale, m }: { locale: Locale; m: Messages })
               <h2 className="section-title" id="jn-faq-title">
                 FAQ
               </h2>
-              <p>The things people ask us before they apply.</p>
+              <p>The things people ask us about joining.</p>
             </div>
             <Faq />
           </div>
         </section>
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }

@@ -5,11 +5,12 @@ import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";
 import { jamBadgeOf } from "@/lib/jams";
 import Star from "./Star";
+import { formatNumber } from "@/lib/format";
 
-const fmt = (n: number) => n.toLocaleString("en-US");
+
 
 /** Size, players and rating in one row with dividers. Each cell is left out when the game has no data for it. */
-export default function QuickStats({ game, facts, m }: { game: GameEntry; facts: GameFacts; m: Messages }) {
+export default function QuickStats({ game, facts, messages }: { game: GameEntry; facts: GameFacts; messages: Messages }) {
   const size = sizeLabel(game.sizeMb);
   const rating = facts.rating;
   const jam = jamBadgeOf(game.slug);
@@ -17,18 +18,18 @@ export default function QuickStats({ game, facts, m }: { game: GameEntry; facts:
     <ul className="gp-stats wrap">
       {size && (
         <li>
-          <span>{m.pages.statSize}</span>
+          <span>{messages.pages.statSize}</span>
           <b dir="ltr">{size}</b>
         </li>
       )}
       <li>
-        <span>{m.pages.statPlayers}</span>
-        <b dir="ltr">{fmt(facts.playCount)}</b>
+        <span>{messages.pages.statPlayers}</span>
+        <b dir="ltr">{formatNumber(facts.playCount)}</b>
       </li>
       {rating && (
         <li>
-          <span>{m.pages.statRating}</span>
-          <b dir="ltr" title={fill(m.pages.ratingOf, { value: rating.value.toFixed(1) })}>
+          <span>{messages.pages.statRating}</span>
+          <b dir="ltr" title={fill(messages.pages.ratingOf, { value: rating.value.toFixed(1) })}>
             <Star value={rating.value} />
             {rating.value.toFixed(1)}
           </b>

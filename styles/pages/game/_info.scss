@@ -8,7 +8,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid #ffffff44;
-  background: #0a0614a6;
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
   backdrop-filter: blur(8px);
   color: #fff;
   cursor: pointer;
@@ -68,7 +68,7 @@
   animation: gp-sheet 0.35s var(--ease);
 }
 .gp-dialog::backdrop {
-  background: #04010dcc;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(4px);
 }
 .gp-dialog:after {

@@ -136,7 +136,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
 }
 body:has(.hero9, nav) :is(#zz, main) .games-all a.btn,
 body:has(.hero9, nav) :is(#zz, main) .journey-all a.btn {
-  background: #6a46b8 !important;
+  background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
   padding: 15px 24px !important;
