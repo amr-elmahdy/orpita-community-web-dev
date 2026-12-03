@@ -4,7 +4,9 @@
   z-index: -1;
   border-radius: 0;
 }
-html.orp-gl .work-panel {
+/* Isolation is not WebGL-only: without it the panel's art layer paints over its text
+   on pages that do not start the WebGL scene (the Join page). */
+.work-panel {
   isolation: isolate;
 }
 html.orp-gl
