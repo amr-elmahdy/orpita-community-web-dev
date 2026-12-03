@@ -16,11 +16,12 @@ export default function ApplySteps() {
           Five steps from picking a committee to your first day on a game.
         </p>
         <ul className="as-track">
-          {applySteps.map((step) => (
+          {applySteps.map((step, i) => (
             <li className="as-card" key={step.key}>
               <div className="as-head">
                 <span className="as-ico" aria-hidden="true">
                   {step.icon}
+                  <span className="as-step">{String(i + 1).padStart(2, "0")}</span>
                 </span>
                 <h3>{step.title}</h3>
               </div>
