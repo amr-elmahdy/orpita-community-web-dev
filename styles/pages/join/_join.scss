@@ -679,6 +679,20 @@
   }
 }
 
+/* ===== the season outline panel =====
+   The panel's entrance animations belong to the home bundle: on this page they leave the
+   copy painted at the start of the reveal, so the panel renders in its finished state and
+   the text is always readable. */
+.jn .work-panel,
+.jn .work-panel * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.jn .work-panel {
+  isolation: auto;
+}
+
 /* ===== closing call to action: the site heading and button in the closing glass ===== */
 .jn-close .section-title {
   margin: 0 !important;
