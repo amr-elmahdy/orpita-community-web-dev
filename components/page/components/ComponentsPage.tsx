@@ -12,11 +12,14 @@ import WorkMascot from "../../home/WorkMascot";
 import { applySteps } from "@/data/apply-steps";
 import { committees } from "@/data/join";
 import { roles } from "@/data/roles";
+import TeamCard from "../../shared/TeamCard";
+import { teamBoard } from "@/data/team";
+import { ChipDemo, ModalDemo, PagerDemo, SelectClosed, SelectOpen, SliderDemo } from "./CgControls";
 
 /** One labelled block in the gallery: the component's name, then the live thing itself. */
-function Spec({ name, note, children }: { name: string; note?: string; children: React.ReactNode }) {
+function Spec({ name, note, wide, children }: { name: string; note?: string; wide?: boolean; children: React.ReactNode }) {
   return (
-    <section className="cg-spec">
+    <section className={wide ? "cg-spec cg-spec-wide" : "cg-spec"}>
       <header className="cg-head">
         <code className="cg-name">{name}</code>
         {note && <p className="cg-note">{note}</p>}
@@ -145,13 +148,79 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
               ))}
             </ul>
           </Spec>
+          <Spec name="Select (components/shared/Select.tsx)" note="Drop-down box. States: closed, open list, highlighted row, chosen row.">
+            <div className="cg-row cg-top">
+              <SelectClosed />
+              <SelectOpen />
+            </div>
+          </Spec>
+
+          <Spec name="Pager (components/shared/Pager.tsx)" note="Numbered pages with previous and next. States: a page in the middle, and a single page where both steps are disabled.">
+            <PagerDemo />
+          </Spec>
+
+          <Spec name="SliderControls (components/shared/SliderControls.tsx)" note="Arrows and dots for a slider: .gm-arrow and .gm-dots, with the current dot marked.">
+            <SliderDemo />
+          </Spec>
+
+          <Spec name="PauseChip (components/shared/PauseChip.tsx)" note="Pause and play chip on a carousel image. States: playing, paused.">
+            <ChipDemo />
+          </Spec>
+
+          <Spec name="ModalDialog (components/shared/ModalDialog.tsx)" note="The shared dialog with its title and close button. Closed here; press the button to open it over the page, a sheet from the bottom on phones.">
+            <ModalDemo />
+          </Spec>
+
+          <Spec name="TeamCard (components/shared/TeamCard.tsx)" note="One person on a board. States: with an approved photo, and with a monogram when there is none.">
+            <div className="cg-board">
+              <TeamCard member={teamBoard[0]} />
+              <TeamCard member={{ name: "Nour Adel", role: "Head of Art" }} />
+            </div>
+          </Spec>
+
+          <Spec name="Nav bar (identity-src/shared/nav-builder.ts)" note="Built at runtime, not a React component. States: default, scrolled, a menu open, and the phone sheet. On this page: the bar at the top, open Games to see the menu, and narrow the window for the phone sheet.">
+            <ul className="cg-inv">
+              <li><code>.orb-nav</code> the bar, its links, the Join button</li>
+              <li><code>.orb-menu</code> the open menu under a link</li>
+              <li><code>.orb-sheet</code> the phone sheet and its rows</li>
+            </ul>
+          </Spec>
+
+          <Spec name="Footer and Discord block (identity-src/shared/footer-builder.ts)" note="The footer at the bottom of this page is the real one. The Discord block has three states: members listed, nobody online, and the fetch failed.">
+            <ul className="cg-inv">
+              <li><code>footer.orp-footed</code> columns, social row, back to top</li>
+              <li><code>.dc-*</code> the Discord block and its member rows</li>
+              <li><code>.dc-fail</code> the block when Discord does not answer</li>
+            </ul>
+          </Spec>
+
+          <Spec name="Page sections, shown on their own pages" note="Whole sections that only work in place. Open the page named to see one.">
+            <ul className="cg-inv">
+              <li><code>Hero</code> home, the opening</li>
+              <li><code>HeroMotion</code> home, the rotating words</li>
+              <li><code>HeroMascots</code> / <code>HeroWave</code> home, the mascots and the wave</li>
+              <li><code>Ticker</code> home, the moving line</li>
+              <li><code>Story</code> and <code>Timeline</code> home, the story and its milestones</li>
+              <li><code>Games</code> / <code>GamesShowcase</code> home, the games strip</li>
+              <li><code>RolesGrid</code> home, the tracks</li>
+              <li><code>ArchiveArt</code> home, the archive artwork</li>
+              <li><code>Join</code> home, the closing block</li>
+              <li><code>GamesFeatured</code> / <code>GamesGrid</code> games page</li>
+              <li><code>GameHero</code>, <code>GameInfo</code>, <code>QuickStats</code>, <code>GameGallery</code>, <code>Ratings</code>, <code>Star</code>, <code>RateForm</code>, <code>RateComment</code>, <code>Comments</code>, <code>CommentForm</code>, <code>Credits</code>, <code>GameNews</code>, <code>Avatar</code>, <code>Wreath</code>, <code>LiquidStar</code> a game page</li>
+              <li><code>NewsFeatured</code> / <code>NewsGrid</code> news page</li>
+              <li><code>AboutMedia</code> about page</li>
+              <li><code>Blocks</code> article body blocks</li>
+              <li><code>Icons</code> the inline icon set</li>
+              <li><code>ScrollProgress</code> the reading bar, <code>.prog</code></li>
+            </ul>
+          </Spec>
         </div>
 
-        <Spec name="Apply cards (components/page/join/ApplySteps.tsx)" note="The whole How-to-apply section: five cards, sideways track, arrows on desktop, buttons pinned to the bottom.">
+        <Spec wide name="Apply cards (components/page/join/ApplySteps.tsx)" note="The whole How-to-apply section: five cards, sideways track, arrows on desktop, buttons pinned to the bottom.">
           <ApplySteps />
         </Spec>
 
-        <Spec name="Season panel (components/home/WorkCycle.tsx)" note="Phase tabs over the outline panel, with the mascot.">
+        <Spec wide name="Season panel (components/home/WorkCycle.tsx)" note="Phase tabs over the outline panel, with the mascot.">
           <section className="season-cycle" id="how-season">
             <div className="wrap">
               <div className="work-heading how-heading">

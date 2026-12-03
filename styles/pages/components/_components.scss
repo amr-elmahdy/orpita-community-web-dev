@@ -128,3 +128,61 @@
 .cg .work-panel {
   isolation: auto;
 }
+
+/* Stage 2: the wide sections carry their own full-width layout, so their label
+   sits in the same column as the rest of the page. */
+.cg-spec-wide > .cg-head {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.cg-stack {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.cg-slider {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+.cg-row.cg-top {
+  align-items: flex-start;
+  min-height: 190px;
+}
+.cg-stage {
+  position: relative;
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+  width: 220px;
+  height: 130px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2a1a52, #150a2e);
+  border: 1px solid #ffffff14;
+  overflow: hidden;
+}
+.cg-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  max-width: 420px;
+}
+.cg-inv {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-width: 80ch;
+}
+.cg-inv li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c4b7e0;
+}
+.cg-inv code {
+  font: 600 12.5px/1.4 $font-mono;
+  color: #d9caff;
+}
