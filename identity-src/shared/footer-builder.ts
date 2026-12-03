@@ -115,6 +115,7 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
       dcFrame.removeAttribute("src");
       dcFrame.hidden = true;
       dcFallback.hidden = false;
+      dcFallback.parentElement?.setAttribute("data-dc-fallback", "");
     };
     const showFrame = (): void => {
       if (settled) return;

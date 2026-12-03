@@ -263,6 +263,10 @@ body:has(.hero9, nav) nav .lang a {
     inset 0 0 0 1px #ffffff12,
     0 14px 34px -22px #000;
 }
+.orp-foot .of-dc[data-dc-fallback] {
+  background: none;
+  box-shadow: none;
+}
 .orp-foot .of-dc-frame {
   display: block;
   width: 100%;
@@ -289,7 +293,11 @@ body:has(.hero9, nav) nav .lang a {
   transform: translateY(-1px);
 }
 @media (max-width: 759px) {
-  .orp-foot .of-dc-frame {
+  .orp-foot .of-dc[data-dc-fallback] {
+  background: none;
+  box-shadow: none;
+}
+.orp-foot .of-dc-frame {
     height: 380px;
   }
 }

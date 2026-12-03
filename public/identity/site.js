@@ -90,12 +90,14 @@ window.__orpBuildFoot = function (locale, copy) {
     if (dcFrame && dcFallback) {
         let settled = false;
         const showFallback = () => {
+            var _a;
             if (settled)
                 return;
             settled = true;
             dcFrame.removeAttribute("src");
             dcFrame.hidden = true;
             dcFallback.hidden = false;
+            (_a = dcFallback.parentElement) === null || _a === void 0 ? void 0 : _a.setAttribute("data-dc-fallback", "");
         };
         const showFrame = () => {
             if (settled)
