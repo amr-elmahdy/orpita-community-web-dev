@@ -459,3 +459,122 @@
     padding: 0 24px 22px 43px;
   }
 }
+
+/* ===== How to apply: stage cards in a transparent, sideways-scrolling track ===== */
+.jn-apply-lead {
+  margin: 10px 0 26px;
+  max-width: 60ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.as-track {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 2px 0 20px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.as-track::-webkit-scrollbar {
+  display: none;
+}
+.as-card {
+  flex: 0 0 min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 22px 20px 20px;
+  border-radius: 20px;
+  background: #150f36;
+  box-shadow: inset 0 0 0 1px #ffffff10;
+  scroll-snap-align: start;
+}
+.as-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.as-ico {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  color: #cbb6ff;
+  background: radial-gradient(circle at 35% 30%, #7c59d240, #ffffff06 70%);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.as-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.as-card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #fff;
+}
+.as-body {
+  display: grid;
+  gap: 16px;
+}
+.as-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #c9bce4;
+}
+.as-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: 600 13.5px/1 Sora, sans-serif;
+  color: #fff !important;
+  text-decoration: none;
+  background: #7c59d2;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.as-btn:is(:hover, :focus-visible) {
+  background: #8b68e2;
+  transform: translateY(-1px);
+}
+.as-btn.is-wait {
+  background: #ffffff0a;
+  color: #b4a4d8 !important;
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+}
+@include desktop-up {
+  .jn-apply-lead {
+    margin-bottom: 30px;
+  }
+  .as-track {
+    gap: 20px;
+  }
+  .as-card {
+    flex-basis: 336px;
+    padding: 26px 24px 24px;
+  }
+  .as-card h3 {
+    font-size: 20px;
+  }
+  .as-ico {
+    width: 58px;
+    height: 58px;
+  }
+  .as-ico svg {
+    width: 26px;
+    height: 26px;
+  }
+}

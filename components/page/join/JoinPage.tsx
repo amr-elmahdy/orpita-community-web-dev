@@ -5,6 +5,7 @@ import Footer from "../../shared/Footer";
 import WorkCycle from "../../home/WorkCycle";
 import WorkMascot from "../../home/WorkMascot";
 import SubNav from "../SubNav";
+import ApplySteps from "./ApplySteps";
 import CommitteeBoard from "./CommitteeBoard";
 import Countdown from "./Countdown";
 import Faq from "./Faq";
@@ -95,6 +96,8 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
             <CommitteeBoard />
           </div>
         </section>
+
+        <ApplySteps />
 
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
