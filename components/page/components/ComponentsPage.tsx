@@ -24,7 +24,8 @@ import GameGallery from "../game/GameGallery";
 import Ratings from "../game/Ratings";
 import Credits from "../game/Credits";
 import GameNews from "../game/GameNews";
-import { games } from "@/content";
+import ArticleBlocks from "../article/ArticleBlocks";
+import { games, getArticle } from "@/content";
 import { getGameFacts } from "@/data/games";
 import { teamBoard } from "@/data/team";
 import { ChipDemo, ModalDemo, PagerDemo, SelectClosed, SelectOpen, SliderDemo } from "./CgControls";
@@ -60,6 +61,12 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
   const facts = getGameFacts(game.slug);
   const gt = game.text[locale];
   const gallery = game.gallery.map((img, i) => ({ ...img, alt: gt.alts[i] ?? "" }));
+  // One block of each type, taken in article order, so the gallery shows every block
+  // without repeating three whole articles.
+  const seen = new Set<string>();
+  const oneOfEach = ["fcai-gd-club-jam-3", "gmtk-game-jam-2025", "orpita-mini-game-jam-2026", "brackeys-game-jam-2026-2"]
+    .flatMap((slug) => getArticle(slug)?.text.en.blocks ?? [])
+    .filter((b) => (seen.has(b.type) ? false : (seen.add(b.type), true)));
   return (
     <>
       <SubNav locale={locale} messages={messages} path="components/" noLang />
@@ -279,6 +286,12 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
           <Spec name="GameNews (components/page/game/GameNews.tsx)" note="The news cards at the foot of a game page.">
             <div className="gp cg-gp">
               {game.news && game.news.length > 0 ? <GameNews items={game.news} locale={locale} messages={messages} /> : <p className="cg-p">This game has no news cards.</p>}
+            </div>
+          </Spec>
+
+          <Spec name="Article body blocks (components/page/article/ArticleBlocks.tsx)" note="Every block an article can be built from, one of each: text, facts, people, quote, steps, callout, image, photos, cta, figures, team. Taken from the real articles.">
+            <div className="ar-body cg-article">
+              <ArticleBlocks blocks={oneOfEach} messages={messages} />
             </div>
           </Spec>
 

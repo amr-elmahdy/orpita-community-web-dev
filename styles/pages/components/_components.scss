@@ -207,3 +207,22 @@
   visibility: visible !important;
   filter: none !important;
 }
+.cg-sub {
+  margin: 0 0 8px;
+  font: 600 11px/1 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.cg-article-part + .cg-article-part {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed #ffffff1a;
+}
+/* Article blocks reveal on scroll on their own page; here they are always shown. */
+.cg .ar-rv {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
