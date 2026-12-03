@@ -13,13 +13,11 @@ body:has(.hero9, nav)
   .journey-step:nth-last-child(2)
   .timeline-node
   .journey-title,
-body:has(.hero9, nav) #join .closing-path h3,
-body:has(.hero9, nav) .when-card h4 {
+body:has(.hero9, nav) #join .closing-path h3 {
   color: #ffffff !important;
 }
 body:has(.hero9, nav) h2.section-title + p,
 body:has(.hero9, nav) .sh p,
-body:has(.hero9, nav) .when-join-head p,
 body:has(.hero9, nav) #story > .wrap > .sh p,
 body:has(.hero9, nav) .journey-news .sh p {
   color: var(--mute) !important;
@@ -33,8 +31,6 @@ body:has(.hero9, nav) .nc-copy p,
 body:has(.hero9, nav) .journey-news .nc-copy p,
 body:has(.hero9, nav) .chapter-card p,
 body:has(.hero9, nav) .journey-next p,
-body:has(.hero9, nav) .when-card p,
-body:has(.hero9, nav) .when-card h4 span,
 body:has(.hero9, nav) #join .closing-path p,
 body:has(.hero9, nav) .cta p {
   color: var(--ink) !important;
@@ -110,12 +106,6 @@ body:has(.hero9, nav) .info .btn {
   color: #fff !important;
   border: 1px solid rgba(201, 184, 255, 0.4) !important;
   box-shadow: none !important;
-}
-body:has(.hero9, nav) .when-join .section-action .btn {
-  background: var(--v3) !important;
-  color: #fff !important;
-  border: 0 !important;
-  box-shadow: 0 14px 34px -14px rgba(106, 70, 184, 0.8) !important;
 }
 body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
   background: var(--v3) !important;
@@ -221,20 +211,6 @@ body:has(.hero9, nav) .roles-grid .role-icon .role-new {
   background: rgba(201, 184, 255, 0.24) !important;
   color: #fff !important;
   border: 1px solid rgba(201, 184, 255, 0.45) !important;
-}
-body:has(.hero9, nav) .when-card {
-  background: linear-gradient(
-    180deg,
-    rgba(60, 47, 130, 0.58),
-    var(--v1)
-  ) !important;
-  box-shadow: inset 0 0 0 1px rgba(201, 184, 255, 0.22) !important;
-}
-body:has(.hero9, nav) .when-card-media:after {
-  background: linear-gradient(
-    transparent 50%,
-    rgba(43, 27, 107, 0.95)
-  ) !important;
 }
 body:has(.hero9, nav) .gstage {
   background: var(--bg) !important;
@@ -380,7 +356,6 @@ body:has(.hero9, nav) section > .wrap > p {
 
 body:has(.hero9, nav) .work-panel,
 body:has(.hero9, nav) .work-tab[aria-expanded="true"],
-body:has(.hero9, nav) .when-card,
 body:has(.hero9, nav) .game-dossier,
 body:has(.hero9, nav) .chapter-card,
 body:has(.hero9, nav) #story .journey-news .nc,

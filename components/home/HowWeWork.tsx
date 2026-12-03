@@ -5,7 +5,6 @@ import Arrow from "../shared/Arrow";
 import RolesGrid from "./RolesGrid";
 import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";
-import WhenCanIJoin from "../shared/WhenCanIJoin";
 
 export default function HowWeWork({
   locale,
@@ -39,7 +38,6 @@ export default function HowWeWork({
             <p>{t.whoText}</p>
           </div>
           <RolesGrid labels={t.roles} newTag={t.newTag} />
-          <WhenCanIJoin messages={messages} />
           <div className="section-action">
             <a className="btn section-primary" href={`/${locale}/join/`}>
               {t.seeAll} <Arrow />

@@ -1,5 +1,4 @@
 /* v4: one-shape tabs, no outlines, deeper glass */
-body:has(.hero9, nav) .when-card,
 body:has(.hero9, nav) .game-dossier,
 body:has(.hero9, nav) .chapter-card,
 body:has(.hero9, nav) #story .journey-news .nc,
@@ -53,7 +52,6 @@ body:has(.hero9, nav) #story .btn:not(.s),
 body:has(.hero9, nav) .info .btn:not(:first-child) {
   background: rgba(106, 70, 184, 0.26) !important;
 }
-body:has(.hero9, nav) .when-join .section-action .btn,
 body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
   background: var(--v3) !important;
 }
@@ -181,16 +179,13 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     rgba(40, 31, 92, 0.36)
   ) !important;
 }
-body:has(.hero9, nav) .when-join {
-  display: none !important;
-}
 body:has(.hero9, nav) .ticker-toggle {
   display: none !important;
 }
-body:has(.hero9, nav) .when-join + .section-action {
+body:has(.hero9, nav) .join-roles .section-action {
   margin-top: 32px;
 }
-body:has(.hero9, nav) .when-join + .section-action .btn {
+body:has(.hero9, nav) .join-roles .section-action .btn {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
