@@ -63,18 +63,7 @@
 .orp-g[data-open] .orp-ch {
   transform: rotate(180deg);
 }
-.orp-tr.orp-on::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 1px;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: #c9b8ff;
-  box-shadow: 0 0 8px rgba(201, 184, 255, 0.85);
-}
+
 .orp-dd {
   position: absolute;
   top: calc(100% + 14px);

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { faqs } from "@/data/join";
 
-/** FAQ accordion: one answer open at a time. */
+/** FAQ accordion: one answer open at a time, opening and closing with motion. */
 export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
@@ -27,8 +27,10 @@ export default function Faq() {
                 </svg>
               </span>
             </button>
-            <div className="jn-faq-a" id={`jn-faq-a-${i}`} hidden={!isOpen}>
-              <p>{item.a}</p>
+            <div className="jn-faq-a" id={`jn-faq-a-${i}`} data-open={isOpen} aria-hidden={!isOpen}>
+              <div className="jn-faq-a-inner">
+                <p>{item.a}</p>
+              </div>
             </div>
           </div>
         );

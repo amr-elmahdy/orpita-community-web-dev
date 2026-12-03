@@ -346,23 +346,6 @@
       if (event.matches && sheet.classList.contains("on")) closeSheet();
     });
 
-    /* scroll-spy dot on Explore (reuses the original spy class on the hidden links) */
-    const bar = nav;
-    const explore = menu.querySelector<HTMLElement>("[data-g=gm] .orp-tr");
-    let spyFrame = 0;
-    function spy(): void {
-      spyFrame = 0;
-      if (!explore) return;
-      explore.classList.toggle("orp-on", !!bar.querySelector('.nl a[href="#games"].orp-on'));
-    }
-    addEventListener(
-      "scroll",
-      () => {
-        if (!spyFrame) spyFrame = requestAnimationFrame(spy);
-      },
-      { passive: true },
-    );
-    spy();
     return true;
   };
 

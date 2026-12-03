@@ -62,16 +62,6 @@
   background: linear-gradient(90deg, var(--v3), var(--v4));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 53%, transparent);
 }
-.ar-sec-kicker {
-  margin: 0 0 4px;
-  font: 500 11px/1.4 "JetBrains Mono", monospace;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
-.ar-sec-kicker + h2 {
-  margin-top: 0;
-}
 .ar-text p {
   margin: 0 0 20px;
   font-size: 17px;
@@ -169,9 +159,6 @@
 }
 .ar-text .ar-sec-head h2:before {
   display: none;
-}
-.ar-sec-head .ar-sec-kicker {
-  margin: 0 0 6px;
 }
 .ar-sec-chip {
   width: 38px;
