@@ -9,6 +9,7 @@ import Countdown from "../join/Countdown";
 import Faq from "../join/Faq";
 import WorkCycle from "../../home/WorkCycle";
 import WorkMascot from "../../home/WorkMascot";
+import Ticker from "../../home/Ticker";
 import { applySteps } from "@/data/apply-steps";
 import { committees } from "@/data/join";
 import { roles } from "@/data/roles";
@@ -293,6 +294,53 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
             <div className="ar-body cg-article">
               <ArticleBlocks blocks={oneOfEach} messages={messages} />
             </div>
+          </Spec>
+
+          <Spec name="Ticker (components/home/Ticker.tsx)" note="The moving line of words on the home page, .mqt and .mq.">
+            <Ticker t={messages.ticker} />
+          </Spec>
+
+          <Spec name="Pages, each a container of its own" note="Whole pages. The name is what to ask for; the link opens the real thing.">
+            <ul className="cg-inv">
+              <li><code>HomePage</code> the home page, app/[locale]/page.tsx, <a href="/en/">open</a></li>
+              <li><code>AboutPage</code> about, <a href="/en/about/">open</a></li>
+              <li><code>ContactPage</code> contact form, <a href="/en/contact/">open</a></li>
+              <li><code>GamesPage</code> games, <a href="/en/games/">open</a></li>
+              <li><code>GamePage</code> one game, <a href="/en/games/gmtk-game-jam-2026/">open</a></li>
+              <li><code>NewsPage</code> news, <a href="/en/news/">open</a></li>
+              <li><code>ArticlePage</code> one article, <a href="/en/news/fcai-gd-club-jam-3/">open</a></li>
+              <li><code>SeasonsPage</code> seasons, <a href="/en/seasons/">open</a></li>
+              <li><code>JoinPage</code> join, <a href="/en/join/">open</a></li>
+              <li><code>PrivacyPage</code> privacy, <a href="/en/privacy/">open</a></li>
+              <li><code>NotFoundPage</code> 404, .nf, <a href="/en/no-such-page/">open</a></li>
+              <li><code>UnderConstructionPage</code> under construction, <a href="/en/under-construction/">open</a></li>
+            </ul>
+          </Spec>
+
+          <Spec name="Shared classes that carry a look, not a component" note="Reused across pages, so they are the thing to name in a change.">
+            <ul className="cg-inv">
+              <li><code>.glass</code> the frosted card surface</li>
+              <li><code>.mono</code> the small uppercase label</li>
+              <li><code>.grad</code> the gradient text</li>
+              <li><code>.quiet-bg</code> the four moving glows behind a page</li>
+              <li><code>.journey-news</code> / <code>.nc</code> the news card row and one card</li>
+              <li><code>.journey-step</code> / <code>.journey-next</code> the step rows and the next link</li>
+              <li><code>.cb-tab</code> the committee tabs</li>
+              <li><code>.as-card</code> the apply card</li>
+              <li><code>.gt</code> the gallery tile</li>
+              <li><code>.slide</code> one slide in a slider</li>
+              <li><code>.gp-dialog-body</code> the inside of the modal</li>
+              <li><code>.gp-big-star</code> the overall rating star</li>
+              <li><code>.gp-cats</code> the category chips on a game</li>
+              <li><code>.gp-comment-form</code> the comment form</li>
+              <li><code>.gp-wreath-inner</code> the ranking wreath</li>
+              <li><code>.nf-planet</code> the 404 planet</li>
+              <li><code>.timeline-scroll</code> / <code>.timeline-node</code> the timeline track and a node</li>
+              <li><code>.work-tab</code> / <code>.work-panel</code> the season tabs and panel</li>
+              <li><code>.hero9</code> / <code>.h9-foot</code> the hero shell and its foot</li>
+              <li><code>.orp-foot</code> / <code>.orp-g</code> the footer shell and its grid</li>
+              <li><code>.static</code> the layer that stops a moving part</li>
+            </ul>
           </Spec>
 
           <Spec name="Nav bar (identity-src/shared/nav-builder.ts)" note="Built at runtime, not a React component. States: default, scrolled, a menu open, and the phone sheet. On this page: the bar at the top, open Games to see the menu, and narrow the window for the phone sheet.">
