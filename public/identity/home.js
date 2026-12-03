@@ -170,7 +170,7 @@ window.__orpBuildFoot = function (locale, copy) {
 };
 "use strict";
 /**
- * Home page: draws the rounded outline that follows the open "how we work" tab, animating
+ * Draws the rounded outline that follows the open "how we work" tab, animating
  * between tabs on desktop. The outline is a CSS path() custom property on .workflow, so it
  * scales with the section and needs no extra element.
  */

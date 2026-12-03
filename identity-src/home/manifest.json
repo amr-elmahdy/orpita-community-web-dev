@@ -1,6 +1,6 @@
 [
   "shared/footer-builder.ts",
-  "home/02-nav-indicator.ts",
+  "shared/workflow-outline.ts",
   "home/03-archive-art-label.ts",
   "home/04-timeline-snap.ts",
   "home/05-work-tab-motion.ts",
