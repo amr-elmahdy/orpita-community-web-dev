@@ -21,6 +21,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
