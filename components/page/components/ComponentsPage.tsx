@@ -343,6 +343,19 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
             </ul>
           </Spec>
 
+          <Spec name="Patterns found on the live pages, named" note="Repeated blocks that live inside a page rather than in their own file. Found by opening every page on the preview and by the class sweep.">
+            <ul className="cg-inv">
+              <li><code>.gm-card</code> a game card on the games page: media, title, line, star and rate, play. Parts: <code>.gm-card-media</code>, <code>.gm-card-body</code>, <code>.gm-card-stats</code>, <code>.gm-card-actions</code>, <code>.gm-card-jam</code></li>
+              <li><code>.gm-filter</code> the pill filters over a list: All games, Open now, Opening soon, and the season pills</li>
+              <li><code>.ab-stats</code> the number tiles on about: 52+, 5+, 35+</li>
+              <li><code>.ct-card</code> a contact card with a line and a button, in <code>.ct-grid</code></li>
+              <li><code>.ct-social-row</code> the row of social icons on contact</li>
+              <li><code>SeasonTabs</code> the season cards and the chapter under them on seasons</li>
+              <li><code>Hero</code> stat row, the three counters under the home hero</li>
+              <li><code>Timeline</code> track and nodes on home and seasons</li>
+            </ul>
+          </Spec>
+
           <Spec name="Nav bar (identity-src/shared/nav-builder.ts)" note="Built at runtime, not a React component. States: default, scrolled, a menu open, and the phone sheet. On this page: the bar at the top, open Games to see the menu, and narrow the window for the phone sheet.">
             <ul className="cg-inv">
               <li><code>.orb-nav</code> the bar, its links, the Join button</li>
