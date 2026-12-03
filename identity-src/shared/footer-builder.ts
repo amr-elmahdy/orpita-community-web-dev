@@ -139,7 +139,7 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
         if (!data) return;
         if (data.name && dcName) dcName.textContent = data.name;
         const online = data.presence_count ?? (data.members ? data.members.length : 0);
-        if (dcCount) dcCount.textContent = online === 1 ? "1 Online" : online + " Online";
+        if (dcCount) dcCount.textContent = online === 1 ? "1 Online" : online > 0 ? online + " Online" : "Join the server";
         if (dcDot) dcDot.dataset.live = online > 0 ? "true" : "false";
 
         const members = (data.members ?? []).slice(0, 4);

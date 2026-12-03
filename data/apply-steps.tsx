@@ -1,10 +1,17 @@
 import type { ReactNode } from "react";
+import { SITE } from "@/lib/site";
+
+/**
+ * Placeholder target for the IQ test step. Amr has not built that form yet, so the
+ * button points at nothing on purpose: swap this for the real link when it exists.
+ */
+const IQ_TEST_URL = "#iq-test";
 
 /** One stage of the application, with the icon Lucide draws for it. */
 export interface ApplyStep {
   key: string;
   title: string;
-  text: string;
+  text: ReactNode;
   /** Button label and target. Stages without a link show no button at all. */
   cta?: string;
   href?: string;
@@ -25,7 +32,20 @@ export const applySteps: ApplyStep[] = [
   {
     key: "committee",
     title: "Find your committee",
-    text: "Look through the committees, read what each one needs, and pick the one that fits you. If you have a question before you apply, ask us on any of our socials and we will answer.",
+    text: (
+      <>
+        Look through the committees, read what each one needs, and pick the one that fits
+        you. If you have a question before you apply, ask us on{" "}
+        <a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">
+          Discord
+        </a>{" "}
+        or{" "}
+        <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>{" "}
+        and we will answer.
+      </>
+    ),
     cta: "See the committees",
     href: "#roles",
     icon: (
@@ -38,7 +58,7 @@ export const applySteps: ApplyStep[] = [
   {
     key: "apply",
     title: "Apply",
-    text: "Fill in the application form. It takes under five minutes, and you can apply at any time to be among the first in line for Orpita.",
+    text: "Fill in the application form. It takes under five minutes, and you can apply at any time before Season 3 starts.",
     cta: "Open the form",
     href: "https://tally.so/r/Ekd5V2",
     icon: (
@@ -54,7 +74,9 @@ export const applySteps: ApplyStep[] = [
   {
     key: "test",
     title: "IQ test",
-    text: "The test is part of how we place people, because the work here is digital and detailed. There is nothing to stress about: you take it right after the form.",
+    text: "A short set of questions you answer online, on your own, right after the form. It shows us how you work through a problem you have not seen before, and there is nothing to prepare.",
+    cta: "Take the test",
+    href: IQ_TEST_URL,
     icon: (
       <svg {...stroke}>
         <path d="M12 18V5" />
@@ -82,7 +104,7 @@ export const applySteps: ApplyStep[] = [
   {
     key: "welcome",
     title: "Welcome aboard",
-    text: "If everything lines up, the Orpita team contacts you to confirm your place, and your game-dev journey starts right away.",
+    text: "If everything lines up, the Orpita team contacts you to confirm your place, and your journey with the team starts right away.",
     icon: (
       <svg {...stroke}>
         <path d="m11 17 2 2a1 1 0 1 0 3-3" />
