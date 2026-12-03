@@ -8,14 +8,14 @@ import PauseChip from "../../shared/PauseChip";
 import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
 
 /** The chip is normally over a screenshot; on the gallery the stage is a plain frame. */
-const STAGE: React.CSSProperties = {
-  position: "relative",
-  width: 220,
-  height: 130,
+const STAGE: React.CSSProperties = { position: "relative", width: 220, height: 130 };
+
+const STAGE_BG: React.CSSProperties = {
+  position: "absolute",
+  inset: 0,
   borderRadius: 16,
   background: "linear-gradient(135deg, #2a1a52, #150a2e)",
   boxShadow: "inset 0 0 0 1px #ffffff26",
-  overflow: "hidden",
 };
 
 const SORTS: Opt<"new" | "old" | "az">[] = [
@@ -90,9 +90,11 @@ export function ChipDemo() {
   return (
     <div className="cg-row">
       <div className="gstage cg-stage chip-show" style={STAGE}>
+        <span className="cg-stage-bg" style={STAGE_BG} aria-hidden="true" />
         <PauseChip paused={paused} onToggle={() => setPaused((p) => !p)} pauseLabel="Pause" resumeLabel="Play" />
       </div>
       <div className="gstage cg-stage chip-show" style={STAGE}>
+        <span className="cg-stage-bg" style={STAGE_BG} aria-hidden="true" />
         <PauseChip paused onToggle={() => {}} pauseLabel="Pause" resumeLabel="Play" />
       </div>
     </div>
