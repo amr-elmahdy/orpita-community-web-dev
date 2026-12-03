@@ -5,6 +5,8 @@ import Link from "next/link";
 import Arrow from "./Arrow";
 
 export default function Nav({ locale, messages }: { locale: Locale; messages: Messages }) {
+  /* The Arabic pages are not built yet, so the switch only appears there, to come back to English. */
+  const showLang = locale === "ar";
   return (
     <nav>
       <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
@@ -13,10 +15,11 @@ export default function Nav({ locale, messages }: { locale: Locale; messages: Me
         <a href="#story">{messages.nav.story}</a>
       </div>
       <div className="nr">
+        {showLang && (
         <div className="lang" role="group" aria-label={messages.nav.language}>
           <Link
-            className={locale === "en" ? "on" : undefined}
-            aria-current={locale === "en" ? "true" : undefined}
+            className={locale !== "ar" ? "on" : undefined}
+            aria-current={locale !== "ar" ? "true" : undefined}
             href="/en/"
             hrefLang="en"
             lang="en"
@@ -35,6 +38,7 @@ export default function Nav({ locale, messages }: { locale: Locale; messages: Me
             {messages.nav.ar}
           </Link>
         </div>
+        )}
         <a className="btn sm" href="#join">
           {messages.nav.join}
           <Arrow />

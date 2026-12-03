@@ -116,7 +116,7 @@ window.__orpBuildFoot = function (locale, copy) {
             dcName.textContent = data.name;
         const online = (_a = data.presence_count) !== null && _a !== void 0 ? _a : (data.members ? data.members.length : 0);
         if (dcCount)
-            dcCount.textContent = online === 1 ? "1 Online" : online + " Online";
+            dcCount.textContent = online === 1 ? "1 Online" : online > 0 ? online + " Online" : "Join the server";
         if (dcDot)
             dcDot.dataset.live = online > 0 ? "true" : "false";
         const members = ((_b = data.members) !== null && _b !== void 0 ? _b : []).slice(0, 4);
@@ -600,7 +600,7 @@ window.__orpBuildFoot = function (locale, copy) {
             links = created;
             const join = right.querySelector("a.btn");
             if (join && /^Home/.test((_a = join.textContent) !== null && _a !== void 0 ? _a : "")) {
-                join.setAttribute("href", BASE + "#join");
+                join.setAttribute("href", BASE + "join/");
                 if (join.firstChild)
                     join.firstChild.textContent = "Join";
             }
@@ -673,7 +673,7 @@ window.__orpBuildFoot = function (locale, copy) {
                 sheetGroups +
                 '</div><div class="orp-sh-foot"><a class="orp-sh-join" href="' +
                 BASE +
-                '#join">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
+                'join/">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
         document.body.appendChild(sheet);
         /* one dropdown open at a time */
         let open = null;

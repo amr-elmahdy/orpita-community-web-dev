@@ -70,7 +70,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Is this paid?",
-    a: "Not for now. The work is voluntary and unpaid while the community builds toward a stable income. If you need paid work right now, this may not be the right timing, and that is completely fine.",
+    a: "Not for now. The work is voluntary and unpaid until the community can support paid roles. If you need paid work right now, this may not be the right timing, and that is completely fine.",
   },
   {
     q: "Is it remote?",
@@ -78,7 +78,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much time does it take?",
-    a: "It changes with the committee and the week. Your lead tells you what the season expects before you start, so you decide with real numbers in front of you.",
+    a: "It varies by committee and by week. Your lead tells you what the season expects before you start, so you decide with the real picture in front of you.",
+  },
+  {
+    q: "What is the IQ test like?",
+    a: "A short set of questions you answer online, on your own, right after you send the form. It shows us how you work through a problem you have not seen before. There is nothing to study for it.",
   },
   {
     q: "When does the next season start?",

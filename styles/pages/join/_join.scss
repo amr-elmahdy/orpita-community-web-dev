@@ -8,7 +8,11 @@
   color: rgba(217, 204, 255, 0.8);
 }
 .jn-sec {
-  padding: 26px 0 10px;
+  padding: 44px 0 24px;
+}
+/* The season outline keeps its own padding on the home page; here it follows the page rhythm. */
+.jn .season-cycle {
+  padding: 44px 0 44px;
 }
 /* In-page links (#roles, #season and the section ids) clear the fixed nav. */
 .jn [id] {
@@ -17,6 +21,21 @@
 .jn .section-title {
   font-size: clamp(28px, 7.2vw, 46px);
   line-height: 1.08;
+}
+/* One muted line under a section heading: same gap under every H2 on the page.
+   The site's global heading rules are !important, so these match them in kind. */
+.jn .section-title:not(.jn-count-title) {
+  margin: 0 0 24px !important;
+}
+.jn-sec-lead {
+  max-width: 60ch;
+}
+.jn .section-title + p.jn-sec-lead,
+.jn .section-title + p.jn-apply-lead {
+  margin: 12px 0 24px !important;
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  color: var(--mute) !important;
 }
 
 /* ===== hero ===== */
@@ -63,8 +82,6 @@
 }
 .jn-count-title {
   margin: 0;
-  font-size: clamp(20px, 5.4vw, 26px);
-  color: var(--v5);
 }
 .jn-clock {
   display: flex;
@@ -89,14 +106,14 @@
   color: #fff;
 }
 .jn-unit span {
-  font: 500 9.5px/1 $font-mono;
+  font: 500 11px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mute);
 }
 .jn-count-date {
   margin: 0;
-  font: 500 10.5px/1.4 $font-mono;
+  font: 500 12px/1.4 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #a99ad6;
@@ -134,7 +151,7 @@
 }
 .jn-alt-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -144,7 +161,7 @@
   padding: 7px 11px;
   border-radius: 99px;
   box-shadow: inset 0 0 0 1px #ffffff1f;
-  font: 500 9.5px/1 $font-mono;
+  font: 500 11px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--v4);
@@ -153,7 +170,7 @@
 /* ===== committees: icon tabs over one shared panel ===== */
 .jn-roles .section-title,
 .jn-faq .section-title {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 .cb {
   display: grid;
@@ -167,13 +184,7 @@
   gap: 6px;
   margin: 0 0 -1px;
   padding: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-.cb-tabs::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
 }
 .cb-tab {
   position: relative;
@@ -282,18 +293,21 @@
 }
 .cb-panel p {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.7;
   color: #c9bce4;
 }
 .cb-min {
-  margin-top: 14px !important;
+  margin: 14px 0 0 !important;
   padding-top: 12px;
   border-top: 1px solid #ffffff12;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
   color: #a99ad6 !important;
 }
 .cb-min strong {
+  display: block;
+  margin-bottom: 4px;
   font-weight: 600;
   color: #cdbcf3;
 }
@@ -373,7 +387,7 @@
 .jn-faq-a p {
   margin: 0;
   padding: 0 16px 18px 39px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.7;
   color: var(--mute);
 }
@@ -388,7 +402,10 @@
 /* ===== desktop ===== */
 @include desktop-up {
   .jn-sec {
-    padding: 40px 0 14px;
+    padding: 72px 0 40px;
+  }
+  .jn .season-cycle {
+    padding: 72px 0 40px;
   }
   .jn-hero {
     padding: 132px 0 34px;
@@ -431,7 +448,7 @@
     border-radius: 20px;
   }
   .cb-panel-inner {
-    grid-template-columns: 132px minmax(0, 1fr);
+    grid-template-columns: 132px minmax(0, 1fr) minmax(0, 290px);
     align-items: center;
     gap: 30px;
   }
@@ -452,8 +469,15 @@
     max-width: 56ch;
   }
   .cb-min {
-    margin-top: 18px !important;
-    padding-top: 14px;
+    margin: 0 !important;
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    padding: 18px 20px;
+    border-top: 0;
+    border-radius: 16px;
+    background: #ffffff06;
+    box-shadow: inset 0 0 0 1px #ffffff12;
   }
   .jn-faq-a p {
     padding: 0 24px 22px 43px;
@@ -461,12 +485,29 @@
 }
 
 /* ===== How to apply: stage cards in a transparent, sideways-scrolling track ===== */
+.as-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
 .jn-apply-lead {
   margin: 10px 0 26px;
   max-width: 60ch;
   font-size: 15.5px;
   line-height: 1.6;
   color: var(--mute);
+}
+/* The slider arrows, reused: they sit in the heading row instead of over the track. */
+.as-nav {
+  display: none;
+  gap: 8px;
+  padding-bottom: 26px;
+}
+.as-nav .gm-arrow {
+  position: static;
+  inset: auto;
+  flex: none;
 }
 .as-track {
   display: flex;
@@ -476,7 +517,7 @@
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -574,38 +615,49 @@
 }
 .as-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   color: #c4b7e0;
 }
-.as-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.as-card p a {
+  color: #d9caff;
+  text-decoration: underline;
+  text-decoration-color: #7c59d280;
+  text-underline-offset: 2px;
+}
+.as-card p a:is(:hover, :focus-visible) {
+  color: #fff;
+}
+/* The card button is the site button; this only pins it to the bottom of the card. */
+.as-cta {
   align-self: flex-start;
   margin-top: auto;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font: 600 13.5px/1 Sora, sans-serif;
-  color: #fff !important;
-  text-decoration: none;
-  background: #7c59d2;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
 }
-.as-btn:is(:hover, :focus-visible) {
-  background: #8b68e2;
-  transform: translateY(-1px);
-}
-.as-btn.is-wait {
-  background: #ffffff0a;
-  color: #b4a4d8 !important;
-  box-shadow: inset 0 0 0 1px #ffffff1a;
+.as-card .btn {
+  min-height: 44px;
 }
 @include desktop-up {
+  /* The closing call to action ends this page too: intro on top, the two routes side by side. */
+  body:has(.hero9, nav) main.jn #join.closing-connect {
+    display: block !important;
+  }
+  body:has(.hero9, nav) main.jn #join.closing-connect > .closing-paths {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch;
+  }
+  body:has(.hero9, nav) main.jn #join .closing-intro {
+    margin: 0 0 28px !important;
+  }
+  .as-nav {
+    display: flex;
+  }
   .jn-apply-lead {
     margin-bottom: 30px;
+  }
+  .as-card .btn {
+    min-height: 0;
   }
   .as-track {
     gap: 20px;

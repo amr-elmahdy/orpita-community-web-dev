@@ -135,7 +135,7 @@
       links = created;
       const join = right.querySelector<HTMLAnchorElement>("a.btn");
       if (join && /^Home/.test(join.textContent ?? "")) {
-        join.setAttribute("href", BASE + "#join");
+        join.setAttribute("href", BASE + "join/");
         if (join.firstChild) join.firstChild.textContent = "Join";
       }
     }
@@ -214,7 +214,7 @@
       sheetGroups +
       '</div><div class="orp-sh-foot"><a class="orp-sh-join" href="' +
       BASE +
-      '#join">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
+      'join/">Join Orpita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>';
     document.body.appendChild(sheet);
 
     /* one dropdown open at a time */
