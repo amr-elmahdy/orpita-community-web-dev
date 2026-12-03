@@ -18,6 +18,14 @@ import FactIcon from "../article/FactIcon";
 import MoreArticles from "../article/MoreArticles";
 import Star from "../game/Star";
 import Avatar from "../game/Avatar";
+import QuickStats from "../game/QuickStats";
+import GameInfo from "../game/GameInfo";
+import GameGallery from "../game/GameGallery";
+import Ratings from "../game/Ratings";
+import Credits from "../game/Credits";
+import GameNews from "../game/GameNews";
+import { games } from "@/content";
+import { getGameFacts } from "@/data/games";
 import { teamBoard } from "@/data/team";
 import { ChipDemo, ModalDemo, PagerDemo, SelectClosed, SelectOpen, SliderDemo } from "./CgControls";
 
@@ -48,6 +56,10 @@ const COLOURS = [
 /** Component gallery: every building block the site uses so far, with its name and states. */
 export default function ComponentsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.how;
+  const game = games[0];
+  const facts = getGameFacts(game.slug);
+  const gt = game.text[locale];
+  const gallery = game.gallery.map((img, i) => ({ ...img, alt: gt.alts[i] ?? "" }));
   return (
     <>
       <SubNav locale={locale} messages={messages} path="components/" noLang />
@@ -232,6 +244,42 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
 
           <Spec name="NewsSection (components/shared/NewsSection.tsx)" note="Article cards in the shared news style: image, date, title, line, and a button. The card is not a link, the button is.">
             <MoreArticles current="" locale={locale} messages={messages} />
+          </Spec>
+
+          <Spec name="QuickStats (components/page/game/QuickStats.tsx)" note="The stat strip under a game hero, built from the verified facts for that game.">
+            <div className="gp cg-gp">
+              {facts && <QuickStats game={game} facts={facts} messages={messages} />}
+            </div>
+          </Spec>
+
+          <Spec name="GameInfo (components/page/game/GameInfo.tsx)" note="The summary block with the game info list beside it.">
+            <div className="gp cg-gp">
+              <GameInfo title={game.title} text={gt} messages={messages} />
+            </div>
+          </Spec>
+
+          <Spec name="GameGallery (components/page/game/GameGallery.tsx)" note="The gallery under the hero: the video first when there is one, then the screenshots, with the arrows, the dots and the pause chip.">
+            <div className="gp cg-gp">
+              <GameGallery video={game.youtube} images={gallery} messages={messages} />
+            </div>
+          </Spec>
+
+          <Spec name="Ratings (components/page/game/Ratings.tsx)" note="The judging scores, one bar per criterion, with the overall star.">
+            <div className="gp cg-gp">
+              {facts && <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} messages={messages} />}
+            </div>
+          </Spec>
+
+          <Spec name="Credits (components/page/game/Credits.tsx)" note="The credits list at the foot of a game page.">
+            <div className="gp cg-gp">
+              {game.credits ? <Credits credits={game.credits} /> : <p className="cg-p">This game has no credits block.</p>}
+            </div>
+          </Spec>
+
+          <Spec name="GameNews (components/page/game/GameNews.tsx)" note="The news cards at the foot of a game page.">
+            <div className="gp cg-gp">
+              {game.news && game.news.length > 0 ? <GameNews items={game.news} locale={locale} messages={messages} /> : <p className="cg-p">This game has no news cards.</p>}
+            </div>
           </Spec>
 
           <Spec name="Nav bar (identity-src/shared/nav-builder.ts)" note="Built at runtime, not a React component. States: default, scrolled, a menu open, and the phone sheet. On this page: the bar at the top, open Games to see the menu, and narrow the window for the phone sheet.">
