@@ -26,10 +26,6 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
                     </svg>
                   </span>
                   <div>
-                    <p className="ar-sec-kicker">
-                      {String(num).padStart(2, "0")}
-                      {b.kicker ? ` · ${b.kicker}` : ""}
-                    </p>
                     <h2>{b.heading}</h2>
                   </div>
                 </div>

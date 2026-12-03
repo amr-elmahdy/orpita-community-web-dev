@@ -13,7 +13,6 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
         <span className="gm-hero-glow" aria-hidden="true" />
         <div className="gm-hero-body wrap">
           <a className="ar-back" href={`/${locale}/`}>Back to home</a>
-          <span className="mono">Your data</span>
           <h1>Privacy</h1>
           <p>What we keep when you rate a game or leave a comment.</p>
         </div>

@@ -52,7 +52,6 @@ export default function UnderConstructionPage({
         <section className="orp-uc">
           <div className="box">
             <img src="/images/orpita.webp" alt="Orpita" />
-            <span className="mono">UNDER CONSTRUCTION</span>
             <h1>This page is under construction</h1>
             <p>
               We are still building it. Meanwhile, explore our games or read the

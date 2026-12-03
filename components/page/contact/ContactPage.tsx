@@ -99,7 +99,6 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
             <a className="ar-back" href={`/${locale}/`}>
               <Arrow /> {messages.pages.home}
             </a>
-            <span className="mono">Contact</span>
             <h1>Contact Orpita</h1>
             <p className="ct-lead">
               Four doors, one community. Pick yours and we will take it from there.
@@ -112,7 +111,6 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
             <ul className="ct-grid">
               {CARDS.map((card) => (
                 <li className="ct-card" key={card.title}>
-                  <span className="mono">{card.kicker}</span>
                   <h2>{card.title}</h2>
                   <p>{card.text}</p>
                   <div className="ct-actions">
@@ -136,7 +134,6 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
 
         <section className="ct-sec ct-social" aria-labelledby="ct-social-title">
           <div className="wrap">
-            <span className="mono">Socials</span>
             <h2 id="ct-social-title">Or find us anywhere</h2>
             <ul className="ct-social-row">
               {SOCIALS.map((s) => (

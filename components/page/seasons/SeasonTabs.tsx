@@ -117,9 +117,6 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
           <header className="sn-chapter-head">
             <div className="sn-chapter-copy">
               <div className="sn-chapter-top">
-                <span className="mono">
-                  {s.label} · {s.range}
-                </span>
                 <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
               </div>
               <h2>{s.tagline}</h2>
