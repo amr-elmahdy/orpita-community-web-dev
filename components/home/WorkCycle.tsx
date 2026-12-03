@@ -212,7 +212,6 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
               id={`phase-panel-${i}`}
               role="region"
             >
-              <span className="phase-label">{text[i].label}</span>
               <h3>{text[i].title}</h3>
               {text[i].paragraphs.map((text) => (
                 <p key={text}>{text}</p>

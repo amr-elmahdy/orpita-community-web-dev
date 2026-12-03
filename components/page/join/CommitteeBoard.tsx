@@ -87,8 +87,7 @@ export default function CommitteeBoard() {
             <h3>{committee.label}</h3>
             <p>{committee.blurb}</p>
             <p className="cb-min">
-              <span>To start</span>
-              {committee.minimum}
+              <strong>To start:</strong> {committee.minimum}
             </p>
           </div>
         </div>

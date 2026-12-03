@@ -297,13 +297,9 @@
   font-size: 13.5px !important;
   color: #a99ad6 !important;
 }
-.cb-min span {
-  display: block;
-  margin-bottom: 5px;
-  font: 600 10px/1 $font-mono;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8b7cb8;
+.cb-min strong {
+  font-weight: 600;
+  color: #cdbcf3;
 }
 
 /* ===== FAQ ===== */
