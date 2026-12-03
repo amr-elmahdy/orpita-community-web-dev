@@ -77,81 +77,48 @@ window.__orpBuildFoot = function (locale, copy) {
                 link(UNDER_CONSTRUCTION, "Presskit") +
                 link("/en/privacy/", "Privacy")) +
             '<div class="of-dc" data-of-dc>' +
-            '<div class="of-dc-head">' +
-            '<span class="of-dc-logo">' + iconSolid("dc") + "</span>" +
-            '<span class="of-dc-txt"><b data-of-dc-name>Orpita Discord</b>' +
-            '<small class="of-dc-status"><i class="of-dc-dot" data-of-dc-dot data-live="false" aria-hidden="true"></i>' +
-            '<span data-of-dc-count>Join the server</span></small></span>' +
-            "</div>" +
-            '<div class="of-dc-body" data-of-dc-body hidden>' +
-            '<p class="of-dc-label" data-of-dc-online-label>Online</p>' +
-            '<ul class="of-dc-members" data-of-dc-members></ul>' +
-            '<div class="of-dc-chans" data-of-dc-chans hidden>' +
-            '<p class="of-dc-label">Voice</p>' +
-            '<ul class="of-dc-chan-list" data-of-dc-chan-list></ul>' +
-            "</div>" +
-            "</div>" +
-            '<a class="of-dc-btn" href="' + DISCORD + '" target="_blank" rel="noopener noreferrer">Join Discord</a>' +
+            '<iframe class="of-dc-frame" data-of-dc-frame title="Orpita Game Dev Community on Discord" width="350" height="360" frameborder="0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" hidden></iframe>' +
+            '<a class="of-dc-btn" data-of-dc-fallback href="' + DISCORD + '" target="_blank" rel="noopener noreferrer" hidden>Join our Discord</a>' +
             "</div>" +
             "</div>" +
             '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';
-    /* Server preview in Discord's own widget layout: header, who is online, voice channels,
-       join button. With a nearly empty server the member list collapses and the block still
-       reads as a real widget; if the fetch fails it falls back to the plain join button. */
-    const dcName = element.querySelector("[data-of-dc-name]");
-    const dcCount = element.querySelector("[data-of-dc-count]");
-    const dcBody = element.querySelector("[data-of-dc-body]");
-    const dcMembers = element.querySelector("[data-of-dc-members]");
-    const dcChans = element.querySelector("[data-of-dc-chans]");
-    const dcChanList = element.querySelector("[data-of-dc-chan-list]");
-    const dcOnlineLabel = element.querySelector("[data-of-dc-online-label]");
-    const dcDot = element.querySelector("[data-of-dc-dot]");
-    fetch("https://discord.com/api/guilds/" + DISCORD_SERVER_ID + "/widget.json")
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-        var _a, _b, _c, _d;
-        if (!data)
-            return;
-        if (data.name && dcName)
-            dcName.textContent = data.name;
-        const online = (_a = data.presence_count) !== null && _a !== void 0 ? _a : (data.members ? data.members.length : 0);
-        if (dcCount)
-            dcCount.textContent = online === 1 ? "1 Online" : online + " Online";
-        if (dcDot)
-            dcDot.dataset.live = online > 0 ? "true" : "false";
-        const members = ((_b = data.members) !== null && _b !== void 0 ? _b : []).slice(0, 4);
-        if (dcMembers && members.length) {
-            dcMembers.innerHTML = members
-                .map((m) => {
-                var _a;
-                const name = ((_a = m.username) !== null && _a !== void 0 ? _a : "Member").replace(/[<>&]/g, "");
-                const avatar = m.avatar_url
-                    ? '<img src="' + m.avatar_url + '" alt="" loading="lazy" decoding="async">'
-                    : '<span class="of-dc-av of-dc-av-empty" aria-hidden="true"></span>';
-                return '<li class="of-dc-member">' + avatar + '<span class="of-dc-mname">' + name + "</span></li>";
-            })
-                .join("");
+    /* Discord's own server widget, embedded as the frame Discord publishes for it. The frame
+       is only loaded once the footer comes near the viewport, and the plain join button takes
+       its place if the frame cannot load. */
+    const dcFrame = element.querySelector("[data-of-dc-frame]");
+    const dcFallback = element.querySelector("[data-of-dc-fallback]");
+    if (dcFrame && dcFallback) {
+        let started = false;
+        let failed = false;
+        const showFallback = () => {
+            failed = true;
+            dcFrame.hidden = true;
+            dcFallback.hidden = false;
+        };
+        const load = () => {
+            if (started || failed)
+                return;
+            started = true;
+            dcFrame.src = "https://discord.com/widget?id=" + DISCORD_SERVER_ID + "&theme=dark";
+            dcFrame.hidden = false;
+            dcFallback.hidden = true;
+            const timer = window.setTimeout(showFallback, 12000);
+            dcFrame.addEventListener("load", () => window.clearTimeout(timer), { once: true });
+        };
+        dcFrame.addEventListener("error", showFallback);
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    io.disconnect();
+                    load();
+                }
+            }, { rootMargin: "400px" });
+            io.observe(dcFrame);
         }
-        if (dcOnlineLabel && !members.length)
-            dcOnlineLabel.hidden = true;
-        if (dcBody && (members.length || ((_c = data.channels) !== null && _c !== void 0 ? _c : []).length))
-            dcBody.hidden = false;
-        const chans = ((_d = data.channels) !== null && _d !== void 0 ? _d : []).slice(0, 3);
-        if (dcChanList && dcChans && chans.length) {
-            dcChanList.innerHTML = chans
-                .map((c) => {
-                var _a;
-                return '<li class="of-dc-chan"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>' +
-                    ((_a = c.name) !== null && _a !== void 0 ? _a : "Voice").replace(/[<>&]/g, "") +
-                    "</span></li>";
-            })
-                .join("");
-            dcChans.hidden = false;
+        else {
+            load();
         }
-    })
-        .catch(() => {
-        /* offline or blocked: the button still works */
-    });
+    }
     const copyLine = element.querySelector(".of-bot span");
     if (copyLine)
         copyLine.textContent = copy || "© Orpita Community";
