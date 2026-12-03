@@ -6,12 +6,6 @@
   display: flex;
   align-items: center;
 }
-.hg {
-  display: grid;
-  gap: 10px;
-  align-items: center;
-  width: 100%;
-}
 .stage {
   position: relative;
   height: 330px;
@@ -24,7 +18,7 @@
   width: 200px;
   cursor: pointer;
   animation: bob 4.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 40px #7c5cffaa) drop-shadow(0 20px 30px #0008);
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 67%, transparent)) drop-shadow(0 20px 30px #0008);
   transition: transform 0.3s;
   user-select: none;
 }
@@ -87,19 +81,11 @@
     rotate: 360deg;
   }
 }
-.r1 {
-  width: 290px;
-  height: 290px;
-  --t: 26s;
-}
 .r2 {
   width: 380px;
   height: 380px;
   --t: 38s;
   animation-direction: reverse;
-}
-.r2 i {
-  animation-direction: normal;
 }
 .ring b {
   position: absolute;
@@ -202,10 +188,6 @@ h1 {
   font-size: 13px;
   color: var(--mute);
 }
-.meta b .cnt {
-  font: inherit;
-  color: inherit;
-}
 .scroll {
   position: absolute;
   bottom: 20px;
@@ -240,7 +222,7 @@ h1 {
   border-block: 1px solid var(--line);
   padding: 20px 0;
   overflow: hidden;
-  background: linear-gradient(90deg, #05031a, #ffffff05, #05031a);
+  background: linear-gradient(90deg, var(--bg), #ffffff05, var(--bg));
 }
 .mqw {
   will-change: transform;

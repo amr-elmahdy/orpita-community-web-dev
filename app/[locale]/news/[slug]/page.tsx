@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <ArticlePage article={a} locale={locale} m={getMessages(locale)} />
+      <ArticlePage article={a} locale={locale} messages={getMessages(locale)} />
     </>
   );
 }

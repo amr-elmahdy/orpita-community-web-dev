@@ -5,16 +5,28 @@
   inherits: false;
   initial-value: 0deg;
 }
+/* Single source of truth for the site theme: the palette locked on the home
+   screen. Every partial consumes these variables; pages declare no colours of
+   their own (one-off decorative alpha values excepted). */
 :root {
-  --bg: #05031a;
-  --v1: #2a1a8c;
-  --v2: #4a2fe0;
-  --v3: #7c5cff;
-  --v4: #a894ff;
-  --v5: #d9d0ff;
-  --ink: #f5f3ff;
-  --mute: #9d98c9;
+  /* Surfaces and ink */
+  --bg: #040316;
+  --ink: #f5f0f8;
+  --mute: #d2d3da;
   --line: #ffffff14;
+  /* Glass ramps (translucent over --bg) */
+  --v1: rgba(34, 27, 78, 0.6);
+  --v2: rgba(46, 37, 104, 0.6);
+  /* Violet ramp */
+  --v3: #6a46b8;
+  --v4: #b9a4ff;
+  --v4-hi: #c9b8ff;
+  --v5: #ede8ff;
+  /* Bright accents for glows and gradient highlights */
+  --accent: #7c5cff;
+  --accent-deep: #4a2fe0;
+  /* Solid deep violet for gradient stops and text on accents */
+  --deep: #2a1a8c;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --mx: 50vw;
   --my: 30vh;
@@ -28,7 +40,13 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */
+  background-image: radial-gradient(
+    75% 40% at 100% 100%,
+    rgba(91, 63, 208, 0.14),
+    transparent 72%
+  );
   color: var(--ink);
   font:
     400 16px/1.65 Inter,
@@ -78,14 +96,6 @@ h3,
     background-position: 100% 0;
   }
 }
-/* ===== background stack ===== */
-.bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
 .mesh i {
   position: absolute;
   border-radius: 50%;
@@ -95,7 +105,7 @@ h3,
 .mesh i:nth-child(1) {
   width: 60vmax;
   height: 60vmax;
-  background: radial-gradient(circle, #4a2fe0, transparent 65%);
+  background: radial-gradient(circle, var(--accent-deep), transparent 65%);
   top: -25vmax;
   left: -20vmax;
   animation: dr1 22s ease-in-out infinite alternate;
@@ -103,7 +113,7 @@ h3,
 .mesh i:nth-child(2) {
   width: 50vmax;
   height: 50vmax;
-  background: radial-gradient(circle, #2a1a8c, transparent 65%);
+  background: radial-gradient(circle, var(--deep), transparent 65%);
   bottom: -20vmax;
   right: -15vmax;
   animation: dr2 26s ease-in-out infinite alternate;
@@ -111,7 +121,7 @@ h3,
 .mesh i:nth-child(3) {
   width: 34vmax;
   height: 34vmax;
-  background: radial-gradient(circle, #7c5cff88, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 53%, transparent), transparent 65%);
   top: 30vh;
   left: 35vw;
   animation: dr3 30s ease-in-out infinite alternate;
@@ -161,22 +171,6 @@ h3,
     transparent 70%
   );
 }
-.beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 240px;
-  background: linear-gradient(transparent, #7c5cff26, transparent);
-  animation: bm 9s linear infinite;
-  -webkit-mask: linear-gradient(
-    90deg,
-    transparent,
-    #000 30%,
-    #000 70%,
-    transparent
-  );
-  mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-}
 @keyframes bm {
   from {
     top: -260px;
@@ -190,15 +184,6 @@ h3,
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.vig {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    transparent 50%,
-    #05031acc 100%
-  );
 }
 .grain {
   position: fixed;
@@ -348,9 +333,6 @@ nav img {
   padding: 10px 18px;
   font-size: 13px;
 }
-.hit {
-  animation: hit 0.6s var(--ease);
-}
 @keyframes hit {
   0% {
     filter: blur(0);
@@ -367,20 +349,6 @@ nav img {
   100% {
     filter: blur(0);
   }
-}
-.attn {
-  animation: hit 0.7s var(--ease) 2 0.3s;
-}
-/* ===== reveal ===== */
-.rv {
-  opacity: 0;
-  transform: translateY(34px) skewY(1.5deg);
-  filter: blur(16px);
-  transition:
-    opacity 1s var(--ease),
-    transform 1s var(--ease),
-    filter 1s var(--ease);
-  transition-delay: var(--d, 0s);
 }
 .rv.in {
   opacity: 1;
@@ -470,7 +438,7 @@ nav img {
   border-radius: inherit;
   background: radial-gradient(
     380px circle at var(--px, 50%) var(--py, 50%),
-    #7c5cff2e,
+    color-mix(in srgb, var(--accent) 18%, transparent),
     transparent 45%
   );
   opacity: 0;

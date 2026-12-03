@@ -99,35 +99,6 @@
   color: #b9aec9 !important;
   max-width: 330px;
 }
-.gd-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  border-top: 1px solid #c4a4df21;
-  margin-top: 23px;
-  padding-top: 22px;
-}
-.gd-stats strong {
-  font-size: 31px;
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.055em;
-  color: #e1c9ff;
-  display: block;
-}
-.gd-stats span {
-  display: block;
-  font-size: 10px;
-  color: #b1a1c2;
-  margin-top: 8px;
-}
-.gd-context {
-  font:
-    400 8px/1.7 "JetBrains Mono",
-    monospace !important;
-  color: #8f809f !important;
-  margin-top: 14px !important;
-}
 .game-dossier dl {
   margin: 20px 0 19px;
   border-top: 1px solid #c4a4df21;
@@ -148,16 +119,6 @@
   margin: 0;
   text-align: right;
   color: #c6b9d6;
-}
-.gd-source {
-  font-size: 9px;
-  color: #b79acc;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.gd-source:hover {
-  color: #e4caff;
 }
 @include desktop-up {
   .gs {

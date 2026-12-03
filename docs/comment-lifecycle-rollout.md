@@ -1,4 +1,6 @@
-# Comment lifecycle: staged rollout, not released
+# Comment lifecycle rollout
+
+Status: released. The owner approved the steps below and they were executed; the preview builds with `NEXT_PUBLIC_COMMENT_LIFECYCLE=true` and the new rules are live.
 
 ## What changes
 
@@ -11,9 +13,9 @@
 
 ## Approval required before release
 
-The default preview leaves `NEXT_PUBLIC_COMMENT_LIFECYCLE` OFF. It does not claim that editing/article comments are active. Rules and indexes are staged in this dev repo only. The hosting workflow deploys hosting, not rules/indexes.
+These steps required owner approval and were executed together. The hosting workflow deploys hosting, not rules/indexes.
 
-Approve all these steps together before execution:
+The approved steps, in order:
 
 1. Non-destructive admin backfill for existing game/article comments: add `hidden:false` only if missing, preserve any existing true value; add integer `version:0` if missing. Preserve every other field and every document. Inventory first. No previous versions from before the feature can be reconstructed.
 2. Provision the staged `firestore.indexes.json` indexes and wait until ready. The hidden-filtered top-liked, top-disliked and random queries need these combinations.

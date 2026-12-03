@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- the locale and hash links are full
+   navigations on purpose, and /identity/uc.js enhances these plain anchors after load. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
@@ -5,10 +7,10 @@ import Arrow from "../../shared/Arrow";
 /** Landing page for links to pages that are not built yet. English copy on both routes. */
 export default function UnderConstructionPage({
   locale,
-  m,
+  messages,
 }: {
   locale: Locale;
-  m: Messages;
+  messages: Messages;
 }) {
   return (
     <>
@@ -20,18 +22,18 @@ export default function UnderConstructionPage({
           <a href={`/${locale}/#story`}>Story</a>
         </div>
         <div className="nr">
-          <div className="lang" role="group" aria-label={m.nav.language}>
+          <div className="lang" role="group" aria-label={messages.nav.language}>
             <a
               className="on"
               aria-current="true"
               hrefLang="en"
               lang="en"
-              title={m.nav.enLabel}
+              title={messages.nav.enLabel}
               href={"/en/"}
             >
               EN
             </a>
-            <a hrefLang="ar" lang="ar" title={m.nav.arLabel} href={"/ar/"}>
+            <a hrefLang="ar" lang="ar" title={messages.nav.arLabel} href={"/ar/"}>
               AR
             </a>
           </div>

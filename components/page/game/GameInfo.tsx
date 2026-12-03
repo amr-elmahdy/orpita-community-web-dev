@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { Block, GameText } from "@/content/types";
 import type { Messages } from "@/i18n";
+import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
 
 /** Plain formatted text for the popup: headings, paragraphs, short bullet lists and keycaps. No boxes. */
 function PopupBlocks({ blocks }: { blocks: Block[] }) {
@@ -67,70 +67,37 @@ function PopupBlocks({ blocks }: { blocks: Block[] }) {
  * publish date, last update and developers. It is a native <dialog>, so Escape, focus trapping and the
  * backdrop come from the browser. On phones it rises from the bottom as a sheet.
  */
-export default function GameInfo({ title, text, m }: { title: string; text: GameText; m: Messages }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    const onClose = () => {
-      document.documentElement.classList.remove("gp-locked");
-      opener.current?.focus();
-    };
-    d.addEventListener("close", onClose);
-    return () => d.removeEventListener("close", onClose);
-  }, []);
-
-  const open = () => {
-    document.documentElement.classList.add("gp-locked");
-    dialog.current?.showModal();
-  };
-  const close = () => dialog.current?.close();
+export default function GameInfo({ title, text, messages }: { title: string; text: GameText; messages: Messages }) {
+  const { dialog, opener, open, close } = useModalDialog();
   const { info } = text;
 
   return (
     <section className="gp-summary wrap">
       <p>{text.summary}</p>
       <button className="btn s sm" type="button" ref={opener} onClick={open} aria-haspopup="dialog">
-        {m.pages.gameInfo}
+        {messages.pages.gameInfo}
       </button>
-      <dialog
-        className="gp-dialog glass"
-        ref={dialog}
-        aria-labelledby="gp-dialog-title"
-        onClick={(e) => e.target === dialog.current && close()}
-      >
-        <div className="gp-dialog-head">
-          <h2 id="gp-dialog-title">{title}</h2>
-          <button className="gp-close" type="button" onClick={close} aria-label={m.pages.close}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-        <div className="gp-dialog-body">
+      <DialogShell dialog={dialog} labelledBy="gp-dialog-title" title={title} closeLabel={messages.pages.close} onClose={close}>
           <PopupBlocks blocks={text.about} />
           <table className="gp-info">
             <tbody>
               <tr>
-                <th scope="row">{m.pages.published}</th>
+                <th scope="row">{messages.pages.published}</th>
                 <td>{info.published}</td>
               </tr>
               {info.updated && (
                 <tr>
-                  <th scope="row">{m.pages.updated}</th>
+                  <th scope="row">{messages.pages.updated}</th>
                   <td>{info.updated}</td>
                 </tr>
               )}
               <tr>
-                <th scope="row">{m.pages.developers}</th>
+                <th scope="row">{messages.pages.developers}</th>
                 <td>{info.developers}</td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </dialog>
+      </DialogShell>
     </section>
   );
 }

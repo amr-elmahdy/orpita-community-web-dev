@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <UnderConstructionPage locale={locale} m={getMessages(locale)} />;
+  return <UnderConstructionPage locale={locale} messages={getMessages(locale)} />;
 }

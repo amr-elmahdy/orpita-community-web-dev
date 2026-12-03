@@ -1,8 +1,9 @@
 import { doc, getDoc, getFirestore, increment, serverTimestamp, writeBatch } from "firebase/firestore";
 import { app, existingUser, signedIn } from "../firebase-app";
 import type { GeneralRatings, NewRating, RatingsSource } from "./general";
+import { asNumber } from "../format";
 
-const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : 0);
+
 const KEYS = ["fun", "gameplay", "creativity", "audio", "visuals"] as const;
 
 /**
@@ -15,10 +16,10 @@ export const firebaseSource: RatingsSource = {
     const snap = await getDoc(doc(getFirestore(app()), "games", slug));
     if (!snap.exists()) return null;
     const d = snap.data();
-    const c = num(d.c);
+    const c = asNumber(d.c);
     if (c < 1) return null;
     const averages = {} as GeneralRatings["averages"];
-    for (const k of KEYS) averages[k] = num(d[`t_${k}`]) / c;
+    for (const k of KEYS) averages[k] = asNumber(d[`t_${k}`]) / c;
     return { count: c, averages };
   },
 

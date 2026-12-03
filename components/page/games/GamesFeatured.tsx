@@ -4,13 +4,13 @@ import Arrow from "../../shared/Arrow";
 import Wreath from "../game/Wreath";
 import { PlatformIcon } from "../Icons";
 import type { OverviewGame } from "./data";
-import { num } from "./data";
+import { formatNumber } from "@/lib/format";
 import SliderControls from "../../shared/SliderControls";
 import { useBannerTints } from "../../shared/panorama";
 import { useLoopSlider } from "../../shared/useLoopSlider";
+import { AUTO_ADVANCE_MS } from "@/lib/motion";
 
 /** Time each featured game stays on screen before the slider advances. */
-const AUTO_ADVANCE_MS = 6500;
 
 type Labels = { platforms: Record<string, string>; plays: string; rating: string; jam: string; primary: string; secondary: string; dots: string; prev: string; next: string };
 
@@ -58,11 +58,11 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
                     </div>
                   </div>
                   {g.record && (
-                    <div className="gm-rank" title={`#${num(g.record.rank)}`}>
+                    <div className="gm-rank" title={`#${formatNumber(g.record.rank)}`}>
                       <Wreath>
                         <small>Top</small>
                         <b dir="ltr">{g.record.top}%</b>
-                        <em dir="ltr">#{num(g.record.rank)}</em>
+                        <em dir="ltr">#{formatNumber(g.record.rank)}</em>
                       </Wreath>
                       <span>{g.record.label}</span>
                     </div>
@@ -72,13 +72,13 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
                 <dl className="gm-slide-stats">
                   <div>
                     <dt>{labels.plays}</dt>
-                    <dd>{num(g.plays)}</dd>
+                    <dd>{formatNumber(g.plays)}</dd>
                   </div>
                   {g.rating && (
                     <div>
                       <dt>{labels.rating}</dt>
                       <dd>
-                        {g.rating.value.toFixed(1)} <small>({num(g.rating.count)})</small>
+                        {g.rating.value.toFixed(1)} <small>({formatNumber(g.rating.count)})</small>
                       </dd>
                     </div>
                   )}

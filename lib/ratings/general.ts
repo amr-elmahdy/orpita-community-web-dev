@@ -39,11 +39,6 @@ export const ratingsConfigured = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJEC
 
 let source: RatingsSource | null = null;
 
-/** Override the source (tests, or another backend). */
-export const setRatingsSource = (s: RatingsSource | null) => {
-  source = s;
-};
-
 async function getSource(): Promise<RatingsSource | null> {
   if (source) return source;
   if (!ratingsConfigured) return null;
@@ -51,12 +46,11 @@ async function getSource(): Promise<RatingsSource | null> {
   return source;
 }
 
+/** Loads the aggregate. Null means not configured or nobody rated yet; a failure throws so the UI can show an error. */
 export async function loadGeneralRatings(slug: string): Promise<GeneralRatings | null> {
-  try {
-    return (await (await getSource())?.get(slug)) ?? null;
-  } catch {
-    return null;
-  }
+  const s = await getSource();
+  if (!s) return null;
+  return s.get(slug);
 }
 
 export async function hasRatedGeneral(slug: string): Promise<boolean> {

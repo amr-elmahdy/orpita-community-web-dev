@@ -1,5 +1,8 @@
+/** Auto-advance dwell for the site carousels and sliders (featured news, featured games, game gallery). */
+export const AUTO_ADVANCE_MS = 6500;
+
 /** Shared event used by the hero pause control to pause WebGL scenes. */
-export const HERO_MOTION_EVENT = 'hero-motion';
+const HERO_MOTION_EVENT = 'hero-motion';
 
 export function prefersReducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;

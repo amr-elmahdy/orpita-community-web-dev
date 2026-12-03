@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-const R = 42;
+const RADIUS = 42;
 const LEAVES = 12;
 /** Sparkle positions on the sprays: x, y, scale, twinkle delay (s). */
 const SPARKS: [number, number, number, number][] = [
@@ -12,7 +12,7 @@ const leaf = (len: number, w: number) => `M0 0C${w} ${-len * 0.3} ${w} ${-len * 
 /** Two mirrored wheat sprays with berries, a ribbon and a glowing disc. Drawn in code so it scales cleanly and takes the theme colours. */
 export default function Wreath({ children }: { children: React.ReactNode }) {
   const id = useId();
-  const pt = (t: number) => [60 - R * Math.sin(t), 60 + R * Math.cos(t)] as const;
+  const pt = (t: number) => [60 - RADIUS * Math.sin(t), 60 + RADIUS * Math.cos(t)] as const;
   const spray = (flip: boolean) => {
     const t0 = 0.32;
     const t1 = 2.72;

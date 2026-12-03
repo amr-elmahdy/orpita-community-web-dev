@@ -3,8 +3,8 @@
 .gp-credits {
   margin-top: 48px;
   padding: 36px 0;
-  border-top: 1px solid #c4b5fd44;
-  border-bottom: 1px solid #c4b5fd44;
+  border-top: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
 }
 .gp-credits h2 {
   margin: 0 0 20px;
@@ -85,5 +85,5 @@
   color: var(--ink);
 }
 .gp-credit span {
-  color: #d9ccff;
+  color: var(--v5);
 }

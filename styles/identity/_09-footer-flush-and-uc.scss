@@ -22,17 +22,6 @@ body:has(.hero9, nav) .orp-foot {
   grid-template-columns: 1.5fr 1fr 1fr 1fr 1.4fr;
   gap: 36px;
 }
-.orp-foot .of-col a.of-soc {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.orp-foot .of-soc svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: #c9b8ff;
-}
 .orp-foot .of-col a {
   width: auto;
 }
@@ -93,7 +82,7 @@ body:has(.hero9, nav) .orp-foot {
   color: #fff;
 }
 .orp-uc p {
-  color: #d2d3da;
+  color: var(--mute);
   line-height: 1.7;
   margin: 0 0 28px;
 }

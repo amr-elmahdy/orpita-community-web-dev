@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { commentLifecycleEnabled, removeComment, commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
 import CommentForm from "./CommentForm";
+import { STAR_PATH } from "./star-path";
 
 function Thumb({ up }: { up: boolean }) {
   return (
@@ -92,7 +93,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         {c.avg != null && (
           <span className="gp-comment-rate" dir="ltr" aria-label={`Rated ${c.avg.toFixed(1)} out of 5`}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path d="M12.00,3.60 L14.70,9.18 L20.84,10.03 L16.37,14.32 L17.47,20.42 L12.00,17.50 L6.53,20.42 L7.63,14.32 L3.16,10.03 L9.30,9.18 Z" />
+              <path d={STAR_PATH} />
             </svg>
             {c.avg.toFixed(1)}
           </span>
@@ -133,13 +134,33 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
 }
 
 /** Side-scrolling comments: the 3 most liked plus 2 random. Auto-advances until hovered or focused; never on touch devices. */
-export default function Comments({ slug, empty = "No comments yet. Rate the game and be the first to leave one." }: { slug: string; empty?: string }) {
+export default function Comments({
+  slug,
+  empty = "No comments yet. Rate the game and be the first to leave one.",
+  loadingLabel = "Loading comments",
+  loadError = "Comments could not be loaded.",
+  retry = "Try again",
+}: {
+  slug: string;
+  empty?: string;
+  loadingLabel?: string;
+  loadError?: string;
+  retry?: string;
+}) {
   const [items, setItems] = useState<GameComment[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const paused = useRef(false);
   const load = useCallback(() => {
-    loadComments(slug).then(setItems);
+    loadComments(slug).then(
+      (cs) => {
+        setItems(cs);
+        setFailed(false);
+      },
+      // A failed reload keeps the comments already on screen; only a failed first load shows the error.
+      () => setFailed(true),
+    );
   }, [slug]);
 
   useEffect(() => {
@@ -185,6 +206,25 @@ export default function Comments({ slug, empty = "No comments yet. Rate the game
           </span>
         )}
       </div>
+      {items === null && !failed && (
+        <ul className="gp-comments-track" aria-busy="true" aria-label={loadingLabel}>
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="gp-skel glass" aria-hidden="true">
+              <span className="gp-skel-line" />
+              <span className="gp-skel-line" />
+              <span className="gp-skel-line short" />
+            </li>
+          ))}
+        </ul>
+      )}
+      {items === null && failed && (
+        <p className="gp-comments-empty glass" role="alert">
+          {loadError}{" "}
+          <button type="button" className="gp-retry" onClick={() => { setFailed(false); load(); }}>
+            {retry}
+          </button>
+        </p>
+      )}
       {items && items.length === 0 && (
         <p className="gp-comments-empty glass">{empty}</p>
       )}

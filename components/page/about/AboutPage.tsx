@@ -17,7 +17,7 @@ const STATS = [
 ];
 
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
-export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }) {
+export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
       <div className="quiet-bg">
@@ -26,13 +26,13 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
         <i />
         <i />
       </div>
-      <SubNav locale={locale} m={m} path="about/" />
+      <SubNav locale={locale} messages={messages} path="about/" />
       <main id="main-content" className="cp gm ab" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
             <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {m.pages.home}
+              <Arrow /> {messages.pages.home}
             </a>
             <span className="mono">Orpita Community</span>
             <h1>About Orpita Community</h1>
@@ -74,7 +74,7 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
           </div>
         </section>
 
-        <HowWeWork locale={locale} m={m} cycle={false} />
+        <HowWeWork locale={locale} messages={messages} cycle={false} />
 
         <section className="ab-sec ab-team" id="team" aria-labelledby="ab-team-title">
           <div className="wrap">
@@ -97,9 +97,9 @@ export default function AboutPage({ locale, m }: { locale: Locale; m: Messages }
           </div>
         </section>
 
-        <Join locale={locale} m={m} />
+        <Join locale={locale} messages={messages} />
       </main>
-      <Footer m={m} />
+      <Footer messages={messages} />
     </>
   );
 }
