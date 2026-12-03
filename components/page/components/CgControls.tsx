@@ -7,6 +7,17 @@ import SliderControls from "../../shared/SliderControls";
 import PauseChip from "../../shared/PauseChip";
 import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
 
+/** The chip is normally over a screenshot; on the gallery the stage is a plain frame. */
+const STAGE: React.CSSProperties = {
+  position: "relative",
+  width: 220,
+  height: 130,
+  borderRadius: 16,
+  background: "linear-gradient(135deg, #2a1a52, #150a2e)",
+  boxShadow: "inset 0 0 0 1px #ffffff26",
+  overflow: "hidden",
+};
+
 const SORTS: Opt<"new" | "old" | "az">[] = [
   { value: "new", label: "Newest first" },
   { value: "old", label: "Oldest first" },
@@ -78,10 +89,10 @@ export function ChipDemo() {
   const [paused, setPaused] = useState(false);
   return (
     <div className="cg-row">
-      <div className="gstage cg-stage chip-show">
+      <div className="gstage cg-stage chip-show" style={STAGE}>
         <PauseChip paused={paused} onToggle={() => setPaused((p) => !p)} pauseLabel="Pause" resumeLabel="Play" />
       </div>
-      <div className="gstage cg-stage chip-show">
+      <div className="gstage cg-stage chip-show" style={STAGE}>
         <PauseChip paused onToggle={() => {}} pauseLabel="Pause" resumeLabel="Play" />
       </div>
     </div>
