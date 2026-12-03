@@ -13,6 +13,11 @@ import { applySteps } from "@/data/apply-steps";
 import { committees } from "@/data/join";
 import { roles } from "@/data/roles";
 import TeamCard from "../../shared/TeamCard";
+import CtaBanner from "../article/CtaBanner";
+import FactIcon from "../article/FactIcon";
+import MoreArticles from "../article/MoreArticles";
+import Star from "../game/Star";
+import Avatar from "../game/Avatar";
 import { teamBoard } from "@/data/team";
 import { ChipDemo, ModalDemo, PagerDemo, SelectClosed, SelectOpen, SliderDemo } from "./CgControls";
 
@@ -176,6 +181,57 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
               <TeamCard member={teamBoard[0]} />
               <TeamCard member={{ name: "Nour Adel", role: "Head of Art" }} />
             </div>
+          </Spec>
+
+          <Spec name="Star (components/page/game/Star.tsx)" note="A rating star, filled from the bottom in proportion. States: empty, half, full.">
+            <div className="cg-row">
+              {[0, 2.5, 4, 5].map((v) => (
+                <span className="cg-starrow" key={v}>
+                  <Star value={v} />
+                  <code>{v}</code>
+                </span>
+              ))}
+            </div>
+          </Spec>
+
+          <Spec name="Avatar (components/page/game/Avatar.tsx)" note="The built-in comment avatar, one per number, and the round image form for imported comments.">
+            <div className="cg-row">
+              {[0, 1, 2, 3].map((n) => (
+                <Avatar key={n} value={n} />
+              ))}
+              <Avatar value={1} size={32} />
+            </div>
+          </Spec>
+
+          <Spec name="FactIcon (components/page/article/FactIcon.tsx)" note="The icon on a facts tile, picked from the tile label by keyword. Shown for each keyword it knows, and the star it falls back to.">
+            <ul className="cg-icons">
+              {["Dates", "Time", "Team", "Overall score", "Theme", "Audio", "Artwork", "Categories", "Narrative", "Innovation", "Gameplay", "Enjoyment", "Competing", "Team spread", "No keyword here"].map((l) => (
+                <li key={l}>
+                  <span className="as-ico" aria-hidden="true">
+                    <FactIcon label={l} />
+                  </span>
+                  <code>{l}</code>
+                </li>
+              ))}
+            </ul>
+          </Spec>
+
+          <Spec name="CtaBanner (components/page/article/CtaBanner.tsx)" note="The banner at the end of an article. States: with a heading and a line, line only, and with the source line under the button.">
+            <div className="cg-stack">
+              <CtaBanner
+                heading="Read the whole story"
+                text="The full write-up, with the numbers and the screenshots."
+                label="Open the article"
+                href="#top"
+                sourceWord="Source"
+              />
+              <CtaBanner label="Open the article" href="#top" sourceWord="Source" />
+              <CtaBanner label="Open the article" href="#top" source={{ label: "Orpita news", href: "#top" }} sourceWord="Source" />
+            </div>
+          </Spec>
+
+          <Spec name="NewsSection (components/shared/NewsSection.tsx)" note="Article cards in the shared news style: image, date, title, line, and a button. The card is not a link, the button is.">
+            <MoreArticles current="" locale={locale} messages={messages} />
           </Spec>
 
           <Spec name="Nav bar (identity-src/shared/nav-builder.ts)" note="Built at runtime, not a React component. States: default, scrolled, a menu open, and the phone sheet. On this page: the bar at the top, open Games to see the menu, and narrow the window for the phone sheet.">

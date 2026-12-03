@@ -189,3 +189,21 @@
   font: 600 12.5px/1.4 $font-mono;
   color: #d9caff;
 }
+.cg-starrow {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.cg-starrow code {
+  font: 600 11px/1 $font-mono;
+  color: #d9caff;
+}
+/* The article banner animates in on the article page; here it is always in its
+   finished state. */
+.cg .ar-banner {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  visibility: visible !important;
+  filter: none !important;
+}
