@@ -76,32 +76,77 @@ window.__orpBuildFoot = function (locale, copy) {
             column("Resources", link(UNDER_CONSTRUCTION, "Game-dev research") +
                 link(UNDER_CONSTRUCTION, "Presskit") +
                 link("/en/privacy/", "Privacy")) +
-            '<div class="of-dc">' +
-            '<a class="of-dc-head" href="' + DISCORD + '" target="_blank" rel="noopener noreferrer">' +
+            '<div class="of-dc" data-of-dc>' +
+            '<div class="of-dc-head">' +
             '<span class="of-dc-logo">' + iconSolid("dc") + "</span>" +
             '<span class="of-dc-txt"><b data-of-dc-name>Orpita Discord</b>' +
-            '<small data-of-dc-count>Join the server</small></span>' +
-            "</a>" +
-            '<p class="of-dc-note">Chat, jams and season updates, every day.</p>' +
-            '<a class="of-dc-btn" href="' + DISCORD + '" target="_blank" rel="noopener noreferrer">Join the Discord</a>' +
+            '<small class="of-dc-status"><i class="of-dc-dot" data-of-dc-dot data-live="false" aria-hidden="true"></i>' +
+            '<span data-of-dc-count>Join the server</span></small></span>' +
+            "</div>" +
+            '<div class="of-dc-body" data-of-dc-body hidden>' +
+            '<p class="of-dc-label" data-of-dc-online-label>Online</p>' +
+            '<ul class="of-dc-members" data-of-dc-members></ul>' +
+            '<div class="of-dc-chans" data-of-dc-chans hidden>' +
+            '<p class="of-dc-label">Voice</p>' +
+            '<ul class="of-dc-chan-list" data-of-dc-chan-list></ul>' +
+            "</div>" +
+            "</div>" +
+            '<a class="of-dc-btn" href="' + DISCORD + '" target="_blank" rel="noopener noreferrer">Join Discord</a>' +
             "</div>" +
             "</div>" +
             '<div class="of-bot"><span></span><a href="#top" class="of-up"></a></div>';
-    /* Server preview: the widget JSON only carries the name and who is online. When it is
-       empty or the fetch fails the block keeps the plain join button. */
+    /* Server preview in Discord's own widget layout: header, who is online, voice channels,
+       join button. With a nearly empty server the member list collapses and the block still
+       reads as a real widget; if the fetch fails it falls back to the plain join button. */
     const dcName = element.querySelector("[data-of-dc-name]");
     const dcCount = element.querySelector("[data-of-dc-count]");
+    const dcBody = element.querySelector("[data-of-dc-body]");
+    const dcMembers = element.querySelector("[data-of-dc-members]");
+    const dcChans = element.querySelector("[data-of-dc-chans]");
+    const dcChanList = element.querySelector("[data-of-dc-chan-list]");
+    const dcOnlineLabel = element.querySelector("[data-of-dc-online-label]");
+    const dcDot = element.querySelector("[data-of-dc-dot]");
     fetch("https://discord.com/api/guilds/" + DISCORD_SERVER_ID + "/widget.json")
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-        var _a;
+        var _a, _b, _c, _d;
         if (!data)
             return;
         if (data.name && dcName)
             dcName.textContent = data.name;
-        const online = (_a = data.presence_count) !== null && _a !== void 0 ? _a : 0;
-        if (dcCount) {
-            dcCount.textContent = online > 0 ? online + (online === 1 ? " online now" : " online now") : "Be the first to say hi";
+        const online = (_a = data.presence_count) !== null && _a !== void 0 ? _a : (data.members ? data.members.length : 0);
+        if (dcCount)
+            dcCount.textContent = online === 1 ? "1 Online" : online + " Online";
+        if (dcDot)
+            dcDot.dataset.live = online > 0 ? "true" : "false";
+        const members = ((_b = data.members) !== null && _b !== void 0 ? _b : []).slice(0, 4);
+        if (dcMembers && members.length) {
+            dcMembers.innerHTML = members
+                .map((m) => {
+                var _a;
+                const name = ((_a = m.username) !== null && _a !== void 0 ? _a : "Member").replace(/[<>&]/g, "");
+                const avatar = m.avatar_url
+                    ? '<img src="' + m.avatar_url + '" alt="" loading="lazy" decoding="async">'
+                    : '<span class="of-dc-av of-dc-av-empty" aria-hidden="true"></span>';
+                return '<li class="of-dc-member">' + avatar + '<span class="of-dc-mname">' + name + "</span></li>";
+            })
+                .join("");
+        }
+        if (dcOnlineLabel && !members.length)
+            dcOnlineLabel.hidden = true;
+        if (dcBody && (members.length || ((_c = data.channels) !== null && _c !== void 0 ? _c : []).length))
+            dcBody.hidden = false;
+        const chans = ((_d = data.channels) !== null && _d !== void 0 ? _d : []).slice(0, 3);
+        if (dcChanList && dcChans && chans.length) {
+            dcChanList.innerHTML = chans
+                .map((c) => {
+                var _a;
+                return '<li class="of-dc-chan"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>' +
+                    ((_a = c.name) !== null && _a !== void 0 ? _a : "Voice").replace(/[<>&]/g, "") +
+                    "</span></li>";
+            })
+                .join("");
+            dcChans.hidden = false;
         }
     })
         .catch(() => {
