@@ -30,13 +30,13 @@
   gap: clamp($space-1, 1.5vw, $space-3);
   font: 650 clamp(120px, 20vw, 180px) / 0.9 Sora, system-ui, sans-serif;
   letter-spacing: -0.06em;
-  color: #fff;
+  color: $c-white;
   text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .nf-d {
   position: relative;
   display: block;
-  background: linear-gradient(180deg, #fff 30%, var(--v4));
+  background: linear-gradient(180deg, $c-white 30%, var(--v4));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -140,10 +140,10 @@
   padding: $space-3 $space-6;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff0f;
+  background: $c-white-0f;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  color: #fff;
+  color: $c-white;
   font: 600 14px Sora, system-ui, sans-serif;
   text-decoration: none;
   transition: background 0.25s ease, border-color 0.25s ease;
@@ -254,7 +254,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .nf-ghost:hover {
-    background: #ffffff20;
+    background: $c-white-20;
     border-color: color-mix(in srgb, var(--v4) 53%, transparent);
   }
 }

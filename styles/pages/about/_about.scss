@@ -33,8 +33,8 @@
   padding: $space-2 $space-3;
   border: 0;
   border-radius: $radius-pill;
-  background: #ffffff08;
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+  background: $c-white-08;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
   color: var(--mute);
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.12em;
@@ -42,7 +42,7 @@
   cursor: pointer;
 }
 .ab-media-pause:hover {
-  color: #fff;
+  color: $c-white;
 }
 /* The site's own media frame (.gstage), with a static image instead of the slider. */
 .ab-media .gstage {
@@ -94,7 +94,7 @@
   font-size: clamp($fs-lg, 5vw, $fs-2xl);
   font-weight: 650;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: $c-white;
 }
 .ab-stats span {
   font: 500 12px/1.2 $font-mono;
@@ -130,7 +130,7 @@
   border-radius: $radius-lg;
   overflow: hidden;
   background: #0b0725;
-  box-shadow: inset 0 0 0 1px #ffffff12;
+  box-shadow: inset 0 0 0 1px $c-white-12;
   text-decoration: none;
   transition:
     transform 0.45s var(--ease),
@@ -186,7 +186,7 @@
   font-size: $fs-base;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: #fff;
+  color: $c-white;
 }
 .ab-role {
   margin: $space-1 $space-3 0;
@@ -215,7 +215,7 @@
 }
 .ab-li:hover,
 .ab-li:focus-visible {
-  color: #fff;
+  color: $c-white;
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
@@ -247,7 +247,7 @@
     transform: translateY(-4px);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent),
-      0 20px 44px -26px #000;
+      0 20px 44px -26px $c-black;
   }
 }
 @include reduced-motion {

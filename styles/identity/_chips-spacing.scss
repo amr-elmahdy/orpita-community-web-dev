@@ -85,7 +85,7 @@ html.orp-hero-off .hero9 *:after {
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
   text-transform: none !important;
-  color: #fff !important;
+  color: $c-white !important;
   margin: 0 0 $space-2 !important;
   line-height: 1.25;
 }
@@ -124,10 +124,10 @@ body[data-ui="identity"] #join .orp-roles {
 body[data-ui="identity"] #join .orp-roles.orp-fade {
   -webkit-mask-image: linear-gradient(
     90deg,
-    #000 calc(100% - 40px),
+    $c-black calc(100% - 40px),
     transparent
   );
-  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, $c-black calc(100% - 40px), transparent);
 }
 body[data-ui="identity"] #join .orp-roles::-webkit-scrollbar {
   display: none;
@@ -177,13 +177,13 @@ body[data-ui="identity"]::before {
     180deg,
     transparent 0,
     transparent calc(var(--orp-hh, 700px) - 20px),
-    #000 calc(var(--orp-hh, 700px) + 200px)
+    $c-black calc(var(--orp-hh, 700px) + 200px)
   );
   mask-image: linear-gradient(
     180deg,
     transparent 0,
     transparent calc(var(--orp-hh, 700px) - 20px),
-    #000 calc(var(--orp-hh, 700px) + 200px)
+    $c-black calc(var(--orp-hh, 700px) + 200px)
   );
 }
 

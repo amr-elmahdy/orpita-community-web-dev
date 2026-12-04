@@ -19,8 +19,8 @@
   z-index: $z-below;
   isolation: isolate;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, $c-black 0%, $c-black 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, $c-black 0%, $c-black 62%, transparent 100%);
 }
 .ar-hero-img {
   position: absolute;
@@ -57,8 +57,8 @@
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 56px 56px;
-  -webkit-mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
-  mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
+  -webkit-mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
 }
 .ar-hero-glow {
   position: absolute;
@@ -110,7 +110,7 @@
 }
 .ar-hero h1 {
   margin: 0;
-  color: #fff;
+  color: $c-white;
   font-size: $fs-page-h1;
   font-weight: 650;
   line-height: 1.15;
@@ -185,8 +185,8 @@
   background-image:
     radial-gradient(circle 425px at 0% 600px, color-mix(in srgb, var(--accent-deep) 20%, transparent), transparent 68%),
     radial-gradient(circle 425px at 100% 1500px, color-mix(in srgb, var(--accent-deep) 20%, transparent), transparent 68%),
-    linear-gradient(#ffffff05 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    linear-gradient($c-white-05 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-05 1px, transparent 1px);
   background-size:
     100% 2400px,
     100% 2400px,

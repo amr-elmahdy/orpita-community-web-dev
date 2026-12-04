@@ -8,11 +8,11 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 58 | 58 |
-| Lines | 15,167 | 15,167 |
+| Files | 59 | 59 |
+| Lines | 15,210 | 15,210 |
 | Rules | 2,822 | 2,822 |
 | `!important` | 657 | 657 |
-| Hex colours | 672 | 672 |
+| Hex colours | 446 | 446 |
 | Distinct hex | 360 | 360 |
 | `rgba()` | 194 | 194 |
 | Token references | 740 | 740 |
@@ -62,3 +62,8 @@ files 74 -> 58, `!important` 671 -> 657, hex 768 -> 672, distinct hex 397 -> 360
 distinct font sizes 76 -> 65, id hacks 29 -> 20, `:has()` 463 -> 0, duplicate selectors 208 -> 149.
 
 A refactor that lowers a counter lowers the budget in the same commit, so the gate keeps the gain.
+
+The colour layer is the first step of phase 7: `styles/base/_colors.scss` names white, black and the 32-step
+white alpha ramp, and 226 literals across the tree now reference those names. The built stylesheet is
+byte-identical to the build before the change, so no pixel moved; `hex` fell from 672 to 446 and the
+remaining distinct colours (360) are the next increment.

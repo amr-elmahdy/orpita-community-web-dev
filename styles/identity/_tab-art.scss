@@ -166,15 +166,15 @@
     -webkit-mask: radial-gradient(
       circle,
       transparent 47px,
-      #000 48px,
-      #000 53px,
+      $c-black 48px,
+      $c-black 53px,
       transparent 54px
     );
     mask: radial-gradient(
       circle,
       transparent 47px,
-      #000 48px,
-      #000 53px,
+      $c-black 48px,
+      $c-black 53px,
       transparent 54px
     );
     animation: orpSweep 10s linear infinite;
@@ -190,7 +190,7 @@
     pointer-events: none;
     background: radial-gradient(
       circle at 50% 3px,
-      #fff 0,
+      $c-white 0,
       #e6dcff 3px,
       rgba(201, 184, 255, 0) 6px
     );

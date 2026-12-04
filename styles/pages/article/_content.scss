@@ -15,7 +15,7 @@
   padding: $space-1 $space-2 $space-1 $space-2;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #ffffff12;
+  background: $c-white-12;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font: 500 12px/1 "JetBrains Mono", monospace;

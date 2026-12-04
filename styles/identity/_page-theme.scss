@@ -91,7 +91,7 @@ body[data-ui="identity"] .ticker-toggle {
 }
 body[data-ui="identity"] .btn:not(.s) {
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 0 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
@@ -103,19 +103,19 @@ body[data-ui="identity"] .journey-news .btn,
 body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn {
   background: rgba(106, 70, 184, 0.22) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
 body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 0 !important;
 }
 body[data-ui="identity"] #join .closing-path .closing-business,
 body[data-ui="identity"] #join .closing-path:last-child .btn {
   background: rgba(106, 70, 184, 0.22) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
@@ -140,7 +140,7 @@ body[data-ui="identity"] .work-tab {
   color: var(--ink) !important;
 }
 body[data-ui="identity"] .work-tab .num {
-  color: #fff !important;
+  color: $c-white !important;
   
   background: var(--v1) !important;
 }
@@ -160,15 +160,15 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
-  background: #fff !important;
+  background: $c-white !important;
   color: #3a3268 !important;
-  border-color: #fff !important;
+  border-color: $c-white !important;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
-  color: #fff !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
-  background: #fff !important;
+  background: $c-white !important;
   box-shadow: none !important;
 }
 body[data-ui="identity"] .work-panel,
@@ -186,7 +186,7 @@ body[data-ui="identity"] .work-phase {
   border-color: rgba(201, 184, 255, 0.25) !important;
 }
 body[data-ui="identity"] .diagram-node {
-  color: #fff !important;
+  color: $c-white !important;
   border-color: rgba(201, 184, 255, 0.45) !important;
   background: var(--v1) !important;
 }
@@ -198,7 +198,7 @@ body[data-ui="identity"] .work-tab .tab-icon {
   color: var(--mute) !important;
 }
 body[data-ui="identity"] .role-icon {
-  color: #fff !important;
+  color: $c-white !important;
   border: 1px solid var(--line) !important;
   background: linear-gradient(
     135deg,
@@ -209,7 +209,7 @@ body[data-ui="identity"] .role-icon {
 body[data-ui="identity"] .role-new,
 body[data-ui="identity"] .roles-grid .role-icon .role-new {
   background: rgba(201, 184, 255, 0.24) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 1px solid var(--line) !important;
 }
 body[data-ui="identity"] .gstage {
@@ -232,7 +232,7 @@ body[data-ui="identity"] .jam-results > div {
   border-color: rgba(201, 184, 255, 0.18) !important;
 }
 body[data-ui="identity"] .jam-results strong {
-  color: #fff !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] .gt.on {
   border-color: var(--v3) !important;
@@ -255,7 +255,7 @@ body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:afte
   box-shadow: 0 0 18px rgba(106, 70, 184, 0.7) !important;
 }
 body[data-ui="identity"] .journey-next h3 {
-  color: #fff !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
@@ -332,7 +332,7 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
     var(--v2) 88%
   ) !important;
   border-radius: $radius-xl 0 0 $radius-xl !important;
-  color: #fff !important;
+  color: $c-white !important;
 }
 @media (max-width: 759px) {
   body[data-ui="identity"] .work-phase {

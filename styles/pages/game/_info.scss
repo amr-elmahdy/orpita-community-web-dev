@@ -11,7 +11,7 @@
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: $c-white;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -95,8 +95,8 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #ffffff0f;
-  color: #fff;
+  background: $c-white-0f;
+  color: $c-white;
   cursor: pointer;
   padding: 0;
 }

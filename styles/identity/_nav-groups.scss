@@ -40,7 +40,7 @@
 .orp-tr:hover,
 .orp-g[data-open] .orp-tr,
 .orp-tr.orp-on {
-  color: #fff;
+  color: $c-white;
 }
 .orp-tr:hover,
 .orp-g[data-open] .orp-tr {
@@ -122,7 +122,7 @@
 .orp-di:hover,
 .orp-di:focus-visible {
   background: rgba(124, 89, 210, 0.3);
-  color: #fff;
+  color: $c-white;
 }
 .orp-soc svg {
   width: 20px;
@@ -140,7 +140,7 @@
     border: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: $c-white;
     margin-inline-start: auto;
     cursor: pointer;
     flex: none;
@@ -180,7 +180,7 @@
   .orp-sh-name {
     font-size: $fs-md;
     font-weight: 600;
-    color: #fff;
+    color: $c-white;
     letter-spacing: -0.01em;
   }
   .orp-sh-x {
@@ -189,7 +189,7 @@
     border: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: $c-white;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -221,7 +221,7 @@
     font: inherit;
     font-size: $fs-lg;
     font-weight: 600;
-    color: #fff;
+    color: $c-white;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -276,7 +276,7 @@
   }
   .orp-si:active {
     background: rgba(124, 89, 210, 0.35);
-    color: #fff;
+    color: $c-white;
   }
   html.orp-sh-lock {
     overflow: hidden;

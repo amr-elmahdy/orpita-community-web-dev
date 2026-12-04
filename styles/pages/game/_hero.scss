@@ -18,8 +18,8 @@
   object-position: center;
   z-index: -2;
   /* Fade the banner into the page background instead of painting a colour over it. */
-  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
 }
 .gp-hero:after {
   content: "";
@@ -42,7 +42,7 @@
   object-fit: cover;
   border-radius: $radius-xl;
   border: 1px solid var(--line);
-  box-shadow: 0 16px 40px -12px #000;
+  box-shadow: 0 16px 40px -12px $c-black;
 }
 .gp-id-text {
   min-width: 0;
@@ -74,7 +74,7 @@
   padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff12;
+  background: $c-white-12;
   font-size: $fs-xs;
   color: var(--ink);
 }
@@ -178,7 +178,7 @@
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: $c-white;
   cursor: pointer;
   display: grid;
   place-items: center;

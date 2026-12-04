@@ -1,4 +1,5 @@
 @use "sass:map";
+@forward "colors";
 
 // Design tokens shared by every partial. Colours stay as CSS custom properties in :root
 // (see _foundation.scss) so they can change at runtime; fonts and breakpoints live here.
