@@ -84,14 +84,24 @@ and it means a rule cannot be read without knowing what the page markup contains
 
 ### Specificity hacks
 
-The audit counts 20 id hacks. `#zz` and `#zy` are ids that exist nowhere in the markup; they are in
-the selector only to raise its specificity above a competing rule. One example:
+The audit counts 0 id hacks. It counted 29 at the start: `#zz` and `#zy` are ids that exist nowhere in the
+markup, written into a selector only to raise its specificity above a competing rule. The worst of them was
 
 ```scss
 body:has(.hero9, nav) main > :is(.hero9, #zz) + :is(.mq, #zy)
 ```
 
-Eight compound levels deep. Nothing in that selector says what it styles.
+Eight compound levels deep, and nothing in it says what it styles. All 29 are gone. The `body:has(...)`
+gate became `body[data-ui="identity"]` with the same specificity, so the rules that only needed `#zz` to
+outrank that gate lost the id without losing a winner. The two that were genuinely outranking a
+sibling rule were resolved by fixing the sibling rather than keeping the boost: the `.mq` ticker was
+dropped from the two spacing lists that would otherwise have applied their padding reset to it once the
+boost was gone, and it keeps the margin it had from the one sibling rule that already covered it.
+
+Every removal was checked with the pixel guard at 320 / 390 / 1280 on home, components and join. The
+hover-only rules cannot show up in a static capture, so those were checked against the compiled CSS
+instead: no rule declaring `translate` or `box-shadow` on `.nc`, `.closing-path`, `.game-dossier` or
+`.work-panel` can outrank them now.
 
 ### Duplicate selectors
 

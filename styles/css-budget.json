@@ -14,8 +14,8 @@
   "breakpointsDistinct": 15,
   "rawMedia": 98,
   "mixinMedia": 33,
-  "idHacks": 20,
+  "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 149,
+  "duplicateSelectors": 147,
   "globalClasses": 622
 }
