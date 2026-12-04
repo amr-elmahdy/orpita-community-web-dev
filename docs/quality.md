@@ -68,4 +68,6 @@ white alpha ramp, and 226 literals across the tree now reference those names. Th
 byte-identical to the build before the change, so no pixel moved; `hex` fell from 672 to 446 and the
 remaining distinct colours (360) are the next increment. The accent and ink family followed (`$c-accent`,
 `$c-accent-mid`, `$c-accent-deep`, `$c-ink-pale`, `$c-ink-mute`, `$c-mute`, `$c-violet-deep`, `$c-ink-deep` and
+the three black alpha steps), another 56 literals, again byte-identical output. The accent and ink family followed (`$c-accent`,
+`$c-accent-mid`, `$c-accent-deep`, `$c-ink-pale`, `$c-ink-mute`, `$c-mute`, `$c-violet-deep`, `$c-ink-deep` and
 the three black alpha steps), another 56 literals, again byte-identical output.
