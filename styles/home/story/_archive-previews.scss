@@ -14,7 +14,7 @@ h2.section-title {
 }
 h2.section-title + p {
   font-family: $font-display !important;
-  font-size: 14px !important;
+  font-size: $fs-base !important;
   line-height: 1.85 !important;
   color: #a99dbb !important;
   margin: 19px 0 0 !important;
@@ -53,7 +53,7 @@ h2.section-title + p {
 .archive-art {
   height: 145px;
   position: relative;
-  border-radius: 12px;
+  border-radius: $radius-md;
   overflow: hidden;
   background: #150e25;
 }
@@ -96,7 +96,7 @@ h2.section-title + p {
   flex-basis: 220px;
 }
 .journey-all {
-  margin-top: 24px;
+  margin-top: $space-6;
 }
 .journey-step:nth-last-child(2):before {
   background: #9b80b65c;
@@ -122,7 +122,7 @@ h2.section-title + p {
     line-height: 1.2 !important;
   }
   h2.section-title + p {
-    font-size: 12px !important;
+    font-size: $fs-xs !important;
     margin-top: 15px !important;
     line-height: 1.85 !important;
   }
@@ -171,7 +171,7 @@ h2.section-title + p {
     padding: 17px;
   }
   #story .journey-news .nc-copy h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
   }
   #story .journey-news .archive-art {
     height: 160px;

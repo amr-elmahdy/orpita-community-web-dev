@@ -37,7 +37,7 @@
   top: 5%;
   background: #7146e81c;
   filter: blur(85px);
-  z-index: -1;
+  z-index: $z-below;
   pointer-events: none;
 }
 .work-phase {
@@ -75,7 +75,7 @@
   align-self: center;
 }
 .work-tab .tab-name {
-  font-size: 16px;
+  font-size: $fs-md;
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
@@ -171,13 +171,13 @@
   margin-bottom: 19px;
 }
 .work-panel p {
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.9;
   color: #bbb0cd;
   max-width: 550px;
 }
 .work-panel p + p {
-  margin-top: 12px;
+  margin-top: $space-3;
 }
 .phase-art {
   display: block;
@@ -235,7 +235,7 @@
     margin-bottom: 15px;
   }
   .work-heading p {
-    font-size: 13px;
+    font-size: $fs-sm;
     line-height: 1.85;
     max-width: 310px;
   }
@@ -252,7 +252,7 @@
     display: block;
     border: 1px solid #ac8ad32a;
     border-radius: 15px;
-    margin-bottom: 12px;
+    margin-bottom: $space-3;
     background: linear-gradient(120deg, #b398eb0d, #9c78cc04);
     backdrop-filter: blur(20px);
     overflow: hidden;
@@ -274,10 +274,10 @@
     gap: 14px;
   }
   .work-tab .tab-name {
-    font-size: 14px;
+    font-size: $fs-base;
   }
   .work-tab .num {
-    font-size: 11px;
+    font-size: $fs-2xs;
   }
   .work-tab .tab-icon {
     margin-left: auto;
@@ -308,7 +308,7 @@
     margin-bottom: 15px;
   }
   .work-panel p {
-    font-size: 12px;
+    font-size: $fs-xs;
     line-height: 1.95;
   }
   .work-panel .phase-label {

@@ -1,11 +1,12 @@
+@use "../base/tokens" as *;
 @use "../base/tokens";
 /* Inner pages (game, article). Mobile first; wider screens add rules below. */
 .cp {
-  padding-bottom: 56px;
+  padding-bottom: $space-9;
 }
 .cp-block {
   padding: 24px 20px;
-  border-radius: 24px;
+  border-radius: $radius-xl;
   max-width: 100%;
 }
 .cp-block > p,
@@ -33,7 +34,7 @@
 }
 .cp-cards {
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-cards li {
   padding: 18px;
@@ -50,14 +51,14 @@
 .cp-gallery {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-gallery img,
 .cp-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  border-radius: $radius-lg;
   border: 1px solid #ffffff14;
 }
 .cp-figure {
@@ -78,7 +79,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: $space-2;
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
@@ -97,16 +98,16 @@
   line-height: 1.7;
 }
 .cp-list li {
-  margin-bottom: 8px;
+  margin-bottom: $space-2;
 }
 .cp-figures {
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-figure figcaption {
-  margin-top: 8px;
+  margin-top: $space-2;
   color: var(--mute);
-  font-size: 13px;
+  font-size: $fs-sm;
 }
 .cp-keys {
   list-style: none;
@@ -114,7 +115,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-keys li {
   display: flex;
@@ -126,7 +127,7 @@
   min-width: 36px;
   padding: 6px 10px;
   text-align: center;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   border: 1px solid #ffffff33;
   border-bottom-width: 3px;
   background: #ffffff0f;
@@ -147,7 +148,7 @@
 }
 .cp-stats span {
   color: var(--mute);
-  font-size: 14px;
+  font-size: $fs-base;
 }
 .cp-quote small {
   display: block;
@@ -184,7 +185,7 @@
 }
 .cp-block > .cp-note {
   margin: 16px 0 0;
-  font-size: 13px;
+  font-size: $fs-sm;
 }
 @keyframes gp-sheet {
   from {

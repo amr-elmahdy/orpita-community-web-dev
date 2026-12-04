@@ -6,7 +6,7 @@
 .cg-hero {
   padding: 116px 0 24px;
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cg-hero h1 {
   font: 700 clamp(34px, 8vw, 64px)/1 $font-display;
@@ -20,7 +20,7 @@
 .cg-head {
   display: grid;
   gap: 6px;
-  margin-bottom: 20px;
+  margin-bottom: $space-5;
 }
 .cg-name {
   font: 600 13px/1.4 $font-mono;
@@ -30,19 +30,19 @@
 .cg-note {
   margin: 0;
   max-width: 70ch;
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: var(--mute);
 }
 .cg-body {
   display: grid;
-  gap: 16px;
+  gap: $space-4;
 }
 .cg-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
 }
 .cg-t {
   font: 700 clamp(30px, 6vw, 56px)/1.02 $font-display;
@@ -51,7 +51,7 @@
 }
 .cg-h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: $fs-xl;
   line-height: 1.25;
   color: #fff;
 }
@@ -72,14 +72,14 @@
 .cg-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: $space-4;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .cg-swatches li {
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   justify-items: start;
 }
 .cg-swatches code {
@@ -90,7 +90,7 @@
   display: block;
   width: 72px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: $radius-md;
   box-shadow: inset 0 0 0 1px #ffffff1f;
 }
 .cg-icons {
@@ -103,7 +103,7 @@
 }
 .cg-icons li {
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   justify-items: center;
   width: 110px;
 }
@@ -138,7 +138,7 @@
 }
 .cg-stack {
   display: grid;
-  gap: 20px;
+  gap: $space-5;
   justify-items: start;
 }
 .cg-slider {
@@ -146,7 +146,7 @@
   display: grid;
   grid-auto-flow: column;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
   min-height: 56px;
 }
 .cg-row.cg-top {
@@ -169,7 +169,7 @@
 .cg-board {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 20px;
+  gap: $space-5;
   max-width: 420px;
 }
 .cg-inv {
@@ -177,11 +177,11 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   max-width: 80ch;
 }
 .cg-inv li {
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: #c4b7e0;
 }
@@ -215,8 +215,8 @@
   color: var(--v4);
 }
 .cg-article-part + .cg-article-part {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: $space-7;
+  padding-top: $space-6;
   border-top: 1px dashed #ffffff1a;
 }
 /* Article blocks reveal on scroll on their own page; here they are always shown. */

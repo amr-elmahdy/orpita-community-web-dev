@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* ===== 404 "Lost signal": 4 [planet] 4 with glitch bursts. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
 .nf {
@@ -18,7 +19,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: $space-5;
   width: 100%;
   max-width: 560px;
 }
@@ -112,7 +113,7 @@
   justify-content: center;
   gap: 4px 10px;
   max-width: 100%;
-  font-size: 13px;
+  font-size: $fs-sm;
   color: var(--mute);
 }
 .nf-path code {
@@ -125,10 +126,10 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  gap: $space-3;
   width: 100%;
   max-width: 340px;
-  margin-top: 8px;
+  margin-top: $space-2;
 }
 .nf-ghost {
   display: inline-flex;
@@ -137,7 +138,7 @@
   gap: 10px;
   min-height: 48px;
   padding: 14px 26px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid #ffffff2e;
   background: #ffffff0f;
   -webkit-backdrop-filter: blur(14px);
@@ -158,7 +159,7 @@
 .nf-scan {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: $z-raised;
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--v4) 15%, transparent) 50%, transparent 100%) 0 0 / 100% 18% no-repeat;

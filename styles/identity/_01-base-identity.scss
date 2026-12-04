@@ -1,4 +1,5 @@
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) h1,
 body:has(.hero9, nav) h2,
 body:has(.hero9, nav) h3,
@@ -376,7 +377,7 @@ body:has(.hero9, nav)::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   pointer-events: none;
   background-image:
     linear-gradient(rgba(214, 203, 255, 0.15) 1px, transparent 1px),
@@ -388,7 +389,7 @@ body:has(.hero9, nav)::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   pointer-events: none;
   background: linear-gradient(
     to top,

@@ -1,9 +1,10 @@
 /* v29 home fixes (phone) */
+@use "../base/tokens" as *;
 @media (max-width: 759px) {
   body:has(.hero9, nav)
     :is(#zz, main)
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
-    font-size: 11px !important;
+    font-size: $fs-2xs !important;
   }
   body:has(.hero9, nav)
     :is(#zz, main)
@@ -26,7 +27,7 @@
     justify-content: center;
   }
   body:has(.hero9, nav) :is(#zz, main) .slide .btn.sm {
-    font-size: 12px !important;
+    font-size: $fs-xs !important;
     padding: 8px 16px;
   }
   body:has(.hero9, nav) nav .btn.sm {

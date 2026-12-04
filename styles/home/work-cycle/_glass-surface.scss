@@ -7,7 +7,7 @@
 .work-tab {
   gap: 17px;
   padding-left: 22px;
-  padding-right: 24px;
+  padding-right: $space-6;
   min-height: 112px;
   color: #aaa1b8;
 }
@@ -29,7 +29,7 @@
   box-shadow: inset 0 1px #ffffff0c;
 }
 .work-tab .tab-name {
-  font-size: 14px;
+  font-size: $fs-base;
 }
 .work-tab .tab-icon {
   margin-left: auto;
@@ -85,7 +85,7 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  z-index: -1;
+  z-index: $z-below;
   filter: drop-shadow(0 22px 35px #0002);
 }
 @include tablet-up {
@@ -102,9 +102,9 @@
     content: "";
     position: absolute;
     inset: 6px 16px 6px 0;
-    z-index: -1;
+    z-index: $z-below;
     border: 1px solid #d5bce00d;
-    border-radius: 18px;
+    border-radius: $radius-lg;
     background: linear-gradient(125deg, #e4d4f406, #e4d4f402);
     box-shadow: inset 0 1px #ffffff05;
   }
@@ -123,7 +123,7 @@
     flex: 1;
   }
   .work-panel {
-    padding-top: 40px;
+    padding-top: $space-8;
   }
   .work-glass-backdrop {
     position: absolute;
@@ -148,10 +148,10 @@
     width: 37px;
     height: 37px;
     flex-basis: 37px;
-    font-size: 14px;
+    font-size: $fs-base;
   }
   .work-tab .tab-name {
-    font-size: 14px;
+    font-size: $fs-base;
   }
   .work-phase {
     background: linear-gradient(125deg, #e2cff210, #beacd005);

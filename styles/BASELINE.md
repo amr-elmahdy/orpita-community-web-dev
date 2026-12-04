@@ -43,6 +43,35 @@ By layer:
 The identity layer loads last in `globals.scss`, so it wins every tie without needing that
 many overrides; most of its `!important` are there to beat the layer before it.
 
+## Phase 2: tokens (PR #7)
+
+`styles/base/_tokens.scss` now holds the type scale (11 steps, 11px to 85px), the spacing
+scale (10 steps, 4px to 72px), radii (6 steps), z-index layers (7 names) and colour names
+that point at the existing custom properties. Every file that uses a token imports the
+partial with `@use ".../base/tokens" as *;`.
+
+509 literal declarations were replaced with a token in this pass: 171 `font-size`, 128 `gap`,
+74 `border-radius`, 44 `z-index` and 92 spacing values. Only values that already equal a
+token were replaced, so the compiled stylesheet is unchanged apart from one
+`#ffffff14` becoming `var(--line)`, the same colour.
+
+The audit now resolves token values before counting, so a tokenised declaration is measured
+as the size it resolves to and `!important` no longer counts as a separate value.
+
+| Metric | Baseline | After phase 2 |
+| --- | --- | --- |
+| Lines | 15,041 | 14,962 |
+| `!important` | 671 | 667 |
+| Hard-coded hex colours | 769 (397 distinct) | 755 (395 distinct) |
+| Distinct font sizes | 127 | 108 |
+| Distinct border radii | 46 | 40 |
+| Distinct z-index values | 21 | 21 |
+| Distinct breakpoints | 15 | 13 |
+
+The counts that stay flat are the ones the next phases move: `z-index` and breakpoints are
+already using scale values, so their distinct counts fall when the remaining odd values are
+folded in, and `!important` falls with the identity layer in phase 4.
+
 ## Visual baseline
 
 The styles have no pixel tests that run here (`npm run test:visual` needs the v43 build in

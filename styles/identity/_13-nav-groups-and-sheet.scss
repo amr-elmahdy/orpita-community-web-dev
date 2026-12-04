@@ -1,4 +1,5 @@
 /* v26 navbar: grouped dropdowns (desktop) and a full sheet with accordions (phone). Glass depth, no outlines, focus-visible rings kept. */
+@use "../base/tokens" as *;
 .orp-nm,
 .orp-mb,
 .orp-sheet {
@@ -26,7 +27,7 @@
   font: inherit;
   color: var(--mute);
   padding: 9px 12px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -69,7 +70,7 @@
   top: calc(100% + 14px);
   left: 50%;
   min-width: 220px;
-  padding: 8px;
+  padding: $space-2;
   border-radius: 20px;
   background: #0f0a2c;
   box-shadow:
@@ -110,7 +111,7 @@
   padding: 11px 14px;
   border-radius: 13px;
   color: var(--mute);
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
@@ -250,7 +251,7 @@
     padding: 0 8px;
   }
   .orp-sa[data-open] .orp-sapi {
-    padding-bottom: 8px;
+    padding-bottom: $space-2;
   }
   .orp-sapi.orp-sg {
     display: grid;
@@ -262,12 +263,12 @@
   .orp-si {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: $space-3;
     padding: 13px 14px;
     min-height: 48px;
     border-radius: 14px;
     color: var(--mute);
-    font-size: 16px;
+    font-size: $fs-md;
     text-decoration: none;
     transition:
       background-color 0.18s ease,

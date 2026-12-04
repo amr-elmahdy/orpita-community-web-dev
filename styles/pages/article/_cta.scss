@@ -1,6 +1,7 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 .ar-more {
-  margin-top: 56px;
+  margin-top: $space-9;
 }
 .ar-more .wrap {
   max-width: 1000px;
@@ -24,8 +25,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  margin-top: 12px;
+  gap: $space-4;
+  margin-top: $space-3;
   padding: 40px 22px 32px;
   border-radius: 28px;
   border: 1px solid transparent;
@@ -40,7 +41,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   background-image:
     linear-gradient(#ffffff12 1px, transparent 1px),
     linear-gradient(90deg, #ffffff12 1px, transparent 1px);
@@ -61,7 +62,7 @@
 .ar-banner-text {
   margin: 0;
   max-width: 460px;
-  font-size: 16px;
+  font-size: $fs-md;
   line-height: 1.6;
   color: #e0d9ff;
 }
@@ -79,7 +80,7 @@
       width: min(1000px, calc(100vw - 80px));
       margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
       padding: 56px 40px 40px;
-      gap: 20px;
+      gap: $space-5;
     }
   .ar-banner h2 {
       max-width: 22ch;
@@ -93,7 +94,7 @@
   overflow: hidden;
   padding: 22px;
   border: 1px solid transparent;
-  border-radius: 24px;
+  border-radius: $radius-xl;
   background:
     radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 25%, transparent), transparent 70%) padding-box,
     linear-gradient(160deg, color-mix(in srgb, var(--bg) 85%, transparent), color-mix(in srgb, var(--bg) 92%, transparent)) padding-box,

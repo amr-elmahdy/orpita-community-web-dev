@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 .ar-chips {
   list-style: none;
@@ -5,7 +6,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: $space-2;
 }
 .ar-chips li {
   display: inline-flex;
@@ -58,7 +59,7 @@
   inset-inline-start: 0;
   width: 44px;
   height: 4px;
-  border-radius: 4px;
+  border-radius: $radius-xs;
   background: linear-gradient(90deg, var(--v3), var(--v4));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 53%, transparent);
 }
@@ -82,7 +83,7 @@
 }
 @include tokens.tablet-up {
   .ar-chips li {
-      font-size: 11px;
+      font-size: $fs-2xs;
       letter-spacing: 0.12em;
       padding: 6px 12px 6px 10px;
       gap: 7px;
@@ -93,7 +94,7 @@
     }
   .ar-text p,
     .ar-text ul {
-      font-size: 18px;
+      font-size: $fs-lg;
     }
   .ar-text p {
       margin-bottom: 22px;
@@ -118,7 +119,7 @@
 .ar-image figcaption,
 .gp-credit {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: $fs-sm;
   line-height: 1.5;
   color: var(--mute);
 }
@@ -150,7 +151,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: $space-3;
   margin: 0 0 18px;
 }
 .ar-sec-head h2 {
@@ -166,7 +167,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: $radius-md;
   color: var(--v4-hi);
   border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
   background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
@@ -204,7 +205,7 @@
       gap: 18px;
     }
   .ar-sec-chip {
-      margin-top: 4px;
+      margin-top: $space-1;
     }
   .ar-sx-div:before {
       top: 26px;
@@ -230,7 +231,7 @@
   top: 6px;
   bottom: 6px;
   width: 4px;
-  border-radius: 4px;
+  border-radius: $radius-xs;
   background: linear-gradient(180deg, var(--v4), var(--accent) 55%, var(--accent-deep));
   box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 67%, transparent);
 }
@@ -265,7 +266,7 @@
       font-size: 160px;
     }
   .ar-pull p {
-      font-size: 36px;
+      font-size: $fs-3xl;
     }
 }
 .ar-rv {

@@ -1,6 +1,7 @@
 /* Hero pause button as a round icon button, and larger stat labels. Loaded after the older hero rules. */
+@use "../../base/tokens" as *;
 .hero9 .h21-stats span {
-  font-size: 12px;
+  font-size: $fs-xs;
   line-height: 1.35;
 }
 .hero9 .hero10-pause {

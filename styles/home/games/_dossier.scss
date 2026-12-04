@@ -3,7 +3,7 @@
 .game-dossier {
   padding: 10px !important;
   overflow: hidden !important;
-  border-radius: 24px;
+  border-radius: $radius-xl;
   min-height: 0;
   box-sizing: border-box;
 }
@@ -21,7 +21,7 @@
 }
 .dossier-scroll::-webkit-scrollbar-thumb {
   background: #a38bb94d;
-  border-radius: 8px;
+  border-radius: $radius-sm;
 }
 .dossier-scroll:focus-visible {
   outline: 1px solid #c3a0df70;
@@ -37,7 +37,7 @@
 }
 .gd-lead {
   min-height: 0;
-  font-size: 12px !important;
+  font-size: $fs-xs !important;
   line-height: 1.85 !important;
   margin: 0;
 }
@@ -74,7 +74,7 @@
   line-height: 1.7;
 }
 .game-dossier dd {
-  font-size: 11px;
+  font-size: $fs-2xs;
   max-width: 70%;
   line-height: 1.7;
 }
@@ -98,7 +98,7 @@
   padding-top: 2px;
 }
 .jam-details h4 {
-  font-size: 12px;
+  font-size: $fs-xs;
   color: #bd9fda;
   line-height: 1.8;
   font-weight: 500;
@@ -111,7 +111,7 @@
 .jam-results > div {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: $space-3;
   padding: 9px 0;
   border-bottom: 1px solid #c4a4df16;
   font-size: 10px;

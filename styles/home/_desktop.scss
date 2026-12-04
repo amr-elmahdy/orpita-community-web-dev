@@ -52,7 +52,7 @@
   }
   .gthumbs {
     grid-template-columns: repeat(5, 1fr);
-    margin-top: 16px;
+    margin-top: $space-4;
   }
   .gside {
     display: grid;
@@ -74,7 +74,7 @@
   .tl {
     grid-template-columns: repeat(4, 1fr);
     padding: 34px 0 0;
-    gap: 24px;
+    gap: $space-6;
   }
   .tl:before {
     left: 0;
@@ -96,7 +96,7 @@
   }
   .news {
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: $space-5;
   }
   .cta {
     padding: 90px 40px 80px;
@@ -132,7 +132,7 @@
     margin: 16px 0;
   }
   .sub {
-    font-size: 16px;
+    font-size: $fs-md;
     margin-bottom: 22px;
   }
   .meta {
@@ -143,11 +143,11 @@
     font-size: 25px;
   }
   .meta > div > span {
-    font-size: 11px;
+    font-size: $fs-2xs;
   }
   .step {
     grid-template-columns: 38px 1fr;
-    padding: 20px;
+    padding: $space-5;
     gap: 8px 16px;
   }
   .step .n {
@@ -155,11 +155,11 @@
     grid-row: span 2;
   }
   .step h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
   }
   .step p {
     grid-column: 2;
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .step .bar {
     grid-column: 2;
@@ -173,7 +173,7 @@
   .nc {
     display: grid;
     grid-template-columns: 92px 1fr;
-    gap: 16px;
+    gap: $space-4;
     padding: 18px 0;
     border-radius: 0;
     border: 0;
@@ -187,7 +187,7 @@
   }
   .nc .im {
     aspect-ratio: 1;
-    border-radius: 12px;
+    border-radius: $radius-md;
   }
   .nc .tx {
     padding: 2px 0;
@@ -196,7 +196,7 @@
     font-size: 17px;
   }
   .nc p {
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .nc .mono {
     font-size: 9px;
@@ -211,14 +211,14 @@
     padding: 18px;
   }
   .info p {
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .info h3 {
     font-size: 29px;
   }
   .btn {
     padding: 13px 20px;
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .gt {
     min-height: 44px;
