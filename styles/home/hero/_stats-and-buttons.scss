@@ -15,12 +15,12 @@
   min-height: max(844px, 100svh);
 }
 .h9-desc {
-  margin: 22px auto 23px;
+  margin: $space-5 auto $space-6;
   font-size: $fs-base;
   line-height: 1.8;
 }
 .h9-acts {
-  margin-bottom: 30px;
+  margin-bottom: $space-7;
 }
 .hero9 .h9-acts .btn {
   min-height: 50px;
@@ -67,7 +67,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 19px 8px 0;
+  padding: $space-5 $space-2 0;
   border-top: 1px solid #c9b3ff26;
   gap: $space-3;
 }
@@ -104,15 +104,15 @@
   .h9-desc {
     font-size: $fs-xs;
     max-width: 335px;
-    margin: 23px auto;
+    margin: $space-6 auto;
   }
   .h9-acts {
-    gap: 9px;
-    margin-bottom: 28px;
+    gap: $space-2;
+    margin-bottom: $space-6;
   }
   .hero9 .h9-acts .btn {
     font-size: $fs-2xs;
-    padding: 13px 15px;
+    padding: $space-3 $space-4;
     gap: $space-2;
     min-height: 46px;
   }
@@ -121,13 +121,13 @@
     height: 15px;
   }
   .h21-stats {
-    gap: 9px;
-    padding: 18px 0 0;
+    gap: $space-2;
+    padding: $space-4 0 0;
   }
   .h21-stats strong {
     font-size: $fs-xl;
   }
   .h21-stats span {
-    font-size: 8px;
+    font-size: $fs-2xs;
   }
 }

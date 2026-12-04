@@ -7,7 +7,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: $space-2;
 }
 .ar-facts li {
   min-width: 0;
@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: center;
   gap: $space-2;
-  padding: 18px 10px;
+  padding: $space-4 $space-2;
   border-radius: $radius-lg;
   text-align: center;
   border: 1px solid transparent;
@@ -53,7 +53,7 @@
   color: var(--v4);
 }
 .ar-facts b {
-  font-size: clamp(15px, 4.4vw, 26px);
+  font-size: clamp($fs-base, 4.4vw, $fs-2xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -73,15 +73,15 @@
 @include tokens.tablet-up {
   .ar-facts {
       grid-template-columns: repeat(var(--cols, 4), 1fr);
-      gap: 14px;
+      gap: $space-3;
       width: min(1040px, calc(100vw - 80px));
       margin-inline: calc((720px - min(1040px, 100vw - 80px)) / 2);
     }
   .ar-facts li {
-      padding: 24px 14px;
+      padding: $space-6 $space-3;
     }
   .ar-facts b {
-      font-size: 25px;
+      font-size: $fs-xl;
     }
   .ar-facts li:last-child:nth-child(odd) {
       grid-column: auto;

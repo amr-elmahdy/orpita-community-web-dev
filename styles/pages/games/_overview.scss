@@ -43,7 +43,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: $space-3;
 }
 .gm-hero h1 {
   margin: 0;
@@ -56,14 +56,14 @@
 }
 .gm-intro {
   margin: 0;
-  font-size: clamp(11px, 3.2vw, 17px);
+  font-size: clamp($fs-2xs, 3.2vw, $fs-md);
   line-height: 1.5;
   white-space: nowrap;
   color: color-mix(in srgb, var(--v5) 80%, transparent);
 }
 .gm-hero-stats {
   list-style: none;
-  margin: 14px 0 0;
+  margin: $space-3 0 0;
   padding: 0;
   display: flex;
   width: 100%;
@@ -76,7 +76,7 @@
   flex-direction: column;
   align-items: center;
   gap: $space-2;
-  padding: 6px 10px;
+  padding: $space-1 $space-2;
   text-align: center;
 }
 .gm-hero-stats li + li {
@@ -89,17 +89,17 @@
   color: var(--v4);
 }
 .gm-hero-stats b {
-  font-size: clamp(26px, 8vw, 40px);
+  font-size: clamp($fs-2xl, 8vw, $fs-3xl);
   line-height: 1;
   letter-spacing: -0.02em;
   color: #fff;
 }
 .gm-sec {
-  padding: 36px 0 0;
+  padding: $space-7 0 0;
 }
 .gm-sec > .wrap > h2 {
-  margin: 0 0 18px;
-  font-size: clamp(26px, 7vw, 38px);
+  margin: 0 0 $space-4;
+  font-size: clamp($fs-2xl, 7vw, $fs-3xl);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #fff;
@@ -123,7 +123,7 @@
 }
 .gm-hero .ar-back {
   position: static;
-  margin-bottom: 10px;
+  margin-bottom: $space-2;
 }
 /* panorama behind the featured card: colours read from the banner */
 .gm .gm-sec-feat {
@@ -141,8 +141,8 @@
   align-items: center;
   gap: $space-4;
   width: 100%;
-  padding: 18px 22px;
-  border-radius: 22px;
+  padding: $space-4 $space-5;
+  border-radius: $radius-xl;
   border: 1px solid transparent;
   text-decoration: none;
   color: #fff;
@@ -159,7 +159,7 @@
   width: 46px;
   height: 46px;
   flex: none;
-  border-radius: 14px;
+  border-radius: $radius-md;
   background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   box-shadow: 0 8px 24px -8px var(--accent);
 }
@@ -169,7 +169,7 @@
 }
 .gm-itch-text {
   flex: 1;
-  font-size: clamp(16px, 4.6vw, 20px);
+  font-size: clamp($fs-md, 4.6vw, $fs-lg);
   font-weight: 700;
   letter-spacing: -0.01em;
 }

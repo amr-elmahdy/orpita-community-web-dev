@@ -5,9 +5,9 @@ section {
   padding: 90px 0 0;
 }
 .sh {
-  margin-bottom: 38px;
+  margin-bottom: $space-8;
   display: grid;
-  gap: 14px;
+  gap: $space-3;
 }
 .sh p {
   color: var(--mute);
@@ -16,10 +16,10 @@ section {
 h2 {
   font-size: clamp(32px, 8.4vw, 60px);
   font-weight: 700;
-  margin-top: 14px;
+  margin-top: $space-3;
 }
 .step {
-  padding: 26px;
+  padding: $space-6;
   display: grid;
   gap: $space-3;
   animation: lit 9s infinite;
@@ -55,11 +55,11 @@ h2 {
 }
 .step p {
   color: var(--mute);
-  font-size: 15px;
+  font-size: $fs-base;
 }
 .step .bar {
   height: 3px;
-  border-radius: 3px;
+  border-radius: $radius-xs;
   background: #ffffff12;
   overflow: hidden;
 }
@@ -98,7 +98,7 @@ h2 {
 .gstage {
   position: relative;
   aspect-ratio: 4/5;
-  border-radius: 26px;
+  border-radius: $radius-xl;
   overflow: hidden;
   border: 1px solid #ffffff22;
   background: #0a0630;
@@ -148,10 +148,10 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 22px;
+  padding: $space-5;
   z-index: 3;
   display: grid;
-  gap: 10px;
+  gap: $space-2;
 }
 .info .tag {
   justify-self: start;
@@ -168,7 +168,7 @@ h2 {
 }
 .info p {
   color: #c9c3ee;
-  font-size: 15px;
+  font-size: $fs-base;
 }
 .info > * {
   opacity: 0;
@@ -194,12 +194,12 @@ h2 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: $space-2;
-  margin-top: 14px;
+  margin-top: $space-3;
 }
 .gt {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: $radius-md;
   padding: 0;
   background: #ffffff08;
   overflow: hidden;
@@ -248,7 +248,7 @@ h2 {
   display: none;
 }
 .cell {
-  padding: 26px;
+  padding: $space-6;
   overflow: hidden;
 }
 .big {
@@ -258,12 +258,12 @@ h2 {
 }
 .cell p {
   color: var(--mute);
-  font-size: 15px;
-  margin-top: 10px;
+  font-size: $fs-base;
+  margin-top: $space-2;
   max-width: 380px;
 }
 .rank {
-  margin-top: 22px;
+  margin-top: $space-5;
   position: relative;
   height: 44px;
 }
@@ -302,7 +302,7 @@ h2 {
 /* news */
 .news {
   display: grid;
-  gap: 14px;
+  gap: $space-3;
 }
 .nc {
   display: block;
@@ -331,15 +331,15 @@ h2 {
   background: linear-gradient(transparent 50%, #0a0630);
 }
 .nc .tx {
-  padding: 6px 22px 24px;
+  padding: $space-1 $space-5 $space-6;
 }
 .nc h3 {
-  font-size: 20px;
-  margin: 10px 0 6px;
+  font-size: $fs-lg;
+  margin: $space-2 0 $space-1;
 }
 .nc p {
   color: var(--mute);
-  font-size: 15px;
+  font-size: $fs-base;
 }
 /* cta */
 .cta {
@@ -368,17 +368,17 @@ h2 {
 }
 .cta .mini {
   width: 84px;
-  margin: 0 auto 18px;
+  margin: 0 auto $space-4;
   filter: drop-shadow(0 0 24px #fff6);
   animation: bob 3s ease-in-out infinite;
 }
 .cta h2 {
-  margin: 12px 0 12px;
+  margin: $space-3 0 $space-3;
 }
 .cta p {
   color: #e0d9ff;
   max-width: 420px;
-  margin: 0 auto 28px;
+  margin: 0 auto $space-6;
 }
 .cta .btn {
   background: #fff;
@@ -386,9 +386,9 @@ h2 {
   box-shadow: 0 16px 40px -12px #0009;
 }
 footer {
-  margin-top: 70px;
+  margin-top: $space-10;
   border-top: 1px solid var(--line);
-  padding: 30px 0;
+  padding: $space-7 0;
   color: var(--mute);
   font-size: $fs-base;
 }

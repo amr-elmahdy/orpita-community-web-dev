@@ -11,8 +11,8 @@
 }
 .orp-sln {
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  margin: 0 0 10px;
+  border-radius: $radius-lg;
+  margin: 0 0 $space-2;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   box-sizing: border-box;
 }
@@ -32,12 +32,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: $space-2;
   min-height: 54px;
   border-radius: $radius-pill;
   background: var(--v3);
   color: #fff;
-  font-size: 17px;
+  font-size: $fs-md;
   font-weight: 600;
   text-decoration: none;
   box-shadow:

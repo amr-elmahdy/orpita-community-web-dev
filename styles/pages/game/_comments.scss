@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: space-between;
   gap: $space-3;
-  margin-bottom: 14px;
+  margin-bottom: $space-3;
 }
 .gp-comments-head h2 {
   margin: 0;
@@ -37,7 +37,7 @@
   border: 1px solid #ffffff2b;
   background: #ffffff10;
   color: var(--ink);
-  font-size: 20px;
+  font-size: $fs-lg;
   line-height: 1;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -66,8 +66,8 @@
 .gp-comment {
   flex: 0 0 min(340px, 82vw);
   scroll-snap-align: start;
-  padding: 18px;
-  border-radius: 22px;
+  padding: $space-4;
+  border-radius: $radius-xl;
   display: flex;
   flex-direction: column;
   gap: $space-3;
@@ -110,7 +110,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: $space-1;
 }
 .gp-comment-who b {
   overflow: hidden;
@@ -130,8 +130,8 @@
 .gp-comment-rate {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: $space-1;
+  padding: $space-1 $space-2;
   border-radius: $radius-pill;
   background: color-mix(in srgb, var(--v4) 13%, transparent);
   border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent);
@@ -171,8 +171,8 @@
 .gp-comment-votes button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  gap: $space-1;
+  padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid #ffffff2b;
   background: #ffffff0d;
@@ -197,8 +197,8 @@
 }
 .gp-comments-empty {
   margin: 0;
-  padding: 22px;
-  border-radius: 22px;
+  padding: $space-5;
+  border-radius: $radius-xl;
   color: var(--v4);
 }
 /* Comment form after rating */
@@ -206,28 +206,28 @@
 .gp-comment-form {
   margin-top: $space-3;
   padding: $space-5;
-  border-radius: 22px;
+  border-radius: $radius-xl;
 }
 .gp-comment-ask p {
-  margin: 0 0 12px;
+  margin: 0 0 $space-3;
   color: var(--ink);
 }
 .gp-comment-ask div,
 .gp-comment-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: $space-2;
 }
 .gp-comment-form h3 {
-  margin: 0 0 12px;
+  margin: 0 0 $space-3;
   font-size: $fs-lg;
 }
 .gp-avatar-pick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: $space-2;
   justify-items: center;
-  margin-bottom: 14px;
+  margin-bottom: $space-3;
 }
 @include tokens.tablet-up {
   .gp-avatar-pick {
@@ -235,7 +235,7 @@
     }
 }
 .gp-avatar-pick button {
-  padding: 3px;
+  padding: $space-1;
   border-radius: 50%;
   border: 2px solid transparent;
   background: none;
@@ -256,7 +256,7 @@
 }
 .gp-comment-form label span {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: $space-1;
   font-size: $fs-sm;
   color: var(--v4);
 }
@@ -264,8 +264,8 @@
 .gp-comment-form textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 11px 14px;
-  border-radius: 14px;
+  padding: $space-3 $space-3;
+  border-radius: $radius-md;
   border: 1px solid #ffffff2b;
   background: #ffffff0d;
   color: var(--ink);
@@ -292,21 +292,21 @@
 .gp-thread {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
+  gap: $space-2;
+  padding-top: $space-2;
   border-top: 1px solid #ffffff1f;
-  font-size: 13.5px;
+  font-size: $fs-sm;
   line-height: 1.45;
 }
 .gp-thread-reply {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: $space-1;
 }
 .gp-thread-who {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-1;
   margin-inline-end: 6px;
   vertical-align: middle;
 }
@@ -328,9 +328,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 20px 22px;
-  border-radius: 22px;
+  gap: $space-3;
+  padding: $space-5 $space-5;
+  border-radius: $radius-xl;
   background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), #ffffff08 60%);
   border-color: #b899d02e;
 }
@@ -338,7 +338,7 @@
   display: none;
 }
 .gp-ratecta-card h2 {
-  margin: 0 0 4px;
+  margin: 0 0 $space-1;
   font-size: $fs-xl;
 }
 .gp-ratecta-card p {
@@ -374,12 +374,12 @@
 .gp-skel {
   flex: 0 0 min(340px, 82vw);
   scroll-snap-align: start;
-  padding: 18px;
-  border-radius: 22px;
+  padding: $space-4;
+  border-radius: $radius-xl;
   height: 390px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: $space-3;
 }
 .gp-skel-line {
   display: block;
@@ -406,7 +406,7 @@
 .gp-retry {
   border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent);
   border-radius: $radius-md;
-  padding: 5px 14px;
+  padding: $space-1 $space-3;
   background: color-mix(in srgb, var(--v4) 10%, transparent);
   color: var(--ink);
   cursor: pointer;

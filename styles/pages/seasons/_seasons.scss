@@ -3,22 +3,22 @@
 .sn-lead {
   margin: 0;
   max-width: 620px;
-  font-size: clamp(14px, 3.6vw, 17px);
+  font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
   color: rgba(217, 204, 255, 0.8);
 }
 
 .sn-sec {
-  padding: 26px 0 10px;
+  padding: $space-6 0 $space-2;
 }
 
 /* --- Selector: three big season cards. A snap-scroll row on a phone, a grid from tablet up. --- */
 .sn-picks {
   display: flex;
-  gap: 10px;
+  gap: $space-2;
   overflow-x: auto;
   margin: 0 -16px 16px;
-  padding: 4px 16px 10px;
+  padding: $space-1 $space-4 $space-2;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
 }
@@ -32,9 +32,9 @@
   overflow: hidden;
   flex: 0 0 76%;
   display: grid;
-  gap: 7px;
+  gap: $space-2;
   align-content: start;
-  padding: 16px 16px 14px;
+  padding: $space-4 $space-4 $space-3;
   border: 0;
   border-radius: $radius-lg;
   background: linear-gradient(165deg, rgba(27, 17, 69, 0.9), rgba(10, 6, 32, 0.94) 75%);
@@ -87,7 +87,7 @@
 
 .sn-pick-tag {
   font-family: var(--font-display, Sora, sans-serif);
-  font-size: 16.5px;
+  font-size: $fs-md;
   font-weight: 650;
   line-height: 1.3;
   color: var(--v5);
@@ -104,16 +104,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: $space-1 $space-3;
-  margin-top: 2px;
+  margin-top: $space-1;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 10.5px;
+  font-size: $fs-2xs;
   letter-spacing: 0.03em;
   color: rgba(217, 204, 255, 0.6);
 }
 
 .sn-pick-stats span:before {
   content: "·";
-  margin-right: 6px;
+  margin-right: $space-1;
   color: var(--accent);
 }
 
@@ -126,8 +126,8 @@
 .sn-chapter {
   position: relative;
   overflow: hidden;
-  padding: 22px 18px 20px;
-  border-radius: 22px;
+  padding: $space-5 $space-4 $space-5;
+  border-radius: $radius-xl;
   background: linear-gradient(165deg, #1b1145, #0a0620 72%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1019607843);
 }
@@ -170,7 +170,7 @@
 
 .sn-chapter-head {
   display: grid;
-  gap: 18px;
+  gap: $space-4;
 }
 
 .sn-chapter-top {
@@ -182,12 +182,12 @@
 }
 
 .sn-badge {
-  padding: 3px 10px;
+  padding: $space-1 $space-2;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1019607843);
   font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 10px;
+  font-size: $fs-2xs;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
@@ -200,8 +200,8 @@
 }
 
 .sn-chapter-head h2 {
-  margin: 10px 0 8px;
-  font-size: clamp(22px, 5.6vw, 32px);
+  margin: $space-2 0 $space-2;
+  font-size: clamp($fs-xl, 5.6vw, $fs-2xl);
   line-height: 1.15;
   color: var(--v5);
 }
@@ -209,7 +209,7 @@
 .sn-chapter-head p {
   margin: 0;
   max-width: 68ch;
-  font-size: 14.5px;
+  font-size: $fs-base;
   line-height: 1.7;
   color: var(--mute);
 }
@@ -218,17 +218,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: $space-2;
-  margin: 14px 0 0;
+  margin: $space-3 0 0;
   padding: 0;
   list-style: none;
 }
 
 .sn-chips li {
-  padding: 7px 12px;
+  padding: $space-2 $space-3;
   border-radius: 999px;
   background: rgba(113, 70, 232, 0.14);
   box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.3);
-  font-size: 12.5px;
+  font-size: $fs-xs;
   line-height: 1.45;
   color: rgba(217, 204, 255, 0.88);
 }
@@ -243,7 +243,7 @@
 .sn-poster img {
   width: 100%;
   height: auto;
-  border-radius: 16px;
+  border-radius: $radius-lg;
   box-shadow: 0 18px 44px rgba(4, 2, 14, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   transition: transform 0.3s ease;
 }
@@ -263,18 +263,18 @@
 .sn-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 10px;
-  margin: 20px 0 0;
+  gap: $space-2;
+  margin: $space-5 0 0;
   padding: 0;
   list-style: none;
 }
 
 .sn-stats li {
   display: grid;
-  gap: 2px;
+  gap: $space-1;
   justify-items: center;
   padding: $space-3 $space-2;
-  border-radius: 14px;
+  border-radius: $radius-md;
   background: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
   text-align: center;
@@ -289,7 +289,7 @@
 
 .sn-stats span {
   font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 10px;
+  font-size: $fs-2xs;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--mute);
@@ -297,22 +297,22 @@
 
 /* --- One section inside a chapter --- */
 .sn-part {
-  margin-top: 26px;
+  margin-top: $space-6;
 }
 
 .sn-part-title {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 12px;
+  gap: $space-2;
+  margin: 0 0 $space-3;
   font-family: var(--font-display, Sora, sans-serif);
-  font-size: 17px;
+  font-size: $fs-md;
   font-weight: 650;
   color: var(--v5);
 }
 
 .sn-count {
-  padding: 1px 9px;
+  padding: $space-1 $space-2;
   border-radius: 999px;
   background: rgba(113, 70, 232, 0.24);
   box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.4);
@@ -326,7 +326,7 @@
 .sn-best-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  gap: $space-3;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -353,8 +353,8 @@
 .sn-best-card figcaption {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 10px 12px 12px;
+  gap: $space-1;
+  padding: $space-2 $space-3 $space-3;
 }
 
 .sn-best-name {
@@ -380,14 +380,14 @@
 
 @media (max-width: 700px) {
   .sn-best-grid {
-    gap: 10px;
+    gap: $space-2;
   }
 }
 
 /* Jams: logo left, facts right. */
 .sn-jams {
   display: grid;
-  gap: 10px;
+  gap: $space-2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -396,9 +396,9 @@
 .sn-jam {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border-radius: 16px;
+  gap: $space-3;
+  padding: $space-3 $space-3;
+  border-radius: $radius-lg;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -411,14 +411,14 @@
   width: 52px;
   height: 52px;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: $radius-sm;
   background: rgba(255, 255, 255, 0.05);
   padding: $space-1;
 }
 
 .sn-jam-body {
   display: grid;
-  gap: 2px;
+  gap: $space-1;
   min-width: 0;
 }
 
@@ -436,7 +436,7 @@
 }
 
 .sn-jam-result {
-  font-size: 12.5px;
+  font-size: $fs-xs;
   line-height: 1.5;
   color: rgba(217, 204, 255, 0.58);
 }
@@ -444,7 +444,7 @@
 /* Partners: small cards. */
 .sn-partners {
   display: grid;
-  gap: 10px;
+  gap: $space-2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -454,8 +454,8 @@
   display: grid;
   gap: $space-1;
   align-content: start;
-  padding: 14px;
-  border-radius: 16px;
+  padding: $space-3;
+  border-radius: $radius-lg;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -471,7 +471,7 @@
 }
 
 .sn-partners span {
-  font-size: 12.5px;
+  font-size: $fs-xs;
   line-height: 1.55;
   color: var(--mute);
 }
@@ -485,12 +485,12 @@
 /* The monogram frame for a card without a portrait lives with the shared card: styles/pages/about/_about.scss. */
 
 .sn-join {
-  margin-top: 22px;
+  margin-top: $space-5;
 }
 
 /* Closing: two ways on from here. */
 .sn-next {
-  padding: 26px 0 34px;
+  padding: $space-6 0 $space-7;
 }
 
 .sn-next-grid {
@@ -502,7 +502,7 @@
   display: grid;
   gap: $space-2;
   align-content: start;
-  padding: 20px 18px;
+  padding: $space-5 $space-4;
   border-radius: $radius-lg;
   background: var(--bg);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.0784313725);
@@ -510,13 +510,13 @@
 
 .sn-next-card h2 {
   margin: 0;
-  font-size: clamp(18px, 4.6vw, 22px);
+  font-size: clamp($fs-lg, 4.6vw, $fs-xl);
   color: var(--v5);
 }
 
 .sn-next-card p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: $fs-sm;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -532,27 +532,27 @@
     grid-template-columns: repeat(3, 1fr);
     gap: $space-3;
     overflow: visible;
-    margin: 0 0 18px;
-    padding: 4px 0 10px;
+    margin: 0 0 $space-4;
+    padding: $space-1 0 $space-2;
   }
 
   .sn-pick {
     flex: none;
-    padding: 18px 18px 16px;
+    padding: $space-4 $space-4 $space-4;
   }
 
   .sn-chapter {
-    padding: 28px 26px 26px;
+    padding: $space-6 $space-6 $space-6;
   }
 
   .sn-chapter-head {
     grid-template-columns: 1.5fr 0.9fr;
-    gap: 26px;
+    gap: $space-6;
     align-items: start;
   }
 
   .sn-part {
-    margin-top: 30px;
+    margin-top: $space-7;
   }
 
   .sn-jams {

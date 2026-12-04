@@ -103,7 +103,7 @@ body {
     padding-top: 78px;
   }
   .sh {
-    padding-right: 30px;
+    padding-right: $space-7;
   }
   .quiet-bg i {
     width: 500px;
@@ -113,10 +113,10 @@ body {
     font-size: 44px;
   }
   .meta {
-    margin-top: 26px;
+    margin-top: $space-6;
   }
   .mq {
-    padding: 16px 0;
+    padding: $space-4 0;
   }
 }
 @include reduced-motion {

@@ -1,4 +1,5 @@
 /* v9: remove top scroll progress bar; scroll cue = breathing bloom + next section peek */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) #prog,
 body:has(.hero9, nav) .prog {
   display: none !important;
@@ -45,12 +46,12 @@ body:has(.hero9, nav) .hero9 .h9-foot * {
 }
 body:has(.hero9, nav) .hero9 {
   padding-top: 124px !important;
-  padding-bottom: 36px !important;
+  padding-bottom: $space-7 !important;
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) .hero9 {
     padding-top: 112px !important;
-    padding-bottom: 54px !important;
+    padding-bottom: $space-9 !important;
   }
 }
 body:has(.hero9, nav) .hero9 .h9-foot {

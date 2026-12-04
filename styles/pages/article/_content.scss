@@ -11,8 +11,8 @@
 .ar-chips li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px 6px 9px;
+  gap: $space-1;
+  padding: $space-1 $space-2 $space-1 $space-2;
   border-radius: 999px;
   border: 1px solid #ffffff26;
   background: #ffffff12;
@@ -36,16 +36,16 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 36px 20px 8px;
+  padding: $space-7 $space-5 $space-2;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: $space-6;
 }
 .ar-text h2 {
   position: relative;
-  margin: 0 0 18px;
-  padding-top: 18px;
-  font-size: clamp(28px, 7.4vw, 40px);
+  margin: 0 0 $space-4;
+  padding-top: $space-4;
+  font-size: clamp($fs-2xl, 7.4vw, $fs-3xl);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -64,17 +64,17 @@
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 53%, transparent);
 }
 .ar-text p {
-  margin: 0 0 20px;
-  font-size: 17px;
+  margin: 0 0 $space-5;
+  font-size: $fs-md;
   line-height: 1.7;
   color: var(--ink);
 }
 .ar-text ul {
-  margin: 0 0 20px;
+  margin: 0 0 $space-5;
   padding-inline-start: 22px;
   display: grid;
-  gap: 10px;
-  font-size: 17px;
+  gap: $space-2;
+  font-size: $fs-md;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -85,19 +85,19 @@
   .ar-chips li {
       font-size: $fs-2xs;
       letter-spacing: 0.12em;
-      padding: 6px 12px 6px 10px;
-      gap: 7px;
+      padding: $space-1 $space-3 $space-1 $space-2;
+      gap: $space-2;
     }
   .ar-body {
-      padding: 56px 0 8px;
-      gap: 36px;
+      padding: $space-9 0 $space-2;
+      gap: $space-7;
     }
   .ar-text p,
     .ar-text ul {
       font-size: $fs-lg;
     }
   .ar-text p {
-      margin-bottom: 22px;
+      margin-bottom: $space-5;
     }
 }
 /* Article image and photo carousel */
@@ -118,7 +118,7 @@
 }
 .ar-image figcaption,
 .gp-credit {
-  margin: 10px 0 0;
+  margin: $space-2 0 0;
   font-size: $fs-sm;
   line-height: 1.5;
   color: var(--mute);
@@ -136,7 +136,7 @@
       margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
     }
   .ar-image img {
-      border-radius: 20px;
+      border-radius: $radius-lg;
       border: 1px solid #ffffff14;
     }
   .ar-image figcaption {
@@ -152,7 +152,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: $space-3;
-  margin: 0 0 18px;
+  margin: 0 0 $space-4;
 }
 .ar-sec-head h2 {
   margin: 0;
@@ -202,7 +202,7 @@
   .ar-sec-head {
       flex-direction: row;
       align-items: flex-start;
-      gap: 18px;
+      gap: $space-4;
     }
   .ar-sec-chip {
       margin-top: $space-1;
@@ -221,8 +221,8 @@
 /* Pull quote: one sentence from the article in display type, with a glowing bar and a large quotation mark */
 .ar-pull {
   position: relative;
-  margin: 18px 0;
-  padding: 8px 0 8px 26px;
+  margin: $space-4 0;
+  padding: $space-2 0 $space-2 $space-6;
 }
 .ar-pull:before {
   content: "";
@@ -257,8 +257,8 @@
 }
 @include tokens.tablet-up {
   .ar-pull {
-      margin: 28px 0;
-      padding: 10px 0 10px 36px;
+      margin: $space-6 0;
+      padding: $space-2 0 $space-2 $space-7;
     }
   .ar-pull:after {
       left: 30px;

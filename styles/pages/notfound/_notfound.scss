@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(2px, 1.5vw, 14px);
+  gap: clamp($space-1, 1.5vw, $space-3);
   font: 800 clamp(120px, 38vw, 230px) / 0.9 Sora, system-ui, sans-serif;
   letter-spacing: -0.06em;
   color: #fff;
@@ -111,7 +111,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 10px;
+  gap: $space-1 $space-2;
   max-width: 100%;
   font-size: $fs-sm;
   color: var(--mute);
@@ -135,9 +135,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: $space-2;
   min-height: 48px;
-  padding: 14px 26px;
+  padding: $space-3 $space-6;
   border-radius: $radius-pill;
   border: 1px solid #ffffff2e;
   background: #ffffff0f;

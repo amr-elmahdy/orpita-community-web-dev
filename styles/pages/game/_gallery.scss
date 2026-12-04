@@ -1,8 +1,9 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* Gallery: reuses the home showcase classes (.gs, .gstage, .slide, .gthumbs, .gt). Wider screens and no side panel. */
 .gs.gp-gallery {
   display: block;
-  margin-top: 28px;
+  margin-top: $space-6;
   max-width: 980px;
 }
 .gp-gallery .gstage {
@@ -23,12 +24,12 @@
   border: 0;
 }
 .gp-gallery .gthumbs {
-  gap: 6px;
+  gap: $space-1;
 }
 .gp-gallery .gt {
   aspect-ratio: 16/10;
   min-height: 0;
-  border-radius: 10px;
+  border-radius: $radius-sm;
 }
 .gp-thumb-play {
   position: absolute;

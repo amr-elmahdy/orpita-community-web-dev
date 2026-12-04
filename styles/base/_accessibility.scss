@@ -1,4 +1,5 @@
 @use "tokens" as *;
+@use "tokens" as *;
 // Keyboard focus, motion controls and skip link.
 /* v43: keyboard access and motion controls, without changing the visual layout. */
 .skip-link {
@@ -6,7 +7,7 @@
   left: 16px;
   top: -100px;
   z-index: $z-modal;
-  padding: 12px 18px;
+  padding: $space-3 $space-4;
   border-radius: $radius-md;
   background: #d8c4f4;
   color: #160c2a;
@@ -54,7 +55,7 @@
   width: 100px;
   height: 135px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: $radius-sm;
 }
 .timeline-live h4 {
   font: 600 16px/1.35 Sora;
@@ -65,12 +66,12 @@
   line-height: 1.65;
 }
 .timeline-live .btn {
-  font-size: 10px;
-  padding: 10px 12px;
+  font-size: $fs-2xs;
+  padding: $space-2 $space-3;
 }
 .mq {
   position: relative;
-  padding-bottom: 44px;
+  padding-bottom: $space-8;
 }
 .ticker-toggle {
   position: absolute;
@@ -81,7 +82,7 @@
   border: 1px solid #c7a5ef44;
   border-radius: $radius-pill;
   color: #c5b1df;
-  padding: 5px 11px;
+  padding: $space-1 $space-3;
   font: 500 10px Inter;
   cursor: pointer;
 }

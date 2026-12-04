@@ -146,7 +146,7 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     ) !important;
     -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
     backdrop-filter: blur(22px) saturate(1.15) !important;
-    border-radius: 23px !important;
+    border-radius: $radius-xl !important;
     overflow: hidden;
     border: 0 !important;
     box-shadow: none !important;
@@ -163,7 +163,7 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     border-radius: 0 !important;
   }
   body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]) {
-    border-radius: 23px !important;
+    border-radius: $radius-xl !important;
   }
 }
 body:has(.hero9, nav) .timeline-scroll {
@@ -251,12 +251,12 @@ body:has(.hero9, nav) #join .closing-path:last-child .btn {
 }
 @media (min-width: 760px) {
   body:has(.hero9, nav) #join .closing-path {
-    padding: 34px;
+    padding: $space-7;
   }
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) #join .closing-paths {
-    gap: 14px;
+    gap: $space-3;
   }
 }
 body:has(.hero9, nav) #who-can-join .roles-grid {
@@ -273,7 +273,7 @@ body:has(.hero9, nav) #who-can-join .role {
   align-items: center;
   gap: $space-3 !important;
   text-align: left;
-  padding: 9px 18px 9px 9px;
+  padding: $space-2 $space-4 $space-2 $space-2;
   border-radius: $radius-lg;
   background: rgba(255, 255, 255, 0.05);
   -webkit-backdrop-filter: blur(18px);
@@ -318,16 +318,16 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   body:has(.hero9, nav) #who-can-join .roles-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
-    gap: 10px !important;
+    gap: $space-2 !important;
     max-width: none !important;
   }
   body:has(.hero9, nav) #who-can-join .role {
-    padding: 8px 10px 8px 8px;
-    gap: 9px !important;
-    border-radius: 16px;
+    padding: $space-2 $space-2 $space-2 $space-2;
+    gap: $space-2 !important;
+    border-radius: $radius-lg;
   }
   body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
-    padding-right: 44px;
+    padding-right: $space-8;
   }
   body:has(.hero9, nav) #who-can-join .role-label {
     font-size: $fs-2xs !important;
@@ -341,7 +341,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   }
 }
 body:has(.hero9, nav) #who-can-join .roles-heading {
-  margin-bottom: 22px !important;
+  margin-bottom: $space-5 !important;
 }
 body:has(.hero9, nav) #who-can-join .section-action {
   margin-top: $space-6 !important;
@@ -385,7 +385,7 @@ body:has(.hero9, nav) #who-can-join .section-action .btn {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
-  padding: 15px 24px !important;
+  padding: $space-4 $space-6 !important;
   font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
@@ -398,7 +398,7 @@ body:has(.hero9, nav) .news-primary {
 }
 /* NEW badge on icon corner */
 body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
-  padding-right: 18px !important;
+  padding-right: $space-4 !important;
 }
 body:has(.hero9, nav) #who-can-join .role .role-icon {
   position: relative !important;
@@ -409,7 +409,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   top: auto !important;
   transform: none !important;
   font-size: 6.5px !important;
-  padding: 3px 4px !important;
+  padding: $space-1 $space-1 !important;
   border-radius: $radius-xs !important;
   background: var(--v3) !important;
   color: #fff !important;
@@ -417,7 +417,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
-    padding-right: 10px !important;
+    padding-right: $space-2 !important;
   }
   body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
     right: -6px !important;

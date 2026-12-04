@@ -39,7 +39,7 @@
 .mq .mqt span:nth-child(n + 6) {
   display: flex;
   flex-shrink: 0;
-  padding-right: 70px;
+  padding-right: $space-10;
   gap: 0;
   font: 500 13px Inter;
   letter-spacing: 0.01em;
@@ -52,7 +52,7 @@
 @include below-desktop {
   .mq .mqt span {
     font-size: $fs-2xs;
-    padding-right: 42px;
+    padding-right: $space-8;
   }
 }
 @include reduced-motion {

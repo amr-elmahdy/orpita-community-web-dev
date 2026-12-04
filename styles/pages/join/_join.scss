@@ -3,16 +3,16 @@
 .jn-lead {
   margin: 0;
   max-width: 620px;
-  font-size: clamp(14px, 3.6vw, 17px);
+  font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
   color: rgba(217, 204, 255, 0.8);
 }
 .jn-sec {
-  padding: 44px 0 24px;
+  padding: $space-8 0 $space-6;
 }
 /* The season outline keeps its own padding on the home page; here it follows the page rhythm. */
 .jn .season-cycle {
-  padding: 44px 0 44px;
+  padding: $space-8 0 $space-8;
 }
 /* In-page links (#roles, #season and the section ids) clear the fixed nav. */
 .jn [id] {
@@ -25,15 +25,15 @@
 /* One muted line under a section heading: same gap under every H2 on the page.
    The site's global heading rules are !important, so these match them in kind. */
 .jn .section-title:not(.jn-count-title) {
-  margin: 0 0 24px !important;
+  margin: 0 0 $space-6 !important;
 }
 .jn-sec-lead {
   max-width: 60ch;
 }
 .jn .section-title + p.jn-sec-lead,
 .jn .section-title + p.jn-apply-lead {
-  margin: 12px 0 24px !important;
-  font-size: 15.5px !important;
+  margin: $space-3 0 $space-6 !important;
+  font-size: $fs-md !important;
   line-height: 1.6 !important;
   color: var(--mute) !important;
 }
@@ -57,7 +57,7 @@
 .jn-hero-body {
   display: grid;
   justify-items: start;
-  gap: 14px;
+  gap: $space-3;
 }
 .jn-hero h1 {
   font: 700 clamp(38px, 10.4vw, 76px)/0.98 $font-display;
@@ -68,17 +68,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 6px;
+  gap: $space-2;
+  margin-top: $space-1;
 }
 .jn-hero-actions .btn {
-  padding: 15px 26px;
+  padding: $space-4 $space-6;
 }
 
 /* ===== countdown: numbers on the page, no box around them ===== */
 .jn-count-card {
   display: grid;
-  gap: 18px;
+  gap: $space-4;
 }
 .jn-count-title {
   margin: 0;
@@ -124,14 +124,14 @@
   margin-top: $space-5;
 }
 .jn-alt-head {
-  margin: 0 0 12px;
-  font-size: 15px;
+  margin: 0 0 $space-3;
+  font-size: $fs-base;
   line-height: 1.4;
   color: var(--mute);
 }
 .jn-alt-grid {
   display: grid;
-  gap: 10px;
+  gap: $space-2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -140,25 +140,25 @@
   display: grid;
   gap: $space-2;
   align-content: start;
-  padding: 18px;
+  padding: $space-4;
   border-radius: $radius-lg;
   background: var(--bg);
   box-shadow: inset 0 0 0 1px #ffffff14;
 }
 .jn-alt-card h3 {
-  font-size: 17px;
+  font-size: $fs-md;
   line-height: 1.25;
 }
 .jn-alt-card p {
   margin: 0;
-  font-size: 15px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: var(--mute);
 }
 .jn-soon {
   justify-self: flex-start;
-  margin-top: 2px;
-  padding: 7px 11px;
+  margin-top: $space-1;
+  padding: $space-2 $space-3;
   border-radius: $radius-pill;
   box-shadow: inset 0 0 0 1px #ffffff1f;
   font: 500 11px/1 $font-mono;
@@ -181,7 +181,7 @@
   z-index: $z-raised;
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: $space-1;
   margin: 0 0 -1px;
   padding: 0;
   flex-wrap: wrap;
@@ -192,9 +192,9 @@
   display: flex;
   align-items: center;
   height: 48px;
-  padding: 0 12px;
+  padding: 0 $space-3;
   border: 0;
-  border-radius: 14px 14px 0 0;
+  border-radius: $radius-md $radius-md 0 0;
   background: #ffffff05;
   color: #cbb6ec;
   cursor: pointer;
@@ -240,7 +240,7 @@
 }
 .cb-tab[data-active="true"] .cb-name {
   max-width: 200px;
-  margin-left: 10px;
+  margin-left: $space-2;
   opacity: 1;
 }
 /* The open tab curls into the panel's top edge: concave cuts either side of it. */
@@ -264,7 +264,7 @@
 }
 .cb-panel {
   position: relative;
-  padding: 22px 18px;
+  padding: $space-5 $space-4;
   border-radius: $radius-lg;
   background: #150f36;
 }
@@ -277,7 +277,7 @@
   place-items: center;
   width: 56px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: $radius-lg;
   color: #b9a6ff;
   background: linear-gradient(150deg, #ffffff0f, #ffffff03);
   box-shadow: inset 0 0 0 1px #ffffff1a;
@@ -287,18 +287,18 @@
   height: 26px;
 }
 .cb-panel h3 {
-  margin: 0 0 8px;
-  font-size: clamp(21px, 5.4vw, 26px);
+  margin: 0 0 $space-2;
+  font-size: clamp($fs-xl, 5.4vw, $fs-2xl);
   color: #fff;
 }
 .cb-panel p {
   margin: 0;
-  font-size: 15px;
+  font-size: $fs-base;
   line-height: 1.7;
   color: #c9bce4;
 }
 .cb-min {
-  margin: 14px 0 0 !important;
+  margin: $space-3 0 0 !important;
   padding-top: $space-3;
   border-top: 1px solid #ffffff12;
   font-size: $fs-base !important;
@@ -315,10 +315,10 @@
 /* ===== FAQ ===== */
 .jn-faq-list {
   display: grid;
-  gap: 9px;
+  gap: $space-2;
 }
 .jn-faq-item {
-  border-radius: 16px;
+  border-radius: $radius-lg;
   background: #ffffff05;
   box-shadow: inset 0 0 0 1px #ffffff12;
   overflow: hidden;
@@ -329,7 +329,7 @@
 .jn-faq-q {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: $space-3;
   width: 100%;
   padding: $space-4;
   border: 0;
@@ -386,8 +386,8 @@
 }
 .jn-faq-a p {
   margin: 0;
-  padding: 0 16px 18px 39px;
-  font-size: 15.5px;
+  padding: 0 $space-4 $space-4 $space-8;
+  font-size: $fs-md;
   line-height: 1.7;
   color: var(--mute);
 }
@@ -402,10 +402,10 @@
 /* ===== desktop ===== */
 @include desktop-up {
   .jn-sec {
-    padding: 72px 0 40px;
+    padding: $space-10 0 $space-8;
   }
   .jn .season-cycle {
-    padding: 72px 0 40px;
+    padding: $space-10 0 $space-8;
   }
   .jn-hero {
     padding: 132px 0 34px;
@@ -418,10 +418,10 @@
   }
   .jn-alt-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: $space-3;
   }
   .jn-alt-card {
-    padding: 22px;
+    padding: $space-5;
   }
 
   /* Committees: wider strip, panel with the art beside the copy. */
@@ -431,26 +431,26 @@
   }
   .cb-tab {
     height: 56px;
-    padding: 0 14px;
+    padding: 0 $space-3;
   }
   .cb-ico svg {
     width: 24px;
     height: 24px;
   }
   .cb-name {
-    font-size: 15px;
+    font-size: $fs-base;
   }
   .cb-tab[data-active="true"] .cb-name {
     max-width: 240px;
   }
   .cb-panel {
-    padding: 34px 34px 30px;
-    border-radius: 20px;
+    padding: $space-7 $space-7 $space-7;
+    border-radius: $radius-lg;
   }
   .cb-panel-inner {
     grid-template-columns: 132px minmax(0, 1fr) minmax(0, 290px);
     align-items: center;
-    gap: 30px;
+    gap: $space-7;
   }
   .cb-panel-art {
     width: 132px;
@@ -462,10 +462,10 @@
     height: 54px;
   }
   .cb-panel h3 {
-    font-size: clamp(24px, 2.4vw, 32px);
+    font-size: clamp($fs-xl, 2.4vw, $fs-2xl);
   }
   .cb-panel p {
-    font-size: 15px;
+    font-size: $fs-base;
     max-width: 56ch;
   }
   .cb-min {
@@ -473,14 +473,14 @@
     align-self: stretch;
     display: grid;
     align-content: center;
-    padding: 18px 20px;
+    padding: $space-4 $space-5;
     border-top: 0;
-    border-radius: 16px;
+    border-radius: $radius-lg;
     background: #ffffff06;
     box-shadow: inset 0 0 0 1px #ffffff12;
   }
   .jn-faq-a p {
-    padding: 0 24px 22px 43px;
+    padding: 0 $space-6 $space-5 $space-8;
   }
 }
 
@@ -492,9 +492,9 @@
   gap: $space-5;
 }
 .jn-apply-lead {
-  margin: 10px 0 26px;
+  margin: $space-2 0 $space-6;
   max-width: 60ch;
-  font-size: 15.5px;
+  font-size: $fs-md;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -502,7 +502,7 @@
 .as-nav {
   display: none;
   gap: $space-2;
-  padding-bottom: 26px;
+  padding-bottom: $space-6;
 }
 .as-nav .gm-arrow {
   position: static;
@@ -513,7 +513,7 @@
   display: flex;
   gap: $space-4;
   margin: 0;
-  padding: 2px 0 20px;
+  padding: $space-1 0 $space-5;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -530,8 +530,8 @@
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  padding: 22px 20px 20px;
-  border-radius: 20px;
+  padding: $space-5 $space-5 $space-5;
+  border-radius: $radius-lg;
   background: linear-gradient(160deg, #191140, #120c2e);
   box-shadow:
     inset 0 0 0 1px #ffffff12,
@@ -567,7 +567,7 @@
 .as-head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: $space-3;
 }
 .as-ico {
   position: relative;
@@ -589,7 +589,7 @@
   place-items: center;
   min-width: 22px;
   height: 22px;
-  padding: 0 5px;
+  padding: 0 $space-1;
   border-radius: 999px;
   font: 600 10px/1 $font-mono;
   letter-spacing: 0.02em;
@@ -615,7 +615,7 @@
 }
 .as-card p {
   margin: 0;
-  font-size: 15px;
+  font-size: $fs-base;
   line-height: 1.7;
   color: #c4b7e0;
 }
@@ -648,13 +648,13 @@
     align-items: stretch;
   }
   body:has(.hero9, nav) main.jn #join .closing-intro {
-    margin: 0 0 28px !important;
+    margin: 0 0 $space-6 !important;
   }
   .as-nav {
     display: flex;
   }
   .jn-apply-lead {
-    margin-bottom: 30px;
+    margin-bottom: $space-7;
   }
   .as-card .btn {
     min-height: 0;
@@ -664,10 +664,10 @@
   }
   .as-card {
     flex-basis: 336px;
-    padding: 26px 24px 24px;
+    padding: $space-6 $space-6 $space-6;
   }
   .as-card h3 {
-    font-size: 20px;
+    font-size: $fs-lg;
   }
   .as-ico {
     width: 58px;
@@ -700,8 +700,8 @@
 .jn-close-box {
   display: grid;
   justify-items: start;
-  gap: 18px;
-  padding: 34px 24px;
+  gap: $space-4;
+  padding: $space-7 $space-6;
   border-radius: $radius-xl;
   background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
   box-shadow:
@@ -711,16 +711,16 @@
 .jn-close-line {
   margin: 0;
   max-width: 56ch;
-  font-size: 15.5px;
+  font-size: $fs-md;
   line-height: 1.6;
   color: var(--mute);
 }
 .jn-close-box .btn {
-  margin-top: 6px;
+  margin-top: $space-1;
 }
 @include desktop-up {
   .jn-close-box {
     padding: 48px;
-    border-radius: 28px;
+    border-radius: $radius-xl;
   }
 }
