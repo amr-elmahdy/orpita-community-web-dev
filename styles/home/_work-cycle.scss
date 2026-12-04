@@ -24,7 +24,7 @@
   max-width: 445px;
   font-size: $fs-base;
   line-height: 1.85;
-  color: $c-pal-12;
+  color: $c-violet-73;
 }
 .workflow {
   display: grid;
@@ -39,7 +39,7 @@
   height: 75%;
   right: 4%;
   top: 5%;
-  background: $c-pal-08;
+  background: $c-violet-10;
   filter: blur(85px);
   z-index: $z-below;
   pointer-events: none;
@@ -59,7 +59,7 @@
   padding: $space-6 $space-6 $space-6 $space-5;
   border: 1px solid transparent;
   border-radius: $radius-lg 0 0 $radius-lg;
-  color: $c-pal-07;
+  color: $c-violet-66;
   background: transparent;
   cursor: pointer;
   position: relative;
@@ -89,7 +89,7 @@
     400 12px/1.5 Inter,
     sans-serif;
   letter-spacing: 0.04em;
-  color: $c-pal-07;
+  color: $c-purple-33;
   margin-top: $space-1;
 }
 .work-tab .tab-icon {
@@ -100,13 +100,13 @@
   transition: transform 0.3s;
 }
 .work-tab[aria-expanded="true"] {
-  color: $c-pal-01;
-  background: linear-gradient(110deg, $c-pal-08, $c-pal-00);
-  border-color: $c-pal-04;
+  color: $c-violet-82;
+  background: linear-gradient(110deg, $c-violet-16, $c-purple-9);
+  border-color: $c-violet-17;
   border-right-color: transparent;
   box-shadow:
     inset 0 1px $c-white-15,
-    -12px 3px 40px -17px $c-pal-22;
+    -12px 3px 40px -17px $c-violet-30;
   backdrop-filter: blur(22px);
 }
 .work-tab[aria-expanded="true"]:before {
@@ -117,15 +117,15 @@
   bottom: 28%;
   width: 2px;
   border-radius: $radius-xs;
-  background: $c-pal-03;
-  box-shadow: 0 0 18px 3px $c-pal-31;
+  background: $c-violet-78;
+  box-shadow: 0 0 18px 3px $c-violet-41;
 }
 .work-tab[aria-expanded="true"] .num {
-  color: $c-pal-03;
+  color: $c-violet-76;
 }
 .work-tab:hover {
-  color: $c-pal-01;
-  background-color: $c-pal-00;
+  color: $c-violet-82;
+  background-color: $c-purple-5;
 }
 .work-tab:focus-visible {
   outline: 2px solid $c-accent;
@@ -141,12 +141,12 @@
   border: 1px solid var(--line);
   border-radius: 0 $radius-xl $radius-xl $radius-xl;
   background:
-    radial-gradient(ellipse at 100% 0, $c-pal-08, transparent 65%),
-    linear-gradient(140deg, $c-pal-00, $c-pal-02 70%);
+    radial-gradient(ellipse at 100% 0, $c-violet-8, transparent 65%),
+    linear-gradient(140deg, $c-purple-8, $c-purple-2 70%);
   backdrop-filter: blur(24px);
   box-shadow:
     inset 0 1px $c-white-0d,
-    0 20px 70px -40px $c-pal-09;
+    0 20px 70px -40px $c-violet-20;
   overflow: hidden;
   animation: work-reveal 0.45s ease both;
 }
@@ -160,7 +160,7 @@
     monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $c-pal-10;
+  color: $c-violet-74;
   margin-bottom: $space-4;
 }
 .work-panel h3 {
@@ -172,7 +172,7 @@
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
-  color: $c-pal-12;
+  color: $c-purple-39;
   max-width: 550px;
 }
 .work-panel p + p {
@@ -192,12 +192,12 @@
   border-radius: $radius-xs;
   margin-top: -5px;
   margin-bottom: $space-4;
-  color: $c-pal-03;
+  color: $c-purple-38;
 }
 .work-panel.upcoming {
   background:
-    radial-gradient(ellipse at 100% 0, $c-pal-00, transparent 65%),
-    linear-gradient(140deg, $c-pal-00, $c-pal-02 70%);
+    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
+    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
 }
 @keyframes work-reveal {
   from {
@@ -252,7 +252,7 @@
     border: 1px solid var(--line);
     border-radius: $radius-md;
     margin-bottom: $space-3;
-    background: linear-gradient(120deg, $c-pal-00, $c-pal-02);
+    background: linear-gradient(120deg, $c-purple-6, $c-purple-2);
     backdrop-filter: blur(20px);
     overflow: hidden;
     transition:
@@ -260,9 +260,9 @@
       border-color 0.3s;
   }
   .work-phase.is-active {
-    border-color: $c-pal-11;
+    border-color: $c-purple-21;
     box-shadow:
-      0 0 36px -20px $c-pal-23,
+      0 0 36px -20px $c-purple-26,
       inset 0 1px $c-white-13;
   }
   .work-tab {
@@ -285,7 +285,7 @@
     transform: rotate(-90deg);
   }
   .work-tab[aria-expanded="true"] {
-    background: linear-gradient(100deg, $c-pal-08, $c-pal-00);
+    background: linear-gradient(100deg, $c-purple-15, $c-purple-5);
     box-shadow: inset 0 1px $c-white-0d;
   }
   .work-panel {
@@ -377,7 +377,7 @@
 // --- glass-surface ---
 /* v26: a single sculpted glass surface, quiet materials and clear phase markers. */
 .workflow:before {
-  background: radial-gradient(ellipse, $c-pal-00, transparent 68%);
+  background: radial-gradient(ellipse, $c-purple-12, transparent 68%);
   filter: blur(55px);
 }
 .work-tab {
@@ -385,7 +385,7 @@
   padding-left: $space-5;
   padding-right: $space-6;
   min-height: 112px;
-  color: $c-pal-12;
+  color: $c-purple-36;
 }
 .work-tab .num {
   display: grid;
@@ -396,12 +396,12 @@
   align-self: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: linear-gradient(145deg, $c-pal-00, $c-pal-02);
+  background: linear-gradient(145deg, $c-purple-7, $c-violet-2);
   font:
     600 16px/1 Sora,
     sans-serif;
   letter-spacing: -0.04em;
-  color: $c-pal-12;
+  color: $c-purple-37;
   box-shadow: inset 0 1px $c-white-0c;
 }
 .work-tab .tab-name {
@@ -412,11 +412,11 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  color: $c-pal-07;
+  color: $c-violet-73;
 }
 .work-tab .tab-note {
   font-size: $fs-2xs;
-  color: $c-pal-12;
+  color: $c-purple-36;
   letter-spacing: 0.025em;
 }
 .work-tab[aria-expanded="true"] {
@@ -424,35 +424,35 @@
   border-color: transparent;
   box-shadow: none;
   backdrop-filter: none;
-  color: $c-pal-01;
+  color: $c-ink-19;
 }
 .work-tab[aria-expanded="true"]:before {
   display: none;
 }
 .work-tab[aria-expanded="true"] .num {
-  color: $c-pal-01;
-  border-color: $c-pal-42;
-  background: linear-gradient(145deg, $c-pal-04, $c-pal-00);
+  color: $c-violet-81;
+  border-color: $c-purple-24;
+  background: linear-gradient(145deg, $c-violet-15, $c-purple-12);
   box-shadow:
     inset 0 1px $c-white-21,
     0 6px 18px $c-black-22;
 }
 .work-tab:hover {
-  background-color: $c-pal-02;
+  background-color: $c-violet-3;
 }
 .work-panel {
-  background: linear-gradient(130deg, $c-pal-00, $c-pal-02 65%);
-  border-color: $c-pal-04;
+  background: linear-gradient(130deg, $c-purple-12, $c-purple-4 65%);
+  border-color: $c-purple-17;
   border-radius: $radius-xl;
   box-shadow:
     inset 0 1px $c-white-13,
     0 18px 65px -35px $c-black-88;
 }
 .work-panel .phase-label {
-  color: $c-pal-12;
+  color: $c-violet-73;
 }
 .work-panel p {
-  color: $c-pal-12;
+  color: $c-purple-39;
 }
 .work-glass {
   position: absolute;
@@ -481,7 +481,7 @@
     z-index: $z-below;
     border: 1px solid var(--line);
     border-radius: $radius-lg;
-    background: linear-gradient(125deg, $c-pal-02, $c-pal-02);
+    background: linear-gradient(125deg, $c-violet-3, $c-violet-2);
     box-shadow: inset 0 1px $c-white-05;
   }
   .work-panel,
@@ -530,24 +530,24 @@
     font-size: $fs-base;
   }
   .work-phase {
-    background: linear-gradient(125deg, $c-pal-00, $c-pal-02);
-    border-color: $c-pal-04;
+    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    border-color: $c-purple-16;
     box-shadow:
       inset 0 1px $c-white-09,
       0 12px 24px -20px $c-black-88;
     backdrop-filter: blur(26px) saturate(0.8);
   }
   .work-phase.is-active {
-    border-color: $c-pal-11;
+    border-color: $c-purple-19;
     box-shadow:
       inset 0 1px $c-white-17,
       0 18px 35px -25px $c-black-88;
   }
   .work-tab[aria-expanded="true"] {
-    background: linear-gradient(105deg, $c-pal-00, $c-pal-02);
+    background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
   }
   .work-panel {
-    border-top-color: $c-pal-00;
+    border-top-color: $c-purple-13;
     border-radius: 0;
     box-shadow: none;
     background: transparent;
@@ -557,21 +557,21 @@
 // --- accents-and-diagrams ---
 /* v27: shared purple accents, orbital phase diagrams and committee roles. */
 .work-heading h2 {
-  color: $c-pal-10;
+  color: $c-violet-74;
 }
 .work-panel h3 {
-  color: $c-pal-10;
+  color: $c-violet-74;
 }
 .work-tab[aria-expanded="true"] {
-  color: $c-pal-10;
+  color: $c-purple-38;
 }
 .work-tab[aria-expanded="true"] .num {
-  background: linear-gradient(145deg, $c-pal-11, $c-pal-00);
-  color: $c-pal-03;
-  border-color: $c-pal-15;
+  background: linear-gradient(145deg, $c-purple-18, $c-purple-15);
+  color: $c-violet-78;
+  border-color: $c-violet-32;
 }
 .work-panel .phase-label {
-  color: $c-pal-10;
+  color: $c-purple-35;
 }
 .workflow {
   margin-top: $space-9;
@@ -611,7 +611,7 @@
   height: 137px;
   position: relative;
   margin-top: $space-6;
-  color: $c-pal-10;
+  color: $c-violet-74;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -632,18 +632,18 @@
   width: 64%;
   height: 100px;
   transform: rotate(13deg);
-  border-color: $c-pal-00;
+  border-color: $c-violet-7;
 }
 .diagram-core {
   display: grid;
   place-items: center;
   width: 68px;
   height: 68px;
-  color: $c-pal-03;
-  background: linear-gradient(140deg, $c-pal-08, $c-pal-02);
+  color: $c-purple-38;
+  background: linear-gradient(140deg, $c-violet-13, $c-purple-3);
   border: 1px solid var(--line);
   transform: rotate(-10deg);
-  box-shadow: 0 12px 32px -22px $c-pal-18;
+  box-shadow: 0 12px 32px -22px $c-violet-70;
   position: relative;
 }
 .diagram-core svg {
@@ -657,8 +657,8 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  color: $c-pal-10;
-  background: $c-pal-28;
+  color: $c-purple-35;
+  background: $c-violet-51;
   border: 1px solid var(--line);
   border-radius: 50%;
 }
@@ -710,7 +710,7 @@
   height: 100px;
 }
 .phase-art {
-  filter: drop-shadow(0 0 12px $c-pal-00);
+  filter: drop-shadow(0 0 12px $c-purple-9);
 }
 .join-roles {
   position: relative;
@@ -724,12 +724,12 @@
 .roles-heading h3 {
   font-size: clamp($fs-2xl, 3vw, $fs-3xl);
   line-height: 1.2;
-  color: $c-pal-03;
+  color: $c-violet-78;
   letter-spacing: -0.04em;
 }
 .roles-heading p {
   font-size: $fs-sm;
-  color: $c-pal-07;
+  color: $c-violet-73;
   line-height: 1.8;
   max-width: 380px;
   margin: $space-3 auto 0;
@@ -756,12 +756,12 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  background: linear-gradient(140deg, $c-pal-00, $c-pal-02);
+  background: linear-gradient(140deg, $c-violet-7, $c-purple-3);
   box-shadow:
     inset 0 1px $c-white-12,
-    0 12px 30px -23px $c-pal-15;
+    0 12px 30px -23px $c-violet-31;
   backdrop-filter: blur(22px);
-  color: $c-pal-10;
+  color: $c-violet-74;
   transition:
     transform 0.3s,
     border-color 0.3s,
@@ -773,16 +773,16 @@
 }
 .role:hover .role-icon {
   transform: translateY(-4px);
-  border-color: $c-pal-15;
+  border-color: $c-purple-24;
   box-shadow:
     inset 0 1px $c-white-22,
-    0 13px 35px -20px $c-pal-40;
+    0 13px 35px -20px $c-violet-37;
 }
 .role-label {
   font:
     500 12px/1.5 Sora,
     sans-serif;
-  color: $c-pal-06;
+  color: $c-purple-39;
   max-width: 110px;
 }
 .role-new {
@@ -791,9 +791,9 @@
     monospace;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: $c-pal-10;
+  color: $c-violet-74;
   border: 1px solid var(--line);
-  background: $c-pal-00;
+  background: $c-purple-9;
   padding: $space-1 $space-1;
   border-radius: $radius-xs;
   margin-top: -7px;

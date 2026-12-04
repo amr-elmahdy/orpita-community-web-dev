@@ -17,15 +17,15 @@
   box-sizing: border-box;
 }
 .orp-sln:active {
-  background: $c-pal-25;
+  background: $c-violet-27;
 }
 .orp-sh-foot {
   flex: none;
   padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
   background: linear-gradient(
     180deg,
-    $c-pal-02,
-    $c-pal-28 40%
+    $c-clear,
+    $c-indigo-13 40%
   );
 }
 .orp-sh-join {
@@ -41,12 +41,12 @@
   font-weight: 600;
   text-decoration: none;
   box-shadow:
-    0 14px 34px -14px $c-pal-32,
-    inset 0 1px 0 $c-pal-20;
+    0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-ink-5;
   transition: background-color 0.2s ease;
 }
 .orp-sh-join:active {
-  background: $c-pal-26;
+  background: $c-violet-61;
 }
 .orp-sh-join svg {
   width: 20px;

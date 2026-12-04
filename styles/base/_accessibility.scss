@@ -8,8 +8,8 @@
   z-index: $z-modal;
   padding: $space-3 $space-4;
   border-radius: $radius-md;
-  background: $c-pal-03;
-  color: $c-pal-13;
+  background: $c-purple-41;
+  color: $c-violet-57;
   font: 600 14px Inter;
   text-decoration: none;
 }
@@ -17,7 +17,7 @@
   top: 16px;
 }
 :focus-visible {
-  outline: 2px solid $c-pal-03;
+  outline: 2px solid $c-purple-41;
   outline-offset: 4px;
 }
 #main-content {
@@ -38,7 +38,7 @@
   gap: $space-4;
   padding: $space-4;
   margin: 0 !important;
-  background: $c-pal-28;
+  background: $c-indigo-13;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
   box-shadow: 0 22px 60px $c-black-99;
@@ -77,10 +77,10 @@
   right: 20px;
   bottom: 7px;
   z-index: 2;
-  background: $c-pal-13;
+  background: $c-violet-57;
   border: 1px solid var(--line);
   border-radius: $radius-pill;
-  color: $c-pal-03;
+  color: $c-violet-77;
   padding: $space-1 $space-3;
   font: 500 12px Inter;
   cursor: pointer;

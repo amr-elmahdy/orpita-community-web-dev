@@ -63,26 +63,26 @@ body[data-ui="identity"] .hero9:before {
   background:
     radial-gradient(
       ellipse 70% 55% at 50% 100%,
-      $c-pal-00,
+      $c-purple-9,
       transparent 74%
     ),
     radial-gradient(
       ellipse 80% 60% at 50% 70%,
-      $c-pal-00,
+      $c-violet-5,
       transparent 75%
     ) !important;
 }
 body[data-ui="identity"] .hero9:after {
   background: radial-gradient(
     ellipse 60% 70% at 50% 20%,
-    $c-pal-17,
+    $c-indigo-11,
     transparent 95%
   ) !important;
 }
 body[data-ui="identity"] .hero9 .grad,
 body[data-ui="identity"] .hero9 .h9-final,
 body[data-ui="identity"] .h9-middle span {
-  color: $c-pal-06 !important;
+  color: $c-violet-80 !important;
 }
 body[data-ui="identity"] .hero10-pause,
 body[data-ui="identity"] .ticker-toggle {
@@ -94,7 +94,7 @@ body[data-ui="identity"] .btn:not(.s) {
   color: $c-white !important;
   border: 0 !important;
   box-shadow:
-    0 14px 34px -14px $c-pal-32,
+    0 14px 34px -14px $c-violet-48,
     inset 0 1px $c-white-40 !important;
 }
 body[data-ui="identity"] .btn.s,
@@ -102,7 +102,7 @@ body[data-ui="identity"] .section-action .btn,
 body[data-ui="identity"] .journey-news .btn,
 body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn {
-  background: $c-pal-08 !important;
+  background: $c-violet-18 !important;
   color: $c-white !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
@@ -114,7 +114,7 @@ body[data-ui="identity"] .info .game-actions .btn:not(.s) {
 }
 body[data-ui="identity"] #join .closing-path .closing-business,
 body[data-ui="identity"] #join .closing-path:last-child .btn {
-  background: $c-pal-08 !important;
+  background: $c-violet-18 !important;
   color: $c-white !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
@@ -123,7 +123,7 @@ body[data-ui="identity"] .mq {
   background: linear-gradient(
     90deg,
     var(--bg),
-    $c-pal-00 50%,
+    $c-violet-8 50%,
     var(--bg)
   ) !important;
   
@@ -150,7 +150,7 @@ body[data-ui="identity"] .work-tab .tab-note {
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     135deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
   border: 1px solid var(--line) !important;
@@ -161,7 +161,7 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
   background: $c-white !important;
-  color: $c-pal-57 !important;
+  color: $c-indigo-18 !important;
   border-color: $c-white !important;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
@@ -175,7 +175,7 @@ body[data-ui="identity"] .work-panel,
 body[data-ui="identity"] .work-panel.upcoming {
   background: linear-gradient(
     135deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
   border: 1px solid var(--line) !important;
@@ -183,16 +183,16 @@ body[data-ui="identity"] .work-panel.upcoming {
 }
 body[data-ui="identity"] .work-phase {
   background: $c-white-0f !important;
-  border-color: $c-pal-11 !important;
+  border-color: $c-purple-18 !important;
 }
 body[data-ui="identity"] .diagram-node {
   color: $c-white !important;
-  border-color: $c-pal-15 !important;
+  border-color: $c-violet-32 !important;
   background: var(--v1) !important;
 }
 body[data-ui="identity"] .diagram-dot {
   background: $c-accent !important;
-  box-shadow: 0 0 12px $c-pal-15 !important;
+  box-shadow: 0 0 12px $c-violet-32 !important;
 }
 body[data-ui="identity"] .work-tab .tab-icon {
   color: var(--mute) !important;
@@ -202,26 +202,26 @@ body[data-ui="identity"] .role-icon {
   border: 1px solid var(--line) !important;
   background: linear-gradient(
     135deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
 }
 body[data-ui="identity"] .role-new,
 body[data-ui="identity"] .roles-grid .role-icon .role-new {
-  background: $c-pal-11 !important;
+  background: $c-purple-18 !important;
   color: $c-white !important;
   border: 1px solid var(--line) !important;
 }
 body[data-ui="identity"] .gstage {
   background: var(--bg) !important;
-  border-color: $c-pal-04 !important;
+  border-color: $c-violet-17 !important;
   
 }
 body[data-ui="identity"] .game-dossier {
   border: 1px solid var(--line) !important;
   background: linear-gradient(
     140deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
 }
@@ -229,20 +229,20 @@ body[data-ui="identity"] .game-dossier dl,
 body[data-ui="identity"] .product-metrics,
 body[data-ui="identity"] .game-dossier dl > div,
 body[data-ui="identity"] .jam-results > div {
-  border-color: $c-pal-04 !important;
+  border-color: $c-violet-15 !important;
 }
 body[data-ui="identity"] .jam-results strong {
   color: $c-white !important;
 }
 body[data-ui="identity"] .gt.on {
   border-color: var(--v3) !important;
-  box-shadow: 0 10px 28px -14px $c-pal-32 !important;
+  box-shadow: 0 10px 28px -14px $c-violet-48 !important;
 }
 body[data-ui="identity"] .thumb-progress rect {
   stroke: $c-accent !important;
 }
 body[data-ui="identity"] .journey:before {
-  background: linear-gradient(var(--v3), $c-pal-21) !important;
+  background: linear-gradient(var(--v3), $c-violet-23) !important;
 }
 body[data-ui="identity"] .timeline-orb:after {
   border-color: $c-accent-mid !important;
@@ -252,7 +252,7 @@ body[data-ui="identity"] .timeline-node:hover .timeline-orb:after,
 body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:after {
   background: var(--v3) !important;
   border-color: $c-accent !important;
-  box-shadow: 0 0 18px $c-pal-45 !important;
+  box-shadow: 0 0 18px $c-violet-44 !important;
 }
 body[data-ui="identity"] .journey-next h3 {
   color: $c-white !important;
@@ -260,18 +260,18 @@ body[data-ui="identity"] .journey-next h3 {
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
   color: var(--mute) !important;
-  border-color: $c-pal-15 !important;
+  border-color: $c-violet-32 !important;
 }
 body[data-ui="identity"] .journey-next .journey-dot {
   border-color: $c-accent !important;
 }
 body[data-ui="identity"] .journey-next:before {
-  border-top-color: $c-pal-15 !important;
+  border-top-color: $c-violet-32 !important;
 }
 body[data-ui="identity"] .chapter-card {
   background: linear-gradient(
     140deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
   border: 1px solid var(--line) !important;
@@ -279,7 +279,7 @@ body[data-ui="identity"] .chapter-card {
 body[data-ui="identity"] #story .journey-news .nc {
   background: linear-gradient(
     145deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v1)
   ) !important;
   border: 1px solid var(--line) !important;
@@ -295,15 +295,15 @@ body[data-ui="identity"] .cta,
 body[data-ui="identity"] #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
-    $c-pal-27,
+    $c-indigo-19,
     var(--v2) 55%,
-    $c-pal-16
+    $c-indigo-15
   ) !important;
-  border-color: $c-pal-11 !important;
+  border-color: $c-purple-21 !important;
 }
 body[data-ui="identity"] #join .closing-path {
   
-  border-color: $c-pal-11 !important;
+  border-color: $c-purple-21 !important;
 }
 body[data-ui="identity"] .prog {
   background: linear-gradient(
@@ -328,7 +328,7 @@ body[data-ui="identity"] .work-phase:nth-last-child(1) .work-panel {
 body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   background: linear-gradient(
     90deg,
-    $c-pal-19,
+    $c-indigo-9,
     var(--v2) 88%
   ) !important;
   border-radius: $radius-xl 0 0 $radius-xl !important;
@@ -377,8 +377,8 @@ body[data-ui="identity"]::before {
   z-index: $z-below;
   pointer-events: none;
   background-image:
-    linear-gradient($c-pal-04 1px, transparent 1px),
-    linear-gradient(90deg, $c-pal-04 1px, transparent 1px);
+    linear-gradient($c-violet-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-14 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: -28px 0;
 }
@@ -390,18 +390,18 @@ body[data-ui="identity"]::after {
   pointer-events: none;
   background: linear-gradient(
     to top,
-    $c-pal-02 0,
-    $c-pal-17 45%,
+    $c-clear 0,
+    $c-indigo-11 45%,
     var(--bg) 90%
   );
 }
 body[data-ui="identity"] .hero9 {
   background: linear-gradient(
     to top,
-    $c-pal-30 0,
-    $c-pal-37 32%,
-    $c-pal-36 60%,
-    $c-pal-02 85%
+    $c-violet-56 0,
+    $c-violet-53 32%,
+    $c-indigo-5 60%,
+    $c-clear 85%
   ) !important;
 }
 

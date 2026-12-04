@@ -5,7 +5,8 @@ import Link from "next/link";
 import Arrow from "./Arrow";
 
 export default function Nav({ locale, messages }: { locale: Locale; messages: Messages }) {
-  /* The Arabic pages are not built yet, so the switch only appears there, to come back to English. */
+  /* The Arabic pages are not built yet and the Arabic site is paused, so the bar offers no way
+     into Arabic: on the Arabic routes it shows a single link back to English. */
   const showLang = locale === "ar";
   return (
     <nav>
@@ -26,16 +27,6 @@ export default function Nav({ locale, messages }: { locale: Locale; messages: Me
             title={messages.nav.enLabel}
           >
             {messages.nav.en}
-          </Link>
-          <Link
-            className={locale === "ar" ? "on" : undefined}
-            aria-current={locale === "ar" ? "true" : undefined}
-            href="/ar/"
-            hrefLang="ar"
-            lang="ar"
-            title={messages.nav.arLabel}
-          >
-            {messages.nav.ar}
           </Link>
         </div>
         )}

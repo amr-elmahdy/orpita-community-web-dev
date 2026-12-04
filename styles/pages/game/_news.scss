@@ -4,6 +4,11 @@
 .gp-news {
   margin: 48px 0 40px;
 }
+/* On the game page the news block follows the credits block, so it takes the normal section gap
+   instead of the 105px the home page story section uses. */
+.gp-news.journey-news {
+  margin-top: 48px;
+}
 .gp-news h2 {
   margin: 0 0 $space-1;
 }

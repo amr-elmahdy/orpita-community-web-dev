@@ -5,7 +5,7 @@ import Arrow from "../shared/Arrow";
 
 /** Top bar for inner pages: logo, link home, and a switch to the same page in the other language. */
 export default function SubNav({ locale, messages, path, noLang }: { locale: Locale; messages: Messages; path: string; noLang?: boolean }) {
-  /* The Arabic pages are not built yet, so the switch only appears there, to come back to English. */
+  /* The Arabic site is paused: the bar offers no way into Arabic, only back to English. */
   const showLang = !noLang && locale === "ar";
   return (
     <nav>
@@ -17,9 +17,6 @@ export default function SubNav({ locale, messages, path, noLang }: { locale: Loc
         <div className="lang" role="group" aria-label={messages.nav.language}>
           <Link className={locale !== "ar" ? "on" : undefined} aria-current={locale !== "ar" ? "true" : undefined} href={`/en/${path}`} hrefLang="en" lang="en" title={messages.nav.enLabel}>
             {messages.nav.en}
-          </Link>
-          <Link className={locale === "ar" ? "on" : undefined} aria-current={locale === "ar" ? "true" : undefined} href={`/ar/${path}`} hrefLang="ar" lang="ar" title={messages.nav.arLabel}>
-            {messages.nav.ar}
           </Link>
         </div>
         )}

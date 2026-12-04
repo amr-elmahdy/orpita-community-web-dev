@@ -50,7 +50,7 @@ body[data-ui="identity"] .orp-foot {
   font: 500 12px/1 var(--mono, ui-monospace, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $c-pal-10;
+  color: $c-violet-77;
 }
 .orp-foot .of-col {
   display: flex;
@@ -73,7 +73,7 @@ body[data-ui="identity"] .orp-foot {
 }
 .orp-foot .of-col a:is(:hover, :focus-visible),
 .orp-foot .of-up:is(:hover, :focus-visible) {
-  background: $c-pal-09;
+  background: $c-violet-24;
   color: $c-white !important;
   transform: translateX(2px);
 }
@@ -84,8 +84,7 @@ body[data-ui="identity"] .orp-foot {
   gap: $space-3;
   margin-top: $space-7;
   padding-top: $space-5;
-  background: linear-gradient(90deg, transparent, $c-pal-02);
-  color: $c-pal-10;
+  color: $c-violet-77;
   font-size: $fs-sm;
   position: relative;
 }
@@ -98,9 +97,9 @@ body[data-ui="identity"] .orp-foot {
   height: 1px;
   background: linear-gradient(
     90deg,
-    $c-pal-02,
-    $c-pal-04,
-    $c-pal-02
+    $c-clear,
+    $c-violet-14,
+    $c-clear
   );
 }
 .orp-foot .of-up {
@@ -130,13 +129,13 @@ body[data-ui="identity"] .orp-foot {
 }
 /* navbar */
 body[data-ui="identity"] nav {
-  background: $c-pal-38 !important;
+  background: $c-indigo-7 !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
   backdrop-filter: blur(26px) saturate(1.2) !important;
   border: 0 !important;
   box-shadow:
-    0 18px 40px -22px $c-pal-17,
-    inset 0 1px 0 $c-pal-00 !important;
+    0 18px 40px -22px $c-ink-9,
+    inset 0 1px 0 $c-ink-2 !important;
 }
 .orp-word {
   display: none;
@@ -180,8 +179,8 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
   height: 100%;
   width: 0;
   border-radius: $radius-pill;
-  background: $c-pal-09;
-  box-shadow: inset 0 1px 0 $c-pal-04;
+  background: $c-violet-24;
+  box-shadow: inset 0 1px 0 $c-ink-3;
   opacity: 0;
   pointer-events: none;
   transition:
@@ -207,7 +206,7 @@ body[data-ui="identity"] nav .lang a:not(.on):is(:hover, :focus-visible) {
   color: $c-white !important;
 }
 body[data-ui="identity"] nav .lang .on {
-  background: $c-pal-45 !important;
+  background: $c-violet-39 !important;
   color: $c-white !important;
   text-decoration: none !important;
 }
@@ -248,7 +247,7 @@ body[data-ui="identity"] nav .lang a {
   align-self: start;
   overflow: hidden;
   border-radius: $radius-md;
-  background: $c-pal-53;
+  background: $c-ink-13;
   box-shadow:
     inset 0 0 0 1px $c-white-12,
     0 14px 34px -22px $c-black;
@@ -258,7 +257,7 @@ body[data-ui="identity"] nav .lang a {
   align-items: center;
   gap: $space-2;
   padding: $space-3;
-  background: $c-pal-05;
+  background: $c-ink-13;
 }
 .orp-foot .of-dc-logo {
   display: grid;
@@ -268,7 +267,7 @@ body[data-ui="identity"] nav .lang a {
   flex: none;
   border-radius: $radius-sm;
   color: $c-white;
-  background: $c-pal-34;
+  background: $c-indigo-23;
 }
 .orp-foot .of-dc-logo svg {
   width: 24px;
@@ -289,17 +288,17 @@ body[data-ui="identity"] nav .lang a {
   gap: $space-1;
   font-size: $fs-2xs;
   line-height: 1.2;
-  color: $c-pal-06;
+  color: $c-ink-16;
 }
 .orp-foot .of-dc-dot {
   width: 7px;
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: $c-pal-07;
+  background: $c-blue-1;
 }
 .orp-foot .of-dc-dot[data-live="true"] {
-  background: $c-pal-59;
+  background: $c-green;
 }
 .orp-foot .of-dc-body {
   display: grid;
@@ -311,7 +310,7 @@ body[data-ui="identity"] nav .lang a {
   font: 600 12px/1.4 Sora, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: $c-pal-06;
+  color: $c-ink-17;
 }
 .orp-foot .of-dc-members,
 .orp-foot .of-dc-chan-list {
@@ -334,13 +333,13 @@ body[data-ui="identity"] nav .lang a {
   height: 22px;
   flex: none;
   border-radius: 50%;
-  background: $c-pal-53;
+  background: $c-ink-14;
 }
 .orp-foot .of-dc-mname,
 .orp-foot .of-dc-chan span {
   font-size: $fs-xs;
   line-height: 1.2;
-  color: $c-pal-06;
+  color: $c-ink-18;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -349,7 +348,7 @@ body[data-ui="identity"] nav .lang a {
   width: 16px;
   height: 16px;
   flex: none;
-  color: $c-pal-07;
+  color: $c-ink-15;
 }
 .orp-foot .of-dc-btn {
   margin: $space-2 $space-3 $space-3;
@@ -359,13 +358,13 @@ body[data-ui="identity"] nav .lang a {
   font: 600 14px/1 Sora, sans-serif;
   color: $c-white !important;
   text-decoration: none;
-  background: $c-pal-34;
+  background: $c-indigo-23;
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 .orp-foot .of-dc-btn:is(:hover, :focus-visible) {
-  background: $c-pal-26;
+  background: $c-indigo-21;
   transform: translateY(-1px);
 }
 
