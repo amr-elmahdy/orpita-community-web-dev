@@ -17,7 +17,7 @@ export default function HeroWave() {
       .then(({ createWave }) => {
         if (!cancelled) wave = createWave(host, { onReady: () => setLoaded(true) });
       })
-      .catch((error) => console.warn("Wave unavailable", error));
+      .catch((error) => { if (process.env.NODE_ENV !== 'production') console.warn("Wave unavailable", error); });
     return () => {
       cancelled = true;
       wave?.destroy();
