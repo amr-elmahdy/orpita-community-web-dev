@@ -1,9 +1,10 @@
 /* v29 home fixes (phone) */
+@use "../base/tokens" as *;
 @media (max-width: 759px) {
   body:has(.hero9, nav)
     :is(#zz, main)
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
-    font-size: 11px !important;
+    font-size: $fs-2xs !important;
   }
   body:has(.hero9, nav)
     :is(#zz, main)
@@ -14,10 +15,10 @@
       .upcoming-tag,
       .nc-copy .mono
     ) {
-    font-size: 10.5px !important;
+    font-size: $fs-2xs !important;
   }
   body:has(.hero9, nav) :is(#zz, main) .role-new {
-    font-size: 8.5px !important;
+    font-size: $fs-2xs !important;
   }
   body:has(.hero9, nav) :is(#zz, main) .btn.sm {
     min-height: 44px !important;
@@ -26,8 +27,8 @@
     justify-content: center;
   }
   body:has(.hero9, nav) :is(#zz, main) .slide .btn.sm {
-    font-size: 12px !important;
-    padding: 8px 16px;
+    font-size: $fs-xs !important;
+    padding: $space-2 $space-4;
   }
   body:has(.hero9, nav) nav .btn.sm {
     min-height: 44px !important;
@@ -69,5 +70,5 @@
   }
 }
 nav > a:has(> img) + .orp-word {
-  margin-inline-start: 2px;
+  margin-inline-start: 4px;
 }

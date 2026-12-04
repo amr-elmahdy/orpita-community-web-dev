@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Design tokens shared by every partial. Colours stay as CSS custom properties in :root
 // (see _foundation.scss) so they can change at runtime; fonts and breakpoints live here.
 
@@ -39,4 +41,66 @@ $bp-small: 350px;
   @media (prefers-reduced-motion: reduce) {
     @content;
   }
+}
+
+// Type scale. Eight steps cover every size the site actually uses; the old range ran from
+// 6.5px to 96px in 127 distinct values.
+$fs-2xs: 11px; // micro labels: badges, chips, meta
+$fs-xs: 12px; // captions, table labels
+$fs-sm: 13px; // secondary copy
+$fs-base: 14px; // body
+$fs-md: 16px; // lead paragraphs
+$fs-lg: 18px; // small headings
+$fs-xl: 22px; // section labels
+$fs-2xl: 28px; // group headings
+$fs-3xl: 36px; // page headings
+$fs-4xl: 52px; // display
+$fs-5xl: 85px; // hero
+
+// Spacing. One scale for padding, gaps and margins, so 7/9/13/17px one-offs can go.
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-7: 32px;
+$space-8: 40px;
+$space-9: 56px;
+$space-10: 72px;
+
+// Radii. Four steps plus the pill.
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-xl: 24px;
+$radius-pill: 99px;
+
+// Stacking order. Named so a new overlay does not invent another number.
+$z-below: -1;
+$z-base: 0;
+$z-raised: 1;
+$z-sticky: 50;
+$z-nav: 70;
+$z-overlay: 80;
+$z-modal: 1000;
+
+// Colour names point at the runtime custom properties in base/_foundation.scss, so a theme
+// change still happens in one place.
+$colors: (
+    ink: --ink,
+    mute: --mute,
+    line: --line,
+    bg: --bg,
+    accent: --accent,
+    accent-deep: --accent-deep,
+    deep: --deep,
+);
+
+@function color($name) {
+    @if not map.has-key($colors, $name) {
+        @error "Unknown colour token: #{$name}";
+    }
+    @return var(#{map.get($colors, $name)});
 }

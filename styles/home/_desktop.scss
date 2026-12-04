@@ -3,20 +3,20 @@
 /* ===== desktop ===== */
 @include desktop-up {
   .wrap {
-    padding: 0 40px;
+    padding: 0 $space-8;
   }
   .nl {
     display: flex;
   }
   nav {
     top: 16px;
-    padding: 10px 10px 10px 22px;
+    padding: $space-2 $space-2 $space-2 $space-5;
   }
   nav img {
     height: 32px;
   }
   .hero {
-    padding: 120px 0 60px;
+    padding: 120px 0 56px;
   }
   .stage {
     order: 0;
@@ -45,18 +45,18 @@
   .gs {
     display: grid;
     grid-template-columns: 1.35fr 0.65fr;
-    gap: 34px;
+    gap: $space-7;
   }
   .gstage {
     aspect-ratio: 16/11;
   }
   .gthumbs {
     grid-template-columns: repeat(5, 1fr);
-    margin-top: 16px;
+    margin-top: $space-4;
   }
   .gside {
     display: grid;
-    gap: 14px;
+    gap: $space-3;
     align-content: start;
   }
   .c1 {
@@ -73,8 +73,8 @@
   }
   .tl {
     grid-template-columns: repeat(4, 1fr);
-    padding: 34px 0 0;
-    gap: 24px;
+    padding: $space-7 0 0;
+    gap: $space-6;
   }
   .tl:before {
     left: 0;
@@ -88,7 +88,7 @@
     transform: scaleX(0);
   }
   .ti {
-    padding: 20px 0 0;
+    padding: $space-5 0 0;
   }
   .ti:before {
     left: 0;
@@ -96,7 +96,7 @@
   }
   .news {
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: $space-5;
   }
   .cta {
     padding: 90px 40px 80px;
@@ -124,42 +124,42 @@
     height: 264px;
   }
   .ring i {
-    font-size: 9px;
-    padding: 4px 7px;
+    font-size: $fs-2xs;
+    padding: $space-1 $space-2;
   }
   h1 {
     font-size: 46px;
-    margin: 16px 0;
+    margin: $space-4 0;
   }
   .sub {
-    font-size: 16px;
-    margin-bottom: 22px;
+    font-size: $fs-md;
+    margin-bottom: $space-5;
   }
   .meta {
-    margin-top: 28px;
-    gap: 26px;
+    margin-top: $space-6;
+    gap: $space-6;
   }
   .meta b {
-    font-size: 25px;
+    font-size: $fs-xl;
   }
   .meta > div > span {
-    font-size: 11px;
+    font-size: $fs-2xs;
   }
   .step {
     grid-template-columns: 38px 1fr;
-    padding: 20px;
-    gap: 8px 16px;
+    padding: $space-5;
+    gap: $space-2 $space-4;
   }
   .step .n {
-    font-size: 32px;
+    font-size: $fs-2xl;
     grid-row: span 2;
   }
   .step h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
   }
   .step p {
     grid-column: 2;
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .step .bar {
     grid-column: 2;
@@ -173,8 +173,8 @@
   .nc {
     display: grid;
     grid-template-columns: 92px 1fr;
-    gap: 16px;
-    padding: 18px 0;
+    gap: $space-4;
+    padding: $space-4 0;
     border-radius: 0;
     border: 0;
     border-bottom: 1px solid #ffffff22;
@@ -187,19 +187,19 @@
   }
   .nc .im {
     aspect-ratio: 1;
-    border-radius: 12px;
+    border-radius: $radius-md;
   }
   .nc .tx {
-    padding: 2px 0;
+    padding: $space-1 0;
   }
   .nc h3 {
-    font-size: 17px;
+    font-size: $fs-md;
   }
   .nc p {
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .nc .mono {
-    font-size: 9px;
+    font-size: $fs-2xs;
   }
   .kick {
     display: none;
@@ -208,34 +208,34 @@
     aspect-ratio: 1;
   }
   .info {
-    padding: 18px;
+    padding: $space-4;
   }
   .info p {
-    font-size: 13px;
+    font-size: $fs-sm;
   }
   .info h3 {
-    font-size: 29px;
+    font-size: $fs-2xl;
   }
   .btn {
-    padding: 13px 20px;
-    font-size: 13px;
+    padding: $space-3 $space-5;
+    font-size: $fs-sm;
   }
   .gt {
     min-height: 44px;
   }
   .rank small {
-    font-size: 10px;
+    font-size: $fs-2xs;
   }
 }
 @include small-screen {
   h1 {
-    font-size: 39px;
+    font-size: $fs-3xl;
   }
   .meta {
-    gap: 18px;
+    gap: $space-4;
   }
   .wrap {
-    padding: 0 16px;
+    padding: 0 $space-4;
   }
 }
 .static .hero {
