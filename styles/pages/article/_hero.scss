@@ -138,7 +138,7 @@
 .ar-dek {
   animation-delay: 0.22s;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .ar-hero h1,
     .ar-dek,
     .ar-chips {
@@ -207,7 +207,7 @@
     transform: translateY(22px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .ar-rise:not(.in) {
       opacity: 1;
     }

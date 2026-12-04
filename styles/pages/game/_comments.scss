@@ -90,7 +90,7 @@
     0 0 0 3px color-mix(in srgb, var(--v4) 25%, transparent);
   outline: none;
 }
-@media (hover: hover) {
+@include hover {
   .gp-comment:hover {
       border-color: color-mix(in srgb, var(--v4) 47%, transparent);
       background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 18%, transparent), $c-white-0b 55%);
@@ -400,7 +400,7 @@
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .gp-skel-line { animation: none; }
 }
 .gp-retry {

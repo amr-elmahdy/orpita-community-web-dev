@@ -9,8 +9,8 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 59 | 59 |
-| Lines | 15,224 | 15,224 |
-| Rules | 2,822 | 2,822 |
+| Lines | 15,248 | 15,248 |
+| Rules | 2,830 | 2,830 |
 | `!important` | 657 | 657 |
 | Hex colours | 403 | 403 |
 | Distinct hex | 360 | 360 |
@@ -20,9 +20,9 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Font sizes in px | 353 | 353 |
 | Distinct radii | 22 | 22 |
 | Distinct z-index | 21 | 21 |
-| Distinct breakpoints | 15 | 15 |
-| Raw `@media` | 98 | 98 |
-| Mixin media | 33 | 33 |
+| Distinct breakpoints | 12 | 12 |
+| Raw `@media` | 30 | 30 |
+| Mixin media | 162 | 162 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 147 | 147 |
@@ -43,6 +43,14 @@ duplicate selectors 208 -> 147.
 
 The `:has()` count is now zero: the 445-selector `body:has(.hero9, nav)` gate became `body[data-ui="identity"]`,
 set once on `<body>` in the locale layout, with the same specificity, so no rule changed winner.
+
+The breakpoint scale is partly in: 76 raw `@media` blocks became the existing mixins
+(`below-tablet`, `desktop-up`, `tablet-up`, `below-desktop`, `reduced-motion`) plus four new ones for
+pointer capability (`hover`, `hover-pointer`, `motion-ok`, `hover-motion`), in 38 files. The built
+stylesheet is byte-identical to the build before it, so no pixel moved. `raw media` 98 -> 30,
+`mixin media` 33 -> 162, distinct breakpoints 15 -> 12. The 20 blocks left are the one-off widths
+(520, 560, 640, 700, 860, 1000, 1024, 1100, 1600) and three bespoke hover-plus-width queries; folding
+those into the scale moves real layout, so it is a separate change with its own before/after images.
 
 The id hacks are gone too, 29 -> 0. `#zz` and `#zy` were ids that existed only in selectors, written in to
 lift a rule above a competitor. Most of them were only there to beat the `:has()` gate, and went with it;

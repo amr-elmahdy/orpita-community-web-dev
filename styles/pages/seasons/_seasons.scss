@@ -371,7 +371,7 @@
   color: var(--mute);
 }
 
-@media (hover: hover) {
+@include hover {
   .sn-best-card:hover {
     transform: translateY(-4px);
     box-shadow:
@@ -527,7 +527,7 @@
   margin-top: $space-1;
 }
 
-@media (min-width: 760px) {
+@include tablet-up {
   .sn-picks {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -569,7 +569,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .sn-chapter.anim {
     animation: none;
   }

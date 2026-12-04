@@ -91,7 +91,7 @@
       color: var(--v5);
     }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .ar-rail {
       transition: none;
     }
@@ -140,7 +140,7 @@
 .ar-steps li:last-child:nth-child(odd) {
   grid-column: auto;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .ar-steps li:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);

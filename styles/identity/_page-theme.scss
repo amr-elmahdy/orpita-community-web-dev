@@ -334,7 +334,7 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border-radius: $radius-xl 0 0 $radius-xl !important;
   color: $c-white !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .work-phase {
     background: none !important;
     border-color: transparent !important;

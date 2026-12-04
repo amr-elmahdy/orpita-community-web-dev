@@ -242,7 +242,7 @@
   width: 16px;
   height: 16px;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .gm-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
@@ -291,7 +291,7 @@
   width: 20px;
   height: 20px;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .gm-pager button:not(.on):not(:disabled):hover {
       border-color: color-mix(in srgb, var(--v4) 40%, transparent);
       background: $c-white-1c;

@@ -555,7 +555,7 @@ html.gp-locked {
       grid-template-columns: repeat(4, 1fr);
     }
 }
-@media (hover: hover) {
+@include hover {
   .gp-records li {
       transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
     }
@@ -623,7 +623,7 @@ html.gp-locked {
 .gp-records li:active:before {
   opacity: 1;
 }
-@media (hover: hover) {
+@include hover {
   .gp-records li:hover {
       transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
       box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
@@ -803,7 +803,7 @@ html.gp-locked {
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .gp-skel-bar i, .gp-skel-star { animation: none; }
 }
 .gp-ratings-error {

@@ -53,7 +53,7 @@
     transparent
   );
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .btn,
   .btn .link-arrow {
     transition: none !important;
