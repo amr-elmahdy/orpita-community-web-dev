@@ -58,7 +58,7 @@ export const applySteps: ApplyStep[] = [
   {
     key: "apply",
     title: "Apply",
-    text: "Fill in the application form. It takes under five minutes, and you can apply at any time before Season 3 starts.",
+    text: "Fill in the application form. It asks about your track, your work, and the part of the team you want to join.",
     cta: "Open the form",
     href: "https://tally.so/r/Ekd5V2",
     icon: (
@@ -74,7 +74,7 @@ export const applySteps: ApplyStep[] = [
   {
     key: "test",
     title: "IQ test",
-    text: "A short set of questions you answer online, on your own, right after the form. It shows us how you work through a problem you have not seen before, and there is nothing to prepare.",
+    text: "A set of questions you answer online, on your own, right after the form. It shows us how you work through a problem you have not seen before, and there is nothing to prepare.",
     cta: "Take the test",
     href: IQ_TEST_URL,
     icon: (
@@ -92,8 +92,8 @@ export const applySteps: ApplyStep[] = [
   },
   {
     key: "interview",
-    title: "Quick interview",
-    text: "A short online interview on Google Meet, about ten minutes. Not comfortable on camera? That is fine, tell us and we will do it as a voice meeting.",
+    title: "Interview",
+    text: "An online interview on Google Meet. Not comfortable on camera? That is fine, tell us and we will do it as a voice meeting.",
     icon: (
       <svg {...stroke}>
         <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
