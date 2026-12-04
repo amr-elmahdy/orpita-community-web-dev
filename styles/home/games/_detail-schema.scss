@@ -8,7 +8,7 @@
 .section-primary {
   min-height: 49px;
   background: linear-gradient(135deg, #805bc9b0, #57348b96);
-  border: 1px solid #cfb5ef4a;
+  border: 1px solid var(--line);
   box-shadow:
     inset 0 1px #ffffff25,
     0 12px 30px -20px #8e5ee566;
@@ -39,7 +39,7 @@
   padding: $space-2 $space-3;
   font-size: $fs-2xs;
   background: #ab82df38;
-  border: 1px solid #d8c7e34a;
+  border: 1px solid var(--line);
 }
 .info .game-actions .btn.s {
   background: #0c08185c;
@@ -183,3 +183,4 @@
     display: none;
   }
 }
+

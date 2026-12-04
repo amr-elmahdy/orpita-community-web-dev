@@ -1,13 +1,13 @@
 /* v9: remove top scroll progress bar; scroll cue = breathing bloom + next section peek */
 @use "../base/tokens" as *;
-body:has(.hero9, nav) #prog,
-body:has(.hero9, nav) .prog {
+body[data-ui="identity"] #prog,
+body[data-ui="identity"] .prog {
   display: none !important;
 }
-body:has(.hero9, nav) .hero9 .h21-stats {
+body[data-ui="identity"] .hero9 .h21-stats {
   margin-bottom: 0 !important;
 }
-body:has(.hero9, nav) .hero9 .h9-foot {
+body[data-ui="identity"] .hero9 .h9-foot {
   display: block !important;
   position: absolute !important;
   
@@ -25,8 +25,8 @@ body:has(.hero9, nav) .hero9 .h9-foot {
   animation: orpBreath 3.6s ease-in-out infinite;
   border: 0 !important;
 }
-body:has(.hero9, nav) .hero9 .h9-foot svg,
-body:has(.hero9, nav) .hero9 .h9-foot * {
+body[data-ui="identity"] .hero9 .h9-foot svg,
+body[data-ui="identity"] .hero9 .h9-foot * {
   display: none !important;
 }
 @keyframes orpBreath {
@@ -39,22 +39,22 @@ body:has(.hero9, nav) .hero9 .h9-foot * {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body:has(.hero9, nav) .hero9 .h9-foot {
+  body[data-ui="identity"] .hero9 .h9-foot {
     animation: none;
     opacity: 0.6;
   }
 }
-body:has(.hero9, nav) .hero9 {
+body[data-ui="identity"] .hero9 {
   padding-top: 124px !important;
   padding-bottom: $space-7 !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .hero9 {
+  body[data-ui="identity"] .hero9 {
     padding-top: 112px !important;
     padding-bottom: $space-9 !important;
   }
 }
-body:has(.hero9, nav) .hero9 .h9-foot {
+body[data-ui="identity"] .hero9 .h9-foot {
   width: 100% !important;
   height: 64px !important;
   left: 0 !important;
@@ -64,7 +64,7 @@ body:has(.hero9, nav) .hero9 .h9-foot {
   background-color: transparent !important;
 }
 /* hero word: animated violet gradient */
-body:has(.hero9, nav) #hero9-word {
+body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(
     100deg,
     #4b34d8 0%,
@@ -91,11 +91,11 @@ body:has(.hero9, nav) #hero9-word {
     background-position-x: 200%;
   }
 }
-html.hero-motion-paused body:has(.hero9, nav) #hero9-word {
+html.hero-motion-paused body[data-ui="identity"] #hero9-word {
   animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  body:has(.hero9, nav) #hero9-word {
+  body[data-ui="identity"] #hero9-word {
     animation: none !important;
     background-position-x: 30%;
   }

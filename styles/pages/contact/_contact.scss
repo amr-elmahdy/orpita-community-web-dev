@@ -9,7 +9,7 @@
 }
 
 .ct-sec {
-  padding: $space-6 0 $space-2;
+  padding: 72px 0 0;
 }
 
 .ct-grid {
@@ -53,6 +53,7 @@
 
 .ct-card h2 {
   font-size: $fs-lg;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
@@ -71,13 +72,14 @@
 }
 
 .ct-social {
-  padding-bottom: $space-7;
   text-align: center;
 }
 
 .ct-social h2 {
   margin: 0 0 $space-4;
-  font-size: clamp($fs-lg, 5.4vw, $fs-2xl);
+  font-size: $fs-h2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
   color: var(--v5);
 }
 
@@ -104,8 +106,8 @@
 }
 
 .ct-social-row svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
 }
 
 .ct-social-row a:hover {
@@ -118,3 +120,4 @@
     grid-template-columns: 1fr;
   }
 }
+

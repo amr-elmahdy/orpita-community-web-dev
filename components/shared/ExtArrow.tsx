@@ -8,7 +8,7 @@ export default function ExtArrow() {
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.8"
+      strokeWidth="1.5"
       viewBox="0 0 24 24"
     >
       <path d="M15 15V9H9" />
@@ -17,3 +17,4 @@ export default function ExtArrow() {
     </svg>
   );
 }
+

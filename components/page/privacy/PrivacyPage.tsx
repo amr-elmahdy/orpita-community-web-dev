@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Footer from "../../shared/Footer";
 import SubNav from "../SubNav";
+import Arrow from "../../shared/Arrow";
 
 export default function PrivacyPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
@@ -12,7 +13,9 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
       <header className="gm-hero">
         <span className="gm-hero-glow" aria-hidden="true" />
         <div className="gm-hero-body wrap">
-          <a className="ar-back" href={`/${locale}/`}>Back to home</a>
+          <a className="ar-back" href={`/${locale}/`}>
+            <Arrow /> {messages.pages.home}
+          </a>
           <h1>Privacy</h1>
           <p>What we keep when you rate a game or leave a comment.</p>
         </div>
@@ -49,3 +52,4 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
     <Footer messages={messages} />
   </>;
 }
+

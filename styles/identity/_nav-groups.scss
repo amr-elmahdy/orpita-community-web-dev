@@ -9,7 +9,7 @@
   nav:has(.orp-nm) .nl {
     display: none !important;
   }
-  body:has(.hero9, nav) nav .orp-nm {
+  body[data-ui="identity"] nav .orp-nm {
     display: flex;
     align-items: center;
     gap: $space-1;
@@ -56,8 +56,8 @@
   outline-offset: 2px;
 }
 .orp-ch {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   transition: transform 0.2s ease;
   flex: none;
 }
@@ -125,12 +125,12 @@
   color: #fff;
 }
 .orp-soc svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex: none;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) nav .orp-mb {
+  body[data-ui="identity"] nav .orp-mb {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -146,8 +146,8 @@
     flex: none;
   }
   .orp-mb svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .orp-sheet {
     position: fixed;
@@ -196,8 +196,8 @@
     cursor: pointer;
   }
   .orp-sh-x svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .orp-sh-body {
     flex: 1;
@@ -231,8 +231,8 @@
     text-align: left;
   }
   .orp-sat .orp-ch {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
   .orp-sa[data-open] .orp-sat .orp-ch {
     transform: rotate(180deg);
@@ -293,3 +293,4 @@
     transition: none !important;
   }
 }
+

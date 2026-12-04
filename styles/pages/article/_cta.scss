@@ -52,10 +52,10 @@
 .ar-banner h2 {
   margin: 0;
   max-width: 18ch;
-  font-size: clamp($fs-xl, 6.6vw, $fs-2xl);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-size: $fs-h2;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
   color: #fff;
   text-wrap: balance;
 }
@@ -72,8 +72,8 @@
   box-shadow: 0 16px 40px -12px #0009;
 }
 .ar-banner .link-ext {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 @include tokens.tablet-up {
   .ar-banner {
@@ -84,7 +84,7 @@
     }
   .ar-banner h2 {
       max-width: 22ch;
-      font-size: $fs-2xl;
+      font-size: $fs-h2;
     }
 }
 /* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
@@ -127,3 +127,4 @@
       box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
     }
 }
+

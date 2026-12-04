@@ -34,14 +34,14 @@ function Face({ skin, shade, iris = "#4a3426", brow = "#3a2a22", mouth = "smile"
           <circle cx="28.2" cy="23.9" r=".55" fill="#fff" />
         </g>
       )}
-      <g stroke={brow} strokeWidth="1.3" strokeLinecap="round" fill="none">
+      <g stroke={brow} strokeWidth="1.5" strokeLinecap="round" fill="none">
         <path d="M17.8 20.6q2.4-1.4 4.8-.2" />
         <path d="M25.4 20.4q2.4-1.2 4.8.2" />
       </g>
       <path d="M24 25.6q-1 2.4 .3 3" stroke={shade} strokeWidth="1" fill="none" strokeLinecap="round" />
-      {mouth === "smile" && <path d="M21 30.6q3 2.4 6 0" stroke="#b5483f" strokeWidth="1.3" fill="none" strokeLinecap="round" />}
-      {mouth === "calm" && <path d="M21.6 31q2.4 1 4.8 0" stroke="#b5483f" strokeWidth="1.3" fill="none" strokeLinecap="round" />}
-      {mouth === "smirk" && <path d="M21.4 31q3.2 1.6 5.8-.8" stroke="#b5483f" strokeWidth="1.3" fill="none" strokeLinecap="round" />}
+      {mouth === "smile" && <path d="M21 30.6q3 2.4 6 0" stroke="#b5483f" strokeWidth="1.5" fill="none" strokeLinecap="round" />}
+      {mouth === "calm" && <path d="M21.6 31q2.4 1 4.8 0" stroke="#b5483f" strokeWidth="1.5" fill="none" strokeLinecap="round" />}
+      {mouth === "smirk" && <path d="M21.4 31q3.2 1.6 5.8-.8" stroke="#b5483f" strokeWidth="1.5" fill="none" strokeLinecap="round" />}
       {mouth === "grin" && (
         <g>
           <path d="M20.6 30q3.4 4 6.8 0z" fill="#8c2f3a" />
@@ -72,14 +72,14 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <path d="M17 38l7 5 7-5" stroke="#ff5fa8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
         <Face skin="#ffd9c2" shade="#f0b79a" iris="#2d9cdb" brow="#c23b82" mouth="smile" />
         <path d="M14.4 21c1.6-7 6-9.6 10-9.6 5.4 0 9 3.4 9.6 9.6-3-3-6.6-4.6-9.8-4.6-3.4 0-6.4 1.6-9.8 4.6z" fill="#ff5fa8" />
-        <path d="M17 17c3-2.6 8-3.4 13-1.2" stroke="#ff9acb" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        <path d="M17 17c3-2.6 8-3.4 13-1.2" stroke="#ff9acb" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <path d="M11.6 25c0-9 5-13.6 12.4-13.6S36.400 16 36.400 25" stroke="#1d1b2e" strokeWidth="2.200" fill="none" strokeLinecap="round" />
         <path d="M12.800 13.600l2.600-4.600 3.400 3.200zM35.200 13.600l-2.600-4.600-3.400 3.200z" fill="#1d1b2e" />
         <path d="M14 11.800l1.200-2.200 1.600 1.500zM34 11.800l-1.200-2.200-1.600 1.500z" fill="#ff8cc6" />
         <rect x="9.600" y="22.400" width="4.200" height="7.600" rx="2.100" fill="#1d1b2e" />
         <rect x="34.200" y="22.400" width="4.200" height="7.600" rx="2.100" fill="#1d1b2e" />
         <rect x="10.500" y="24" width="2.400" height="4.200" rx="1.200" fill="#ff5fa8" />
-        <path d="M11.700 30c0 3.400 2.600 5.200 6.500 5.800" stroke="#1d1b2e" strokeWidth="1.300" fill="none" strokeLinecap="round" />
+        <path d="M11.700 30c0 3.400 2.600 5.200 6.500 5.800" stroke="#1d1b2e" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <circle cx="19.200" cy="35.900" r="1.400" fill="#1d1b2e" />
         <circle cx="19.200" cy="35.900" r=".6" fill="#5ef2c3" />
       </g>
@@ -93,8 +93,8 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
     art: (
       <g>
         {body("#f08a24", "#ffc27a")}
-        <path d="M18 38.500l6 4 6-4" stroke="#8a3d00" strokeWidth="1.600" fill="none" strokeLinecap="round" />
-        <path d="M24 43v5" stroke="#8a3d00" strokeWidth="1.400" strokeLinecap="round" />
+        <path d="M18 38.500l6 4 6-4" stroke="#8a3d00" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        <path d="M24 43v5" stroke="#8a3d00" strokeWidth="1.5" strokeLinecap="round" />
         <Face skin="#c98a5c" shade="#a96a40" iris="#2b1a10" brow="#16100c" mouth="grin" blush={false} />
         <path d="M17.600 32.500c2 3 4.200 4 6.400 4s4.400-1 6.400-4c-1 1-3.400 2-6.400 2s-5.400-1-6.400-2z" fill="#16100c" opacity=".35" />
         <path d="M14.400 22c-1-5 1-9 4.200-10.800l-1.200-3.800 4.200 2.800 1.800-4 2.200 4 3.800-2.600-.8 3.800 3.600-.8-1.600 3.600c1.800 1.800 2.600 4.600 2 7.800-1.600-3-3.600-4.800-5.800-5.400-3.600-1-8 0-10.400 5.400z" fill="#16100c" />
@@ -103,7 +103,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <rect x="9.200" y="22" width="4.800" height="8.400" rx="2.400" fill="#e0301f" />
         <rect x="34" y="22" width="4.800" height="8.400" rx="2.400" fill="#e0301f" />
         <rect x="10.300" y="24" width="2.600" height="4.400" rx="1.300" fill="#2a2a33" />
-        <path d="M11.600 30.400c0 4 3 5.800 7 6.200" stroke="#2a2a33" strokeWidth="1.300" fill="none" strokeLinecap="round" />
+        <path d="M11.600 30.400c0 4 3 5.800 7 6.200" stroke="#2a2a33" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <rect x="18" y="35.200" width="3.800" height="2.800" rx="1.400" fill="#2a2a33" />
       </g>
     ),
@@ -121,7 +121,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <Face skin="#f1c7a4" shade="#d9a47e" iris="#3d6b4f" brow="#4a3224" mouth="smirk" />
         <path d="M14.200 21.400c-.8-6.800 3-11.400 9.600-11.400 6.200 0 10.200 3.800 10 11.600-1.200-3.800-3.200-5.800-6.200-6.400-2.400 1.600-6.400 2.600-10 2.200-1.200.6-2.600 2-3.400 4z" fill="#5b3b27" />
         <path d="M17.800 12.600c1.800-1.600 5.200-2.200 8-1.400M30 14.400l2.400 1.600" stroke="#8a5d3d" strokeWidth="1.100" fill="none" strokeLinecap="round" />
-        <g fill="none" stroke="#1b2233" strokeWidth="1.400">
+        <g fill="none" stroke="#1b2233" strokeWidth="1.5">
           <rect x="16.200" y="21.800" width="7.600" height="6" rx="2.600" fill="#9ae8ff" fillOpacity=".28" />
           <rect x="24.200" y="21.800" width="7.600" height="6" rx="2.600" fill="#9ae8ff" fillOpacity=".28" />
           <path d="M23.800 24.400h.4M16.200 24.200l-2 -.6M31.800 24.200l2-.6" strokeLinecap="round" />
@@ -141,10 +141,10 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <path d="M17.600 36.500c2 1.600 4 2.200 6.400 2.200s4.400-.6 6.400-2.200l.4 3.200c-2 1.800-4.200 2.600-6.800 2.600s-4.800-.8-6.800-2.600z" fill="#c78f16" />
         <Face skin="#e9b48a" shade="#cf946a" iris="#5a3a22" brow="#14111a" mouth="smile" />
         <path d="M13.200 25c-1.600-9.200 2.400-15.600 10.800-15.600S36.400 15.800 34.800 25c.200 4 1 7 2.400 9.200-2.600.8-5-.2-6.400-2.400l-.400-9c-2.400.2-5.400-.8-7-3.200-1.600 2.600-4.600 3.600-7.400 3.600l-.4 8.600c-1.400 2.200-3.800 3.200-6.400 2.400 1.400-2.200 2.200-5.200 2.400-9.200z" fill="#1c1824" />
-        <path d="M16.800 15.200c3-2.600 9.400-3 14.400-.2" stroke="#4a4560" strokeWidth="1.200" fill="none" strokeLinecap="round" />
+        <path d="M16.800 15.200c3-2.600 9.400-3 14.400-.2" stroke="#4a4560" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <path d="M33.600 16.400l3.200 8.400" stroke="#ff4d6d" strokeWidth="1.800" strokeLinecap="round" />
         <path d="M36.800 24.800l.5 1.800-1.700-.6z" fill="#2a1d3a" />
-        <g fill="none" stroke="#14111a" strokeWidth="1.200">
+        <g fill="none" stroke="#14111a" strokeWidth="1.5">
           <circle cx="20.200" cy="24.600" r="3.800" />
           <circle cx="27.800" cy="24.600" r="3.800" />
           <path d="M24 24.400h0M16.400 24.200l-1.800-.4M31.600 24.200l1.800-.4" strokeLinecap="round" />
@@ -160,13 +160,13 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
     art: (
       <g>
         {body("#d9534f", "#ff9a8f")}
-        <path d="M13 44l4-6M33 42l3-3.600" stroke="#fff" strokeWidth="1.200" strokeLinecap="round" opacity=".5" />
+        <path d="M13 44l4-6M33 42l3-3.600" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" opacity=".5" />
         <circle cx="35" cy="41.500" r="1.300" fill="#2f80ed" />
         <circle cx="12" cy="43" r="1.100" fill="#ffd54a" />
         <circle cx="15.800" cy="45.600" r=".9" fill="#5ac26a" />
         <Face skin="#f5cfae" shade="#dcae88" iris="#2f7d66" brow="#8a3a14" mouth="open" />
         <path d="M23 29.800q2-2.200 5.600 1.800" stroke="none" fill="none" />
-        <path d="M27.600 27.600l3.800.8" stroke="#2f80ed" strokeWidth="1.600" strokeLinecap="round" />
+        <path d="M27.600 27.600l3.800.8" stroke="#2f80ed" strokeWidth="1.5" strokeLinecap="round" />
         <g fill="#e8662a">
           <circle cx="12.800" cy="24" r="3.400" />
           <circle cx="12" cy="29" r="3" />
@@ -181,7 +181,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <ellipse cx="22" cy="12.200" rx="12.600" ry="4.400" fill="#1d3a6b" transform="rotate(-10 22 12.200)" />
         <path d="M11 13.400c4-5 18-6.600 26-1.200l-1 4c-6-4.400-18-3.200-24 .4z" fill="#1d3a6b" />
         <circle cx="24" cy="6.800" r="1.600" fill="#1d3a6b" />
-        <path d="M39 33l-7.600 8" stroke="#8a5a2b" strokeWidth="1.600" strokeLinecap="round" />
+        <path d="M39 33l-7.600 8" stroke="#8a5a2b" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M31.600 40.800l-2.800 3.200 3.600-.4z" fill="#2a1d3a" />
         <path d="M38.400 32.600l.8-1.800 1.800 1z" fill="#ffd54a" />
       </g>
@@ -195,7 +195,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
     art: (
       <g>
         {body("#3b2f6b", "#7c6bd1")}
-        <path d="M17 38.500q7 4 14 0" stroke="#ffd54a" strokeWidth="1.600" fill="none" strokeLinecap="round" />
+        <path d="M17 38.500q7 4 14 0" stroke="#ffd54a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <circle cx="24" cy="15" r="14.800" fill="#241a1a" />
         <circle cx="11" cy="20" r="5.600" fill="#241a1a" />
         <circle cx="37" cy="20" r="5.600" fill="#241a1a" />
@@ -206,10 +206,10 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <rect x="34.600" y="21.600" width="6" height="10" rx="3" fill="#ff4d6d" />
         <rect x="8.800" y="23.400" width="3.200" height="6.400" rx="1.600" fill="#2a1d3a" opacity=".35" />
         <rect x="36" y="23.400" width="3.200" height="6.400" rx="1.600" fill="#2a1d3a" opacity=".35" />
-        <path d="M41.200 10V3.800l3.200-.8" stroke="#fff" strokeWidth="1.400" fill="none" strokeLinecap="round" />
+        <path d="M41.200 10V3.800l3.200-.8" stroke="#fff" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <ellipse cx="39.600" cy="10.200" rx="2" ry="1.400" fill="#fff" />
         <ellipse cx="12" cy="9" rx="1.700" ry="1.200" fill="#fff" opacity=".9" />
-        <path d="M13.600 9V4.800" stroke="#fff" strokeWidth="1.200" strokeLinecap="round" opacity=".9" />
+        <path d="M13.600 9V4.800" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" opacity=".9" />
       </g>
     ),
   },
@@ -236,7 +236,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <ellipse cx="20" cy="24.300" rx="1.300" ry="1.600" fill="#fff" />
         <ellipse cx="28" cy="24.300" rx="1.300" ry="1.600" fill="#fff" />
         <path d="M16.600 22q2-1.400 4.200-1" stroke="#fff" strokeWidth=".9" strokeLinecap="round" fill="none" opacity=".7" />
-        <path d="M21.600 32q2.400 1.600 4.800 0" stroke="#4a7be0" strokeWidth="1.300" fill="none" strokeLinecap="round" />
+        <path d="M21.600 32q2.400 1.600 4.800 0" stroke="#4a7be0" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         <path d="M24 10V6.600M24 6.600l-3 -2M24 6.600l3-2" stroke="#6aa8ff" strokeWidth="1.100" strokeLinecap="round" fill="none" />
         <circle cx="21" cy="4.600" r="1.100" fill="#5ef2c3" />
         <circle cx="27" cy="4.600" r="1.100" fill="#5ef2c3" />
@@ -271,10 +271,11 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
         <path d="M30 38.400l1.800 6.400 3.600-1-1.600-5.600z" fill="#c92c3a" />
         <path d="M6.400 36c2-3.600 4.400-1.800 3.600 4.800-.4 3-2.800 4-4 .8z" fill="#22304a" />
         <path d="M41.600 36c-2-3.600-4.400-1.800-3.600 4.800.4 3 2.800 4 4 .8z" fill="#22304a" />
-        <path d="M18 8.600q1.200-2.400 3-1.600M30 8.600q-1.200-2.400-3-1.600" stroke="#22304a" strokeWidth="1.600" fill="none" strokeLinecap="round" />
+        <path d="M18 8.600q1.200-2.400 3-1.600M30 8.600q-1.200-2.400-3-1.600" stroke="#22304a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
       </g>
     ),
   },
 ];
 
 export const AVATAR_NAMES = GLYPHS.map((g) => g.name);
+
