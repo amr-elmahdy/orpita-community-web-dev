@@ -31,4 +31,5 @@ jobs:
           channelId: styles-refactor
           expires: 30d
       - name: Preview URL
-        run: echo "Preview channel: ${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Preview channel: ${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
