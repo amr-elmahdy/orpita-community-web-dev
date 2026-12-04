@@ -1,6 +1,6 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: clamp(46px, 5.2vw, 72px) !important;
     line-height: 1.02 !important;
@@ -49,7 +49,7 @@
     font-size: $fs-md !important;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: $fs-3xl !important;
     line-height: 1.08 !important;
@@ -78,7 +78,7 @@
     font-size: $fs-xs !important;
   }
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:first-child .btn {
     margin-top: 0 !important;
   }
@@ -129,7 +129,7 @@ body[data-ui="identity"] #join .orp-role b {
   font-size: $fs-xs;
   letter-spacing: 0.01em;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:first-child {
     padding: $space-8 !important;
     justify-content: space-between !important;
@@ -150,7 +150,7 @@ body[data-ui="identity"] #join .orp-role b {
     font-size: $fs-sm !important;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   body[data-ui="identity"] #join .orp-roles {
     gap: $space-1;
     margin-bottom: $space-5;
@@ -166,7 +166,7 @@ body[data-ui="identity"] #join .orp-role b {
     height: 130px;
   }
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:last-child {
     align-self: end !important;
   }

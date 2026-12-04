@@ -96,7 +96,7 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@include motion-ok {
   body[data-ui="identity"] .work-panel > .phase-diagram {
     isolation: isolate;
   }
@@ -231,7 +231,7 @@
     display: none;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .work-panel > .phase-diagram::after {
     display: none;
   }
@@ -249,7 +249,7 @@ body[data-ui="identity"] main > .mq {
   padding-top: $space-5 !important;
   padding-bottom: $space-5 !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] main > .mq {
     padding-top: $space-4 !important;
     padding-bottom: $space-4 !important;
@@ -258,7 +258,7 @@ body[data-ui="identity"] main > .mq {
 body[data-ui="identity"] main > .hero9 + .mq {
   margin-top: 0 !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .work-panel.upcoming::before,
   body[data-ui="identity"] .work-panel.upcoming::after {
     bottom: 46px;

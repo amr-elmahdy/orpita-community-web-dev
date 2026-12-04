@@ -38,7 +38,7 @@ body[data-ui="identity"] .hero9 .h9-foot * {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   body[data-ui="identity"] .hero9 .h9-foot {
     animation: none;
     opacity: 0.6;
@@ -48,7 +48,7 @@ body[data-ui="identity"] .hero9 {
   padding-top: 124px !important;
   padding-bottom: $space-7 !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .hero9 {
     padding-top: 112px !important;
     padding-bottom: $space-9 !important;
@@ -94,7 +94,7 @@ body[data-ui="identity"] #hero9-word {
 html.hero-motion-paused body[data-ui="identity"] #hero9-word {
   animation-play-state: paused !important;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   body[data-ui="identity"] #hero9-word {
     animation: none !important;
     background-position-x: 30%;

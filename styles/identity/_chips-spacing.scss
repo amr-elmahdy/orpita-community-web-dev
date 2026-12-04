@@ -149,7 +149,7 @@ body[data-ui="identity"] #join .orp-roles:is(*) {
 body[data-ui="identity"] {
   --orp-sec: 96px;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] {
     --orp-sec: 64px;
   }

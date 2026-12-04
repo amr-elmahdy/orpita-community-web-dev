@@ -166,7 +166,7 @@
   width: 26px;
   background: linear-gradient(90deg, var(--v4), var(--accent));
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .gm-slide-media {
       aspect-ratio: 2.3 / 1;
     }
@@ -248,7 +248,7 @@
 .gm-pano span.on {
   opacity: 0.5;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .gm-pano span {
       transition: none;
     }
@@ -281,7 +281,7 @@
 .gm-arrow-next {
   inset-inline-end: 10px;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .gm-arrow {
       top: 32%;
       width: 48px;
@@ -294,7 +294,7 @@
       inset-inline-end: 18px;
     }
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .gm-arrow:hover {
       background: color-mix(in srgb, var(--accent-deep) 80%, transparent);
       border-color: color-mix(in srgb, var(--v4) 60%, transparent);

@@ -106,7 +106,7 @@ body[data-ui="identity"] .orp-foot {
 .orp-foot .of-up {
   margin: 0 -12px 0 0;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .orp-foot {
     width: calc(100% - 24px);
     border-radius: $radius-xl;
@@ -155,7 +155,7 @@ body[data-ui="identity"] nav {
   margin-inline-end: auto;
   white-space: nowrap;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .orp-word {
     display: block;
   }
@@ -163,7 +163,7 @@ body[data-ui="identity"] nav {
     margin-inline-end: 0;
   }
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] nav .nl {
     gap: $space-1;
     display: flex;
@@ -221,17 +221,17 @@ body[data-ui="identity"] nav .lang .on {
 body[data-ui="identity"] nav .lang a {
   text-decoration: none !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] nav .lang a {
     padding: $space-2 $space-3;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .orp-pill {
     transition: none;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] nav {
     padding: $space-2 $space-2 $space-2 $space-3 !important;
     gap: $space-2 !important;

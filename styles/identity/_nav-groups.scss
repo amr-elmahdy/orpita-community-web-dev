@@ -5,7 +5,7 @@
 .orp-sheet {
   display: none;
 }
-@media (min-width: 760px) {
+@include tablet-up {
   nav:has(.orp-nm) .nl {
     display: none !important;
   }
@@ -129,7 +129,7 @@
   height: 20px;
   flex: none;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] nav .orp-mb {
     display: inline-flex;
     align-items: center;
@@ -282,7 +282,7 @@
     overflow: hidden;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .orp-tr,
   .orp-dd,
   .orp-di,

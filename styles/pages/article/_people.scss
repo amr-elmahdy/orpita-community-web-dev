@@ -98,7 +98,7 @@
       font-size: $fs-lg;
     }
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .ar-people li,
     .ar-callout {
       transition: transform 0.3s ease, box-shadow 0.3s ease;

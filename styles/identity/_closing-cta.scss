@@ -32,7 +32,7 @@ body[data-ui="identity"] #join.closing-connect > * {
   position: relative;
   z-index: $z-raised;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join.closing-connect {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
@@ -104,7 +104,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     padding: $space-3 $space-4;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   body[data-ui="identity"] #join.closing-connect {
     padding: $space-6 $space-4 !important;
     border-radius: $radius-xl !important;
@@ -185,17 +185,17 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-name {
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   opacity: 0.4 !important;
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
     color: rgba(245, 240, 248, 0.8) !important;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .work-phase:not(.is-active) {
     background: rgba(255, 255, 255, 0.025) !important;
   }
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join.closing-connect {
     align-items: stretch !important;
     grid-template-rows: auto 1fr;
@@ -238,12 +238,12 @@ body[data-ui="identity"] .hero9 .h21-stats {
   position: relative;
   
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .hero9 {
     padding-bottom: $space-9 !important;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@include motion-ok {
   body[data-ui="identity"] .work-tab {
     transition:
       color 260ms cubic-bezier(0.645, 0.045, 0.355, 1),

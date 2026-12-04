@@ -1,6 +1,6 @@
 /* v29 home fixes (phone) */
 @use "../base/tokens" as *;
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"]
     main
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {

@@ -132,9 +132,16 @@ What the tokens do not cover:
 
 ### Breakpoints
 
-98 raw `@media` blocks and 33 mixin media, over 15 distinct breakpoints. The boundary is written
-both ways: `max-width: 759px` 20 times and `min-width: 760px` 8 times, `max-width: 899px` 3 times
-and `min-width: 900px` 10 times, with one-offs at 520, 560, 640, 700, 860, 1000, 1024, 1100, 1600.
+30 raw `@media` blocks and 162 mixin media, over 12 distinct breakpoints. It was 98 raw and 33 mixin
+over 15: the boundary used to be written both ways (`max-width: 759px` 20 times and `min-width: 760px`
+8 times, `max-width: 899px` 3 times and `min-width: 900px` 10 times), and every one of those is now a
+mixin call. `styles/base/_tokens.scss` owns the scale: `below-tablet` (759), `tablet-up` (760),
+`below-desktop` (899), `desktop-up` (900), `small-screen` (350), `reduced-motion`, and the pointer
+capability set `hover`, `hover-pointer`, `motion-ok`, `hover-motion`.
+
+What is left is deliberate: one-off widths at 520, 560, 640, 700, 860, 1000, 1024, 1100 and 1600,
+which are single-use and would only hide their number behind a name, and three queries that combine
+hover with a width.
 
 ## The component layer
 

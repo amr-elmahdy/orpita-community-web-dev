@@ -252,7 +252,7 @@
   from { opacity: 1; transform: translate(0, 0) scale(1); }
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .nf-ghost:hover {
     background: $c-white-20;
     border-color: color-mix(in srgb, var(--v4) 53%, transparent);

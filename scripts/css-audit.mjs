@@ -113,7 +113,13 @@ for (const file of files) {
     for (const match of resolved.matchAll(/z-index:\s*([^;]+);/g)) zIndexes.add(valueOf(match[1]));
     for (const match of text.matchAll(/@media[^{]*?(\d+)px/g)) breakpoints.add(match[1]);
     metrics.rawMedia += (text.match(/@media/g) || []).length;
-    metrics.mixinMedia += (text.match(/@include tokens\./g) || []).length;
+    // Count media-mixin includes in both forms: namespaced (`@include tokens.desktop-up`)
+    // and wildcard-imported (`@include desktop-up`), which is what most partials use.
+    metrics.mixinMedia += (
+      text.match(
+        /@include\s+(?:tokens\.)?(?:below-desktop|desktop-up|below-tablet|tablet-up|small-screen|reduced-motion|motion-ok|hover-motion|hover-pointer|hover)\b/g
+      ) || []
+    ).length;
     metrics.idHacks += (text.match(/:is\(#zz/g) || []).length;
     metrics.hasSelectors += (text.match(/body:has\(/g) || []).length;
 

@@ -38,7 +38,7 @@ body[data-ui="identity"] .orp-foot {
     grid-column: auto;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .orp-foot {
     width: 100%;
     border-radius: 0 !important;

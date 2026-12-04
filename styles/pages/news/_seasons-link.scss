@@ -23,7 +23,7 @@
   justify-self: start;
 }
 
-@media (min-width: 760px) {
+@include tablet-up {
   .nw-seasons {
     grid-template-columns: 1fr auto;
     align-items: center;
