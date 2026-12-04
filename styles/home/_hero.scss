@@ -73,7 +73,7 @@
   border-radius: $radius-pill;
   font: 500 12px "JetBrains Mono";
   color: var(--v5);
-  background: linear-gradient(135deg, #ffffff22, #ffffff08);
+  background: linear-gradient(135deg, $c-white-22, $c-white-08);
   border: 1px solid var(--line);
   backdrop-filter: blur(10px);
   white-space: nowrap;
@@ -106,11 +106,11 @@
   right: 0;
   padding: $space-2 $space-3;
   border-radius: $radius-lg $radius-lg $radius-lg $radius-xs;
-  background: linear-gradient(135deg, #ffffff26, #ffffff0a);
+  background: linear-gradient(135deg, $c-white-26, $c-white-0a);
   border: 1px solid var(--line);
   backdrop-filter: blur(14px);
   font: 500 13px "JetBrains Mono";
-  color: #fff;
+  color: $c-white;
   opacity: 0;
   transform: translateY(8px) scale(0.9);
   transition: 0.4s var(--ease);
@@ -128,7 +128,7 @@
   padding: $space-1 $space-3 $space-1 $space-1;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff08;
+  background: $c-white-08;
   color: var(--mute);
   font-size: $fs-sm;
   backdrop-filter: blur(10px);
@@ -138,7 +138,7 @@
   align-items: center;
   gap: $space-1;
   background: linear-gradient(135deg, var(--v3), var(--v2));
-  color: #fff;
+  color: $c-white;
   font: 600 12px Sora;
   padding: $space-1 $space-2;
   border-radius: $radius-pill;
@@ -148,7 +148,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: $c-white;
   animation: pl 1.6s infinite;
 }
 @keyframes pl {
@@ -200,7 +200,7 @@ h1 {
   display: none;
   width: 22px;
   height: 36px;
-  border: 1.5px solid #ffffff44;
+  border: 1.5px solid $c-white-44;
   border-radius: $radius-md;
 }
 .scroll:after {
@@ -226,7 +226,7 @@ h1 {
   border-block: 1px solid var(--line);
   padding: $space-5 0;
   overflow: hidden;
-  background: linear-gradient(90deg, var(--bg), #ffffff05, var(--bg));
+  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
 }
 .mqw {
   will-change: transform;
@@ -246,7 +246,7 @@ h1 {
   font: 700 clamp(22px, 5vw, 34px) Sora;
   letter-spacing: -0.03em;
   color: transparent;
-  -webkit-text-stroke: 1px #ffffff40;
+  -webkit-text-stroke: 1px $c-white-40;
   white-space: nowrap;
 }
 .mqt span:after {
@@ -258,7 +258,7 @@ h1 {
   box-shadow: 0 0 16px var(--v3);
 }
 .mqt span:nth-child(even) {
-  color: #ffffff2e;
+  color: $c-white-2e;
   -webkit-text-stroke: 0;
 }
 @keyframes mq {
@@ -280,8 +280,8 @@ body {
   pointer-events: none;
   z-index: $z-base;
   background-image:
-    linear-gradient(#ffffff05 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    linear-gradient($c-white-05 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-05 1px, transparent 1px);
   background-size: 64px 64px;
 }
 .quiet-bg i {
@@ -755,7 +755,7 @@ body {
   z-index: $z-base;
   pointer-events: none;
   opacity: 0.6;
-  mask-image: linear-gradient(transparent, #000 32%);
+  mask-image: linear-gradient(transparent, $c-black 32%);
 }
 #hero10-wave canvas {
   display: block;
@@ -837,11 +837,11 @@ body {
   width: 148%;
   height: 100%;
   opacity: 0.54;
-  mask-image: linear-gradient(transparent 0%, transparent 43%, #000 74%);
+  mask-image: linear-gradient(transparent 0%, transparent 43%, $c-black 74%);
   -webkit-mask-image: linear-gradient(
     transparent 0%,
     transparent 43%,
-    #000 74%
+    $c-black 74%
   );
 }
 .hero9 {
@@ -863,11 +863,11 @@ body {
     width: 240%;
     height: 100%;
     opacity: 0.5;
-    mask-image: linear-gradient(transparent 0%, transparent 45%, #000 80%);
+    mask-image: linear-gradient(transparent 0%, transparent 45%, $c-black 80%);
     -webkit-mask-image: linear-gradient(
       transparent 0%,
       transparent 45%,
-      #000 80%
+      $c-black 80%
     );
   }
   .hero9 {
@@ -933,7 +933,7 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 1px 0 #ffffff2b,
+    inset 0 1px 0 $c-white-2b,
     0 8px 25px #130c4333;
   gap: $space-3;
   transition:

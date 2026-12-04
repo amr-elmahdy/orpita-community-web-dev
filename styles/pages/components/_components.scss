@@ -32,8 +32,8 @@
   gap: $space-2;
   padding: $space-2 $space-3;
   border-radius: $radius-md;
-  background: #ffffff08;
-  box-shadow: inset 0 0 0 1px #ffffff14;
+  background: $c-white-08;
+  box-shadow: inset 0 0 0 1px $c-white-14;
   color: #e8defd;
   font-size: $fs-base;
   line-height: 1.35;
@@ -42,8 +42,8 @@
 }
 .cg-index a:hover,
 .cg-index a:focus-visible {
-  background: #ffffff12;
-  box-shadow: inset 0 0 0 1px #ffffff2e;
+  background: $c-white-12;
+  box-shadow: inset 0 0 0 1px $c-white-2e;
 }
 .cg-index a span {
   font: 600 12px/1 $font-mono;
@@ -108,8 +108,8 @@
   gap: $space-3;
   padding: $space-5 $space-5 $space-5;
   border-radius: $radius-lg;
-  background: #ffffff05;
-  box-shadow: inset 0 0 0 1px #ffffff12;
+  background: $c-white-05;
+  box-shadow: inset 0 0 0 1px $c-white-12;
   min-width: 0;
   overflow: hidden;
 }
@@ -157,7 +157,7 @@
   margin: 0;
   font-size: $fs-xl;
   line-height: 1.25;
-  color: #fff;
+  color: $c-white;
 }
 .cg-p {
   margin: 0;
@@ -195,7 +195,7 @@
   width: 72px;
   height: 48px;
   border-radius: $radius-md;
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
 }
 .cg-icons {
   display: flex;
@@ -277,7 +277,7 @@
 }
 .cg .cg-stage {
   background: linear-gradient(135deg, #2a1a52, #150a2e) !important;
-  box-shadow: inset 0 0 0 1px #ffffff26 !important;
+  box-shadow: inset 0 0 0 1px $c-white-26 !important;
 }
 .cg-stage {
   position: relative;
@@ -384,7 +384,7 @@
   height: 20px;
 }
 .cg-link:hover {
-  color: #fff;
+  color: $c-white;
 }
 /* The article banner is a full-width block on its own page; inside a card it takes
    the card's width so every state stays readable. */

@@ -132,7 +132,7 @@
   border-radius: $radius-sm;
   border: 1px solid var(--line);
   border-bottom-width: 3px;
-  background: #ffffff0f;
+  background: $c-white-0f;
   font: 500 13px/1 "JetBrains Mono", monospace;
 }
 .cp-stats {
@@ -241,7 +241,7 @@
 @keyframes gp-ring {
   50% {
     border-color: var(--v5);
-    box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 93%, transparent), 0 0 46px -4px color-mix(in srgb, var(--v4) 67%, transparent), inset 0 1px #ffffff33;
+    box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 93%, transparent), 0 0 46px -4px color-mix(in srgb, var(--v4) 67%, transparent), inset 0 1px $c-white-33;
   }
 }
 @keyframes gp-twinkle {

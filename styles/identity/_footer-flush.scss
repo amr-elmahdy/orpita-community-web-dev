@@ -80,7 +80,7 @@ body[data-ui="identity"] .orp-foot {
   line-height: 1.05;
   margin: $space-3 0 $space-4;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: $c-white;
 }
 .orp-uc p {
   color: var(--mute);

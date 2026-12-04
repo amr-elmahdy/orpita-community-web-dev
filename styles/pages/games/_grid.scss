@@ -27,7 +27,7 @@
   padding: $space-2 $space-2;
   border-radius: $radius-md;
   border: 1px solid var(--line);
-  background: #ffffff0f;
+  background: $c-white-0f;
   color: var(--ink);
   font: inherit;
   font-size: $fs-sm;
@@ -36,7 +36,7 @@
 }
 .gm-sel.open .gm-sel-btn {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
-  background: #ffffff1a;
+  background: $c-white-1a;
 }
 .gm-sel-btn span {
   flex: 1;
@@ -87,11 +87,11 @@
   cursor: pointer;
 }
 .gm-sel-list li.hot {
-  background: #ffffff14;
-  color: #fff;
+  background: $c-white-14;
+  color: $c-white;
 }
 .gm-sel-list li[aria-selected="true"] {
-  color: #fff;
+  color: $c-white;
   font-weight: 600;
 }
 .gm-empty {
@@ -173,7 +173,7 @@
   letter-spacing: -0.02em;
 }
 .gm-card h3 a {
-  color: #fff;
+  color: $c-white;
   text-decoration: none;
 }
 .gm-card h3 a:before {
@@ -232,7 +232,7 @@
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff12;
+  background: $c-white-12;
   color: var(--ink);
   font-size: $fs-sm;
   font-weight: 600;
@@ -254,7 +254,7 @@
       transform: translateX(3px);
     }
   .gm-card-play:hover {
-      background: #ffffff20;
+      background: $c-white-20;
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
 }
@@ -272,7 +272,7 @@
   padding: 0 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff0f;
+  background: $c-white-0f;
   color: var(--v5);
   font: 600 14px $font-display;
   cursor: pointer;
@@ -281,7 +281,7 @@
 .gm-pager button.on {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, transparent), color-mix(in srgb, var(--accent-deep) 80%, transparent));
-  color: #fff;
+  color: $c-white;
 }
 .gm-pager button:disabled {
   opacity: 0.4;
@@ -294,8 +294,8 @@
 @media (hover: hover) and (pointer: fine) {
   .gm-pager button:not(.on):not(:disabled):hover {
       border-color: color-mix(in srgb, var(--v4) 40%, transparent);
-      background: #ffffff1c;
-      color: #fff;
+      background: $c-white-1c;
+      color: $c-white;
     }
 }
 

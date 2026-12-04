@@ -83,7 +83,7 @@ h3,
 .grad {
   background: linear-gradient(
     100deg,
-    #fff,
+    $c-white,
     var(--v5) 30%,
     var(--v3) 75%,
     var(--v2)
@@ -154,10 +154,10 @@ h3,
   background-size: 56px 56px;
   -webkit-mask: radial-gradient(
     ellipse 90% 90% at 50% 30%,
-    #000 20%,
+    $c-black 20%,
     transparent 80%
   );
-  mask: radial-gradient(ellipse 90% 90% at 50% 30%, #000 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
 }
 .grid.hi {
   background-image:
@@ -165,12 +165,12 @@ h3,
     linear-gradient(90deg, #a894ffaa 1px, transparent 1px);
   -webkit-mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    #000,
+    $c-black,
     transparent 70%
   );
   mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    #000,
+    $c-black,
     transparent 70%
   );
 }
@@ -232,12 +232,12 @@ nav {
   padding: $space-2 $space-2 $space-2 $space-4;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, #ffffff14, #ffffff05);
+  background: linear-gradient(135deg, $c-white-14, $c-white-05);
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   box-shadow:
     0 10px 40px -10px #000a,
-    inset 0 1px #ffffff22;
+    inset 0 1px $c-white-22;
   animation: navin 1s var(--ease) both 0.2s;
 }
 @keyframes navin {
@@ -263,7 +263,7 @@ nav img {
   transition: 0.3s;
 }
 .nl a:hover {
-  color: #fff;
+  color: $c-white;
 }
 .nr {
   display: flex;
@@ -285,7 +285,7 @@ nav img {
 }
 .lang .on {
   background: var(--v2);
-  color: #fff;
+  color: $c-white;
 }
 /* Buttons live in base/_button.scss: one definition plus its variants. */
 @keyframes hit {
@@ -356,7 +356,7 @@ nav img {
   border-radius: $radius-xl;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px #000;
+  box-shadow: 0 30px 60px -30px $c-black;
 }
 .glass:after {
   display: none;

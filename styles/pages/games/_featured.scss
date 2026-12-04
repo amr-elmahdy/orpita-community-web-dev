@@ -10,7 +10,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--bg) 95%, transparent), color-mix(in srgb, var(--bg) 97%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), #ffffff1f 40%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), $c-white-1f 40%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
   box-shadow: 0 30px 80px -34px color-mix(in srgb, var(--accent-deep) 47%, transparent);
 }
 .gm-feat-track {
@@ -86,7 +86,7 @@
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: $c-white;
 }
 .gm-slide-meta {
   display: flex;
@@ -159,7 +159,7 @@
   width: 8px;
   height: 8px;
   border-radius: $radius-pill;
-  background: #ffffff33;
+  background: $c-white-33;
   transition: width 0.3s ease, background 0.3s ease;
 }
 .gm-dots button.on:before {
@@ -267,7 +267,7 @@
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: $c-white;
   cursor: pointer;
   transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }

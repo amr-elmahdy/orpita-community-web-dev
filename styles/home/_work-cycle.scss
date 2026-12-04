@@ -110,7 +110,7 @@
   border-color: #c3a6fa36;
   border-right-color: transparent;
   box-shadow:
-    inset 0 1px #ffffff15,
+    inset 0 1px $c-white-15,
     -12px 3px 40px -17px #a56aff66;
   backdrop-filter: blur(22px);
 }
@@ -150,7 +150,7 @@
     linear-gradient(140deg, #b99cfa10, #8a68be05 70%);
   backdrop-filter: blur(24px);
   box-shadow:
-    inset 0 1px #ffffff0d,
+    inset 0 1px $c-white-0d,
     0 20px 70px -40px #8250ce40;
   overflow: hidden;
   animation: work-reveal 0.45s ease both;
@@ -268,7 +268,7 @@
     border-color: #bf9fe54a;
     box-shadow:
       0 0 36px -20px #a65ff378,
-      inset 0 1px #ffffff13;
+      inset 0 1px $c-white-13;
   }
   .work-tab {
     border: 0 !important;
@@ -294,7 +294,7 @@
   }
   .work-tab[aria-expanded="true"] {
     background: linear-gradient(100deg, #a67be021, #9d6ad109);
-    box-shadow: inset 0 1px #ffffff0d;
+    box-shadow: inset 0 1px $c-white-0d;
   }
   .work-panel {
     padding: $space-6 $space-5 $space-4;
@@ -411,7 +411,7 @@
     sans-serif;
   letter-spacing: -0.04em;
   color: #c0b1d2;
-  box-shadow: inset 0 1px #ffffff0c;
+  box-shadow: inset 0 1px $c-white-0c;
 }
 .work-tab .tab-name {
   font-size: $fs-base;
@@ -443,7 +443,7 @@
   border-color: #d7c4ef5c;
   background: linear-gradient(145deg, #d7c4f52e, #a38cb917);
   box-shadow:
-    inset 0 1px #ffffff21,
+    inset 0 1px $c-white-21,
     0 6px 18px #0002;
 }
 .work-tab:hover {
@@ -454,7 +454,7 @@
   border-color: #d0bed333;
   border-radius: $radius-xl;
   box-shadow:
-    inset 0 1px #ffffff13,
+    inset 0 1px $c-white-13,
     0 18px 65px -35px #0008;
 }
 .work-panel .phase-label {
@@ -491,7 +491,7 @@
     border: 1px solid var(--line);
     border-radius: $radius-lg;
     background: linear-gradient(125deg, #e4d4f406, #e4d4f402);
-    box-shadow: inset 0 1px #ffffff05;
+    box-shadow: inset 0 1px $c-white-05;
   }
   .work-panel,
   .work-panel.upcoming {
@@ -542,14 +542,14 @@
     background: linear-gradient(125deg, #e2cff210, #beacd005);
     border-color: #cbb8dc28;
     box-shadow:
-      inset 0 1px #ffffff09,
+      inset 0 1px $c-white-09,
       0 12px 24px -20px #0008;
     backdrop-filter: blur(26px) saturate(0.8);
   }
   .work-phase.is-active {
     border-color: #d0bcdf49;
     box-shadow:
-      inset 0 1px #ffffff17,
+      inset 0 1px $c-white-17,
       0 18px 35px -25px #0008;
   }
   .work-tab[aria-expanded="true"] {
@@ -767,7 +767,7 @@
   border: 1px solid var(--line);
   background: linear-gradient(140deg, #b28bd41b, #9474bd08);
   box-shadow:
-    inset 0 1px #ffffff12,
+    inset 0 1px $c-white-12,
     0 12px 30px -23px #a580d670;
   backdrop-filter: blur(22px);
   color: #bfa0df;
@@ -784,7 +784,7 @@
   transform: translateY(-4px);
   border-color: #d1b3ef66;
   box-shadow:
-    inset 0 1px #ffffff22,
+    inset 0 1px $c-white-22,
     0 13px 35px -20px #a580d690;
 }
 .role-label {

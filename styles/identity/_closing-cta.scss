@@ -65,13 +65,13 @@ body[data-ui="identity"] #join.closing-connect > * {
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-2xl;
-    color: #fff;
+    color: $c-white;
   }
   body[data-ui="identity"] #join .closing-path:first-child p {
     color: #e6e0f5;
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
-    background: #fff !important;
+    background: $c-white !important;
     color: #2a1b66 !important;
     font-weight: 600;
     padding: $space-4 $space-6;
@@ -119,7 +119,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     backdrop-filter: blur(20px) !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
-    background: #fff !important;
+    background: $c-white !important;
     color: #2a1b66 !important;
     font-weight: 600;
   }
@@ -138,7 +138,7 @@ body[data-ui="identity"] #join.closing-connect > * {
 body[data-ui="identity"] :is(#zz, main) .games-all a.btn,
 body[data-ui="identity"] :is(#zz, main) .journey-all a.btn {
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 0 !important;
   padding: $space-4 $space-6 !important;
   font-size: $fs-sm !important;
@@ -180,7 +180,7 @@ body[data-ui="identity"] .work-tab[aria-expanded="false"] .tab-note {
   opacity: 0.5;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-name {
-  color: #fff !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   opacity: 0.4 !important;
