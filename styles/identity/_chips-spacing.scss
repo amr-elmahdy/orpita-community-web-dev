@@ -156,7 +156,7 @@ body[data-ui="identity"] {
 }
 body[data-ui="identity"]
   main
-  > :is(.mq, #how, #who-can-join, #games, #story, #join) {
+  > :is(#how, #who-can-join, #games, #story, #join) {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   margin-top: 0 !important;
@@ -165,7 +165,7 @@ body[data-ui="identity"]
 body[data-ui="identity"]
   main
   > :is(.hero9, .mq, #how, #who-can-join, #games, #story)
-  + :is(.mq, #how, #who-can-join, #games, #story, #join) {
+  + :is(#how, #who-can-join, #games, #story, #join) {
   margin-top: var(--orp-sec) !important;
 }
 body[data-ui="identity"] main > #join {

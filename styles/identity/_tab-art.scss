@@ -244,18 +244,18 @@ html.orp-wf-off .work-panel *::after {
   animation-play-state: paused !important;
 }
 /* v21 ticker glued to the hero, original thickness; token gap only after it */
-body[data-ui="identity"] main > :is(.mq, #zz) {
+body[data-ui="identity"] main > .mq {
   margin-top: 0 !important;
   padding-top: $space-5 !important;
   padding-bottom: $space-5 !important;
 }
 @media (max-width: 759px) {
-  body[data-ui="identity"] main > :is(.mq, #zz) {
+  body[data-ui="identity"] main > .mq {
     padding-top: $space-4 !important;
     padding-bottom: $space-4 !important;
   }
 }
-body[data-ui="identity"] main > :is(.hero9, #zz) + :is(.mq, #zy) {
+body[data-ui="identity"] main > .hero9 + .mq {
   margin-top: 0 !important;
 }
 @media (max-width: 759px) {
