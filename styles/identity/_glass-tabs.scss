@@ -64,7 +64,7 @@ body[data-ui="identity"] .mq {
 }
 body[data-ui="identity"] a:focus-visible,
 body[data-ui="identity"] button:focus-visible {
-  outline: 2px solid #c9b8ff !important;
+  outline: 2px solid $c-accent !important;
   outline-offset: 3px !important;
 }
 

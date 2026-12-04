@@ -21,7 +21,7 @@
   width: 200px;
   cursor: pointer;
   animation: bob 4.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 67%, transparent)) drop-shadow(0 20px 30px #0008);
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 67%, transparent)) drop-shadow(0 20px 30px $c-black-88);
   transition: transform 0.3s;
   user-select: none;
 }

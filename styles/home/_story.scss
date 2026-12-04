@@ -55,7 +55,7 @@
   border: 1px solid var(--line);
   background: #130d24;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px #0c071a;
+  box-shadow: 0 0 0 6px $c-ink-deep;
 }
 .journey-step details[open] .journey-dot {
   background: #c4a4e7;
@@ -111,9 +111,9 @@
 }
 .journey-next .journey-dot {
   top: 79px;
-  background: #0c071a;
+  background: $c-ink-deep;
   border-style: dashed;
-  box-shadow: 0 0 0 6px #0c071a;
+  box-shadow: 0 0 0 6px $c-ink-deep;
 }
 .journey-next h3 {
   font-size: $fs-2xl;
@@ -415,7 +415,7 @@
   display: grid;
   place-items: center;
   margin: 0 0 $space-6;
-  background: #0c071a;
+  background: $c-ink-deep;
   transition: border-color 0.2s;
 }
 .timeline-orb:after {
@@ -475,8 +475,8 @@
   top: 7px;
   width: 13px;
   height: 13px;
-  background: #0c071a;
-  box-shadow: 0 0 0 7px #0c071a;
+  background: $c-ink-deep;
+  box-shadow: 0 0 0 7px $c-ink-deep;
 }
 .journey-next > .mono {
   font-size: $fs-2xs;

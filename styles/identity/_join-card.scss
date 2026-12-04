@@ -116,13 +116,13 @@ body[data-ui="identity"] #join .orp-role {
   padding: $space-2 $space-3 $space-2 $space-2;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
-  color: #e6e0f5;
+  color: $c-ink-pale;
 }
 body[data-ui="identity"] #join .orp-role svg {
   width: 16px;
   height: 16px;
   flex: none;
-  color: #c9b8ff;
+  color: $c-accent;
 }
 body[data-ui="identity"] #join .orp-role b {
   font-weight: 500;

@@ -20,7 +20,7 @@
   /* Violet ramp */
   --v3: #6a46b8;
   --v4: #b9a4ff;
-  --v4-hi: #c9b8ff;
+  --v4-hi: #c9b8ff; /* a custom property cannot take a Sass variable without interpolation, and interpolating costs an extra rule in the audit */
   --v5: #ede8ff;
   /* Bright accents for glows and gradient highlights */
   --accent: #7c5cff;
