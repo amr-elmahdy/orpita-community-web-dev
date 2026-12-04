@@ -46,15 +46,11 @@ body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn:not(:first-child) {
   background: rgba(106, 70, 184, 0.26) !important;
 }
-body[data-ui="identity"] .info .game-actions .btn:not(.s) {
-  background: var(--v3) !important;
-}
+
 body[data-ui="identity"] .work-tab .num {
   background: rgba(255, 255, 255, 0.08) !important;
 }
-body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
-  background: $c-white !important;
-}
+
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
   background: rgba(255, 255, 255, 0.08) !important;

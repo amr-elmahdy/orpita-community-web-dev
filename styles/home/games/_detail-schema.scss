@@ -57,7 +57,6 @@
 }
 .gd-lead {
   min-height: 68px;
-  margin: 0;
 }
 .game-dossier:focus-visible {
   outline: 1px solid #d4b1f2;
@@ -73,10 +72,8 @@
 }
 .game-dossier dt {
   flex-shrink: 0;
-  font-size: $fs-2xs;
 }
 .game-dossier dd {
-  font-size: $fs-2xs;
   max-width: 59%;
 }
 .gside {
@@ -91,9 +88,7 @@
     scrollbar-width: thin;
     scrollbar-color: #9a7bb34d transparent;
   }
-  .gs {
-    align-items: start;
-  }
+
   .gside {
     align-self: start;
   }
@@ -118,9 +113,7 @@
     font-size: $fs-2xs;
     padding: $space-2 $space-3;
   }
-  .info {
-    gap: $space-2;
-  }
+
   .info h3 {
     margin-bottom: 0;
   }
@@ -169,9 +162,7 @@
   border-color: #c9a6eb42;
   box-shadow: 0 10px 28px -16px #9f7bc973;
 }
-.info {
-  gap: $space-2;
-}
+
 @include desktop-up {
   .thumb-progress rect {
     rx: 9px;

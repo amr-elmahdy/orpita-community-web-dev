@@ -28,9 +28,7 @@ html.gp-locked {
   gap: $space-2;
   color: var(--mute);
 }
-.gp-overall small {
-  color: var(--mute);
-}
+
 .gp-big-star {
   position: relative;
   display: grid;
@@ -51,7 +49,6 @@ html.gp-locked {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: $space-1;
   flex: 1;
   justify-content: center;
 }
@@ -59,7 +56,6 @@ html.gp-locked {
   display: flex;
   align-items: baseline;
   gap: $space-2;
-  padding: $space-2 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
@@ -153,18 +149,12 @@ html.gp-locked {
   .gp-ratings-grid {
       flex-direction: row;
       align-items: center;
-      padding: $space-7 $space-8;
-      gap: $space-8;
     }
   .gp-overall {
       order: 0;
-      flex: 0 0 240px;
     }
 }
-.gp-star-base {
-  fill: var(--v4);
-  opacity: 0.3;
-}
+
 .gp-big-star .gp-star-line {
   stroke-width: 1.1;
 }
@@ -175,7 +165,6 @@ html.gp-locked {
 }
 .gp-big-star b {
   padding-top: 0;
-  line-height: 1;
 }
 .gp-big-star .gp-star-line {
   stroke: var(--ink);
@@ -212,7 +201,6 @@ html.gp-locked {
 }
 .gp-cats li {
   display: block;
-  padding: $space-2 0;
 }
 .gp-cat-name {
   display: block;
@@ -265,13 +253,11 @@ html.gp-locked {
 }
 .gp-records li {
   padding: $space-2 $space-1 $space-3;
-  border: 1px solid var(--line);
   border-radius: $radius-lg;
   background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
 }
 .gp-wreath-inner {
   flex-direction: column;
-  gap: $space-1;
   align-content: center;
 }
 .gp-wreath-inner {

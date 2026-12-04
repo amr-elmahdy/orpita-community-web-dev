@@ -239,9 +239,7 @@ body[data-ui="identity"] .hero9 .h21-stats {
   
 }
 @include below-tablet {
-  body[data-ui="identity"] .hero9 {
-    padding-bottom: $space-9 !important;
-  }
+
 }
 @include motion-ok {
   body[data-ui="identity"] .work-tab {

@@ -98,7 +98,6 @@ h2 {
   position: relative;
 }
 .gstage {
-  position: relative;
   aspect-ratio: 4/5;
   border-radius: $radius-xl;
   overflow: hidden;
@@ -153,7 +152,6 @@ h2 {
   padding: $space-5;
   z-index: 3;
   display: grid;
-  gap: $space-2;
 }
 .info .tag {
   justify-self: start;
