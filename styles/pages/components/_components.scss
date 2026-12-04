@@ -366,3 +366,43 @@
   height: 26px;
   display: block;
 }
+
+/* A plain text link with an icon, used for the arrow demos. The article back link
+   (.ar-back) is absolutely positioned for a page hero, so it must not be reused here. */
+.cg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d9caff;
+  text-decoration: none;
+}
+.cg-link svg {
+  width: 18px;
+  height: 18px;
+}
+.cg-link:hover {
+  color: #fff;
+}
+/* The article banner is a full-width block on its own page; inside a card it takes
+   the card's width so every state stays readable. */
+.cg-banners {
+  justify-items: stretch;
+}
+.cg-banners .ar-banner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cg-banners .ar-banner h2 {
+  max-width: none;
+}
+/* Belt and braces: the banner keeps the card's width and margins whatever the page
+   rules do at other breakpoints. */
+.cg .cg-banners .ar-banner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
