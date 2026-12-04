@@ -105,18 +105,18 @@ export function ChipDemo() {
 
 /** The modal: a trigger, then the dialog it opens. */
 export function ModalDemo() {
-  const m = useModalDialog();
+  const { dialog, opener, open, close } = useModalDialog();
   return (
     <>
-      <button className="btn s" type="button" ref={m.opener} onClick={m.open}>
+      <button className="btn s" type="button" ref={opener} onClick={open}>
         Open the dialog
       </button>
       <DialogShell
-        dialog={m.dialog}
+        dialog={dialog}
         labelledBy="cg-dialog-title"
         title="Rate this game"
         closeLabel="Close"
-        onClose={m.close}
+        onClose={close}
       >
         <p className="cg-p">
           The shared dialog: title, close button, scroll lock behind it, a sheet from the bottom on
