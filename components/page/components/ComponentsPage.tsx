@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
+import Link from "next/link";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import SubNav from "../SubNav";
@@ -302,18 +303,18 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
 
           <Spec name="Pages, each a container of its own" note="Whole pages. The name is what to ask for; the link opens the real thing.">
             <ul className="cg-inv">
-              <li><code>HomePage</code> the home page, app/[locale]/page.tsx, <a href="/en/">open</a></li>
-              <li><code>AboutPage</code> about, <a href="/en/about/">open</a></li>
-              <li><code>ContactPage</code> contact form, <a href="/en/contact/">open</a></li>
-              <li><code>GamesPage</code> games, <a href="/en/games/">open</a></li>
-              <li><code>GamePage</code> one game, <a href="/en/games/gmtk-game-jam-2026/">open</a></li>
-              <li><code>NewsPage</code> news, <a href="/en/news/">open</a></li>
-              <li><code>ArticlePage</code> one article, <a href="/en/news/fcai-gd-club-jam-3/">open</a></li>
-              <li><code>SeasonsPage</code> seasons, <a href="/en/seasons/">open</a></li>
-              <li><code>JoinPage</code> join, <a href="/en/join/">open</a></li>
-              <li><code>PrivacyPage</code> privacy, <a href="/en/privacy/">open</a></li>
-              <li><code>NotFoundPage</code> 404, .nf, <a href="/en/no-such-page/">open</a></li>
-              <li><code>UnderConstructionPage</code> under construction, <a href="/en/under-construction/">open</a></li>
+              <li><code>HomePage</code> the home page, app/[locale]/page.tsx, <Link href="/en/">open</Link></li>
+              <li><code>AboutPage</code> about, <Link href="/en/about/">open</Link></li>
+              <li><code>ContactPage</code> contact form, <Link href="/en/contact/">open</Link></li>
+              <li><code>GamesPage</code> games, <Link href="/en/games/">open</Link></li>
+              <li><code>GamePage</code> one game, <Link href="/en/games/gmtk-game-jam-2026/">open</Link></li>
+              <li><code>NewsPage</code> news, <Link href="/en/news/">open</Link></li>
+              <li><code>ArticlePage</code> one article, <Link href="/en/news/fcai-gd-club-jam-3/">open</Link></li>
+              <li><code>SeasonsPage</code> seasons, <Link href="/en/seasons/">open</Link></li>
+              <li><code>JoinPage</code> join, <Link href="/en/join/">open</Link></li>
+              <li><code>PrivacyPage</code> privacy, <Link href="/en/privacy/">open</Link></li>
+              <li><code>NotFoundPage</code> 404, .nf, <Link href="/en/no-such-page/">open</Link></li>
+              <li><code>UnderConstructionPage</code> under construction, <Link href="/en/under-construction/">open</Link></li>
             </ul>
           </Spec>
 
