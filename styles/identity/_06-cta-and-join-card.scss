@@ -1,23 +1,23 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
 @media (min-width: 900px) {
-  body:has(.hero9, nav) #join.closing-connect h2.section-title {
+  body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: clamp(46px, 5.2vw, 72px) !important;
     line-height: 1.02 !important;
     max-width: 560px;
     letter-spacing: -0.045em;
   }
-  body:has(.hero9, nav) #join.closing-connect h2.section-title + p {
+  body[data-ui="identity"] #join.closing-connect h2.section-title + p {
     font-size: $fs-base !important;
     line-height: 1.7 !important;
     margin: $space-5 0 0 !important;
     max-width: 440px !important;
     color: var(--mute) !important;
   }
-  body:has(.hero9, nav) #join .closing-intro {
+  body[data-ui="identity"] #join .closing-intro {
     margin: 0 0 $space-8 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child {
+  body[data-ui="identity"] #join .closing-path:first-child {
     padding: $space-7 !important;
     background: linear-gradient(
       155deg,
@@ -27,37 +27,37 @@
     justify-content: center;
     align-self: stretch;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child h3 {
+  body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-xl !important;
     line-height: 1.3;
     margin: $space-3 0 $space-2 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child p {
+  body[data-ui="identity"] #join .closing-path:first-child p {
     font-size: $fs-sm !important;
     max-width: 340px;
     margin: 0 0 $space-5;
     color: var(--mute) !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child .btn {
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
     padding: $space-3 $space-5 !important;
     font-size: $fs-xs !important;
   }
-  body:has(.hero9, nav) #join .closing-path:last-child {
+  body[data-ui="identity"] #join .closing-path:last-child {
     padding: $space-4 $space-6 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:last-child h3 {
+  body[data-ui="identity"] #join .closing-path:last-child h3 {
     font-size: $fs-md !important;
   }
 }
 @media (max-width: 899px) {
-  body:has(.hero9, nav) #join.closing-connect h2.section-title {
+  body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: $fs-3xl !important;
     line-height: 1.08 !important;
   }
-  body:has(.hero9, nav) #join .closing-intro {
+  body[data-ui="identity"] #join .closing-intro {
     margin-bottom: $space-6 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child {
+  body[data-ui="identity"] #join .closing-path:first-child {
     padding: $space-5 $space-5 !important;
     background: linear-gradient(
       155deg,
@@ -65,30 +65,30 @@
       rgba(52, 36, 120, 0.2)
     ) !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child h3 {
+  body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-lg !important;
     margin: $space-3 0 $space-2 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child p {
+  body[data-ui="identity"] #join .closing-path:first-child p {
     font-size: $fs-xs !important;
     margin-bottom: $space-4;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child .btn {
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
     padding: $space-3 $space-5 !important;
     font-size: $fs-xs !important;
   }
 }
 @media (min-width: 900px) {
-  body:has(.hero9, nav) #join .closing-path:first-child .btn {
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
     margin-top: 0 !important;
   }
 }
 /* v12 join card: balanced, substantial */
-body:has(.hero9, nav) #join .closing-path:first-child {
+body[data-ui="identity"] #join .closing-path:first-child {
   position: relative;
   overflow: hidden;
 }
-body:has(.hero9, nav) #join .closing-path:first-child:before {
+body[data-ui="identity"] #join .closing-path:first-child:before {
   content: "";
   position: absolute;
   right: -26px;
@@ -100,16 +100,16 @@ body:has(.hero9, nav) #join .closing-path:first-child:before {
   pointer-events: none;
   filter: saturate(0.6);
 }
-body:has(.hero9, nav) #join .closing-path:first-child > * {
+body[data-ui="identity"] #join .closing-path:first-child > * {
   position: relative;
 }
-body:has(.hero9, nav) #join .orp-roles {
+body[data-ui="identity"] #join .orp-roles {
   
   flex-wrap: wrap;
   gap: $space-2;
   margin: 0 0 $space-6;
 }
-body:has(.hero9, nav) #join .orp-role {
+body[data-ui="identity"] #join .orp-role {
   display: inline-flex;
   align-items: center;
   gap: $space-2;
@@ -118,66 +118,66 @@ body:has(.hero9, nav) #join .orp-role {
   background: rgba(255, 255, 255, 0.07);
   color: #e6e0f5;
 }
-body:has(.hero9, nav) #join .orp-role svg {
+body[data-ui="identity"] #join .orp-role svg {
   width: 16px;
   height: 16px;
   flex: none;
   color: #c9b8ff;
 }
-body:has(.hero9, nav) #join .orp-role b {
+body[data-ui="identity"] #join .orp-role b {
   font-weight: 500;
   font-size: $fs-xs;
   letter-spacing: 0.01em;
 }
 @media (min-width: 900px) {
-  body:has(.hero9, nav) #join .closing-path:first-child {
+  body[data-ui="identity"] #join .closing-path:first-child {
     padding: $space-8 !important;
     justify-content: space-between !important;
     align-self: stretch;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child h3 {
+  body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-2xl !important;
     margin: 0 0 $space-3 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child p {
+  body[data-ui="identity"] #join .closing-path:first-child p {
     font-size: $fs-base !important;
     max-width: 380px;
     margin: 0 0 $space-6 !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child .btn {
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
     align-self: flex-start;
     padding: $space-3 $space-5 !important;
     font-size: $fs-sm !important;
   }
 }
 @media (max-width: 899px) {
-  body:has(.hero9, nav) #join .orp-roles {
+  body[data-ui="identity"] #join .orp-roles {
     gap: $space-1;
     margin-bottom: $space-5;
   }
-  body:has(.hero9, nav) #join .orp-role {
+  body[data-ui="identity"] #join .orp-role {
     padding: $space-1 $space-2 $space-1 $space-2;
   }
-  body:has(.hero9, nav) #join .orp-role b {
+  body[data-ui="identity"] #join .orp-role b {
     font-size: $fs-2xs;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child:before {
+  body[data-ui="identity"] #join .closing-path:first-child:before {
     width: 130px;
     height: 130px;
   }
 }
 @media (min-width: 900px) {
-  body:has(.hero9, nav) #join .closing-path:last-child {
+  body[data-ui="identity"] #join .closing-path:last-child {
     align-self: end !important;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child > .mono {
+  body[data-ui="identity"] #join .closing-path:first-child > .mono {
     margin: 0 0 $space-8;
   }
-  body:has(.hero9, nav) #join .closing-path:first-child p {
+  body[data-ui="identity"] #join .closing-path:first-child p {
     margin: 0 0 $space-5 !important;
   }
 }
-body:has(.hero9, nav) .work-panel.orp-ghost {
+body[data-ui="identity"] .work-panel.orp-ghost {
   animation: orpPanelOut 0.16s ease-in both !important;
 }
 

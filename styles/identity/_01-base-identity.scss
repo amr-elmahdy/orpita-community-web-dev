@@ -1,65 +1,65 @@
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
 @use "../base/tokens" as *;
-body:has(.hero9, nav) h1,
-body:has(.hero9, nav) h2,
-body:has(.hero9, nav) h3,
-body:has(.hero9, nav) h4,
-body:has(.hero9, nav) h2.section-title,
-body:has(.hero9, nav) .games-heading h2,
-body:has(.hero9, nav) .work-panel h3,
-body:has(.hero9, nav) .work-heading,
-body:has(.hero9, nav) .game-dossier h3,
-body:has(.hero9, nav) .journey-title,
-body:has(.hero9, nav)
+body[data-ui="identity"] h1,
+body[data-ui="identity"] h2,
+body[data-ui="identity"] h3,
+body[data-ui="identity"] h4,
+body[data-ui="identity"] h2.section-title,
+body[data-ui="identity"] .games-heading h2,
+body[data-ui="identity"] .work-panel h3,
+body[data-ui="identity"] .work-heading,
+body[data-ui="identity"] .game-dossier h3,
+body[data-ui="identity"] .journey-title,
+body[data-ui="identity"]
   .journey-step:nth-last-child(2)
   .timeline-node
   .journey-title,
-body:has(.hero9, nav) #join .closing-path h3 {
+body[data-ui="identity"] #join .closing-path h3 {
   color: #ffffff !important;
 }
-body:has(.hero9, nav) h2.section-title + p,
-body:has(.hero9, nav) .sh p,
-body:has(.hero9, nav) #story > .wrap > .sh p,
-body:has(.hero9, nav) .journey-news .sh p {
+body[data-ui="identity"] h2.section-title + p,
+body[data-ui="identity"] .sh p,
+body[data-ui="identity"] #story > .wrap > .sh p,
+body[data-ui="identity"] .journey-news .sh p {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .hero9 .h9-desc,
-body:has(.hero9, nav) .hero9 p,
-body:has(.hero9, nav) .work-panel p,
-body:has(.hero9, nav) .step p,
-body:has(.hero9, nav) .nc p,
-body:has(.hero9, nav) .nc-copy p,
-body:has(.hero9, nav) .journey-news .nc-copy p,
-body:has(.hero9, nav) .chapter-card p,
-body:has(.hero9, nav) .journey-next p,
-body:has(.hero9, nav) #join .closing-path p,
-body:has(.hero9, nav) .cta p {
+body[data-ui="identity"] .hero9 .h9-desc,
+body[data-ui="identity"] .hero9 p,
+body[data-ui="identity"] .work-panel p,
+body[data-ui="identity"] .step p,
+body[data-ui="identity"] .nc p,
+body[data-ui="identity"] .nc-copy p,
+body[data-ui="identity"] .journey-news .nc-copy p,
+body[data-ui="identity"] .chapter-card p,
+body[data-ui="identity"] .journey-next p,
+body[data-ui="identity"] #join .closing-path p,
+body[data-ui="identity"] .cta p {
   color: var(--ink) !important;
 }
-body:has(.hero9, nav) .game-dossier dt,
-body:has(.hero9, nav) .product-metrics span,
-body:has(.hero9, nav) .jam-results > div,
-body:has(.hero9, nav) .jam-footnote {
+body[data-ui="identity"] .game-dossier dt,
+body[data-ui="identity"] .product-metrics span,
+body[data-ui="identity"] .jam-results > div,
+body[data-ui="identity"] .jam-footnote {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .game-dossier dd,
-body:has(.hero9, nav) .product-metrics strong,
-body:has(.hero9, nav) .role-label {
+body[data-ui="identity"] .game-dossier dd,
+body[data-ui="identity"] .product-metrics strong,
+body[data-ui="identity"] .role-label {
   color: var(--ink) !important;
 }
-body:has(.hero9, nav) .mono,
-body:has(.hero9, nav) .timeline-node > .mono,
-body:has(.hero9, nav) #join .closing-intro > .mono,
-body:has(.hero9, nav) #join .closing-path > .mono,
-body:has(.hero9, nav) .work-panel .phase-label,
-body:has(.hero9, nav) .hero9 .h21-stats span {
+body[data-ui="identity"] .mono,
+body[data-ui="identity"] .timeline-node > .mono,
+body[data-ui="identity"] #join .closing-intro > .mono,
+body[data-ui="identity"] #join .closing-path > .mono,
+body[data-ui="identity"] .work-panel .phase-label,
+body[data-ui="identity"] .hero9 .h21-stats span {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) footer,
-body:has(.hero9, nav) footer a {
+body[data-ui="identity"] footer,
+body[data-ui="identity"] footer a {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .hero9:before {
+body[data-ui="identity"] .hero9:before {
   background:
     radial-gradient(
       ellipse 70% 55% at 50% 100%,
@@ -72,24 +72,24 @@ body:has(.hero9, nav) .hero9:before {
       transparent 75%
     ) !important;
 }
-body:has(.hero9, nav) .hero9:after {
+body[data-ui="identity"] .hero9:after {
   background: radial-gradient(
     ellipse 60% 70% at 50% 20%,
     rgba(4, 3, 22, 0.72),
     transparent 95%
   ) !important;
 }
-body:has(.hero9, nav) .hero9 .grad,
-body:has(.hero9, nav) .hero9 .h9-final,
-body:has(.hero9, nav) .h9-middle span {
+body[data-ui="identity"] .hero9 .grad,
+body[data-ui="identity"] .hero9 .h9-final,
+body[data-ui="identity"] .h9-middle span {
   color: #e6ddff !important;
 }
-body:has(.hero9, nav) .hero10-pause,
-body:has(.hero9, nav) .ticker-toggle {
+body[data-ui="identity"] .hero10-pause,
+body[data-ui="identity"] .ticker-toggle {
   color: var(--mute) !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
-body:has(.hero9, nav) .btn:not(.s) {
+body[data-ui="identity"] .btn:not(.s) {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
@@ -97,29 +97,29 @@ body:has(.hero9, nav) .btn:not(.s) {
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
     inset 0 1px rgba(255, 255, 255, 0.25) !important;
 }
-body:has(.hero9, nav) .btn.s,
-body:has(.hero9, nav) .section-action .btn,
-body:has(.hero9, nav) .journey-news .btn,
-body:has(.hero9, nav) #story .btn:not(.s),
-body:has(.hero9, nav) .info .btn {
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] .journey-news .btn,
+body[data-ui="identity"] #story .btn:not(.s),
+body[data-ui="identity"] .info .btn {
   background: rgba(106, 70, 184, 0.22) !important;
   color: #fff !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
+body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
 }
-body:has(.hero9, nav) #join .closing-path .closing-business,
-body:has(.hero9, nav) #join .closing-path:last-child .btn {
+body[data-ui="identity"] #join .closing-path .closing-business,
+body[data-ui="identity"] #join .closing-path:last-child .btn {
   background: rgba(106, 70, 184, 0.22) !important;
   color: #fff !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .mq {
+body[data-ui="identity"] .mq {
   background: linear-gradient(
     90deg,
     var(--bg),
@@ -128,26 +128,26 @@ body:has(.hero9, nav) .mq {
   ) !important;
   
 }
-body:has(.hero9, nav) .mq .mqt span,
-body:has(.hero9, nav) .mq .mqt span:nth-child(n + 6) {
+body[data-ui="identity"] .mq .mqt span,
+body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .mqt span:after {
+body[data-ui="identity"] .mqt span:after {
   background: #9b7be6 !important;
   box-shadow: 0 0 14px #9b7be6 !important;
 }
-body:has(.hero9, nav) .work-tab {
+body[data-ui="identity"] .work-tab {
   color: var(--ink) !important;
 }
-body:has(.hero9, nav) .work-tab .num {
+body[data-ui="identity"] .work-tab .num {
   color: #fff !important;
   
   background: var(--v1) !important;
 }
-body:has(.hero9, nav) .work-tab .tab-note {
+body[data-ui="identity"] .work-tab .tab-note {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
@@ -155,24 +155,24 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
   ) !important;
   border: 1px solid var(--line) !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   background: var(--v3) !important;
   
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] .num {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
   background: #fff !important;
   color: #3a3268 !important;
   border-color: #fff !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] .tab-note {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
   color: #fff !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"]:before {
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
   background: #fff !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .work-panel,
-body:has(.hero9, nav) .work-panel.upcoming {
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-panel.upcoming {
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
@@ -181,23 +181,23 @@ body:has(.hero9, nav) .work-panel.upcoming {
   border: 1px solid var(--line) !important;
   border-radius: $radius-xl;
 }
-body:has(.hero9, nav) .work-phase {
+body[data-ui="identity"] .work-phase {
   background: rgba(255, 255, 255, 0.06) !important;
   border-color: rgba(201, 184, 255, 0.25) !important;
 }
-body:has(.hero9, nav) .diagram-node {
+body[data-ui="identity"] .diagram-node {
   color: #fff !important;
   border-color: rgba(201, 184, 255, 0.45) !important;
   background: var(--v1) !important;
 }
-body:has(.hero9, nav) .diagram-dot {
+body[data-ui="identity"] .diagram-dot {
   background: #c9b8ff !important;
   box-shadow: 0 0 12px rgba(201, 184, 255, 0.5) !important;
 }
-body:has(.hero9, nav) .work-tab .tab-icon {
+body[data-ui="identity"] .work-tab .tab-icon {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .role-icon {
+body[data-ui="identity"] .role-icon {
   color: #fff !important;
   border: 1px solid var(--line) !important;
   background: linear-gradient(
@@ -206,18 +206,18 @@ body:has(.hero9, nav) .role-icon {
     var(--v1)
   ) !important;
 }
-body:has(.hero9, nav) .role-new,
-body:has(.hero9, nav) .roles-grid .role-icon .role-new {
+body[data-ui="identity"] .role-new,
+body[data-ui="identity"] .roles-grid .role-icon .role-new {
   background: rgba(201, 184, 255, 0.24) !important;
   color: #fff !important;
   border: 1px solid var(--line) !important;
 }
-body:has(.hero9, nav) .gstage {
+body[data-ui="identity"] .gstage {
   background: var(--bg) !important;
   border-color: rgba(201, 184, 255, 0.22) !important;
   
 }
-body:has(.hero9, nav) .game-dossier {
+body[data-ui="identity"] .game-dossier {
   border: 1px solid var(--line) !important;
   background: linear-gradient(
     140deg,
@@ -225,50 +225,50 @@ body:has(.hero9, nav) .game-dossier {
     var(--v1)
   ) !important;
 }
-body:has(.hero9, nav) .game-dossier dl,
-body:has(.hero9, nav) .product-metrics,
-body:has(.hero9, nav) .game-dossier dl > div,
-body:has(.hero9, nav) .jam-results > div {
+body[data-ui="identity"] .game-dossier dl,
+body[data-ui="identity"] .product-metrics,
+body[data-ui="identity"] .game-dossier dl > div,
+body[data-ui="identity"] .jam-results > div {
   border-color: rgba(201, 184, 255, 0.18) !important;
 }
-body:has(.hero9, nav) .jam-results strong {
+body[data-ui="identity"] .jam-results strong {
   color: #fff !important;
 }
-body:has(.hero9, nav) .gt.on {
+body[data-ui="identity"] .gt.on {
   border-color: var(--v3) !important;
   box-shadow: 0 10px 28px -14px rgba(106, 70, 184, 0.8) !important;
 }
-body:has(.hero9, nav) .thumb-progress rect {
+body[data-ui="identity"] .thumb-progress rect {
   stroke: #c9b8ff !important;
 }
-body:has(.hero9, nav) .journey:before {
+body[data-ui="identity"] .journey:before {
   background: linear-gradient(var(--v3), rgba(58, 37, 138, 0.3)) !important;
 }
-body:has(.hero9, nav) .timeline-orb:after {
+body[data-ui="identity"] .timeline-orb:after {
   border-color: #9b7be6 !important;
   background: var(--bg) !important;
 }
-body:has(.hero9, nav) .timeline-node:hover .timeline-orb:after,
-body:has(.hero9, nav) .timeline-node[aria-expanded="true"] .timeline-orb:after {
+body[data-ui="identity"] .timeline-node:hover .timeline-orb:after,
+body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:after {
   background: var(--v3) !important;
   border-color: #c9b8ff !important;
   box-shadow: 0 0 18px rgba(106, 70, 184, 0.7) !important;
 }
-body:has(.hero9, nav) .journey-next h3 {
+body[data-ui="identity"] .journey-next h3 {
   color: #fff !important;
 }
-body:has(.hero9, nav) .upcoming-tag,
-body:has(.hero9, nav) .work-panel.upcoming .phase-label {
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
   color: var(--mute) !important;
   border-color: rgba(201, 184, 255, 0.5) !important;
 }
-body:has(.hero9, nav) .journey-next .journey-dot {
+body[data-ui="identity"] .journey-next .journey-dot {
   border-color: #c9b8ff !important;
 }
-body:has(.hero9, nav) .journey-next:before {
+body[data-ui="identity"] .journey-next:before {
   border-top-color: rgba(201, 184, 255, 0.5) !important;
 }
-body:has(.hero9, nav) .chapter-card {
+body[data-ui="identity"] .chapter-card {
   background: linear-gradient(
     140deg,
     rgba(60, 47, 130, 0.58),
@@ -276,7 +276,7 @@ body:has(.hero9, nav) .chapter-card {
   ) !important;
   border: 1px solid var(--line) !important;
 }
-body:has(.hero9, nav) #story .journey-news .nc {
+body[data-ui="identity"] #story .journey-news .nc {
   background: linear-gradient(
     145deg,
     rgba(60, 47, 130, 0.58),
@@ -284,15 +284,15 @@ body:has(.hero9, nav) #story .journey-news .nc {
   ) !important;
   border: 1px solid var(--line) !important;
 }
-body:has(.hero9, nav) #story .journey-news .im,
-body:has(.hero9, nav) .nc .im:after {
+body[data-ui="identity"] #story .journey-news .im,
+body[data-ui="identity"] .nc .im:after {
   background-color: var(--v1) !important;
 }
-body:has(.hero9, nav) #story .journey-news .nc .mono {
+body[data-ui="identity"] #story .journey-news .nc .mono {
   color: var(--mute) !important;
 }
-body:has(.hero9, nav) .cta,
-body:has(.hero9, nav) #join.closing-connect {
+body[data-ui="identity"] .cta,
+body[data-ui="identity"] #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
     #41358a,
@@ -301,31 +301,31 @@ body:has(.hero9, nav) #join.closing-connect {
   ) !important;
   border-color: rgba(201, 184, 255, 0.3) !important;
 }
-body:has(.hero9, nav) #join .closing-path {
+body[data-ui="identity"] #join .closing-path {
   
   border-color: rgba(201, 184, 255, 0.3) !important;
 }
-body:has(.hero9, nav) .prog {
+body[data-ui="identity"] .prog {
   background: linear-gradient(
     90deg,
     var(--v2),
     var(--v3)
   ) !important;
 }
-body:has(.hero9, nav) .work-panel,
-body:has(.hero9, nav) .work-panel.upcoming {
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-panel.upcoming {
   background: var(--v2) !important;
   border: 0 !important;
   box-shadow: none !important;
   border-radius: 0 $radius-xl $radius-xl $radius-xl !important;
 }
-body:has(.hero9, nav) .work-phase:nth-last-child(2) .work-panel {
+body[data-ui="identity"] .work-phase:nth-last-child(2) .work-panel {
   border-radius: $radius-xl !important;
 }
-body:has(.hero9, nav) .work-phase:nth-last-child(1) .work-panel {
+body[data-ui="identity"] .work-phase:nth-last-child(1) .work-panel {
   border-radius: $radius-xl $radius-xl $radius-xl 0 !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   background: linear-gradient(
     90deg,
     rgba(70, 56, 146, 0.62),
@@ -335,42 +335,42 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   color: #fff !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .work-phase {
+  body[data-ui="identity"] .work-phase {
     background: none !important;
     border-color: transparent !important;
     box-shadow: none !important;
   }
-  body:has(.hero9, nav) .work-phase:nth-child(n) .work-panel {
+  body[data-ui="identity"] .work-phase:nth-child(n) .work-panel {
     border-radius: 0 0 $radius-xl $radius-xl !important;
   }
 }
 
-body:has(.hero9, nav) #roles p,
-body:has(.hero9, nav) .sh > p,
-body:has(.hero9, nav) section > .wrap > p {
+body[data-ui="identity"] #roles p,
+body[data-ui="identity"] .sh > p,
+body[data-ui="identity"] section > .wrap > p {
   color: var(--mute) !important;
 }
 
-body:has(.hero9, nav) .work-panel,
-body:has(.hero9, nav) .work-tab[aria-expanded="true"],
-body:has(.hero9, nav) .game-dossier,
-body:has(.hero9, nav) .chapter-card,
-body:has(.hero9, nav) #story .journey-news .nc,
-body:has(.hero9, nav) .role-icon,
-body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after,
-body:has(.hero9, nav) #join .closing-path {
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-tab[aria-expanded="true"],
+body[data-ui="identity"] .game-dossier,
+body[data-ui="identity"] .chapter-card,
+body[data-ui="identity"] #story .journey-news .nc,
+body[data-ui="identity"] .role-icon,
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after,
+body[data-ui="identity"] #join .closing-path {
   -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
   backdrop-filter: blur(20px) saturate(1.2) !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border: 0 !important;
   outline: 0 !important;
 }
 
-body:has(.hero9, nav) {
+body[data-ui="identity"] {
   position: relative;
 }
-body:has(.hero9, nav)::before {
+body[data-ui="identity"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -382,7 +382,7 @@ body:has(.hero9, nav)::before {
   background-size: 56px 56px;
   background-position: -28px 0;
 }
-body:has(.hero9, nav)::after {
+body[data-ui="identity"]::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -395,7 +395,7 @@ body:has(.hero9, nav)::after {
     var(--bg) 90%
   );
 }
-body:has(.hero9, nav) .hero9 {
+body[data-ui="identity"] .hero9 {
   background: linear-gradient(
     to top,
     rgba(4, 3, 22, 0.97) 0,

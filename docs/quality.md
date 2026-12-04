@@ -24,7 +24,7 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Raw `@media` | 98 | 98 |
 | Mixin media | 33 | 33 |
 | Id hacks | 20 | 29 |
-| `:has()` selectors | 446 | 463 |
+| `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 150 | 208 |
 | Global classes | 623 | 624 |
 
@@ -40,6 +40,9 @@ Two counters moved up, both on purpose and both expected:
 Every other counter is at or below its budget, and most fell: files 74 -> 58, rules 2,829 -> 2,822,
 `!important` 671 -> 657, distinct font sizes 76 -> 65, id hacks 29 -> 20, `:has()` selectors 463 -> 446,
 duplicate selectors 208 -> 150.
+
+The `:has()` count is now zero: the 445-selector `body:has(.hero9, nav)` gate became `body[data-ui="identity"]`,
+set once on `<body>` in the locale layout, with the same specificity, so no rule changed winner.
 
 By layer:
 

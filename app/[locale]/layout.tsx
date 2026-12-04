@@ -52,7 +52,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   return (
     <html lang={locale} dir={dirOf(locale)}>
-      <body>
+      <body data-ui="identity">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
         {children}
         <Script src="/identity/boot.js" strategy="afterInteractive" />

@@ -641,16 +641,16 @@
 }
 @include desktop-up {
   /* The closing call to action ends this page too: intro on top, the two routes side by side. */
-  body:has(.hero9, nav) main.jn #join.closing-connect {
+  body[data-ui="identity"] main.jn #join.closing-connect {
     display: block !important;
   }
-  body:has(.hero9, nav) main.jn #join.closing-connect > .closing-paths {
+  body[data-ui="identity"] main.jn #join.closing-connect > .closing-paths {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: $space-5 !important;
     align-items: stretch;
   }
-  body:has(.hero9, nav) main.jn #join .closing-intro {
+  body[data-ui="identity"] main.jn #join .closing-intro {
     margin: 0 0 $space-6 !important;
   }
   .as-nav {
