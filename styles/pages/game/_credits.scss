@@ -3,18 +3,18 @@
 /* Credits: framed by a line above and below, columns always side by side */
 .gp-credits {
   margin-top: 48px;
-  padding: 36px 0;
+  padding: $space-7 0;
   border-top: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
 }
 .gp-credits h2 {
-  margin: 0 0 20px;
+  margin: 0 0 $space-5;
 }
 .gp-credits-ceo {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 22px;
+  gap: $space-1;
+  margin-bottom: $space-5;
 }
 .gp-credits-ceo small {
   letter-spacing: 0.12em;
@@ -23,7 +23,7 @@
   color: var(--v4);
 }
 .gp-credits-ceo b {
-  font-size: 17px;
+  font-size: $fs-md;
   font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
@@ -35,7 +35,7 @@
 .gp-credits-cols {
   list-style: none;
   margin: 0;
-  padding: 0 0 8px;
+  padding: 0 0 $space-2;
   display: flex;
   flex-wrap: nowrap;
   gap: $space-8;
@@ -62,8 +62,8 @@
     }
 }
 .gp-credits-cols h3 {
-  margin: 0 0 12px;
-  padding-bottom: 10px;
+  margin: 0 0 $space-3;
+  padding-bottom: $space-2;
   border-bottom: 1px solid #ffffff1f;
   font-size: $fs-sm;
   letter-spacing: 0.12em;
@@ -76,7 +76,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 9px;
+  gap: $space-2;
 }
 .gp-credits-cols ul li {
   display: flex;

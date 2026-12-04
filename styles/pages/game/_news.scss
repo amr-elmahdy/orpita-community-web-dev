@@ -5,7 +5,7 @@
   margin: 48px 0 40px;
 }
 .gp-news h2 {
-  margin: 0 0 4px;
+  margin: 0 0 $space-1;
 }
 .gp-news .news {
   display: grid;
@@ -30,7 +30,7 @@
   display: block;
 }
 .gp-news .nc-copy {
-  padding: 18px 22px 24px;
+  padding: $space-4 $space-5 $space-6;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -41,7 +41,7 @@
   margin: 0;
 }
 .gp-news .nc-copy .news-primary {
-  margin-top: 10px;
+  margin-top: $space-2;
 }
 /* the image stays clear on the cards: no dark fade over its bottom edge */
 .gp-news .im:after {
@@ -49,13 +49,13 @@
 }
 .gp-news .nc {
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: $radius-xl;
 }
 .gp-news .nc-copy > .mono {
   font-size: $fs-2xs;
 }
 .gp-news .nc-copy h3 {
-  font-size: 20px;
+  font-size: $fs-lg;
 }
 .gp-news .nc-copy p {
   font-size: $fs-sm;

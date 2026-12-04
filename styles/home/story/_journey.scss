@@ -5,7 +5,7 @@
   list-style: none;
   position: relative;
   margin: 48px auto 0;
-  padding: 0 0 0 40px;
+  padding: 0 0 0 $space-8;
   max-width: 850px;
 }
 .journey:before {
@@ -19,7 +19,7 @@
 }
 .journey-step {
   position: relative;
-  padding-bottom: 13px;
+  padding-bottom: $space-3;
 }
 .journey-step summary {
   cursor: pointer;
@@ -27,9 +27,9 @@
   min-height: 89px;
   display: flex;
   align-items: flex-start;
-  padding: 12px 18px;
+  padding: $space-3 $space-4;
   border: 1px solid transparent;
-  border-radius: 16px;
+  border-radius: $radius-lg;
   transition:
     background 0.25s,
     border-color 0.25s;
@@ -71,10 +71,10 @@
   grid-template-columns: 180px 1fr;
   gap: $space-6;
   align-items: center;
-  padding: 19px;
-  margin: 7px 0 20px 18px;
+  padding: $space-5;
+  margin: $space-2 0 $space-5 $space-4;
   border: 1px solid #c3a0df27;
-  border-radius: 20px;
+  border-radius: $radius-lg;
   background: linear-gradient(140deg, #a482c71a, #8964b105);
 }
 .chapter-card > img {
@@ -87,15 +87,15 @@
   font-size: $fs-sm;
   line-height: 1.85;
   color: #b3a5c2;
-  margin-bottom: 19px;
+  margin-bottom: $space-5;
 }
 .chapter-card .btn {
-  font-size: 10px;
+  font-size: $fs-2xs;
 }
 .journey-next {
   position: relative;
   margin-top: $space-2;
-  padding: 62px 18px 20px;
+  padding: 62px 16px 20px;
 }
 .journey-next:before {
   content: "";
@@ -112,10 +112,10 @@
   box-shadow: 0 0 0 6px #0c071a;
 }
 .journey-next h3 {
-  font-size: 30px;
+  font-size: $fs-2xl;
   letter-spacing: -0.04em;
   color: #cab4df;
-  margin: 10px 0;
+  margin: $space-2 0;
 }
 .journey-next p {
   font-size: $fs-sm;
@@ -123,13 +123,13 @@
 }
 .upcoming-tag {
   display: inline-block;
-  font-size: 8px;
+  font-size: $fs-2xs;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1px dashed #ab8bc04d;
-  border-radius: 20px;
-  padding: 7px 11px;
-  margin-top: 14px;
+  border-radius: $radius-lg;
+  padding: $space-2 $space-3;
+  margin-top: $space-3;
   color: #ac98bf;
 }
 .journey-news {
@@ -143,13 +143,13 @@
   text-decoration: none;
 }
 .journey-news .nc-copy {
-  padding: 22px;
+  padding: $space-5;
 }
 .journey-news .nc-copy h3 {
-  font-size: 20px;
+  font-size: $fs-lg;
   line-height: 1.45;
   letter-spacing: -0.03em;
-  margin: 12px 0;
+  margin: $space-3 0;
 }
 .journey-news .nc-copy p {
   font-size: $fs-xs;
@@ -166,14 +166,14 @@
 }
 .journey-all {
   text-align: center;
-  margin-top: 35px;
+  margin-top: $space-7;
 }
 #story > .wrap > .sh p,
 .journey-news .sh p {
   font-size: $fs-base;
   color: var(--mute);
   line-height: 1.8;
-  margin-top: 17px;
+  margin-top: $space-4;
   max-width: 530px;
 }
 .journey-step summary:focus-visible {
@@ -185,8 +185,8 @@
 }
 @include below-tablet {
   .journey {
-    margin-top: 30px;
-    padding-left: 28px;
+    margin-top: $space-7;
+    padding-left: $space-6;
   }
   .journey:before {
     left: 6px;
@@ -207,10 +207,10 @@
   }
   .chapter-card {
     grid-template-columns: 86px 1fr;
-    gap: 13px;
-    padding: 13px;
-    margin: 7px 0 15px;
-    border-radius: 15px;
+    gap: $space-3;
+    padding: $space-3;
+    margin: $space-2 0 $space-4;
+    border-radius: $radius-md;
   }
   .chapter-card > img {
     width: 86px;
@@ -218,21 +218,21 @@
     object-fit: cover;
   }
   .chapter-card p {
-    font-size: 10px;
+    font-size: $fs-2xs;
     margin-bottom: $space-3;
     line-height: 1.7;
   }
   .chapter-card .btn {
-    font-size: 8px;
-    padding: 9px 11px;
-    gap: 6px;
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+    gap: $space-1;
   }
   .chapter-card .link-arrow {
     width: 12px;
     height: 12px;
   }
   .journey-next {
-    padding: 53px 8px 15px;
+    padding: $space-9 $space-2 $space-4;
   }
   .journey-next:before {
     left: -22px;
@@ -242,7 +242,7 @@
     top: 70px;
   }
   .journey-next h3 {
-    font-size: 26px;
+    font-size: $fs-2xl;
   }
   .journey-next p {
     font-size: $fs-2xs;
@@ -254,15 +254,15 @@
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 14px;
-    padding-bottom: 15px;
+    gap: $space-3;
+    padding-bottom: $space-4;
   }
   .journey-news .nc {
     flex: 0 0 82%;
     scroll-snap-align: start;
   }
   .journey-news .nc-copy {
-    padding: 17px;
+    padding: $space-4;
   }
   .journey-news .nc-copy h3 {
     font-size: $fs-lg;
@@ -273,7 +273,7 @@
   #story > .wrap > .sh p,
   .journey-news .sh p {
     font-size: $fs-xs;
-    margin-top: 14px;
+    margin-top: $space-3;
   }
 }
 
@@ -306,12 +306,12 @@
   position: static !important;
   transform: none !important;
   max-width: 100%;
-  margin: 17px 0 0 !important;
+  margin: $space-4 0 0 !important;
   text-align: left !important;
   width: auto !important;
 }
 .journey-news .nc .im {
-  border-radius: 19px 19px 0 0;
+  border-radius: $radius-lg $radius-lg 0 0;
   overflow: hidden;
 }
 .journey-news .news {

@@ -2,10 +2,10 @@
 @use "../../base/tokens" as *;
 .nw-seasons {
   display: grid;
-  gap: 10px;
+  gap: $space-2;
   align-content: start;
-  margin: 0 0 26px;
-  padding: 18px 16px;
+  margin: 0 0 $space-6;
+  padding: $space-4 $space-4;
   border-radius: $radius-lg;
   background: rgba(113, 70, 232, 0.12);
   box-shadow: inset 0 0 0 1px rgba(155, 123, 255, 0.28);
@@ -14,7 +14,7 @@
 .nw-seasons p {
   margin: 0;
   max-width: 62ch;
-  font-size: 13.5px;
+  font-size: $fs-sm;
   line-height: 1.65;
   color: rgba(217, 204, 255, 0.84);
 }
@@ -27,8 +27,8 @@
   .nw-seasons {
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 18px;
-    padding: 18px 22px;
+    gap: $space-4;
+    padding: $space-4 $space-5;
   }
 
   .nw-seasons .btn {

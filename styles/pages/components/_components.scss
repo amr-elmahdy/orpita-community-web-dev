@@ -29,8 +29,8 @@
 .cg-index a {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: $space-2;
+  padding: $space-2 $space-3;
   border-radius: $radius-md;
   background: #ffffff08;
   box-shadow: inset 0 0 0 1px #ffffff14;
@@ -53,7 +53,7 @@
 
 /* One group of look-alike blocks. */
 .cg-group {
-  padding: 44px 0 8px;
+  padding: $space-8 0 $space-2;
   border-top: 1px solid #ffffff14;
   scroll-margin-top: 90px;
 }
@@ -61,14 +61,14 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: baseline;
-  gap: 4px 14px;
+  gap: $space-1 $space-3;
   margin-bottom: $space-5;
 }
 .cg-group-n {
   font: 700 12px/1 $font-mono;
   letter-spacing: 0.1em;
   color: var(--v4);
-  padding-top: 6px;
+  padding-top: $space-1;
 }
 .cg-group-head h2 {
   margin: 0;
@@ -77,9 +77,9 @@
 }
 .cg-group-head p {
   grid-column: 2;
-  margin: 4px 0 0;
+  margin: $space-1 0 0;
   max-width: 78ch;
-  font-size: 14.5px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -105,9 +105,9 @@
 /* One block: name, file, note, then the live thing. */
 .cg-cell {
   display: grid;
-  gap: 14px;
-  padding: 20px 20px 22px;
-  border-radius: 20px;
+  gap: $space-3;
+  padding: $space-5 $space-5 $space-5;
+  border-radius: $radius-lg;
   background: #ffffff05;
   box-shadow: inset 0 0 0 1px #ffffff12;
   min-width: 0;
@@ -118,7 +118,7 @@
 }
 .cg-head {
   display: grid;
-  gap: 6px;
+  gap: $space-1;
 }
 .cg-name {
   font: 600 13px/1.4 $font-mono;
@@ -133,7 +133,7 @@
 .cg-note {
   margin: 0;
   max-width: 70ch;
-  font-size: 13.5px;
+  font-size: $fs-sm;
   line-height: 1.6;
   color: var(--mute);
 }
@@ -162,7 +162,7 @@
 .cg-p {
   margin: 0;
   max-width: 62ch;
-  font-size: 14.5px;
+  font-size: $fs-base;
   line-height: 1.7;
   color: #c4b7e0;
 }
@@ -200,7 +200,7 @@
 .cg-icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: $space-4;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -223,8 +223,8 @@
 
 /* Foundations: the shared surfaces, shown as themselves. */
 .cg-glass {
-  padding: 16px 18px;
-  border-radius: 16px;
+  padding: $space-4 $space-4;
+  border-radius: $radius-lg;
   font-size: $fs-base;
   color: #e8defd;
 }
@@ -232,7 +232,7 @@
   font: 700 24px/1.2 $font-display;
 }
 .cg-arrow-row {
-  gap: 18px;
+  gap: $space-4;
 }
 
 /* The season panel renders in its finished state here too: the home reveal animation
@@ -283,7 +283,7 @@
   position: relative;
   width: 220px;
   height: 130px;
-  border-radius: 16px;
+  border-radius: $radius-lg;
   background: linear-gradient(135deg, #2a1a52, #150a2e);
   border: 1px solid #ffffff14;
   overflow: hidden;
@@ -314,7 +314,7 @@
 .cg-starrow {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: $space-1;
 }
 .cg-starrow code {
   font: 600 11px/1 $font-mono;
@@ -330,7 +330,7 @@
   filter: none !important;
 }
 .cg-sub {
-  margin: 0 0 8px;
+  margin: 0 0 $space-2;
   font: 600 11px/1 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;

@@ -179,7 +179,7 @@ body:has(.hero9, nav) .work-panel.upcoming {
     var(--v1)
   ) !important;
   border: 1px solid rgba(201, 184, 255, 0.25) !important;
-  border-radius: 23px;
+  border-radius: $radius-xl;
 }
 body:has(.hero9, nav) .work-phase {
   background: rgba(255, 255, 255, 0.06) !important;
@@ -317,13 +317,13 @@ body:has(.hero9, nav) .work-panel.upcoming {
   background: var(--v2) !important;
   border: 0 !important;
   box-shadow: none !important;
-  border-radius: 0 23px 23px 23px !important;
+  border-radius: 0 $radius-xl $radius-xl $radius-xl !important;
 }
 body:has(.hero9, nav) .work-phase:nth-last-child(2) .work-panel {
-  border-radius: 23px !important;
+  border-radius: $radius-xl !important;
 }
 body:has(.hero9, nav) .work-phase:nth-last-child(1) .work-panel {
-  border-radius: 23px 23px 23px 0 !important;
+  border-radius: $radius-xl $radius-xl $radius-xl 0 !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   background: linear-gradient(
@@ -331,7 +331,7 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
     rgba(70, 56, 146, 0.62),
     var(--v2) 88%
   ) !important;
-  border-radius: 23px 0 0 23px !important;
+  border-radius: $radius-xl 0 0 $radius-xl !important;
   color: #fff !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"]:after {
@@ -344,7 +344,7 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"]:after {
     box-shadow: none !important;
   }
   body:has(.hero9, nav) .work-phase:nth-child(n) .work-panel {
-    border-radius: 0 0 23px 23px !important;
+    border-radius: 0 0 $radius-xl $radius-xl !important;
   }
 }
 

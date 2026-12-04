@@ -40,7 +40,7 @@
   height: 88px;
   flex: none;
   object-fit: cover;
-  border-radius: 22px;
+  border-radius: $radius-xl;
   border: 1px solid #ffffff33;
   box-shadow: 0 16px 40px -12px #000;
 }
@@ -48,11 +48,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: $space-2;
 }
 .gp-id h1 {
   margin: 0;
-  font-size: clamp(28px, 8vw, 52px);
+  font-size: clamp($fs-2xl, 8vw, $fs-4xl);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -60,7 +60,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: $space-2 $space-3;
 }
 .gp-badges {
   list-style: none;
@@ -68,20 +68,20 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: $space-1;
 }
 .gp-badges li {
-  padding: 5px 11px;
+  padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid #ffffff2b;
   background: #ffffff12;
-  font-size: 12.5px;
+  font-size: $fs-xs;
   color: var(--ink);
 }
 .gp-platforms {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: $space-2;
   color: var(--ink);
   opacity: 0.85;
 }
@@ -97,7 +97,7 @@
   margin-top: $space-4;
 }
 .gp-actions .btn {
-  gap: 10px;
+  gap: $space-2;
 }
 .gp-itch {
   width: 18px;
@@ -117,7 +117,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: $space-1;
   padding: $space-4 $space-3;
   text-align: center;
   align-items: center;
@@ -134,7 +134,7 @@
 .gp-stats b {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-1;
   font-size: $fs-xl;
   color: var(--ink);
 }
@@ -164,7 +164,7 @@
       padding: $space-5 $space-4;
     }
   .gp-stats b {
-      font-size: 26px;
+      font-size: $fs-2xl;
     }
 }
 .gp-play {
@@ -191,19 +191,19 @@
 }
 /* Round 2 edits (Amr, Nov 26) */
 .gp-id h1 {
-  font-size: clamp(22px, 6.2vw, 52px);
+  font-size: clamp($fs-xl, 6.2vw, $fs-4xl);
 }
 .gp-badges li {
-  padding: 3px 9px;
+  padding: $space-1 $space-2;
   font-size: $fs-2xs;
 }
 .gp-icon {
   width: 72px;
   height: 72px;
-  border-radius: 14px;
+  border-radius: $radius-md;
 }
 .gp-id {
-  gap: 14px;
+  gap: $space-3;
 }
 .gp-actions .btn {
   flex: 1 1 0;
@@ -226,14 +226,14 @@
 }
 @include tokens.tablet-up {
   .gp-icon {
-      border-radius: 22px;
+      border-radius: $radius-xl;
     }
   .gp-id h1 {
       font-size: $fs-4xl;
     }
   .gp-badges li {
-      padding: 5px 11px;
-      font-size: 12.5px;
+      padding: $space-1 $space-3;
+      font-size: $fs-xs;
     }
   .gp-actions .btn {
       flex: 0 0 auto;
@@ -321,7 +321,7 @@
     }
   .gp-stats li {
       transition: background 0.3s, transform 0.3s var(--ease);
-      border-radius: 14px;
+      border-radius: $radius-md;
     }
   .gp-stats li:hover {
       background: color-mix(in srgb, var(--v4) 7%, transparent);
@@ -338,8 +338,8 @@
   flex-wrap: nowrap;
 }
 .gp-badges li {
-  padding: 3px 8px;
-  font-size: 10.5px;
+  padding: $space-1 $space-2;
+  font-size: $fs-2xs;
   white-space: nowrap;
 }
 .gp-icon {
@@ -352,8 +352,8 @@
       height: 144px;
     }
   .gp-badges li {
-      padding: 5px 11px;
-      font-size: 12.5px;
+      padding: $space-1 $space-3;
+      font-size: $fs-xs;
     }
 }
 /* The jam cell: the jam's logo on a plain, neutral tile (no colored backdrop behind it) */
@@ -373,13 +373,13 @@
   white-space: nowrap;
 }
 .gp-stats:has(.gp-stat-jam) li {
-  padding-inline: 6px;
+  padding-inline: 4px;
 }
 .gp-stats:has(.gp-stat-jam) b {
-  font-size: 20px;
+  font-size: $fs-lg;
 }
 @include tokens.tablet-up {
   .gp-stats:has(.gp-stat-jam) b {
-      font-size: 26px;
+      font-size: $fs-2xl;
     }
 }

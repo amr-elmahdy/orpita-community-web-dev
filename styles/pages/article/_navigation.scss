@@ -27,7 +27,7 @@
       pointer-events: auto;
     }
   .ar-rail-title {
-      margin: 0 0 10px;
+      margin: 0 0 $space-2;
       font: 500 10px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -42,8 +42,8 @@
   .ar-rail li a {
       position: relative;
       display: block;
-      padding: 6px 0 6px 12px;
-      font-size: 12.5px;
+      padding: $space-1 0 $space-1 $space-3;
+      font-size: $fs-xs;
       line-height: 1.35;
       color: #9a90c4;
       text-decoration: none;
@@ -63,20 +63,20 @@
       top: 5px;
       bottom: 5px;
       width: 2px;
-      border-radius: 2px;
+      border-radius: $radius-xs;
       background: linear-gradient(180deg, var(--accent), var(--v4));
       box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
     }
   .ar-rail-facts {
-      margin: 18px 0 0;
-      padding: 14px 0 0;
+      margin: $space-4 0 0;
+      padding: $space-3 0 0;
       border-top: 1px solid #ffffff14;
       display: grid;
-      gap: 10px;
+      gap: $space-2;
     }
   .ar-rail-facts div {
       display: grid;
-      gap: 2px;
+      gap: $space-1;
     }
   .ar-rail-facts dt {
       font: 500 9.5px/1.2 "JetBrains Mono", monospace;
@@ -111,8 +111,8 @@
   grid-template-columns: auto 1fr;
   column-gap: $space-4;
   align-items: center;
-  padding: 18px 20px;
-  border-radius: 20px;
+  padding: $space-4 $space-5;
+  border-radius: $radius-lg;
   border: 1px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
@@ -149,7 +149,7 @@
 @include tokens.tablet-up {
   .ar-steps {
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: $space-3;
       width: min(1000px, calc(100vw - 80px));
       margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
     }
@@ -163,6 +163,6 @@
       grid-column: auto;
     }
   .ar-steps li {
-      padding: 22px 24px;
+      padding: $space-5 $space-6;
     }
 }

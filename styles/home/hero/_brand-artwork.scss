@@ -19,7 +19,7 @@
 }
 .hero9 {
   min-height: min(880px, 100svh);
-  padding: 140px 22px 105px;
+  padding: 140px 20px 105px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -84,7 +84,7 @@
 }
 .h9-desc {
   max-width: 570px;
-  margin: 30px auto 27px;
+  margin: $space-7 auto $space-6;
   color: #a69bbd;
   font-size: $fs-md;
   line-height: 1.9;
@@ -97,7 +97,7 @@
 }
 .hero9 .btn {
   font-size: $fs-sm;
-  padding: 15px 24px;
+  padding: $space-4 $space-6;
 }
 .h9-foot {
   position: absolute;
@@ -116,7 +116,7 @@
 }
 .h9-foot i {
   font-style: normal;
-  font-size: 17px;
+  font-size: $fs-md;
 }
 @keyframes rise9 {
   from {
@@ -170,7 +170,7 @@
 .hero9.type-variant .h9-final {
   display: block;
   font-size: 1.05em;
-  margin: 10px 0;
+  margin: $space-2 0;
   line-height: 1.15;
   order: 0;
   min-height: 1.25em;
@@ -192,7 +192,7 @@
   .hero9 {
     min-height: 690px;
     min-height: 94svh;
-    padding: 125px 18px 105px;
+    padding: 125px 16px 105px;
   }
   .hero9 h1 {
     font-size: 45px;
@@ -206,18 +206,18 @@
   .h9-desc {
     font-size: $fs-base;
     line-height: 1.9;
-    margin: 25px auto 26px;
+    margin: $space-6 auto $space-6;
     max-width: 340px;
   }
   .hero9 .btn {
-    padding: 14px 17px;
+    padding: $space-3 $space-4;
     font-size: $fs-xs;
   }
   .h9-acts {
-    gap: 10px;
+    gap: $space-2;
   }
   .hero9.type-variant h1 {
-    font-size: 40px;
+    font-size: $fs-3xl;
   }
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
@@ -229,10 +229,10 @@
 }
 @include small-screen {
   .hero9 h1 {
-    font-size: 38px;
+    font-size: $fs-3xl;
   }
   .hero9.type-variant h1 {
-    font-size: 34px;
+    font-size: $fs-3xl;
   }
 }
 @include reduced-motion {
@@ -286,11 +286,11 @@
   line-height: 1.4;
 }
 .h9-desc {
-  margin-top: 27px;
+  margin-top: $space-6;
   max-width: 570px;
 }
 .h9-acts {
-  margin-bottom: 30px;
+  margin-bottom: $space-7;
 }
 #hero10-wave {
   position: absolute;
@@ -321,10 +321,10 @@
   right: 22px;
   background: #0b062580;
   border: 1px solid #ffffff20;
-  border-radius: 20px;
+  border-radius: $radius-lg;
   color: #a99ac2;
-  padding: 9px 12px;
-  font-size: 10px;
+  padding: $space-2 $space-3;
+  font-size: $fs-2xs;
   z-index: 4;
   cursor: pointer;
 }
@@ -352,25 +352,25 @@
   .hero9 {
     min-height: 740px;
     min-height: 94svh;
-    padding: 125px 18px 110px;
+    padding: 125px 16px 110px;
   }
   .h9-desc {
     font-size: $fs-sm;
     line-height: 1.9;
-    margin-top: 25px;
+    margin-top: $space-6;
   }
   #hero10-wave {
     height: 27%;
     opacity: 0.48;
   }
   .hero10-pause {
-    font-size: 9px;
+    font-size: $fs-2xs;
     right: 15px;
     bottom: 15px;
   }
 }
 @include small-screen {
   .hero9.type-variant h1 {
-    font-size: 35px;
+    font-size: $fs-3xl;
   }
 }

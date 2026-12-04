@@ -13,11 +13,11 @@
   min-width: 0;
   display: grid;
   grid-template-columns: 56px 1fr;
-  column-gap: 14px;
+  column-gap: $space-3;
   row-gap: $space-1;
   align-items: center;
   padding: $space-4;
-  border-radius: 20px;
+  border-radius: $radius-lg;
 }
 .ar-people i {
   grid-row: 1 / span 2;
@@ -35,7 +35,7 @@
   box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 0 0 1px #ffffff2e;
 }
 .ar-people b {
-  font-size: 17px;
+  font-size: $fs-md;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -46,8 +46,8 @@
 }
 .ar-callout {
   position: relative;
-  padding: 24px 22px 8px 26px;
-  border-radius: 20px;
+  padding: $space-6 $space-5 $space-2 $space-6;
+  border-radius: $radius-lg;
   overflow: hidden;
 }
 .ar-callout:before {
@@ -60,23 +60,23 @@
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 67%, transparent);
 }
 .ar-callout h2 {
-  margin: 0 0 12px;
-  font-size: clamp(24px, 6.4vw, 30px);
+  margin: 0 0 $space-3;
+  font-size: clamp($fs-xl, 6.4vw, $fs-2xl);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--ink);
 }
 .ar-callout p {
-  margin: 0 0 16px;
-  font-size: 17px;
+  margin: 0 0 $space-4;
+  font-size: $fs-md;
   line-height: 1.7;
   color: var(--ink);
 }
 @include tokens.tablet-up {
   .ar-people {
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: $space-3;
       width: min(1040px, calc(100vw - 80px));
       margin-inline: calc((720px - min(1040px, 100vw - 80px)) / 2);
     }
@@ -85,14 +85,14 @@
       align-content: start;
       justify-items: start;
       row-gap: $space-2;
-      padding: 22px;
+      padding: $space-5;
     }
   .ar-people i {
       grid-row: auto;
-      margin-bottom: 6px;
+      margin-bottom: $space-1;
     }
   .ar-callout {
-      padding: 32px 32px 16px 36px;
+      padding: $space-7 $space-7 $space-4 $space-7;
     }
   .ar-callout p {
       font-size: $fs-lg;

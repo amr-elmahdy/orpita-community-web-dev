@@ -14,7 +14,7 @@
 }
 .games-heading {
   max-width: 760px;
-  margin-bottom: 42px;
+  margin-bottom: $space-8;
 }
 .games-heading h2 {
   color: #b59bdf;
@@ -33,11 +33,11 @@
   );
 }
 .info {
-  padding: 26px 28px;
-  gap: 9px;
+  padding: $space-6 $space-6;
+  gap: $space-2;
 }
 .info h3 {
-  font-size: clamp(26px, 2.8vw, 39px);
+  font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
   line-height: 1.12;
   letter-spacing: -0.045em;
   text-shadow: 0 2px 20px #0009;
@@ -49,13 +49,13 @@
   max-width: 340px;
 }
 .info .chip {
-  font-size: 8px;
-  padding: 5px 8px;
+  font-size: $fs-2xs;
+  padding: $space-1 $space-2;
   letter-spacing: 0.07em;
 }
 .info .btn {
-  font-size: 10px;
-  padding: 9px 13px;
+  font-size: $fs-2xs;
+  padding: $space-2 $space-3;
   min-height: 0;
   justify-self: start;
   margin-top: $space-1;
@@ -70,7 +70,7 @@
 }
 .game-dossier {
   min-height: 100%;
-  padding: 30px 29px 24px;
+  padding: $space-7 $space-7 $space-6;
   border: 1px solid #c5a4e632;
   border-radius: $radius-xl;
   background: linear-gradient(140deg, #c9a5f00f, #a580d006);
@@ -82,7 +82,7 @@
   line-height: 1.18;
   letter-spacing: -0.045em;
   color: #d2b5f2;
-  margin: 13px 0 13px;
+  margin: $space-3 0 $space-3;
 }
 .gd-lead {
   font-size: $fs-xs !important;
@@ -91,16 +91,16 @@
   max-width: 330px;
 }
 .game-dossier dl {
-  margin: 20px 0 19px;
+  margin: $space-5 0 $space-5;
   border-top: 1px solid #c4a4df21;
 }
 .game-dossier dl > div {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
-  padding: 11px 0;
+  gap: $space-4;
+  padding: $space-3 0;
   border-bottom: 1px solid #c4a4df16;
-  font-size: 10px;
+  font-size: $fs-2xs;
   line-height: 1.6;
 }
 .game-dossier dt {
@@ -114,7 +114,7 @@
 @include desktop-up {
   .gs {
     grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
-    gap: 25px;
+    gap: $space-6;
     align-items: start;
   }
   .gside {
@@ -129,33 +129,33 @@
     height: 100%;
   }
   .gthumbs {
-    gap: 10px;
+    gap: $space-2;
   }
   .gt {
     aspect-ratio: 1.7;
-    border-radius: 11px;
+    border-radius: $radius-md;
   }
 }
 @include below-desktop {
   .info {
-    padding: 23px;
-    gap: 9px;
+    padding: $space-6;
+    gap: $space-2;
   }
   .info h3 {
-    font-size: 30px;
+    font-size: $fs-2xl;
   }
   .info p {
     font-size: $fs-2xs;
     max-width: 270px;
   }
   .info .btn {
-    font-size: 10px;
+    font-size: $fs-2xs;
   }
   .games-heading {
-    margin-bottom: 29px;
+    margin-bottom: $space-7;
   }
   .games-heading h2 {
-    font-size: 39px;
+    font-size: $fs-3xl;
   }
   .games-heading p {
     font-size: $fs-sm;
@@ -168,7 +168,7 @@
 }
 @include below-tablet {
   .how-heading h2 {
-    padding-right: 74px;
+    padding-right: $space-10;
   }
   .how-heading .work-mini-mascot {
     width: 70px;
@@ -184,20 +184,20 @@
     max-width: 310px;
   }
   .games-heading h2 {
-    font-size: 39px;
+    font-size: $fs-3xl;
     max-width: 335px;
   }
   .games-heading {
-    margin-bottom: 29px;
+    margin-bottom: $space-7;
   }
   #games {
-    padding-top: 68px;
+    padding-top: $space-10;
   }
   .info .tag {
-    gap: 6px;
+    gap: $space-1;
   }
   .info .chip {
-    font-size: 7px;
+    font-size: $fs-2xs;
   }
   .slide:after {
     background: linear-gradient(
@@ -210,15 +210,15 @@
     );
   }
   .info {
-    padding: 22px;
+    padding: $space-5;
   }
   .info h3 {
-    font-size: 29px;
+    font-size: $fs-2xl;
   }
   .info p {
     max-width: 260px;
   }
   .gstage {
-    border-radius: 22px;
+    border-radius: $radius-xl;
   }
 }

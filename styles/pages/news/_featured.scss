@@ -2,12 +2,12 @@
 @use "../../base/tokens";
 /* ===== News page: featured slider additions (the rest is shared with the Games overview: .gm-hero, .gm-feat, .gm-slide) ===== */
 .nw-chips {
-  margin: 0 0 10px;
+  margin: 0 0 $space-2;
 }
 .nw-slide-text {
   margin: 0;
-  padding: 16px 18px 0;
-  font-size: 15px;
+  padding: $space-4 $space-4 0;
+  font-size: $fs-base;
   line-height: 1.55;
   color: color-mix(in srgb, var(--v5) 80%, transparent);
   display: -webkit-box;
@@ -16,11 +16,11 @@
   overflow: hidden;
 }
 .nw-slide-text + .gm-slide-stats {
-  padding-top: 14px;
+  padding-top: $space-3;
 }
 @include tokens.tablet-up {
   .nw-slide-text {
-    padding: 22px 28px 0;
+    padding: $space-5 $space-6 0;
     font-size: $fs-md;
   }
 }

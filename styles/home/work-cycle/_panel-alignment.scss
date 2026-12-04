@@ -29,8 +29,8 @@
 @include below-tablet {
   .jam-art {
     height: 130px;
-    gap: 26px;
-    margin-top: 25px;
+    gap: $space-6;
+    margin-top: $space-6;
   }
   .jam-art img {
     width: 115px;

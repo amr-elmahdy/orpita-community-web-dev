@@ -34,7 +34,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: $space-3;
   margin-top: $space-6;
   max-width: 980px;
 }
@@ -42,7 +42,7 @@
   margin: 0;
   color: var(--ink);
   opacity: 0.88;
-  font-size: 17px;
+  font-size: $fs-md;
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -57,7 +57,7 @@
   max-width: none;
   max-height: 88dvh;
   padding: 0;
-  border-radius: 24px 24px 0 0;
+  border-radius: $radius-xl $radius-xl 0 0;
   border: 1px solid #ffffff22;
   background: #0d0720;
   color: var(--ink);
@@ -80,7 +80,7 @@
   align-items: center;
   justify-content: space-between;
   gap: $space-3;
-  padding: 18px 20px 14px;
+  padding: $space-4 $space-5 $space-3;
   border-bottom: 1px solid var(--line);
 }
 .gp-dialog-head h2 {
@@ -111,20 +111,20 @@
 .gp-dialog-body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px 16px 28px;
+  padding: $space-4 $space-4 $space-6;
   display: flex;
   flex-direction: column;
   gap: $space-4;
 }
 .gp-dialog-body .cp-block {
-  padding: 18px;
+  padding: $space-4;
 }
 .gp-info {
   margin: 0;
   display: grid;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 20px;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-lg;
   border: 1px solid var(--line);
 }
 .gp-info dt {
@@ -132,7 +132,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
-  margin-bottom: 6px;
+  margin-bottom: $space-1;
 }
 .gp-info dd {
   margin: 0;
@@ -143,7 +143,7 @@
       margin: auto;
       width: min(720px, calc(100% - 48px));
       max-height: 84dvh;
-      border-radius: 28px;
+      border-radius: $radius-xl;
     }
   .gp-info {
       grid-template-columns: repeat(3, 1fr);
@@ -155,7 +155,7 @@
     }
 }
 .gp-dialog-body .cp-block:not(.glass) {
-  padding: 0 4px;
+  padding: 0 $space-1;
 }
 /* Popup: a real bottom sheet, plain formatted text */
 .gp-dialog {
@@ -171,17 +171,17 @@
 }
 .gp-dialog-body {
   gap: $space-5;
-  padding: 16px 20px 28px;
+  padding: $space-4 $space-5 $space-6;
 }
 .gp-dialog-body h3 {
-  margin: 0 0 8px;
+  margin: 0 0 $space-2;
   font: 500 11px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
 }
 .gp-dialog-body p {
-  margin: 0 0 10px;
+  margin: 0 0 $space-2;
   color: var(--ink);
   opacity: 0.9;
   line-height: 1.65;
@@ -191,7 +191,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: $space-2;
   color: var(--ink);
   opacity: 0.9;
   line-height: 1.6;
@@ -209,7 +209,7 @@
 }
 .gp-info th,
 .gp-info td {
-  padding: 11px 0;
+  padding: $space-3 0;
   border-top: 1px solid var(--line);
   text-align: start;
   font-weight: 400;

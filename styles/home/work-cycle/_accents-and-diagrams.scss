@@ -18,7 +18,7 @@
   color: #ad91ce;
 }
 .workflow {
-  margin-top: 55px;
+  margin-top: $space-9;
 }
 .season-cycle {
   padding-bottom: 45px;
@@ -54,7 +54,7 @@
 .phase-diagram {
   height: 137px;
   position: relative;
-  margin-top: 25px;
+  margin-top: $space-6;
   color: #b399d2;
   display: flex;
   align-items: center;
@@ -145,7 +145,7 @@
 .jam-diagram .jam-art {
   position: static !important;
   width: 56% !important;
-  gap: 15px;
+  gap: $space-4;
   height: 120px;
   margin: 0 !important;
 }
@@ -158,15 +158,15 @@
 }
 .join-roles {
   position: relative;
-  padding: 38px 0 60px;
+  padding: $space-8 0 $space-9;
 }
 .join-roles .roles-heading {
   text-align: center;
-  margin: 0 auto 33px;
+  margin: 0 auto $space-7;
   max-width: 500px;
 }
 .roles-heading h3 {
-  font-size: clamp(28px, 3vw, 39px);
+  font-size: clamp($fs-2xl, 3vw, $fs-3xl);
   line-height: 1.2;
   color: #c4abeb;
   letter-spacing: -0.04em;
@@ -176,12 +176,12 @@
   color: #a99bbd;
   line-height: 1.8;
   max-width: 380px;
-  margin: 13px auto 0;
+  margin: $space-3 auto 0;
 }
 .roles-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 17px;
+  gap: $space-4;
   max-width: 1160px;
   margin: auto;
 }
@@ -190,13 +190,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 13px;
+  gap: $space-3;
   min-width: 0;
 }
 .role-icon {
   width: 70px;
   height: 70px;
-  border-radius: 20px;
+  border-radius: $radius-lg;
   display: grid;
   place-items: center;
   border: 1px solid #c2a1e333;
@@ -238,7 +238,7 @@
   color: #b393d5;
   border: 1px solid #c29cdd36;
   background: #a276c912;
-  padding: 3px 6px;
+  padding: $space-1 $space-1;
   border-radius: $radius-xs;
   margin-top: -7px;
 }
@@ -268,7 +268,7 @@
 @media (max-width: 1099px) {
   .roles-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 26px 17px;
+    gap: $space-6 $space-4;
     max-width: 720px;
   }
   .role-icon {
@@ -278,7 +278,7 @@
 }
 @include below-tablet {
   .workflow {
-    margin-top: 28px;
+    margin-top: $space-6;
   }
   .work-mini-mascot {
     width: 76px;
@@ -297,13 +297,13 @@
     overflow: visible;
   }
   .work-tab {
-    border-radius: 15px;
+    border-radius: $radius-md;
   }
   .work-phase.is-active .work-tab {
-    border-radius: 15px 15px 0 0;
+    border-radius: $radius-md $radius-md 0 0;
   }
   .work-panel {
-    border-radius: 0 0 15px 15px;
+    border-radius: 0 0 $radius-md $radius-md;
   }
   .work-panel h3 {
     padding-right: 0;
@@ -335,7 +335,7 @@
   }
   .jam-diagram {
     height: 130px;
-    gap: 15px;
+    gap: $space-4;
   }
   .jam-diagram .phase-diagram {
     width: 37%;
@@ -353,21 +353,21 @@
     height: 85px;
   }
   .join-roles {
-    padding: 15px 0 42px;
+    padding: $space-4 0 $space-8;
   }
   .roles-heading h3 {
-    font-size: 29px;
+    font-size: $fs-2xl;
   }
   .roles-heading p {
     font-size: $fs-xs;
     max-width: 285px;
   }
   .join-roles .roles-heading {
-    margin-bottom: 28px;
+    margin-bottom: $space-6;
   }
   .roles-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px 13px;
+    gap: $space-6 $space-3;
   }
   .role-icon {
     width: 64px;
@@ -379,17 +379,17 @@
     height: 26px;
   }
   .role-label {
-    font-size: 10px;
+    font-size: $fs-2xs;
   }
   .role {
-    gap: 10px;
+    gap: $space-2;
   }
   .role-new {
-    font-size: 7px;
+    font-size: $fs-2xs;
     margin-top: -4px;
   }
   .season-cycle {
-    padding-bottom: 38px;
+    padding-bottom: $space-8;
   }
 }
 @include reduced-motion {

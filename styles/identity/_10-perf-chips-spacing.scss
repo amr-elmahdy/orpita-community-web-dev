@@ -23,12 +23,12 @@ html.orp-hero-off .hero9 *:after {
   display: grid;
   grid-template-columns: repeat(4, 40px);
   gap: $space-2;
-  margin-top: 18px;
+  margin-top: $space-4;
 }
 .orp-foot a.of-ic {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: $radius-md;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,7 +57,7 @@ html.orp-hero-off .hero9 *:after {
 @media (max-width: 900px) {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 28px 16px;
+    gap: $space-6 $space-4;
   }
   .orp-foot .of-brand {
     grid-column: 1/-1;
@@ -81,12 +81,12 @@ html.orp-hero-off .hero9 *:after {
 
 .orp-foot .of-col h4 {
   font-family: inherit !important;
-  font-size: 19px !important;
+  font-size: $fs-lg !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
   text-transform: none !important;
   color: #fff !important;
-  margin: 0 0 10px !important;
+  margin: 0 0 $space-2 !important;
   line-height: 1.25;
 }
 @media (max-width: 560px) {

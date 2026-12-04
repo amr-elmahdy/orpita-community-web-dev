@@ -2,7 +2,7 @@
 /* v37: consistent typography, one decorative silhouette, glass archive previews */
 h2.section-title {
   font-family: $font-display !important;
-  font-size: clamp(30px, 4.1vw, 52px) !important;
+  font-size: clamp($fs-2xl, 4.1vw, $fs-4xl) !important;
   line-height: 1.16 !important;
   letter-spacing: -0.055em !important;
   font-weight: 650 !important;
@@ -17,7 +17,7 @@ h2.section-title + p {
   font-size: $fs-base !important;
   line-height: 1.85 !important;
   color: #a99dbb !important;
-  margin: 19px 0 0 !important;
+  margin: $space-5 0 0 !important;
   max-width: 590px !important;
   text-align: left !important;
 }
@@ -71,7 +71,7 @@ h2.section-title + p {
   align-items: flex-start;
   justify-content: center;
   max-width: 65%;
-  gap: 9px;
+  gap: $space-2;
 }
 .archive-caption > span {
   font:
@@ -88,7 +88,7 @@ h2.section-title + p {
   color: #ddc9f5;
 }
 .archive-caption small {
-  font-size: 8px;
+  font-size: $fs-2xs;
   color: #a98cbd;
 }
 .journey-next {
@@ -118,12 +118,12 @@ h2.section-title + p {
 }
 @include below-tablet {
   h2.section-title {
-    font-size: 30px !important;
+    font-size: $fs-2xl !important;
     line-height: 1.2 !important;
   }
   h2.section-title + p {
     font-size: $fs-xs !important;
-    margin-top: 15px !important;
+    margin-top: $space-4 !important;
     line-height: 1.85 !important;
   }
   .journey-next {
@@ -141,11 +141,11 @@ h2.section-title + p {
     height: 128px;
   }
   .archive-caption strong {
-    font-size: 19px;
+    font-size: $fs-lg;
   }
 }
 .journey-news {
-  margin-top: 42px;
+  margin-top: $space-8;
 }
 .journey-news .news {
   margin-top: 0;
@@ -159,7 +159,7 @@ h2.section-title + p {
   #story .journey-news .news {
     display: flex !important;
     overflow-x: auto;
-    gap: 14px;
+    gap: $space-3;
     scroll-snap-type: x mandatory;
   }
   #story .journey-news .nc {
@@ -168,7 +168,7 @@ h2.section-title + p {
     scroll-snap-align: start;
   }
   #story .journey-news .nc-copy {
-    padding: 17px;
+    padding: $space-4;
   }
   #story .journey-news .nc-copy h3 {
     font-size: $fs-lg;
@@ -185,7 +185,7 @@ h2.section-title + p {
 }
 #who-can-join .roles-heading h3.section-title {
   text-align: center !important;
-  font-size: clamp(25px, 3vw, 36px) !important;
+  font-size: clamp($fs-xl, 3vw, $fs-3xl) !important;
 }
 #who-can-join .roles-heading h3.section-title + p {
   text-align: center !important;

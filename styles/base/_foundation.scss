@@ -250,7 +250,7 @@ nav img {
 }
 .nl {
   display: none;
-  gap: 28px;
+  gap: $space-6;
   font-size: $fs-base;
   font-weight: 500;
 }
@@ -272,11 +272,11 @@ nav img {
   font-size: $fs-xs;
   border: 1px solid var(--line);
   border-radius: $radius-pill;
-  padding: 2px;
+  padding: $space-1;
 }
 .lang span,
 .lang a {
-  padding: 5px 10px;
+  padding: $space-1 $space-2;
   border-radius: $radius-pill;
   color: var(--mute);
 }
@@ -362,7 +362,7 @@ nav img {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 1px;
+  padding: $space-1;
   background: conic-gradient(
     from var(--a),
     transparent 0 70%,
