@@ -89,7 +89,7 @@ html.gp-locked {
 }
 .gp-records-title {
   margin: 0 0 $space-3;
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -265,7 +265,7 @@ html.gp-locked {
 }
 .gp-records li {
   padding: $space-2 $space-1 $space-3;
-  border: 1px solid color-mix(in srgb, var(--v4) 20%, transparent);
+  border: 1px solid var(--line);
   border-radius: $radius-lg;
   background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
 }
@@ -280,7 +280,7 @@ html.gp-locked {
   justify-content: center;
 }
 .gp-wreath-inner small {
-  font: 500 clamp(8px, 2.4vw, 10px) / 1 "JetBrains Mono", monospace;
+  font: 500 clamp(8px, 2.4vw, 12px) / 1 "JetBrains Mono", monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--v4);
@@ -317,7 +317,7 @@ html.gp-locked {
   display: inline-grid;
   place-items: center;
   border-radius: $radius-sm;
-  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
+  border: 1px solid var(--line);
   border-bottom-width: 3px;
   background: color-mix(in srgb, var(--v4) 10%, transparent);
   font: 600 13px/1 "JetBrains Mono", monospace;
@@ -449,7 +449,7 @@ html.gp-locked {
   padding: $space-1;
   gap: $space-1;
   border-radius: $radius-pill;
-  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  border: 1px solid var(--line);
   background: #ffffff0a;
 }
 .gp-tabs button {
@@ -485,7 +485,7 @@ html.gp-locked {
   margin-top: $space-2;
   padding: $space-1 $space-3;
   border-radius: $radius-pill;
-  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
+  border: 1px solid var(--line);
   background: color-mix(in srgb, var(--v4) 12%, transparent);
   box-shadow: 0 0 18px -4px color-mix(in srgb, var(--v4) 53%, transparent);
   color: var(--ink);
@@ -508,7 +508,7 @@ html.gp-locked {
   overflow: hidden;
   isolation: isolate;
   padding: $space-3 $space-2 $space-4;
-  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  border: 1px solid var(--line);
   border-radius: $radius-xl;
   background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
   box-shadow: inset 0 1px #ffffff14;
@@ -718,7 +718,7 @@ html.gp-locked {
 .gp-rank {
   font-style: normal;
   padding: $space-1 $space-2;
-  border: 1px solid #b899d063;
+  border: 1px solid var(--line);
   border-radius: $radius-xs;
   background: #281846;
   color: #d9c2f3;
@@ -753,13 +753,13 @@ html.gp-locked {
   row-gap: $space-1;
   margin-top: $space-1;
   padding-top: $space-4;
-  border-top: 1px solid #ffffff1f;
+  border-top: 1px solid var(--line);
 }
 .gp-rankline b {
   grid-area: top;
   padding: $space-2 $space-3;
   border-radius: $radius-md;
-  border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
+  border: 1px solid var(--line);
   background: color-mix(in srgb, var(--v4) 12%, transparent);
   color: var(--ink);
   font-size: $fs-lg;
@@ -778,7 +778,7 @@ html.gp-locked {
   align-self: start;
   font-style: normal;
   color: var(--mute);
-  font: 500 11px/1.3 "JetBrains Mono", monospace;
+  font: 500 12px/1.3 "JetBrains Mono", monospace;
   letter-spacing: 0.04em;
 }
 
@@ -811,3 +811,4 @@ html.gp-locked {
   margin: 0;
   color: var(--ink);
 }
+

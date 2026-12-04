@@ -9,7 +9,7 @@
 }
 
 .sn-sec {
-  padding: $space-6 0 $space-2;
+  padding: 72px 0 0;
 }
 
 /* --- Selector: three big season cards. A snap-scroll row on a phone, a grid from tablet up. --- */
@@ -201,7 +201,9 @@
 
 .sn-chapter-head h2 {
   margin: $space-2 0 $space-2;
-  font-size: clamp($fs-xl, 5.6vw, $fs-2xl);
+  font-size: $fs-h2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
   line-height: 1.15;
   color: var(--v5);
 }
@@ -489,9 +491,7 @@
 }
 
 /* Closing: two ways on from here. */
-.sn-next {
-  padding: $space-6 0 $space-7;
-}
+
 
 .sn-next-grid {
   display: grid;
@@ -511,6 +511,7 @@
 .sn-next-card h2 {
   margin: 0;
   font-size: clamp($fs-lg, 4.6vw, $fs-xl);
+  letter-spacing: -0.02em;
   color: var(--v5);
 }
 
@@ -587,3 +588,4 @@
     transform: none;
   }
 }
+

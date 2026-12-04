@@ -39,7 +39,7 @@
   padding: $space-4;
   margin: 0 !important;
   background: #130d23f5;
-  border: 1px solid #b395ce55;
+  border: 1px solid var(--line);
   border-radius: $radius-lg;
   box-shadow: 0 22px 60px #0009;
   backdrop-filter: blur(20px);
@@ -78,11 +78,11 @@
   bottom: 7px;
   z-index: 2;
   background: #170d2b;
-  border: 1px solid #c7a5ef44;
+  border: 1px solid var(--line);
   border-radius: $radius-pill;
   color: #c5b1df;
   padding: $space-1 $space-3;
-  font: 500 10px Inter;
+  font: 500 12px Inter;
   cursor: pointer;
 }
 .ticker-paused .mqt,
@@ -101,3 +101,4 @@
 #who-can-join {
   scroll-margin-top: 100px;
 }
+

@@ -16,7 +16,7 @@ export default function WorkMascot() {
       .then(({ createWorkMascot }) => {
         if (!cancelled) dispose = createWorkMascot(host);
       })
-      .catch((error) => console.warn("Mascot unavailable", error));
+      .catch((error) => { if (process.env.NODE_ENV !== 'production') console.warn("Mascot unavailable", error); });
     return () => {
       cancelled = true;
       if (dispose) dispose();

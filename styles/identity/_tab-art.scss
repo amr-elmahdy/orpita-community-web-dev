@@ -97,10 +97,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:has(.hero9, nav) .work-panel > .phase-diagram {
+  body[data-ui="identity"] .work-panel > .phase-diagram {
     isolation: isolate;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram::before {
+  body[data-ui="identity"] .work-panel > .phase-diagram::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -110,7 +110,7 @@
       0 0/100% 100% no-repeat;
     animation: orpDraw 1s cubic-bezier(0.645, 0.045, 0.355, 1) 0.35s both;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram::after {
+  body[data-ui="identity"] .work-panel > .phase-diagram::after {
     content: "";
     position: absolute;
     left: 0;
@@ -127,26 +127,26 @@
     animation: orpTravel 8s ease-in-out 1.5s infinite;
     pointer-events: none;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node {
+  body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node {
     animation: orpLit 8s ease-in-out infinite;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n1 {
+  body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node.n1 {
     animation-delay: 0.8s;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n2 {
+  body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node.n2 {
     animation-delay: 2.4s;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n3 {
+  body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node.n3 {
     animation-delay: 4s;
   }
-  body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node.n4 {
+  body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node.n4 {
     animation-delay: 5.6s;
   }
   /* jams: ring that fills with an orbiting marker */
-  body:has(.hero9, nav) .jam-diagram .phase-diagram {
+  body[data-ui="identity"] .jam-diagram .phase-diagram {
     isolation: isolate;
   }
-  body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
+  body[data-ui="identity"] .jam-diagram .phase-diagram::before {
     content: "";
     position: absolute;
     left: 50%;
@@ -179,7 +179,7 @@
     );
     animation: orpSweep 10s linear infinite;
   }
-  body:has(.hero9, nav) .jam-diagram .phase-diagram::after {
+  body[data-ui="identity"] .jam-diagram .phase-diagram::after {
     content: "";
     position: absolute;
     left: 50%;
@@ -197,12 +197,12 @@
     animation: orpSweep 10s linear infinite;
   }
   /* games: three pixel pieces assemble, hold, drift apart */
-  body:has(.hero9, nav) .work-panel.upcoming {
+  body[data-ui="identity"] .work-panel.upcoming {
     isolation: isolate;
   }
-  body:has(.hero9, nav) .work-panel.upcoming::before,
-  body:has(.hero9, nav) .work-panel.upcoming::after,
-  body:has(.hero9, nav) .work-panel.upcoming .phase-label::after {
+  body[data-ui="identity"] .work-panel.upcoming::before,
+  body[data-ui="identity"] .work-panel.upcoming::after,
+  body[data-ui="identity"] .work-panel.upcoming .phase-label::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -213,18 +213,18 @@
     opacity: 0;
     z-index: $z-raised;
   }
-  body:has(.hero9, nav) .work-panel.upcoming::before {
+  body[data-ui="identity"] .work-panel.upcoming::before {
     left: 50%;
     bottom: 92px;
     background: #8e6be0;
     animation: orpPiece1 14s ease-in-out infinite;
   }
-  body:has(.hero9, nav) .work-panel.upcoming::after {
+  body[data-ui="identity"] .work-panel.upcoming::after {
     left: 50%;
     bottom: 92px;
     animation: orpPiece2 14s ease-in-out infinite;
   }
-  body:has(.hero9, nav) .work-panel.upcoming .phase-label::after {
+  body[data-ui="identity"] .work-panel.upcoming .phase-label::after {
     right: 26%;
     bottom: -1px;
     position: fixed;
@@ -232,7 +232,7 @@
   }
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .work-panel > .phase-diagram::after {
+  body[data-ui="identity"] .work-panel > .phase-diagram::after {
     display: none;
   }
 }
@@ -244,23 +244,23 @@ html.orp-wf-off .work-panel *::after {
   animation-play-state: paused !important;
 }
 /* v21 ticker glued to the hero, original thickness; token gap only after it */
-body:has(.hero9, nav) main > :is(.mq, #zz) {
+body[data-ui="identity"] main > :is(.mq, #zz) {
   margin-top: 0 !important;
   padding-top: $space-5 !important;
   padding-bottom: $space-5 !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) main > :is(.mq, #zz) {
+  body[data-ui="identity"] main > :is(.mq, #zz) {
     padding-top: $space-4 !important;
     padding-bottom: $space-4 !important;
   }
 }
-body:has(.hero9, nav) main > :is(.hero9, #zz) + :is(.mq, #zy) {
+body[data-ui="identity"] main > :is(.hero9, #zz) + :is(.mq, #zy) {
   margin-top: 0 !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .work-panel.upcoming::before,
-  body:has(.hero9, nav) .work-panel.upcoming::after {
+  body[data-ui="identity"] .work-panel.upcoming::before,
+  body[data-ui="identity"] .work-panel.upcoming::after {
     bottom: 46px;
   }
 }

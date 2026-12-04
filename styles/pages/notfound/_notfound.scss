@@ -6,10 +6,10 @@
   --pink: #ff5cc8;
   --cyan: #62d6ff;
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh - 220px);
   display: grid;
   place-items: center;
-  padding: 90px 20px 48px;
+  padding: 72px 20px 48px;
   overflow: clip;
   text-align: center;
 }
@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp($space-1, 1.5vw, $space-3);
-  font: 800 clamp(120px, 38vw, 230px) / 0.9 Sora, system-ui, sans-serif;
+  font: 650 clamp(120px, 20vw, 180px) / 0.9 Sora, system-ui, sans-serif;
   letter-spacing: -0.06em;
   color: #fff;
   text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
@@ -139,7 +139,7 @@
   min-height: 48px;
   padding: $space-3 $space-6;
   border-radius: $radius-pill;
-  border: 1px solid #ffffff2e;
+  border: 1px solid var(--line);
   background: #ffffff0f;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -273,3 +273,4 @@
     display: none;
   }
 }
+

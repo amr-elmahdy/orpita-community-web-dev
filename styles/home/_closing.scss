@@ -10,7 +10,7 @@
   margin: 105px auto 65px;
   padding: 48px;
   border-radius: $radius-xl;
-  border: 1px solid #c7a5ec30;
+  border: 1px solid var(--line);
   background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
   box-shadow:
     inset 0 1px #ead5ff12,
@@ -59,7 +59,7 @@
   padding: $space-7;
   border-radius: $radius-lg;
   background: linear-gradient(135deg, #9976b90c, #100b201c);
-  border: 1px solid #c8a8e51f;
+  border: 1px solid var(--line);
   box-shadow: inset 0 1px #dec7f508;
 }
 #join .closing-path > .mono {
@@ -142,3 +142,4 @@
     transition: none;
   }
 }
+

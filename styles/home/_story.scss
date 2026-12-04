@@ -52,7 +52,7 @@
   top: 25px;
   width: 13px;
   height: 13px;
-  border: 1px solid #b294d6;
+  border: 1px solid var(--line);
   background: #130d24;
   border-radius: 50%;
   box-shadow: 0 0 0 6px #0c071a;
@@ -77,7 +77,7 @@
   align-items: center;
   padding: $space-5;
   margin: $space-2 0 $space-5 $space-4;
-  border: 1px solid #c3a0df27;
+  border: 1px solid var(--line);
   border-radius: $radius-lg;
   background: linear-gradient(140deg, #a482c71a, #8964b105);
 }
@@ -107,7 +107,7 @@
   left: -31px;
   top: 0;
   height: 79px;
-  border-left: 1px dashed #a286c276;
+  border-left: 1px dashed var(--line);
 }
 .journey-next .journey-dot {
   top: 79px;
@@ -130,7 +130,7 @@
   font-size: $fs-2xs;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px dashed #ab8bc04d;
+  border: 1px dashed var(--line);
   border-radius: $radius-lg;
   padding: $space-2 $space-3;
   margin-top: $space-3;
@@ -232,8 +232,8 @@
     gap: $space-1;
   }
   .chapter-card .link-arrow {
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
   }
   .journey-next {
     padding: $space-9 $space-2 $space-4;
@@ -422,7 +422,7 @@
   content: "";
   width: 11px;
   height: 11px;
-  border: 1px solid #b294d6;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: #160e27;
   transition:
@@ -467,7 +467,7 @@
   top: 13px;
   height: 0;
   border: 0;
-  border-top: 1px dashed #b89ac56b;
+  border-top: 1px dashed var(--line);
   width: 190px;
 }
 .journey-next .journey-dot {
@@ -583,8 +583,8 @@
 }
 
 .timeline-scroll {
-  border-top: 1px solid #ae8ccf12;
-  border-bottom: 1px solid #ae8ccf12;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding-top: $space-7;
   background: linear-gradient(180deg, #bba0dc04, transparent 85%);
   border-radius: $radius-lg;
@@ -609,7 +609,7 @@
   left: -2px;
   width: 17px;
   height: 17px;
-  border: 1px solid #c0a2e11c;
+  border: 1px solid var(--line);
   border-radius: 50%;
 }
 .journey-step:nth-last-child(2) .timeline-node .journey-title {
@@ -823,7 +823,7 @@ h2.section-title + p {
   flex-direction: column;
   gap: 0;
   padding: 0;
-  border: 1px solid #c9a7eb24;
+  border: 1px solid var(--line);
   border-radius: $radius-lg;
   background: linear-gradient(145deg, #25173977, #100c2177);
   overflow: hidden;
@@ -927,8 +927,8 @@ h2.section-title + p {
   text-decoration: none;
 }
 #story .journey-news .news-primary svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 .roles-grid .role-icon {
   position: relative;
@@ -940,7 +940,7 @@ h2.section-title + p {
   bottom: -5px;
   margin: 0;
   padding: $space-1 $space-1;
-  border: 1px solid #b899d063;
+  border: 1px solid var(--line);
   border-radius: $radius-xs;
   background: #281846;
   color: #d9c2f3;
@@ -949,3 +949,4 @@ h2.section-title + p {
   letter-spacing: 0.07em;
   box-shadow: 0 3px 10px #0005;
 }
+

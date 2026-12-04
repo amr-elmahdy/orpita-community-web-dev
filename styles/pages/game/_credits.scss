@@ -4,8 +4,8 @@
 .gp-credits {
   margin-top: 48px;
   padding: $space-7 0;
-  border-top: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .gp-credits h2 {
   margin: 0 0 $space-5;
@@ -64,7 +64,7 @@
 .gp-credits-cols h3 {
   margin: 0 0 $space-3;
   padding-bottom: $space-2;
-  border-bottom: 1px solid #ffffff1f;
+  border-bottom: 1px solid var(--line);
   font-size: $fs-sm;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -88,3 +88,4 @@
 .gp-credit span {
   color: var(--v5);
 }
+
