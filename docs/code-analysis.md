@@ -61,8 +61,8 @@ The identity layer is 20% of the CSS and 72% of the `!important`.
 
 657 uses across 31 files. The identity layer holds most of them:
 
-`_02-glass-tabs` 128, `_01-base-identity` 109, `_03-closing-cta` 58, `_06-cta-and-join-card` 40,
-`_07-footer-and-navbar-v14` 27, `_05-hero` 21, `_10-perf-chips-spacing` 21, `_14-static-art-fallback` 18.
+`_glass-tabs` 128, `_page-theme` 109, `_closing-cta` 58, `_join-card` 40,
+`_footer-and-navbar` 27, `_hero-overrides` 21, `_chips-spacing` 21, `_static-art` 18.
 
 `!important` is doing two different jobs there: overriding the React layer (fixable by scoping) and
 overriding the identity layer itself (a sign that file order, not intent, decides the winner).
@@ -79,7 +79,7 @@ attribute on `<body>`, every rule is written as a descendant of a `:has()` test 
 body. It costs selector matching on every style recalculation, it makes specificity unpredictable,
 and it means a rule cannot be read without knowing what the page markup contains.
 
-`_01-base-identity` alone has 129 of them, `_02-glass-tabs` 97, `_03-closing-cta` 52,
+`_page-theme` alone has 129 of them, `_glass-tabs` 97, `_closing-cta` 52,
 `_06-cta-and-join-card` 35, `_08-hover-and-cards` 27.
 
 ### Specificity hacks
@@ -148,9 +148,13 @@ The home components do not. Their classes are two or three letters: `.gt`, `.gs`
 cross-file collisions come from, and three of them (`.fl`, `.ti`, `.tl`) do not appear in any TSX
 file at all.
 
-16 identity style files carry a sequence number (`_01-base-identity` to `_16-phone-fixes`) and two
-carry a version suffix (`_07-footer-and-navbar-v14`, `_11-tab-art-css-v21`). The number says when
-the file was added, not what it does.
+16 identity style files used to carry a sequence number (`_01-base-identity` to `_16-phone-fixes`)
+and two carried a version suffix (`_07-footer-and-navbar-v14`, `_11-tab-art-css-v21`). The number said when
+a file arrived, not what it does. Phase 11 of `docs/refactor-plan.md` renamed all sixteen to their purpose
+(`_page-theme`, `_glass-tabs`, `_closing-cta`, `_buttons`, `_hero-overrides`, `_join-card`, `_footer-and-navbar`,
+`_hover-and-cards`, `_footer-flush`, `_chips-spacing`, `_tab-art`, `_webgl-canvas`, `_nav-groups`, `_static-art`,
+`_nav-direct-links`, `_phone-fixes`), and `styles/globals.scss` imports them in the same order as before, so the
+cascade is unchanged.
 
 ## Route layer
 

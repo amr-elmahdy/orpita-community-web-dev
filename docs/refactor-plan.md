@@ -139,6 +139,9 @@ was supposed to win is mis-scoped: fix the scope, do not put the `!important` ba
 
 ## Phase 11. Functional file names
 
+**Status: done.** All sixteen files renamed as below and `styles/globals.scss` updated in the same commit;
+the built stylesheet is byte-identical to the build before the rename.
+
 **Why.** `_07-footer-and-navbar-v14.scss` and `_11-tab-art-css-v21.scss` name a version, not a
 purpose. `_01` to `_16` name an order of arrival.
 
