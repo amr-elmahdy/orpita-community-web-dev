@@ -10,10 +10,10 @@ body:has(.hero9, nav) .hero9 .h21-stats {
 body:has(.hero9, nav) .hero9 .h9-foot {
   display: block !important;
   position: absolute !important;
-  left: 0;
+  
   right: 0;
   bottom: 0;
-  height: 64px;
+  
   pointer-events: none;
   font-size: 0;
   line-height: 0;

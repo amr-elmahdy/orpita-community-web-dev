@@ -22,13 +22,13 @@ html.orp-hero-off .hero9 *:after {
 .orp-foot .of-icons {
   display: grid;
   grid-template-columns: repeat(4, 40px);
-  gap: $space-2;
+  
   margin-top: $space-4;
 }
 .orp-foot a.of-ic {
-  width: 44px;
-  height: 44px;
-  border-radius: $radius-md;
+  
+  
+  
   display: flex;
   align-items: center;
   justify-content: center;

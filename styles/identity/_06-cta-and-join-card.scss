@@ -104,7 +104,7 @@ body:has(.hero9, nav) #join .closing-path:first-child > * {
   position: relative;
 }
 body:has(.hero9, nav) #join .orp-roles {
-  display: flex;
+  
   flex-wrap: wrap;
   gap: $space-2;
   margin: 0 0 $space-6;
@@ -148,9 +148,6 @@ body:has(.hero9, nav) #join .orp-role b {
     align-self: flex-start;
     padding: $space-3 $space-5 !important;
     font-size: $fs-sm !important;
-  }
-  body:has(.hero9, nav) #join .closing-path:first-child > .mono {
-    margin: 0 0 $space-9;
   }
 }
 @media (max-width: 899px) {

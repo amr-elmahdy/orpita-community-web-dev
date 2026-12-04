@@ -213,7 +213,7 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
   body:has(.hero9, nav) #join .closing-path:last-child {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
+    
   }
   body:has(.hero9, nav) #join .closing-path:first-child {
     grid-column: 2;
@@ -236,7 +236,7 @@ body:has(.hero9, nav) .hero9 {
 }
 body:has(.hero9, nav) .hero9 .h21-stats {
   position: relative;
-  margin-bottom: $space-6;
+  
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) .hero9 {

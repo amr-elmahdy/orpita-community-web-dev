@@ -126,7 +126,7 @@ body:has(.hero9, nav) .mq {
     rgba(106, 70, 184, 0.1) 50%,
     var(--bg)
   ) !important;
-  border-block: 1px solid rgba(201, 184, 255, 0.22) !important;
+  
 }
 body:has(.hero9, nav) .mq .mqt span,
 body:has(.hero9, nav) .mq .mqt span:nth-child(n + 6) {
@@ -141,7 +141,7 @@ body:has(.hero9, nav) .work-tab {
 }
 body:has(.hero9, nav) .work-tab .num {
   color: #fff !important;
-  border: 1px solid rgba(201, 184, 255, 0.4) !important;
+  
   background: var(--v1) !important;
 }
 body:has(.hero9, nav) .work-tab .tab-note {
@@ -157,7 +157,7 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   background: var(--v3) !important;
-  color: #fff !important;
+  
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] .num {
   background: #fff !important;
@@ -215,7 +215,7 @@ body:has(.hero9, nav) .roles-grid .role-icon .role-new {
 body:has(.hero9, nav) .gstage {
   background: var(--bg) !important;
   border-color: rgba(201, 184, 255, 0.22) !important;
-  box-shadow: 0 50px 100px -40px rgba(106, 70, 184, 0.6) !important;
+  
 }
 body:has(.hero9, nav) .game-dossier {
   border: 1px solid rgba(201, 184, 255, 0.25) !important;
@@ -302,7 +302,7 @@ body:has(.hero9, nav) #join.closing-connect {
   border-color: rgba(201, 184, 255, 0.3) !important;
 }
 body:has(.hero9, nav) #join .closing-path {
-  background: rgba(4, 3, 22, 0.5) !important;
+  
   border-color: rgba(201, 184, 255, 0.3) !important;
 }
 body:has(.hero9, nav) .prog {
@@ -333,9 +333,6 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   ) !important;
   border-radius: $radius-xl 0 0 $radius-xl !important;
   color: #fff !important;
-}
-body:has(.hero9, nav) .work-tab[aria-expanded="true"]:after {
-  display: none !important;
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) .work-phase {
