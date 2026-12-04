@@ -1,10 +1,10 @@
 /* v4: one-shape tabs, no outlines, deeper glass */
 @use "../base/tokens" as *;
-body:has(.hero9, nav) .game-dossier,
-body:has(.hero9, nav) .chapter-card,
-body:has(.hero9, nav) #story .journey-news .nc,
-body:has(.hero9, nav) .role-icon,
-body:has(.hero9, nav) #join .closing-path {
+body[data-ui="identity"] .game-dossier,
+body[data-ui="identity"] .chapter-card,
+body[data-ui="identity"] #story .journey-news .nc,
+body[data-ui="identity"] .role-icon,
+body[data-ui="identity"] #join .closing-path {
   background: linear-gradient(
     145deg,
     rgba(104, 84, 200, 0.26),
@@ -15,8 +15,8 @@ body:has(.hero9, nav) #join .closing-path {
   border: 0 !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .cta,
-body:has(.hero9, nav) #join.closing-connect {
+body[data-ui="identity"] .cta,
+body[data-ui="identity"] #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
     rgba(84, 66, 172, 0.38),
@@ -28,51 +28,51 @@ body:has(.hero9, nav) #join.closing-connect {
   border: 0 !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .gstage,
-body:has(.hero9, nav) .btn.s,
-body:has(.hero9, nav) .section-action .btn,
-body:has(.hero9, nav) .journey-next .btn,
-body:has(.hero9, nav) .info .btn,
-body:has(.hero9, nav) .work-tab .num,
-body:has(.hero9, nav) .role-icon .role-new,
-body:has(.hero9, nav) .upcoming-tag,
-body:has(.hero9, nav) .work-panel.upcoming .phase-label {
+body[data-ui="identity"] .gstage,
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] .journey-next .btn,
+body[data-ui="identity"] .info .btn,
+body[data-ui="identity"] .work-tab .num,
+body[data-ui="identity"] .role-icon .role-new,
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
   border: 0 !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .btn.s,
-body:has(.hero9, nav) .section-action .btn,
-body:has(.hero9, nav) #story .btn:not(.s),
-body:has(.hero9, nav) .info .btn:not(:first-child) {
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] #story .btn:not(.s),
+body[data-ui="identity"] .info .btn:not(:first-child) {
   background: rgba(106, 70, 184, 0.26) !important;
 }
-body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
+body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   background: var(--v3) !important;
 }
-body:has(.hero9, nav) .work-tab .num {
+body[data-ui="identity"] .work-tab .num {
   background: rgba(255, 255, 255, 0.08) !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"] .num {
+body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
   background: #fff !important;
 }
-body:has(.hero9, nav) .upcoming-tag,
-body:has(.hero9, nav) .work-panel.upcoming .phase-label {
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
   background: rgba(255, 255, 255, 0.08) !important;
 }
-body:has(.hero9, nav) .mq {
+body[data-ui="identity"] .mq {
   border-block: 0 !important;
 }
-body:has(.hero9, nav) a:focus-visible,
-body:has(.hero9, nav) button:focus-visible {
+body[data-ui="identity"] a:focus-visible,
+body[data-ui="identity"] button:focus-visible {
   outline: 2px solid #c9b8ff !important;
   outline-offset: 3px !important;
 }
 
-body:has(.hero9, nav) .workflow {
+body[data-ui="identity"] .workflow {
   position: relative;
   isolation: isolate;
 }
-body:has(.hero9, nav) .workflow::after {
+body[data-ui="identity"] .workflow::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -84,9 +84,9 @@ body:has(.hero9, nav) .workflow::after {
     rgba(30, 23, 72, 0.42)
   );
 }
-body:has(.hero9, nav) .work-panel,
-body:has(.hero9, nav) .work-panel.upcoming,
-body:has(.hero9, nav) .work-phase:nth-last-child(n) .work-panel {
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-panel.upcoming,
+body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
   background: none !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -94,8 +94,8 @@ body:has(.hero9, nav) .work-phase:nth-last-child(n) .work-panel {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"],
-body:has(.hero9, nav)
+body[data-ui="identity"] .work-tab[aria-expanded="true"],
+body[data-ui="identity"]
   .work-phase:nth-last-child(n)
   .work-tab[aria-expanded="true"] {
   background: none !important;
@@ -105,11 +105,11 @@ body:has(.hero9, nav)
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-body:has(.hero9, nav) .work-tab[aria-expanded="true"]:before,
-body:has(.hero9, nav) .work-tab[aria-expanded="true"]:after {
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:before,
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:after {
   display: none !important;
 }
-body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   border: 0 !important;
   box-shadow: none !important;
   background: linear-gradient(
@@ -121,17 +121,17 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
   
 }
 @media (min-width: 760px) {
-  body:has(.hero9, nav) .workflow::after {
+  body[data-ui="identity"] .workflow::after {
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
     backdrop-filter: blur(22px) saturate(1.15);
     clip-path: var(--shape, inset(0 0 0 309px round 23px));
   }
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .workflow::after {
+  body[data-ui="identity"] .workflow::after {
     display: none;
   }
-  body:has(.hero9, nav) .work-phase.is-active {
+  body[data-ui="identity"] .work-phase.is-active {
     background: linear-gradient(
       145deg,
       rgba(104, 84, 200, 0.3),
@@ -144,72 +144,72 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     border: 0 !important;
     box-shadow: none !important;
   }
-  body:has(.hero9, nav) .work-phase:nth-last-child(n) .work-panel {
+  body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
     border-radius: 0 !important;
   }
-  body:has(.hero9, nav)
+  body[data-ui="identity"]
     .work-phase:nth-last-child(n)
     .work-tab[aria-expanded="true"] {
     border-radius: 0 !important;
   }
-  body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]) {
+  body[data-ui="identity"] .work-tab:not([aria-expanded="true"]) {
     border-radius: $radius-xl !important;
   }
 }
-body:has(.hero9, nav) .timeline-scroll {
+body[data-ui="identity"] .timeline-scroll {
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     145deg,
     rgba(120, 100, 215, 0.26),
     rgba(40, 31, 92, 0.36)
   ) !important;
 }
-body:has(.hero9, nav) .ticker-toggle {
+body[data-ui="identity"] .ticker-toggle {
   display: none !important;
 }
-body:has(.hero9, nav) .join-roles .section-action {
+body[data-ui="identity"] .join-roles .section-action {
   margin-top: $space-7;
 }
-body:has(.hero9, nav) .join-roles .section-action .btn {
+body[data-ui="identity"] .join-roles .section-action .btn {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
 }
-body:has(.hero9, nav) .archive-art {
+body[data-ui="identity"] .archive-art {
   background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat !important;
 }
-body:has(.hero9, nav) .archive-art > * {
+body[data-ui="identity"] .archive-art > * {
   display: none !important;
 }
-body:has(.hero9, nav) .workflow:before {
+body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
     rgba(168, 155, 200, 0.04),
     transparent 68%
   ) !important;
 }
-body:has(.hero9, nav) .timeline-scroll {
+body[data-ui="identity"] .timeline-scroll {
   scroll-snap-type: x proximity;
   scroll-padding-left: 6px;
 }
-body:has(.hero9, nav) .timeline-scroll .journey-step {
+body[data-ui="identity"] .timeline-scroll .journey-step {
   scroll-snap-align: start;
 }
-body:has(.hero9, nav) .mq {
+body[data-ui="identity"] .mq {
   padding-bottom: $space-5 !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .mq {
+  body[data-ui="identity"] .mq {
     padding-bottom: $space-4 !important;
   }
 }
-body:has(.hero9, nav) #join.closing-connect {
+body[data-ui="identity"] #join.closing-connect {
   background: linear-gradient(
     180deg,
     rgba(96, 70, 176, 0.16),
@@ -220,10 +220,10 @@ body:has(.hero9, nav) #join.closing-connect {
   
   
 }
-body:has(.hero9, nav) #join .closing-paths {
+body[data-ui="identity"] #join .closing-paths {
   gap: $space-6;
 }
-body:has(.hero9, nav) #join .closing-path {
+body[data-ui="identity"] #join .closing-path {
   background: rgba(255, 255, 255, 0.045) !important;
   background-image: none !important;
   -webkit-backdrop-filter: none !important;
@@ -231,25 +231,25 @@ body:has(.hero9, nav) #join .closing-path {
   border: 0 !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) #join .closing-path:first-child {
+body[data-ui="identity"] #join .closing-path:first-child {
   background: rgba(185, 164, 255, 0.09) !important;
 }
-body:has(.hero9, nav) #join .closing-path .closing-business,
-body:has(.hero9, nav) #join .closing-path:last-child .btn {
+body[data-ui="identity"] #join .closing-path .closing-business,
+body[data-ui="identity"] #join .closing-path:last-child .btn {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 0 !important;
 }
 @media (min-width: 760px) {
-  body:has(.hero9, nav) #join .closing-path {
+  body[data-ui="identity"] #join .closing-path {
     padding: $space-7;
   }
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) #join .closing-paths {
+  body[data-ui="identity"] #join .closing-paths {
     gap: $space-3;
   }
 }
-body:has(.hero9, nav) #who-can-join .roles-grid {
+body[data-ui="identity"] #who-can-join .roles-grid {
   display: flex !important;
   flex-wrap: wrap;
   justify-content: center;
@@ -257,7 +257,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid {
   max-width: 940px !important;
   margin: 0 auto;
 }
-body:has(.hero9, nav) #who-can-join .role {
+body[data-ui="identity"] #who-can-join .role {
   position: relative;
   flex-direction: row !important;
   align-items: center;
@@ -269,10 +269,10 @@ body:has(.hero9, nav) #who-can-join .role {
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
-body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
+body[data-ui="identity"] #who-can-join .role[data-new="true"] {
   padding-right: $space-9;
 }
-body:has(.hero9, nav) #who-can-join .role .role-icon {
+body[data-ui="identity"] #who-can-join .role .role-icon {
   
   width: 38px !important;
   height: 38px !important;
@@ -284,17 +284,17 @@ body:has(.hero9, nav) #who-can-join .role .role-icon {
   transform: none !important;
   flex: none;
 }
-body:has(.hero9, nav) #who-can-join .role .role-icon svg {
+body[data-ui="identity"] #who-can-join .role .role-icon svg {
   width: 20px !important;
   height: 20px !important;
 }
-body:has(.hero9, nav) #who-can-join .role-label {
+body[data-ui="identity"] #who-can-join .role-label {
   font-size: $fs-xs !important;
   max-width: none !important;
   line-height: 1.35;
   color: var(--ink) !important;
 }
-body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
+body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   right: 10px !important;
   
   bottom: auto !important;
@@ -305,44 +305,44 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) #who-can-join .roles-grid {
+  body[data-ui="identity"] #who-can-join .roles-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
     gap: $space-2 !important;
     max-width: none !important;
   }
-  body:has(.hero9, nav) #who-can-join .role {
+  body[data-ui="identity"] #who-can-join .role {
     padding: $space-2 $space-2 $space-2 $space-2;
     gap: $space-2 !important;
     border-radius: $radius-lg;
   }
-  body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
+  body[data-ui="identity"] #who-can-join .role[data-new="true"] {
     padding-right: $space-8;
   }
-  body:has(.hero9, nav) #who-can-join .role-label {
+  body[data-ui="identity"] #who-can-join .role-label {
     font-size: $fs-2xs !important;
   }
-  body:has(.hero9, nav) #who-can-join .role .role-icon {
+  body[data-ui="identity"] #who-can-join .role .role-icon {
     width: 34px !important;
     height: 34px !important;
   }
-  body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
+  body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
     right: 6px !important;
   }
 }
-body:has(.hero9, nav) #who-can-join .roles-heading {
+body[data-ui="identity"] #who-can-join .roles-heading {
   margin-bottom: $space-5 !important;
 }
-body:has(.hero9, nav) #who-can-join .section-action {
+body[data-ui="identity"] #who-can-join .section-action {
   margin-top: $space-6 !important;
 }
-body:has(.hero9, nav) .work-glass,
-body:has(.hero9, nav) .work-glass-backdrop {
+body[data-ui="identity"] .work-glass,
+body[data-ui="identity"] .work-glass-backdrop {
   display: none !important;
 }
-body:has(.hero9, nav) .work-tab,
-body:has(.hero9, nav) .work-tab:before,
-body:has(.hero9, nav) .work-tab:after {
+body[data-ui="identity"] .work-tab,
+body[data-ui="identity"] .work-tab:before,
+body[data-ui="identity"] .work-tab:after {
   box-shadow: none !important;
 }
 @keyframes orpPanelIn {
@@ -356,22 +356,22 @@ body:has(.hero9, nav) .work-tab:after {
   }
 }
 @media (min-width: 760px) {
-  body:has(.hero9, nav) .work-panel:not([hidden]) {
+  body[data-ui="identity"] .work-panel:not([hidden]) {
     animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both !important;
   }
-  body:has(.hero9, nav) .work-tab {
+  body[data-ui="identity"] .work-tab {
     transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body:has(.hero9, nav) .work-panel {
+  body[data-ui="identity"] .work-panel {
     animation: none !important;
     transition: none !important;
   }
 }
-body:has(.hero9, nav) .games-all .btn,
-body:has(.hero9, nav) .journey-all .btn,
-body:has(.hero9, nav) #who-can-join .section-action .btn {
+body[data-ui="identity"] .games-all .btn,
+body[data-ui="identity"] .journey-all .btn,
+body[data-ui="identity"] #who-can-join .section-action .btn {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
@@ -382,18 +382,18 @@ body:has(.hero9, nav) #who-can-join .section-action .btn {
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
-body:has(.hero9, nav) .journey-news .nc .btn,
-body:has(.hero9, nav) .news-primary {
+body[data-ui="identity"] .journey-news .nc .btn,
+body[data-ui="identity"] .news-primary {
   border: 0 !important;
 }
 /* NEW badge on icon corner */
-body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
+body[data-ui="identity"] #who-can-join .role[data-new="true"] {
   padding-right: $space-4 !important;
 }
-body:has(.hero9, nav) #who-can-join .role .role-icon {
+body[data-ui="identity"] #who-can-join .role .role-icon {
   position: relative !important;
 }
-body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
+body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   right: -7px !important;
   bottom: -6px !important;
   top: auto !important;
@@ -406,10 +406,10 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   letter-spacing: 0.06em;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
+  body[data-ui="identity"] #who-can-join .role[data-new="true"] {
     padding-right: $space-2 !important;
   }
-  body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
+  body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
     right: -6px !important;
     bottom: -5px !important;
   }

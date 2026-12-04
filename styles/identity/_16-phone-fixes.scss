@@ -1,12 +1,12 @@
 /* v29 home fixes (phone) */
 @use "../base/tokens" as *;
 @media (max-width: 759px) {
-  body:has(.hero9, nav)
+  body[data-ui="identity"]
     :is(#zz, main)
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
     font-size: $fs-2xs !important;
   }
-  body:has(.hero9, nav)
+  body[data-ui="identity"]
     :is(#zz, main)
     :is(
       .tab-note,
@@ -17,23 +17,23 @@
     ) {
     font-size: $fs-2xs !important;
   }
-  body:has(.hero9, nav) :is(#zz, main) .role-new {
+  body[data-ui="identity"] :is(#zz, main) .role-new {
     font-size: $fs-2xs !important;
   }
-  body:has(.hero9, nav) :is(#zz, main) .btn.sm {
+  body[data-ui="identity"] :is(#zz, main) .btn.sm {
     min-height: 44px !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  body:has(.hero9, nav) :is(#zz, main) .slide .btn.sm {
+  body[data-ui="identity"] :is(#zz, main) .slide .btn.sm {
     font-size: $fs-xs !important;
     padding: $space-2 $space-4;
   }
-  body:has(.hero9, nav) nav .btn.sm {
+  body[data-ui="identity"] nav .btn.sm {
     min-height: 44px !important;
   }
-  body:has(.hero9, nav) nav .lang a {
+  body[data-ui="identity"] nav .lang a {
     min-width: 44px;
     min-height: 44px;
     display: inline-flex;
@@ -46,24 +46,24 @@
     display: grid;
     place-items: center;
   }
-  body:has(.hero9, nav) :is(#zz, main) .pause-chip {
+  body[data-ui="identity"] :is(#zz, main) .pause-chip {
     position: relative;
   }
-  body:has(.hero9, nav) :is(#zz, main) .pause-chip::after {
+  body[data-ui="identity"] :is(#zz, main) .pause-chip::after {
     content: "";
     position: absolute;
     inset: -6px;
     border-radius: 50%;
   }
-  body:has(.hero9, nav) :is(#zz, main) .orp-roles {
+  body[data-ui="identity"] :is(#zz, main) .orp-roles {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
-  body:has(.hero9, nav) :is(#zz, main) .orp-roles .orp-role:nth-child(n + 5) {
+  body[data-ui="identity"] :is(#zz, main) .orp-roles .orp-role:nth-child(n + 5) {
     display: none !important;
   }
-  body:has(.hero9, nav) :is(#zz, main) #games .slide img {
+  body[data-ui="identity"] :is(#zz, main) #games .slide img {
     object-fit: contain !important;
     object-position: 50% 12% !important;
     background: #05041a;

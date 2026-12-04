@@ -1,14 +1,14 @@
 /* v14 footer + navbar */
 @use "../base/tokens" as *;
-body:has(.hero9, nav) footer.orp-footed {
+body[data-ui="identity"] footer.orp-footed {
   border: 0 !important;
   padding: 0 0 $space-6 !important;
   margin-top: $space-9 !important;
 }
-body:has(.hero9, nav) footer.orp-footed > .wrap {
+body[data-ui="identity"] footer.orp-footed > .wrap {
   display: none !important;
 }
-body:has(.hero9, nav) .orp-foot {
+body[data-ui="identity"] .orp-foot {
   width: min(1160px, calc(100% - 48px));
   
   border-radius: 32px;
@@ -107,7 +107,7 @@ body:has(.hero9, nav) .orp-foot {
   margin: 0 -12px 0 0;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .orp-foot {
+  body[data-ui="identity"] .orp-foot {
     width: calc(100% - 24px);
     border-radius: $radius-xl;
     padding: $space-6 $space-5 $space-5;
@@ -136,7 +136,7 @@ body:has(.hero9, nav) .orp-foot {
   }
 }
 /* navbar */
-body:has(.hero9, nav) nav {
+body[data-ui="identity"] nav {
   background: rgba(14, 10, 44, 0.5) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
   backdrop-filter: blur(26px) saturate(1.2) !important;
@@ -159,17 +159,17 @@ body:has(.hero9, nav) nav {
   .orp-word {
     display: block;
   }
-  body:has(.hero9, nav) nav > img {
+  body[data-ui="identity"] nav > img {
     margin-inline-end: 0;
   }
 }
 @media (min-width: 760px) {
-  body:has(.hero9, nav) nav .nl {
+  body[data-ui="identity"] nav .nl {
     gap: $space-1;
     display: flex;
   }
 }
-body:has(.hero9, nav) nav .nl a {
+body[data-ui="identity"] nav .nl a {
   position: relative;
   z-index: $z-raised;
   padding: $space-2 $space-4;
@@ -177,7 +177,7 @@ body:has(.hero9, nav) nav .nl a {
   color: var(--mute) !important;
   transition: color 0.25s ease;
 }
-body:has(.hero9, nav) nav .nl a:is(:hover, :focus-visible, .orp-on) {
+body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
   color: #fff !important;
 }
 .orp-pill {
@@ -197,32 +197,32 @@ body:has(.hero9, nav) nav .nl a:is(:hover, :focus-visible, .orp-on) {
     opacity 0.25s ease;
   z-index: $z-base;
 }
-body:has(.hero9, nav) nav .lang {
+body[data-ui="identity"] nav .lang {
   background: rgba(255, 255, 255, 0.07) !important;
   padding: $space-1 !important;
   gap: $space-1;
 }
-body:has(.hero9, nav) nav .lang a {
+body[data-ui="identity"] nav .lang a {
   padding: $space-1 $space-3;
   color: var(--mute) !important;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
 }
-body:has(.hero9, nav) nav .lang a:not(.on):is(:hover, :focus-visible) {
+body[data-ui="identity"] nav .lang a:not(.on):is(:hover, :focus-visible) {
   background: rgba(255, 255, 255, 0.1) !important;
   color: #fff !important;
 }
-body:has(.hero9, nav) nav .lang .on {
+body[data-ui="identity"] nav .lang .on {
   background: rgba(124, 89, 210, 0.6) !important;
   color: #fff !important;
   text-decoration: none !important;
 }
-body:has(.hero9, nav) nav .lang a {
+body[data-ui="identity"] nav .lang a {
   text-decoration: none !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) nav .lang a {
+  body[data-ui="identity"] nav .lang a {
     padding: $space-2 $space-3;
   }
 }
@@ -232,17 +232,17 @@ body:has(.hero9, nav) nav .lang a {
   }
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) nav {
+  body[data-ui="identity"] nav {
     padding: $space-2 $space-2 $space-2 $space-3 !important;
     gap: $space-2 !important;
   }
-  body:has(.hero9, nav) nav .nr {
+  body[data-ui="identity"] nav .nr {
     gap: $space-2 !important;
   }
-  body:has(.hero9, nav) nav .lang a {
+  body[data-ui="identity"] nav .lang a {
     padding: $space-2 $space-2;
   }
-  body:has(.hero9, nav) nav .btn.sm {
+  body[data-ui="identity"] nav .btn.sm {
     padding: $space-2 $space-3 !important;
     white-space: nowrap;
   }

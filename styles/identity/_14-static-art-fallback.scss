@@ -1,6 +1,6 @@
 /* v27 static art when WebGL is not running: no animation, one SVG per tab (replaces the animated v21 CSS art) */
 @use "../base/tokens" as *;
-body:has(.hero9, nav) .work-panel > .phase-diagram::before {
+body[data-ui="identity"] .work-panel > .phase-diagram::before {
   animation: none !important;
   clip-path: none !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 763 137' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236A46B8' stop-opacity='.15'/%3E%3Cstop offset='.5' stop-color='%23A98BFF' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23E6DCFF' stop-opacity='.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 100 C150 20 250 140 380 70 S640 10 763 60' fill='none' stroke='url%28%23g%29' stroke-opacity='.25' stroke-width='9' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 100 C150 20 250 140 380 70 S640 10 763 60' fill='none' stroke='url%28%23g%29' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
@@ -11,13 +11,13 @@ body:has(.hero9, nav) .work-panel > .phase-diagram::before {
   z-index: $z-below;
   pointer-events: none;
 }
-body:has(.hero9, nav) .work-panel > .phase-diagram::after {
+body[data-ui="identity"] .work-panel > .phase-diagram::after {
   display: none !important;
 }
-body:has(.hero9, nav) .work-panel > .phase-diagram .diagram-node {
+body[data-ui="identity"] .work-panel > .phase-diagram .diagram-node {
   animation: none !important;
 }
-body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
+body[data-ui="identity"] .jam-diagram .phase-diagram::before {
   animation: none !important;
   content: "" !important;
   position: absolute;
@@ -34,25 +34,25 @@ body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
   z-index: $z-below;
   pointer-events: none;
 }
-body:has(.hero9, nav) .jam-diagram .phase-diagram::after {
+body[data-ui="identity"] .jam-diagram .phase-diagram::after {
   display: none !important;
 }
-body:has(.hero9, nav) .work-panel.upcoming::before,
-body:has(.hero9, nav) .work-panel.upcoming::after {
+body[data-ui="identity"] .work-panel.upcoming::before,
+body[data-ui="identity"] .work-panel.upcoming::after {
   display: none !important;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
+  body[data-ui="identity"] .jam-diagram .phase-diagram::before {
     width: 118px;
     height: 71px;
     margin: -36px 0 0 -59px;
   }
 }
-body:has(.hero9, nav) .jam-diagram .diagram-core {
+body[data-ui="identity"] .jam-diagram .diagram-core {
   border-color: transparent !important;
   box-shadow: none !important;
 }
-body:has(.hero9, nav) .jam-diagram .phase-diagram::before {
+body[data-ui="identity"] .jam-diagram .phase-diagram::before {
   border: 0 !important;
   box-shadow: none !important;
 }

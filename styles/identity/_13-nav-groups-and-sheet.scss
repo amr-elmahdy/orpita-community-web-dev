@@ -9,7 +9,7 @@
   nav:has(.orp-nm) .nl {
     display: none !important;
   }
-  body:has(.hero9, nav) nav .orp-nm {
+  body[data-ui="identity"] nav .orp-nm {
     display: flex;
     align-items: center;
     gap: $space-1;
@@ -130,7 +130,7 @@
   flex: none;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) nav .orp-mb {
+  body[data-ui="identity"] nav .orp-mb {
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -107,7 +107,7 @@ html.orp-hero-off .hero9 *:after {
   height: 20px;
 }
 /* v18 role chips: exactly two rows, scroll sideways beyond that */
-body:has(.hero9, nav) #join .orp-roles {
+body[data-ui="identity"] #join .orp-roles {
   display: grid !important;
   grid-template-rows: repeat(2, auto);
   grid-auto-flow: column;
@@ -121,7 +121,7 @@ body:has(.hero9, nav) #join .orp-roles {
   -ms-overflow-style: none;
   scroll-snap-type: x proximity;
 }
-body:has(.hero9, nav) #join .orp-roles.orp-fade {
+body[data-ui="identity"] #join .orp-roles.orp-fade {
   -webkit-mask-image: linear-gradient(
     90deg,
     #000 calc(100% - 40px),
@@ -129,32 +129,32 @@ body:has(.hero9, nav) #join .orp-roles.orp-fade {
   );
   mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
 }
-body:has(.hero9, nav) #join .orp-roles::-webkit-scrollbar {
+body[data-ui="identity"] #join .orp-roles::-webkit-scrollbar {
   display: none;
 }
-body:has(.hero9, nav) #join .orp-roles > * {
+body[data-ui="identity"] #join .orp-roles > * {
   white-space: nowrap;
   scroll-snap-align: start;
 }
-body:has(.hero9, nav) #join .orp-roles {
+body[data-ui="identity"] #join .orp-roles {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box;
 }
-body:has(.hero9, nav) #join .orp-roles:is(*) {
+body[data-ui="identity"] #join .orp-roles:is(*) {
   contain: inline-size;
 }
 /* v19 one spacing token between home sections */
-body:has(.hero9, nav) {
+body[data-ui="identity"] {
   --orp-sec: 96px;
 }
 @media (max-width: 759px) {
-  body:has(.hero9, nav) {
+  body[data-ui="identity"] {
     --orp-sec: 64px;
   }
 }
-body:has(.hero9, nav)
+body[data-ui="identity"]
   main
   > :is(.mq, #how, #who-can-join, #games, #story, #join) {
   padding-top: 0 !important;
@@ -162,17 +162,17 @@ body:has(.hero9, nav)
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
-body:has(.hero9, nav)
+body[data-ui="identity"]
   main
   > :is(.hero9, .mq, #how, #who-can-join, #games, #story)
   + :is(.mq, #how, #who-can-join, #games, #story, #join) {
   margin-top: var(--orp-sec) !important;
 }
-body:has(.hero9, nav) main > #join {
+body[data-ui="identity"] main > #join {
   margin-bottom: var(--orp-sec) !important;
 }
 /* v20 no grid behind the hero, soft fade-in below it */
-body:has(.hero9, nav)::before {
+body[data-ui="identity"]::before {
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0,
