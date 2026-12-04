@@ -1,4 +1,5 @@
 /* closing CTA v2: composition */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) #join.closing-connect {
   position: relative;
   overflow: hidden;
@@ -6,7 +7,7 @@ body:has(.hero9, nav) #join.closing-connect {
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
   border-radius: 32px !important;
-  padding: 56px !important;
+  padding: $space-9 !important;
 }
 body:has(.hero9, nav) #join.closing-connect:before {
   display: block !important;
@@ -25,17 +26,17 @@ body:has(.hero9, nav) #join.closing-connect:before {
   );
   filter: blur(36px);
   pointer-events: none;
-  z-index: 0;
+  z-index: $z-base;
 }
 body:has(.hero9, nav) #join.closing-connect > * {
   position: relative;
-  z-index: 1;
+  z-index: $z-raised;
 }
 @media (min-width: 900px) {
   body:has(.hero9, nav) #join.closing-connect {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
-    column-gap: 56px;
+    column-gap: $space-9;
     align-items: center;
   }
   body:has(.hero9, nav) #join .closing-intro {
@@ -49,11 +50,11 @@ body:has(.hero9, nav) #join.closing-connect > * {
   body:has(.hero9, nav) #join .closing-paths {
     display: flex !important;
     flex-direction: column;
-    gap: 14px !important;
+    gap: $space-3 !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child {
-    padding: 36px !important;
-    border-radius: 24px;
+    padding: $space-7 !important;
+    border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
       rgba(124, 90, 224, 0.5),
@@ -63,7 +64,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
     backdrop-filter: blur(20px) !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child h3 {
-    font-size: 28px;
+    font-size: $fs-2xl;
     color: #fff;
   }
   body:has(.hero9, nav) #join .closing-path:first-child p {
@@ -73,17 +74,17 @@ body:has(.hero9, nav) #join.closing-connect > * {
     background: #fff !important;
     color: #2a1b66 !important;
     font-weight: 600;
-    padding: 15px 26px;
-    font-size: 13px;
+    padding: $space-4 $space-6;
+    font-size: $fs-sm;
     box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6) !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child {
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px 24px;
-    padding: 20px 28px !important;
-    border-radius: 20px;
+    gap: $space-1 $space-6;
+    padding: $space-5 $space-6 !important;
+    border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.04) !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child > .mono {
@@ -91,7 +92,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
     margin: 0;
   }
   body:has(.hero9, nav) #join .closing-path:last-child h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
     margin: 0;
     flex: 1 1 auto;
   }
@@ -100,13 +101,13 @@ body:has(.hero9, nav) #join.closing-connect > * {
   }
   body:has(.hero9, nav) #join .closing-path:last-child .btn {
     margin: 0;
-    padding: 11px 16px;
+    padding: $space-3 $space-4;
   }
 }
 @media (max-width: 899px) {
   body:has(.hero9, nav) #join.closing-connect {
-    padding: 28px 18px !important;
-    border-radius: 26px !important;
+    padding: $space-6 $space-4 !important;
+    border-radius: $radius-xl !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child {
     background: linear-gradient(
@@ -123,15 +124,15 @@ body:has(.hero9, nav) #join.closing-connect > * {
     font-weight: 600;
   }
   body:has(.hero9, nav) #join .closing-path:last-child {
-    padding: 18px 20px !important;
+    padding: $space-4 $space-5 !important;
     background: rgba(255, 255, 255, 0.04) !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child p {
     display: none;
   }
   body:has(.hero9, nav) #join .closing-path:last-child h3 {
-    margin: 8px 0 14px;
-    font-size: 18px;
+    margin: $space-2 0 $space-3;
+    font-size: $fs-lg;
   }
 }
 body:has(.hero9, nav) :is(#zz, main) .games-all a.btn,
@@ -139,8 +140,8 @@ body:has(.hero9, nav) :is(#zz, main) .journey-all a.btn {
   background: var(--v3) !important;
   color: #fff !important;
   border: 0 !important;
-  padding: 15px 24px !important;
-  font-size: 13px !important;
+  padding: $space-4 $space-6 !important;
+  font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
@@ -207,26 +208,26 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
-    margin: 0 0 32px !important;
+    margin: 0 0 $space-7 !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
+    
   }
   body:has(.hero9, nav) #join .closing-path:first-child {
     grid-column: 2;
     grid-row: 1/3;
     justify-content: space-between;
-    padding: 44px !important;
+    padding: $space-8 !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child h3 {
-    font-size: 36px;
+    font-size: $fs-3xl;
     line-height: 1.2;
-    margin: 22px 0 16px;
+    margin: $space-5 0 $space-4;
   }
   body:has(.hero9, nav) #join .closing-path:first-child p {
-    font-size: 14px;
+    font-size: $fs-base;
     max-width: 420px;
   }
 }
@@ -235,11 +236,11 @@ body:has(.hero9, nav) .hero9 {
 }
 body:has(.hero9, nav) .hero9 .h21-stats {
   position: relative;
-  margin-bottom: 26px;
+  
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) .hero9 {
-    padding-bottom: 52px !important;
+    padding-bottom: $space-9 !important;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

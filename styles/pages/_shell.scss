@@ -1,11 +1,12 @@
+@use "../base/tokens" as *;
 @use "../base/tokens";
 /* Inner pages (game, article). Mobile first; wider screens add rules below. */
 .cp {
-  padding-bottom: 56px;
+  padding-bottom: $space-9;
 }
 .cp-block {
-  padding: 24px 20px;
-  border-radius: 24px;
+  padding: $space-6 $space-5;
+  border-radius: $radius-xl;
   max-width: 100%;
 }
 .cp-block > p,
@@ -13,13 +14,13 @@
   margin-bottom: 0;
 }
 .cp-h2 {
-  margin: 0 0 14px;
-  font-size: clamp(22px, 5.5vw, 32px);
+  margin: 0 0 $space-3;
+  font-size: clamp($fs-xl, 5.5vw, $fs-2xl);
   line-height: 1.2;
 }
 .cp-quote {
-  margin: 0 0 14px;
-  padding-inline-start: 14px;
+  margin: 0 0 $space-3;
+  padding-inline-start: 12px;
   border-inline-start: 3px solid var(--v3);
   color: var(--ink);
   font-style: italic;
@@ -33,14 +34,14 @@
 }
 .cp-cards {
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-cards li {
-  padding: 18px;
+  padding: $space-4;
 }
 .cp-cards h3 {
-  margin: 0 0 6px;
-  font-size: 17px;
+  margin: 0 0 $space-1;
+  font-size: $fs-md;
 }
 .cp-cards p {
   margin: 0;
@@ -50,14 +51,14 @@
 .cp-gallery {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-gallery img,
 .cp-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  border-radius: $radius-lg;
   border: 1px solid #ffffff14;
 }
 .cp-figure {
@@ -65,10 +66,10 @@
 }
 .cp-team {
   display: grid;
-  gap: 18px;
+  gap: $space-4;
 }
 .cp-team h3 {
-  margin: 0 0 8px;
+  margin: 0 0 $space-2;
   font: 500 11px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -78,8 +79,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 6px 0;
+  gap: $space-2;
+  padding: $space-1 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
@@ -87,26 +88,26 @@
   color: var(--mute);
 }
 .cp-note {
-  margin: 14px 0 0;
+  margin: $space-3 0 0;
   color: var(--mute);
 }
 .cp-list {
-  margin: 0 0 14px;
+  margin: 0 0 $space-3;
   padding-inline-start: 20px;
   color: var(--mute);
   line-height: 1.7;
 }
 .cp-list li {
-  margin-bottom: 8px;
+  margin-bottom: $space-2;
 }
 .cp-figures {
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-figure figcaption {
-  margin-top: 8px;
+  margin-top: $space-2;
   color: var(--mute);
-  font-size: 13px;
+  font-size: $fs-sm;
 }
 .cp-keys {
   list-style: none;
@@ -114,19 +115,19 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: $space-3;
 }
 .cp-keys li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: $space-2;
   color: var(--ink);
 }
 .cp-keys kbd {
   min-width: 36px;
-  padding: 6px 10px;
+  padding: $space-1 $space-2;
   text-align: center;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   border: 1px solid #ffffff33;
   border-bottom-width: 3px;
   background: #ffffff0f;
@@ -138,20 +139,20 @@
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px 12px;
+  gap: $space-4 $space-3;
 }
 .cp-stats b {
   display: block;
-  font-size: 26px;
+  font-size: $fs-2xl;
   color: var(--v5);
 }
 .cp-stats span {
   color: var(--mute);
-  font-size: 14px;
+  font-size: $fs-base;
 }
 .cp-quote small {
   display: block;
-  margin-top: 6px;
+  margin-top: $space-1;
   color: var(--mute);
   font-style: normal;
 }
@@ -167,10 +168,10 @@
       grid-template-columns: 1fr 1fr;
     }
   .cp-block {
-      padding: 36px 40px;
+      padding: $space-7 $space-8;
     }
   .cp-block > p {
-      font-size: 17px;
+      font-size: $fs-md;
     }
   .cp-cards {
       grid-template-columns: repeat(3, 1fr);
@@ -183,8 +184,8 @@
     }
 }
 .cp-block > .cp-note {
-  margin: 16px 0 0;
-  font-size: 13px;
+  margin: $space-4 0 0;
+  font-size: $fs-sm;
 }
 @keyframes gp-sheet {
   from {
