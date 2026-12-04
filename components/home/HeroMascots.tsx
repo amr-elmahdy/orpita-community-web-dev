@@ -15,7 +15,7 @@ export default function HeroMascots() {
       .then(({ createHeroMascots }) => {
         if (!cancelled) dispose = createHeroMascots(host);
       })
-      .catch((error) => console.warn("Mascots unavailable", error));
+      .catch((error) => { if (process.env.NODE_ENV !== 'production') console.warn("Mascots unavailable", error); });
     return () => {
       cancelled = true;
       if (dispose) dispose();
