@@ -633,7 +633,7 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
               </div>
               <div className="cg-row">
                 <Avatar value={1} size={32} />
-                <Avatar value={"/images/team/amr.jpg"} size={48} />
+                <Avatar value={"/images/team/amr-elmahdy.webp"} size={48} />
               </div>
             </Cell>
 
