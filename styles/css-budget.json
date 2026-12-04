@@ -1,0 +1,21 @@
+{
+  "files": 73,
+  "lines": 15041,
+  "rules": 2825,
+  "important": 671,
+  "hex": 769,
+  "hexDistinct": 397,
+  "rgba": 211,
+  "vars": 647,
+  "fontSizeDistinct": 127,
+  "fontSizePx": 354,
+  "radiusDistinct": 46,
+  "zIndexDistinct": 21,
+  "breakpointsDistinct": 15,
+  "rawMedia": 98,
+  "mixinMedia": 33,
+  "idHacks": 29,
+  "hasSelectors": 463,
+  "duplicateSelectors": 208,
+  "globalClasses": 622
+}
