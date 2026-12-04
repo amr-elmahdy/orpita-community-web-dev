@@ -123,7 +123,7 @@
 .cg-name {
   font: 600 13px/1.4 $font-mono;
   letter-spacing: 0.02em;
-  color: #d9caff;
+  color: $c-accent-text;
 }
 .cg-file {
   font: 500 12px/1.45 $font-mono;
@@ -164,7 +164,7 @@
   max-width: 62ch;
   font-size: $fs-base;
   line-height: 1.7;
-  color: #c4b7e0;
+  color: $c-ink-mute;
 }
 .cg-mono {
   margin: 0;
@@ -305,11 +305,11 @@
 .cg-inv li {
   font-size: $fs-base;
   line-height: 1.6;
-  color: #c4b7e0;
+  color: $c-ink-mute;
 }
 .cg-inv code {
   font: 600 12.5px/1.4 $font-mono;
-  color: #d9caff;
+  color: $c-accent-text;
 }
 .cg-starrow {
   display: grid;
@@ -318,7 +318,7 @@
 }
 .cg-starrow code {
   font: 600 12px/1 $font-mono;
-  color: #d9caff;
+  color: $c-accent-text;
 }
 /* The article banner animates in on the article page; here it is always in its
    finished state. */
@@ -359,7 +359,7 @@
 .cg-icon {
   display: inline-flex;
   align-items: center;
-  color: #d9caff;
+  color: $c-accent-text;
 }
 .cg-icon svg {
   width: 24px;
@@ -376,7 +376,7 @@
   gap: $space-2;
   font-size: $fs-base;
   font-weight: 600;
-  color: #d9caff;
+  color: $c-accent-text;
   text-decoration: none;
 }
 .cg-link svg {

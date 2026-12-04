@@ -9,10 +9,10 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 59 | 59 |
-| Lines | 15,210 | 15,210 |
+| Lines | 15,224 | 15,224 |
 | Rules | 2,822 | 2,822 |
 | `!important` | 657 | 657 |
-| Hex colours | 446 | 446 |
+| Hex colours | 402 | 402 |
 | Distinct hex | 360 | 360 |
 | `rgba()` | 194 | 194 |
 | Token references | 740 | 740 |
@@ -66,4 +66,6 @@ A refactor that lowers a counter lowers the budget in the same commit, so the ga
 The colour layer is the first step of phase 7: `styles/base/_colors.scss` names white, black and the 32-step
 white alpha ramp, and 226 literals across the tree now reference those names. The built stylesheet is
 byte-identical to the build before the change, so no pixel moved; `hex` fell from 672 to 446 and the
-remaining distinct colours (360) are the next increment.
+remaining distinct colours (360) are the next increment. The accent and ink family followed (`$c-accent`,
+`$c-accent-mid`, `$c-accent-deep`, `$c-ink-pale`, `$c-ink-mute`, `$c-mute`, `$c-violet-deep`, `$c-ink-deep` and
+the three black alpha steps), another 56 literals, again byte-identical output.

@@ -67,12 +67,12 @@ body[data-ui="identity"] .hero9 .h9-foot {
 body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(
     100deg,
-    #4b34d8 0%,
+    $c-accent-deep 0%,
     #7b4dff 22%,
     var(--v4) 45%,
     #6f8bff 68%,
     #9b6bff 85%,
-    #4b34d8 100%
+    $c-accent-deep 100%
   ) !important;
   background-size: 200% 100%;
   background-repeat: repeat-x;

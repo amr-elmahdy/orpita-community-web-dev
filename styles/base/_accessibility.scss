@@ -41,7 +41,7 @@
   background: #130d23f5;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
-  box-shadow: 0 22px 60px #0009;
+  box-shadow: 0 22px 60px $c-black-99;
   backdrop-filter: blur(20px);
   text-decoration: none;
   color: inherit;

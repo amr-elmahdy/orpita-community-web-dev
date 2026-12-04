@@ -75,7 +75,7 @@
   font:
     500 12px/1 "JetBrains Mono",
     monospace;
-  color: #817198;
+  color: $c-mute;
   align-self: center;
 }
 .work-tab .tab-name {
@@ -133,7 +133,7 @@
   background-color: #aa7dff0b;
 }
 .work-tab:focus-visible {
-  outline: 2px solid #c9b8ff;
+  outline: 2px solid $c-accent;
   outline-offset: -2px;
 }
 .work-panel {
@@ -444,7 +444,7 @@
   background: linear-gradient(145deg, #d7c4f52e, #a38cb917);
   box-shadow:
     inset 0 1px $c-white-21,
-    0 6px 18px #0002;
+    0 6px 18px $c-black-22;
 }
 .work-tab:hover {
   background-color: #ded0f507;
@@ -455,7 +455,7 @@
   border-radius: $radius-xl;
   box-shadow:
     inset 0 1px $c-white-13,
-    0 18px 65px -35px #0008;
+    0 18px 65px -35px $c-black-88;
 }
 .work-panel .phase-label {
   color: #b5a8c8;
@@ -471,7 +471,7 @@
   overflow: visible;
   pointer-events: none;
   z-index: $z-below;
-  filter: drop-shadow(0 22px 35px #0002);
+  filter: drop-shadow(0 22px 35px $c-black-22);
 }
 @include tablet-up {
   .workflow {
@@ -543,14 +543,14 @@
     border-color: #cbb8dc28;
     box-shadow:
       inset 0 1px $c-white-09,
-      0 12px 24px -20px #0008;
+      0 12px 24px -20px $c-black-88;
     backdrop-filter: blur(26px) saturate(0.8);
   }
   .work-phase.is-active {
     border-color: #d0bcdf49;
     box-shadow:
       inset 0 1px $c-white-17,
-      0 18px 35px -25px #0008;
+      0 18px 35px -25px $c-black-88;
   }
   .work-tab[aria-expanded="true"] {
     background: linear-gradient(105deg, #ddc9ef13, #d3b4e807);

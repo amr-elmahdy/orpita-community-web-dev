@@ -48,7 +48,7 @@ html.orp-hero-off .hero9 *:after {
 .orp-foot a.of-ic svg {
   width: 20px;
   height: 20px;
-  color: #e6e0f5;
+  color: $c-ink-pale;
 }
 .orp-foot a.of-ic:is(:hover, :focus-visible) {
   background: rgba(124, 89, 210, 0.4);

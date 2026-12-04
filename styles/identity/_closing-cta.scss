@@ -68,11 +68,11 @@ body[data-ui="identity"] #join.closing-connect > * {
     color: $c-white;
   }
   body[data-ui="identity"] #join .closing-path:first-child p {
-    color: #e6e0f5;
+    color: $c-ink-pale;
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
     background: $c-white !important;
-    color: #2a1b66 !important;
+    color: $c-violet-deep !important;
     font-weight: 600;
     padding: $space-4 $space-6;
     font-size: $fs-sm;
@@ -120,7 +120,7 @@ body[data-ui="identity"] #join.closing-connect > * {
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
     background: $c-white !important;
-    color: #2a1b66 !important;
+    color: $c-violet-deep !important;
     font-weight: 600;
   }
   body[data-ui="identity"] #join .closing-path:last-child {

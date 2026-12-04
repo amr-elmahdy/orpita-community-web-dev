@@ -40,7 +40,7 @@
   font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
   line-height: 1.12;
   letter-spacing: -0.045em;
-  text-shadow: 0 2px 20px #0009;
+  text-shadow: 0 2px 20px $c-black-99;
 }
 .info p {
   font-size: $fs-xs;

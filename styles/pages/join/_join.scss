@@ -345,7 +345,7 @@
 .jn-faq-q .num {
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.1em;
-  color: #817198;
+  color: $c-mute;
 }
 .jn-faq-q .q {
   flex: 1 1 auto;
@@ -353,7 +353,7 @@
 .jn-faq-q .chev {
   display: grid;
   place-items: center;
-  color: #817198;
+  color: $c-mute;
   transition: transform 0.35s var(--ease), color 0.3s;
 }
 .jn-faq-q .chev,
@@ -596,7 +596,7 @@
   border-radius: 999px;
   font: 600 12px/1 $font-mono;
   letter-spacing: 0.02em;
-  color: #d9caff;
+  color: $c-accent-text;
   background: #241a52;
   box-shadow: 0 0 0 2px #120c2e;
 }
@@ -620,10 +620,10 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.7;
-  color: #c4b7e0;
+  color: $c-ink-mute;
 }
 .as-card p a {
-  color: #d9caff;
+  color: $c-accent-text;
   text-decoration: underline;
   text-decoration-color: #7c59d280;
   text-underline-offset: 2px;

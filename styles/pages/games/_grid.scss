@@ -157,7 +157,7 @@
   object-fit: cover;
   border-radius: $radius-lg;
   border: 1px solid var(--line);
-  box-shadow: 0 8px 24px #0008;
+  box-shadow: 0 8px 24px $c-black-88;
 }
 .gm-card-body {
   flex: 1;
