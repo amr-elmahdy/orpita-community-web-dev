@@ -82,7 +82,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is the IQ test like?",
-    a: "A short set of questions you answer online, on your own, right after you send the form. It shows us how you work through a problem you have not seen before. There is nothing to study for it.",
+    a: "A set of questions you answer online, on your own, right after you send the form. It shows us how you work through a problem you have not seen before. There is nothing to study for it.",
   },
   {
     q: "When does the next season start?",
