@@ -3,7 +3,7 @@
 body[data-ui="identity"] #join.closing-connect {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.035) !important;
+  background: $c-white-09 !important;
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
   border-radius: 32px !important;
@@ -76,7 +76,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     font-weight: 600;
     padding: $space-4 $space-6;
     font-size: $fs-sm;
-    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6) !important;
+    box-shadow: 0 14px 34px -14px $c-black-99 !important;
   }
   body[data-ui="identity"] #join .closing-path:last-child {
     flex-direction: row;
@@ -85,7 +85,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     gap: $space-1 $space-6;
     padding: $space-5 $space-6 !important;
     border-radius: $radius-lg;
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: $c-white-0a !important;
   }
   body[data-ui="identity"] #join .closing-path:last-child > .mono {
     flex: 1 0 100%;
@@ -125,7 +125,7 @@ body[data-ui="identity"] #join.closing-connect > * {
   }
   body[data-ui="identity"] #join .closing-path:last-child {
     padding: $space-4 $space-5 !important;
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: $c-white-0a !important;
   }
   body[data-ui="identity"] #join .closing-path:last-child p {
     display: none;
@@ -145,7 +145,7 @@ body[data-ui="identity"] main .journey-all a.btn {
   font-weight: 600 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] main .news-primary,
 body[data-ui="identity"] main .nc .btn {
@@ -192,7 +192,7 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
 }
 @include below-tablet {
   body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: rgba(255, 255, 255, 0.025) !important;
+    background: $c-white-06 !important;
   }
 }
 @include desktop-up {

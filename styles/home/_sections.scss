@@ -371,7 +371,7 @@ h2 {
 .cta .mini {
   width: 84px;
   margin: 0 auto $space-4;
-  filter: drop-shadow(0 0 24px #fff6);
+  filter: drop-shadow(0 0 24px $c-white-66);
   animation: bob 3s ease-in-out infinite;
 }
 .cta h2 {

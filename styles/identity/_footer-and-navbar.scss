@@ -198,7 +198,7 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
   z-index: $z-base;
 }
 body[data-ui="identity"] nav .lang {
-  background: rgba(255, 255, 255, 0.07) !important;
+  background: $c-white-12 !important;
   padding: $space-1 !important;
   gap: $space-1;
 }
@@ -210,7 +210,7 @@ body[data-ui="identity"] nav .lang a {
     color 0.25s ease;
 }
 body[data-ui="identity"] nav .lang a:not(.on):is(:hover, :focus-visible) {
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: $c-white-1a !important;
   color: $c-white !important;
 }
 body[data-ui="identity"] nav .lang .on {

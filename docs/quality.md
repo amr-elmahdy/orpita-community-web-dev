@@ -12,9 +12,9 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Lines | 15,248 | 15,248 |
 | Rules | 2,830 | 2,830 |
 | `!important` | 657 | 657 |
-| Hex colours | 403 | 403 |
-| Distinct hex | 360 | 360 |
-| `rgba()` | 194 | 194 |
+| Hex colours | 401 | 401 |
+| Distinct hex | 358 | 358 |
+| `rgba()` | 164 | 164 |
 | Token references | 740 | 740 |
 | Distinct font sizes | 65 | 65 |
 | Font sizes in px | 353 | 353 |
@@ -43,6 +43,17 @@ duplicate selectors 208 -> 147.
 
 The `:has()` count is now zero: the 445-selector `body:has(.hero9, nav)` gate became `body[data-ui="identity"]`,
 set once on `<body>` in the locale layout, with the same specificity, so no rule changed winner.
+
+33 literals that were exactly equal to a token that already existed (`rgba(255, 255, 255, 0.035)` for
+`$c-white-09`, `#c9b8ff` for `$c-accent`, and 31 more) now reference the token. The colour multiset in
+the built stylesheet is unchanged, so no pixel moved: hex 403 -> 401, distinct hex 360 -> 358,
+`rgba()` 194 -> 164.
+
+What is left in phase 7 is not a rename. The tree holds 446 distinct colour literals in 550 uses, and
+only 33 of those uses match a token that already exists; the other 517 are bespoke. Turning them into a
+palette means choosing a new colour for most of them, which changes what every page looks like and
+cannot be checked by the pixel guard, because the change is the point. That needs the site owner's eye
+on before/after per page, so it is written up rather than done.
 
 The breakpoint scale is partly in: 76 raw `@media` blocks became the existing mixins
 (`below-tablet`, `desktop-up`, `tablet-up`, `below-desktop`, `reduced-motion`) plus four new ones for

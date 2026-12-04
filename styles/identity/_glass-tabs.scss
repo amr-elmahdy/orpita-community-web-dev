@@ -265,7 +265,7 @@ body[data-ui="identity"] #who-can-join .role {
   text-align: left;
   padding: $space-2 $space-4 $space-2 $space-2;
   border-radius: $radius-lg;
-  background: rgba(255, 255, 255, 0.05);
+  background: $c-white-0d;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -380,7 +380,7 @@ body[data-ui="identity"] #who-can-join .section-action .btn {
   font-weight: 600 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] .journey-news .nc .btn,
 body[data-ui="identity"] .news-primary {
