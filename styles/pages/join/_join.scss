@@ -42,7 +42,7 @@
 .jn-hero {
   position: relative;
   isolation: isolate;
-  padding: 116px 0 26px;
+  padding: 116px 0 24px;
   overflow: hidden;
 }
 .jn-hero-glow {
@@ -256,11 +256,11 @@
 }
 .cb-tab[data-active="true"]::before {
   left: -14px;
-  border-bottom-right-radius: 14px;
+  border-bottom-right-radius: 12px;
 }
 .cb-tab[data-active="true"]::after {
   right: -14px;
-  border-bottom-left-radius: 14px;
+  border-bottom-left-radius: 12px;
 }
 .cb-panel {
   position: relative;
@@ -408,7 +408,7 @@
     padding: $space-10 0 $space-8;
   }
   .jn-hero {
-    padding: 132px 0 34px;
+    padding: 132px 0 32px;
   }
   .jn-hero-actions {
     margin-top: $space-3;

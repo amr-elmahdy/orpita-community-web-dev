@@ -50,7 +50,7 @@
   list-style: none;
   margin: 0;
   /* room around the cards so their glow is never clipped by the scroller */
-  padding: 26px 20px 46px;
+  padding: 24px 20px 46px;
   margin: -22px -20px -28px;
   scroll-padding-inline: 20px;
   display: flex;
@@ -307,7 +307,7 @@
   display: inline-flex;
   align-items: center;
   gap: $space-1;
-  margin-inline-end: 6px;
+  margin-inline-end: 4px;
   vertical-align: middle;
 }
 .gp-thread-who img {
@@ -359,14 +359,14 @@
   max-width: 800px;
   padding-bottom: 80px;
 }
-.privacy-content section { margin: 0 0 36px; }
+.privacy-content section { margin: 0 0 32px; }
 .privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 12px; }
 .privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: #d4d0df; }
 .privacy-content a { color: #c7b4ff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .gp-comment:has(.gp-comment-form) { height: 690px; }
 .gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-.gp-comment-manage button { border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent); border-radius: 12px; padding: 5px 12px; background: color-mix(in srgb, var(--v4) 10%, transparent); color: var(--ink); cursor: pointer; }
+.gp-comment-manage button { border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent); border-radius: 12px; padding: 4px 12px; background: color-mix(in srgb, var(--v4) 10%, transparent); color: var(--ink); cursor: pointer; }
 .gp-comment-error { color: #fca5a5; font-size: 12px; margin: 0; }
 .gp-comment .gp-comment-form { padding: 8px; border: 0; background: none; }
 

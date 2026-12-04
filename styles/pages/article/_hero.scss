@@ -8,7 +8,7 @@
   align-items: flex-end;
   min-height: 0;
   max-height: 55svh;
-  padding: 128px 20px 30px;
+  padding: 128px 20px 32px;
   color: var(--ink);
   overflow: hidden;
 }
@@ -148,7 +148,7 @@
 @include tokens.tablet-up {
   .ar-hero {
       max-height: 65vh;
-      padding: 170px 40px 52px;
+      padding: 170px 40px 56px;
     }
   .ar-back {
       top: 96px;
