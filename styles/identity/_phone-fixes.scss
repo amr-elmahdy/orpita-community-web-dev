@@ -2,12 +2,12 @@
 @use "../base/tokens" as *;
 @media (max-width: 759px) {
   body[data-ui="identity"]
-    :is(#zz, main)
+    main
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
     font-size: $fs-2xs !important;
   }
   body[data-ui="identity"]
-    :is(#zz, main)
+    main
     :is(
       .tab-note,
       .timeline-node .mono,
@@ -17,16 +17,16 @@
     ) {
     font-size: $fs-2xs !important;
   }
-  body[data-ui="identity"] :is(#zz, main) .role-new {
+  body[data-ui="identity"] main .role-new {
     font-size: $fs-2xs !important;
   }
-  body[data-ui="identity"] :is(#zz, main) .btn.sm {
+  body[data-ui="identity"] main .btn.sm {
     min-height: 44px !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  body[data-ui="identity"] :is(#zz, main) .slide .btn.sm {
+  body[data-ui="identity"] main .slide .btn.sm {
     font-size: $fs-xs !important;
     padding: $space-2 $space-4;
   }
@@ -46,24 +46,24 @@
     display: grid;
     place-items: center;
   }
-  body[data-ui="identity"] :is(#zz, main) .pause-chip {
+  body[data-ui="identity"] main .pause-chip {
     position: relative;
   }
-  body[data-ui="identity"] :is(#zz, main) .pause-chip::after {
+  body[data-ui="identity"] main .pause-chip::after {
     content: "";
     position: absolute;
     inset: -6px;
     border-radius: 50%;
   }
-  body[data-ui="identity"] :is(#zz, main) .orp-roles {
+  body[data-ui="identity"] main .orp-roles {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
-  body[data-ui="identity"] :is(#zz, main) .orp-roles .orp-role:nth-child(n + 5) {
+  body[data-ui="identity"] main .orp-roles .orp-role:nth-child(n + 5) {
     display: none !important;
   }
-  body[data-ui="identity"] :is(#zz, main) #games .slide img {
+  body[data-ui="identity"] main #games .slide img {
     object-fit: contain !important;
     object-position: 50% 12% !important;
     background: #05041a;
