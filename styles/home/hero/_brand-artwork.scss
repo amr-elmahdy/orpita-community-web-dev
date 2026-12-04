@@ -31,7 +31,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   background: radial-gradient(
     ellipse 70% 70% at 50% 95%,
     #48258d30,
@@ -86,17 +86,17 @@
   max-width: 570px;
   margin: 30px auto 27px;
   color: #a69bbd;
-  font-size: 16px;
+  font-size: $fs-md;
   line-height: 1.9;
   animation: rise9 0.8s 1.15s both;
 }
 .h9-acts {
   justify-content: center;
-  gap: 12px;
+  gap: $space-3;
   animation: rise9 0.8s 1.3s both;
 }
 .hero9 .btn {
-  font-size: 13px;
+  font-size: $fs-sm;
   padding: 15px 24px;
 }
 .h9-foot {
@@ -107,7 +107,7 @@
   color: #6c5a8d;
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: $space-2;
 }
 .h9-foot span {
   height: 32px;
@@ -204,14 +204,14 @@
     line-height: 1.5;
   }
   .h9-desc {
-    font-size: 14px;
+    font-size: $fs-base;
     line-height: 1.9;
     margin: 25px auto 26px;
     max-width: 340px;
   }
   .hero9 .btn {
     padding: 14px 17px;
-    font-size: 12px;
+    font-size: $fs-xs;
   }
   .h9-acts {
     gap: 10px;
@@ -297,7 +297,7 @@
   inset: auto 0 0;
   height: 33%;
   width: 100%;
-  z-index: 0;
+  z-index: $z-base;
   pointer-events: none;
   opacity: 0.6;
   mask-image: linear-gradient(transparent, #000 32%);
@@ -312,7 +312,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: $z-raised;
   background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--bg) 38%, transparent), transparent 65%);
 }
 .hero10-pause {
@@ -355,7 +355,7 @@
     padding: 125px 18px 110px;
   }
   .h9-desc {
-    font-size: 13px;
+    font-size: $fs-sm;
     line-height: 1.9;
     margin-top: 25px;
   }

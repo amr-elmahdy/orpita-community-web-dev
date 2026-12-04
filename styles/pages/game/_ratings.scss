@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 .gp-star {
   flex: none;
@@ -16,15 +17,15 @@ html.gp-locked {
 .gp-ratings-grid {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 24px 20px;
+  gap: $space-6;
+  padding: $space-6 $space-5;
 }
 .gp-overall {
   order: -1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: $space-2;
   color: var(--mute);
 }
 .gp-overall small {
@@ -41,7 +42,7 @@ html.gp-locked {
 .gp-big-star b {
   grid-area: 1 / 1;
   font-size: 34px;
-  padding-top: 8px;
+  padding-top: $space-2;
   color: var(--ink);
 }
 .gp-cats {
@@ -50,14 +51,14 @@ html.gp-locked {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: $space-1;
   flex: 1;
   justify-content: center;
 }
 .gp-cats li {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: $space-2;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
@@ -84,7 +85,7 @@ html.gp-locked {
   opacity: 0.8;
 }
 .gp-records {
-  margin-top: 24px;
+  margin-top: $space-6;
 }
 .gp-records-title {
   margin: 0 0 12px;
@@ -99,14 +100,14 @@ html.gp-locked {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: $space-2;
 }
 .gp-records li {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
+  gap: $space-1;
 }
 .gp-wreath {
   position: relative;
@@ -138,7 +139,7 @@ html.gp-locked {
 }
 .gp-record-rank {
   color: var(--mute);
-  font-size: 14px;
+  font-size: $fs-base;
 }
 .gp-records p {
   margin: 16px 0 0;
@@ -152,8 +153,8 @@ html.gp-locked {
   .gp-ratings-grid {
       flex-direction: row;
       align-items: center;
-      padding: 32px 40px;
-      gap: 40px;
+      padding: $space-7 $space-8;
+      gap: $space-8;
     }
   .gp-overall {
       order: 0;
@@ -170,7 +171,7 @@ html.gp-locked {
 .gp-big-star {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: $space-1;
 }
 .gp-big-star b {
   padding-top: 0;
@@ -192,7 +193,7 @@ html.gp-locked {
 .gp-ratings-grid {
   flex-direction: row;
   align-items: center;
-  gap: 16px;
+  gap: $space-4;
   padding: 18px 14px;
 }
 .gp-overall {
@@ -200,10 +201,10 @@ html.gp-locked {
   flex: 0 0 auto;
   width: 112px;
   text-align: center;
-  font-size: 12px;
+  font-size: $fs-xs;
 }
 .gp-big-star b {
-  font-size: 28px;
+  font-size: $fs-2xl;
 }
 .gp-cats {
   min-width: 0;
@@ -217,7 +218,7 @@ html.gp-locked {
   display: block;
   font-size: 11.5px;
   color: var(--mute);
-  margin-bottom: 4px;
+  margin-bottom: $space-1;
 }
 .gp-bar {
   flex: 1;
@@ -238,24 +239,24 @@ html.gp-locked {
 }
 .gp-cats small {
   min-width: 0;
-  font-size: 11px;
+  font-size: $fs-2xs;
   white-space: nowrap;
 }
 @include tokens.tablet-up {
   .gp-ratings-grid {
-      padding: 32px 40px;
-      gap: 40px;
+      padding: $space-7 $space-8;
+      gap: $space-8;
     }
   .gp-overall {
       width: 240px;
       flex: 0 0 240px;
-      font-size: 14px;
+      font-size: $fs-base;
     }
   .gp-cat-name {
-      font-size: 13px;
+      font-size: $fs-sm;
     }
   .gp-cats b {
-      font-size: 18px;
+      font-size: $fs-lg;
     }
 }
 /* Records */
@@ -265,7 +266,7 @@ html.gp-locked {
 .gp-records li {
   padding: 10px 6px 12px;
   border: 1px solid color-mix(in srgb, var(--v4) 20%, transparent);
-  border-radius: 18px;
+  border-radius: $radius-lg;
   background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
 }
 .gp-wreath-inner {
@@ -307,7 +308,7 @@ html.gp-locked {
 }
 .gp-keys span {
   display: inline-flex;
-  gap: 4px;
+  gap: $space-1;
 }
 .gp-keys kbd {
   min-width: 34px;
@@ -336,7 +337,7 @@ html.gp-locked {
   line-height: 1;
 }
 .gp-big-star b span {
-  font-size: 14px;
+  font-size: $fs-base;
   font-weight: 500;
   color: var(--mute);
   letter-spacing: 0;
@@ -355,7 +356,7 @@ html.gp-locked {
 .gp-cat-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: $space-2;
   margin-bottom: 6px;
 }
 .gp-cat-head .gp-cat-name {
@@ -368,7 +369,7 @@ html.gp-locked {
   font-size: 15px;
 }
 .gp-cat-head small {
-  font-size: 11px;
+  font-size: $fs-2xs;
   color: var(--mute);
   min-width: 0;
 }
@@ -437,7 +438,7 @@ html.gp-locked {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: $space-3;
   flex-wrap: wrap;
 }
 .gp-ratings-head .cp-h2 {
@@ -445,9 +446,9 @@ html.gp-locked {
 }
 .gp-tabs {
   display: inline-flex;
-  padding: 4px;
+  padding: $space-1;
   gap: 2px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
   background: #ffffff0a;
 }
@@ -456,7 +457,7 @@ html.gp-locked {
   border: 0;
   cursor: pointer;
   padding: 7px 18px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   background: none;
   color: var(--mute);
   font: 600 13px/1 inherit;
@@ -483,12 +484,12 @@ html.gp-locked {
   display: inline-block;
   margin-top: 10px;
   padding: 6px 12px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid color-mix(in srgb, var(--v4) 40%, transparent);
   background: color-mix(in srgb, var(--v4) 12%, transparent);
   box-shadow: 0 0 18px -4px color-mix(in srgb, var(--v4) 53%, transparent);
   color: var(--ink);
-  font-size: 12px;
+  font-size: $fs-xs;
   line-height: 1.35;
 }
 .gp-overall-rank.is-quiet {
@@ -500,7 +501,7 @@ html.gp-locked {
 }
 .gp-records ul {
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: $space-3;
 }
 .gp-records li {
   position: relative;
@@ -516,7 +517,7 @@ html.gp-locked {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--v4) 33%, transparent), transparent 65%);
   opacity: 0;
   transition: opacity 0.35s;
@@ -526,7 +527,7 @@ html.gp-locked {
   position: absolute;
   inset: -20% auto -20% -60%;
   width: 40%;
-  z-index: -1;
+  z-index: $z-below;
   transform: skewX(-18deg);
   background: linear-gradient(90deg, transparent, #ffffff26, transparent);
   opacity: 0;
@@ -650,8 +651,8 @@ html.gp-locked {
 /* Rate this game */
 .gp-rate,
 .gp-rate-thanks {
-  margin-top: 16px;
-  padding: 20px;
+  margin-top: $space-4;
+  padding: $space-5;
   border-radius: 22px;
 }
 .gp-rate-thanks {
@@ -660,7 +661,7 @@ html.gp-locked {
 }
 .gp-rate h3 {
   margin: 0 0 12px;
-  font-size: 18px;
+  font-size: $fs-lg;
 }
 .gp-rate ul {
   list-style: none;
@@ -673,7 +674,7 @@ html.gp-locked {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: $space-3;
   flex-wrap: wrap;
 }
 .gp-rate-name small {
@@ -684,7 +685,7 @@ html.gp-locked {
   gap: 2px;
 }
 .gp-rate-stars button {
-  padding: 4px;
+  padding: $space-1;
   border: 0;
   background: none;
   cursor: pointer;
@@ -738,7 +739,7 @@ html.gp-locked {
 .gp-overall small {
   text-transform: none;
   letter-spacing: 0.02em;
-  font-size: 11px;
+  font-size: $fs-2xs;
 }
 .gp-rankline {
   flex: 1 1 100%;
@@ -750,8 +751,8 @@ html.gp-locked {
   align-items: center;
   column-gap: 14px;
   row-gap: 2px;
-  margin-top: 4px;
-  padding-top: 16px;
+  margin-top: $space-1;
+  padding-top: $space-4;
   border-top: 1px solid #ffffff1f;
 }
 .gp-rankline b {
@@ -769,7 +770,7 @@ html.gp-locked {
   grid-area: name;
   align-self: end;
   color: var(--ink);
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.3;
 }
 .gp-rankline em {

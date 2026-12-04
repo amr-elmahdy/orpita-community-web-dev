@@ -60,7 +60,7 @@
     0 0 20px #b696d744;
 }
 .journey-title {
-  font-size: 22px;
+  font-size: $fs-xl;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.04em;
@@ -69,7 +69,7 @@
 .chapter-card {
   display: grid;
   grid-template-columns: 180px 1fr;
-  gap: 24px;
+  gap: $space-6;
   align-items: center;
   padding: 19px;
   margin: 7px 0 20px 18px;
@@ -81,10 +81,10 @@
   width: 180px;
   height: 132px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: $radius-md;
 }
 .chapter-card p {
-  font-size: 13px;
+  font-size: $fs-sm;
   line-height: 1.85;
   color: #b3a5c2;
   margin-bottom: 19px;
@@ -94,7 +94,7 @@
 }
 .journey-next {
   position: relative;
-  margin-top: 8px;
+  margin-top: $space-2;
   padding: 62px 18px 20px;
 }
 .journey-next:before {
@@ -118,7 +118,7 @@
   margin: 10px 0;
 }
 .journey-next p {
-  font-size: 13px;
+  font-size: $fs-sm;
   color: #a394b5;
 }
 .upcoming-tag {
@@ -136,7 +136,7 @@
   margin-top: 105px;
 }
 .journey-news .news {
-  margin-top: 32px;
+  margin-top: $space-7;
 }
 .journey-news .nc {
   display: block;
@@ -152,7 +152,7 @@
   margin: 12px 0;
 }
 .journey-news .nc-copy p {
-  font-size: 12px;
+  font-size: $fs-xs;
   line-height: 1.85;
   color: #a99bb9;
 }
@@ -170,7 +170,7 @@
 }
 #story > .wrap > .sh p,
 .journey-news .sh p {
-  font-size: 14px;
+  font-size: $fs-base;
   color: var(--mute);
   line-height: 1.8;
   margin-top: 17px;
@@ -199,11 +199,11 @@
     top: 24px;
   }
   .journey-step summary {
-    padding: 12px 8px;
+    padding: $space-3 $space-2;
     min-height: 100px;
   }
   .journey-title {
-    font-size: 18px;
+    font-size: $fs-lg;
   }
   .chapter-card {
     grid-template-columns: 86px 1fr;
@@ -219,7 +219,7 @@
   }
   .chapter-card p {
     font-size: 10px;
-    margin-bottom: 12px;
+    margin-bottom: $space-3;
     line-height: 1.7;
   }
   .chapter-card .btn {
@@ -245,7 +245,7 @@
     font-size: 26px;
   }
   .journey-next p {
-    font-size: 11px;
+    font-size: $fs-2xs;
   }
   .journey-news {
     margin-top: 65px;
@@ -265,14 +265,14 @@
     padding: 17px;
   }
   .journey-news .nc-copy h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
   }
   .journey-news .im {
     height: 160px;
   }
   #story > .wrap > .sh p,
   .journey-news .sh p {
-    font-size: 12px;
+    font-size: $fs-xs;
     margin-top: 14px;
   }
 }
@@ -322,7 +322,7 @@
   height: 3px;
 }
 .journey-news .news::-webkit-scrollbar-thumb {
-  border-radius: 4px;
+  border-radius: $radius-xs;
   background: #b79bd54d;
 }
 

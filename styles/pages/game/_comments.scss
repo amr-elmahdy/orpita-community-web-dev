@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* Comments */
 .gp-avatar {
@@ -7,14 +8,14 @@
   object-fit: cover;
 }
 .gp-comments {
-  margin-top: 40px;
+  margin-top: $space-8;
   max-width: 980px;
 }
 .gp-comments-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: $space-3;
   margin-bottom: 14px;
 }
 .gp-comments-head h2 {
@@ -22,7 +23,7 @@
 }
 .gp-comments-arrows {
   display: none;
-  gap: 8px;
+  gap: $space-2;
 }
 @media (hover: hover), (min-width: 900px) {
   .gp-comments-arrows {
@@ -54,7 +55,7 @@
   scroll-padding-inline: 20px;
   display: flex;
   align-items: stretch;
-  gap: 16px;
+  gap: $space-4;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -69,7 +70,7 @@
   border-radius: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: $space-3;
   height: 390px;
   border-color: #b899d02e;
   background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), #ffffff08 55%);
@@ -101,7 +102,7 @@
 .gp-comment-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
   flex: none;
 }
 .gp-comment-who {
@@ -119,7 +120,7 @@
 }
 .gp-comment-who small {
   color: var(--v4);
-  font-size: 12px;
+  font-size: $fs-xs;
 }
 .gp-comment-who small a {
   color: inherit;
@@ -131,11 +132,11 @@
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   background: color-mix(in srgb, var(--v4) 13%, transparent);
   border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent);
   font-weight: 600;
-  font-size: 13px;
+  font-size: $fs-sm;
 }
 .gp-comment-rate svg path {
   fill: var(--v4);
@@ -152,7 +153,7 @@
   scrollbar-color: #b899d088 transparent;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: $space-3;
   padding-inline-end: 4px;
 }
 .gp-comment-text {
@@ -164,7 +165,7 @@
 }
 .gp-comment-votes {
   display: flex;
-  gap: 8px;
+  gap: $space-2;
   margin-top: auto;
 }
 .gp-comment-votes button {
@@ -172,11 +173,11 @@
   align-items: center;
   gap: 6px;
   padding: 5px 11px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid #ffffff2b;
   background: #ffffff0d;
   color: var(--ink);
-  font-size: 13px;
+  font-size: $fs-sm;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
@@ -203,8 +204,8 @@
 /* Comment form after rating */
 .gp-comment-ask,
 .gp-comment-form {
-  margin-top: 12px;
-  padding: 20px;
+  margin-top: $space-3;
+  padding: $space-5;
   border-radius: 22px;
 }
 .gp-comment-ask p {
@@ -219,7 +220,7 @@
 }
 .gp-comment-form h3 {
   margin: 0 0 12px;
-  font-size: 18px;
+  font-size: $fs-lg;
 }
 .gp-avatar-pick {
   display: grid;
@@ -251,12 +252,12 @@
 }
 .gp-comment-form label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: $space-3;
 }
 .gp-comment-form label span {
   display: block;
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: $fs-sm;
   color: var(--v4);
 }
 .gp-comment-form input,
@@ -280,7 +281,7 @@
 .gp-comment-form small {
   display: block;
   text-align: end;
-  margin-top: 4px;
+  margin-top: $space-1;
   color: var(--v4);
 }
 .gp-comment-form .btn[disabled] {
@@ -319,7 +320,7 @@
 }
 /* Rate and comment entry point after the Comments section; the form opens in the sheet dialog */
 .gp-ratecta {
-  margin-top: 8px;
+  margin-top: $space-2;
   max-width: 980px;
 }
 .gp-ratecta-card {
@@ -338,7 +339,7 @@
 }
 .gp-ratecta-card h2 {
   margin: 0 0 4px;
-  font-size: 22px;
+  font-size: $fs-xl;
 }
 .gp-ratecta-card p {
   margin: 0;
@@ -351,7 +352,7 @@
   margin-top: 0;
 }
 .gp-ratedialog .gp-dialog-body {
-  gap: 12px;
+  gap: $space-3;
 }
 
 .privacy-content {
@@ -383,7 +384,7 @@
 .gp-skel-line {
   display: block;
   height: 14px;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   background: linear-gradient(90deg, #ffffff0a 25%, #ffffff1f 50%, #ffffff0a 75%);
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
@@ -404,7 +405,7 @@
 }
 .gp-retry {
   border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent);
-  border-radius: 12px;
+  border-radius: $radius-md;
   padding: 5px 14px;
   background: color-mix(in srgb, var(--v4) 10%, transparent);
   color: var(--ink);

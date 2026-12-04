@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* ===== News page: featured slider additions (the rest is shared with the Games overview: .gm-hero, .gm-feat, .gm-slide) ===== */
 .nw-chips {
@@ -20,7 +21,7 @@
 @include tokens.tablet-up {
   .nw-slide-text {
     padding: 22px 28px 0;
-    font-size: 16px;
+    font-size: $fs-md;
   }
 }
 .nw-feat .gm-arrow {
@@ -38,7 +39,7 @@
   overflow: hidden;
 }
 .nw-card-date {
-  font-size: 13px;
+  font-size: $fs-sm;
   color: var(--mute);
   white-space: nowrap;
 }

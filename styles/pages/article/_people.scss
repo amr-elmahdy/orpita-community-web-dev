@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* Article people cards and callout */
 .ar-people {
@@ -6,16 +7,16 @@
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: $space-3;
 }
 .ar-people li {
   min-width: 0;
   display: grid;
   grid-template-columns: 56px 1fr;
   column-gap: 14px;
-  row-gap: 4px;
+  row-gap: $space-1;
   align-items: center;
-  padding: 16px;
+  padding: $space-4;
   border-radius: 20px;
 }
 .ar-people i {
@@ -39,7 +40,7 @@
   color: var(--ink);
 }
 .ar-people span {
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.5;
   color: var(--mute);
 }
@@ -83,7 +84,7 @@
       grid-template-columns: 1fr;
       align-content: start;
       justify-items: start;
-      row-gap: 8px;
+      row-gap: $space-2;
       padding: 22px;
     }
   .ar-people i {
@@ -94,7 +95,7 @@
       padding: 32px 32px 16px 36px;
     }
   .ar-callout p {
-      font-size: 18px;
+      font-size: $fs-lg;
     }
 }
 @media (hover: hover) and (pointer: fine) {

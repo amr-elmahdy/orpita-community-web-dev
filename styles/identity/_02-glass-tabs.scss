@@ -1,4 +1,5 @@
 /* v4: one-shape tabs, no outlines, deeper glass */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) .game-dossier,
 body:has(.hero9, nav) .chapter-card,
 body:has(.hero9, nav) #story .journey-news .nc,
@@ -82,7 +83,7 @@ body:has(.hero9, nav) .workflow::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: $z-below;
   pointer-events: none;
   background: linear-gradient(
     145deg,
@@ -183,7 +184,7 @@ body:has(.hero9, nav) .ticker-toggle {
   display: none !important;
 }
 body:has(.hero9, nav) .join-roles .section-action {
-  margin-top: 32px;
+  margin-top: $space-7;
 }
 body:has(.hero9, nav) .join-roles .section-action .btn {
   background: var(--v3) !important;
@@ -211,11 +212,11 @@ body:has(.hero9, nav) .timeline-scroll .journey-step {
   scroll-snap-align: start;
 }
 body:has(.hero9, nav) .mq {
-  padding-bottom: 20px !important;
+  padding-bottom: $space-5 !important;
 }
 @media (max-width: 759px) {
   body:has(.hero9, nav) .mq {
-    padding-bottom: 16px !important;
+    padding-bottom: $space-4 !important;
   }
 }
 body:has(.hero9, nav) #join.closing-connect {
@@ -230,7 +231,7 @@ body:has(.hero9, nav) #join.closing-connect {
   box-shadow: none !important;
 }
 body:has(.hero9, nav) #join .closing-paths {
-  gap: 24px;
+  gap: $space-6;
 }
 body:has(.hero9, nav) #join .closing-path {
   background: rgba(255, 255, 255, 0.045) !important;
@@ -262,7 +263,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid {
   display: flex !important;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px !important;
+  gap: $space-3 !important;
   max-width: 940px !important;
   margin: 0 auto;
 }
@@ -270,22 +271,22 @@ body:has(.hero9, nav) #who-can-join .role {
   position: relative;
   flex-direction: row !important;
   align-items: center;
-  gap: 12px !important;
+  gap: $space-3 !important;
   text-align: left;
   padding: 9px 18px 9px 9px;
-  border-radius: 18px;
+  border-radius: $radius-lg;
   background: rgba(255, 255, 255, 0.05);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 body:has(.hero9, nav) #who-can-join .role[data-new="true"] {
-  padding-right: 56px;
+  padding-right: $space-9;
 }
 body:has(.hero9, nav) #who-can-join .role .role-icon {
   position: static !important;
   width: 38px !important;
   height: 38px !important;
-  border-radius: 12px !important;
+  border-radius: $radius-md !important;
   background: rgba(185, 164, 255, 0.14) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -298,7 +299,7 @@ body:has(.hero9, nav) #who-can-join .role .role-icon svg {
   height: 20px !important;
 }
 body:has(.hero9, nav) #who-can-join .role-label {
-  font-size: 12px !important;
+  font-size: $fs-xs !important;
   max-width: none !important;
   line-height: 1.35;
   color: var(--ink) !important;
@@ -329,7 +330,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
     padding-right: 44px;
   }
   body:has(.hero9, nav) #who-can-join .role-label {
-    font-size: 11px !important;
+    font-size: $fs-2xs !important;
   }
   body:has(.hero9, nav) #who-can-join .role .role-icon {
     width: 34px !important;
@@ -343,7 +344,7 @@ body:has(.hero9, nav) #who-can-join .roles-heading {
   margin-bottom: 22px !important;
 }
 body:has(.hero9, nav) #who-can-join .section-action {
-  margin-top: 24px !important;
+  margin-top: $space-6 !important;
 }
 body:has(.hero9, nav) .work-glass,
 body:has(.hero9, nav) .work-glass-backdrop {
@@ -385,7 +386,7 @@ body:has(.hero9, nav) #who-can-join .section-action .btn {
   color: #fff !important;
   border: 0 !important;
   padding: 15px 24px !important;
-  font-size: 13px !important;
+  font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
@@ -409,7 +410,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   transform: none !important;
   font-size: 6.5px !important;
   padding: 3px 4px !important;
-  border-radius: 4px !important;
+  border-radius: $radius-xs !important;
   background: var(--v3) !important;
   color: #fff !important;
   letter-spacing: 0.06em;

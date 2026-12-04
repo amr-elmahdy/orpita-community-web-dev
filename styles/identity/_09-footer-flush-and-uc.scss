@@ -1,6 +1,7 @@
 /* v16 footer: flush, edge to edge, grouped */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) footer.orp-footed {
-  margin-top: 72px !important;
+  margin-top: $space-10 !important;
   padding: 0 !important;
 }
 body:has(.hero9, nav) .orp-foot {
@@ -45,7 +46,7 @@ body:has(.hero9, nav) .orp-foot {
   }
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
+    gap: $space-6 $space-4;
   }
   .orp-foot .of-brand {
     grid-column: 1/-1;
@@ -88,7 +89,7 @@ body:has(.hero9, nav) .orp-foot {
 }
 .orp-uc .acts {
   display: flex;
-  gap: 12px;
+  gap: $space-3;
   justify-content: center;
   flex-wrap: wrap;
 }

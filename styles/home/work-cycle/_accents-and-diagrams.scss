@@ -44,7 +44,7 @@
 }
 .work-panel p {
   position: relative;
-  z-index: 1;
+  z-index: $z-raised;
 }
 @keyframes work-mascot-float {
   50% {
@@ -70,7 +70,7 @@
   border: 1px solid #b99add30;
   border-radius: 50%;
   transform: rotate(-9deg);
-  z-index: -1;
+  z-index: $z-below;
 }
 .phase-diagram:after {
   width: 64%;
@@ -135,7 +135,7 @@
   height: 148px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: $space-6;
 }
 .jam-diagram .phase-diagram {
   width: 44%;
@@ -172,7 +172,7 @@
   letter-spacing: -0.04em;
 }
 .roles-heading p {
-  font-size: 13px;
+  font-size: $fs-sm;
   color: #a99bbd;
   line-height: 1.8;
   max-width: 380px;
@@ -239,7 +239,7 @@
   border: 1px solid #c29cdd36;
   background: #a276c912;
   padding: 3px 6px;
-  border-radius: 4px;
+  border-radius: $radius-xs;
   margin-top: -7px;
 }
 @include tablet-up {
@@ -346,7 +346,7 @@
   }
   .jam-diagram .jam-art {
     width: 63% !important;
-    gap: 12px;
+    gap: $space-3;
     height: 105px;
   }
   .jam-diagram .jam-art img {
@@ -359,7 +359,7 @@
     font-size: 29px;
   }
   .roles-heading p {
-    font-size: 12px;
+    font-size: $fs-xs;
     max-width: 285px;
   }
   .join-roles .roles-heading {
@@ -372,7 +372,7 @@
   .role-icon {
     width: 64px;
     height: 64px;
-    border-radius: 18px;
+    border-radius: $radius-lg;
   }
   .role-icon svg {
     width: 26px;

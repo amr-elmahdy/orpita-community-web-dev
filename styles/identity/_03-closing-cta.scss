@@ -1,4 +1,5 @@
 /* closing CTA v2: composition */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) #join.closing-connect {
   position: relative;
   overflow: hidden;
@@ -6,7 +7,7 @@ body:has(.hero9, nav) #join.closing-connect {
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
   border-radius: 32px !important;
-  padding: 56px !important;
+  padding: $space-9 !important;
 }
 body:has(.hero9, nav) #join.closing-connect:before {
   display: block !important;
@@ -25,17 +26,17 @@ body:has(.hero9, nav) #join.closing-connect:before {
   );
   filter: blur(36px);
   pointer-events: none;
-  z-index: 0;
+  z-index: $z-base;
 }
 body:has(.hero9, nav) #join.closing-connect > * {
   position: relative;
-  z-index: 1;
+  z-index: $z-raised;
 }
 @media (min-width: 900px) {
   body:has(.hero9, nav) #join.closing-connect {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
-    column-gap: 56px;
+    column-gap: $space-9;
     align-items: center;
   }
   body:has(.hero9, nav) #join .closing-intro {
@@ -53,7 +54,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
   }
   body:has(.hero9, nav) #join .closing-path:first-child {
     padding: 36px !important;
-    border-radius: 24px;
+    border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
       rgba(124, 90, 224, 0.5),
@@ -63,7 +64,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
     backdrop-filter: blur(20px) !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child h3 {
-    font-size: 28px;
+    font-size: $fs-2xl;
     color: #fff;
   }
   body:has(.hero9, nav) #join .closing-path:first-child p {
@@ -74,7 +75,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
     color: #2a1b66 !important;
     font-weight: 600;
     padding: 15px 26px;
-    font-size: 13px;
+    font-size: $fs-sm;
     box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6) !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child {
@@ -91,7 +92,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
     margin: 0;
   }
   body:has(.hero9, nav) #join .closing-path:last-child h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
     margin: 0;
     flex: 1 1 auto;
   }
@@ -131,7 +132,7 @@ body:has(.hero9, nav) #join.closing-connect > * {
   }
   body:has(.hero9, nav) #join .closing-path:last-child h3 {
     margin: 8px 0 14px;
-    font-size: 18px;
+    font-size: $fs-lg;
   }
 }
 body:has(.hero9, nav) :is(#zz, main) .games-all a.btn,
@@ -140,7 +141,7 @@ body:has(.hero9, nav) :is(#zz, main) .journey-all a.btn {
   color: #fff !important;
   border: 0 !important;
   padding: 15px 24px !important;
-  font-size: 13px !important;
+  font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
@@ -221,12 +222,12 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     padding: 44px !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child h3 {
-    font-size: 36px;
+    font-size: $fs-3xl;
     line-height: 1.2;
     margin: 22px 0 16px;
   }
   body:has(.hero9, nav) #join .closing-path:first-child p {
-    font-size: 14px;
+    font-size: $fs-base;
     max-width: 420px;
   }
 }

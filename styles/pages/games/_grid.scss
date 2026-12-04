@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* all games: filter, sort, grid */
 .gm-tools {
@@ -80,7 +81,7 @@
 .gm-sel-list li {
   padding: 9px 12px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: $fs-base;
   white-space: nowrap;
   color: var(--v5);
   cursor: pointer;
@@ -148,7 +149,7 @@
 }
 .gm-card-icon {
   position: absolute;
-  z-index: 1;
+  z-index: $z-raised;
   inset-inline-start: 14px;
   bottom: 12px;
   width: 68px;
@@ -179,11 +180,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: $z-raised;
 }
 .gm-card-sum {
   margin: 0;
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.5;
   color: #b9b0dc;
 }
@@ -203,7 +204,7 @@
 }
 .gm-card-actions {
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: $space-1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,7 +214,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: $fs-base;
   font-weight: 600;
   color: var(--v4-hi);
 }
@@ -229,11 +230,11 @@
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid #ffffff2b;
   background: #ffffff12;
   color: var(--ink);
-  font-size: 13px;
+  font-size: $fs-sm;
   text-decoration: none;
 }
 .gm-card-play svg {
@@ -259,7 +260,7 @@
 .gm-pager {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: $space-2;
   margin-top: 22px;
 }
 .gm-pager button {
@@ -268,12 +269,12 @@
   min-width: 40px;
   height: 40px;
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: $radius-md;
   border: 1px solid #ffffff24;
   background: #ffffff0f;
   color: var(--v5);
   font: inherit;
-  font-size: 14px;
+  font-size: $fs-base;
   cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease;
 }

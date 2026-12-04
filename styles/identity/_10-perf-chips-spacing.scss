@@ -1,4 +1,5 @@
 /* v17 perf: hero background layers do no work while the hero is off screen */
+@use "../base/tokens" as *;
 html.orp-hero-off #hero10-wave,
 html.orp-hero-off #hero12-mascots {
   display: none !important;
@@ -12,7 +13,7 @@ html.orp-hero-off .hero9 *:after {
 /* v17 footer icon row */
 .orp-foot .of-top {
   grid-template-columns: 1.2fr 0.78fr 0.78fr 0.9fr 1.15fr;
-  gap: 32px;
+  gap: $space-7;
 }
 .orp-foot .of-dc {
   grid-column: auto;
@@ -21,7 +22,7 @@ html.orp-hero-off .hero9 *:after {
 .orp-foot .of-icons {
   display: grid;
   grid-template-columns: repeat(4, 40px);
-  gap: 8px;
+  gap: $space-2;
   margin-top: 18px;
 }
 .orp-foot a.of-ic {
@@ -68,7 +69,7 @@ html.orp-hero-off .hero9 *:after {
 @media (max-width: 560px) {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
+    gap: $space-6 $space-4;
   }
   .orp-foot .of-col:last-child {
     grid-column: 1/-1;
@@ -90,16 +91,16 @@ html.orp-hero-off .hero9 *:after {
 }
 @media (max-width: 560px) {
   .orp-foot .of-col h4 {
-    font-size: 18px !important;
+    font-size: $fs-lg !important;
   }
 }
 .orp-foot .of-icons {
-  gap: 8px;
+  gap: $space-2;
 }
 .orp-foot a.of-ic {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: $radius-md;
 }
 .orp-foot a.of-ic svg {
   width: 19px;
@@ -111,7 +112,7 @@ body:has(.hero9, nav) #join .orp-roles {
   grid-template-rows: repeat(2, auto);
   grid-auto-flow: column;
   grid-auto-columns: max-content;
-  gap: 8px !important;
+  gap: $space-2 !important;
   justify-content: start;
   overflow-x: auto;
   overflow-y: hidden;

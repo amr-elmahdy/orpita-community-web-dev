@@ -1,4 +1,5 @@
 /* v28 nav: direct links */
+@use "../base/tokens" as *;
 .orp-ln {
   text-decoration: none;
 }
@@ -33,7 +34,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 54px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   background: var(--v3);
   color: #fff;
   font-size: 17px;

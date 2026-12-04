@@ -44,13 +44,13 @@
 #join.closing-connect h2.section-title + p {
   text-align: left !important;
   margin: 17px 0 0 !important;
-  font-size: 13px !important;
+  font-size: $fs-sm !important;
   max-width: 600px !important;
 }
 #join .closing-paths {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: $space-5;
 }
 #join .closing-path {
   display: flex;
@@ -78,7 +78,7 @@
   margin: 17px 0 13px;
 }
 #join .closing-path p {
-  font-size: 12px;
+  font-size: $fs-xs;
   line-height: 1.85;
   color: #ac9ebb;
   margin: 0 0 25px;
@@ -87,7 +87,7 @@
 #join .closing-path .btn {
   margin-top: auto;
   padding: 13px 18px;
-  font-size: 11px;
+  font-size: $fs-2xs;
 }
 #join .closing-path .closing-business {
   background: #332343 !important;
@@ -109,7 +109,7 @@
     line-height: 1.2 !important;
   }
   #join.closing-connect h2.section-title + p {
-    font-size: 12px !important;
+    font-size: $fs-xs !important;
     line-height: 1.85 !important;
   }
   #join .closing-paths {
@@ -125,7 +125,7 @@
     margin-top: 14px;
   }
   #join .closing-path p {
-    font-size: 12px;
+    font-size: $fs-xs;
     margin-bottom: 22px;
   }
 }

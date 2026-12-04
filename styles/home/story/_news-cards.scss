@@ -80,12 +80,12 @@
     padding: 19px;
   }
   #story .journey-news .nc-copy h3 {
-    font-size: 18px;
+    font-size: $fs-lg;
     line-height: 1.45;
     margin: 11px 0;
   }
   #story .journey-news .nc-copy p {
-    font-size: 12px;
+    font-size: $fs-xs;
   }
   #story .journey-news .archive-caption {
     inset: 20px;

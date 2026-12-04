@@ -1,8 +1,9 @@
 /* v14 footer + navbar */
+@use "../base/tokens" as *;
 body:has(.hero9, nav) footer.orp-footed {
   border: 0 !important;
   padding: 0 0 28px !important;
-  margin-top: 56px !important;
+  margin-top: $space-9 !important;
 }
 body:has(.hero9, nav) footer.orp-footed > .wrap {
   display: none !important;
@@ -27,7 +28,7 @@ body:has(.hero9, nav) .orp-foot {
 .orp-foot .of-top {
   display: grid;
   grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 1.25fr;
-  gap: 40px;
+  gap: $space-8;
 }
 .orp-foot .of-brand img {
   height: 34px;
@@ -36,14 +37,14 @@ body:has(.hero9, nav) .orp-foot {
 }
 .orp-foot .of-brand b {
   display: block;
-  font-size: 18px;
+  font-size: $fs-lg;
   font-weight: 600;
   color: #fff;
   letter-spacing: -0.01em;
 }
 .orp-foot .of-brand p {
   margin: 10px 0 0;
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: var(--mute);
   max-width: 280px;
@@ -59,15 +60,15 @@ body:has(.hero9, nav) .orp-foot {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: $space-1;
 }
 .orp-foot .of-col a,
 .orp-foot .of-up {
   color: #e6e0f5 !important;
-  font-size: 14px;
+  font-size: $fs-base;
   padding: 7px 12px;
   margin: 0 0 0 -12px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -84,12 +85,12 @@ body:has(.hero9, nav) .orp-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
   margin-top: 34px;
-  padding-top: 20px;
+  padding-top: $space-5;
   background: linear-gradient(90deg, transparent, rgba(201, 184, 255, 0));
   color: #b9aedc;
-  font-size: 13px;
+  font-size: $fs-sm;
   position: relative;
 }
 .orp-foot .of-bot:before {
@@ -135,7 +136,7 @@ body:has(.hero9, nav) .orp-foot {
     align-items: center;
   }
   .orp-foot .of-bot {
-    margin-top: 24px;
+    margin-top: $space-6;
   }
 }
 /* navbar */
@@ -174,9 +175,9 @@ body:has(.hero9, nav) nav {
 }
 body:has(.hero9, nav) nav .nl a {
   position: relative;
-  z-index: 1;
+  z-index: $z-raised;
   padding: 9px 16px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   color: var(--mute) !important;
   transition: color 0.25s ease;
 }
@@ -189,7 +190,7 @@ body:has(.hero9, nav) nav .nl a:is(:hover, :focus-visible, .orp-on) {
   top: 0;
   height: 100%;
   width: 0;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   background: rgba(124, 89, 210, 0.32);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   opacity: 0;
@@ -198,7 +199,7 @@ body:has(.hero9, nav) nav .nl a:is(:hover, :focus-visible, .orp-on) {
     transform 0.38s cubic-bezier(0.645, 0.045, 0.355, 1),
     width 0.38s cubic-bezier(0.645, 0.045, 0.355, 1),
     opacity 0.25s ease;
-  z-index: 0;
+  z-index: $z-base;
 }
 body:has(.hero9, nav) nav .lang {
   background: rgba(255, 255, 255, 0.07) !important;
@@ -237,10 +238,10 @@ body:has(.hero9, nav) nav .lang a {
 @media (max-width: 759px) {
   body:has(.hero9, nav) nav {
     padding: 8px 8px 8px 14px !important;
-    gap: 8px !important;
+    gap: $space-2 !important;
   }
   body:has(.hero9, nav) nav .nr {
-    gap: 8px !important;
+    gap: $space-2 !important;
   }
   body:has(.hero9, nav) nav .lang a {
     padding: 8px 10px;
@@ -267,7 +268,7 @@ body:has(.hero9, nav) nav .lang a {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px;
+  padding: $space-3;
   background: #202225;
 }
 .orp-foot .of-dc-logo {
@@ -364,7 +365,7 @@ body:has(.hero9, nav) nav .lang a {
 .orp-foot .of-dc-btn {
   margin: 10px 12px 12px;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   text-align: center;
   font: 600 13px/1 Sora, sans-serif;
   color: #fff !important;

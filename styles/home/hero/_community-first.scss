@@ -51,7 +51,7 @@
 }
 @include below-desktop {
   .mq .mqt span {
-    font-size: 11px;
+    font-size: $fs-2xs;
     padding-right: 42px;
   }
 }

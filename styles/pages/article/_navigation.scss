@@ -1,3 +1,4 @@
+@use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* On this page rail: desktop only, fixed in the right margin beside the reading column */
 .ar-rail {
@@ -85,7 +86,7 @@
     }
   .ar-rail-facts dd {
       margin: 0;
-      font-size: 13px;
+      font-size: $fs-sm;
       font-weight: 600;
       color: var(--v5);
     }
@@ -102,13 +103,13 @@
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: $space-3;
 }
 .ar-steps li {
   min-width: 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 16px;
+  column-gap: $space-4;
   align-items: center;
   padding: 18px 20px;
   border-radius: 20px;
@@ -132,7 +133,7 @@
   color: transparent;
 }
 .ar-steps span {
-  font-size: 16px;
+  font-size: $fs-md;
   line-height: 1.45;
   color: var(--ink);
 }

@@ -1,5 +1,6 @@
 // Original hero and marquee styles.
 /* ===== hero ===== */
+@use "../base/tokens" as *;
 .hero {
   min-height: 100svh;
   padding: 90px 0 40px;
@@ -67,7 +68,7 @@
   top: 0;
   translate: -50% -50%;
   padding: 7px 12px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   font: 500 12px "JetBrains Mono";
   color: var(--v5);
   background: linear-gradient(135deg, #ffffff22, #ffffff08);
@@ -123,11 +124,11 @@
   gap: 10px;
   align-items: center;
   padding: 6px 14px 6px 6px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
   border: 1px solid #ffffff1f;
   background: #ffffff08;
   color: var(--mute);
-  font-size: 13px;
+  font-size: $fs-sm;
   backdrop-filter: blur(10px);
 }
 .pill b {
@@ -138,7 +139,7 @@
   color: #fff;
   font: 600 11px Sora;
   padding: 5px 10px;
-  border-radius: 99px;
+  border-radius: $radius-pill;
 }
 .pill b:before {
   content: "";
@@ -160,10 +161,10 @@ h1 {
   letter-spacing: -0.045em;
 }
 .sub {
-  font-size: 18px;
+  font-size: $fs-lg;
   color: var(--mute);
   max-width: 480px;
-  margin-bottom: 32px;
+  margin-bottom: $space-7;
 }
 .acts {
   display: flex;
@@ -176,7 +177,7 @@ h1 {
   justify-content: start;
   gap: 30px;
   margin-top: 44px;
-  padding-top: 24px;
+  padding-top: $space-6;
   border-top: 1px solid var(--line);
 }
 .meta b {
@@ -185,7 +186,7 @@ h1 {
   letter-spacing: -0.04em;
 }
 .meta > div > span {
-  font-size: 13px;
+  font-size: $fs-sm;
   color: var(--mute);
 }
 .scroll {
@@ -197,7 +198,7 @@ h1 {
   width: 22px;
   height: 36px;
   border: 1.5px solid #ffffff44;
-  border-radius: 12px;
+  border-radius: $radius-md;
 }
 .scroll:after {
   content: "";

@@ -42,6 +42,17 @@ function withoutKeyframes(text) {
     return lines.join('\n');
 }
 
+// Token values, so a measurement counts the value a declaration resolves to, not the
+// variable name: replacing 14px with $fs-base is not a new font size.
+const tokenValues = new Map();
+for (const match of readFileSync(join(STYLES, 'base', '_tokens.scss'), 'utf8').matchAll(/^\$([a-z0-9-]+):\s*([^;]+);/gim)) {
+    const value = match[2].trim();
+    if (/^-?\d+(\.\d+)?(px)?$/.test(value)) tokenValues.set(match[1], value);
+}
+const resolveTokens = (text) => text.replace(/\$([a-z0-9-]+)\b/g, (whole, name) => tokenValues.get(name) ?? whole);
+// A value's !important flag is not a different size, radius or layer.
+const valueOf = (raw) => raw.replace(/\s*!important\s*$/, '').replace(/\s+/g, '');
+
 const files = walk(STYLES).sort();
 const metrics = {
     files: files.length,
@@ -75,6 +86,7 @@ const classNames = new Set();
 
 for (const file of files) {
     const text = readFileSync(file, 'utf8');
+    const resolved = resolveTokens(text);
     const layer = layerOf(file);
     layers[layer] ??= { files: 0, lines: 0, important: 0, rules: 0 };
     const lines = text.split('\n').length;
@@ -92,13 +104,13 @@ for (const file of files) {
     for (const match of text.matchAll(/#([0-9a-fA-F]{3,8})\b/g)) { metrics.hex += 1; hexes.add(match[1].toLowerCase()); }
     metrics.rgba += (text.match(/rgba?\(/g) || []).length;
     metrics.vars += (text.match(/var\(--/g) || []).length;
-    for (const match of text.matchAll(/font-size:\s*([^;]+);/g)) {
-        const value = match[1].replace(/\s+/g, '');
+    for (const match of resolved.matchAll(/font-size:\s*([^;]+);/g)) {
+        const value = valueOf(match[1]);
         fontSizes.add(value);
         if (/^\d+(\.\d+)?px/.test(value)) metrics.fontSizePx += 1;
     }
-    for (const match of text.matchAll(/border-radius:\s*([^;]+);/g)) radii.add(match[1].replace(/\s+/g, ''));
-    for (const match of text.matchAll(/z-index:\s*([^;]+);/g)) zIndexes.add(match[1].replace(/\s+/g, ''));
+    for (const match of resolved.matchAll(/border-radius:\s*([^;]+);/g)) radii.add(valueOf(match[1]));
+    for (const match of resolved.matchAll(/z-index:\s*([^;]+);/g)) zIndexes.add(valueOf(match[1]));
     for (const match of text.matchAll(/@media[^{]*?(\d+)px/g)) breakpoints.add(match[1]);
     metrics.rawMedia += (text.match(/@media/g) || []).length;
     metrics.mixinMedia += (text.match(/@include tokens\./g) || []).length;

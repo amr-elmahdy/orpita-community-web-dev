@@ -6,7 +6,7 @@
 .cg-hero {
   padding: 116px 0 24px;
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 .cg-hero h1 {
   font: 700 clamp(34px, 8vw, 64px)/1 $font-display;
@@ -16,12 +16,12 @@
 
 /* The index: every group, in order, as jump links. */
 .cg-index {
-  margin-top: 8px;
+  margin-top: $space-2;
 }
 .cg-index ol {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
+  gap: $space-2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -31,11 +31,11 @@
   align-items: baseline;
   gap: 10px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: $radius-md;
   background: #ffffff08;
   box-shadow: inset 0 0 0 1px #ffffff14;
   color: #e8defd;
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.35;
   text-decoration: none;
   transition: background 0.18s ease, box-shadow 0.18s ease;
@@ -62,7 +62,7 @@
   grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: 4px 14px;
-  margin-bottom: 20px;
+  margin-bottom: $space-5;
 }
 .cg-group-n {
   font: 700 12px/1 $font-mono;
@@ -87,7 +87,7 @@
 /* The comparison grid: similar components sit next to each other. */
 .cg-grid {
   display: grid;
-  gap: 16px;
+  gap: $space-4;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
@@ -139,14 +139,14 @@
 }
 .cg-body {
   display: grid;
-  gap: 16px;
+  gap: $space-4;
   min-width: 0;
 }
 .cg-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
 }
 .cg-t {
   font: 700 clamp(30px, 6vw, 56px)/1.02 $font-display;
@@ -155,7 +155,7 @@
 }
 .cg-h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: $fs-xl;
   line-height: 1.25;
   color: #fff;
 }
@@ -176,14 +176,14 @@
 .cg-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: $space-4;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .cg-swatches li {
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   justify-items: start;
 }
 .cg-swatches code {
@@ -194,7 +194,7 @@
   display: block;
   width: 72px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: $radius-md;
   box-shadow: inset 0 0 0 1px #ffffff1f;
 }
 .cg-icons {
@@ -207,7 +207,7 @@
 }
 .cg-icons li {
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   justify-items: center;
   width: 110px;
 }
@@ -225,7 +225,7 @@
 .cg-glass {
   padding: 16px 18px;
   border-radius: 16px;
-  font-size: 14px;
+  font-size: $fs-base;
   color: #e8defd;
 }
 .cg-grad {
@@ -250,17 +250,17 @@
 .cg-work-head {
   display: grid;
   justify-items: start;
-  gap: 8px;
+  gap: $space-2;
   padding: 0;
 }
 .cg-split {
-  margin-top: 8px;
-  padding-top: 16px;
+  margin-top: $space-2;
+  padding-top: $space-4;
   border-top: 1px dashed #ffffff1a;
 }
 .cg-stack {
   display: grid;
-  gap: 20px;
+  gap: $space-5;
   justify-items: start;
 }
 .cg-slider {
@@ -268,7 +268,7 @@
   display: grid;
   grid-auto-flow: column;
   align-items: center;
-  gap: 12px;
+  gap: $space-3;
   min-height: 56px;
 }
 .cg-row.cg-top {
@@ -291,7 +291,7 @@
 .cg-board {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 20px;
+  gap: $space-5;
   max-width: 420px;
 }
 .cg-inv {
@@ -299,11 +299,11 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 8px;
+  gap: $space-2;
   max-width: 80ch;
 }
 .cg-inv li {
-  font-size: 14px;
+  font-size: $fs-base;
   line-height: 1.6;
   color: #c4b7e0;
 }
@@ -337,8 +337,8 @@
   color: var(--v4);
 }
 .cg-article-part + .cg-article-part {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: $space-7;
+  padding-top: $space-6;
   border-top: 1px dashed #ffffff1a;
 }
 /* Article blocks reveal on scroll on their own page; here they are always shown. */
@@ -372,8 +372,8 @@
 .cg-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: $space-2;
+  font-size: $fs-base;
   font-weight: 600;
   color: #d9caff;
   text-decoration: none;
