@@ -79,18 +79,18 @@ By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
-| `base/` | 6 | 792 | 21 |
+| `base/` | 7 | 869 | 21 |
 | `entry` | 1 | 58 | 0 |
-| `home/` | 9 | 4,571 | 118 |
-| `identity/` | 16 | 3,022 | 474 |
-| `pages/` | 26 | 6,724 | 44 |
+| `home/` | 9 | 4,527 | 116 |
+| `identity/` | 16 | 3,008 | 471 |
+| `pages/` | 26 | 6,703 | 44 |
 
 The budget now sits on the real numbers: every counter is pinned to what the tree measures, so any new
 rule, colour, selector or media query has to be paid for by removing one. That is phase 13 of
 `docs/refactor-plan.md` in place. The two counters that the theme pass pushed up (token references 647 -> 740
 and lines 15,159 -> 15,167) moved with it, and everything else ratcheted down to the improved numbers:
 files 74 -> 58, `!important` 671 -> 657, hex 768 -> 672, distinct hex 397 -> 360, `rgba()` 211 -> 194,
-distinct font sizes 76 -> 65, id hacks 29 -> 0, `:has()` 463 -> 0, duplicate selectors 208 -> 147.
+distinct font sizes 76 -> 65, id hacks 29 -> 0, `:has()` 463 -> 0, duplicate selectors 208 -> 145.
 
 A refactor that lowers a counter lowers the budget in the same commit, so the gate keeps the gain.
 
@@ -99,6 +99,33 @@ white alpha ramp, and 226 literals across the tree now reference those names. Th
 byte-identical to the build before the change, so no pixel moved; `hex` fell from 672 to 446 and the
 remaining distinct colours (360) are the next increment. The accent and ink family followed (`$c-accent`,
 `$c-accent-mid`, `$c-accent-deep`, `$c-ink-pale`, `$c-ink-mute`, `$c-mute`, `$c-violet-deep`, `$c-ink-deep` and
-the three black alpha steps), another 56 literals, again byte-identical output. The accent and ink family followed (`$c-accent`,
-`$c-accent-mid`, `$c-accent-deep`, `$c-ink-pale`, `$c-ink-mute`, `$c-mute`, `$c-violet-deep`, `$c-ink-deep` and
 the three black alpha steps), another 56 literals, again byte-identical output.
+
+## What is left, and why it is left
+
+Four things in `docs/refactor-plan.md` are open. None of them is unfinished work in the sense of "half
+done"; each one stops at a boundary where continuing changes something a person has to sign off on, or
+where the cost is not worth the risk.
+
+**The palette.** 446 distinct colour literals in 550 uses, of which 33 matched a token that already
+existed and now use it. The other 517 are bespoke colours that appear once or twice each. Turning them
+into a small palette means choosing a new colour for most of them, so every page changes appearance, and
+the pixel guard cannot check it because the change is the point. That is the owner's decision, not a
+refactor step.
+
+**The one-off widths.** Nine widths outside the scale (520, 560, 640, 700, 860, 1000, 1024, 1100, 1600)
+are used once or twice each. Folding them into a three-step scale moves layout at exactly those widths,
+which needs before/after images at each one. Left as they are rather than folded on a guess.
+
+**The two-letter class names.** `.gs`, `.gt`, `.nc`, `.mq` and their neighbours are named in the TSX
+markup, so renaming them is a component change with the pixel guard as the only safety net. Not started.
+
+**The layering behind the duplicate selectors.** 139 selectors are defined in more than one file, and
+only 2 of those were literally identical blocks. The rest are the override architecture: `base/` sets a
+rule, `home/` or `identity/` overrides part of it later. Flattening that means moving rules between
+files while preserving which declaration wins, across about 30 files, one guard run each. It is real
+architecture, not accidental duplication, so it is documented rather than restructured.
+
+The same goes for phase 12, removing classes the markup no longer uses: the scripted attempt broke the
+cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class pass with the guard
+behind it.
