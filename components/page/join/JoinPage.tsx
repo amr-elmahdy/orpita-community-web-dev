@@ -125,8 +125,8 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 Ready to apply?
               </h2>
               <p className="jn-close-line">
-                The form takes under five minutes, and you can send it any time before
-                Season 3 starts.
+                The form asks about your track, your work, and the part of the team you want
+                to join.
               </p>
               <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                 Open the form <Arrow />
