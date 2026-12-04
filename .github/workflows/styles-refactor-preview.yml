@@ -1,0 +1,31 @@
+name: Styles refactor preview
+# Builds every phase branch of the styles refactor and deploys it to one ephemeral channel on
+# the dedicated preview site (noindex), so the same URL always shows the newest phase:
+# orpita-community-preview--styles-refactor-<hash>.web.app
+# It never touches orpita-community.web.app and never replaces the preview site's live channel.
+on:
+  push:
+    branches: ['cg/style-phase-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run identity
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: orpita-community
+          channelId: styles-refactor
+          expires: 30d
