@@ -33,3 +33,26 @@ jobs:
       - name: Preview URL
         run: |
           echo "Preview channel: ${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+
+  # Runs after the deploy so every phase push is checked against the committed pixel baseline in
+  # tests/visual-baseline. Fails the run when a page moved by more than the threshold, and keeps
+  # the diff images as an artifact either way.
+  visual:
+    needs: preview
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Pixel diff against the baseline
+        run: npm run visual:regression -- --base https://orpita-community-preview--styles-refactor-hxv8n8b2.web.app
+      - name: Upload diff images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: tests/output/visual
+          if-no-files-found: ignore

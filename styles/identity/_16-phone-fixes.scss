@@ -28,7 +28,7 @@
   }
   body:has(.hero9, nav) :is(#zz, main) .slide .btn.sm {
     font-size: $fs-xs !important;
-    padding: 8px 16px;
+    padding: $space-2 $space-4;
   }
   body:has(.hero9, nav) nav .btn.sm {
     min-height: 44px !important;

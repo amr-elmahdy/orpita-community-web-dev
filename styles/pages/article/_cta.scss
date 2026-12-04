@@ -79,7 +79,7 @@
   .ar-banner {
       width: min(1000px, calc(100vw - 80px));
       margin-inline: calc((720px - min(1000px, 100vw - 80px)) / 2);
-      padding: 56px 40px 40px;
+      padding: $space-9 $space-8 $space-8;
       gap: $space-5;
     }
   .ar-banner h2 {

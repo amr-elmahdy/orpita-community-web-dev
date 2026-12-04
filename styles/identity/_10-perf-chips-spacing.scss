@@ -69,7 +69,7 @@ html.orp-hero-off .hero9 *:after {
 @media (max-width: 560px) {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
+    gap: $space-6 $space-4;
   }
   .orp-foot .of-col:last-child {
     grid-column: 1/-1;

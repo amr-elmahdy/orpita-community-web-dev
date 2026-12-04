@@ -46,7 +46,7 @@ body:has(.hero9, nav) .orp-foot {
   }
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
-    gap: 24px 16px;
+    gap: $space-6 $space-4;
   }
   .orp-foot .of-brand {
     grid-column: 1/-1;

@@ -18,7 +18,7 @@ html.gp-locked {
   display: flex;
   flex-direction: column;
   gap: $space-6;
-  padding: 24px 20px;
+  padding: $space-6 $space-5;
 }
 .gp-overall {
   order: -1;
@@ -153,7 +153,7 @@ html.gp-locked {
   .gp-ratings-grid {
       flex-direction: row;
       align-items: center;
-      padding: 32px 40px;
+      padding: $space-7 $space-8;
       gap: $space-8;
     }
   .gp-overall {
@@ -244,7 +244,7 @@ html.gp-locked {
 }
 @include tokens.tablet-up {
   .gp-ratings-grid {
-      padding: 32px 40px;
+      padding: $space-7 $space-8;
       gap: $space-8;
     }
   .gp-overall {

@@ -92,7 +92,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: $space-2 $space-3;
 }
 .gm-slide-meta .gp-badges li {
   padding: 3px 9px;

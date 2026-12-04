@@ -148,7 +148,7 @@
   .step {
     grid-template-columns: 38px 1fr;
     padding: $space-5;
-    gap: 8px 16px;
+    gap: $space-2 $space-4;
   }
   .step .n {
     font-size: 32px;

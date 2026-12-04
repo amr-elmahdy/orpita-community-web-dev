@@ -82,7 +82,7 @@
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: $space-2 $space-3;
 }
 .platforms span {
   display: inline-flex;

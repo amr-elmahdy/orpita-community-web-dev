@@ -39,7 +39,7 @@
     color: var(--mute) !important;
   }
   body:has(.hero9, nav) #join .closing-path:first-child .btn {
-    padding: 12px 20px !important;
+    padding: $space-3 $space-5 !important;
     font-size: $fs-xs !important;
   }
   body:has(.hero9, nav) #join .closing-path:last-child {
@@ -74,7 +74,7 @@
     margin-bottom: 18px;
   }
   body:has(.hero9, nav) #join .closing-path:first-child .btn {
-    padding: 12px 20px !important;
+    padding: $space-3 $space-5 !important;
     font-size: $fs-xs !important;
   }
 }

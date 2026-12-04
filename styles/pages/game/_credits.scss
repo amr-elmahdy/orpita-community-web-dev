@@ -82,7 +82,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 8px;
+  gap: $space-1 $space-2;
   color: var(--ink);
 }
 .gp-credit span {
