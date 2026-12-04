@@ -104,7 +104,7 @@ body:has(.hero9, nav) #story .btn:not(.s),
 body:has(.hero9, nav) .info .btn {
   background: rgba(106, 70, 184, 0.22) !important;
   color: #fff !important;
-  border: 1px solid rgba(201, 184, 255, 0.4) !important;
+  border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
 body:has(.hero9, nav) .info .game-actions .btn:not(.s) {
@@ -116,7 +116,7 @@ body:has(.hero9, nav) #join .closing-path .closing-business,
 body:has(.hero9, nav) #join .closing-path:last-child .btn {
   background: rgba(106, 70, 184, 0.22) !important;
   color: #fff !important;
-  border: 1px solid rgba(201, 184, 255, 0.4) !important;
+  border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
 body:has(.hero9, nav) .mq {
@@ -153,7 +153,7 @@ body:has(.hero9, nav) .work-tab:not([aria-expanded="true"]):after {
     rgba(60, 47, 130, 0.58),
     var(--v1)
   ) !important;
-  border: 1px solid rgba(201, 184, 255, 0.22) !important;
+  border: 1px solid var(--line) !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
   background: var(--v3) !important;
@@ -161,7 +161,7 @@ body:has(.hero9, nav) .work-tab[aria-expanded="true"] {
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] .num {
   background: #fff !important;
-  color: var(--v2) !important;
+  color: #3a3268 !important;
   border-color: #fff !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="true"] .tab-note {
@@ -178,7 +178,7 @@ body:has(.hero9, nav) .work-panel.upcoming {
     rgba(60, 47, 130, 0.58),
     var(--v1)
   ) !important;
-  border: 1px solid rgba(201, 184, 255, 0.25) !important;
+  border: 1px solid var(--line) !important;
   border-radius: $radius-xl;
 }
 body:has(.hero9, nav) .work-phase {
@@ -199,7 +199,7 @@ body:has(.hero9, nav) .work-tab .tab-icon {
 }
 body:has(.hero9, nav) .role-icon {
   color: #fff !important;
-  border: 1px solid rgba(201, 184, 255, 0.3) !important;
+  border: 1px solid var(--line) !important;
   background: linear-gradient(
     135deg,
     rgba(60, 47, 130, 0.58),
@@ -210,7 +210,7 @@ body:has(.hero9, nav) .role-new,
 body:has(.hero9, nav) .roles-grid .role-icon .role-new {
   background: rgba(201, 184, 255, 0.24) !important;
   color: #fff !important;
-  border: 1px solid rgba(201, 184, 255, 0.45) !important;
+  border: 1px solid var(--line) !important;
 }
 body:has(.hero9, nav) .gstage {
   background: var(--bg) !important;
@@ -218,7 +218,7 @@ body:has(.hero9, nav) .gstage {
   
 }
 body:has(.hero9, nav) .game-dossier {
-  border: 1px solid rgba(201, 184, 255, 0.25) !important;
+  border: 1px solid var(--line) !important;
   background: linear-gradient(
     140deg,
     rgba(60, 47, 130, 0.58),
@@ -274,7 +274,7 @@ body:has(.hero9, nav) .chapter-card {
     rgba(60, 47, 130, 0.58),
     var(--v1)
   ) !important;
-  border: 1px solid rgba(201, 184, 255, 0.3) !important;
+  border: 1px solid var(--line) !important;
 }
 body:has(.hero9, nav) #story .journey-news .nc {
   background: linear-gradient(
@@ -282,7 +282,7 @@ body:has(.hero9, nav) #story .journey-news .nc {
     rgba(60, 47, 130, 0.58),
     var(--v1)
   ) !important;
-  border: 1px solid rgba(201, 184, 255, 0.25) !important;
+  border: 1px solid var(--line) !important;
 }
 body:has(.hero9, nav) #story .journey-news .im,
 body:has(.hero9, nav) .nc .im:after {
@@ -404,3 +404,4 @@ body:has(.hero9, nav) .hero9 {
     rgba(4, 3, 22, 0) 85%
   ) !important;
 }
+

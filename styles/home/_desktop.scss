@@ -177,7 +177,7 @@
     padding: $space-4 0;
     border-radius: 0;
     border: 0;
-    border-bottom: 1px solid #ffffff22;
+    border-bottom: 1px solid var(--line);
     background: none;
     backdrop-filter: none;
     box-shadow: none;
@@ -244,3 +244,4 @@
 .static .rank .fl {
   width: 5.5%;
 }
+

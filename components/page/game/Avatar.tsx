@@ -21,7 +21,8 @@ export default function Avatar({ value, size = 48 }: { value: number | string; s
       </defs>
       <circle cx="24" cy="24" r="24" fill={`url(#${id})`} />
       <g clipPath={`url(#${id}c)`}>{g.art}</g>
-      <circle cx="24" cy="24" r="23.2" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="23.2" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1.5" />
     </svg>
   );
 }
+

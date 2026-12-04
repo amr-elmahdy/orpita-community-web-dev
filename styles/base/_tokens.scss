@@ -45,7 +45,7 @@ $bp-small: 350px;
 
 // Type scale. Eight steps cover every size the site actually uses; the old range ran from
 // 6.5px to 96px in 127 distinct values.
-$fs-2xs: 11px; // micro labels: badges, chips, meta
+$fs-2xs: 12px; // micro labels: badges, chips, meta (12px floor)
 $fs-xs: 12px; // captions, table labels
 $fs-sm: 13px; // secondary copy
 $fs-base: 14px; // body
@@ -55,6 +55,8 @@ $fs-xl: 22px; // section labels
 $fs-2xl: 28px; // group headings
 $fs-3xl: 36px; // page headings
 $fs-4xl: 52px; // display
+$fs-page-h1: clamp(44px, 6.5vw, 72px); // inner-page hero title (one scale for every page)
+$fs-h2: clamp(28px, 4vw, 52px); // section title (H2), matches home .section-title
 $fs-5xl: 85px; // hero
 
 // Spacing. One scale for padding, gaps and margins, so 7/9/13/17px one-offs can go.
@@ -104,3 +106,4 @@ $colors: (
     }
     @return var(#{map.get($colors, $name)});
 }
+

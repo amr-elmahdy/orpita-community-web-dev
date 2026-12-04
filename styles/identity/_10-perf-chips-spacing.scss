@@ -103,8 +103,8 @@ html.orp-hero-off .hero9 *:after {
   border-radius: $radius-md;
 }
 .orp-foot a.of-ic svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 /* v18 role chips: exactly two rows, scroll sideways beyond that */
 body:has(.hero9, nav) #join .orp-roles {
@@ -186,3 +186,4 @@ body:has(.hero9, nav)::before {
     #000 calc(var(--orp-hh, 700px) + 200px)
   );
 }
+

@@ -121,8 +121,9 @@ export default function FactIcon({ label }: { label: string }) {
   const l = label.toLowerCase();
   const name: Name = RULES.find(([re]) => re.test(l))?.[1] ?? "star";
   return (
-    <svg aria-hidden="true" className="ar-fact-icon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
+    <svg aria-hidden="true" className="ar-fact-icon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
       {PATHS[name]}
     </svg>
   );
 }
+

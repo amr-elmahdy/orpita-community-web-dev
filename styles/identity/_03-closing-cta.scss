@@ -169,12 +169,12 @@ body:has(.hero9, nav) .quiet-bg {
   }
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="false"] {
-  color: rgba(210, 211, 218, 0.42) !important;
+  color: #a9a9b8 !important;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="false"] .num {
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: rgba(210, 211, 218, 0.45) !important;
-  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(228, 221, 245, 0.92) !important;
+  opacity: 1;
 }
 body:has(.hero9, nav) .work-tab[aria-expanded="false"] .tab-note {
   opacity: 0.5;
@@ -273,3 +273,4 @@ body:has(.hero9, nav) .hero9 .h21-stats {
     transition: opacity 480ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
   }
 }
+

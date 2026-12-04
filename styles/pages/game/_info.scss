@@ -8,7 +8,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid #ffffff44;
+  border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   backdrop-filter: blur(8px);
   color: #fff;
@@ -18,8 +18,8 @@
   padding: 0;
 }
 .gp-step svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -58,7 +58,7 @@
   max-height: 88dvh;
   padding: 0;
   border-radius: $radius-xl $radius-xl 0 0;
-  border: 1px solid #ffffff22;
+  border: 1px solid var(--line);
   background: #0d0720;
   color: var(--ink);
   overflow: hidden;
@@ -94,15 +94,15 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--line);
   background: #ffffff0f;
   color: #fff;
   cursor: pointer;
   padding: 0;
 }
 .gp-close svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -128,7 +128,7 @@
   border: 1px solid var(--line);
 }
 .gp-info dt {
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -175,7 +175,7 @@
 }
 .gp-dialog-body h3 {
   margin: 0 0 $space-2;
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -216,7 +216,7 @@
 }
 .gp-info th {
   width: 40%;
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -233,3 +233,4 @@
 .gp-dialog-body > * {
   flex: none;
 }
+
