@@ -12,7 +12,7 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Lines | 15,224 | 15,224 |
 | Rules | 2,822 | 2,822 |
 | `!important` | 657 | 657 |
-| Hex colours | 402 | 402 |
+| Hex colours | 403 | 403 |
 | Distinct hex | 360 | 360 |
 | `rgba()` | 194 | 194 |
 | Token references | 740 | 740 |
