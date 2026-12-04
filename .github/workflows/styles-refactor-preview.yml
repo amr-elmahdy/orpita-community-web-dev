@@ -37,13 +37,8 @@ jobs:
   # Runs after the deploy so every phase push is checked against the committed pixel baseline in
   # tests/visual-baseline. Fails the run when a page moved by more than the threshold, and keeps
   # the diff images as an artifact either way.
-  # Advisory for now: the committed baseline was captured outside this runner, and the runner's
-  # Chrome rasterises text slightly differently, so a blocking gate here would fail on noise.
-  # Capture the baseline on this image (npm run visual:regression -- --update) before making it
-  # blocking. Until then the job still uploads the diff images for review.
   visual:
     needs: preview
-    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

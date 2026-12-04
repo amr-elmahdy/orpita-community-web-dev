@@ -13,30 +13,134 @@
   letter-spacing: -0.03em;
   margin: 0;
 }
-.cg-spec {
-  padding: 32px 0;
-  border-top: 1px solid #ffffff12;
+
+/* The index: every group, in order, as jump links. */
+.cg-index {
+  margin-top: $space-2;
+}
+.cg-index ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cg-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+  color: #e8defd;
+  font-size: $fs-base;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.cg-index a:hover,
+.cg-index a:focus-visible {
+  background: #ffffff12;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+.cg-index a span {
+  font: 600 11px/1 $font-mono;
+  letter-spacing: 0.08em;
+  color: var(--v4);
+}
+
+/* One group of look-alike blocks. */
+.cg-group {
+  padding: 44px 0 8px;
+  border-top: 1px solid #ffffff14;
+  scroll-margin-top: 90px;
+}
+.cg-group-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: $space-5;
+}
+.cg-group-n {
+  font: 700 12px/1 $font-mono;
+  letter-spacing: 0.1em;
+  color: var(--v4);
+  padding-top: 6px;
+}
+.cg-group-head h2 {
+  margin: 0;
+  font: 700 clamp(22px, 3.4vw, 32px)/1.1 $font-display;
+  letter-spacing: -0.02em;
+}
+.cg-group-head p {
+  grid-column: 2;
+  margin: 4px 0 0;
+  max-width: 78ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+/* The comparison grid: similar components sit next to each other. */
+.cg-grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .cg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1600px) {
+  .cg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One block: name, file, note, then the live thing. */
+.cg-cell {
+  display: grid;
+  gap: 14px;
+  padding: 20px 20px 22px;
+  border-radius: 20px;
+  background: #ffffff05;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  min-width: 0;
+  overflow: hidden;
+}
+.cg-cell-wide {
+  grid-column: 1 / -1;
 }
 .cg-head {
   display: grid;
   gap: 6px;
-  margin-bottom: $space-5;
 }
 .cg-name {
   font: 600 13px/1.4 $font-mono;
   letter-spacing: 0.02em;
   color: #d9caff;
 }
+.cg-file {
+  font: 500 11px/1.45 $font-mono;
+  color: #8f80ad;
+  overflow-wrap: anywhere;
+}
 .cg-note {
   margin: 0;
   max-width: 70ch;
-  font-size: $fs-base;
+  font-size: 13.5px;
   line-height: 1.6;
   color: var(--mute);
 }
 .cg-body {
   display: grid;
   gap: $space-4;
+  min-width: 0;
 }
 .cg-row {
   display: flex;
@@ -58,7 +162,7 @@
 .cg-p {
   margin: 0;
   max-width: 62ch;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.7;
   color: #c4b7e0;
 }
@@ -117,6 +221,20 @@
   pointer-events: none;
 }
 
+/* Foundations: the shared surfaces, shown as themselves. */
+.cg-glass {
+  padding: 16px 18px;
+  border-radius: 16px;
+  font-size: $fs-base;
+  color: #e8defd;
+}
+.cg-grad {
+  font: 700 24px/1.2 $font-display;
+}
+.cg-arrow-row {
+  gap: 18px;
+}
+
 /* The season panel renders in its finished state here too: the home reveal animation
    leaves its copy at the start on pages that do not run the home bundle. */
 .cg .work-panel,
@@ -128,13 +246,17 @@
 .cg .work-panel {
   isolation: auto;
 }
-
-/* Stage 2: the wide sections carry their own full-width layout, so their label
-   sits in the same column as the rest of the page. */
-.cg-spec-wide > .cg-head {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 20px;
+/* The work-cycle heading without its section wrapper. */
+.cg-work-head {
+  display: grid;
+  justify-items: start;
+  gap: $space-2;
+  padding: 0;
+}
+.cg-split {
+  margin-top: $space-2;
+  padding-top: $space-4;
+  border-top: 1px dashed #ffffff1a;
 }
 .cg-stack {
   display: grid;
@@ -225,4 +347,62 @@
   transform: none !important;
   filter: none !important;
   animation: none !important;
+}
+/* The game dossier is a fixed-height scroller on the games page; here it can breathe. */
+.cg-dossier .dossier-scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+/* A single icon on its own, at the size it is used at, so it can be compared
+   without the SVG stretching to its box. */
+.cg-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #d9caff;
+}
+.cg-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+/* A plain text link with an icon, used for the arrow demos. The article back link
+   (.ar-back) is absolutely positioned for a page hero, so it must not be reused here. */
+.cg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $fs-base;
+  font-weight: 600;
+  color: #d9caff;
+  text-decoration: none;
+}
+.cg-link svg {
+  width: 18px;
+  height: 18px;
+}
+.cg-link:hover {
+  color: #fff;
+}
+/* The article banner is a full-width block on its own page; inside a card it takes
+   the card's width so every state stays readable. */
+.cg-banners {
+  justify-items: stretch;
+}
+.cg-banners .ar-banner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cg-banners .ar-banner h2 {
+  max-width: none;
+}
+/* Belt and braces: the banner keeps the card's width and margins whatever the page
+   rules do at other breakpoints. */
+.cg .cg-banners .ar-banner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
