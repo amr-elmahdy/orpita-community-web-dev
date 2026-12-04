@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  checks: write
 jobs:
   preview:
     if: github.head_ref == 'cg/components-gallery' || github.event_name == 'workflow_dispatch'
