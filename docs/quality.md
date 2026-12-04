@@ -23,9 +23,9 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Distinct breakpoints | 15 | 15 |
 | Raw `@media` | 98 | 98 |
 | Mixin media | 33 | 33 |
-| Id hacks | 20 | 20 |
+| Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
-| Duplicate selectors | 149 | 149 |
+| Duplicate selectors | 147 | 147 |
 | Global classes | 622 | 622 |
 
 Two counters moved up, both on purpose and both expected:
@@ -38,11 +38,17 @@ Two counters moved up, both on purpose and both expected:
   rules, and the 404 chrome. The budget moved from 15,159 to 15,167.
 
 Every other counter is at or below its budget, and most fell: files 74 -> 58, rules 2,829 -> 2,822,
-`!important` 671 -> 657, distinct font sizes 76 -> 65, id hacks 29 -> 20, `:has()` selectors 463 -> 446,
-duplicate selectors 208 -> 150.
+`!important` 671 -> 657, distinct font sizes 76 -> 65, `:has()` selectors 463 -> 446,
+duplicate selectors 208 -> 147.
 
 The `:has()` count is now zero: the 445-selector `body:has(.hero9, nav)` gate became `body[data-ui="identity"]`,
 set once on `<body>` in the locale layout, with the same specificity, so no rule changed winner.
+
+The id hacks are gone too, 29 -> 0. `#zz` and `#zy` were ids that existed only in selectors, written in to
+lift a rule above a competitor. Most of them were only there to beat the `:has()` gate, and went with it;
+the rest were checked one file at a time against the pixel guard, and the two that really were winning a
+conflict were fixed at the competing rule instead of by keeping the boost. That is phase 6 of
+`docs/refactor-plan.md`, and the detail is in `docs/code-analysis.md`.
 
 By layer:
 
@@ -59,7 +65,7 @@ rule, colour, selector or media query has to be paid for by removing one. That i
 `docs/refactor-plan.md` in place. The two counters that the theme pass pushed up (token references 647 -> 740
 and lines 15,159 -> 15,167) moved with it, and everything else ratcheted down to the improved numbers:
 files 74 -> 58, `!important` 671 -> 657, hex 768 -> 672, distinct hex 397 -> 360, `rgba()` 211 -> 194,
-distinct font sizes 76 -> 65, id hacks 29 -> 20, `:has()` 463 -> 0, duplicate selectors 208 -> 149.
+distinct font sizes 76 -> 65, id hacks 29 -> 0, `:has()` 463 -> 0, duplicate selectors 208 -> 147.
 
 A refactor that lowers a counter lowers the budget in the same commit, so the gate keeps the gain.
 
