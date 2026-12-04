@@ -6,6 +6,8 @@ import Pager from "../../shared/Pager";
 import SliderControls from "../../shared/SliderControls";
 import PauseChip from "../../shared/PauseChip";
 import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
+import CommentForm from "../game/CommentForm";
+import RateForm from "../game/RateForm";
 
 /** The chip is normally over a screenshot; on the gallery the stage is a plain frame. */
 const STAGE: React.CSSProperties = { position: "relative", width: 220, height: 130 };
@@ -103,18 +105,18 @@ export function ChipDemo() {
 
 /** The modal: a trigger, then the dialog it opens. */
 export function ModalDemo() {
-  const m = useModalDialog();
+  const { dialog, opener, open, close } = useModalDialog();
   return (
     <>
-      <button className="btn s" type="button" ref={m.opener} onClick={m.open}>
+      <button className="btn s" type="button" ref={opener} onClick={open}>
         Open the dialog
       </button>
       <DialogShell
-        dialog={m.dialog}
+        dialog={dialog}
         labelledBy="cg-dialog-title"
         title="Rate this game"
         closeLabel="Close"
-        onClose={m.close}
+        onClose={close}
       >
         <p className="cg-p">
           The shared dialog: title, close button, scroll lock behind it, a sheet from the bottom on
@@ -123,4 +125,14 @@ export function ModalDemo() {
       </DialogShell>
     </>
   );
+}
+
+/** The comment form, already open, with no backend behind it on the gallery. */
+export function CommentFormDemo() {
+  return <CommentForm slug="gallery-demo" startOpen />;
+}
+
+/** The rating form: one score per criterion. Saving needs Firebase, so the gallery passes a no-op. */
+export function RateFormDemo() {
+  return <RateForm slug="gallery-demo" onSaved={() => {}} />;
 }
