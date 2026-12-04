@@ -48,7 +48,6 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: $space-2;
 }
 .gp-id h1 {
   margin: 0;
@@ -140,13 +139,10 @@
 }
 .gp-star-line {
   fill: none;
-  stroke: var(--v4);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
-.gp-star-fill {
-  fill: var(--v4);
-}
+
 @include tokens.tablet-up {
   .gp-hero {
       height: 520px;
@@ -231,10 +227,7 @@
   .gp-id h1 {
       font-size: $fs-4xl;
     }
-  .gp-badges li {
-      padding: $space-1 $space-3;
-      font-size: $fs-xs;
-    }
+
   .gp-actions .btn {
       flex: 0 0 auto;
     }

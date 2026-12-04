@@ -1,14 +1,14 @@
 {
   "files": 59,
-  "lines": 15248,
-  "rules": 2830,
-  "important": 657,
+  "lines": 15165,
+  "rules": 2810,
+  "important": 652,
   "hex": 401,
   "hexDistinct": 358,
   "rgba": 164,
-  "vars": 740,
+  "vars": 734,
   "fontSizeDistinct": 65,
-  "fontSizePx": 353,
+  "fontSizePx": 343,
   "radiusDistinct": 22,
   "zIndexDistinct": 21,
   "breakpointsDistinct": 12,
@@ -16,6 +16,6 @@
   "mixinMedia": 162,
   "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 147,
+  "duplicateSelectors": 145,
   "globalClasses": 622
 }

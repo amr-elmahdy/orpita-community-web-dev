@@ -9,15 +9,15 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 59 | 59 |
-| Lines | 15,248 | 15,248 |
-| Rules | 2,830 | 2,830 |
-| `!important` | 657 | 657 |
+| Lines | 15,165 | 15,165 |
+| Rules | 2,810 | 2,810 |
+| `!important` | 652 | 652 |
 | Hex colours | 401 | 401 |
 | Distinct hex | 358 | 358 |
 | `rgba()` | 164 | 164 |
-| Token references | 740 | 740 |
+| Token references | 734 | 734 |
 | Distinct font sizes | 65 | 65 |
-| Font sizes in px | 353 | 353 |
+| Font sizes in px | 343 | 343 |
 | Distinct radii | 22 | 22 |
 | Distinct z-index | 21 | 21 |
 | Distinct breakpoints | 12 | 12 |
@@ -25,7 +25,7 @@ Numbers measured on this branch (main at `27bc889` plus the theme work) with
 | Mixin media | 162 | 162 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
-| Duplicate selectors | 147 | 147 |
+| Duplicate selectors | 145 | 145 |
 | Global classes | 622 | 622 |
 
 Two counters moved up, both on purpose and both expected:
@@ -43,6 +43,12 @@ duplicate selectors 208 -> 147.
 
 The `:has()` count is now zero: the 445-selector `body:has(.hero9, nav)` gate became `body[data-ui="identity"]`,
 set once on `<body>` in the locale layout, with the same specificity, so no rule changed winner.
+
+63 declarations that were the same property and value re-declared later for the same selector, and two
+identical rule blocks in the footer, are gone. Nothing was reordered and no rule changed winner: only the
+declarations that could never take effect were removed. Pixel guard 0.000% on home and components, worst
+0.153% on join (noise floor). Lines 15,248 -> 15,165, rules 2,830 -> 2,810, `!important` 657 -> 652,
+token references 740 -> 734, font sizes in px 353 -> 343, duplicate selectors 147 -> 145.
 
 33 literals that were exactly equal to a token that already existed (`rgba(255, 255, 255, 0.035)` for
 `$c-white-09`, `#c9b8ff` for `$c-accent`, and 31 more) now reference the token. The colour multiset in

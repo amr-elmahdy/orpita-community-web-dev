@@ -17,7 +17,6 @@ html.orp-hero-off .hero9 *:after {
 }
 .orp-foot .of-dc {
   grid-column: auto;
-  align-self: start;
 }
 .orp-foot .of-icons {
   display: grid;
@@ -46,8 +45,6 @@ html.orp-hero-off .hero9 *:after {
   text-decoration: none;
 }
 .orp-foot a.of-ic svg {
-  width: 20px;
-  height: 20px;
   color: $c-ink-pale;
 }
 .orp-foot a.of-ic:is(:hover, :focus-visible) {

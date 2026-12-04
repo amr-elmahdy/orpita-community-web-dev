@@ -78,15 +78,12 @@
   backdrop-filter: blur(24px);
 }
 .game-dossier h3 {
-  font-size: $fs-2xl;
   line-height: 1.18;
   letter-spacing: -0.045em;
   color: #d2b5f2;
   margin: $space-3 0 $space-3;
 }
 .gd-lead {
-  font-size: $fs-xs !important;
-  line-height: 1.85 !important;
   color: #b9aec9 !important;
   max-width: 330px;
 }

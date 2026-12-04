@@ -22,7 +22,6 @@
   background: linear-gradient(#a080ce, #79608e);
 }
 .journey-step {
-  position: relative;
   padding-bottom: $space-3;
 }
 .journey-step summary {
@@ -97,7 +96,6 @@
   font-size: $fs-2xs;
 }
 .journey-next {
-  position: relative;
   margin-top: $space-2;
   padding: 62px 16px 20px;
 }
@@ -111,7 +109,6 @@
 }
 .journey-next .journey-dot {
   top: 79px;
-  background: $c-ink-deep;
   border-style: dashed;
   box-shadow: 0 0 0 6px $c-ink-deep;
 }
@@ -248,9 +245,7 @@
   .journey-next h3 {
     font-size: $fs-2xl;
   }
-  .journey-next p {
-    font-size: $fs-2xs;
-  }
+
   .journey-news {
     margin-top: 65px;
   }
@@ -792,9 +787,7 @@ h2.section-title + p {
   #story .journey-news .nc-copy {
     padding: $space-4;
   }
-  #story .journey-news .nc-copy h3 {
-    font-size: $fs-lg;
-  }
+
   #story .journey-news .archive-art {
     height: 160px;
   }

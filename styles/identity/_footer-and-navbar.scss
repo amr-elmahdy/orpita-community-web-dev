@@ -112,19 +112,12 @@ body[data-ui="identity"] .orp-foot {
     border-radius: $radius-xl;
     padding: $space-6 $space-5 $space-5;
   }
-  .orp-foot .of-top {
-    grid-template-columns: 1fr 1fr;
-    gap: $space-6 $space-4;
-  }
+
   .orp-foot .of-dc {
     grid-column: 1/-1;
   }
-  .orp-foot .of-brand {
-    grid-column: 1/-1;
-  }
-  .orp-foot .of-col:last-child {
-    grid-column: 1/-1;
-  }
+
+
   .orp-foot .of-col a {
     padding: $space-3 $space-3;
     min-height: 44px;

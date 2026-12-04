@@ -538,7 +538,6 @@ body {
   animation: rise9 0.8s 0.2s both;
 }
 .h9-desc {
-  max-width: 570px;
   margin: $space-7 auto $space-6;
   color: #a69bbd;
   font-size: $fs-md;
@@ -561,7 +560,6 @@ body {
   translate: -50% 0;
   color: #6c5a8d;
   display: grid;
-  justify-items: center;
   gap: $space-2;
 }
 .h9-foot span {
@@ -660,7 +658,6 @@ body {
   }
   .h9-desc {
     font-size: $fs-base;
-    line-height: 1.9;
     margin: $space-6 auto $space-6;
     max-width: 340px;
   }
@@ -668,9 +665,7 @@ body {
     padding: $space-3 $space-4;
     font-size: $fs-xs;
   }
-  .h9-acts {
-    gap: $space-2;
-  }
+
   .hero9.type-variant h1 {
     font-size: $fs-3xl;
   }
@@ -686,9 +681,7 @@ body {
   .hero9 h1 {
     font-size: $fs-3xl;
   }
-  .hero9.type-variant h1 {
-    font-size: $fs-3xl;
-  }
+
 }
 @include reduced-motion {
   .hero9 * {
@@ -731,7 +724,6 @@ body {
 }
 .hero9.type-variant .h9-middle {
   font-size: 0.48em;
-  line-height: 1.45;
   letter-spacing: -0.035em;
   max-width: 800px;
   margin: auto;
@@ -744,9 +736,7 @@ body {
   margin-top: $space-6;
   max-width: 570px;
 }
-.h9-acts {
-  margin-bottom: $space-7;
-}
+
 #hero10-wave {
   position: absolute;
   inset: auto 0 0;
@@ -910,7 +900,6 @@ body {
   font-size: 0.42em;
   max-width: 760px;
   line-height: 1.45;
-  text-wrap: balance;
 }
 .hero9 {
   padding-top: 136px;
