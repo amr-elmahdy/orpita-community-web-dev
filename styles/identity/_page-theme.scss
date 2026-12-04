@@ -15,7 +15,7 @@ body[data-ui="identity"]
   .timeline-node
   .journey-title,
 body[data-ui="identity"] #join .closing-path h3 {
-  color: #ffffff !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] h2.section-title + p,
 body[data-ui="identity"] .sh p,
@@ -87,7 +87,7 @@ body[data-ui="identity"] .h9-middle span {
 body[data-ui="identity"] .hero10-pause,
 body[data-ui="identity"] .ticker-toggle {
   color: var(--mute) !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
+  border-color: $c-white-40 !important;
 }
 body[data-ui="identity"] .btn:not(.s) {
   background: var(--v3) !important;
@@ -95,7 +95,7 @@ body[data-ui="identity"] .btn:not(.s) {
   border: 0 !important;
   box-shadow:
     0 14px 34px -14px rgba(106, 70, 184, 0.8),
-    inset 0 1px rgba(255, 255, 255, 0.25) !important;
+    inset 0 1px $c-white-40 !important;
 }
 body[data-ui="identity"] .btn.s,
 body[data-ui="identity"] .section-action .btn,
@@ -182,7 +182,7 @@ body[data-ui="identity"] .work-panel.upcoming {
   border-radius: $radius-xl;
 }
 body[data-ui="identity"] .work-phase {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: $c-white-0f !important;
   border-color: rgba(201, 184, 255, 0.25) !important;
 }
 body[data-ui="identity"] .diagram-node {
