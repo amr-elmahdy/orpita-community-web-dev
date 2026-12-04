@@ -278,8 +278,8 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
                 <span className="btn sm">
                   Play <Arrow />
                 </span>
-                <a className="ar-back" href="#top">
-                  <Arrow /> Back
+                <a className="cg-link" href="#top">
+                  <Arrow /> Back to all games
                 </a>
                 <span className="cg-icon" aria-hidden="true">
                   <Arrow />
@@ -293,7 +293,7 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
               note="Same size and stroke, square frame: used wherever a link leaves the site. Shown here next to Arrow so the pair can be compared."
             >
               <div className="cg-row cg-arrow-row">
-                <a className="ar-back" href="#top">
+                <a className="cg-link" href="#top">
                   itch.io <ExtArrow />
                 </a>
                 <span className="cg-icon" aria-hidden="true">
@@ -308,7 +308,7 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
               file="components/page/article/CtaBanner.tsx"
               note="The banner at the end of an article. States: heading and line, line only, and with the source line under the button."
             >
-              <div className="cg-stack">
+              <div className="cg-stack cg-banners">
                 <CtaBanner
                   heading="Read the whole story"
                   text="The full write-up, with the numbers and the screenshots."
@@ -316,7 +316,7 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
                   href="#top"
                   sourceWord="Source"
                 />
-                <CtaBanner label="Open the article" href="#top" sourceWord="Source" />
+                <CtaBanner text="The full write-up, with the numbers and the screenshots." label="Open the article" href="#top" sourceWord="Source" />
                 <CtaBanner
                   label="Open the article"
                   href="#top"
