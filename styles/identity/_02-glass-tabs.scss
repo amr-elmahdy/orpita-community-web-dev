@@ -398,7 +398,7 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
   bottom: -6px !important;
   top: auto !important;
   transform: none !important;
-  font-size: 6.5px !important;
+  font-size: 12px !important;
   padding: $space-1 $space-1 !important;
   border-radius: $radius-xs !important;
   background: var(--v3) !important;
@@ -414,3 +414,4 @@ body:has(.hero9, nav) #who-can-join .roles-grid .role-icon .role-new {
     bottom: -5px !important;
   }
 }
+

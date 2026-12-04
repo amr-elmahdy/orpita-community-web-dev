@@ -14,18 +14,18 @@
   gap: $space-1;
   padding: $space-1 $space-2 $space-1 $space-2;
   border-radius: 999px;
-  border: 1px solid #ffffff26;
+  border: 1px solid var(--line);
   background: #ffffff12;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font: 500 10px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--v5);
 }
 .ar-chips svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex: none;
   color: var(--v4);
 }
@@ -45,10 +45,10 @@
   position: relative;
   margin: 0 0 $space-4;
   padding-top: $space-4;
-  font-size: clamp($fs-2xl, 7.4vw, $fs-3xl);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-size: $fs-h2;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
   color: var(--ink);
 }
 /* purple accent bar above every section title */
@@ -111,7 +111,7 @@
   height: auto;
   border-radius: 0;
   border: 0;
-  border-block: 1px solid #ffffff14;
+  border-block: 1px solid var(--line);
 }
 .ar-image figcaption {
   padding-inline: 20px;
@@ -137,7 +137,7 @@
     }
   .ar-image img {
       border-radius: $radius-lg;
-      border: 1px solid #ffffff14;
+      border: 1px solid var(--line);
     }
   .ar-image figcaption {
       padding-inline: 0;
@@ -169,13 +169,13 @@
   place-items: center;
   border-radius: $radius-md;
   color: var(--v4-hi);
-  border: 1px solid color-mix(in srgb, var(--v4) 27%, transparent);
+  border: 1px solid var(--line);
   background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 .ar-sec-chip svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 .ar-sx-div:before {
   content: "";
@@ -283,3 +283,4 @@
   transform: none;
   filter: none;
 }
+

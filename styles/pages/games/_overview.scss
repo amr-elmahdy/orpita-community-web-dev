@@ -47,9 +47,9 @@
 }
 .gm-hero h1 {
   margin: 0;
-  font-size: clamp(48px, 15vw, 96px);
-  line-height: 0.95;
-  font-weight: 800;
+  font-size: $fs-page-h1;
+  line-height: 1.15;
+  font-weight: 650;
   letter-spacing: -0.04em;
   color: #fff;
   text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
@@ -80,10 +80,10 @@
   text-align: center;
 }
 .gm-hero-stats li + li {
-  border-inline-start: 1px solid #ffffffd9;
+  border-inline-start: 1px solid var(--line);
 }
 .gm-hero-stats span {
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -95,13 +95,14 @@
   color: #fff;
 }
 .gm-sec {
-  padding: $space-7 0 0;
+  padding: 72px 0 0;
 }
 .gm-sec > .wrap > h2 {
   margin: 0 0 $space-4;
-  font-size: clamp($fs-2xl, 7vw, $fs-3xl);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: $fs-h2;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
   color: #fff;
 }
 .gm-sec-feat {
@@ -111,15 +112,9 @@
   .gm-hero {
       padding-top: 140px;
     }
-  .gm-sec {
-      padding-top: 64px;
-    }
   .gm-sec-feat {
       padding-top: $space-4;
     }
-}
-.gm-sec-cta {
-  padding-bottom: $space-2;
 }
 .gm-hero .ar-back {
   position: static;
@@ -188,3 +183,4 @@
       transform: translate(2px, -2px);
     }
 }
+

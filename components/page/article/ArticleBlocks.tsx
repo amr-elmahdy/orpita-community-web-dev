@@ -21,7 +21,7 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
               {num > 0 && (
                 <div className="ar-sec-head" id={`section-${num}`}>
                   <span className="ar-sec-chip" aria-hidden="true">
-                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
                       <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
                     </svg>
                   </span>
@@ -171,3 +171,4 @@ function wordCount(blocks: Block[]): number {
 export function readingMinutes(blocks: Block[]): number {
   return Math.max(1, Math.ceil(wordCount(blocks) / 200));
 }
+

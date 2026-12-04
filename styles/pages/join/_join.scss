@@ -19,7 +19,9 @@
   scroll-margin-top: 96px;
 }
 .jn .section-title {
-  font-size: clamp(28px, 7.2vw, 46px);
+  font-size: $fs-h2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
   line-height: 1.08;
 }
 /* One muted line under a section heading: same gap under every H2 on the page.
@@ -60,7 +62,7 @@
   gap: $space-3;
 }
 .jn-hero h1 {
-  font: 700 clamp(38px, 10.4vw, 76px)/0.98 $font-display;
+  font: 650 $fs-page-h1/1.15 $font-display;
   letter-spacing: -0.03em;
   max-width: 15ch;
 }
@@ -97,7 +99,7 @@
 }
 .jn-unit + .jn-unit {
   padding-left: $space-4;
-  border-left: 1px solid #ffffff14;
+  border-left: 1px solid var(--line);
 }
 .jn-unit b {
   font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
@@ -106,7 +108,7 @@
   color: #fff;
 }
 .jn-unit span {
-  font: 500 11px/1 $font-mono;
+  font: 500 12px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mute);
@@ -161,7 +163,7 @@
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
   box-shadow: inset 0 0 0 1px #ffffff1f;
-  font: 500 11px/1 $font-mono;
+  font: 500 12px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--v4);
@@ -188,6 +190,7 @@
 }
 .cb-tab {
   position: relative;
+  font-weight: 600;
   flex: none;
   display: flex;
   align-items: center;
@@ -219,8 +222,8 @@
   flex: none;
 }
 .cb-ico svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 .cb-name {
   max-width: 0;
@@ -283,8 +286,8 @@
   box-shadow: inset 0 0 0 1px #ffffff1a;
 }
 .cb-panel-art svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
 }
 .cb-panel h3 {
   margin: 0 0 $space-2;
@@ -300,7 +303,7 @@
 .cb-min {
   margin: $space-3 0 0 !important;
   padding-top: $space-3;
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid var(--line);
   font-size: $fs-base !important;
   line-height: 1.6 !important;
   color: #a99ad6 !important;
@@ -340,7 +343,7 @@
   cursor: pointer;
 }
 .jn-faq-q .num {
-  font: 500 10px/1 $font-mono;
+  font: 500 12px/1 $font-mono;
   letter-spacing: 0.1em;
   color: #817198;
 }
@@ -355,8 +358,8 @@
 }
 .jn-faq-q .chev,
 .jn-faq-q .chev svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 .jn-faq-item.open {
   background: linear-gradient(135deg, #1b1145, #0c0724 80%);
@@ -458,8 +461,8 @@
     border-radius: $radius-xl;
   }
   .cb-panel-art svg {
-    width: 54px;
-    height: 54px;
+    width: 24px;
+    height: 24px;
   }
   .cb-panel h3 {
     font-size: clamp($fs-xl, 2.4vw, $fs-2xl);
@@ -591,7 +594,7 @@
   height: 22px;
   padding: 0 $space-1;
   border-radius: 999px;
-  font: 600 10px/1 $font-mono;
+  font: 600 12px/1 $font-mono;
   letter-spacing: 0.02em;
   color: #d9caff;
   background: #241a52;
@@ -674,8 +677,8 @@
     height: 58px;
   }
   .as-ico svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -724,3 +727,4 @@
     border-radius: $radius-xl;
   }
 }
+

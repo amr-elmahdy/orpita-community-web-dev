@@ -15,8 +15,10 @@
 }
 .cp-h2 {
   margin: 0 0 $space-3;
-  font-size: clamp($fs-xl, 5.5vw, $fs-2xl);
-  line-height: 1.2;
+  font-size: $fs-h2;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
 }
 .cp-quote {
   margin: 0 0 $space-3;
@@ -59,7 +61,7 @@
   width: 100%;
   height: auto;
   border-radius: $radius-lg;
-  border: 1px solid #ffffff14;
+  border: 1px solid var(--line);
 }
 .cp-figure {
   margin: 0;
@@ -70,7 +72,7 @@
 }
 .cp-team h3 {
   margin: 0 0 $space-2;
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -128,7 +130,7 @@
   padding: $space-1 $space-2;
   text-align: center;
   border-radius: $radius-sm;
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--line);
   border-bottom-width: 3px;
   background: #ffffff0f;
   font: 500 13px/1 "JetBrains Mono", monospace;
@@ -307,3 +309,5 @@ body:has(.ar) .prog {
   background: linear-gradient(90deg, var(--accent-deep), var(--accent) 70%, var(--v4));
   box-shadow: 0 0 12px 1px color-mix(in srgb, var(--accent) 67%, transparent);
 }
+
+

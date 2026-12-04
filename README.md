@@ -14,6 +14,20 @@ npm test            # builds nothing; serves out/ and runs the browser tests (ru
 npm run test:visual # pixel compare with the v43 static page (set V43_DIR to its preview-site folder)
 ```
 
+## Docs
+
+| File | What it covers |
+| --- | --- |
+| `docs/code-structure.md` | How the folders fit together: what each one owns and how a request flows through them. |
+| `docs/site-map.md` | Every route, both languages, and which component and stylesheet draw it. |
+| `docs/code-analysis.md` | Full read of the codebase: structure, naming, duplication, dead code, with the evidence behind each finding. |
+| `docs/quality.md` | Where quality stands after the refactor: the audit numbers, what improved, what is still open. |
+| `docs/refactor-plan.md` | The refactor that was executed, step by step, and the ones still worth doing. |
+| `docs/theme-audit.md` | Theme drift across pages: the measured sizes, colours and spacings before the unification. |
+
+Folder-level notes live next to the code in each `README.md` (`styles/`, `components/`, `app/`, `lib/`, `data/`,
+`content/`, `i18n/`, `scripts/`, `tests/`, `identity-src/`).
+
 ## Structure
 
 ```
@@ -59,3 +73,4 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 `NEXT_PUBLIC_COMMENT_LIFECYCLE=true` enables hidden-filtered queries, owner edit/soft-delete, versioned private history, and new document fields. It is ON in the hosted preview after the owner-approved rules release. Own-comment-first and accurate rating errors work without this flag.
 
 Read `docs/comment-lifecycle-rollout.md` before any rules/index/data release. No rules deploy is wired into the preview hosting workflow.
+

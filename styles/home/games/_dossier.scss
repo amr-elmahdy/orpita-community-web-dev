@@ -45,7 +45,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: $space-4;
-  border-top: 1px solid #c4a4df21;
+  border-top: 1px solid var(--line);
   margin-top: $space-5;
   padding-top: $space-4;
 }
@@ -90,7 +90,7 @@
   gap: $space-1;
 }
 .platforms img {
-  width: 15px;
+  width: 16px;
   height: 15px;
   display: block;
 }
@@ -113,7 +113,7 @@
   justify-content: space-between;
   gap: $space-3;
   padding: $space-2 0;
-  border-bottom: 1px solid #c4a4df16;
+  border-bottom: 1px solid var(--line);
   font-size: $fs-2xs;
   color: #afa0be;
 }
@@ -129,7 +129,7 @@
   margin-top: $space-2;
 }
 a.btn:not(.s) {
-  border: 1px solid #cfb5ef4a !important;
+  border: 1px solid var(--line) !important;
   background: linear-gradient(135deg, #805bc9b0, #57348b96) !important;
   box-shadow:
     inset 0 1px #ffffff25,
@@ -161,20 +161,20 @@ a.btn:not(.s) {
   gap: $space-2;
 }
 .btn.s {
-  border: 1px solid #c4acd333 !important;
+  border: 1px solid var(--line) !important;
   background: linear-gradient(135deg, #c3a5de13, #2f1c431f) !important;
   box-shadow: inset 0 1px #ffffff0a !important;
 }
 .nav .btn .link-arrow {
-  width: 13px !important;
-  height: 13px !important;
+  width: 16px !important;
+  height: 16px !important;
 }
 .cta .btn {
   color: #fff;
 }
 .game-actions .link-arrow {
-  width: 13px !important;
-  height: 13px !important;
+  width: 16px !important;
+  height: 16px !important;
 }
 @include below-desktop {
   .btn .link-arrow {
@@ -202,8 +202,8 @@ a.btn:not(.s) {
   white-space: nowrap;
 }
 .rating-value svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
   fill: #d2b4eb;
   flex-shrink: 0;
 }
@@ -212,3 +212,4 @@ a.btn:not(.s) {
   letter-spacing: 0;
   color: #a99ab8;
 }
+

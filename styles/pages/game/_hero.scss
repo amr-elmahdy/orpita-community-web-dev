@@ -41,7 +41,7 @@
   flex: none;
   object-fit: cover;
   border-radius: $radius-xl;
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--line);
   box-shadow: 0 16px 40px -12px #000;
 }
 .gp-id-text {
@@ -73,7 +73,7 @@
 .gp-badges li {
   padding: $space-1 $space-3;
   border-radius: $radius-pill;
-  border: 1px solid #ffffff2b;
+  border: 1px solid var(--line);
   background: #ffffff12;
   font-size: $fs-xs;
   color: var(--ink);
@@ -87,8 +87,8 @@
 }
 .gp-platform svg {
   display: block;
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 .gp-actions {
   display: flex;
@@ -100,8 +100,8 @@
   gap: $space-2;
 }
 .gp-itch {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 .gp-stats {
   list-style: none;
@@ -126,7 +126,7 @@
   border-inline-start: 1px solid var(--line);
 }
 .gp-stats span {
-  font: 500 11px/1 "JetBrains Mono", monospace;
+  font: 500 12px/1 "JetBrains Mono", monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v4);
@@ -175,7 +175,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  border: 1px solid #ffffff55;
+  border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(8px);
   color: #fff;
@@ -185,8 +185,8 @@
   z-index: 3;
 }
 .gp-play svg {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   fill: currentColor;
 }
 /* Round 2 edits (Amr, Nov 26) */
@@ -383,3 +383,4 @@
       font-size: $fs-2xl;
     }
 }
+

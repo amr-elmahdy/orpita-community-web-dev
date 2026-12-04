@@ -47,7 +47,7 @@ body:has(.hero9, nav) .orp-foot {
 }
 .orp-foot h4 {
   margin: 0 0 $space-3;
-  font: 500 11px/1 var(--mono, ui-monospace, monospace);
+  font: 500 12px/1 var(--mono, ui-monospace, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #b9aedc;
@@ -278,8 +278,8 @@ body:has(.hero9, nav) nav .lang a {
   background: #5865f2;
 }
 .orp-foot .of-dc-logo svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 .orp-foot .of-dc-txt {
   display: grid;
@@ -315,10 +315,10 @@ body:has(.hero9, nav) nav .lang a {
 }
 .orp-foot .of-dc-label {
   margin: 0;
-  font: 600 10px/1.4 Sora, sans-serif;
+  font: 600 12px/1.4 Sora, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8e9297;
+  color: #c3c7cc;
 }
 .orp-foot .of-dc-members,
 .orp-foot .of-dc-chan-list {
@@ -353,17 +353,17 @@ body:has(.hero9, nav) nav .lang a {
   white-space: nowrap;
 }
 .orp-foot .of-dc-chan svg {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   flex: none;
   color: #8e9297;
 }
 .orp-foot .of-dc-btn {
   margin: $space-2 $space-3 $space-3;
   padding: $space-2 $space-3;
-  border-radius: $radius-sm;
+  border-radius: $radius-pill;
   text-align: center;
-  font: 600 13px/1 Sora, sans-serif;
+  font: 600 14px/1 Sora, sans-serif;
   color: #fff !important;
   text-decoration: none;
   background: #5865f2;
@@ -375,3 +375,4 @@ body:has(.hero9, nav) nav .lang a {
   background: #4752c4;
   transform: translateY(-1px);
 }
+

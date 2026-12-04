@@ -88,7 +88,7 @@
 .work-tab .tab-note {
   display: block;
   font:
-    400 10px/1.5 Inter,
+    400 12px/1.5 Inter,
     sans-serif;
   letter-spacing: 0.04em;
   color: #9f8ab9;
@@ -133,8 +133,8 @@
   background-color: #aa7dff0b;
 }
 .work-tab:focus-visible {
-  outline: 2px solid #d0b4ff;
-  outline-offset: -5px;
+  outline: 2px solid #c9b8ff;
+  outline-offset: -2px;
 }
 .work-panel {
   grid-column: 2;
@@ -143,7 +143,7 @@
   min-width: 0;
   min-height: 442px;
   padding: $space-8 $space-8 $space-6;
-  border: 1px solid #b99ae831;
+  border: 1px solid var(--line);
   border-radius: 0 $radius-xl $radius-xl $radius-xl;
   background:
     radial-gradient(ellipse at 100% 0, #8c60d51a, transparent 65%),
@@ -161,7 +161,7 @@
 .work-panel .phase-label {
   display: block;
   font:
-    500 10px/1.6 "JetBrains Mono",
+    500 12px/1.6 "JetBrains Mono",
     monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -192,7 +192,7 @@
 }
 .work-panel.upcoming .phase-label {
   display: inline-block;
-  border: 1px dashed #b69ad45c;
+  border: 1px dashed var(--line);
   padding: $space-1 $space-2;
   border-radius: $radius-xs;
   margin-top: -5px;
@@ -254,7 +254,7 @@
   }
   .work-phase {
     display: block;
-    border: 1px solid #ac8ad32a;
+    border: 1px solid var(--line);
     border-radius: $radius-md;
     margin-bottom: $space-3;
     background: linear-gradient(120deg, #b398eb0d, #9c78cc04);
@@ -285,8 +285,8 @@
   }
   .work-tab .tab-icon {
     margin-left: auto;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     transform: rotate(90deg);
   }
   .work-tab[aria-expanded="true"] .tab-icon {
@@ -300,7 +300,7 @@
     padding: $space-6 $space-5 $space-4;
     min-height: 0;
     border: 0;
-    border-top: 1px solid #b496dd1e;
+    border-top: 1px solid var(--line);
     border-radius: 0;
     background: transparent !important;
     box-shadow: none;
@@ -403,7 +403,7 @@
   height: 44px;
   flex: 0 0 44px;
   align-self: center;
-  border: 1px solid #c7b9dc30;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: linear-gradient(145deg, #e4d9f90b, #dfd4f903);
   font:
@@ -419,8 +419,8 @@
 .work-tab .tab-icon {
   margin-left: auto;
   flex-shrink: 0;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   color: #a99bbd;
 }
 .work-tab .tab-note {
@@ -488,7 +488,7 @@
     position: absolute;
     inset: 6px 16px 6px 0;
     z-index: $z-below;
-    border: 1px solid #d5bce00d;
+    border: 1px solid var(--line);
     border-radius: $radius-lg;
     background: linear-gradient(125deg, #e4d4f406, #e4d4f402);
     box-shadow: inset 0 1px #ffffff05;
@@ -632,7 +632,7 @@
   position: absolute;
   width: 83%;
   height: 78px;
-  border: 1px solid #b99add30;
+  border: 1px solid var(--line);
   border-radius: 50%;
   transform: rotate(-9deg);
   z-index: $z-below;
@@ -650,14 +650,14 @@
   height: 68px;
   color: #ccb2ed;
   background: linear-gradient(140deg, #8c62b824, #79539b09);
-  border: 1px solid #c7a4e74d;
+  border: 1px solid var(--line);
   transform: rotate(-10deg);
   box-shadow: 0 12px 32px -22px #a778e9;
   position: relative;
 }
 .diagram-core svg {
-  width: 36px;
-  height: 36px;
+  width: 24px;
+  height: 24px;
   transform: rotate(10deg);
 }
 .diagram-node {
@@ -668,12 +668,12 @@
   height: 38px;
   color: #af96c9;
   background: #151025d9;
-  border: 1px solid #bba0d32c;
+  border: 1px solid var(--line);
   border-radius: 50%;
 }
 .diagram-node svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
 }
 .diagram-node.n1 {
   left: 13%;
@@ -764,7 +764,7 @@
   border-radius: $radius-lg;
   display: grid;
   place-items: center;
-  border: 1px solid #c2a1e333;
+  border: 1px solid var(--line);
   background: linear-gradient(140deg, #b28bd41b, #9474bd08);
   box-shadow:
     inset 0 1px #ffffff12,
@@ -777,8 +777,8 @@
     box-shadow 0.3s;
 }
 .role-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 .role:hover .role-icon {
   transform: translateY(-4px);
@@ -789,7 +789,7 @@
 }
 .role-label {
   font:
-    500 11px/1.5 Sora,
+    500 12px/1.5 Sora,
     sans-serif;
   color: #c5b9d3;
   max-width: 110px;
@@ -801,7 +801,7 @@
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #b393d5;
-  border: 1px solid #c29cdd36;
+  border: 1px solid var(--line);
   background: #a276c912;
   padding: $space-1 $space-1;
   border-radius: $radius-xs;
@@ -881,8 +881,8 @@
     height: 52px;
   }
   .diagram-core svg {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
   }
   .diagram-node {
     width: 28px;
@@ -940,8 +940,8 @@
     border-radius: $radius-lg;
   }
   .role-icon svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
   .role-label {
     font-size: $fs-2xs;
@@ -995,3 +995,4 @@
     height: 58px !important;
   }
 }
+

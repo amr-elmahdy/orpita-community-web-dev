@@ -22,7 +22,7 @@ export default function Faq() {
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
               <span className="q">{item.q}</span>
               <span className="chev" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
@@ -38,3 +38,4 @@ export default function Faq() {
     </div>
   );
 }
+
