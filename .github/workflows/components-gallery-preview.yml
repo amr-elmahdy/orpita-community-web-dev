@@ -1,0 +1,36 @@
+name: Components gallery branch preview
+# Builds this branch and deploys it to an ephemeral preview channel on the dedicated
+# preview site (noindex). The channel URL is
+# orpita-community-preview--components-gallery-<hash>.web.app: it never touches
+# orpita-community.web.app and never replaces orpita-community-preview.web.app (the
+# preview site's live channel, which only the main-branch workflow deploys).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  preview:
+    if: github.head_ref == 'cg/components-gallery' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run identity
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: orpita-community
+          channelId: components-gallery
+          expires: 30d
