@@ -5,7 +5,7 @@
   max-width: 620px;
   font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
-  color: rgba(217, 204, 255, 0.8);
+  color: $c-pal-33;
 }
 .jn-sec {
   padding: $space-8 0 $space-6;
@@ -51,7 +51,7 @@
   position: absolute;
   inset: -30% -20% auto;
   height: 460px;
-  background: radial-gradient(60% 60% at 50% 40%, #6a4cff47 0%, transparent 70%);
+  background: radial-gradient(60% 60% at 50% 40%, $c-pal-09 0%, transparent 70%);
   filter: blur(30px);
   z-index: $z-below;
   pointer-events: none;
@@ -105,7 +105,7 @@
   font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: $c-white;
 }
 .jn-unit span {
   font: 500 12px/1 $font-mono;
@@ -118,7 +118,7 @@
   font: 500 12px/1.4 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #a99ad6;
+  color: $c-pal-10;
 }
 
 /* ===== the two jams ===== */
@@ -145,7 +145,7 @@
   padding: $space-4;
   border-radius: $radius-lg;
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px #ffffff14;
+  box-shadow: inset 0 0 0 1px $c-white-14;
 }
 .jn-alt-card h3 {
   font-size: $fs-md;
@@ -162,7 +162,7 @@
   margin-top: $space-1;
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -198,8 +198,8 @@
   padding: 0 $space-3;
   border: 0;
   border-radius: $radius-md $radius-md 0 0;
-  background: #ffffff05;
-  color: #cbb6ec;
+  background: $c-white-05;
+  color: $c-pal-03;
   cursor: pointer;
   scroll-snap-align: center;
   transition:
@@ -207,11 +207,11 @@
     color 0.3s var(--ease);
 }
 .cb-tab:hover {
-  background: #ffffff0d;
-  color: #fff;
+  background: $c-white-0d;
+  color: $c-white;
 }
 .cb-tab:focus-visible {
-  outline: 2px solid #a98bff;
+  outline: 2px solid $c-pal-18;
   outline-offset: -2px;
 }
 .cb-ico {
@@ -238,8 +238,8 @@
     opacity 0.25s var(--ease);
 }
 .cb-tab[data-active="true"] {
-  background: #150f36;
-  color: #fff;
+  background: $c-pal-13;
+  color: $c-white;
 }
 .cb-tab[data-active="true"] .cb-name {
   max-width: 200px;
@@ -269,7 +269,7 @@
   position: relative;
   padding: $space-5 $space-4;
   border-radius: $radius-lg;
-  background: #150f36;
+  background: $c-pal-13;
 }
 .cb-panel-inner {
   display: grid;
@@ -281,9 +281,9 @@
   width: 56px;
   height: 56px;
   border-radius: $radius-lg;
-  color: #b9a6ff;
-  background: linear-gradient(150deg, #ffffff0f, #ffffff03);
-  box-shadow: inset 0 0 0 1px #ffffff1a;
+  color: $c-pal-18;
+  background: linear-gradient(150deg, $c-white-0f, $c-white-03);
+  box-shadow: inset 0 0 0 1px $c-white-1a;
 }
 .cb-panel-art svg {
   width: 24px;
@@ -292,13 +292,13 @@
 .cb-panel h3 {
   margin: 0 0 $space-2;
   font-size: clamp($fs-xl, 5.4vw, $fs-2xl);
-  color: #fff;
+  color: $c-white;
 }
 .cb-panel p {
   margin: 0;
   font-size: $fs-base;
   line-height: 1.7;
-  color: #c9bce4;
+  color: $c-pal-03;
 }
 .cb-min {
   margin: $space-3 0 0 !important;
@@ -306,13 +306,13 @@
   border-top: 1px solid var(--line);
   font-size: $fs-base !important;
   line-height: 1.6 !important;
-  color: #a99ad6 !important;
+  color: $c-pal-10 !important;
 }
 .cb-min strong {
   display: block;
   margin-bottom: $space-1;
   font-weight: 600;
-  color: #cdbcf3;
+  color: $c-pal-03;
 }
 
 /* ===== FAQ ===== */
@@ -322,8 +322,8 @@
 }
 .jn-faq-item {
   border-radius: $radius-lg;
-  background: #ffffff05;
-  box-shadow: inset 0 0 0 1px #ffffff12;
+  background: $c-white-05;
+  box-shadow: inset 0 0 0 1px $c-white-12;
   overflow: hidden;
   transition:
     background 0.3s,
@@ -337,7 +337,7 @@
   padding: $space-4;
   border: 0;
   background: none;
-  color: #cfc6e8;
+  color: $c-pal-06;
   text-align: left;
   font: 500 15px/1.4 $font-display;
   cursor: pointer;
@@ -345,7 +345,7 @@
 .jn-faq-q .num {
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.1em;
-  color: #817198;
+  color: $c-mute;
 }
 .jn-faq-q .q {
   flex: 1 1 auto;
@@ -353,7 +353,7 @@
 .jn-faq-q .chev {
   display: grid;
   place-items: center;
-  color: #817198;
+  color: $c-mute;
   transition: transform 0.35s var(--ease), color 0.3s;
 }
 .jn-faq-q .chev,
@@ -362,11 +362,11 @@
   height: 20px;
 }
 .jn-faq-item.open {
-  background: linear-gradient(135deg, #1b1145, #0c0724 80%);
-  box-shadow: inset 0 0 0 1px #7c5cff4d;
+  background: linear-gradient(135deg, $c-pal-16, $c-pal-24 80%);
+  box-shadow: inset 0 0 0 1px $c-pal-09;
 }
 .jn-faq-item.open .jn-faq-q {
-  color: #fff;
+  color: $c-white;
 }
 .jn-faq-item.open .chev {
   transform: rotate(180deg);
@@ -479,8 +479,8 @@
     padding: $space-4 $space-5;
     border-top: 0;
     border-radius: $radius-lg;
-    background: #ffffff06;
-    box-shadow: inset 0 0 0 1px #ffffff12;
+    background: $c-white-06;
+    box-shadow: inset 0 0 0 1px $c-white-12;
   }
   .jn-faq-a p {
     padding: 0 $space-6 $space-5 $space-8;
@@ -535,10 +535,10 @@
   gap: $space-4;
   padding: $space-5 $space-5 $space-5;
   border-radius: $radius-lg;
-  background: linear-gradient(160deg, #191140, #120c2e);
+  background: linear-gradient(160deg, $c-pal-16, $c-pal-13);
   box-shadow:
-    inset 0 0 0 1px #ffffff12,
-    0 18px 40px -30px #000;
+    inset 0 0 0 1px $c-white-12,
+    0 18px 40px -30px $c-black;
   scroll-snap-align: start;
   transition:
     transform 0.35s var(--ease),
@@ -547,8 +547,8 @@
 .as-card:hover {
   transform: translateY(-3px);
   box-shadow:
-    inset 0 0 0 1px #cbb6ff33,
-    0 24px 46px -28px #000;
+    inset 0 0 0 1px $c-pal-04,
+    0 24px 46px -28px $c-black;
 }
 /* A quiet arrow in the gap points on to the next stage. */
 .as-card::after {
@@ -558,8 +558,8 @@
   right: -13px;
   width: 8px;
   height: 8px;
-  border-top: 1.5px solid #6f5fa0;
-  border-right: 1.5px solid #6f5fa0;
+  border-top: 1.5px solid $c-pal-41;
+  border-right: 1.5px solid $c-pal-41;
   transform: rotate(45deg);
   opacity: 0.55;
   pointer-events: none;
@@ -580,9 +580,9 @@
   height: 52px;
   flex: none;
   border-radius: 50%;
-  color: #cbb6ff;
-  background: radial-gradient(circle at 35% 30%, #7c59d240, #ffffff06 70%);
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+  color: $c-pal-03;
+  background: radial-gradient(circle at 35% 30%, $c-pal-09, $c-white-06 70%);
+  box-shadow: inset 0 0 0 1px $c-white-1f;
 }
 .as-step {
   position: absolute;
@@ -596,9 +596,9 @@
   border-radius: 999px;
   font: 600 12px/1 $font-mono;
   letter-spacing: 0.02em;
-  color: #d9caff;
-  background: #241a52;
-  box-shadow: 0 0 0 2px #120c2e;
+  color: $c-accent-text;
+  background: $c-pal-16;
+  box-shadow: 0 0 0 2px $c-pal-13;
 }
 .as-ico svg {
   width: 24px;
@@ -608,7 +608,7 @@
   margin: 0;
   font-size: $fs-lg;
   line-height: 1.25;
-  color: #fff;
+  color: $c-white;
 }
 .as-body {
   display: flex;
@@ -620,16 +620,16 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.7;
-  color: #c4b7e0;
+  color: $c-ink-mute;
 }
 .as-card p a {
-  color: #d9caff;
+  color: $c-accent-text;
   text-decoration: underline;
-  text-decoration-color: #7c59d280;
+  text-decoration-color: $c-pal-23;
   text-underline-offset: 2px;
 }
 .as-card p a:is(:hover, :focus-visible) {
-  color: #fff;
+  color: $c-white;
 }
 /* The card button is the site button; this only pins it to the bottom of the card. */
 .as-cta {
@@ -706,10 +706,10 @@
   gap: $space-4;
   padding: $space-7 $space-6;
   border-radius: $radius-xl;
-  background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
+  background: linear-gradient(135deg, $c-pal-44, $c-pal-47 70%);
   box-shadow:
-    inset 0 1px #ead5ff12,
-    inset 0 0 0 1px #c7a5ec30;
+    inset 0 1px $c-pal-00,
+    inset 0 0 0 1px $c-pal-04;
 }
 .jn-close-line {
   margin: 0;

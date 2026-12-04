@@ -1,6 +1,6 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: clamp(46px, 5.2vw, 72px) !important;
     line-height: 1.02 !important;
@@ -21,8 +21,8 @@
     padding: $space-7 !important;
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.26),
-      rgba(52, 36, 120, 0.2)
+      $c-pal-09,
+      $c-pal-08
     ) !important;
     justify-content: center;
     align-self: stretch;
@@ -49,7 +49,7 @@
     font-size: $fs-md !important;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: $fs-3xl !important;
     line-height: 1.08 !important;
@@ -61,8 +61,8 @@
     padding: $space-5 $space-5 !important;
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.26),
-      rgba(52, 36, 120, 0.2)
+      $c-pal-09,
+      $c-pal-08
     ) !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
@@ -78,7 +78,7 @@
     font-size: $fs-xs !important;
   }
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:first-child .btn {
     margin-top: 0 !important;
   }
@@ -115,21 +115,21 @@ body[data-ui="identity"] #join .orp-role {
   gap: $space-2;
   padding: $space-2 $space-3 $space-2 $space-2;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #e6e0f5;
+  background: $c-white-12;
+  color: $c-ink-pale;
 }
 body[data-ui="identity"] #join .orp-role svg {
   width: 16px;
   height: 16px;
   flex: none;
-  color: #c9b8ff;
+  color: $c-accent;
 }
 body[data-ui="identity"] #join .orp-role b {
   font-weight: 500;
   font-size: $fs-xs;
   letter-spacing: 0.01em;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:first-child {
     padding: $space-8 !important;
     justify-content: space-between !important;
@@ -150,7 +150,7 @@ body[data-ui="identity"] #join .orp-role b {
     font-size: $fs-sm !important;
   }
 }
-@media (max-width: 899px) {
+@include below-desktop {
   body[data-ui="identity"] #join .orp-roles {
     gap: $space-1;
     margin-bottom: $space-5;
@@ -166,7 +166,7 @@ body[data-ui="identity"] #join .orp-role b {
     height: 130px;
   }
 }
-@media (min-width: 900px) {
+@include desktop-up {
   body[data-ui="identity"] #join .closing-path:last-child {
     align-self: end !important;
   }

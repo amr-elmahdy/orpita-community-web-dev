@@ -35,7 +35,7 @@ body[data-ui="identity"] .orp-foot {
   display: block;
   font-size: $fs-lg;
   font-weight: 600;
-  color: #fff;
+  color: $c-white;
   letter-spacing: -0.01em;
 }
 .orp-foot .of-brand p {
@@ -50,7 +50,7 @@ body[data-ui="identity"] .orp-foot {
   font: 500 12px/1 var(--mono, ui-monospace, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #b9aedc;
+  color: $c-pal-10;
 }
 .orp-foot .of-col {
   display: flex;
@@ -60,7 +60,7 @@ body[data-ui="identity"] .orp-foot {
 }
 .orp-foot .of-col a,
 .orp-foot .of-up {
-  color: #e6e0f5 !important;
+  color: $c-ink-pale !important;
   font-size: $fs-base;
   padding: $space-2 $space-3;
   margin: 0 0 0 -12px;
@@ -73,8 +73,8 @@ body[data-ui="identity"] .orp-foot {
 }
 .orp-foot .of-col a:is(:hover, :focus-visible),
 .orp-foot .of-up:is(:hover, :focus-visible) {
-  background: rgba(124, 89, 210, 0.28);
-  color: #fff !important;
+  background: $c-pal-09;
+  color: $c-white !important;
   transform: translateX(2px);
 }
 .orp-foot .of-bot {
@@ -84,8 +84,8 @@ body[data-ui="identity"] .orp-foot {
   gap: $space-3;
   margin-top: $space-7;
   padding-top: $space-5;
-  background: linear-gradient(90deg, transparent, rgba(201, 184, 255, 0));
-  color: #b9aedc;
+  background: linear-gradient(90deg, transparent, $c-pal-02);
+  color: $c-pal-10;
   font-size: $fs-sm;
   position: relative;
 }
@@ -98,33 +98,26 @@ body[data-ui="identity"] .orp-foot {
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(201, 184, 255, 0),
-    rgba(201, 184, 255, 0.14),
-    rgba(201, 184, 255, 0)
+    $c-pal-02,
+    $c-pal-04,
+    $c-pal-02
   );
 }
 .orp-foot .of-up {
   margin: 0 -12px 0 0;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .orp-foot {
     width: calc(100% - 24px);
     border-radius: $radius-xl;
     padding: $space-6 $space-5 $space-5;
   }
-  .orp-foot .of-top {
-    grid-template-columns: 1fr 1fr;
-    gap: $space-6 $space-4;
-  }
+
   .orp-foot .of-dc {
     grid-column: 1/-1;
   }
-  .orp-foot .of-brand {
-    grid-column: 1/-1;
-  }
-  .orp-foot .of-col:last-child {
-    grid-column: 1/-1;
-  }
+
+
   .orp-foot .of-col a {
     padding: $space-3 $space-3;
     min-height: 44px;
@@ -137,25 +130,25 @@ body[data-ui="identity"] .orp-foot {
 }
 /* navbar */
 body[data-ui="identity"] nav {
-  background: rgba(14, 10, 44, 0.5) !important;
+  background: $c-pal-38 !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
   backdrop-filter: blur(26px) saturate(1.2) !important;
   border: 0 !important;
   box-shadow:
-    0 18px 40px -22px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    0 18px 40px -22px $c-pal-17,
+    inset 0 1px 0 $c-pal-00 !important;
 }
 .orp-word {
   display: none;
   font-size: $fs-base;
   font-weight: 600;
-  color: #fff;
+  color: $c-white;
   letter-spacing: -0.01em;
   margin-inline-start: -4px;
   margin-inline-end: auto;
   white-space: nowrap;
 }
-@media (min-width: 900px) {
+@include desktop-up {
   .orp-word {
     display: block;
   }
@@ -163,7 +156,7 @@ body[data-ui="identity"] nav {
     margin-inline-end: 0;
   }
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] nav .nl {
     gap: $space-1;
     display: flex;
@@ -178,7 +171,7 @@ body[data-ui="identity"] nav .nl a {
   transition: color 0.25s ease;
 }
 body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
-  color: #fff !important;
+  color: $c-white !important;
 }
 .orp-pill {
   position: absolute;
@@ -187,8 +180,8 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
   height: 100%;
   width: 0;
   border-radius: $radius-pill;
-  background: rgba(124, 89, 210, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: $c-pal-09;
+  box-shadow: inset 0 1px 0 $c-pal-04;
   opacity: 0;
   pointer-events: none;
   transition:
@@ -198,7 +191,7 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
   z-index: $z-base;
 }
 body[data-ui="identity"] nav .lang {
-  background: rgba(255, 255, 255, 0.07) !important;
+  background: $c-white-12 !important;
   padding: $space-1 !important;
   gap: $space-1;
 }
@@ -210,28 +203,28 @@ body[data-ui="identity"] nav .lang a {
     color 0.25s ease;
 }
 body[data-ui="identity"] nav .lang a:not(.on):is(:hover, :focus-visible) {
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #fff !important;
+  background: $c-white-1a !important;
+  color: $c-white !important;
 }
 body[data-ui="identity"] nav .lang .on {
-  background: rgba(124, 89, 210, 0.6) !important;
-  color: #fff !important;
+  background: $c-pal-45 !important;
+  color: $c-white !important;
   text-decoration: none !important;
 }
 body[data-ui="identity"] nav .lang a {
   text-decoration: none !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] nav .lang a {
     padding: $space-2 $space-3;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .orp-pill {
     transition: none;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] nav {
     padding: $space-2 $space-2 $space-2 $space-3 !important;
     gap: $space-2 !important;
@@ -255,17 +248,17 @@ body[data-ui="identity"] nav .lang a {
   align-self: start;
   overflow: hidden;
   border-radius: $radius-md;
-  background: #2f3136;
+  background: $c-pal-53;
   box-shadow:
-    inset 0 0 0 1px #ffffff12,
-    0 14px 34px -22px #000;
+    inset 0 0 0 1px $c-white-12,
+    0 14px 34px -22px $c-black;
 }
 .orp-foot .of-dc-head {
   display: flex;
   align-items: center;
   gap: $space-2;
   padding: $space-3;
-  background: #202225;
+  background: $c-pal-05;
 }
 .orp-foot .of-dc-logo {
   display: grid;
@@ -274,8 +267,8 @@ body[data-ui="identity"] nav .lang a {
   height: 36px;
   flex: none;
   border-radius: $radius-sm;
-  color: #fff;
-  background: #5865f2;
+  color: $c-white;
+  background: $c-pal-34;
 }
 .orp-foot .of-dc-logo svg {
   width: 24px;
@@ -288,7 +281,7 @@ body[data-ui="identity"] nav .lang a {
 }
 .orp-foot .of-dc-txt b {
   font: 600 13.5px/1.25 Sora, sans-serif;
-  color: #fff;
+  color: $c-white;
 }
 .orp-foot .of-dc-status {
   display: flex;
@@ -296,17 +289,17 @@ body[data-ui="identity"] nav .lang a {
   gap: $space-1;
   font-size: $fs-2xs;
   line-height: 1.2;
-  color: #b9bbbe;
+  color: $c-pal-06;
 }
 .orp-foot .of-dc-dot {
   width: 7px;
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: #747f8d;
+  background: $c-pal-07;
 }
 .orp-foot .of-dc-dot[data-live="true"] {
-  background: #3ba55d;
+  background: $c-pal-59;
 }
 .orp-foot .of-dc-body {
   display: grid;
@@ -318,7 +311,7 @@ body[data-ui="identity"] nav .lang a {
   font: 600 12px/1.4 Sora, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #c3c7cc;
+  color: $c-pal-06;
 }
 .orp-foot .of-dc-members,
 .orp-foot .of-dc-chan-list {
@@ -341,13 +334,13 @@ body[data-ui="identity"] nav .lang a {
   height: 22px;
   flex: none;
   border-radius: 50%;
-  background: #40444b;
+  background: $c-pal-53;
 }
 .orp-foot .of-dc-mname,
 .orp-foot .of-dc-chan span {
   font-size: $fs-xs;
   line-height: 1.2;
-  color: #dcddde;
+  color: $c-pal-06;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -356,7 +349,7 @@ body[data-ui="identity"] nav .lang a {
   width: 16px;
   height: 16px;
   flex: none;
-  color: #8e9297;
+  color: $c-pal-07;
 }
 .orp-foot .of-dc-btn {
   margin: $space-2 $space-3 $space-3;
@@ -364,15 +357,15 @@ body[data-ui="identity"] nav .lang a {
   border-radius: $radius-pill;
   text-align: center;
   font: 600 14px/1 Sora, sans-serif;
-  color: #fff !important;
+  color: $c-white !important;
   text-decoration: none;
-  background: #5865f2;
+  background: $c-pal-34;
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 .orp-foot .of-dc-btn:is(:hover, :focus-visible) {
-  background: #4752c4;
+  background: $c-pal-26;
   transform: translateY(-1px);
 }
 

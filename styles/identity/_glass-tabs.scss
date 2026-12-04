@@ -7,8 +7,8 @@ body[data-ui="identity"] .role-icon,
 body[data-ui="identity"] #join .closing-path {
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.26),
-    rgba(30, 23, 72, 0.4)
+    $c-pal-09,
+    $c-pal-21
   ) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
   backdrop-filter: blur(22px) saturate(1.15) !important;
@@ -19,9 +19,9 @@ body[data-ui="identity"] .cta,
 body[data-ui="identity"] #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
-    rgba(84, 66, 172, 0.38),
-    rgba(40, 31, 92, 0.4) 55%,
-    rgba(16, 12, 52, 0.5)
+    $c-pal-25,
+    $c-pal-21 55%,
+    $c-pal-38
   ) !important;
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
@@ -44,27 +44,23 @@ body[data-ui="identity"] .btn.s,
 body[data-ui="identity"] .section-action .btn,
 body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn:not(:first-child) {
-  background: rgba(106, 70, 184, 0.26) !important;
+  background: $c-pal-09 !important;
 }
-body[data-ui="identity"] .info .game-actions .btn:not(.s) {
-  background: var(--v3) !important;
-}
+
 body[data-ui="identity"] .work-tab .num {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-pal-00 !important;
 }
-body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
-  background: #fff !important;
-}
+
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-pal-00 !important;
 }
 body[data-ui="identity"] .mq {
   border-block: 0 !important;
 }
 body[data-ui="identity"] a:focus-visible,
 body[data-ui="identity"] button:focus-visible {
-  outline: 2px solid #c9b8ff !important;
+  outline: 2px solid $c-accent !important;
   outline-offset: 3px !important;
 }
 
@@ -80,8 +76,8 @@ body[data-ui="identity"] .workflow::after {
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.3),
-    rgba(30, 23, 72, 0.42)
+    $c-pal-09,
+    $c-pal-21
   );
 }
 body[data-ui="identity"] .work-panel,
@@ -114,28 +110,28 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   box-shadow: none !important;
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.2),
-    rgba(30, 23, 72, 0.3)
+    $c-pal-08,
+    $c-pal-46
   ) !important;
   
   
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] .workflow::after {
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
     backdrop-filter: blur(22px) saturate(1.15);
     clip-path: var(--shape, inset(0 0 0 309px round 23px));
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .workflow::after {
     display: none;
   }
   body[data-ui="identity"] .work-phase.is-active {
     background: linear-gradient(
       145deg,
-      rgba(104, 84, 200, 0.3),
-      rgba(30, 23, 72, 0.42)
+      $c-pal-09,
+      $c-pal-21
     ) !important;
     -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
     backdrop-filter: blur(22px) saturate(1.15) !important;
@@ -166,8 +162,8 @@ body[data-ui="identity"] .timeline-scroll {
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     145deg,
-    rgba(120, 100, 215, 0.26),
-    rgba(40, 31, 92, 0.36)
+    $c-pal-09,
+    $c-pal-21
   ) !important;
 }
 body[data-ui="identity"] .ticker-toggle {
@@ -178,7 +174,7 @@ body[data-ui="identity"] .join-roles .section-action {
 }
 body[data-ui="identity"] .join-roles .section-action .btn {
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 0 !important;
 }
 body[data-ui="identity"] .archive-art {
@@ -190,7 +186,7 @@ body[data-ui="identity"] .archive-art > * {
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
-    rgba(168, 155, 200, 0.04),
+    $c-pal-00,
     transparent 68%
   ) !important;
 }
@@ -204,7 +200,7 @@ body[data-ui="identity"] .timeline-scroll .journey-step {
 body[data-ui="identity"] .mq {
   padding-bottom: $space-5 !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .mq {
     padding-bottom: $space-4 !important;
   }
@@ -212,8 +208,8 @@ body[data-ui="identity"] .mq {
 body[data-ui="identity"] #join.closing-connect {
   background: linear-gradient(
     180deg,
-    rgba(96, 70, 176, 0.16),
-    rgba(16, 12, 52, 0.34)
+    $c-pal-08,
+    $c-pal-55
   ) !important;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
@@ -224,7 +220,7 @@ body[data-ui="identity"] #join .closing-paths {
   gap: $space-6;
 }
 body[data-ui="identity"] #join .closing-path {
-  background: rgba(255, 255, 255, 0.045) !important;
+  background: $c-pal-00 !important;
   background-image: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -232,19 +228,19 @@ body[data-ui="identity"] #join .closing-path {
   box-shadow: none !important;
 }
 body[data-ui="identity"] #join .closing-path:first-child {
-  background: rgba(185, 164, 255, 0.09) !important;
+  background: $c-pal-00 !important;
 }
 body[data-ui="identity"] #join .closing-path .closing-business,
 body[data-ui="identity"] #join .closing-path:last-child .btn {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-pal-00 !important;
   border: 0 !important;
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] #join .closing-path {
     padding: $space-7;
   }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] #join .closing-paths {
     gap: $space-3;
   }
@@ -265,7 +261,7 @@ body[data-ui="identity"] #who-can-join .role {
   text-align: left;
   padding: $space-2 $space-4 $space-2 $space-2;
   border-radius: $radius-lg;
-  background: rgba(255, 255, 255, 0.05);
+  background: $c-white-0d;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -277,7 +273,7 @@ body[data-ui="identity"] #who-can-join .role .role-icon {
   width: 38px !important;
   height: 38px !important;
   border-radius: $radius-md !important;
-  background: rgba(185, 164, 255, 0.14) !important;
+  background: $c-pal-08 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
@@ -304,7 +300,7 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   box-shadow: none !important;
   
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] #who-can-join .roles-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
@@ -355,7 +351,7 @@ body[data-ui="identity"] .work-tab:after {
     transform: none;
   }
 }
-@media (min-width: 760px) {
+@include tablet-up {
   body[data-ui="identity"] .work-panel:not([hidden]) {
     animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both !important;
   }
@@ -363,7 +359,7 @@ body[data-ui="identity"] .work-tab:after {
     transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   body[data-ui="identity"] .work-panel {
     animation: none !important;
     transition: none !important;
@@ -373,14 +369,14 @@ body[data-ui="identity"] .games-all .btn,
 body[data-ui="identity"] .journey-all .btn,
 body[data-ui="identity"] #who-can-join .section-action .btn {
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   border: 0 !important;
   padding: $space-4 $space-6 !important;
   font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
-    0 14px 34px -14px rgba(106, 70, 184, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    0 14px 34px -14px $c-pal-32,
+    inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] .journey-news .nc .btn,
 body[data-ui="identity"] .news-primary {
@@ -402,10 +398,10 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   padding: $space-1 $space-1 !important;
   border-radius: $radius-xs !important;
   background: var(--v3) !important;
-  color: #fff !important;
+  color: $c-white !important;
   letter-spacing: 0.06em;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] #who-can-join .role[data-new="true"] {
     padding-right: $space-2 !important;
   }
