@@ -5,7 +5,7 @@
   max-width: 620px;
   font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
-  color: rgba(217, 204, 255, 0.8);
+  color: $c-pal-33;
 }
 
 .ct-sec {
@@ -42,7 +42,7 @@
   top: -40%;
   width: 60%;
   height: 70%;
-  background: rgba(113, 70, 232, 0.16);
+  background: $c-pal-08;
   filter: blur(52px);
   pointer-events: none;
 }

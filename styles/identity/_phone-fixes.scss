@@ -66,7 +66,7 @@
   body[data-ui="identity"] main #games .slide img {
     object-fit: contain !important;
     object-position: 50% 12% !important;
-    background: #05041a;
+    background: $c-pal-05;
   }
 }
 nav > a:has(> img) + .orp-word {

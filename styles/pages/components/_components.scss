@@ -34,7 +34,7 @@
   border-radius: $radius-md;
   background: $c-white-08;
   box-shadow: inset 0 0 0 1px $c-white-14;
-  color: #e8defd;
+  color: $c-pal-06;
   font-size: $fs-base;
   line-height: 1.35;
   text-decoration: none;
@@ -127,7 +127,7 @@
 }
 .cg-file {
   font: 500 12px/1.45 $font-mono;
-  color: #8f80ad;
+  color: $c-pal-07;
   overflow-wrap: anywhere;
 }
 .cg-note {
@@ -226,7 +226,7 @@
   padding: $space-4 $space-4;
   border-radius: $radius-lg;
   font-size: $fs-base;
-  color: #e8defd;
+  color: $c-pal-06;
 }
 .cg-grad {
   font: 700 24px/1.2 $font-display;
@@ -276,7 +276,7 @@
   min-height: 190px;
 }
 .cg .cg-stage {
-  background: linear-gradient(135deg, #2a1a52, #150a2e) !important;
+  background: linear-gradient(135deg, $c-pal-16, $c-pal-13) !important;
   box-shadow: inset 0 0 0 1px $c-white-26 !important;
 }
 .cg-stage {
@@ -284,7 +284,7 @@
   width: 220px;
   height: 130px;
   border-radius: $radius-lg;
-  background: linear-gradient(135deg, #2a1a52, #150a2e);
+  background: linear-gradient(135deg, $c-pal-16, $c-pal-13);
   border: 1px solid var(--line);
   overflow: hidden;
 }

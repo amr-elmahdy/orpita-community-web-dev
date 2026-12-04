@@ -31,12 +31,12 @@ html.orp-hero-off .hero9 *:after {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(124, 89, 210, 0.16);
+  background: $c-pal-08;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 6px 16px rgba(4, 3, 22, 0.35);
+    inset 0 1px 0 $c-pal-00,
+    0 6px 16px $c-pal-36;
   transition:
     background-color 0.25s ease,
     transform 0.25s ease;
@@ -48,7 +48,7 @@ html.orp-hero-off .hero9 *:after {
   color: $c-ink-pale;
 }
 .orp-foot a.of-ic:is(:hover, :focus-visible) {
-  background: rgba(124, 89, 210, 0.4);
+  background: $c-pal-25;
   transform: translateY(-2px);
 }
 @media (max-width: 900px) {

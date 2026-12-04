@@ -13,18 +13,18 @@
   overscroll-behavior: contain;
   padding: $space-4 $space-4 $space-4;
   scrollbar-width: thin;
-  scrollbar-color: #a38bb94d transparent;
+  scrollbar-color: $c-pal-11 transparent;
   scrollbar-gutter: stable;
 }
 .dossier-scroll::-webkit-scrollbar {
   width: 4px;
 }
 .dossier-scroll::-webkit-scrollbar-thumb {
-  background: #a38bb94d;
+  background: $c-pal-11;
   border-radius: $radius-sm;
 }
 .dossier-scroll:focus-visible {
-  outline: 1px solid #c3a0df70;
+  outline: 1px solid $c-pal-15;
   outline-offset: -1px;
   border-radius: $radius-md;
 }
@@ -52,14 +52,14 @@
 .product-metrics span {
   display: block;
   font-size: $fs-2xs;
-  color: #9f90b1;
+  color: $c-pal-07;
   margin-bottom: $space-2;
 }
 .product-metrics strong {
   font-size: $fs-xl;
   font-weight: 500;
   line-height: 1.3;
-  color: #d4b7ef;
+  color: $c-pal-03;
   letter-spacing: -0.035em;
 }
 .game-dossier .product-facts {
@@ -99,7 +99,7 @@
 }
 .jam-details h4 {
   font-size: $fs-xs;
-  color: #bd9fda;
+  color: $c-pal-10;
   line-height: 1.8;
   font-weight: 500;
   margin: $space-2 0 $space-3;
@@ -115,25 +115,25 @@
   padding: $space-2 0;
   border-bottom: 1px solid var(--line);
   font-size: $fs-2xs;
-  color: #afa0be;
+  color: $c-pal-12;
 }
 .jam-results strong {
   font-weight: 500;
-  color: #d1b5e9;
+  color: $c-pal-03;
 }
 .jam-footnote,
 .jam-empty {
   font-size: $fs-2xs !important;
   line-height: 1.8 !important;
-  color: #887797 !important;
+  color: $c-pal-07 !important;
   margin-top: $space-2;
 }
 a.btn:not(.s) {
   border: 1px solid var(--line) !important;
-  background: linear-gradient(135deg, #805bc9b0, #57348b96) !important;
+  background: linear-gradient(135deg, $c-pal-51, $c-pal-19) !important;
   box-shadow:
     inset 0 1px $c-white-25,
-    0 12px 30px -20px #8e5ee566 !important;
+    0 12px 30px -20px $c-pal-22 !important;
   color: $c-white !important;
   backdrop-filter: blur(16px);
   gap: $space-3;
@@ -142,8 +142,8 @@ a.btn:not(.s) {
   display: none !important;
 }
 .btn:hover:not(.s) {
-  border-color: #ddc6ff90 !important;
-  background-color: #8c5ac533 !important;
+  border-color: $c-pal-39 !important;
+  background-color: $c-pal-08 !important;
 }
 .btn .link-arrow {
   display: block;
@@ -162,7 +162,7 @@ a.btn:not(.s) {
 }
 .btn.s {
   border: 1px solid var(--line) !important;
-  background: linear-gradient(135deg, #c3a5de13, #2f1c431f) !important;
+  background: linear-gradient(135deg, $c-pal-00, $c-pal-35) !important;
   box-shadow: inset 0 1px $c-white-0a !important;
 }
 .nav .btn .link-arrow {
@@ -204,12 +204,12 @@ a.btn:not(.s) {
 .rating-value svg {
   width: 20px;
   height: 20px;
-  fill: #d2b4eb;
+  fill: $c-pal-03;
   flex-shrink: 0;
 }
 .rating-value small {
   font-size: $fs-2xs;
   letter-spacing: 0;
-  color: #a99ab8;
+  color: $c-pal-07;
 }
 

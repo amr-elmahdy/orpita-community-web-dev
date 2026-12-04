@@ -76,7 +76,7 @@
   background: color-mix(in srgb, var(--deep) 95%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 40px -10px #000c;
+  box-shadow: 0 18px 40px -10px $c-pal-37;
 }
 .gm-sel-list li {
   padding: $space-2 $space-3;
@@ -186,7 +186,7 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.5;
-  color: #b9b0dc;
+  color: $c-pal-03;
 }
 .gm-card-stats {
   margin: 0;

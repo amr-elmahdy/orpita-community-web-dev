@@ -20,8 +20,8 @@ body[data-ui="identity"] #join.closing-connect:before {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(120, 84, 220, 0.42),
-    rgba(106, 70, 184, 0.12) 50%,
+    $c-pal-22,
+    $c-pal-08 50%,
     transparent 70%
   );
   filter: blur(36px);
@@ -57,8 +57,8 @@ body[data-ui="identity"] #join.closing-connect > * {
     border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.5),
-      rgba(52, 36, 120, 0.38)
+      $c-pal-23,
+      $c-pal-21
     ) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     backdrop-filter: blur(20px) !important;
@@ -112,8 +112,8 @@ body[data-ui="identity"] #join.closing-connect > * {
   body[data-ui="identity"] #join .closing-path:first-child {
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.5),
-      rgba(52, 36, 120, 0.38)
+      $c-pal-23,
+      $c-pal-21
     ) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     backdrop-filter: blur(20px) !important;
@@ -144,7 +144,7 @@ body[data-ui="identity"] main .journey-all a.btn {
   font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
-    0 14px 34px -14px rgba(106, 70, 184, 0.8),
+    0 14px 34px -14px $c-pal-32,
     inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] main .news-primary,
@@ -169,11 +169,11 @@ body[data-ui="identity"] .quiet-bg {
   }
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] {
-  color: #a9a9b8 !important;
+  color: $c-pal-12 !important;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] .num {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: rgba(228, 221, 245, 0.92) !important;
+  background: $c-pal-00 !important;
+  color: $c-pal-50 !important;
   opacity: 1;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] .tab-note {
@@ -187,7 +187,7 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
 }
 @include tablet-up {
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
-    color: rgba(245, 240, 248, 0.8) !important;
+    color: $c-pal-49 !important;
   }
 }
 @include below-tablet {

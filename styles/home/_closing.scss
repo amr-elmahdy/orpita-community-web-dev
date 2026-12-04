@@ -11,9 +11,9 @@
   padding: 48px;
   border-radius: $radius-xl;
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, #32204d70, #17102eaa 70%);
+  background: linear-gradient(135deg, $c-pal-44, $c-pal-47 70%);
   box-shadow:
-    inset 0 1px #ead5ff12,
+    inset 0 1px $c-pal-00,
     0 20px 60px $c-black-22;
   backdrop-filter: blur(20px);
   overflow: hidden;
@@ -30,7 +30,7 @@
 }
 #join .closing-intro > .mono {
   display: block;
-  color: #a991ca;
+  color: $c-pal-10;
   font-size: $fs-2xs;
   letter-spacing: 0.13em;
   margin-bottom: $space-4;
@@ -58,15 +58,15 @@
   align-items: flex-start;
   padding: $space-7;
   border-radius: $radius-lg;
-  background: linear-gradient(135deg, #9976b90c, #100b201c);
+  background: linear-gradient(135deg, $c-pal-00, $c-pal-02);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px #dec7f508;
+  box-shadow: inset 0 1px $c-pal-00;
 }
 #join .closing-path > .mono {
   font-size: $fs-2xs;
   line-height: 1.7;
   letter-spacing: 0.12em;
-  color: #a68ebd;
+  color: $c-pal-07;
 }
 #join .closing-path h3 {
   font-family: $font-display;
@@ -74,13 +74,13 @@
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.035em;
-  color: #d6c2ec;
+  color: $c-pal-03;
   margin: $space-4 0 $space-3;
 }
 #join .closing-path p {
   font-size: $fs-xs;
   line-height: 1.85;
-  color: #ac9ebb;
+  color: $c-pal-12;
   margin: 0 0 $space-6;
   max-width: 360px;
 }
@@ -90,9 +90,9 @@
   font-size: $fs-2xs;
 }
 #join .closing-path .closing-business {
-  background: #332343 !important;
-  border-color: #b994dc42 !important;
-  box-shadow: inset 0 1px #e6d1ff0c !important;
+  background: $c-pal-56 !important;
+  border-color: $c-pal-11 !important;
+  box-shadow: inset 0 1px $c-pal-00 !important;
 }
 @include below-tablet {
   #join.closing-connect {

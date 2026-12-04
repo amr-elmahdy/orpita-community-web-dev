@@ -44,7 +44,7 @@
 }
 .orp-tr:hover,
 .orp-g[data-open] .orp-tr {
-  background: rgba(124, 89, 210, 0.3);
+  background: $c-pal-09;
 }
 .orp-tr:focus-visible,
 .orp-di:focus-visible,
@@ -72,10 +72,10 @@
   min-width: 220px;
   padding: $space-2;
   border-radius: $radius-lg;
-  background: #0f0a2c;
+  background: $c-pal-13;
   box-shadow:
-    0 26px 60px -20px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 26px 60px -20px $c-pal-37,
+    inset 0 1px 0 $c-pal-00;
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 6px);
@@ -121,7 +121,7 @@
 }
 .orp-di:hover,
 .orp-di:focus-visible {
-  background: rgba(124, 89, 210, 0.3);
+  background: $c-pal-09;
   color: $c-white;
 }
 .orp-soc svg {
@@ -139,7 +139,7 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
+    background: $c-pal-00;
     color: $c-white;
     margin-inline-start: auto;
     cursor: pointer;
@@ -155,7 +155,7 @@
     z-index: 99999;
     display: flex;
     flex-direction: column;
-    background: rgba(7, 4, 28, 0.95);
+    background: $c-pal-28;
     -webkit-backdrop-filter: blur(28px);
     backdrop-filter: blur(28px);
     opacity: 0;
@@ -188,7 +188,7 @@
     height: 44px;
     border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
+    background: $c-pal-00;
     color: $c-white;
     display: inline-flex;
     align-items: center;
@@ -275,7 +275,7 @@
       color 0.18s ease;
   }
   .orp-si:active {
-    background: rgba(124, 89, 210, 0.35);
+    background: $c-pal-25;
     color: $c-white;
   }
   html.orp-sh-lock {
