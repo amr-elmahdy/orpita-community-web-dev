@@ -19,7 +19,7 @@ npm run test:visual # pixel compare with the v43 static page (set V43_DIR to its
 | File | What it covers |
 | --- | --- |
 | `docs/code-structure.md` | How the folders fit together: what each one owns and how a request flows through them. |
-| `docs/site-map.md` | Every route, both languages, and which component and stylesheet draw it. |
+| `docs/site-map.md` | Every route, and which component and stylesheet draw it. |
 | `docs/code-analysis.md` | Full read of the codebase: structure, naming, duplication, dead code, with the evidence behind each finding. |
 | `docs/quality.md` | Where quality stands after the refactor: the audit numbers, what improved, what is still open. |
 | `docs/refactor-plan.md` | The refactor that was executed, step by step, and the ones still worth doing. |
@@ -36,7 +36,7 @@ components/    home/ (one file per home section; Games, Timeline, WorkCycle, Her
                page/ (game, article and Games overview pages), shared/ (nav, footer, arrows, scroll progress)
 content/       game and article data (JSON + types)
 data/          home page data: games facts, story, phases, roles
-i18n/          English and Arabic text
+i18n/          English text
 lib/           wave and mascot Three.js scenes (with cleanup), hero word animation, timeline popovers
 styles/        SCSS partials: base/, home/ and pages/ (one folder per page type); globals.scss sets the cascade order
 public/        fonts, images, game-metrics.json, og image, robots.txt
@@ -54,7 +54,7 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 
 ## Identity layer
 
-`styles/identity/` (16 SCSS partials, loaded last in `styles/globals.scss`) and `public/identity/` (`boot.js`, `home.js`, `site.js`) carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, WebGL tab art with a static fallback. `app/[locale]/layout.tsx` loads `boot.js`, which picks `home.js` (/en/ and /ar/) or `site.js` (other /en pages).
+`styles/identity/` (16 SCSS partials, loaded last in `styles/globals.scss`) and `public/identity/` (`boot.js`, `home.js`, `site.js`) carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, WebGL tab art with a static fallback. `app/[locale]/layout.tsx` loads `boot.js`, which picks `home.js` (/en/) or `site.js` (other /en pages).
 
 
 ## App Check (preview preparation)
