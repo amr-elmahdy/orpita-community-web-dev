@@ -118,11 +118,7 @@
 }
 .gp-info {
   margin: 0;
-  display: grid;
   gap: $space-3;
-  padding: $space-4;
-  border-radius: $radius-lg;
-  border: 1px solid var(--line);
 }
 .gp-info dt {
   font: 500 12px/1 "JetBrains Mono", monospace;
