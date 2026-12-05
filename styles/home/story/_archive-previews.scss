@@ -1,0 +1,192 @@
+@use "../../base/tokens" as *;
+
+// --- archive-previews ---
+/* v37: consistent typography, one decorative silhouette, glass archive previews */
+h2.section-title {
+  font-family: $font-display;
+  font-size: clamp($fs-2xl, 4.1vw, $fs-4xl);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+  color: $c-purple-41;
+  margin: 0;
+  text-align: left;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+h2.section-title + p {
+  font-family: $font-display;
+  font-size: $fs-base;
+  line-height: 1.85;
+  color: $c-violet-73;
+  margin: $space-5 0 0;
+  max-width: 590px;
+  text-align: left;
+}
+.work-heading,
+.roles-heading,
+#story > .wrap > .sh {
+  padding-left: 0;
+  text-align: left;
+}
+.cta h2.section-title,
+.cta h2.section-title + p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+#community-mascot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 39px;
+  height: 30px;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: 40;
+  transform: none;
+  filter: none;
+}
+#community-mascot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.archive-art {
+  height: 145px;
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $c-indigo-13;
+}
+.archive-art > svg {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.archive-caption {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 65%;
+  gap: $space-2;
+}
+.archive-caption > span {
+  font:
+    6px/1.6 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.15em;
+  color: $c-purple-35;
+}
+.archive-caption strong {
+  font:
+    600 22px/1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: $c-purple-42;
+}
+.archive-caption small {
+  font-size: $fs-2xs;
+  color: $c-purple-35;
+}
+.journey-next {
+  width: 220px;
+  flex-basis: 220px;
+}
+.journey-all {
+  margin-top: $space-6;
+}
+.journey-step:nth-last-child(2):before {
+  background: $c-purple-23;
+}
+.journey-step:last-child:before {
+  display: none;
+}
+@keyframes previewRise {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+@include below-tablet {
+  h2.section-title {
+    font-size: $fs-2xl;
+    line-height: 1.2;
+  }
+  h2.section-title + p {
+    font-size: $fs-xs;
+    margin-top: $space-4;
+    line-height: 1.85;
+  }
+  .journey-next {
+    width: 180px;
+    flex-basis: 180px;
+  }
+  #community-mascot {
+    width: 27px;
+    height: 21px;
+    right: 15px;
+    bottom: 17px;
+    opacity: 0.43;
+  }
+  .archive-art {
+    height: 128px;
+  }
+  .archive-caption strong {
+    font-size: $fs-lg;
+  }
+}
+.journey-news {
+  margin-top: $space-8;
+}
+.journey-news .news {
+  margin-top: 0;
+}
+@include below-desktop {
+}
+@include below-tablet {
+  #story .journey-news .news {
+    display: flex;
+    overflow-x: auto;
+    gap: $space-3;
+    scroll-snap-type: x mandatory;
+  }
+  #story .journey-news .nc {
+    flex: 0 0 82%;
+    min-width: 82%;
+    scroll-snap-align: start;
+  }
+  #story .journey-news .nc-copy {
+    padding: $space-4;
+  }
+
+  #story .journey-news .archive-art {
+    height: 160px;
+  }
+}
+
+#who-can-join .roles-heading {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+#who-can-join .roles-heading h3.section-title {
+  text-align: center;
+  font-size: clamp($fs-xl, 3vw, $fs-3xl);
+}
+#who-can-join .roles-heading h3.section-title + p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 590px;
+}
