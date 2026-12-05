@@ -38,28 +38,27 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
   const channels = (data?.channels ?? []).slice(0, 3);
 
   return (
-    <div className="of-dc" data-of-dc>
+    <div className="of-dc">
       <div className="of-dc-head">
         <span className="of-dc-logo">
           <svg className="of-dc-mark" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" dangerouslySetInnerHTML={{ __html: BRAND }} />
         </span>
         <span className="of-dc-txt">
-          <b data-of-dc-name>{data?.name || "Orpita Discord"}</b>
+          <b>{data?.name || "Orpita Discord"}</b>
           <small className="of-dc-status">
-            <i className="of-dc-dot" data-of-dc-dot data-live={online > 0 ? "true" : "false"} aria-hidden="true" />
-            <span data-of-dc-count>{online === 1 ? "1 Online" : online > 0 ? `${online} Online` : "Join the server"}</span>
+            <i className="of-dc-dot" data-live={online > 0 ? "true" : "false"} aria-hidden="true" />
+            <span>{online === 1 ? "1 Online" : online > 0 ? `${online} Online` : "Join the server"}</span>
           </small>
         </span>
       </div>
-      <div className="of-dc-body" data-of-dc-body hidden={!members.length && !channels.length}>
-        <p className="of-dc-label" data-of-dc-online-label hidden={!members.length}>
+      <div className="of-dc-body" hidden={!members.length && !channels.length}>
+        <p className="of-dc-label" hidden={!members.length}>
           Online
         </p>
-        <ul className="of-dc-members" data-of-dc-members>
-          {members.map((member) => (
-            <li className="of-dc-member" key={member.username ?? member.avatar_url}>
+        <ul className="of-dc-members">
+          {members.map((member, index) => (
+            <li className="of-dc-member" key={`${member.username ?? "member"}-${index}`}>
               {member.avatar_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img src={member.avatar_url} alt="" loading="lazy" decoding="async" />
               ) : (
                 <span className="of-dc-av of-dc-av-empty" aria-hidden="true" />
@@ -68,11 +67,11 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
             </li>
           ))}
         </ul>
-        <div className="of-dc-chans" data-of-dc-chans hidden={!channels.length}>
+        <div className="of-dc-chans" hidden={!channels.length}>
           <p className="of-dc-label">Voice</p>
-          <ul className="of-dc-chan-list" data-of-dc-chan-list>
-            {channels.map((channel) => (
-              <li className="of-dc-chan" key={channel.name}>
+          <ul className="of-dc-chan-list">
+            {channels.map((channel, index) => (
+              <li className="of-dc-chan" key={`${channel.name ?? "voice"}-${index}`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
                   <path d="M11 5 6 9H3v6h3l5 4z" />
                   <path d="M15.5 8.5a5 5 0 0 1 0 7" />

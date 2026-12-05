@@ -8,8 +8,6 @@ import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
 import NavBehaviour from "./NavBehaviour";
 
-const BASE = "/en/";
-
 const BARS = (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
     <path d="M4 8h16M4 16h16" />
@@ -33,10 +31,11 @@ export default function Nav({
   /** Where the logo goes. Omitted on the home page, where the logo is not a link. */
   homeHref?: string;
 }) {
+  /* The site base: the home link when the page has one, the English root otherwise. */
+  const base = homeHref ?? "/en/";
   return (
     <>
       <nav>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         {homeHref ? (
           <a href={homeHref} aria-label={messages.nav.logoAlt}>
             <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
@@ -47,14 +46,6 @@ export default function Nav({
         <span className="orp-word" aria-hidden="true">
           Orpita Community
         </span>
-
-        <div className="nl">
-          {NAV_LINKS.map((link) => (
-            <a key={link.label} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </div>
 
         <div className="orp-nm">
           {NAV_LINKS.map((link) => (
@@ -93,7 +84,7 @@ export default function Nav({
           ))}
         </div>
         <div className="orp-sh-foot">
-          <Link className="orp-sh-join" href={BASE + "join/"}>
+          <Link className="orp-sh-join" href={`${base}join/`}>
             Join Orpita
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 12h16m-6-6 6 6-6 6" />

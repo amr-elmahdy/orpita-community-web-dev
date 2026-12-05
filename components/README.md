@@ -8,7 +8,7 @@ components/
   shared/   used on every page: Nav, Footer, Arrow, ExtArrow, ScrollProgress, PauseChip
   page/     inner pages
     GamePage.tsx, ArticlePage.tsx   page templates (they pick and order the blocks)
-    Blocks.tsx, SubNav.tsx, Icons.tsx   building blocks shared by both templates
+    Blocks.tsx, Icons.tsx   building blocks shared by both templates
     game/       game page parts (see below)
     article/    article page parts
     games/      the Games overview page

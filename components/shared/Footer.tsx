@@ -33,7 +33,6 @@ export default function Footer({ messages }: { messages: Messages }) {
       <div className="orp-foot">
         <div className="of-top">
           <div className="of-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/orpita.webp" alt="Orpita" />
             <b>Orpita Community</b>
             <p>A community for game makers</p>

@@ -9,7 +9,7 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
   const messages = getMessages("en");
   return (
     <>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content">
         <span
           className="hero9"
