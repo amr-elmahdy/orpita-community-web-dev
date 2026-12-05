@@ -15,6 +15,22 @@ npm run audit:css -- --check # fail when a number is worse than css-budget.json
 Lower a budget value in the same PR that improves it. Never raise one without saying why in
 the PR body.
 
+`lines` and `rules` carry 1% headroom over the measured shape (14,332 lines and 2,620 rules are
+budgeted at 14,475 and 2,646) so ordinary work does not trip the gate; `!important` and every
+other count are exact, so any new `!important` fails CI on the commit that adds it.
+
+## stylelint
+
+`stylelint.config.mjs` holds one rule against new free numbers in the properties that already
+have a token scale: `z-index` (`$z-*`), `border-radius` (`$radius-*`), and `padding`, `margin`
+and `gap` (`$space-*`). A declaration passes when it reads a token, a custom property or a
+length function, or when it is a structural keyword. `npm run lint` runs it after eslint, and
+CI runs `npm run lint`.
+
+The rule reports at `warning`, never `error`, so the 139 literals that are still in the tree do
+not fail CI. The ratchet to `error` happens per file as those literals are tokenised; until
+then the warnings are the list of what is left.
+
 ## Current shape (main, 2d322c6)
 
 | Metric | Now |
