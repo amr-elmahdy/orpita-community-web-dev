@@ -208,19 +208,5 @@ body[data-ui="identity"]
 body[data-ui="identity"] main > #join {
   margin-bottom: var(--orp-sec) !important;
 }
-/* v20 no grid behind the hero, soft fade-in below it */
-body[data-ui="identity"]::before {
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    transparent calc(var(--orp-hh, 700px) - 20px),
-    $c-black calc(var(--orp-hh, 700px) + 200px)
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    transparent calc(var(--orp-hh, 700px) - 20px),
-    $c-black calc(var(--orp-hh, 700px) + 200px)
-  );
-}
+/* v20 no grid behind the hero: the fade is painted in the grid layer's own background (_page-theme) */
 

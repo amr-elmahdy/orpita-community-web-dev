@@ -3,6 +3,8 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
+// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const PORT = 4309;
 const shots = process.env.SHOTS_DIR || '/tmp/shots';
 fs.mkdirSync(shots, { recursive: true });
@@ -71,8 +73,8 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   const t = `${locale} about @${w}`;
   check(`${t} status 200`, res.status() === 200);
   check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
-  check(`${t} canonical`, info.canon?.endsWith(`/${locale}/about/`), info.canon);
-  check(`${t} noindex`, /noindex/.test(info.robots || ''));
+  check(`${t} canonical is the English URL`, info.canon?.endsWith(`/en/about/`), info.canon);
+  check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} Who we are has two paragraphs of text`, info.whoText > 400, String(info.whoText));
   check(`${t} Who we are rotates three photos`, info.whoSlides === 3 && info.whoPhotos.length === 3, `${info.whoSlides}/${info.whoPhotos.length}`);
   check(`${t} Who we are photos are event photos, not game art`, info.whoPhotos.every((s) => /fcai-gd-club-jam-3|story\/a-community-partnership/.test(s || '')), info.whoPhotos.join(','));

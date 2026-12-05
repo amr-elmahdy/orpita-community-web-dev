@@ -57,9 +57,13 @@
 .gp-news .im:after {
   display: none;
 }
+/* Same treatment as the news page's featured card: these cards keep their own violet fill at every
+   width, because the global mobile .nc reset otherwise strips the shared glass background. */
 .gp-news .nc {
   overflow: hidden;
   border-radius: $radius-xl;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
 }
 .gp-news .nc-copy > .mono {
   font-size: $fs-2xs;
@@ -72,4 +76,25 @@
 }
 .gp-news .news-primary {
   font-size: $fs-xs;
+}
+
+/* Below 900px a global reset (styles/home/_desktop.scss:172) turns every news card into a flat list
+   row with card padding and a square thumbnail. These cards keep the card layout at every width, so
+   the image stays full-bleed to the card's top and sides and keeps its 16/9 crop, never stretched. */
+@include tokens.below-desktop {
+  .gp-news .news .nc {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .gp-news .news .nc .im {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    /* styles/home/_story.scss:554 pads .journey-news images on small screens, which insets the photo
+       inside the card. These cards keep it full-bleed to the card's top and sides. */
+    padding: 0;
+  }
 }
