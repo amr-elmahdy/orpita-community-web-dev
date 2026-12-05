@@ -1,0 +1,99 @@
+@use "../../base/tokens" as *;
+/* Closing: two ways on from here. */
+
+
+.sn-next-grid {
+  display: grid;
+  gap: $space-3;
+}
+
+.sn-next-card {
+  display: grid;
+  gap: $space-2;
+  align-content: start;
+  padding: $space-5 $space-4;
+  border-radius: $radius-lg;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px $c-white-14;
+}
+
+.sn-next-card h2 {
+  margin: 0;
+  font-size: clamp($fs-lg, 4.6vw, $fs-xl);
+  letter-spacing: -0.02em;
+  color: var(--v5);
+}
+
+.sn-next-card p {
+  margin: 0;
+  font-size: $fs-sm;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.sn-next-card .btn {
+  justify-self: start;
+  margin-top: $space-1;
+}
+
+@include tablet-up {
+  .sn-picks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-3;
+    overflow: visible;
+    margin: 0 0 $space-4;
+    padding: $space-1 0 $space-2;
+  }
+
+  .sn-pick {
+    flex: none;
+    padding: $space-4 $space-4 $space-4;
+  }
+
+  .sn-chapter {
+    padding: $space-6 $space-6 $space-6;
+  }
+
+  .sn-chapter-head {
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: $space-6;
+    align-items: start;
+  }
+
+  .sn-part {
+    margin-top: $space-7;
+  }
+
+  .sn-jams {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sn-partners {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sn-next-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@include reduced-motion {
+  .sn-chapter.anim {
+    animation: none;
+  }
+
+  .sn-pick,
+  .sn-jam,
+  .sn-partners li,
+  .sn-poster img {
+    transition: none;
+  }
+
+  .sn-pick:hover,
+  .sn-jam:hover,
+  .sn-partners li:hover,
+  .sn-poster:hover img {
+    transform: none;
+  }
+}
