@@ -239,11 +239,6 @@ html.gp-locked {
 .gp-records ul {
   gap: $space-2;
 }
-.gp-records li {
-  padding: $space-2 $space-1 $space-3;
-  border-radius: $radius-lg;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
-}
 .gp-wreath-inner {
   flex-direction: column;
   align-content: center;
