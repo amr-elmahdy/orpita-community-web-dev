@@ -5,9 +5,6 @@
   .wrap {
     padding: 0 $space-8;
   }
-  .nl {
-    display: flex;
-  }
   nav {
     top: 16px;
     padding: $space-2 $space-2 $space-2 $space-5;
@@ -24,10 +21,6 @@
   }
   .mascot {
     width: 290px;
-  }
-  .r2 {
-    width: 560px;
-    height: 560px;
   }
   .scroll {
     display: block;
@@ -59,41 +52,6 @@
     gap: $space-3;
     align-content: start;
   }
-  .c1 {
-    grid-column: span 5;
-  }
-  .c2 {
-    grid-column: span 7;
-  }
-  .c3 {
-    grid-column: span 7;
-  }
-  .c4 {
-    grid-column: span 5;
-  }
-  .tl {
-    grid-template-columns: repeat(4, 1fr);
-    padding: $space-7 0 0;
-    gap: $space-6;
-  }
-  .tl:before {
-    left: 0;
-    right: 0;
-    top: 6px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--v3), $c-white-10);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-  }
-  .ti {
-    padding: $space-5 0 0;
-  }
-  .ti:before {
-    left: 0;
-    top: -34px;
-  }
   .news {
     grid-template-columns: repeat(3, 1fr);
     gap: $space-5;
@@ -118,10 +76,6 @@
   }
   .mascot {
     width: 135px;
-  }
-  .r2 {
-    width: 264px;
-    height: 264px;
   }
   h1 {
     font-size: 46px;

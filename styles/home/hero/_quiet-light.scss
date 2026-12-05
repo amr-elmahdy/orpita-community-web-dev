@@ -82,11 +82,6 @@ body {
 .cta:before {
   opacity: 0.3;
 }
-.sw i {
-  transform: translateY(8px);
-  filter: blur(4px);
-  transition-duration: 0.7s;
-}
 @include desktop-up {
   .hero {
     min-height: 780px;
@@ -108,8 +103,7 @@ body {
   }
 }
 @include reduced-motion {
-  .rv,
-  .sw i {
+  .rv {
     opacity: 1;
     transform: none;
     filter: none;
