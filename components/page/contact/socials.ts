@@ -1,4 +1,5 @@
-/** Social links and their marks (Simple Icons, CC0). itch.io reuses the game page path. */
+/** Social marks for the channels listed in SITE.socials (Simple Icons, CC0). itch.io reuses the game page path. */
+import { SITE } from "@/lib/site";
 import { itchPath } from "../Icons";
 
 const ICON_PATHS = {
@@ -14,11 +15,18 @@ const ICON_PATHS = {
     "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
 };
 
-export const SOCIAL_LINKS: { name: string; url: string; icon: string }[] = [
-  { name: "LinkedIn", url: "https://www.linkedin.com/company/orpita-community/", icon: ICON_PATHS.linkedin },
-  { name: "Instagram", url: "https://www.instagram.com/orpita_community/", icon: ICON_PATHS.instagram },
-  { name: "Facebook", url: "https://www.facebook.com/OrpitaCommunity", icon: ICON_PATHS.facebook },
-  { name: "YouTube", url: "https://www.youtube.com/@orpita-community", icon: ICON_PATHS.youtube },
-  { name: "GitHub", url: "https://github.com/Orpita-Community", icon: ICON_PATHS.github },
-  { name: "itch.io", url: "https://orpita-community.itch.io/", icon: itchPath },
-];
+/** One mark per channel name. The names and URLs are SITE.socials. */
+const MARKS: Record<string, string> = {
+  LinkedIn: ICON_PATHS.linkedin,
+  Instagram: ICON_PATHS.instagram,
+  Facebook: ICON_PATHS.facebook,
+  YouTube: ICON_PATHS.youtube,
+  GitHub: ICON_PATHS.github,
+  "itch.io": itchPath,
+};
+
+export const SOCIAL_LINKS: { name: string; url: string; icon: string }[] = SITE.socials.map((channel) => ({
+  name: channel.name,
+  url: channel.url,
+  icon: MARKS[channel.name] ?? "",
+}));
