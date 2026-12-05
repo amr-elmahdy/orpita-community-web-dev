@@ -48,7 +48,6 @@
 }
 .gp-dialog {
   /* Phones: a sheet pinned to the bottom. */
-  margin: auto 0 0;
   inset-inline: 0;
   width: 100%;
   max-width: none;
@@ -133,7 +132,6 @@
 }
 @include tokens.tablet-up {
   .gp-dialog {
-      margin: auto;
       width: min(720px, calc(100% - 48px));
       max-height: 84dvh;
       border-radius: $radius-xl;
