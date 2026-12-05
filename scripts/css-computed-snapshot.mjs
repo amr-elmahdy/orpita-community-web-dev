@@ -54,14 +54,16 @@ async function snapshot() {
   await page.setRequestInterception(true)
   page.on('request', (req) => {
     const type = req.resourceType()
-    if (type === 'image' || type === 'media' || type === 'font') req.abort()
+    // Scripts stay out: the site's JS adds elements and classes on a timer, which
+    // moves element indexes between runs and buries a real styling change in noise.
+    if (type === 'image' || type === 'media' || type === 'font' || type === 'script') req.abort()
     else req.continue()
   })
   for (const width of WIDTHS) {
     await page.setViewport({ width, height: 900 })
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
-      await page.evaluate(() => new Promise((r) => setTimeout(r, 250)))
+      await page.evaluate(() => new Promise((r) => setTimeout(r, 120)))
       const rows = await page.evaluate((props) => {
         const els = Array.from(document.querySelectorAll('body *'))
         const list = []
