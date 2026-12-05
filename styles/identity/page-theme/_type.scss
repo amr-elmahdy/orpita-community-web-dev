@@ -1,6 +1,5 @@
 // Split out of styles/identity/_page-theme.scss, one file per subject.
 // Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
 body[data-ui="identity"] h1,
