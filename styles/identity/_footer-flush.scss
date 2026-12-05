@@ -19,10 +19,6 @@ body[data-ui="identity"] .orp-foot {
   backdrop-filter: blur(26px);
   overflow: visible;
 }
-.orp-foot .of-top {
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.4fr;
-  gap: $space-7;
-}
 .orp-foot .of-col a {
   width: auto;
 }
