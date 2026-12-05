@@ -360,18 +360,12 @@ body {
   }
 }
 @include below-desktop {
-  .hero {
-    padding-top: 78px;
-  }
   .sh {
     padding-right: $space-7;
   }
   .quiet-bg i {
     width: 500px;
     height: 500px;
-  }
-  h1 {
-    font-size: 44px;
   }
   .meta {
     margin-top: $space-6;
@@ -666,15 +660,9 @@ body {
     font-size: $fs-xs;
   }
 
-  .hero9.type-variant h1 {
-    font-size: $fs-3xl;
-  }
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
     min-height: 1.35em;
-  }
-  .h9-foot {
-    bottom: 24px;
   }
 }
 @include small-screen {
@@ -773,12 +761,6 @@ body {
   z-index: 4;
   cursor: pointer;
 }
-.h9-foot {
-  bottom: 16px;
-}
-.h9-foot span {
-  height: 20px;
-}
 @include below-desktop {
   .hero9.type-variant h1 {
     font-size: 41px;
@@ -786,13 +768,6 @@ body {
   .hero9.type-variant .h9-final {
     font-size: 1em !important;
     letter-spacing: -0.055em;
-  }
-  .hero9.type-variant .h9-middle {
-    font-size: 0.63em;
-    max-width: 340px;
-  }
-  .hero9.type-variant .h9-top {
-    font-size: 0.66em;
   }
   .hero9 {
     min-height: 740px;
@@ -803,10 +778,6 @@ body {
     font-size: $fs-sm;
     line-height: 1.9;
     margin-top: $space-6;
-  }
-  #hero10-wave {
-    height: 27%;
-    opacity: 0.48;
   }
   .hero10-pause {
     font-size: $fs-2xs;
@@ -860,9 +831,6 @@ body {
       $c-black 80%
     );
   }
-  .hero9 {
-    min-height: 94svh;
-  }
 }
 
 // --- voxel-mascots ---
@@ -883,9 +851,6 @@ body {
   filter: drop-shadow(0 0 4px $c-violet-22);
 }
 @include below-desktop {
-  #hero12-mascots {
-    display: none;
-  }
   #hero10-wave {
     opacity: 0.72;
   }
@@ -1109,9 +1074,6 @@ body {
 @include reduced-motion {
   .h9-foot svg {
     animation: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }
 

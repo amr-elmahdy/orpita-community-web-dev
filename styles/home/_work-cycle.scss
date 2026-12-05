@@ -222,9 +222,6 @@
   .work-phase:nth-child(3) .work-tab {
     margin-top: -1px;
   }
-  .workflow {
-    grid-template-rows: 130px 104px 1fr;
-  }
 }
 @include below-tablet {
   .season-cycle {
@@ -277,9 +274,6 @@
     padding: $space-5 $space-5;
   }
 
-  .work-tab .num {
-    font-size: $fs-2xs;
-  }
   .work-tab .tab-icon {
     margin-left: auto;
     width: 16px;
@@ -445,9 +439,6 @@
   box-shadow:
     inset 0 1px $c-white-13,
     0 18px 65px -35px $c-black-88;
-}
-.work-panel .phase-label {
-  color: $c-violet-73;
 }
 .work-panel p {
   color: $c-purple-39;
@@ -713,16 +704,6 @@
 @include below-tablet {
   .workflow {
     margin-top: $space-6;
-  }
-  .work-mini-mascot {
-    width: 76px;
-    height: 53px;
-    right: 15px;
-    top: -52px;
-  }
-  .work-mini-mascot canvas {
-    width: 76px !important;
-    height: 76px !important;
   }
   .work-panel {
     overflow: visible;
