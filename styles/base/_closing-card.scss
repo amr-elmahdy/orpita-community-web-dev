@@ -114,12 +114,12 @@ $pad-bottom-desktop: $space-5 $space-6;
     margin-bottom: $space-6;
   }
   #join.closing-connect h2.section-title {
-    font-size: $fs-2xl !important;
-    line-height: 1.2 !important;
+    font-size: $fs-2xl;
+    line-height: 1.2;
   }
   #join.closing-connect h2.section-title + p {
-    font-size: $fs-xs !important;
-    line-height: 1.85 !important;
+    font-size: $fs-xs;
+    line-height: 1.85;
   }
   #join .closing-paths {
     grid-template-columns: 1fr;
