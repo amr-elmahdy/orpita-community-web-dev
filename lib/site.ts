@@ -16,14 +16,19 @@ export const SITE = {
   },
   /** The press kit is a Drive folder, not a page: absolute, opened in its own tab. */
   pressKit: 'https://drive.google.com/drive/folders/1AbD3GUGil3eUmGOLwBDCExIrHnAJOb4M',
-  /** Public profiles, in the order the contact page shows them. */
+  /**
+   * Every public channel, in the order the footer shows them: the address, the six profiles,
+   * Discord. The footer draws one mark per entry; nothing else lists them.
+   */
   socials: [
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/orpita-community/' },
-    { name: 'Instagram', url: 'https://www.instagram.com/orpita_community/' },
+    { name: 'Email', url: 'mailto:orpitastudios@gmail.com' },
     { name: 'Facebook', url: 'https://www.facebook.com/OrpitaCommunity' },
+    { name: 'Instagram', url: 'https://www.instagram.com/orpita_community/' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/orpita-community/' },
     { name: 'YouTube', url: 'https://www.youtube.com/@orpita-community' },
-    { name: 'GitHub', url: 'https://github.com/Orpita-Community' },
     { name: 'itch.io', url: 'https://orpita-community.itch.io/' },
+    { name: 'GitHub', url: 'https://github.com/Orpita-Community' },
+    { name: 'Discord', url: 'https://discord.gg/9afUNNWVM6' },
   ] as SocialChannel[],
   /** Origin that serves /og-community.webp. Set NEXT_PUBLIC_ASSET_ORIGIN for a preview deploy. */
   assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-community.web.app',
@@ -72,18 +77,6 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'Privacy', href: '/en/privacy/' },
     ],
   },
-];
-
-/** The footer's social row, in the footer's order: the address, the six profiles, Discord. */
-export const FOOTER_SOCIALS: SocialChannel[] = [
-  { name: 'Email', url: `mailto:${SITE.email}` },
-  { name: 'Facebook', url: socialUrl('Facebook') },
-  { name: 'Instagram', url: socialUrl('Instagram') },
-  { name: 'LinkedIn', url: socialUrl('LinkedIn') },
-  { name: 'YouTube', url: socialUrl('YouTube') },
-  { name: 'itch.io', url: socialUrl('itch.io') },
-  { name: 'GitHub', url: socialUrl('GitHub') },
-  { name: 'Discord', url: SITE.discord.invite },
 ];
 
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */

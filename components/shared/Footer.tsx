@@ -4,12 +4,15 @@
  * The addresses come from lib/site.ts; the marks live here.
  */
 import Link from "next/link";
-import { FOOTER_COLUMNS, FOOTER_SOCIALS, SITE } from "@/lib/site";
+import { FOOTER_COLUMNS, SITE } from "@/lib/site";
 import type { Messages } from "@/i18n";
 import BackToTop from "./BackToTop";
 import DiscordWidget from "./DiscordWidget";
 
-/* One outline mark per channel name in FOOTER_SOCIALS. */
+/*
+ * One outline mark per channel in SITE.socials. These are local constants, never page data: each
+ * path is drawn for exactly one channel, so they are written as markup and inserted as SVG.
+ */
 const ICONS: Record<string, string> = {
   Email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   Facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -37,7 +40,7 @@ export default function Footer({ messages }: { messages: Messages }) {
             <b>Orpita Community</b>
             <p>A community for game makers</p>
             <div className="of-icons">
-              {FOOTER_SOCIALS.map((channel) => (
+              {SITE.socials.map((channel) => (
                 <a
                   className="of-ic"
                   key={channel.name}

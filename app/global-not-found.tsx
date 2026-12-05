@@ -15,7 +15,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function GlobalNotFound() {
   return (
     <html lang="en" dir="ltr">
-      <body data-ui="identity">
+      <body id="top" data-ui="identity">
         <Nav messages={getMessages("en")} joinHref="/en/join/" homeHref="/en/" />
         <NotFoundPage />
         <Footer messages={getMessages('en')} />

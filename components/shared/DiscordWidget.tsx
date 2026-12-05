@@ -19,17 +19,21 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
   const [data, setData] = useState<Widget | null>(null);
 
   useEffect(() => {
-    let live = true;
-    fetch(`https://discord.com/api/guilds/${serverId}/widget.json`)
+    /* Give up after six seconds so a slow or blocked request never leaves the block half loaded. */
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    fetch(`https://discord.com/api/guilds/${serverId}/widget.json`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((json: Widget | null) => {
-        if (live && json) setData(json);
+        if (json) setData(json);
       })
       .catch(() => {
-        /* offline or blocked: the join button still works */
-      });
+        /* offline, blocked or too slow: the join button still works */
+      })
+      .finally(() => window.clearTimeout(timer));
     return () => {
-      live = false;
+      window.clearTimeout(timer);
+      controller.abort();
     };
   }, [serverId]);
 
