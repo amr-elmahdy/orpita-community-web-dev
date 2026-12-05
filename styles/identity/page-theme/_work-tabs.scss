@@ -13,18 +13,6 @@ body[data-ui="identity"] .work-tab .num {
 body[data-ui="identity"] .work-tab .tab-note {
   color: var(--mute);
 }
-body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
-  background: linear-gradient(
-    135deg,
-    $c-indigo-9,
-    var(--v1)
-  );
-  border: 1px solid var(--line);
-}
-body[data-ui="identity"] .work-tab[aria-expanded="true"] {
-  background: var(--v3);
-  
-}
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
   background: $c-white;
   color: $c-indigo-18;
@@ -38,15 +26,6 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
   box-shadow: none;
 }
 body[data-ui="identity"] .work-panel,
-body[data-ui="identity"] .work-panel.upcoming {
-  background: linear-gradient(
-    135deg,
-    $c-indigo-9,
-    var(--v1)
-  );
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-}
 body[data-ui="identity"] .work-phase {
   background: $c-white-0f;
   border-color: $c-purple-18;

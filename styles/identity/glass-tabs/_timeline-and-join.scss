@@ -55,17 +55,6 @@ body[data-ui="identity"] .mq {
     padding-bottom: $space-4;
   }
 }
-body[data-ui="identity"] #join.closing-connect {
-  background: linear-gradient(
-    180deg,
-    $c-violet-12,
-    $c-indigo-3
-  );
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  
-  
-}
 body[data-ui="identity"] #join .closing-paths {
   gap: $space-6;
 }
