@@ -177,7 +177,8 @@ async function settle(page) {
   await page.evaluate(async () => {
     const images = [...document.images];
     for (const image of images) image.loading = 'eager';
-    for (let i = 0; i < 40 && images.some((image) => !image.complete); i++) {
+    const loaded = (image) => image.complete && image.naturalWidth > 0;
+    for (let i = 0; i < 80 && images.some((image) => !loaded(image)); i++) {
       await new Promise((r) => setTimeout(r, 100));
     }
     await Promise.race([
