@@ -1,14 +1,20 @@
 # Identity scripts
 
-The three scripts the site loads from `public/identity/` are built from the parts in this folder.
+The two scripts the site loads from `public/identity/` are built from the parts in this folder.
 
 | Bundle | Loaded on | Parts |
 | --- | --- | --- |
 | `home.js` | `/en/` | `home/manifest.json` |
 | `site.js` | every other `/en/` page | `site/manifest.json` |
-| `uc.js` | `/en/under-construction/` | `uc/manifest.json` |
 
 `public/identity/boot.js` picks the bundle from the address and loads it.
+
+The footer and the navigation are not built here any more. `components/shared/Footer.tsx` and
+`components/shared/Nav.tsx` render them, so their markup and every link are in the page before a
+script runs. Only what needs the browser is a client component: the phone sheet
+(`components/shared/NavBehaviour.tsx`), the Discord block (`components/shared/DiscordWidget.tsx`) and
+the back-to-top link (`components/shared/BackToTop.tsx`). The addresses they use live in
+`lib/site.ts`.
 
 ## How a bundle is built
 
@@ -23,20 +29,9 @@ node scripts/build-identity.mjs --check   # fail if a served file is out of date
 npx tsc -p identity-src                   # type-check the parts (strict)
 ```
 
-## Shared parts
-
-- `shared/footer-builder.ts` builds the footer and puts it on `window.__orpBuildFoot`. It also
-  renders the social icons the navigation reuses.
-- `shared/nav-builder.ts` builds the desktop dropdowns, the phone button and sheet, and the
-  scroll-spy dot, and puts it on `window.__orpBuildNavCore`. The two thin wrappers
-  (`shared/nav-menu.ts` for home and under-construction, `site/nav-menu-inner-pages.ts` for inner
-  pages) only pass their options.
-
-`globals.d.ts` declares what the parts put on `window`, so the type checker sees the contract.
-
 ## Things to know
 
-- The parts run before and after React hydrates. Several of them wait for a `__reactFiber` key on the
-  element they are about to change, so they never fight the renderer.
+- The parts run after React hydrates. Where a part changes an element React renders, it waits for a
+  `__reactFiber` key on that element first, so it never fights the renderer.
 - The parts are intentionally not linted as application code; `public/identity/` is generated and
   ignored by ESLint.

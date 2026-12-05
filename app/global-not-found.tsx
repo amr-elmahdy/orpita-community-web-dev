@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import NotFoundPage from '@/components/page/notfound/NotFoundPage';
-import SubNav from '@/components/page/SubNav';
+import Nav from '@/components/shared/Nav';
 import Footer from '@/components/shared/Footer';
 import { getMessages } from '@/i18n';
 import '@/styles/globals.scss';
@@ -15,8 +15,8 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function GlobalNotFound() {
   return (
     <html lang="en" dir="ltr">
-      <body>
-        <SubNav locale="en" messages={getMessages('en')} path="" />
+      <body id="top" data-ui="identity">
+        <Nav messages={getMessages("en")} joinHref="/en/join/" homeHref="/en/" />
         <NotFoundPage />
         <Footer messages={getMessages('en')} />
       </body>

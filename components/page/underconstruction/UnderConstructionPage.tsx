@@ -1,26 +1,15 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- the locale and hash links are full
-   navigations on purpose, and /identity/uc.js enhances these plain anchors after load. */
 import type { Locale } from "@/i18n/config";
+import { getMessages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Footer from "../../shared/Footer";
+import Nav from "../../shared/Nav";
 
 /** Landing page for links to pages that are not built yet. English copy on both routes. */
 export default function UnderConstructionPage({ locale }: { locale: Locale }) {
+  const messages = getMessages("en");
   return (
     <>
-      {/* Same bar as the home page. /identity/uc.js turns it into the new navigation. */}
-      <nav>
-        <img alt="Orpita" src="/images/orpita.webp" />
-        <div className="nl">
-          <a href={`/${locale}/#games`}>Games</a>
-          <a href={`/${locale}/#story`}>Story</a>
-        </div>
-        <div className="nr">
-          <a className="btn sm" href={`/${locale}/#join`}>
-            Join
-            <Arrow />
-          </a>
-        </div>
-      </nav>
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content">
         <span
           className="hero9"
@@ -47,9 +36,7 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <footer className="orp-footed" suppressHydrationWarning>
-        <div className="wrap" style={{ display: "none" }} />
-      </footer>
+      <Footer messages={messages} />
     </>
   );
 }

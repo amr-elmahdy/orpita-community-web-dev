@@ -3,7 +3,7 @@ import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import RevealMotion from "../../shared/RevealMotion";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
 import { FEATURED_NEWS, newsRows, shortDate } from "./data";
@@ -22,7 +22,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="news/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gm nw">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />

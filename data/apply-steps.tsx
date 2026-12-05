@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SITE } from "@/lib/site";
+import { SITE, socialUrl } from "@/lib/site";
 
 /**
  * Placeholder target for the IQ test step. Amr has not built that form yet, so the
@@ -36,11 +36,11 @@ export const applySteps: ApplyStep[] = [
       <>
         Look through the committees, read what each one needs, and pick the one that fits
         you. If you have a question before you apply, ask us on{" "}
-        <a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">
+        <a href={SITE.discord.invite} target="_blank" rel="noopener noreferrer">
           Discord
         </a>{" "}
         or{" "}
-        <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
+        <a href={socialUrl("Instagram")} target="_blank" rel="noopener noreferrer">
           Instagram
         </a>{" "}
         and we will answer.

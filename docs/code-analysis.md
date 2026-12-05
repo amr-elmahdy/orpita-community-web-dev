@@ -150,8 +150,8 @@ hover with a width.
 ## The component layer
 
 - 39 of 148 TypeScript files are client components. The split is deliberate and documented.
-- Largest files: `identity-src/shared/nav-builder.ts` 374, `components/home/GamesShowcase.tsx` 316,
-  `components/page/seasons/SeasonTabs.tsx` 316, `identity-src/shared/workflow-outline.ts` 286,
+- Largest files: `components/home/GamesShowcase.tsx` 316, `components/page/seasons/SeasonTabs.tsx` 316,
+  `identity-src/shared/workflow-outline.ts` 286,
   `components/page/game/AvatarGlyphs.tsx` 281, `data/phases.tsx` 268.
 - No `any` in the codebase, no `TODO` or `FIXME` markers, four `console` calls (three in hero
   animation components, one in `lib/app-check.ts`).
