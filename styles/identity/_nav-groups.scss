@@ -100,7 +100,9 @@
   .orp-sheet {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    // One above $z-modal (1000), so the sheet stays over the skip link the way the
+    // old 99999 did, and over the nav (50) and the grain overlay (60).
+    z-index: $z-modal + 1;
     display: flex;
     flex-direction: column;
     background: $c-indigo-13;
