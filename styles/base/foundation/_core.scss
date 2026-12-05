@@ -24,7 +24,7 @@
   --v4-hi: #c9b8ff; /* a custom property cannot take a Sass variable without interpolation, and interpolating costs an extra rule in the audit */
   --v5: #ede8ff;
   /* Bright accents for glows and gradient highlights */
-  --accent: #7c5cff;
+  --accent: #c9b8ff; /* the one accent, same value as $c-accent ($c-violet-78); written out because a custom property cannot take a Sass variable without interpolation */
   --accent-deep: #4a2fe0;
   /* Solid deep violet for gradient stops and text on accents */
   --deep: #2a1a8c;
