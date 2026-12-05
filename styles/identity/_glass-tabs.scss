@@ -58,11 +58,6 @@ body[data-ui="identity"] .work-panel.upcoming .phase-label {
 body[data-ui="identity"] .mq {
   border-block: 0 !important;
 }
-body[data-ui="identity"] a:focus-visible,
-body[data-ui="identity"] button:focus-visible {
-  outline: 2px solid $c-accent !important;
-  outline-offset: 3px !important;
-}
 
 body[data-ui="identity"] .workflow {
   position: relative;
