@@ -163,13 +163,6 @@ h2 {
   background: linear-gradient(135deg, var(--v3), var(--v2));
   border: 0;
 }
-.info h3 {
-  font-size: clamp(28px, 7vw, 44px);
-}
-.info p {
-  color: $c-violet-77;
-  font-size: $fs-base;
-}
 .info > * {
   opacity: 0;
   transform: translateY(16px);
