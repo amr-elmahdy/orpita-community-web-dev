@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import PauseChip from "../../shared/PauseChip";
 
 /**
  * Amr's own images for this frame are still to come. Until he sends them, it rotates Orpita's
@@ -28,9 +29,9 @@ const DWELL = 5000;
 
 /**
  * One media container on the About page. Images rotate on their own, nothing is drawn over them,
- * and the pause control sits under the frame instead of on top of the picture.
+ * and the pause control is the same chip the games carousel uses, inside the frame.
  */
-export default function AboutMedia() {
+export default function AboutMedia({ pauseLabel, resumeLabel }: { pauseLabel: string; resumeLabel: string }) {
   const [cur, setCur] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -52,15 +53,13 @@ export default function AboutMedia() {
             <img src={image.src} alt={image.alt} loading={i === 0 ? "eager" : "lazy"} />
           </div>
         ))}
+        <PauseChip
+          paused={paused}
+          onToggle={() => setPaused((value) => !value)}
+          pauseLabel={pauseLabel}
+          resumeLabel={resumeLabel}
+        />
       </div>
-      <button
-        type="button"
-        className="ab-media-pause"
-        onClick={() => setPaused((value) => !value)}
-        aria-pressed={paused}
-      >
-        {paused ? "Play slideshow" : "Pause slideshow"}
-      </button>
     </div>
   );
 }

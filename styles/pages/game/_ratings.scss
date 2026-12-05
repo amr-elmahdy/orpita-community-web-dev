@@ -454,7 +454,7 @@ html.gp-locked {
 }
 .gp-tabs button.on {
   color: $c-white;
-  background: linear-gradient(135deg, #805bc9, #57348b);
+  background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 .gp-ratings-grid {
@@ -698,7 +698,7 @@ html.gp-locked {
 }
 .gp-rate-err {
   margin: $space-2 0 0;
-  color: #fca5a5;
+  color: $c-red;
 }
 /* Same small purple tag as the role badges elsewhere on the site, a little larger for reading. */
 .gp-rank {
@@ -706,8 +706,8 @@ html.gp-locked {
   padding: $space-1 $space-2;
   border: 1px solid var(--line);
   border-radius: $radius-xs;
-  background: #281846;
-  color: #d9c2f3;
+  background: $c-violet-58;
+  color: $c-purple-41;
   font-size: $fs-2xs;
   line-height: 1;
   letter-spacing: 0.07em;

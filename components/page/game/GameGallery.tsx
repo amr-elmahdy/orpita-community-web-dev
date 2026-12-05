@@ -27,6 +27,9 @@ type Item = { kind: "video"; video: GalleryVideo } | { kind: "image"; image: Img
 export default function GameGallery({ video, images, messages, credit }: { video?: GalleryVideo; images: Img[]; messages: Messages; credit?: string }) {
   const items: Item[] = [...(video ? [{ kind: "video" as const, video }] : []), ...images.map((image) => ({ kind: "image" as const, image }))];
   const n = items.length;
+  /* The stage takes the shape of the screenshots themselves when there is no video, so a set that
+     is not 16:9 shows whole instead of losing its edges to a cover crop. */
+  const stageRatio = !video && images[0]?.width && images[0]?.height ? `${images[0].width} / ${images[0].height}` : undefined;
   const [cur, setCur] = useState(0);
   const [paused, setPausedState] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -127,7 +130,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
   return (
     <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription="carousel" aria-label={messages.pages.galleryLabel} onKeyDown={onKey}>
       <div className="amb" style={{ backgroundImage: `url(${thumbSrc(items[cur])})` }} />
-      <div className="gstage" ref={stageRef}>
+      <div className="gstage" ref={stageRef} style={stageRatio ? { aspectRatio: stageRatio } : undefined}>
         {items.map((it, i) => (
           <div className={i === cur ? "slide on" : "slide"} inert={i !== cur} key={i} aria-label={fill(messages.pages.showSlide, { n: i + 1, total: n })}>
             {it.kind === "image" ? (

@@ -21,8 +21,8 @@
     padding: $space-7 !important;
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.26),
-      rgba(52, 36, 120, 0.2)
+      $c-violet-21,
+      $c-violet-16
     ) !important;
     justify-content: center;
     align-self: stretch;
@@ -61,8 +61,8 @@
     padding: $space-5 $space-5 !important;
     background: linear-gradient(
       155deg,
-      rgba(124, 90, 224, 0.26),
-      rgba(52, 36, 120, 0.2)
+      $c-violet-21,
+      $c-violet-16
     ) !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {

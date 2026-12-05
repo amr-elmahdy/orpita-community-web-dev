@@ -24,7 +24,7 @@
   max-width: 445px;
   font-size: $fs-base;
   line-height: 1.85;
-  color: #aaa1bf;
+  color: $c-violet-73;
 }
 .workflow {
   display: grid;
@@ -39,7 +39,7 @@
   height: 75%;
   right: 4%;
   top: 5%;
-  background: #7146e81c;
+  background: $c-violet-10;
   filter: blur(85px);
   z-index: $z-below;
   pointer-events: none;
@@ -59,7 +59,7 @@
   padding: $space-6 $space-6 $space-6 $space-5;
   border: 1px solid transparent;
   border-radius: $radius-lg 0 0 $radius-lg;
-  color: #8f84a8;
+  color: $c-violet-66;
   background: transparent;
   cursor: pointer;
   position: relative;
@@ -89,7 +89,7 @@
     400 12px/1.5 Inter,
     sans-serif;
   letter-spacing: 0.04em;
-  color: #9f8ab9;
+  color: $c-purple-33;
   margin-top: $space-1;
 }
 .work-tab .tab-icon {
@@ -100,13 +100,13 @@
   transition: transform 0.3s;
 }
 .work-tab[aria-expanded="true"] {
-  color: #f3ebff;
-  background: linear-gradient(110deg, #8b63d72c, #a581ed13);
-  border-color: #c3a6fa36;
+  color: $c-violet-82;
+  background: linear-gradient(110deg, $c-violet-16, $c-purple-9);
+  border-color: $c-violet-17;
   border-right-color: transparent;
   box-shadow:
     inset 0 1px $c-white-15,
-    -12px 3px 40px -17px #a56aff66;
+    -12px 3px 40px -17px $c-violet-30;
   backdrop-filter: blur(22px);
 }
 .work-tab[aria-expanded="true"]:before {
@@ -117,15 +117,15 @@
   bottom: 28%;
   width: 2px;
   border-radius: $radius-xs;
-  background: #cfb4ff;
-  box-shadow: 0 0 18px 3px #9255e9aa;
+  background: $c-violet-78;
+  box-shadow: 0 0 18px 3px $c-violet-41;
 }
 .work-tab[aria-expanded="true"] .num {
-  color: #c9acf9;
+  color: $c-violet-76;
 }
 .work-tab:hover {
-  color: #f3ebff;
-  background-color: #aa7dff0b;
+  color: $c-violet-82;
+  background-color: $c-purple-5;
 }
 .work-tab:focus-visible {
   outline: 2px solid $c-accent;
@@ -141,12 +141,12 @@
   border: 1px solid var(--line);
   border-radius: 0 $radius-xl $radius-xl $radius-xl;
   background:
-    radial-gradient(ellipse at 100% 0, #8c60d51a, transparent 65%),
-    linear-gradient(140deg, #b99cfa10, #8a68be05 70%);
+    radial-gradient(ellipse at 100% 0, $c-violet-8, transparent 65%),
+    linear-gradient(140deg, $c-purple-8, $c-purple-2 70%);
   backdrop-filter: blur(24px);
   box-shadow:
     inset 0 1px $c-white-0d,
-    0 20px 70px -40px #8250ce40;
+    0 20px 70px -40px $c-violet-20;
   overflow: hidden;
   animation: work-reveal 0.45s ease both;
 }
@@ -160,7 +160,7 @@
     monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b99cde;
+  color: $c-violet-74;
   margin-bottom: $space-4;
 }
 .work-panel h3 {
@@ -172,7 +172,7 @@
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
-  color: #bbb0cd;
+  color: $c-purple-39;
   max-width: 550px;
 }
 .work-panel p + p {
@@ -192,12 +192,12 @@
   border-radius: $radius-xs;
   margin-top: -5px;
   margin-bottom: $space-4;
-  color: #cbb2eb;
+  color: $c-purple-38;
 }
 .work-panel.upcoming {
   background:
-    radial-gradient(ellipse at 100% 0, #8c60d514, transparent 65%),
-    linear-gradient(140deg, #b99cfa0b, #8a68be03 70%);
+    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
+    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
 }
 @keyframes work-reveal {
   from {
@@ -252,7 +252,7 @@
     border: 1px solid var(--line);
     border-radius: $radius-md;
     margin-bottom: $space-3;
-    background: linear-gradient(120deg, #b398eb0d, #9c78cc04);
+    background: linear-gradient(120deg, $c-purple-6, $c-purple-2);
     backdrop-filter: blur(20px);
     overflow: hidden;
     transition:
@@ -260,9 +260,9 @@
       border-color 0.3s;
   }
   .work-phase.is-active {
-    border-color: #bf9fe54a;
+    border-color: $c-purple-21;
     box-shadow:
-      0 0 36px -20px #a65ff378,
+      0 0 36px -20px $c-purple-26,
       inset 0 1px $c-white-13;
   }
   .work-tab {
@@ -285,7 +285,7 @@
     transform: rotate(-90deg);
   }
   .work-tab[aria-expanded="true"] {
-    background: linear-gradient(100deg, #a67be021, #9d6ad109);
+    background: linear-gradient(100deg, $c-purple-15, $c-purple-5);
     box-shadow: inset 0 1px $c-white-0d;
   }
   .work-panel {
@@ -342,8 +342,7 @@
     height: var(--work-panel-height, 480px);
     min-height: 480px;
   }
-  .work-panel .phase-art,
-  .work-panel .jam-art {
+  .work-panel .phase-art {
     position: absolute;
     bottom: 26px;
     left: 44px;
@@ -357,17 +356,6 @@
 .h21-stats {
   animation: rise9 0.8s 1.45s both;
 }
-@include below-tablet {
-  .jam-art {
-    height: 130px;
-    gap: $space-6;
-    margin-top: $space-6;
-  }
-  .jam-art img {
-    width: 115px;
-    height: 120px;
-  }
-}
 @include reduced-motion {
   .h21-stats {
     animation: none;
@@ -377,7 +365,7 @@
 // --- glass-surface ---
 /* v26: a single sculpted glass surface, quiet materials and clear phase markers. */
 .workflow:before {
-  background: radial-gradient(ellipse, #a89bc817, transparent 68%);
+  background: radial-gradient(ellipse, $c-purple-12, transparent 68%);
   filter: blur(55px);
 }
 .work-tab {
@@ -385,7 +373,7 @@
   padding-left: $space-5;
   padding-right: $space-6;
   min-height: 112px;
-  color: #aaa1b8;
+  color: $c-purple-36;
 }
 .work-tab .num {
   display: grid;
@@ -396,12 +384,12 @@
   align-self: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: linear-gradient(145deg, #e4d9f90b, #dfd4f903);
+  background: linear-gradient(145deg, $c-purple-7, $c-violet-2);
   font:
     600 16px/1 Sora,
     sans-serif;
   letter-spacing: -0.04em;
-  color: #c0b1d2;
+  color: $c-purple-37;
   box-shadow: inset 0 1px $c-white-0c;
 }
 .work-tab .tab-name {
@@ -412,11 +400,11 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  color: #a99bbd;
+  color: $c-violet-73;
 }
 .work-tab .tab-note {
   font-size: $fs-2xs;
-  color: #a99db5;
+  color: $c-purple-36;
   letter-spacing: 0.025em;
 }
 .work-tab[aria-expanded="true"] {
@@ -424,35 +412,35 @@
   border-color: transparent;
   box-shadow: none;
   backdrop-filter: none;
-  color: #f4effa;
+  color: $c-ink-19;
 }
 .work-tab[aria-expanded="true"]:before {
   display: none;
 }
 .work-tab[aria-expanded="true"] .num {
-  color: #f0e7fd;
-  border-color: #d7c4ef5c;
-  background: linear-gradient(145deg, #d7c4f52e, #a38cb917);
+  color: $c-violet-81;
+  border-color: $c-purple-24;
+  background: linear-gradient(145deg, $c-violet-15, $c-purple-12);
   box-shadow:
     inset 0 1px $c-white-21,
     0 6px 18px $c-black-22;
 }
 .work-tab:hover {
-  background-color: #ded0f507;
+  background-color: $c-violet-3;
 }
 .work-panel {
-  background: linear-gradient(130deg, #d3bdf715, #cbbaf807 65%);
-  border-color: #d0bed333;
+  background: linear-gradient(130deg, $c-purple-12, $c-purple-4 65%);
+  border-color: $c-purple-17;
   border-radius: $radius-xl;
   box-shadow:
     inset 0 1px $c-white-13,
     0 18px 65px -35px $c-black-88;
 }
 .work-panel .phase-label {
-  color: #b5a8c8;
+  color: $c-violet-73;
 }
 .work-panel p {
-  color: #bab0c8;
+  color: $c-purple-39;
 }
 .work-glass {
   position: absolute;
@@ -481,7 +469,7 @@
     z-index: $z-below;
     border: 1px solid var(--line);
     border-radius: $radius-lg;
-    background: linear-gradient(125deg, #e4d4f406, #e4d4f402);
+    background: linear-gradient(125deg, $c-violet-3, $c-violet-2);
     box-shadow: inset 0 1px $c-white-05;
   }
   .work-panel,
@@ -530,24 +518,24 @@
     font-size: $fs-base;
   }
   .work-phase {
-    background: linear-gradient(125deg, #e2cff210, #beacd005);
-    border-color: #cbb8dc28;
+    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    border-color: $c-purple-16;
     box-shadow:
       inset 0 1px $c-white-09,
       0 12px 24px -20px $c-black-88;
     backdrop-filter: blur(26px) saturate(0.8);
   }
   .work-phase.is-active {
-    border-color: #d0bcdf49;
+    border-color: $c-purple-19;
     box-shadow:
       inset 0 1px $c-white-17,
       0 18px 35px -25px $c-black-88;
   }
   .work-tab[aria-expanded="true"] {
-    background: linear-gradient(105deg, #ddc9ef13, #d3b4e807);
+    background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
   }
   .work-panel {
-    border-top-color: #c9b8d71c;
+    border-top-color: $c-purple-13;
     border-radius: 0;
     box-shadow: none;
     background: transparent;
@@ -557,21 +545,21 @@
 // --- accents-and-diagrams ---
 /* v27: shared purple accents, orbital phase diagrams and committee roles. */
 .work-heading h2 {
-  color: #b59bdf;
+  color: $c-violet-74;
 }
 .work-panel h3 {
-  color: #c0a6e9;
+  color: $c-violet-74;
 }
 .work-tab[aria-expanded="true"] {
-  color: #c4a6eb;
+  color: $c-purple-38;
 }
 .work-tab[aria-expanded="true"] .num {
-  background: linear-gradient(145deg, #b28be43d, #72509c21);
-  color: #d6baff;
-  border-color: #c09ce778;
+  background: linear-gradient(145deg, $c-purple-18, $c-purple-15);
+  color: $c-violet-78;
+  border-color: $c-violet-32;
 }
 .work-panel .phase-label {
-  color: #ad91ce;
+  color: $c-purple-35;
 }
 .workflow {
   margin-top: $space-9;
@@ -611,7 +599,7 @@
   height: 137px;
   position: relative;
   margin-top: $space-6;
-  color: #b399d2;
+  color: $c-violet-74;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -632,18 +620,18 @@
   width: 64%;
   height: 100px;
   transform: rotate(13deg);
-  border-color: #a985cc1b;
+  border-color: $c-violet-7;
 }
 .diagram-core {
   display: grid;
   place-items: center;
   width: 68px;
   height: 68px;
-  color: #ccb2ed;
-  background: linear-gradient(140deg, #8c62b824, #79539b09);
+  color: $c-purple-38;
+  background: linear-gradient(140deg, $c-violet-13, $c-purple-3);
   border: 1px solid var(--line);
   transform: rotate(-10deg);
-  box-shadow: 0 12px 32px -22px #a778e9;
+  box-shadow: 0 12px 32px -22px $c-violet-70;
   position: relative;
 }
 .diagram-core svg {
@@ -657,8 +645,8 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  color: #af96c9;
-  background: #151025d9;
+  color: $c-purple-35;
+  background: $c-violet-51;
   border: 1px solid var(--line);
   border-radius: 50%;
 }
@@ -691,26 +679,18 @@
   height: 148px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: $space-6;
 }
+/* No jam logos in this tab any more: the diagram keeps its own proportions and is
+   centred in the panel (see justify-content on .jam-diagram). */
 .jam-diagram .phase-diagram {
   width: 44%;
   height: 125px;
   margin: 0;
 }
-.jam-diagram .jam-art {
-  position: static !important;
-  width: 56% !important;
-  gap: $space-4;
-  height: 120px;
-  margin: 0 !important;
-}
-.jam-diagram .jam-art img {
-  width: 44%;
-  height: 100px;
-}
 .phase-art {
-  filter: drop-shadow(0 0 12px #8c60b712);
+  filter: drop-shadow(0 0 12px $c-purple-9);
 }
 .join-roles {
   position: relative;
@@ -724,12 +704,12 @@
 .roles-heading h3 {
   font-size: clamp($fs-2xl, 3vw, $fs-3xl);
   line-height: 1.2;
-  color: #c4abeb;
+  color: $c-violet-78;
   letter-spacing: -0.04em;
 }
 .roles-heading p {
   font-size: $fs-sm;
-  color: #a99bbd;
+  color: $c-violet-73;
   line-height: 1.8;
   max-width: 380px;
   margin: $space-3 auto 0;
@@ -756,12 +736,12 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  background: linear-gradient(140deg, #b28bd41b, #9474bd08);
+  background: linear-gradient(140deg, $c-violet-7, $c-purple-3);
   box-shadow:
     inset 0 1px $c-white-12,
-    0 12px 30px -23px #a580d670;
+    0 12px 30px -23px $c-violet-31;
   backdrop-filter: blur(22px);
-  color: #bfa0df;
+  color: $c-violet-74;
   transition:
     transform 0.3s,
     border-color 0.3s,
@@ -773,16 +753,16 @@
 }
 .role:hover .role-icon {
   transform: translateY(-4px);
-  border-color: #d1b3ef66;
+  border-color: $c-purple-24;
   box-shadow:
     inset 0 1px $c-white-22,
-    0 13px 35px -20px #a580d690;
+    0 13px 35px -20px $c-violet-37;
 }
 .role-label {
   font:
     500 12px/1.5 Sora,
     sans-serif;
-  color: #c5b9d3;
+  color: $c-purple-39;
   max-width: 110px;
 }
 .role-new {
@@ -791,9 +771,9 @@
     monospace;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #b393d5;
+  color: $c-violet-74;
   border: 1px solid var(--line);
-  background: #a276c912;
+  background: $c-purple-9;
   padding: $space-1 $space-1;
   border-radius: $radius-xs;
   margin-top: -7px;
@@ -812,10 +792,6 @@
     left: auto;
     bottom: auto;
     width: 44%;
-  }
-  .work-panel .jam-diagram .jam-art {
-    left: auto;
-    bottom: auto;
   }
   .work-panel .phase-art {
     bottom: 23px;
@@ -894,19 +870,11 @@
     gap: $space-4;
   }
   .jam-diagram .phase-diagram {
-    width: 37%;
+    width: min(100%, 300px);
     height: 100px;
   }
   .jam-diagram .diagram-node {
     display: none;
-  }
-  .jam-diagram .jam-art {
-    width: 63% !important;
-    gap: $space-3;
-    height: 105px;
-  }
-  .jam-diagram .jam-art img {
-    height: 85px;
   }
   .join-roles {
     padding: $space-4 0 $space-8;

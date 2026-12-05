@@ -177,16 +177,6 @@ export const phases: Phase[] = [
             <i className="diagram-dot"></i>
             <i className="diagram-dot d2"></i>
           </div>
-          <div className="jam-art">
-            <img
-              alt="Brackeys Game Jam 2026.2"
-              src="/images/brackeys-game-jam-2026-2.webp"
-            />
-            <img
-              alt="GMTK Game Jam 2025"
-              src="/images/gmtk-game-jam-2025.webp"
-            />
-          </div>
         </div>
       </>
     ),

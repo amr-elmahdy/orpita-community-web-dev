@@ -289,7 +289,7 @@ body {
   width: 850px;
   height: 850px;
   border-radius: 50%;
-  background: radial-gradient(circle, #4726af33, transparent 68%);
+  background: radial-gradient(circle, $c-violet-18, transparent 68%);
 }
 .quiet-bg i:nth-child(1) {
   top: -300px;
@@ -309,7 +309,7 @@ body {
 }
 .grad {
   animation: none;
-  background: linear-gradient(100deg, #e8e2ff, #9e89ee);
+  background: linear-gradient(100deg, $c-violet-81, $c-violet-72);
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -332,7 +332,7 @@ body {
 }
 .mqt span {
   font: 500 12px Inter;
-  color: #8b84ad;
+  color: $c-violet-66;
   -webkit-text-stroke: 0;
   padding: 0;
   gap: 0;
@@ -435,7 +435,7 @@ body {
   gap: 0;
   font: 500 13px Inter;
   letter-spacing: 0.01em;
-  color: #8e84a8;
+  color: $c-violet-66;
   -webkit-text-stroke: 0;
 }
 .mq:hover .mqt {
@@ -489,7 +489,7 @@ body {
   z-index: $z-below;
   background: radial-gradient(
     ellipse 70% 70% at 50% 95%,
-    #48258d30,
+    $c-violet-16,
     transparent 75%
   );
   pointer-events: none;
@@ -512,7 +512,7 @@ body {
   font-family: Orbitron, Sora, sans-serif;
   font-size: 0.92em;
   font-weight: 700;
-  color: #ad95ee;
+  color: $c-violet-75;
   display: inline-block;
   position: relative;
   overflow: hidden;
@@ -522,7 +522,7 @@ body {
 .h9-final i {
   position: absolute;
   inset: 0;
-  background: #7250ba;
+  background: $c-violet-61;
   transform: scaleX(0);
   transform-origin: left;
   animation: cover9 1.1s 0.65s both;
@@ -539,7 +539,7 @@ body {
 }
 .h9-desc {
   margin: $space-7 auto $space-6;
-  color: #a69bbd;
+  color: $c-violet-73;
   font-size: $fs-md;
   line-height: 1.9;
   animation: rise9 0.8s 1.15s both;
@@ -558,14 +558,14 @@ body {
   bottom: 25px;
   left: 50%;
   translate: -50% 0;
-  color: #6c5a8d;
+  color: $c-purple-31;
   display: grid;
   gap: $space-2;
 }
 .h9-foot span {
   height: 32px;
   width: 1px;
-  background: #79649455;
+  background: $c-purple-20;
 }
 .h9-foot i {
   font-style: normal;
@@ -764,10 +764,10 @@ body {
   position: absolute;
   bottom: 17px;
   right: 22px;
-  background: #0b062580;
+  background: $c-indigo-7;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
-  color: #a99ac2;
+  color: $c-violet-73;
   padding: $space-2 $space-3;
   font-size: $fs-2xs;
   z-index: 4;
@@ -880,7 +880,7 @@ body {
 }
 #hero10-wave {
   opacity: 0.84;
-  filter: drop-shadow(0 0 4px #8b57fa50);
+  filter: drop-shadow(0 0 4px $c-violet-22);
 }
 @include below-desktop {
   #hero12-mascots {
@@ -918,12 +918,12 @@ body {
   min-height: 50px;
   border: 1px solid var(--line);
   border-radius: $radius-pill;
-  background: linear-gradient(135deg, #815cfb99, #4b2bba70);
+  background: linear-gradient(135deg, $c-violet-41, $c-violet-29);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
     inset 0 1px 0 $c-white-2b,
-    0 8px 25px #130c4333;
+    0 8px 25px $c-indigo-1;
   gap: $space-3;
   transition:
     background 0.25s,
@@ -931,11 +931,11 @@ body {
     transform 0.3s;
 }
 .hero9 .h9-acts .btn.s {
-  background: linear-gradient(135deg, #9e83dd29, #38205f50);
+  background: linear-gradient(135deg, $c-violet-13, $c-indigo-2);
 }
 .hero9 .h9-acts .btn:hover {
-  border-color: #d6caff88;
-  background-color: #7852da40;
+  border-color: $c-violet-40;
+  background-color: $c-violet-20;
 }
 .hero9 .h9-acts .btn:before {
   display: none;
@@ -973,13 +973,13 @@ body {
     600 25px/1.2 Sora,
     sans-serif;
   letter-spacing: -0.04em;
-  color: #d5c6fc;
+  color: $c-purple-41;
 }
 .h21-stats span {
   font:
     400 12px/1.4 Sora,
     sans-serif;
-  color: #b0a3c8;
+  color: $c-violet-73;
 }
 @include below-desktop {
   .hero9 {
@@ -1040,7 +1040,7 @@ body {
   height: 44px;
   bottom: 17px;
   gap: 0;
-  color: #b5a0dd;
+  color: $c-violet-74;
   text-decoration: none;
   align-content: center;
   justify-items: center;
@@ -1053,7 +1053,7 @@ body {
   position: absolute;
   top: 1px;
   height: 13px;
-  background: linear-gradient(transparent, #a089d688);
+  background: linear-gradient(transparent, $c-violet-37);
 }
 .h9-foot svg {
   width: 24px;
@@ -1067,9 +1067,9 @@ body {
 }
 .h9-foot:hover,
 .h9-foot:focus-visible {
-  background: #a78beb1c;
-  color: #e3d7ff;
-  outline: 1px solid #c9b2ff44;
+  background: $c-violet-8;
+  color: $c-violet-80;
+  outline: 1px solid $c-purple-18;
 }
 @keyframes scroll-cue {
   0%,
@@ -1130,13 +1130,13 @@ body {
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--line);
-  color: #a99ac2;
+  color: $c-violet-73;
   font-size: 0;
 }
 .hero9 .hero10-pause:focus-visible,
 .hero9 .hero10-pause:hover {
-  color: #e3d7ff;
-  border-color: #c9b2ff66;
+  color: $c-violet-80;
+  border-color: $c-violet-31;
 }
 .hero9 .hero10-pause svg {
   width: 16px;

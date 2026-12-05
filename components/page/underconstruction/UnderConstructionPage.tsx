@@ -33,9 +33,6 @@ export default function UnderConstructionPage({
             >
               EN
             </a>
-            <a hrefLang="ar" lang="ar" title={messages.nav.arLabel} href={"/ar/"}>
-              AR
-            </a>
           </div>
           <a className="btn sm" href={`/${locale}/#join`}>
             Join

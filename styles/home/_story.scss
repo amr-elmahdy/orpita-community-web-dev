@@ -19,7 +19,7 @@
   top: 17px;
   bottom: 167px;
   width: 1px;
-  background: linear-gradient(#a080ce, #79608e);
+  background: linear-gradient($c-violet-71, $c-purple-31);
 }
 .journey-step {
   padding-bottom: $space-3;
@@ -42,8 +42,8 @@
 }
 .journey-step summary:hover,
 .journey-step details[open] summary {
-  background: #bba0dc08;
-  border-color: #bca4d921;
+  background: $c-purple-4;
+  border-color: $c-violet-14;
 }
 .journey-dot {
   position: absolute;
@@ -52,22 +52,22 @@
   width: 13px;
   height: 13px;
   border: 1px solid var(--line);
-  background: #130d24;
+  background: $c-indigo-13;
   border-radius: 50%;
   box-shadow: 0 0 0 6px $c-ink-deep;
 }
 .journey-step details[open] .journey-dot {
-  background: #c4a4e7;
+  background: $c-purple-38;
   box-shadow:
-    0 0 0 5px #b696d71a,
-    0 0 20px #b696d744;
+    0 0 0 5px $c-violet-7,
+    0 0 20px $c-purple-21;
 }
 .journey-title {
   font-size: $fs-xl;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.04em;
-  color: #d5c5eb;
+  color: $c-purple-42;
 }
 .chapter-card {
   display: grid;
@@ -78,7 +78,7 @@
   margin: $space-2 0 $space-5 $space-4;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
-  background: linear-gradient(140deg, #a482c71a, #8964b105);
+  background: linear-gradient(140deg, $c-violet-7, $c-purple-2);
 }
 .chapter-card > img {
   width: 180px;
@@ -89,7 +89,7 @@
 .chapter-card p {
   font-size: $fs-sm;
   line-height: 1.85;
-  color: #b3a5c2;
+  color: $c-violet-73;
   margin-bottom: $space-5;
 }
 .chapter-card .btn {
@@ -115,12 +115,12 @@
 .journey-next h3 {
   font-size: $fs-2xl;
   letter-spacing: -0.04em;
-  color: #cab4df;
+  color: $c-purple-37;
   margin: $space-2 0;
 }
 .journey-next p {
   font-size: $fs-sm;
-  color: #a394b5;
+  color: $c-violet-73;
 }
 .upcoming-tag {
   display: inline-block;
@@ -131,7 +131,7 @@
   border-radius: $radius-lg;
   padding: $space-2 $space-3;
   margin-top: $space-3;
-  color: #ac98bf;
+  color: $c-violet-73;
 }
 .journey-news {
   margin-top: 105px;
@@ -155,7 +155,7 @@
 .journey-news .nc-copy p {
   font-size: $fs-xs;
   line-height: 1.85;
-  color: #a99bb9;
+  color: $c-violet-73;
 }
 .journey-news .im {
   height: 190px;
@@ -178,7 +178,7 @@
   max-width: 530px;
 }
 .journey-step summary:focus-visible {
-  outline: 2px solid #b79bd5;
+  outline: 2px solid $c-violet-74;
   outline-offset: 4px;
 }
 #story {
@@ -315,14 +315,14 @@
 }
 .journey-news .news {
   scrollbar-width: thin;
-  scrollbar-color: #b79bd54d transparent;
+  scrollbar-color: $c-purple-21 transparent;
 }
 .journey-news .news::-webkit-scrollbar {
   height: 3px;
 }
 .journey-news .news::-webkit-scrollbar-thumb {
   border-radius: $radius-xs;
-  background: #b79bd54d;
+  background: $c-purple-21;
 }
 
 #story > .wrap > .sh > div,
@@ -340,7 +340,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  scrollbar-color: #a58bb94d transparent;
+  scrollbar-color: $c-purple-21 transparent;
   padding: $space-5 $space-1 $space-6;
   margin: 32px -6px 0;
   overscroll-behavior-x: contain;
@@ -350,11 +350,11 @@
   height: 4px;
 }
 .timeline-scroll::-webkit-scrollbar-thumb {
-  background: #a58bb94d;
+  background: $c-purple-21;
   border-radius: $radius-xs;
 }
 .timeline-scroll:focus-visible {
-  outline: 1px solid #b89acb66;
+  outline: 1px solid $c-purple-23;
   outline-offset: 4px;
   border-radius: $radius-sm;
 }
@@ -385,7 +385,7 @@
   right: -13px;
   top: 13px;
   height: 1px;
-  background: #9b80b65c;
+  background: $c-purple-23;
 }
 .timeline-node {
   appearance: none;
@@ -419,22 +419,22 @@
   height: 11px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #160e27;
+  background: $c-indigo-14;
   transition:
     background 0.2s,
     box-shadow 0.2s;
 }
 .timeline-node:hover .timeline-orb,
 .timeline-node[aria-expanded="true"] .timeline-orb {
-  border-color: #b89ac53d;
+  border-color: $c-plum;
 }
 .timeline-node:hover .timeline-orb:after,
 .timeline-node[aria-expanded="true"] .timeline-orb:after {
-  background: #ceb5ed;
-  box-shadow: 0 0 18px #ad83df66;
+  background: $c-purple-41;
+  box-shadow: 0 0 18px $c-purple-22;
 }
 .timeline-node:focus-visible {
-  outline: 1px solid #b89acb66;
+  outline: 1px solid $c-purple-23;
   outline-offset: 4px;
   border-radius: $radius-sm;
 }
@@ -581,7 +581,7 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding-top: $space-7;
-  background: linear-gradient(180deg, #bba0dc04, transparent 85%);
+  background: linear-gradient(180deg, $c-purple-2, transparent 85%);
   border-radius: $radius-lg;
 }
 .timeline-node .journey-title {
@@ -589,10 +589,10 @@
 }
 .timeline-node:hover .journey-title,
 .timeline-node[aria-expanded="true"] .journey-title {
-  color: #efdeff;
+  color: $c-violet-80;
 }
 .timeline-node > .mono {
-  color: #a992c5;
+  color: $c-purple-35;
 }
 .journey-news > .sh {
   scroll-margin-top: 100px;
@@ -608,7 +608,7 @@
   border-radius: 50%;
 }
 .journey-step:nth-last-child(2) .timeline-node .journey-title {
-  color: #e1c8f3;
+  color: $c-purple-42;
 }
 .timeline-node .journey-title,
 .journey-next p {
@@ -623,7 +623,7 @@ h2.section-title {
   line-height: 1.16 !important;
   letter-spacing: -0.055em !important;
   font-weight: 650 !important;
-  color: #cbb6ec !important;
+  color: $c-purple-41 !important;
   margin: 0 !important;
   text-align: left !important;
   background: none !important;
@@ -633,7 +633,7 @@ h2.section-title + p {
   font-family: $font-display !important;
   font-size: $fs-base !important;
   line-height: 1.85 !important;
-  color: #a99dbb !important;
+  color: $c-violet-73 !important;
   margin: $space-5 0 0 !important;
   max-width: 590px !important;
   text-align: left !important;
@@ -672,7 +672,7 @@ h2.section-title + p {
   position: relative;
   border-radius: $radius-md;
   overflow: hidden;
-  background: #150e25;
+  background: $c-indigo-13;
 }
 .archive-art > svg {
   height: 100%;
@@ -695,18 +695,18 @@ h2.section-title + p {
     6px/1.6 "JetBrains Mono",
     monospace;
   letter-spacing: 0.15em;
-  color: #a68cbd;
+  color: $c-purple-35;
 }
 .archive-caption strong {
   font:
     600 22px/1.2 Sora,
     sans-serif;
   letter-spacing: -0.05em;
-  color: #ddc9f5;
+  color: $c-purple-42;
 }
 .archive-caption small {
   font-size: $fs-2xs;
-  color: #a98cbd;
+  color: $c-purple-35;
 }
 .journey-next {
   width: 220px;
@@ -716,7 +716,7 @@ h2.section-title + p {
   margin-top: $space-6;
 }
 .journey-step:nth-last-child(2):before {
-  background: #9b80b65c;
+  background: $c-purple-23;
 }
 .journey-step:last-child:before {
   display: none;
@@ -818,9 +818,9 @@ h2.section-title + p {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
-  background: linear-gradient(145deg, #25173977, #100c2177);
+  background: linear-gradient(145deg, $c-indigo-6, $c-violet-34);
   overflow: hidden;
-  box-shadow: inset 0 1px #e4ccff08;
+  box-shadow: inset 0 1px $c-purple-4;
   backdrop-filter: blur(12px);
   color: inherit;
 }
@@ -831,7 +831,7 @@ h2.section-title + p {
   flex-shrink: 0;
   margin: 0;
   position: relative;
-  background: #150e25;
+  background: $c-indigo-13;
 }
 #story .journey-news .im:after {
   display: none;
@@ -935,11 +935,11 @@ h2.section-title + p {
   padding: $space-1 $space-1;
   border: 1px solid var(--line);
   border-radius: $radius-xs;
-  background: #281846;
-  color: #d9c2f3;
+  background: $c-violet-58;
+  color: $c-purple-41;
   font-size: $fs-2xs;
   line-height: 1;
   letter-spacing: 0.07em;
-  box-shadow: 0 3px 10px #0005;
+  box-shadow: 0 3px 10px $c-ink-7;
 }
 

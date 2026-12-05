@@ -7,8 +7,8 @@ body[data-ui="identity"] .role-icon,
 body[data-ui="identity"] #join .closing-path {
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.26),
-    rgba(30, 23, 72, 0.4)
+    $c-violet-20,
+    $c-indigo-4
   ) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
   backdrop-filter: blur(22px) saturate(1.15) !important;
@@ -19,9 +19,9 @@ body[data-ui="identity"] .cta,
 body[data-ui="identity"] #join.closing-connect {
   background: radial-gradient(
     70% 110% at 20% 0,
-    rgba(84, 66, 172, 0.38),
-    rgba(40, 31, 92, 0.4) 55%,
-    rgba(16, 12, 52, 0.5)
+    $c-violet-28,
+    $c-indigo-4 55%,
+    $c-indigo-7
   ) !important;
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
@@ -44,16 +44,16 @@ body[data-ui="identity"] .btn.s,
 body[data-ui="identity"] .section-action .btn,
 body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn:not(:first-child) {
-  background: rgba(106, 70, 184, 0.26) !important;
+  background: $c-violet-20 !important;
 }
 
 body[data-ui="identity"] .work-tab .num {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-ink-2 !important;
 }
 
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-ink-2 !important;
 }
 body[data-ui="identity"] .mq {
   border-block: 0 !important;
@@ -76,8 +76,8 @@ body[data-ui="identity"] .workflow::after {
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.3),
-    rgba(30, 23, 72, 0.42)
+    $c-violet-21,
+    $c-indigo-6
   );
 }
 body[data-ui="identity"] .work-panel,
@@ -110,8 +110,8 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   box-shadow: none !important;
   background: linear-gradient(
     145deg,
-    rgba(104, 84, 200, 0.2),
-    rgba(30, 23, 72, 0.3)
+    $c-violet-18,
+    $c-indigo-2
   ) !important;
   
   
@@ -130,8 +130,8 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   body[data-ui="identity"] .work-phase.is-active {
     background: linear-gradient(
       145deg,
-      rgba(104, 84, 200, 0.3),
-      rgba(30, 23, 72, 0.42)
+      $c-violet-21,
+      $c-indigo-6
     ) !important;
     -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
     backdrop-filter: blur(22px) saturate(1.15) !important;
@@ -162,8 +162,8 @@ body[data-ui="identity"] .timeline-scroll {
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     145deg,
-    rgba(120, 100, 215, 0.26),
-    rgba(40, 31, 92, 0.36)
+    $c-violet-20,
+    $c-indigo-4
   ) !important;
 }
 body[data-ui="identity"] .ticker-toggle {
@@ -186,7 +186,7 @@ body[data-ui="identity"] .archive-art > * {
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
-    rgba(168, 155, 200, 0.04),
+    $c-violet-4,
     transparent 68%
   ) !important;
 }
@@ -208,8 +208,8 @@ body[data-ui="identity"] .mq {
 body[data-ui="identity"] #join.closing-connect {
   background: linear-gradient(
     180deg,
-    rgba(96, 70, 176, 0.16),
-    rgba(16, 12, 52, 0.34)
+    $c-violet-12,
+    $c-indigo-3
   ) !important;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
@@ -220,7 +220,7 @@ body[data-ui="identity"] #join .closing-paths {
   gap: $space-6;
 }
 body[data-ui="identity"] #join .closing-path {
-  background: rgba(255, 255, 255, 0.045) !important;
+  background: $c-ink-1 !important;
   background-image: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -228,11 +228,11 @@ body[data-ui="identity"] #join .closing-path {
   box-shadow: none !important;
 }
 body[data-ui="identity"] #join .closing-path:first-child {
-  background: rgba(185, 164, 255, 0.09) !important;
+  background: $c-violet-7 !important;
 }
 body[data-ui="identity"] #join .closing-path .closing-business,
 body[data-ui="identity"] #join .closing-path:last-child .btn {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: $c-ink-2 !important;
   border: 0 !important;
 }
 @include tablet-up {
@@ -273,7 +273,7 @@ body[data-ui="identity"] #who-can-join .role .role-icon {
   width: 38px !important;
   height: 38px !important;
   border-radius: $radius-md !important;
-  background: rgba(185, 164, 255, 0.14) !important;
+  background: $c-violet-13 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
@@ -375,7 +375,7 @@ body[data-ui="identity"] #who-can-join .section-action .btn {
   font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
-    0 14px 34px -14px rgba(106, 70, 184, 0.8),
+    0 14px 34px -14px $c-violet-48,
     inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] .journey-news .nc .btn,

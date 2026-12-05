@@ -9,6 +9,7 @@ import Nav from '@/components/shared/Nav';
 import ScrollProgress from '@/components/shared/ScrollProgress';
 import Story from '@/components/home/Story';
 import Ticker from '@/components/home/Ticker';
+import WhoWeAre from '@/components/page/about/WhoWeAre';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 
@@ -32,7 +33,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main id="main-content" tabIndex={-1}>
         <Hero messages={messages} />
         <Ticker t={messages.ticker} />
-        <HowWeWork locale={locale} messages={messages} />
+        <WhoWeAre pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
+        <HowWeWork locale={locale} messages={messages} cycle={false} />
         <Games locale={locale} messages={messages} />
         <Story locale={locale} messages={messages} />
         <Join locale={locale} messages={messages} />

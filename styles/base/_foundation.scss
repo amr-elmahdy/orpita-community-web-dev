@@ -44,7 +44,7 @@ body {
   /* The home screen's corner glow, shared by every page. */
   background-image: radial-gradient(
     75% 40% at 100% 100%,
-    rgba(91, 63, 208, 0.14),
+    $c-violet-12,
     transparent 72%
   );
   color: var(--ink);
@@ -159,8 +159,8 @@ h3,
 }
 .grid.hi {
   background-image:
-    linear-gradient(#a894ffaa 1px, transparent 1px),
-    linear-gradient(90deg, #a894ffaa 1px, transparent 1px);
+    linear-gradient($c-violet-43 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-43 1px, transparent 1px);
   -webkit-mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
     $c-black,
@@ -234,7 +234,7 @@ nav {
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   box-shadow:
-    0 10px 40px -10px #000a,
+    0 10px 40px -10px $c-ink-9,
     inset 0 1px $c-white-22;
   animation: navin 1s var(--ease) both 0.2s;
 }

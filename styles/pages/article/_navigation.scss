@@ -31,7 +31,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #8f82c4;
+      color: $c-violet-69;
     }
   .ar-rail ol {
       list-style: none;
@@ -45,7 +45,7 @@
       padding: $space-1 0 $space-1 $space-3;
       font-size: $fs-xs;
       line-height: 1.35;
-      color: #9a90c4;
+      color: $c-purple-33;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -82,7 +82,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #8f82c4;
+      color: $c-violet-69;
     }
   .ar-rail-facts dd {
       margin: 0;

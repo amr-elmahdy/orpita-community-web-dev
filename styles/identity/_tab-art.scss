@@ -119,8 +119,8 @@
     height: 7px;
     margin: -3px 0 0 -3px;
     border-radius: 50%;
-    background: #e6dcff;
-    box-shadow: 0 0 12px rgba(201, 184, 255, 0.8);
+    background: $c-violet-80;
+    box-shadow: 0 0 12px $c-violet-49;
     offset-path: path("M0 100 C150 20 250 140 380 70 S640 10 763 60");
     offset-rotate: 0deg;
     opacity: 0;
@@ -159,9 +159,9 @@
     pointer-events: none;
     background: conic-gradient(
       from 0deg,
-      rgba(201, 184, 255, 0) 0,
-      rgba(201, 184, 255, 0.1) 60%,
-      rgba(201, 184, 255, 0.75) 100%
+      $c-clear 0,
+      $c-violet-7 60%,
+      $c-violet-49 100%
     );
     -webkit-mask: radial-gradient(
       circle,
@@ -191,8 +191,8 @@
     background: radial-gradient(
       circle at 50% 3px,
       $c-white 0,
-      #e6dcff 3px,
-      rgba(201, 184, 255, 0) 6px
+      $c-violet-80 3px,
+      $c-clear 6px
     );
     animation: orpSweep 10s linear infinite;
   }
@@ -216,7 +216,7 @@
   body[data-ui="identity"] .work-panel.upcoming::before {
     left: 50%;
     bottom: 92px;
-    background: #8e6be0;
+    background: $c-violet-64;
     animation: orpPiece1 14s ease-in-out infinite;
   }
   body[data-ui="identity"] .work-panel.upcoming::after {
