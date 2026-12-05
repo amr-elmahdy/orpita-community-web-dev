@@ -1,0 +1,62 @@
+// Split out of styles/identity/_footer-and-navbar.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+/* navbar */
+body[data-ui="identity"] nav {
+  background: $c-indigo-7 !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
+  backdrop-filter: blur(26px) saturate(1.2) !important;
+  border: 0 !important;
+  box-shadow:
+    0 18px 40px -22px $c-ink-9,
+    inset 0 1px 0 $c-ink-2 !important;
+}
+.orp-word {
+  display: none;
+  font-size: $fs-base;
+  font-weight: 600;
+  color: $c-white;
+  letter-spacing: -0.01em;
+  margin-inline-start: -4px;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+@include desktop-up {
+  .orp-word {
+    display: block;
+  }
+  body[data-ui="identity"] nav > img {
+    margin-inline-end: 0;
+  }
+}
+@include tablet-up {
+  body[data-ui="identity"] nav .nl {
+    gap: $space-1;
+    display: flex;
+  }
+}
+body[data-ui="identity"] nav .nl a {
+  position: relative;
+  z-index: $z-raised;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  color: var(--mute) !important;
+  transition: color 0.25s ease;
+}
+body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible) {
+  color: $c-white !important;
+}
+@include below-tablet {
+  body[data-ui="identity"] nav {
+    padding: $space-2 $space-2 $space-2 $space-3 !important;
+    gap: $space-2 !important;
+  }
+  body[data-ui="identity"] nav .nr {
+    gap: $space-2 !important;
+  }
+  body[data-ui="identity"] nav .btn.sm {
+    padding: $space-2 $space-3 !important;
+    white-space: nowrap;
+  }
+}
