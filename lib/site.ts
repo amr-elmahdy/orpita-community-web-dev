@@ -2,18 +2,35 @@ import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
 import type { Messages } from '@/i18n';
 
+/** One public channel the site links to. The URL lives here; the page supplies the mark. */
+export type SocialChannel = { name: string; url: string };
+
 /** Public identifiers shared by every language. Page text lives in i18n/. */
 export const SITE = {
   origin: 'https://orpita-community.web.app',
   email: 'orpitastudios@gmail.com',
-  /** Public channels the site already links to: Discord invite and Instagram profile. */
-  social: {
-    discord: 'https://discord.gg/9afUNNWVM6',
-    instagram: 'https://www.instagram.com/orpita_community/',
+  /** The Discord server: the public invite, and the id the footer widget reads. */
+  discord: {
+    invite: 'https://discord.gg/9afUNNWVM6',
+    serverId: '1546927242896998442',
   },
+  /** The press kit is a Drive folder, not a page: absolute, opened in its own tab. */
+  pressKit: 'https://drive.google.com/drive/folders/1AbD3GUGil3eUmGOLwBDCExIrHnAJOb4M',
+  /** Public profiles, in the order the contact page shows them. */
+  socials: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/orpita-community/' },
+    { name: 'Instagram', url: 'https://www.instagram.com/orpita_community/' },
+    { name: 'Facebook', url: 'https://www.facebook.com/OrpitaCommunity' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@orpita-community' },
+    { name: 'GitHub', url: 'https://github.com/Orpita-Community' },
+    { name: 'itch.io', url: 'https://orpita-community.itch.io/' },
+  ] as SocialChannel[],
   /** Origin that serves /og-community.webp. Set NEXT_PUBLIC_ASSET_ORIGIN for a preview deploy. */
   assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-community.web.app',
 } as const;
+
+/** The URL of one public profile, by the name the site shows. */
+export const socialUrl = (name: string): string => SITE.socials.find((s) => s.name === name)?.url ?? '';
 
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
