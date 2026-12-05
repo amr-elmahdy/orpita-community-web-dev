@@ -9,7 +9,7 @@ styles/
                       reveal, glass and glow-border), accessibility
   home/               the home page: hero, sections, desktop layout, closing section
     hero/             layered hero refinements (quiet light, community first, brand artwork, wave, mascots, stats)
-    work-cycle/       "How we work": phase tabs, panels, glass surface, diagrams, mascot
+    work-cycle/       "How we work": phase tabs, panels, glass surface, work art, mascot
     games/            home games showcase and the game dossier
     story/            story journey, timeline, archive previews, news cards, article buttons
   pages/              inner pages, one folder per page type

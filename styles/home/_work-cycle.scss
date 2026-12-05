@@ -3,7 +3,7 @@
 // Home work-cycle section, merged from five partials in their original cascade order.
 
 // --- phase-tabs ---
-// How we work: connected phase tabs, glass outline, diagrams and roles.
+// How we work: connected phase tabs, glass outline, the work art and roles.
 /* v24: connected phase tabs, stacked accordions on small screens. */
 .season-cycle {
   position: relative;
@@ -542,8 +542,8 @@
   }
 }
 
-// --- accents-and-diagrams ---
-/* v27: shared purple accents, orbital phase diagrams and committee roles. */
+// --- accents-and-art ---
+/* v27: shared purple accents, the work art and committee roles. */
 .work-heading h2 {
   color: $c-violet-74;
 }
@@ -594,100 +594,6 @@
   50% {
     transform: translateY(-3px);
   }
-}
-.phase-diagram {
-  height: 137px;
-  position: relative;
-  margin-top: $space-6;
-  color: $c-violet-74;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  isolation: isolate;
-}
-.phase-diagram:before,
-.phase-diagram:after {
-  content: "";
-  position: absolute;
-  width: 83%;
-  height: 78px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transform: rotate(-9deg);
-  z-index: $z-below;
-}
-.phase-diagram:after {
-  width: 64%;
-  height: 100px;
-  transform: rotate(13deg);
-  border-color: $c-violet-7;
-}
-.diagram-core {
-  display: grid;
-  place-items: center;
-  width: 68px;
-  height: 68px;
-  color: $c-purple-38;
-  background: linear-gradient(140deg, $c-violet-13, $c-purple-3);
-  border: 1px solid var(--line);
-  transform: rotate(-10deg);
-  box-shadow: 0 12px 32px -22px $c-violet-70;
-  position: relative;
-}
-.diagram-core svg {
-  width: 24px;
-  height: 24px;
-  transform: rotate(10deg);
-}
-.diagram-node {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  color: $c-purple-35;
-  background: $c-violet-51;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-}
-.diagram-node svg {
-  width: 20px;
-  height: 20px;
-}
-.diagram-node.n1 {
-  left: 13%;
-  top: 21%;
-}
-.diagram-node.n2 {
-  left: 29%;
-  bottom: 7%;
-}
-.diagram-node.n3 {
-  right: 15%;
-  bottom: 16%;
-}
-.diagram-node.n4 {
-  right: 28%;
-  top: 3%;
-}
-.diagram-dot.d2 {
-  left: auto;
-  right: 14%;
-  top: 27%;
-}
-.jam-diagram {
-  height: 148px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-6;
-}
-/* No jam logos in this tab any more: the diagram keeps its own proportions and is
-   centred in the panel (see justify-content on .jam-diagram). */
-.jam-diagram .phase-diagram {
-  width: 44%;
-  height: 125px;
-  margin: 0;
 }
 .phase-art {
   filter: drop-shadow(0 0 12px $c-purple-9);
@@ -779,20 +685,6 @@
   margin-top: -7px;
 }
 @include tablet-up {
-  .work-panel .phase-diagram,
-  .work-panel .jam-diagram {
-    position: absolute;
-    bottom: 25px;
-    left: 44px;
-    width: calc(100% - 88px);
-    margin: 0;
-  }
-  .work-panel .jam-diagram .phase-diagram {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    width: 44%;
-  }
   .work-panel .phase-art {
     bottom: 23px;
   }
@@ -839,42 +731,6 @@
   }
   .work-panel h3 {
     padding-right: 0;
-  }
-  .phase-diagram {
-    height: 105px;
-  }
-  .diagram-core {
-    width: 52px;
-    height: 52px;
-  }
-  .diagram-core svg {
-    width: 24px;
-    height: 24px;
-  }
-  .diagram-node {
-    width: 28px;
-    height: 28px;
-  }
-  .diagram-node svg {
-    width: 16px;
-    height: 16px;
-  }
-  .phase-diagram:before {
-    height: 58px;
-  }
-  .phase-diagram:after {
-    height: 78px;
-  }
-  .jam-diagram {
-    height: 130px;
-    gap: $space-4;
-  }
-  .jam-diagram .phase-diagram {
-    width: min(100%, 300px);
-    height: 100px;
-  }
-  .jam-diagram .diagram-node {
-    display: none;
   }
   .join-roles {
     padding: $space-4 0 $space-8;
