@@ -38,7 +38,5 @@ npx tsc -p identity-src                   # type-check the parts (strict)
 
 - The parts run before and after React hydrates. Several of them wait for a `__reactFiber` key on the
   element they are about to change, so they never fight the renderer.
-- `home/13-vendor-ogl-and-tab-art.js` is the vendored OGL WebGL library plus Orpita's tab-art
-  shaders. It stays plain JavaScript and is not edited by hand.
 - The parts are intentionally not linted as application code; `public/identity/` is generated and
   ignored by ESLint.
