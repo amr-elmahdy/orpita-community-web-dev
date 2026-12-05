@@ -9,7 +9,7 @@
 //
 // Options:
 //   --a, --b        the two sides: a preview URL or a built directory (served on a free port)
-//   --widths        390,1360 by default
+//   --widths        390,820,1360 by default
 //   --height        cap the capture at this height in pixels, 3000 by default (--full for the page)
 //   --threshold     percent of differing pixels that counts as a change, 0.2 by default
 //   --only          one route, or a substring of one
@@ -51,7 +51,7 @@ if (!A_ARG || !B_ARG) {
 
 const THRESHOLD = Number(arg('threshold', '0.2'));
 const CAPTURE_H = has('full') ? Infinity : Number(arg('height', '3000'));
-const WIDTHS = arg('widths', '390,1360').split(',').map((w) => Number(w.trim())).filter(Boolean);
+const WIDTHS = arg('widths', '390,820,1360').split(',').map((w) => Number(w.trim())).filter(Boolean);
 const ONLY = arg('only', '');
 const JOBS = Math.max(1, Number(arg('jobs', '1')));
 const OUT = path.resolve(ROOT, arg('out', 'tests/output/visual-diff'));
