@@ -12,6 +12,11 @@
         "source": "/ar/**",
         "destination": "/en/:splat",
         "type": 301
+      },
+      {
+        "source": "/ar/**/",
+        "destination": "/en/:splat/",
+        "type": 301
       }
     ],
     "cleanUrls": false,

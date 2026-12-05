@@ -4860,9 +4860,8 @@ ${re(r)}`)),
             k: "cm",
             t: "Community",
             i: [
+                /* Orpita Game Jam and Collaboration stay in the footer only until their pages exist. */
                 ["Seasons", BASE + "seasons/"],
-                ["Orpita Game Jam", UNDER_CONSTRUCTION],
-                ["Collaboration", UNDER_CONSTRUCTION],
             ],
         },
         { k: "ab", t: "About", l: BASE + "about/", i: [] },
