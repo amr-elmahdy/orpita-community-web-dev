@@ -1,21 +1,21 @@
 {
   "files": 60,
-  "lines": 15437,
-  "rules": 2821,
+  "lines": 15480,
+  "rules": 2825,
   "important": 652,
   "hex": 222,
   "hexDistinct": 211,
   "rgba": 3,
-  "vars": 734,
+  "vars": 739,
   "fontSizeDistinct": 65,
-  "fontSizePx": 345,
+  "fontSizePx": 347,
   "radiusDistinct": 22,
   "zIndexDistinct": 21,
   "breakpointsDistinct": 13,
   "rawMedia": 33,
-  "mixinMedia": 162,
+  "mixinMedia": 163,
   "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 147,
-  "globalClasses": 625
+  "duplicateSelectors": 148,
+  "globalClasses": 629
 }

@@ -1,21 +1,18 @@
-/* ===== Contact page: routing cards (one per audience) and the social links strip ===== */
+/* ===== Contact page: four doors, then the address once ===== */
 @use "../../base/tokens" as *;
-.ct-lead {
+
+/* Small mono label above the hero title, same as the other pages. */
+.ct-kicker {
   margin: 0;
-  max-width: 620px;
-  font-size: clamp($fs-base, 3.6vw, $fs-md);
-  line-height: 1.6;
-  color: $c-violet-50;
+  font: 500 12px/1 $font-mono;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $c-violet-74;
 }
 
-.ct-sec {
-  padding: 72px 0 0;
-}
-
+/* Four doors: full cards that carry the page, two across once there is room. */
 .ct-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 12px;
   gap: $space-3;
   margin: 0;
   padding: 0;
@@ -23,42 +20,28 @@
 }
 
 .ct-card {
-  position: relative;
-  overflow: hidden;
   display: grid;
-  grid-gap: 10px;
-  gap: $space-2;
+  gap: $space-3;
   align-content: start;
-  padding: $space-5 $space-5 $space-5;
+  padding: $space-6;
   border-radius: $radius-lg;
+  border: 1px solid var(--line);
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px $c-white-14;
-}
-
-.ct-card:before {
-  content: "";
-  position: absolute;
-  right: -20%;
-  top: -40%;
-  width: 60%;
-  height: 70%;
-  background: $c-violet-12;
-  filter: blur(52px);
-  pointer-events: none;
-}
-
-.ct-card > * {
-  position: relative;
+  box-shadow: inset 0 1px $c-white-14;
 }
 
 .ct-card h2 {
+  margin: 0;
+  font-family: $font-display;
   font-size: $fs-lg;
-  letter-spacing: -0.02em;
+  font-weight: 600;
   line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .ct-card p {
   margin: 0;
+  max-width: 42ch;
   font-size: $fs-base;
   line-height: 1.65;
   color: var(--mute);
@@ -68,56 +51,72 @@
   display: flex;
   flex-wrap: wrap;
   gap: $space-2;
-  margin-top: $space-1;
+  margin-top: $space-2;
 }
 
-.ct-social {
-  text-align: center;
+/* The address, once, as a line with the copy control beside it. */
+.ct-foot {
+  padding-bottom: $space-8;
 }
 
-.ct-social h2 {
-  margin: 0 0 $space-4;
-  font-size: $fs-h2;
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  color: var(--v5);
-}
-
-.ct-social-row {
+.ct-mail-line {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: $space-3 $space-6;
-  margin: 0;
+  align-items: center;
+  gap: $space-3;
+  margin: 0 0 $space-5;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid var(--line);
+}
+
+.ct-mail-label {
+  font: 500 11px/1 $font-mono;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: $c-purple-35;
+}
+
+.ct-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: transparent;
+  color: $c-purple-42;
+  font: inherit;
+  cursor: pointer;
 }
 
-.ct-social-row a {
-  display: grid;
-  justify-items: center;
-  gap: $space-2;
+.ct-mail-text {
+  font-size: $fs-md;
+  letter-spacing: -0.01em;
+}
+
+.ct-mail-state {
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
+  font: 500 $fs-xs/1 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--mute);
-  font-size: $fs-xs;
-  text-decoration: none;
-  transition:
-    color 0.26s var(--ease),
-    transform 0.26s var(--ease);
+  transition: color 0.24s var(--ease), box-shadow 0.24s var(--ease);
 }
 
-.ct-social-row svg {
-  width: 24px;
-  height: 24px;
-}
-
-.ct-social-row a:hover {
+.ct-mail:hover .ct-mail-state,
+.ct-mail:focus-visible .ct-mail-state {
   color: $c-white;
-  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px $c-violet-22;
 }
 
-@media (max-width: 700px) {
+@include tablet-up {
   .ct-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4;
+  }
+
+  .ct-card {
+    padding: $space-7;
   }
 }
-
