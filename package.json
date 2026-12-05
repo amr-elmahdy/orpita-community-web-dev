@@ -4,7 +4,7 @@
   "private": true,
   "description": "Orpita Community website, Next.js + TypeScript + SCSS static export",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/build-identity.mjs && next dev",
     "build": "node scripts/build-identity.mjs && next build",
     "start": "npx serve out",
     "lint": "eslint .",

@@ -35,7 +35,9 @@ npx tsc -p identity-src                   # type-check the parts (strict)
 
 ## Things to know
 
-- The parts run after React hydrates. Where a part changes an element React renders, it waits for a
-  `__reactFiber` key on that element first, so it never fights the renderer.
+- The parts no longer wait for React to hydrate: the markup they used to add is React's now. Each
+  part still does nothing where its elements are absent, which is why one bundle can serve every page.
+- `scripts/build-identity.mjs` fails when a `.ts` part in `identity-src/` is not listed in the
+  manifest, so a new part cannot be left out by accident.
 - The parts are intentionally not linted as application code; `public/identity/` is generated and
   ignored by ESLint.

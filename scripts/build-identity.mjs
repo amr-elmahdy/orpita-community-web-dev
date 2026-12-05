@@ -9,8 +9,8 @@
  *      node scripts/build-identity.mjs --check (fail if the served file is out of date)
  * Types are checked separately: tsc -p identity-src
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, extname, relative } from 'node:path';
 import ts from 'typescript';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -43,9 +43,26 @@ const toJs = (file, text) => {
 };
 
 mkdirSync(join(root, 'public', 'identity'), { recursive: true });
+
+/** Every TypeScript part in identity-src, so a new file cannot be left out of the bundle. */
+const partsOnDisk = [];
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith('.ts')) partsOnDisk.push(relative(src, full));
+  }
+};
+walk(src);
+
 let stale = false;
 for (const name of ['identity']) {
   const parts = JSON.parse(readFileSync(join(src, name, 'manifest.json'), 'utf8'));
+  const unlisted = partsOnDisk.filter((part) => !parts.includes(part));
+  if (unlisted.length) {
+    console.error(`not in ${name}/manifest.json: ${unlisted.join(', ')}`);
+    process.exit(1);
+  }
   const out = parts.map((f) => toJs(f, readFileSync(join(src, f), 'utf8'))).join('\n') + '\n';
   const target = join(root, 'public', 'identity', `${name}.js`);
   if (check) {
