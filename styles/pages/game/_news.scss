@@ -57,9 +57,13 @@
 .gp-news .im:after {
   display: none;
 }
+/* Same treatment as the news page's featured card: these cards keep their own violet fill at every
+   width, because the global mobile .nc reset otherwise strips the shared glass background. */
 .gp-news .nc {
   overflow: hidden;
   border-radius: $radius-xl;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
 }
 .gp-news .nc-copy > .mono {
   font-size: $fs-2xs;
