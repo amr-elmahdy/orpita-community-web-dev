@@ -284,12 +284,12 @@
 
 #story > .wrap > .sh p,
 .journey-news .sh p {
-  position: static !important;
-  transform: none !important;
+  position: static;
+  transform: none;
   max-width: 100%;
-  margin: $space-4 0 0 !important;
-  text-align: left !important;
-  width: auto !important;
+  margin: $space-4 0 0;
+  text-align: left;
+  width: auto;
 }
 .journey-news .nc .im {
   border-radius: $radius-lg $radius-lg 0 0;
@@ -313,7 +313,7 @@
 }
 #story > .wrap > .sh p,
 .journey-news .sh p {
-  justify-self: start !important;
+  justify-self: start;
 }
 
 // --- timeline ---
