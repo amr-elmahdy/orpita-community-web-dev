@@ -67,11 +67,9 @@
   gap: $space-1;
 }
 .gp-badges li {
-  padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
   background: $c-white-12;
-  font-size: $fs-xs;
   color: var(--ink);
 }
 .gp-platforms {
@@ -179,10 +177,6 @@
 /* Round 2 edits (Amr, Nov 26) */
 .gp-id h1 {
   font-size: clamp($fs-xl, 6.2vw, $fs-4xl);
-}
-.gp-badges li {
-  padding: $space-1 $space-2;
-  font-size: $fs-2xs;
 }
 .gp-icon {
   border-radius: $radius-md;
