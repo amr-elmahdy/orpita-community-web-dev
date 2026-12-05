@@ -302,3 +302,14 @@
     }
 }
 
+
+/* Below the desktop breakpoint the track is as tall as its tallest slide, and a shorter slide
+   used to leave the bottom of its artwork showing under the panel. The media band now takes
+   whatever is left above the panel, so the panel always sits on the card's bottom edge. Scoped
+   away from .nw-feat so the news featured card keeps its own layout. */
+@include tokens.below-desktop {
+  .gm-feat:not(.nw-feat) .gm-slide-media {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}

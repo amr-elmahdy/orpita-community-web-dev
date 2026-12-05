@@ -130,6 +130,12 @@
   border-radius: $radius-xl;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
+/* The card carries its own light violet fill, so it reads as a card at every width and does not
+   depend on the shared .glass surface or on what is behind it. */
+.gm-card.glass {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
+  border: 1px solid var(--line);
+}
 .gm-card-media {
   position: relative;
   aspect-ratio: 16 / 9;

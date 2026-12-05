@@ -1,4 +1,5 @@
 // Checks for the Arabic page and the language wiring. Run `npm run build` first.
+import { readFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
 import { serve } from './static-server.mjs';
 
@@ -16,12 +17,21 @@ const check = (name, ok, extra = '') => {
 };
 const get = async (p) => (await fetch(`http://localhost:${PORT}${p}`)).text();
 
+// Arabic is closed: the site is English-only, /ar/... redirects to /en/... at the hosting layer,
+// and the sitemap lists English URLs only. These checks follow that behaviour instead of the old
+// bilingual wiring.
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
+const firebase = JSON.parse(await readFile(new URL('../firebase.json', import.meta.url), 'utf8'));
+const redirects = (Array.isArray(firebase.hosting) ? firebase.hosting[0] : firebase.hosting).redirects;
+const redirectFor = (src) => redirects.find((r) => r.source === src);
+
 for (const [loc, dir] of [['en', 'ltr'], ['ar', 'rtl']]) {
   const html = await get(`/${loc}/`);
   check(`${loc}: html lang and dir`, html.includes(`<html lang="${loc}" dir="${dir}"`));
-  check(`${loc}: canonical points at its own language`, html.includes(`rel="canonical" href="https://orpita-community.web.app/${loc}/"`));
-  check(`${loc}: hreflang alternates for en, ar and x-default`, ['en', 'ar', 'x-default'].every((l) => html.includes(`hrefLang="${l}"`) || html.includes(`hreflang="${l}"`)));
-  check(`${loc}: noindex on the preview build`, /name="robots" content="noindex/.test(html));
+  check(`${loc}: canonical points at the English URL`, html.includes('rel="canonical" href="https://orpita-community.web.app/en/"'));
+  check(`${loc}: hreflang alternates are en and x-default`, ['en', 'x-default'].every((l) => new RegExp(`hreflang="${l}"`, 'i').test(html)));
+  check(`${loc}: no ar hreflang`, !/hreflang="ar"/i.test(html));
+  check(`${loc}: robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /name="robots" content="index/.test(html) : /name="robots" content="noindex/.test(html));
   check(`${loc}: JSON-LD says inLanguage ${loc}`, html.includes(`"inLanguage":"${loc}"`));
   check(`${loc}: one h1`, (html.match(/<h1[ >]/g) || []).length === 1);
   check(`${loc}: all five game cards are in the HTML`, ['Final Notice', 'Catastrophe', 'The Last Lantern', 'Rewind', 'One More Day'].every((t) => html.includes(t)));
@@ -30,9 +40,14 @@ const ar = await get('/ar/');
 check('ar: h1 has an Arabic accessible name', /<h1[^>]*aria-label="[^"]*[\u0600-\u06FF]/.test(ar));
 check('ar: no English UI left in the hero text', !/Join the community|See our projects/.test(ar));
 const root = await get('/');
-check('root sends visitors to a language page', root.includes('/en/') && root.includes('/ar/'));
+check('root serves the English page', root.includes('<html lang="en"') && /rel="canonical" href="(\/en\/|https:\/\/orpita-community\.web\.app\/en\/)"/.test(root));
+check('/ar/ redirects to /en/ with 301', redirectFor('/ar/')?.destination === '/en/' && redirectFor('/ar/')?.type === 301);
+check('/ar redirects to /en/ with 301', redirectFor('/ar')?.destination === '/en/' && redirectFor('/ar/')?.type === 301);
+const arRoutes = redirects.filter((r) => r.source.startsWith('/ar/'));
+check('every Arabic route has an /en/ redirect', arRoutes.length >= 15 && arRoutes.every((r) => r.destination.startsWith('/en/') && r.type === 301), String(arRoutes.length));
 const sitemap = await get('/sitemap.xml');
-check('sitemap lists both languages', sitemap.includes('/en/') && sitemap.includes('/ar/'));
+check('sitemap lists English URLs', sitemap.includes('/en/'));
+check('sitemap lists no Arabic URLs', !sitemap.includes('/ar/'));
 
 for (const w of [390, 1360]) {
   const page = await browser.newPage();
