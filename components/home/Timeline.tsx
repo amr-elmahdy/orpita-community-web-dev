@@ -71,7 +71,14 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                   {body}
                 </a>
               ) : (
-                <div className={cardClass} hidden id={`chapter-pop-${i}`}>
+                <div
+                  aria-label={m.title}
+                  className={cardClass}
+                  hidden
+                  id={`chapter-pop-${i}`}
+                  role="group"
+                  tabIndex={0}
+                >
                   {body}
                 </div>
               );

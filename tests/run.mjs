@@ -139,7 +139,11 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   check('thumbnails: End selects the last game', (await idx()) === 4);
   await page.keyboard.press('Home');
   check('thumbnails: Home selects the first game', (await idx()) === 0);
-  check('only the selected slide is interactive', await page.evaluate(() => [...document.querySelectorAll('.slide')].every((s, i) => s.inert === (i !== 0))));
+  check('only the selected slide is interactive', await page.evaluate(() => {
+    /* .slide is shared with the story carousel further up the page, so scope this to the games stage. */
+    const slides = [...document.querySelectorAll('#games .slide')];
+    return slides.length > 1 && slides.every((s, i) => s.inert === (i !== 0));
+  }));
   await page.close();
 }
 {
