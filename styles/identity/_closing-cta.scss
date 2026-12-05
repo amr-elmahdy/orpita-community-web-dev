@@ -135,8 +135,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     font-size: $fs-lg;
   }
 }
-body[data-ui="identity"] main .games-all a.btn,
-body[data-ui="identity"] main .journey-all a.btn {
+body[data-ui="identity"] main .games-all a.btn {
   background: var(--v3) !important;
   color: $c-white !important;
   border: 0 !important;

@@ -112,13 +112,6 @@ body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   color: $c-white !important;
   border: 0 !important;
 }
-body[data-ui="identity"] #join .closing-path .closing-business,
-body[data-ui="identity"] #join .closing-path:last-child .btn {
-  background: $c-violet-18 !important;
-  color: $c-white !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: none !important;
-}
 body[data-ui="identity"] .mq {
   background: linear-gradient(
     90deg,
