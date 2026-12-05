@@ -1,11 +1,11 @@
 name: Identity preview
-# Builds the identity-to-react branch and deploys it to one ephemeral channel on the dedicated
+# Builds the identity and css-cleanup branches and deploys them to one ephemeral channel on the dedicated
 # preview site (noindex), so the URL always shows the newest push:
 # orpita-community-preview--identity-<hash>.web.app
 # It never touches orpita-community.web.app and never replaces the preview site's live channel.
 on:
   push:
-    branches: [identity-to-react, identity-cleanup]
+    branches: [identity-to-react, identity-cleanup, css-cleanup]
   workflow_dispatch:
 permissions:
   contents: read
