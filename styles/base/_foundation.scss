@@ -54,6 +54,14 @@ body {
     sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page
+     shorter than the screen puts the footer on the bottom edge instead of ending
+     mid-screen. Flex, not position: fixed, so it still follows the content on long
+     pages and never covers anything. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 small {
   font-size: $fs-xs;
@@ -213,6 +221,8 @@ footer {
 }
 main {
   overflow: clip;
+  /* The one part of the page that grows, so the footer is pushed to the bottom edge. */
+  flex: 1 0 auto;
 }
 /* ===== nav ===== */
 nav {
