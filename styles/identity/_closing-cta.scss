@@ -20,8 +20,8 @@ body[data-ui="identity"] #join.closing-connect:before {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    $c-pal-22,
-    $c-pal-08 50%,
+    $c-violet-30,
+    $c-violet-10 50%,
     transparent 70%
   );
   filter: blur(36px);
@@ -57,8 +57,8 @@ body[data-ui="identity"] #join.closing-connect > * {
     border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
-      $c-pal-23,
-      $c-pal-21
+      $c-violet-38,
+      $c-violet-28
     ) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     backdrop-filter: blur(20px) !important;
@@ -112,8 +112,8 @@ body[data-ui="identity"] #join.closing-connect > * {
   body[data-ui="identity"] #join .closing-path:first-child {
     background: linear-gradient(
       155deg,
-      $c-pal-23,
-      $c-pal-21
+      $c-violet-38,
+      $c-violet-28
     ) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     backdrop-filter: blur(20px) !important;
@@ -144,7 +144,7 @@ body[data-ui="identity"] main .journey-all a.btn {
   font-size: $fs-sm !important;
   font-weight: 600 !important;
   box-shadow:
-    0 14px 34px -14px $c-pal-32,
+    0 14px 34px -14px $c-violet-48,
     inset 0 1px 0 $c-white-40 !important;
 }
 body[data-ui="identity"] main .news-primary,
@@ -169,11 +169,11 @@ body[data-ui="identity"] .quiet-bg {
   }
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] {
-  color: $c-pal-12 !important;
+  color: $c-indigo-24 !important;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] .num {
-  background: $c-pal-00 !important;
-  color: $c-pal-50 !important;
+  background: $c-ink-2 !important;
+  color: $c-violet-55 !important;
   opacity: 1;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="false"] .tab-note {
@@ -187,7 +187,7 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
 }
 @include tablet-up {
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
-    color: $c-pal-49 !important;
+    color: $c-ink-10 !important;
   }
 }
 @include below-tablet {

@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { teamBoard } from "@/data/team";
-import AboutMedia from "./AboutMedia";
+import WhoWeAre from "./WhoWeAre";
 import Arrow from "../../shared/Arrow";
 import TeamCard from "../../shared/TeamCard";
 import Footer from "../../shared/Footer";
@@ -50,28 +50,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
           </div>
         </header>
 
-        <section className="ab-sec ab-who" aria-labelledby="ab-who-title">
-          <div className="wrap">
-            <div className="ab-split">
-              <div className="ab-copy">
-                <h2 className="section-title" id="ab-who-title">
-                  Who we are
-                </h2>
-                <p>
-                  Orpita Community is a game development community in Egypt, run by a volunteer
-                  team. Committees for game design, development, art, audio, media, HR and PR each
-                  have their own leads, and everyone here learns by making.
-                </p>
-                <p>
-                  Together the team runs the seasons: training sessions, our own jams, entries in
-                  GMTK and Brackeys, partnerships and events, and the games we publish. The people
-                  below are the ones leading that work.
-                </p>
-              </div>
-              <AboutMedia />
-            </div>
-          </div>
-        </section>
+        <WhoWeAre pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
 
         <HowWeWork locale={locale} messages={messages} cycle={false} />
 

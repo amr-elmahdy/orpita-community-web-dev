@@ -19,7 +19,7 @@ const get = async (p) => (await fetch(`http://localhost:${PORT}${p}`)).text();
 for (const [loc, dir] of [['en', 'ltr'], ['ar', 'rtl']]) {
   const html = await get(`/${loc}/`);
   check(`${loc}: html lang and dir`, html.includes(`<html lang="${loc}" dir="${dir}"`));
-  check(`${loc}: canonical points at its own language`, html.includes(`rel="canonical" href="https://orpita-studio.web.app/${loc}/"`));
+  check(`${loc}: canonical points at its own language`, html.includes(`rel="canonical" href="https://orpita-community.web.app/${loc}/"`));
   check(`${loc}: hreflang alternates for en, ar and x-default`, ['en', 'ar', 'x-default'].every((l) => html.includes(`hrefLang="${l}"`) || html.includes(`hreflang="${l}"`)));
   check(`${loc}: noindex on the preview build`, /name="robots" content="noindex/.test(html));
   check(`${loc}: JSON-LD says inLanguage ${loc}`, html.includes(`"inLanguage":"${loc}"`));

@@ -44,7 +44,7 @@ body {
   /* The home screen's corner glow, shared by every page. */
   background-image: radial-gradient(
     75% 40% at 100% 100%,
-    $c-pal-08,
+    $c-violet-12,
     transparent 72%
   );
   color: var(--ink);
@@ -54,6 +54,14 @@ body {
     sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page
+     shorter than the screen puts the footer on the bottom edge instead of ending
+     mid-screen. Flex, not position: fixed, so it still follows the content on long
+     pages and never covers anything. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 small {
   font-size: $fs-xs;
@@ -159,8 +167,8 @@ h3,
 }
 .grid.hi {
   background-image:
-    linear-gradient($c-pal-31 1px, transparent 1px),
-    linear-gradient(90deg, $c-pal-31 1px, transparent 1px);
+    linear-gradient($c-violet-43 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-43 1px, transparent 1px);
   -webkit-mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
     $c-black,
@@ -213,6 +221,8 @@ footer {
 }
 main {
   overflow: clip;
+  /* The one part of the page that grows, so the footer is pushed to the bottom edge. */
+  flex: 1 0 auto;
 }
 /* ===== nav ===== */
 nav {
@@ -234,7 +244,7 @@ nav {
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   box-shadow:
-    0 10px 40px -10px $c-pal-17,
+    0 10px 40px -10px $c-ink-9,
     inset 0 1px $c-white-22;
   animation: navin 1s var(--ease) both 0.2s;
 }

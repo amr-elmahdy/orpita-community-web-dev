@@ -19,8 +19,8 @@ body[data-ui="identity"] .hero9 .h9-foot {
   line-height: 0;
   background: linear-gradient(
     to top,
-    $c-pal-25,
-    $c-pal-02
+    $c-violet-25,
+    $c-clear
   );
   animation: orpBreath 3.6s ease-in-out infinite;
   border: 0 !important;
@@ -68,10 +68,10 @@ body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(
     100deg,
     $c-accent-deep 0%,
-    $c-pal-34 22%,
+    $c-violet-65 22%,
     var(--v4) 45%,
-    $c-pal-18 68%,
-    $c-pal-34 85%,
+    $c-blue-2 68%,
+    $c-violet-68 85%,
     $c-accent-deep 100%
   ) !important;
   background-size: 200% 100%;
@@ -81,7 +81,7 @@ body[data-ui="identity"] #hero9-word {
   -webkit-text-fill-color: transparent;
   color: transparent !important;
   animation: orpFlow 5.5s linear infinite;
-  filter: drop-shadow(0 0 22px $c-pal-22);
+  filter: drop-shadow(0 0 22px $c-violet-26);
 }
 @keyframes orpFlow {
   from {

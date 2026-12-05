@@ -17,7 +17,8 @@ export const games: GameEntry[] = [
     banner: { src: "/images/games/the-last-lantern/the-last-lantern-cover.webp", width: 960, height: 540, alt: "" },
     icon: "/images/games/the-last-lantern/sm-the-last-lantern-cover.webp",
     playUrl: "https://orpita-community.itch.io/the-last-lantern",
-    // No trailer yet: Amr uploads the real Last Lantern trailer, then it is linked here (youtube: { id, title, thumb }).
+    // The video Amr sent on 5 Dec 2026 (unlisted on the channel). It shows first in the gallery.
+    youtube: { id: "uX4JHDtfD9s", title: "The Last Lantern", thumb: "/images/games/the-last-lantern/video-thumb.webp" },
     articleSlug: "gmtk-game-jam-2026",
     jam: {
       name: "GMTK Game Jam 2026",

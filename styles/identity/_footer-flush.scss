@@ -12,8 +12,8 @@ body[data-ui="identity"] .orp-foot {
   padding: 60px max(24px, calc((100% - 1160px) / 2)) 26px;
   background: linear-gradient(
     180deg,
-    $c-pal-44,
-    $c-pal-28
+    $c-indigo-8,
+    $c-indigo-14
   );
   -webkit-backdrop-filter: blur(26px);
   backdrop-filter: blur(26px);
@@ -36,6 +36,11 @@ body[data-ui="identity"] .orp-foot {
   }
   .orp-foot .of-col:last-child {
     grid-column: auto;
+  }
+  /* The Discord block needs the whole row: in a single column it shrinks to a narrow card with
+     two empty columns beside it. */
+  .orp-foot .of-dc {
+    grid-column: 1/-1;
   }
 }
 @include below-tablet {

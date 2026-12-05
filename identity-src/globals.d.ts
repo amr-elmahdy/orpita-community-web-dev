@@ -12,8 +12,3 @@ interface Window {
   /** Builds the navigation. Options differ per bundle; see shared/nav-builder.ts. */
   __orpBuildNavCore: (options: { createLinks?: boolean; skipArabic?: boolean }) => boolean;
 }
-
-interface HTMLElement {
-  /** Set while a phone panel is animating, so the mutation observer leaves it alone. */
-  _orpBusy?: boolean;
-}

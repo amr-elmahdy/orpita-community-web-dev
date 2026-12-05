@@ -7,18 +7,18 @@
 }
 .section-primary {
   min-height: 49px;
-  background: linear-gradient(135deg, $c-pal-51, $c-pal-19);
+  background: linear-gradient(135deg, $c-violet-44, $c-indigo-9);
   border: 1px solid var(--line);
   box-shadow:
     inset 0 1px $c-white-25,
-    0 12px 30px -20px $c-pal-22;
+    0 12px 30px -20px $c-violet-27;
   font-size: $fs-xs;
   gap: $space-6;
   backdrop-filter: blur(16px);
 }
 .section-primary:hover {
-  border-color: $c-pal-39;
-  background-color: $c-pal-08;
+  border-color: $c-violet-40;
+  background-color: $c-violet-18;
 }
 .section-primary:before {
   display: none;
@@ -38,12 +38,12 @@
   min-height: 33px;
   padding: $space-2 $space-3;
   font-size: $fs-2xs;
-  background: $c-pal-04;
+  background: $c-violet-17;
   border: 1px solid var(--line);
 }
 .info .game-actions .btn.s {
-  background: $c-pal-36;
-  border-color: $c-pal-04;
+  background: $c-indigo-5;
+  border-color: $c-purple-17;
 }
 .game-dossier {
   min-height: 650px;
@@ -59,7 +59,7 @@
   min-height: 68px;
 }
 .game-dossier:focus-visible {
-  outline: 1px solid $c-pal-03;
+  outline: 1px solid $c-violet-78;
   outline-offset: 3px;
 }
 .game-dossier dl {
@@ -86,7 +86,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: $c-pal-11 transparent;
+    scrollbar-color: $c-purple-20 transparent;
   }
 
   .gside {
@@ -148,7 +148,7 @@
   rx: 11px;
   ry: 11px;
   fill: none;
-  stroke: $c-pal-33;
+  stroke: $c-purple-29;
   stroke-width: 1.15;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -159,8 +159,8 @@
   opacity: 1;
 }
 .gt.on {
-  border-color: $c-pal-11;
-  box-shadow: 0 10px 28px -16px $c-pal-15;
+  border-color: $c-purple-18;
+  box-shadow: 0 10px 28px -16px $c-violet-31;
 }
 
 @include desktop-up {

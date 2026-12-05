@@ -12,6 +12,12 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   /** Panel heights remembered before a tab opens, used by the phone collapse animation. */
   const openHeights = new WeakMap<HTMLElement, number>();
+  /**
+   * Panels with a phone animation in flight. The observer below watches the very attributes this
+   * animation writes (a collapsing panel is unhidden so it can be seen shrinking, then hidden
+   * again), so it has to ignore its own writes or it starts the same collapse forever.
+   */
+  const animating = new WeakSet<HTMLElement>();
   let current: Shape | null = null;
   let frame = 0;
 
@@ -201,6 +207,9 @@
 
   function expand(panel: HTMLElement): void {
     if (reduced.matches || !isPhone()) return;
+    /* Reopened while it was still collapsing: drop the collapse and open it from the top. */
+    if (animating.has(panel)) clearInlineStyles(panel);
+    animating.add(panel);
     const height = panel.scrollHeight;
     panel.style.overflow = "hidden";
     panel.style.height = "0px";
@@ -210,15 +219,18 @@
     panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
     panel.style.height = height + "px";
     panel.style.opacity = "1";
-    setTimeout(() => clearInlineStyles(panel), 420);
+    setTimeout(() => {
+      clearInlineStyles(panel);
+      release(panel);
+    }, 420);
   }
 
   function collapse(panel: HTMLElement): void {
     const height = openHeights.get(panel);
-    if (reduced.matches || !isPhone() || !height) return;
+    if (reduced.matches || !isPhone() || !height || animating.has(panel)) return;
     const phase = panel.closest(".work-phase");
     const tab = phase?.querySelector(".work-tab");
-    panel._orpBusy = true;
+    animating.add(panel);
     panel.removeAttribute("hidden");
     panel.style.overflow = "hidden";
     panel.style.minHeight = "0px";
@@ -230,10 +242,17 @@
     setTimeout(() => {
       clearInlineStyles(panel);
       if (tab && tab.getAttribute("aria-expanded") !== "true") panel.setAttribute("hidden", "");
+      release(panel);
     }, 400);
-    setTimeout(() => {
-      panel._orpBusy = false;
-    }, 260);
+  }
+
+  /**
+   * Lets go of a panel once its animation has finished. The mutation observer delivers its
+   * callback as a microtask after the current task, so the flag has to outlive the write that
+   * ended the animation; it is dropped in the next task instead.
+   */
+  function release(panel: HTMLElement): void {
+    setTimeout(() => animating.delete(panel), 0);
   }
 
   function clearInlineStyles(panel: HTMLElement): void {
@@ -260,9 +279,9 @@
       records.forEach((record) => {
         const target = record.target as HTMLElement;
         if (record.attributeName === "hidden" && target.classList.contains("work-panel")) {
-          if (target.hasAttribute("hidden")) {
-            if (!target._orpBusy) collapse(target);
-          } else if (!target._orpBusy) expand(target);
+          if (animating.has(target)) return;
+          if (target.hasAttribute("hidden")) collapse(target);
+          else expand(target);
         }
       });
       update();

@@ -9,11 +9,13 @@ export default function Credits({ credits }: { credits: GameCredits }) {
     <section className="gp-credits" aria-labelledby="gp-credits-title">
       <div className="wrap">
         <h2 id="gp-credits-title">Credits</h2>
-        <div className="gp-credits-ceo">
-          <small>{credits.ceo.title}</small>
-          <b>{credits.ceo.name}</b>
-          {credits.ceo.note && <span>{credits.ceo.note}</span>}
-        </div>
+        {credits.ceo && (
+          <div className="gp-credits-ceo">
+            <small>{credits.ceo.title}</small>
+            <b>{credits.ceo.name}</b>
+            {credits.ceo.note && <span>{credits.ceo.note}</span>}
+          </div>
+        )}
         <ul className="gp-credits-cols" tabIndex={0} aria-label="Team by role">
           {credits.groups.map((g) => (
             <li key={g.role}>

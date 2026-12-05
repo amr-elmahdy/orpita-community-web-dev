@@ -31,7 +31,6 @@ npx tsc -p identity-src                   # type-check the parts (strict)
   scroll-spy dot, and puts it on `window.__orpBuildNavCore`. The two thin wrappers
   (`shared/nav-menu.ts` for home and under-construction, `site/nav-menu-inner-pages.ts` for inner
   pages) only pass their options.
-- `shared/old-domain-links.ts` keeps links to the old domain on this site where the page exists.
 
 `globals.d.ts` declares what the parts put on `window`, so the type checker sees the contract.
 

@@ -5,7 +5,7 @@
   max-width: 620px;
   font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
-  color: $c-pal-33;
+  color: $c-violet-50;
 }
 
 .sn-sec {
@@ -37,8 +37,8 @@
   padding: $space-4 $space-4 $space-3;
   border: 0;
   border-radius: $radius-lg;
-  background: linear-gradient(165deg, $c-pal-16, $c-pal-28 75%);
-  box-shadow: inset 0 0 0 1px $c-pal-00;
+  background: linear-gradient(165deg, $c-violet-58, $c-indigo-13 75%);
+  box-shadow: inset 0 0 0 1px $c-ink-2;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -58,19 +58,19 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.14;
-  mask-image: linear-gradient(180deg, $c-pal-30, transparent 82%);
-  -webkit-mask-image: linear-gradient(180deg, $c-pal-30, transparent 82%);
+  mask-image: linear-gradient(180deg, $c-ink-12, transparent 82%);
+  -webkit-mask-image: linear-gradient(180deg, $c-ink-12, transparent 82%);
   pointer-events: none;
 }
 
 .sn-pick:hover {
   transform: translateY(-3px);
-  box-shadow: inset 0 0 0 1px $c-pal-22, 0 14px 34px $c-pal-14;
+  box-shadow: inset 0 0 0 1px $c-violet-27, 0 14px 34px $c-violet-35;
 }
 
 .sn-pick.on {
-  background: linear-gradient(165deg, $c-pal-27, $c-pal-13 75%);
-  box-shadow: inset 0 0 0 1.5px $c-pal-31, 0 16px 40px $c-pal-09;
+  background: linear-gradient(165deg, $c-violet-54, $c-violet-57 75%);
+  box-shadow: inset 0 0 0 1.5px $c-violet-47, 0 16px 40px $c-violet-21;
 }
 
 .sn-pick:focus-visible {
@@ -108,7 +108,7 @@
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-2xs;
   letter-spacing: 0.03em;
-  color: $c-pal-39;
+  color: $c-violet-40;
 }
 
 .sn-pick-stats span:before {
@@ -128,7 +128,7 @@
   overflow: hidden;
   padding: $space-5 $space-4 $space-5;
   border-radius: $radius-xl;
-  background: linear-gradient(165deg, $c-pal-16, $c-pal-24 72%);
+  background: linear-gradient(165deg, $c-violet-58, $c-indigo-13 72%);
   box-shadow: inset 0 0 0 1px $c-white-1a;
 }
 
@@ -139,7 +139,7 @@
   top: -38%;
   width: 80%;
   height: 60%;
-  background: $c-pal-09;
+  background: $c-violet-19;
   filter: blur(64px);
   pointer-events: none;
 }
@@ -194,8 +194,8 @@
 }
 
 .sn-badge.next {
-  background: $c-pal-09;
-  box-shadow: inset 0 0 0 1px $c-pal-23;
+  background: $c-violet-21;
+  box-shadow: inset 0 0 0 1px $c-violet-38;
   color: var(--v5);
 }
 
@@ -228,11 +228,11 @@
 .sn-chips li {
   padding: $space-2 $space-3;
   border-radius: 999px;
-  background: $c-pal-08;
-  box-shadow: inset 0 0 0 1px $c-pal-09;
+  background: $c-violet-12;
+  box-shadow: inset 0 0 0 1px $c-violet-24;
   font-size: $fs-xs;
   line-height: 1.45;
-  color: $c-pal-43;
+  color: $c-violet-50;
 }
 
 .sn-poster {
@@ -246,7 +246,7 @@
   width: 100%;
   height: auto;
   border-radius: $radius-lg;
-  box-shadow: 0 18px 44px $c-pal-17, inset 0 0 0 1px $c-pal-04;
+  box-shadow: 0 18px 44px $c-ink-8, inset 0 0 0 1px $c-ink-3;
   transition: transform 0.3s ease;
 }
 
@@ -316,8 +316,8 @@
 .sn-count {
   padding: $space-1 $space-2;
   border-radius: 999px;
-  background: $c-pal-09;
-  box-shadow: inset 0 0 0 1px $c-pal-22;
+  background: $c-violet-20;
+  box-shadow: inset 0 0 0 1px $c-violet-30;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-2xs;
   font-weight: 400;
@@ -338,7 +338,7 @@
   margin: 0;
   border-radius: $radius-lg;
   overflow: hidden;
-  background: $c-pal-24;
+  background: $c-indigo-14;
   box-shadow: inset 0 0 0 1px $c-white-12;
   transition:
     transform 0.45s var(--ease),
@@ -406,7 +406,7 @@
 
 .sn-jam:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1px $c-pal-25, 0 10px 26px $c-pal-14;
+  box-shadow: inset 0 0 0 1px $c-violet-27, 0 10px 26px $c-violet-35;
 }
 
 .sn-jam img {
@@ -434,13 +434,13 @@
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-2xs;
   letter-spacing: 0.03em;
-  color: $c-pal-33;
+  color: $c-purple-29;
 }
 
 .sn-jam-result {
   font-size: $fs-xs;
   line-height: 1.5;
-  color: $c-pal-39;
+  color: $c-violet-40;
 }
 
 /* Partners: small cards. */
@@ -463,7 +463,7 @@
 
 .sn-partners li:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1px $c-pal-25, 0 10px 26px $c-pal-14;
+  box-shadow: inset 0 0 0 1px $c-violet-27, 0 10px 26px $c-violet-35;
 }
 
 .sn-partners b {
