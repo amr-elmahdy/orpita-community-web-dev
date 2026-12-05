@@ -131,26 +131,6 @@
   max-width: 340px;
   margin-top: $space-2;
 }
-.nf-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-2;
-  min-height: 48px;
-  padding: $space-3 $space-6;
-  border-radius: $radius-pill;
-  border: 1px solid var(--line);
-  background: $c-white-0f;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  color: $c-white;
-  font: 600 14px Sora, system-ui, sans-serif;
-  text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-.nf-actions .btn {
-  min-height: 48px;
-}
 .nf-actions svg {
   width: 16px;
   height: 16px;
@@ -251,12 +231,6 @@
 @keyframes nf-star {
   from { opacity: 1; transform: translate(0, 0) scale(1); }
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
-}
-@include hover-pointer {
-  .nf-ghost:hover {
-    background: $c-white-20;
-    border-color: color-mix(in srgb, var(--v4) 53%, transparent);
-  }
 }
 @include tokens.reduced-motion {
   .nf *,

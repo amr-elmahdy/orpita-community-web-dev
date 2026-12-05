@@ -89,11 +89,6 @@
   padding: $space-3 $space-4;
   font-size: $fs-2xs;
 }
-#join .closing-path .closing-business {
-  background: $c-purple-30 !important;
-  border-color: $c-purple-18 !important;
-  box-shadow: inset 0 1px $c-purple-7 !important;
-}
 @include below-tablet {
   #join.closing-connect {
     width: calc(100% - 40px);

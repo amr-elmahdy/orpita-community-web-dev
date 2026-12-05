@@ -40,7 +40,7 @@ export default function Join({
         <article className="closing-path">
           <h3>{t.businessTitle}</h3>
           <p>{t.businessText}</p>
-          <a className="btn closing-business" href={`mailto:${SITE.email}`}>
+          <a className="btn s sm" href={`mailto:${SITE.email}`}>
             {t.businessCta}
             <Arrow />
           </a>

@@ -16,7 +16,7 @@
   transform: translateX(4px) !important;
 }
 :is(main, header, nav)
-  .btn:not(.s):not(.closing-business):is(:hover, :focus-visible) {
+  .btn:not(.s):is(:hover, :focus-visible) {
   background: $c-violet-64 !important;
   border-color: transparent !important;
   transform: translateY(-2px);
@@ -25,13 +25,11 @@
     inset 0 1px 0 $c-ink-6 !important;
 }
 :is(main, header, nav)
-  .btn:not(.s):not(.closing-business):active {
+  .btn:not(.s):active {
   transform: translateY(0);
 }
 :is(main, header, nav)
-  .btn.s:is(:hover, :focus-visible),
-:is(main, header, nav)
-  .btn.closing-business:is(:hover, :focus-visible) {
+  .btn.s:is(:hover, :focus-visible) {
   background: $c-violet-30 !important;
   border-color: transparent !important;
   transform: translateY(-2px);

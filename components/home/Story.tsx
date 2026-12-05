@@ -36,7 +36,7 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   {item.href && (
-                    <a className="btn news-primary" href={item.href}>
+                    <a className="btn s news-primary" href={item.href}>
                       {item.cta} <Arrow />
                     </a>
                   )}
@@ -45,7 +45,7 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
             ))}
           </div>
           <div className="journey-all">
-            <a className="btn" href={`${SITE.origin}/${locale}/news/`}>
+            <a className="btn s" href={`${SITE.origin}/${locale}/news/`}>
               {t.seeAllNews} <Arrow />
             </a>
           </div>
