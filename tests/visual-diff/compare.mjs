@@ -310,6 +310,7 @@ async function worker() {
         } catch {
           /* already gone */
         }
+        console.log(`  retry ${item.route} ${item.width}: ${String(error.message).split('\n')[0]}`);
         page = await openTab();
         try {
           row = await compareOne(page, item);
