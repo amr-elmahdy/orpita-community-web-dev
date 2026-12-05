@@ -8,6 +8,9 @@ window.__orpBuildFoot = function (locale, copy) {
     const DISCORD = "https://discord.gg/9afUNNWVM6";
     const DISCORD_SERVER_ID = "1546927242896998442";
     const UNDER_CONSTRUCTION = "/en/under-construction/";
+    /* The press kit is a Drive folder, not a page: absolute, opened in its own tab, never
+       rewritten to a locale path. */
+    const PRESSKIT = "https://drive.google.com/drive/folders/1AbD3GUGil3eUmGOLwBDCExIrHnAJOb4M";
     const ICONS = {
         fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
         ig: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
@@ -40,6 +43,10 @@ window.__orpBuildFoot = function (locale, copy) {
     function link(href, text) {
         return '<a href="' + href + '">' + text + "</a>";
     }
+    /** A link that leaves the site: new tab, no opener, no locale rewriting. */
+    function extLink(href, text) {
+        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+    }
     const socials = SOCIALS.map(([key, href, label]) => {
         const external = href.indexOf("http") === 0;
         return ('<a class="of-ic" href="' +
@@ -69,7 +76,7 @@ window.__orpBuildFoot = function (locale, copy) {
                 link(UNDER_CONSTRUCTION, "Collaboration") +
                 link(UNDER_CONSTRUCTION, "Orpita Game Jam")) +
             column("Resources", link(base + "game-research/", "Game industry research") +
-                link(UNDER_CONSTRUCTION, "Presskit") +
+                extLink(PRESSKIT, "Presskit") +
                 link("/en/privacy/", "Privacy")) +
             '<div class="of-dc" data-of-dc>' +
             '<div class="of-dc-head">' +
