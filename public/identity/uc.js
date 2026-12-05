@@ -255,8 +255,6 @@ window.__orpBuildFoot = function (locale, copy) {
     }
     window.__orpBuildNavCore = function (options) {
         var _a, _b;
-        if (options.skipArabic && location.pathname.indexOf("/ar") === 0)
-            return true;
         const nav = document.querySelector("nav");
         if (!nav || nav.querySelector(".orp-nm"))
             return true;
@@ -523,9 +521,9 @@ window.__orpBuildFoot = function (locale, copy) {
 "use strict";
 /**
  * Home page and under-construction: the shared navigation, built on the bar the page already
- * renders. Arabic pages keep their server navigation.
+ * renders.
  */
-window.__orpBuildNav = () => window.__orpBuildNavCore({ skipArabic: true });
+window.__orpBuildNav = () => window.__orpBuildNavCore({});
 "use strict";
 /** Under-construction page: builds the same navigation as the rest of the site. */
 window.__orpBuildNav();
