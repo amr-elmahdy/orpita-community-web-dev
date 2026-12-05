@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
 import { KIND_LABELS, seasonLabel } from "../news/data";
@@ -38,6 +38,27 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
   // The opening switch runs the chapter animation; the first paint stays still.
   const [touched, setTouched] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  /* A link can name the season it wants: /seasons/?season=2 or /seasons/#season-2 opens that
+     chapter on load, from a fresh tab, without a click. */
+  useEffect(() => {
+    const wanted = (): number => {
+      const fromQuery = Number(new URLSearchParams(window.location.search).get("season"));
+      if (fromQuery) return fromQuery;
+      const fromHash = /^#season-(\d+)$/.exec(window.location.hash);
+      return fromHash ? Number(fromHash[1]) : 0;
+    };
+    const apply = () => {
+      const n = wanted();
+      if (n && seasons.some((s) => s.number === n)) {
+        setOpen(n);
+        setTouched(true);
+      }
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, [seasons]);
 
   const pick = (n: number) => {
     setTouched(true);

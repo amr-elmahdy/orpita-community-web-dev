@@ -87,8 +87,9 @@ export function pageMetadata(opts: { locale: Locale; path: string; title: string
     description,
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
-      canonical: url,
-      languages: { en: `${SITE.origin}/en/${path}`, ar: `${SITE.origin}/ar/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
+      /* Arabic is closed: the canonical is the English page and no alternate points at /ar/. */
+      canonical: `${SITE.origin}/en/${path}`,
+      languages: { en: `${SITE.origin}/en/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
     },
     openGraph: { type, siteName: 'Orpita Community', title, description, url, images: [{ url: img }] },
     twitter: { card: 'summary_large_image' as const, title, description, images: [img] },

@@ -523,15 +523,9 @@ window.__orpBuildFoot = function (locale, copy) {
     const GROUPS = [
         { k: "gm", t: "Games", l: BASE + "games/", i: [] },
         { k: "nw", t: "News", l: BASE + "news/", i: [] },
-        {
-            k: "cm",
-            t: "Community",
-            i: [
-                ["Seasons", BASE + "seasons/"],
-                ["Orpita Game Jam", UNDER_CONSTRUCTION],
-                ["Collaboration", UNDER_CONSTRUCTION],
-            ],
-        },
+        /* Seasons is a plain link: the bar has no dropdowns left until the jam and collaboration
+           pages exist, and both of those stay in the footer for now. */
+        { k: "cm", t: "Seasons", l: BASE + "seasons/", i: [] },
         { k: "ab", t: "About", l: BASE + "about/", i: [] },
         /* kept for later, hidden from the nav: Resources returns when Presskit and Research exist */
         {
@@ -865,7 +859,6 @@ window.__orpBuildNav = () => window.__orpBuildNavCore({ createLinks: true });
 (function () {
     const PAGES = {
         "/en/": true,
-        "/ar/": true,
         "/en/games/": true,
         "/en/news/": true,
         "/en/about/": true,
