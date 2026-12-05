@@ -1,0 +1,32 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Team replies under an imported comment */
+.gp-thread {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding-top: $space-2;
+  border-top: 1px solid var(--line);
+  font-size: $fs-sm;
+  line-height: 1.45;
+}
+.gp-thread-reply {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.gp-thread-who {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  margin-inline-end: 4px;
+  vertical-align: middle;
+}
+.gp-thread-who img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.gp-thread-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

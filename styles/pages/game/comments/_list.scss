@@ -1,0 +1,202 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Comments */
+.gp-avatar {
+  display: block;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+}
+.gp-comments {
+  margin-top: $space-8;
+  max-width: 980px;
+}
+.gp-comments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-3;
+}
+.gp-comments-head h2 {
+  margin: 0;
+}
+.gp-comments-arrows {
+  display: none;
+  gap: $space-2;
+}
+@media (hover: hover), (min-width: 900px) {
+  .gp-comments-arrows {
+      display: inline-flex;
+    }
+}
+.gp-comments-arrows button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: $c-white-10;
+  color: var(--ink);
+  font-size: $fs-lg;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.gp-comments-arrows button:hover {
+  background: color-mix(in srgb, var(--v4) 20%, transparent);
+  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+}
+.gp-comments-track {
+  list-style: none;
+  /* room around the cards so their glow is never clipped by the scroller */
+  padding: 24px 20px 46px;
+  margin: -22px -20px -28px;
+  scroll-padding-inline: 20px;
+  display: flex;
+  align-items: stretch;
+  gap: $space-4;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gp-comments-track::-webkit-scrollbar {
+  display: none;
+}
+.gp-comment {
+  flex: 0 0 min(340px, 82vw);
+  scroll-snap-align: start;
+  padding: $space-4;
+  border-radius: $radius-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  height: 390px;
+  border-color: $c-violet-15;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), $c-white-08 55%);
+  box-shadow:
+    inset 0 1px $c-white-1a,
+    0 18px 36px -26px $c-violet-60;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.gp-comment.glass:after {
+  /* the spinning light ring is cut at the card edge inside a scroller: use a still border instead */
+  display: none;
+}
+.gp-comment:focus-visible {
+  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+  box-shadow:
+    inset 0 1px $c-white-26,
+    0 0 0 3px color-mix(in srgb, var(--v4) 25%, transparent);
+  outline: none;
+}
+@include hover {
+  .gp-comment:hover {
+      border-color: color-mix(in srgb, var(--v4) 47%, transparent);
+      background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 18%, transparent), $c-white-0b 55%);
+      box-shadow:
+        inset 0 1px $c-white-26,
+        0 18px 34px -22px $c-violet-62;
+    }
+}
+.gp-comment-head {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex: none;
+}
+.gp-comment-who {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.gp-comment-who b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.gp-comment-who small {
+  color: var(--v4);
+  font-size: $fs-xs;
+}
+.gp-comment-who small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.gp-comment-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-2;
+  border-radius: $radius-pill;
+  background: color-mix(in srgb, var(--v4) 13%, transparent);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: $fs-sm;
+}
+.gp-comment-rate svg path {
+  fill: var(--v4);
+}
+.gp-comment-scroll {
+  /* one scroll area under the pinned header: the comment and the team reply scroll together */
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-x: auto; /* sideways swipes pass through to the card row */
+  overscroll-behavior-y: contain;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: $c-purple-27 transparent;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding-inline-end: 4px;
+}
+.gp-comment-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.gp-comment-votes {
+  display: flex;
+  gap: $space-2;
+  margin-top: auto;
+}
+.gp-comment-votes button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-3;
+  border-radius: $radius-pill;
+  border: 1px solid var(--line);
+  background: $c-white-0d;
+  color: var(--ink);
+  font-size: $fs-sm;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.gp-comment-votes button svg {
+  fill: currentColor;
+}
+.gp-comment-votes button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--v4) 20%, transparent);
+  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+}
+.gp-comment-votes button.on {
+  background: color-mix(in srgb, var(--v4) 27%, transparent);
+  border-color: var(--v4);
+}
+.gp-comment-votes button:disabled:not(.on) {
+  opacity: 0.55;
+}
+.gp-comments-empty {
+  margin: 0;
+  padding: $space-5;
+  border-radius: $radius-xl;
+  color: var(--v4);
+}

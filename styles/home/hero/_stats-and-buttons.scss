@@ -1,0 +1,134 @@
+@use "../../base/tokens" as *;
+
+// --- stats-and-buttons ---
+/* v22: a quiet stats row and one shared glass-button system. */
+.hero9.type-variant .h9-top {
+  font-size: 0.64em;
+}
+.hero9.type-variant .h9-middle {
+  font-size: 0.42em;
+  max-width: 760px;
+  line-height: 1.45;
+}
+.hero9 {
+  padding-top: 136px;
+  padding-bottom: 90px;
+  min-height: max(844px, 100svh);
+}
+.h9-desc {
+  margin: $space-5 auto $space-6;
+  font-size: $fs-base;
+  line-height: 1.8;
+}
+.h9-acts {
+  margin-bottom: $space-7;
+}
+.hero9 .h9-acts .btn {
+  min-height: 50px;
+  border: 1px solid var(--line);
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, $c-violet-41, $c-violet-29);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 $c-white-2b,
+    0 8px 25px $c-indigo-1;
+  gap: $space-3;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.3s;
+}
+.hero9 .h9-acts .btn.s {
+  background: linear-gradient(135deg, $c-violet-13, $c-indigo-2);
+}
+.hero9 .h9-acts .btn:hover {
+  border-color: $c-violet-40;
+  background-color: $c-violet-20;
+}
+.hero9 .h9-acts .btn:before {
+  display: none;
+}
+.hero9 .h9-acts .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s;
+}
+.hero9 .h9-acts .btn:hover svg {
+  translate: 3px 0;
+}
+.h21-stats {
+  max-width: 650px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: $space-5 $space-2 0;
+  border-top: 1px solid var(--line);
+  gap: $space-3;
+}
+.h21-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.h21-stats strong {
+  font:
+    600 25px/1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: $c-purple-41;
+}
+.h21-stats span {
+  font:
+    400 12px/1.4 Sora,
+    sans-serif;
+  color: $c-violet-73;
+}
+@include below-desktop {
+  .hero9 {
+    min-height: max(870px, 100svh);
+    padding: 125px 16px 95px;
+  }
+  .hero9.type-variant .h9-top {
+    font-size: 0.75em;
+  }
+  .hero9.type-variant .h9-middle {
+    font-size: 0.59em;
+    max-width: 345px;
+  }
+  .h9-desc {
+    font-size: $fs-xs;
+    max-width: 335px;
+    margin: $space-6 auto;
+  }
+  .h9-acts {
+    gap: $space-2;
+    margin-bottom: $space-6;
+  }
+  .hero9 .h9-acts .btn {
+    font-size: $fs-2xs;
+    padding: $space-3 $space-4;
+    gap: $space-2;
+    min-height: 46px;
+  }
+  .hero9 .h9-acts .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .h21-stats {
+    gap: $space-2;
+    padding: $space-4 0 0;
+  }
+  .h21-stats strong {
+    font-size: $fs-xl;
+  }
+  .h21-stats span {
+    font-size: $fs-2xs;
+  }
+}

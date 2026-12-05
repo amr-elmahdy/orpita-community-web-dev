@@ -1,4 +1,5 @@
 import { games } from "@/content";
+import featuredJson from "@/content/games/featured.json";
 import { getGameFacts, type Platform } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import { pageUrl } from "@/lib/site";
@@ -34,7 +35,8 @@ export interface OverviewGame {
   kind: "jam" | "original";
 }
 
-export const FEATURED = ["the-last-lantern", "catastrophe"];
+/** The games that lead the games page, listed next to the games themselves. */
+export const FEATURED: string[] = featuredJson;
 
 
 

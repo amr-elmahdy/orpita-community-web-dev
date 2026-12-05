@@ -138,3 +138,20 @@ export interface ArticleEntry {
   season?: 1 | 2 | 3;
   text: Record<Locale, ArticleText>;
 }
+
+/** Where a game runs. */
+export type Platform = "Browser" | "Windows" | "Android" | "iOS";
+
+/** Language-independent facts about one game: images, platforms, plays, rating, jam ranks. */
+export interface GameFacts {
+  slug: string;
+  image: string;
+  /** Slug of the article that tells this game's story, or null. */
+  story: string | null;
+  platforms: Platform[];
+  /** [category, rank, total entries] for each jam category the game was ranked in. */
+  results: [category: string, rank: number, total: number][];
+  gameId: number;
+  playCount: number;
+  rating: { value: number; count: number } | null;
+}

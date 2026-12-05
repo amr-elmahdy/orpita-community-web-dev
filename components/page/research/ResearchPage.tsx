@@ -1,8 +1,7 @@
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "@/components/shared/Nav";
 import { researchText } from "./content";
 
 /**
@@ -13,24 +12,10 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
   const t = researchText;
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm rs">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>Game industry research</h1>
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm rs">
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="Game industry research">
             <p className="gm-intro">Market studies and a closer look at what players want from the games we make.</p>
-          </div>
-        </header>
+          </PageHero>
 
         <section className="gm-sec rs-empty" aria-labelledby="rs-empty-line">
           <div className="wrap">
@@ -42,8 +27,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
             </p>
           </div>
         </section>
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

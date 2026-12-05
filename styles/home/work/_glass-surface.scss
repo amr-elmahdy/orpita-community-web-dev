@@ -1,0 +1,178 @@
+@use "../../base/tokens" as *;
+
+// --- glass-surface ---
+/* v26: a single sculpted glass surface, quiet materials and clear phase markers. */
+.workflow:before {
+  background: radial-gradient(ellipse, $c-purple-12, transparent 68%);
+  filter: blur(55px);
+}
+.work-tab {
+  gap: $space-4;
+  padding-left: $space-5;
+  padding-right: $space-6;
+  min-height: 112px;
+  color: $c-purple-36;
+}
+.work-tab .num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(145deg, $c-purple-7, $c-violet-2);
+  font:
+    600 16px/1 Sora,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: $c-purple-37;
+  box-shadow: inset 0 1px $c-white-0c;
+}
+.work-tab .tab-name {
+  font-size: $fs-base;
+}
+.work-tab .tab-icon {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: $c-violet-73;
+}
+.work-tab .tab-note {
+  font-size: $fs-2xs;
+  color: $c-purple-36;
+  letter-spacing: 0.025em;
+}
+.work-tab[aria-expanded="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: $c-ink-19;
+}
+.work-tab[aria-expanded="true"]:before {
+  display: none;
+}
+.work-tab[aria-expanded="true"] .num {
+  color: $c-violet-81;
+  border-color: $c-purple-24;
+  background: linear-gradient(145deg, $c-violet-15, $c-purple-12);
+  box-shadow:
+    inset 0 1px $c-white-21,
+    0 6px 18px $c-black-22;
+}
+.work-tab:hover {
+  background-color: $c-violet-3;
+}
+.work-panel {
+  background: linear-gradient(130deg, $c-purple-12, $c-purple-4 65%);
+  border-color: $c-purple-17;
+  border-radius: $radius-xl;
+  box-shadow:
+    inset 0 1px $c-white-13,
+    0 18px 65px -35px $c-black-88;
+}
+.work-panel p {
+  color: $c-purple-39;
+}
+.work-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: $z-below;
+  filter: drop-shadow(0 22px 35px $c-black-22);
+}
+@include tablet-up {
+  .workflow {
+    grid-template-rows: 112px 112px 1fr;
+  }
+  .work-tab {
+    border: 0;
+    border-radius: $radius-lg;
+    isolation: isolate;
+    backdrop-filter: none;
+  }
+  .work-tab:not([aria-expanded="true"]):after {
+    content: "";
+    position: absolute;
+    inset: 6px 16px 6px 0;
+    z-index: $z-below;
+    border: 1px solid var(--line);
+    border-radius: $radius-lg;
+    background: linear-gradient(125deg, $c-violet-3, $c-violet-2);
+    box-shadow: inset 0 1px $c-white-05;
+  }
+  .work-panel,
+  .work-panel.upcoming {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    border-radius: $radius-xl;
+  }
+  .work-tab .tab-icon {
+    margin-left: $space-6;
+  }
+  .work-tab .tab-name {
+    flex: 1;
+  }
+  .work-panel {
+    padding-top: $space-8;
+  }
+  .work-glass-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    backdrop-filter: blur(30px) saturate(0.7);
+    -webkit-backdrop-filter: blur(30px) saturate(0.7);
+    clip-path: var(--glass-clip);
+  }
+}
+@include below-tablet {
+  .work-glass,
+  .work-glass-backdrop {
+    display: none;
+  }
+  .work-tab {
+    min-height: 86px;
+    gap: $space-3;
+    padding: $space-4 $space-5;
+  }
+  .work-tab .num {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+    font-size: $fs-base;
+  }
+  .work-tab .tab-name {
+    font-size: $fs-base;
+  }
+  .work-phase {
+    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    border-color: $c-purple-16;
+    box-shadow:
+      inset 0 1px $c-white-09,
+      0 12px 24px -20px $c-black-88;
+    backdrop-filter: blur(26px) saturate(0.8);
+  }
+  .work-phase.is-active {
+    border-color: $c-purple-19;
+    box-shadow:
+      inset 0 1px $c-white-17,
+      0 18px 35px -25px $c-black-88;
+  }
+  .work-tab[aria-expanded="true"] {
+    background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
+  }
+  .work-panel {
+    border-top-color: $c-purple-13;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}

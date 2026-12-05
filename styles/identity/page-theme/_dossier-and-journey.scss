@@ -1,0 +1,55 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] .game-dossier {
+  border: 1px solid var(--line) !important;
+  background: linear-gradient(
+    140deg,
+    $c-indigo-9,
+    var(--v1)
+  ) !important;
+}
+body[data-ui="identity"] .game-dossier dl,
+body[data-ui="identity"] .product-metrics,
+body[data-ui="identity"] .game-dossier dl > div,
+body[data-ui="identity"] .jam-results > div {
+  border-color: $c-violet-15 !important;
+}
+body[data-ui="identity"] .jam-results strong {
+  color: $c-white !important;
+}
+body[data-ui="identity"] .gt.on {
+  border-color: var(--v3) !important;
+  box-shadow: 0 10px 28px -14px $c-violet-48 !important;
+}
+body[data-ui="identity"] .thumb-progress rect {
+  stroke: $c-accent !important;
+}
+body[data-ui="identity"] .journey:before {
+  background: linear-gradient(var(--v3), $c-violet-23) !important;
+}
+body[data-ui="identity"] .timeline-orb:after {
+  border-color: $c-accent-mid !important;
+  background: var(--bg) !important;
+}
+body[data-ui="identity"] .timeline-node:hover .timeline-orb:after,
+body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:after {
+  background: var(--v3) !important;
+  border-color: $c-accent !important;
+  box-shadow: 0 0 18px $c-violet-44 !important;
+}
+body[data-ui="identity"] .journey-next h3 {
+  color: var(--v5) !important;
+}
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
+  color: var(--mute) !important;
+  border-color: $c-violet-32 !important;
+}
+body[data-ui="identity"] .journey-next .journey-dot {
+  border-color: $c-accent !important;
+}
+body[data-ui="identity"] .journey-next:before {
+  border-top-color: $c-violet-32 !important;
+}

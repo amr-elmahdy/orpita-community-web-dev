@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
+import { articles, games } from '@/content';
+import { BUILT_PATHS } from '@/lib/routes';
 import type { Messages } from '@/i18n';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
@@ -83,14 +85,19 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 
 /**
- * Pages already built in this app. Links to these open the page itself; anything
- * still unbuilt goes to the under-construction page, never to the retired site.
+ * Pages built per slug rather than per folder: one per game and one per article.
+ * They are not in the route list because their folders are [slug], so they are
+ * read from the content registries. Forgetting this is how every game link once
+ * went to the placeholder, so scripts/check-routes.mjs checks it on every build.
  */
-const BUILT_PAGES = new Set(['about/', 'join/', 'contact/', 'seasons/', 'under-construction/', 'games/', 'news/', 'games/the-last-lantern/', 'games/one-more-day/', 'games/catastrophe/', 'games/rewind/', 'games/final-notice/', 'news/fcai-gd-club-jam-3/', 'news/gmtk-game-jam-2026/', 'news/brackeys-game-jam-2026-2/', 'news/orpita-mini-game-jam-2026/', 'news/gmtk-game-jam-2025/']);
+const BUILT_SLUGS: string[] = [...games.map((g) => `games/${g.slug}/`), ...articles.map((a) => `news/${a.slug}/`)];
 
-/** Link to a site page in one language: the new page when it exists, otherwise the old site. */
+/** Every path this app builds, folder-based and slug-based. */
+const BUILT = new Set<string>([...BUILT_PATHS, ...BUILT_SLUGS]);
+
+/** Link to a site page in one language: the new page when it exists, otherwise the placeholder. */
 export const pageUrl = (locale: Locale, path: string): string =>
-  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
+  BUILT.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
 
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
