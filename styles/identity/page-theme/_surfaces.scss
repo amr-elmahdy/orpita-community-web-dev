@@ -5,7 +5,7 @@
 body[data-ui="identity"] #roles p,
 body[data-ui="identity"] .sh > p,
 body[data-ui="identity"] section > .wrap > p {
-  color: var(--mute) !important;
+  color: var(--mute);
 }
 
 body[data-ui="identity"] .work-panel,
@@ -16,11 +16,11 @@ body[data-ui="identity"] #story .journey-news .nc,
 body[data-ui="identity"] .role-icon,
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after,
 body[data-ui="identity"] #join .closing-path {
-  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
-  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] {
-  border: 0 !important;
+  border: 0;
 }
 
 body[data-ui="identity"] {
@@ -67,5 +67,5 @@ body[data-ui="identity"] .hero9 {
     $c-violet-53 32%,
     $c-indigo-5 60%,
     $c-clear 85%
-  ) !important;
+  );
 }

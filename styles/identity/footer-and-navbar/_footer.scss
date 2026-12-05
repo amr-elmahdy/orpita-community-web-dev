@@ -4,12 +4,12 @@
 
 /* v14 footer + navbar */
 body[data-ui="identity"] footer.orp-footed {
-  border: 0 !important;
-  padding: 0 0 $space-6 !important;
-  margin-top: $space-9 !important;
+  border: 0;
+  padding: 0 0 $space-6;
+  margin-top: $space-9;
 }
 body[data-ui="identity"] footer.orp-footed > .wrap {
-  display: none !important;
+  display: none;
 }
 body[data-ui="identity"] .orp-foot {
   width: min(1160px, calc(100% - 48px));
@@ -63,7 +63,7 @@ body[data-ui="identity"] .orp-foot {
 }
 .orp-foot .of-col a,
 .orp-foot .of-up {
-  color: $c-ink-pale !important;
+  color: $c-ink-pale;
   font-size: $fs-base;
   padding: $space-2 $space-3;
   margin: 0 0 0 -12px;
@@ -77,7 +77,7 @@ body[data-ui="identity"] .orp-foot {
 .orp-foot .of-col a:is(:hover, :focus-visible),
 .orp-foot .of-up:is(:hover, :focus-visible) {
   background: $c-violet-24;
-  color: $c-white !important;
+  color: $c-white;
   transform: translateX(2px);
 }
 .orp-foot .of-bot {
