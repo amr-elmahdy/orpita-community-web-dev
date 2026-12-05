@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
+import { BUILT_PATHS } from '@/lib/routes';
 import type { Messages } from '@/i18n';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
@@ -82,15 +83,9 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 
-/**
- * Pages already built in this app. Links to these open the page itself; anything
- * still unbuilt goes to the under-construction page, never to the retired site.
- */
-const BUILT_PAGES = new Set(['about/', 'join/', 'contact/', 'seasons/', 'under-construction/', 'games/', 'news/', 'games/the-last-lantern/', 'games/one-more-day/', 'games/catastrophe/', 'games/rewind/', 'games/final-notice/', 'news/fcai-gd-club-jam-3/', 'news/gmtk-game-jam-2026/', 'news/brackeys-game-jam-2026-2/', 'news/orpita-mini-game-jam-2026/', 'news/gmtk-game-jam-2025/']);
-
-/** Link to a site page in one language: the new page when it exists, otherwise the old site. */
+/** Link to a site page in one language: the new page when it exists, otherwise the placeholder. */
 export const pageUrl = (locale: Locale, path: string): string =>
-  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
+  BUILT_PATHS.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
 
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;

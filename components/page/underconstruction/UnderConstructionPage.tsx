@@ -1,16 +1,14 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "../../shared/Nav";
 
 /** Landing page for links to pages that are not built yet. English copy on both routes. */
 export default function UnderConstructionPage({ locale }: { locale: Locale }) {
   const messages = getMessages("en");
   return (
     <>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content">
+      <PageShell locale={locale} messages={messages} background={false}>
         <span
           className="hero9"
           style={{ display: "none" }}
@@ -35,8 +33,7 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

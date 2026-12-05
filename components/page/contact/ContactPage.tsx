@@ -6,11 +6,10 @@
  * to the right door instead of one shared inbox form, and every email goes to the official address.
  * "Talk to a team member" opens Amr's LinkedIn until Orpita has a PR head (Amr, 30 Nov).
  */
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "@/components/shared/Nav";
 import { SITE } from "@/lib/site";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
@@ -53,14 +52,7 @@ const CARDS: {
 export default function ContactPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp jn ct" lang="en" dir="ltr">
+      <PageShell locale={locale} messages={messages} mainClassName="cp jn ct">
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
@@ -110,9 +102,7 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
             </ul>
           </div>
         </section>
-
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }
