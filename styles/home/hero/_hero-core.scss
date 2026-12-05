@@ -1,0 +1,203 @@
+@use "../../base/tokens" as *;
+
+// --- hero ---
+// Original hero and marquee styles.
+/* ===== hero ===== */
+.hero {
+  min-height: 100svh;
+  padding: 90px 0 40px;
+  display: flex;
+  align-items: center;
+}
+.stage {
+  position: relative;
+  height: 330px;
+  display: grid;
+  place-items: center;
+  order: -1;
+}
+.mascot {
+  position: relative;
+  width: 200px;
+  cursor: pointer;
+  animation: bob 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 67%, transparent)) drop-shadow(0 20px 30px $c-black-88);
+  transition: transform 0.3s;
+  user-select: none;
+}
+.mascot:hover {
+  transform: scale(1.04);
+}
+@keyframes bob {
+  50% {
+    translate: 0 -14px;
+  }
+}
+.mascot svg,
+.mini svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+.mascot.jump {
+  animation: jmp 0.8s var(--ease);
+}
+@keyframes jmp {
+  40% {
+    translate: 0 -60px;
+    scale: 1.08 0.94;
+  }
+  70% {
+    translate: 0 0;
+    scale: 0.96 1.05;
+  }
+}
+@keyframes rot {
+  to {
+    rotate: 360deg;
+  }
+}
+.r2 {
+  width: 380px;
+  height: 380px;
+  --t: 38s;
+  animation-direction: reverse;
+}
+.say {
+  position: absolute;
+  top: 8%;
+  right: 0;
+  padding: $space-2 $space-3;
+  border-radius: $radius-lg $radius-lg $radius-lg $radius-xs;
+  background: linear-gradient(135deg, $c-white-26, $c-white-0a);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  font: 500 13px "JetBrains Mono";
+  color: $c-white;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: 0.4s var(--ease);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.say.on {
+  opacity: 1;
+  transform: none;
+}
+@keyframes pl {
+  50% {
+    opacity: 0.25;
+  }
+}
+h1 {
+  font-size: $fs-page-h1;
+  font-weight: 650;
+  line-height: 1.15;
+  margin: $space-5 0 $space-5;
+  letter-spacing: -0.045em;
+}
+.sub {
+  font-size: $fs-lg;
+  color: var(--mute);
+  max-width: 480px;
+  margin-bottom: $space-7;
+}
+.acts {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: $space-7;
+  margin-top: $space-8;
+  padding-top: $space-6;
+  border-top: 1px solid var(--line);
+}
+.meta b {
+  display: block;
+  font: 700 30px Sora;
+  letter-spacing: -0.04em;
+}
+.meta > div > span {
+  font-size: $fs-sm;
+  color: var(--mute);
+}
+.scroll {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid $c-white-44;
+  border-radius: $radius-md;
+}
+.scroll:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: $radius-xs;
+  background: var(--v4);
+  animation: sc 1.8s infinite;
+}
+@keyframes sc {
+  60% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+/* ===== marquee ===== */
+.mq {
+  border-block: 1px solid var(--line);
+  padding: $space-5 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
+}
+.mqw {
+  will-change: transform;
+  transform: skewX(var(--sk, 0deg));
+  filter: blur(var(--bl, 0px));
+}
+.mqt {
+  display: flex;
+  width: max-content;
+  animation: mq 34s linear infinite;
+}
+.mqt span {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  padding-right: $space-8;
+  font: 700 clamp(22px, 5vw, 34px) Sora;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px $c-white-40;
+  white-space: nowrap;
+}
+.mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--v3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--v3);
+}
+.mqt span:nth-child(even) {
+  color: $c-white-2e;
+  -webkit-text-stroke: 0;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
