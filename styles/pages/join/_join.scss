@@ -28,7 +28,7 @@
 /* One muted line under a section heading: same gap under every H2 on the page.
    The site's global heading rules are !important, so these match them in kind. */
 .jn .section-title:not(.jn-count-title) {
-  margin: 0 0 $space-6 !important;
+  margin: 0 0 $space-6;
 }
 .jn-sec-lead {
   max-width: 60ch;
