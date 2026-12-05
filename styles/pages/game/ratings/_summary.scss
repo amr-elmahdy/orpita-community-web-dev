@@ -1,0 +1,215 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+.gp-star {
+  flex: none;
+}
+html.gp-locked {
+  overflow: hidden;
+}
+/* Ratings */
+.gp-ratings {
+  margin-top: $space-7;
+  max-width: 980px;
+}
+.gp-ratings-grid {
+  display: flex;
+}
+.gp-overall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  color: var(--mute);
+}
+
+.gp-big-star {
+  position: relative;
+  place-items: center;
+}
+.gp-big-star .gp-star {
+  grid-area: 1 / 1;
+}
+.gp-big-star b {
+  grid-area: 1 / 1;
+  color: var(--ink);
+}
+.gp-cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+}
+.gp-cats li {
+  align-items: baseline;
+  gap: $space-2;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.gp-cats li:last-child {
+  border-bottom: 0;
+}
+.gp-cat-name {
+  flex: 1;
+}
+.gp-cats .gp-star {
+  align-self: center;
+}
+.gp-cats .gp-star-fill {
+  fill: var(--v4);
+}
+.gp-cats small {
+  color: var(--mute);
+  opacity: 0.8;
+}
+.gp-records {
+  margin-top: $space-6;
+}
+.gp-records-title {
+  margin: 0 0 $space-3;
+  font: 500 12px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.gp-records li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-1;
+}
+.gp-wreath {
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+.gp-wreath svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gp-wreath-inner {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  text-align: center;
+}
+.gp-wreath-inner b {
+  color: var(--ink);
+  line-height: 1.15;
+}
+.gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gp-record-rank {
+  color: var(--mute);
+}
+.gp-records p {
+  margin: $space-4 0 0;
+  color: var(--mute);
+  font-size: $fs-sm;
+}
+.gp-records p a {
+  color: var(--v4);
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+      flex-direction: row;
+      align-items: center;
+    }
+  .gp-overall {
+      order: 0;
+    }
+}
+
+.gp-big-star {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.gp-big-star b {
+  padding-top: 0;
+}
+.gp-big-star .gp-star-base {
+  opacity: 0.12;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--v4);
+  stroke-width: 0.8;
+}
+.gp-ratings-grid {
+  flex-direction: row;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4 $space-3;
+}
+.gp-overall {
+  order: 0;
+  flex: 0 0 auto;
+  width: 112px;
+  text-align: center;
+  font-size: $fs-xs;
+}
+.gp-cats {
+  min-width: 0;
+  gap: $space-1;
+}
+.gp-cats li {
+  display: block;
+}
+.gp-cat-name {
+  display: block;
+  font-size: $fs-2xs;
+  color: var(--mute);
+  margin-bottom: $space-1;
+}
+.gp-bar {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: $radius-sm;
+  background: $c-white-1a;
+  overflow: hidden;
+}
+.gp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, var(--v3), var(--v5));
+}
+.gp-cats b {
+  font-size: $fs-base;
+}
+.gp-cats small {
+  min-width: 0;
+  font-size: $fs-2xs;
+  white-space: nowrap;
+}
+@include tokens.tablet-up {
+  .gp-ratings-grid {
+      padding: $space-7 $space-8;
+      gap: $space-8;
+    }
+  .gp-overall {
+      width: 240px;
+      flex: 0 0 240px;
+      font-size: $fs-base;
+    }
+  .gp-cat-name {
+      font-size: $fs-sm;
+    }
+  .gp-cats b {
+      font-size: $fs-lg;
+    }
+}

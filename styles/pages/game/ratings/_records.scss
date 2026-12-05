@@ -1,0 +1,163 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Records */
+.gp-wreath-inner {
+  flex-direction: column;
+  align-content: center;
+}
+.gp-wreath-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gp-wreath-inner small {
+  font: 500 clamp(8px, 2.4vw, 12px) / 1 "JetBrains Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-wreath-inner b {
+  max-width: none;
+}
+.gp-record-rank {
+  font-size: $fs-2xs;
+}
+.gp-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-5;
+}
+.gp-keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  color: var(--ink);
+}
+.gp-keys span {
+  display: inline-flex;
+  gap: $space-1;
+}
+.gp-keys kbd {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 $space-2;
+  display: inline-grid;
+  place-items: center;
+  border-radius: $radius-sm;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  background: color-mix(in srgb, var(--v4) 10%, transparent);
+  font: 600 13px/1 "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+.gp-star-base {
+  stroke: var(--v4);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.gp-big-star .gp-star {
+  filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--v4) 33%, transparent));
+}
+.gp-big-star b {
+  font-size: $fs-3xl;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.gp-big-star b span {
+  font-size: $fs-base;
+  font-weight: 500;
+  color: var(--mute);
+  letter-spacing: 0;
+}
+.gp-overall small {
+  display: block;
+  font: 500 10.5px/1.4 "JetBrains Mono", monospace;
+  color: var(--mute);
+  margin-top: $space-1;
+}
+.gp-cats li {
+  padding: $space-2 0;
+}
+.gp-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: $space-2;
+  margin-bottom: $space-1;
+}
+.gp-cat-head .gp-cat-name {
+  flex: 1;
+  margin: 0;
+  font-size: $fs-xs;
+  color: var(--ink);
+}
+.gp-cat-head b {
+  font-size: $fs-base;
+}
+.gp-cat-head small {
+  font-size: $fs-2xs;
+  color: var(--mute);
+  min-width: 0;
+}
+.gp-bar {
+  display: block;
+  width: 100%;
+}
+.gp-bar i {
+  transform-origin: left center;
+  animation: gp-grow 0.9s var(--ease) both;
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .gp-cats li {
+      transition: transform 0.25s var(--ease);
+    }
+  .gp-cats li:hover {
+      transform: translateX(4px);
+    }
+  .gp-cats li:hover .gp-bar i {
+      filter: brightness(1.25);
+    }
+  .gp-big-star .gp-star {
+      transition: transform 0.5s var(--ease), filter 0.5s;
+    }
+  .gp-big-star:hover .gp-star {
+      transform: scale(1.08) rotate(-4deg);
+      filter: drop-shadow(0 8px 30px color-mix(in srgb, var(--v4) 60%, transparent));
+    }
+  .gp-records li {
+      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+    }
+  .gp-records li:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--v4) 53%, transparent);
+      box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--v4) 60%, transparent);
+    }
+  .gp-wreath svg {
+      transition: transform 0.5s var(--ease);
+    }
+  .gp-records li:hover .gp-wreath svg {
+      transform: scale(1.06);
+    }
+}
+@include tokens.reduced-motion {
+  .gp-bar i,
+    .gp-id h1,
+    .gp-icon,
+    .gp-meta,
+    .gp-actions .btn,
+    .gp-banner,
+    .gp-records li,
+    .gp-ratings-grid,
+    .gp-summary {
+      animation: none !important;
+    }
+}
+.gp-star-base {
+  opacity: 0.3;
+  fill: var(--v4);
+}
+.gp-big-star .gp-star-line {
+  stroke-opacity: 0.3;
+}
