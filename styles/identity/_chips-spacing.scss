@@ -92,6 +92,17 @@ html.orp-hero-off .hero9 *:after {
   }
 }
 
+/* Tablet: the brand sits in its own column with the link columns beside it, instead of taking
+   a full row of its own above them. */
+@media (min-width: 760px) and (max-width: 1000px) {
+  .orp-foot .of-top {
+    grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+  }
+  .orp-foot .of-brand {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 560px) {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;

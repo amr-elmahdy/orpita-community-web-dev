@@ -9,6 +9,11 @@
 .gp-news.journey-news {
   margin-top: 48px;
 }
+/* The global section rhythm gives every <section> 110px of top padding; after the credits block
+   that doubles the gap, so the news block on a game page starts straight after its margin. */
+.gp-news.gp-game-news {
+  padding-top: 0;
+}
 .gp-news h2 {
   margin: 0 0 $space-1;
 }
