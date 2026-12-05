@@ -188,7 +188,22 @@ async function settle(page) {
   });
 }
 
-async function shoot(page, url, width, file) {
+async function shoot(url, width, file) {
+  // A tab of its own for every shot: reusing one after a full-page capture leaves the renderer
+  // in a resized state and the next navigation can hang for a minute or more.
+  const page = await openTab();
+  try {
+    return await shootOn(page, url, width, file);
+  } finally {
+    try {
+      await page.close();
+    } catch {
+      /* already gone */
+    }
+  }
+}
+
+async function shootOn(page, url, width, file) {
   await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   // The join page counts down to a live deadline, so its digits would differ on every run.
@@ -251,17 +266,17 @@ console.log(`A ${a.base}`);
 console.log(`B ${b.base}`);
 console.log(`${routes.length} routes x ${WIDTHS.length} widths, threshold ${THRESHOLD}%, ${JOBS} at a time\n`);
 
-async function compareOne(page, { route, width }) {
+async function compareOne({ route, width }) {
   const name = `${slugOf(route)}-${width}`;
   const fileA = path.join(OUT, `a-${name}.png`);
   const fileB = path.join(OUT, `b-${name}.png`);
   const row = { route, width, status: 'compared' };
-  const shotA = await shoot(page, a.base + route, width, fileA);
+  const shotA = await shoot(a.base + route, width, fileA);
   if (shotA.status >= 400) {
     row.status = `missing on A (${shotA.status})`;
     return row;
   }
-  const shotB = await shoot(page, b.base + route, width, fileB);
+  const shotB = await shoot(b.base + route, width, fileB);
   if (shotB.status >= 400) {
     row.status = `missing on B (${shotB.status})`;
     return row;
@@ -294,47 +309,25 @@ async function compareOne(page, { route, width }) {
 }
 
 async function worker() {
-  let page = null;
-  try {
-    page = await openTab();
-    while (queue.length) {
-      const item = queue.shift();
-      let row;
-      try {
-        row = await compareOne(page, item);
-      } catch (error) {
-        // The software renderer gives up on the heaviest pages now and then. One retry on a
-        // fresh tab is usually enough; a second failure is reported instead of swallowed.
-        try {
-          await page?.close();
-        } catch {
-          /* already gone */
-        }
-        console.log(`  retry ${item.route} ${item.width}: ${String(error.message).split('\n')[0]}`);
-        page = await openTab();
-        try {
-          row = await compareOne(page, item);
-        } catch (second) {
-          row = { ...item, status: `error: ${String(second.message).split('\n')[0]}` };
-          try {
-            await page?.close();
-          } catch {
-            /* already gone */
-          }
-          page = await openTab();
-        }
-      }
-      rows.push(row);
-      done += 1;
-      const label = row.diffPct === undefined ? row.status : `${row.diffPct.toFixed(3)}%`;
-      console.log(`  [${String(done).padStart(2)}/${TOTAL}] ${row.route.padEnd(34)} ${String(row.width).padEnd(5)} ${label}`);
-    }
-  } finally {
+  while (queue.length) {
+    const item = queue.shift();
+    let row;
     try {
-      await page?.close();
-    } catch {
-      /* already gone */
+      row = await compareOne(item);
+    } catch (error) {
+      // The software renderer gives up on the heaviest pages now and then. One retry is usually
+      // enough; a second failure is reported instead of swallowed.
+      console.log(`  retry ${item.route} ${item.width}: ${String(error.message).split('\n')[0]}`);
+      try {
+        row = await compareOne(item);
+      } catch (second) {
+        row = { ...item, status: `error: ${String(second.message).split('\n')[0]}` };
+      }
     }
+    rows.push(row);
+    done += 1;
+    const label = row.diffPct === undefined ? row.status : `${row.diffPct.toFixed(3)}%`;
+    console.log(`  [${String(done).padStart(2)}/${TOTAL}] ${row.route.padEnd(34)} ${String(row.width).padEnd(5)} ${label}`);
   }
 }
 
