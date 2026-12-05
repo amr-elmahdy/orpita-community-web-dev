@@ -126,7 +126,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
               <div className="sn-next-card">
                 <h2>How a season works</h2>
                 <p>Learn and train, take it into jams, then build original games. The full cycle.</p>
-                <a className="btn sm s" href={`/${locale}/join/#how`}>
+                <a className="btn sm s" href={`/${locale}/join/#how-season`}>
                   Read the cycle <Arrow />
                 </a>
               </div>
