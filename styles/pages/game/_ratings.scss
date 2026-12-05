@@ -16,9 +16,6 @@ html.gp-locked {
 }
 .gp-ratings-grid {
   display: flex;
-  flex-direction: column;
-  gap: $space-6;
-  padding: $space-6 $space-5;
 }
 .gp-overall {
   order: -1;
