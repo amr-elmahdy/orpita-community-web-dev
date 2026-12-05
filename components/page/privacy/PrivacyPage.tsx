@@ -1,23 +1,16 @@
+import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";
-import Arrow from "../../shared/Arrow";
 
 export default function PrivacyPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
   return <>
     <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
-      <header className="gm-hero">
-        <span className="gm-hero-glow" aria-hidden="true" />
-        <div className="gm-hero-body wrap">
-          <a className="ar-back" href={`/${locale}/`}>
-            <Arrow /> {messages.pages.home}
-          </a>
-          <h1>Privacy</h1>
+      <PageHero locale={locale} homeLabel={messages.pages.home} title="Privacy">
           <p>What we keep when you rate a game or leave a comment.</p>
-        </div>
-      </header>
+        </PageHero>
       <div className="wrap privacy-content">
         <section><h2>Ratings and your browser</h2>
           <p>You can browse without an account being created. When you first rate, comment or vote on a comment, we create a random anonymous account and keep it in your browser. You do not need to give us an email address or password.</p>

@@ -1,7 +1,7 @@
+import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon } from "../Icons";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
@@ -22,13 +22,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
   return (
     <>
       <PageShell locale={locale} messages={messages} mainClassName="cp gm">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>Games</h1>
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="Games">
             <p className="gm-intro">Games our community made in game jams since {year}.</p>
             <ul className="gm-hero-stats">
               <li>
@@ -44,8 +38,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
                 <b dir="ltr">{formatNumber(plays)}</b>
               </li>
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <section className="gm-sec gm-sec-feat" aria-label="Featured games">
           <div className="wrap">

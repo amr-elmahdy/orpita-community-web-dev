@@ -1,9 +1,9 @@
+import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { teamBoard } from "@/data/team";
 import WhoWeAre from "./WhoWeAre";
-import Arrow from "../../shared/Arrow";
 import TeamCard from "../../shared/TeamCard";
 import HowWeWork from "../../home/HowWeWork";
 import Join from "../../home/Join";
@@ -20,13 +20,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
   return (
     <>
       <PageShell locale={locale} messages={messages} mainClassName="cp gm ab">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>About Orpita Community</h1>
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="About Orpita Community">
             <p className="ab-lead">
               A game development community in Egypt. We learn together, make games together, and
               help each other get better at both.
@@ -39,8 +33,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
                 </li>
               ))}
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <WhoWeAre pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
 

@@ -5,6 +5,7 @@
  * with and who led it. The three-phase explanation of a season stays on the Join page; this page
  * links there instead of repeating it.
  */
+import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
@@ -69,13 +70,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
   return (
     <>
       <PageShell locale={locale} messages={messages} mainClassName="cp gm sn">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>Seasons of Orpita</h1>
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="Seasons of Orpita">
             <p className="sn-lead">
               Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves
               games behind. Here is what every season did.
@@ -94,8 +89,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
                 <b dir="ltr">{jamCount}</b>
               </li>
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <section className="sn-sec" aria-label="The seasons">
           <div className="wrap">
