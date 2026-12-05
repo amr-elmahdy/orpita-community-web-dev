@@ -20,9 +20,9 @@ the PR body.
 | Metric | Now |
 | --- | --- |
 | SCSS files | 55 |
-| Lines | 14,329 |
+| Lines | 14,332 |
 | `!important` | 566 |
-| Rules (`{`) | 2,619 |
+| Rules (`{`) | 2,620 |
 | Hard-coded hex colours | 222 (211 distinct) |
 | `rgba()` values | 3 |
 | `var(--…)` uses | 728 |

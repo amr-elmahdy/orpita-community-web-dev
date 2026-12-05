@@ -27,6 +27,9 @@
   --accent-deep: #4a2fe0;
   /* Solid deep violet for gradient stops and text on accents */
   --deep: #2a1a8c;
+  /* Mono stack, identical to the fallback the pages already pass for this property, so
+     defining it here changes no glyph. */
+  --font-mono: #{$font-mono};
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --mx: 50vw;
   --my: 30vh;
