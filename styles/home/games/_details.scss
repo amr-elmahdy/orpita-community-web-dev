@@ -123,9 +123,11 @@
     aspect-ratio: 1.4;
   }
   .gthumbs {
+    gap: $space-2;
   }
   .gt {
     aspect-ratio: 1.7;
+    border-radius: $radius-md;
   }
 }
 @include below-desktop {
@@ -155,6 +157,7 @@
     max-width: 310px;
   }
   .gside {
+    display: none;
   }
 }
 @include below-tablet {
@@ -201,6 +204,7 @@
     );
   }
   .info {
+    padding: $space-5;
   }
   .info h3 {
     font-size: $fs-2xl;
