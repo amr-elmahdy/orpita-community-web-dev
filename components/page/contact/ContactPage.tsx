@@ -9,11 +9,11 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import ExtArrow from "../../shared/ExtArrow";
 import Footer from "../../shared/Footer";
 import SubNav from "../SubNav";
 import { itchPath } from "../Icons";
 import { SITE } from "@/lib/site";
+import EmailCopy from "./EmailCopy";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
 const EMAIL = SITE.email;
@@ -41,47 +41,37 @@ const SOCIALS: { name: string; url: string; icon: string }[] = [
   { name: "YouTube", url: "https://www.youtube.com/@orpita-community", icon: ICON_PATHS.youtube },
 ];
 
-interface CardAction {
-  label: string;
-  href: string;
-  /** Internal links get the section arrow; external links get the leave-site arrow. */
-  internal?: boolean;
-}
-
-const CARDS: { kicker: string; title: string; text: string; actions: CardAction[] }[] = [
+/** One door per audience: a title, one line and one way in. */
+const CARDS: { title: string; line: string; label: string; href: string; internal?: boolean }[] = [
   {
-    kicker: "Just curious?",
     title: "Get to know the team",
-    text: "Start with the About page: who we are, how we work and the team board. Still curious after that? Talk to a team member.",
-    actions: [
-      { label: "About Orpita", href: "about/", internal: true },
-      { label: "Talk to a team member", href: TEAM_MEMBER_LINKEDIN },
-    ],
+    line: "Who we are, how we work and the team board.",
+    label: "About Orpita",
+    href: "about/",
+    internal: true,
   },
   {
-    kicker: "Want to join?",
     title: "Join the Orpita team",
-    text: "Everything about the season, the committees and how joining works is on the Join page. Questions? Message us on Instagram, Facebook or LinkedIn.",
-    actions: [{ label: "Join page", href: "join/", internal: true }],
+    line: "The season, the committees and how applying works.",
+    label: "Join page",
+    href: "join/",
+    internal: true,
   },
   {
-    kicker: "Partnerships",
     title: "Partner with Orpita",
-    text: "Volunteer work, civil initiatives and student activities: talk to a team member and we will make it easy. Prefer email? Write to us any time.",
-    actions: [
-      { label: "Talk to a team member", href: TEAM_MEMBER_LINKEDIN },
-      { label: EMAIL, href: `mailto:${EMAIL}` },
-    ],
+    line: "Volunteer work, civil initiatives and student activities.",
+    label: "Talk to a team member",
+    href: TEAM_MEMBER_LINKEDIN,
   },
   {
-    kicker: "Sponsors & business",
-    title: "Sponsor Orpita or offer a service",
-    text: "For sponsorships, companies, products and services, email us directly and someone from the team management will reply.",
-    actions: [{ label: EMAIL, href: `mailto:${EMAIL}` }],
+    title: "Sponsor or offer a service",
+    line: "Sponsorships, companies, products and services.",
+    label: "Email the team",
+    href: "#email",
   },
 ];
 
-/** Contact page: four routing cards (one per audience), the social strip and the email band. */
+/** Contact page: one hero, four doors, the social row and the address once, at the end. */
 export default function ContactPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
@@ -98,75 +88,33 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
           <div className="jn-hero-body wrap">
             <p className="ct-kicker">Contact</p>
             <h1>Contact Orpita</h1>
-            <p className="jn-lead">
-              Four doors, one community. Pick yours and we will take it from there.
-            </p>
+            <p className="jn-lead">Four doors, one community. Pick the one that fits.</p>
             <div className="jn-hero-actions">
               <a className="btn" href={`mailto:${EMAIL}`}>
                 Email the team <Arrow />
               </a>
-              <a className="btn s" href={`/${locale}/join/`}>
-                Join the team
+              <a className="ct-inline" href={`/${locale}/join/`}>
+                or join the team
               </a>
             </div>
           </div>
         </header>
 
-        <section className="jn-sec" id="doors" aria-labelledby="ct-doors-title">
+        <section className="jn-sec" aria-label="Ways to reach us">
           <div className="wrap">
-            <h2 className="section-title" id="ct-doors-title">
-              Four doors, one community
-            </h2>
-            <p className="jn-sec-lead">
-              Each one goes to the right person, so nobody has to guess where to start.
-            </p>
             <ul className="ct-grid">
               {CARDS.map((card) => (
                 <li className="ct-card" key={card.title}>
-                  <p className="ct-kicker">{card.kicker}</p>
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                  <div className="ct-actions">
-                    {card.actions.map((a) =>
-                      a.internal ? (
-                        <a className="btn sm" href={`/${locale}/${a.href}`} key={a.label}>
-                          {a.label} <Arrow />
-                        </a>
-                      ) : (
-                        <a
-                          className="btn sm s"
-                          href={a.href}
-                          key={a.label}
-                          rel="noopener noreferrer"
-                          target={a.href.startsWith("mailto:") ? undefined : "_blank"}
-                        >
-                          {a.label} <ExtArrow />
-                        </a>
-                      ),
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="jn-sec" id="social" aria-labelledby="ct-social-title">
-          <div className="wrap">
-            <h2 className="section-title" id="ct-social-title">
-              Orpita elsewhere
-            </h2>
-            <p className="jn-sec-lead">
-              The same community, on the platforms we actually post to.
-            </p>
-            <ul className="ct-social-row">
-              {SOCIALS.map((s) => (
-                <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d={s.icon} />
-                    </svg>
-                    {s.name}
+                  <h2>{card.title}</h2>
+                  <p>{card.line}</p>
+                  <a
+                    className="ct-link"
+                    href={card.internal ? `/${locale}/${card.href}` : card.href}
+                    {...(card.internal || card.href.startsWith("#")
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    {card.label} <Arrow />
                   </a>
                 </li>
               ))}
@@ -174,18 +122,33 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
           </div>
         </section>
 
-        <section className="jn-sec jn-close" aria-labelledby="ct-close-title">
+        <section className="jn-sec ct-social" aria-labelledby="ct-social-title">
+          <div className="wrap">
+            <h2 className="ct-social-title" id="ct-social-title">
+              Orpita elsewhere
+            </h2>
+            <ul className="ct-icons">
+              {SOCIALS.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d={s.icon} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="jn-sec jn-close" id="email" aria-labelledby="ct-email-title">
           <div className="wrap">
             <div className="jn-close-box">
-              <h2 className="section-title" id="ct-close-title">
+              <h2 className="section-title" id="ct-email-title">
                 Prefer email?
               </h2>
-              <p className="jn-close-line">
-                Write to us any time and someone from the team will reply.
-              </p>
-              <a className="btn" href={`mailto:${EMAIL}`}>
-                {EMAIL} <Arrow />
-              </a>
+              <p className="jn-close-line">Write to us any time and someone from the team will reply.</p>
+              <EmailCopy email={EMAIL} />
             </div>
           </div>
         </section>
