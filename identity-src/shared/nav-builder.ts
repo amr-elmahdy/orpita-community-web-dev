@@ -65,7 +65,7 @@
         t: "Resources",
         h: 1,
         i: [
-          ["Game-dev research", UNDER_CONSTRUCTION],
+          ["Game industry research", BASE + "game-research/"],
           ["Presskit", UNDER_CONSTRUCTION],
         ],
       },

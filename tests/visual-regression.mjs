@@ -69,6 +69,22 @@ async function shoot(page, viewport, file) {
   const tab = await browser.newPage();
   await tab.setViewport({ ...viewport, deviceScaleFactor: 1 });
   await tab.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  // The join page counts down to a live deadline, so its digits differ on every run and would fail
+  // the guard by themselves. Pin the clock to one instant so two runs compare like with like.
+  await tab.evaluateOnNewDocument(() => {
+    const FIXED = Date.UTC(2026, 11, 5, 0, 0, 0);
+    const RealDate = Date;
+    class FixedDate extends RealDate {
+      constructor(...args) {
+        if (args.length === 0) super(FIXED);
+        else super(...args);
+      }
+      static now() {
+        return FIXED;
+      }
+    }
+    globalThis.Date = FixedDate;
+  });
   await tab.goto(BASE + page, { waitUntil: 'networkidle0', timeout: 60000 });
   await tab.addStyleTag({ content: SETTLE });
   await tab.evaluate(async () => { if (document.fonts?.ready) await document.fonts.ready; });

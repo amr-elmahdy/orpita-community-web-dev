@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'games/',
     ...games.map((g) => `games/${g.slug}/`),
     'news/',
+    'game-research/',
     ...articles.map((a) => `news/${a.slug}/`),
   ];
   const inner = paths.flatMap((p) => {
