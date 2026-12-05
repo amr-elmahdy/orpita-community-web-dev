@@ -1,7 +1,0 @@
-[
-  "shared/footer-builder.ts",
-  "uc/build-footer.ts",
-  "shared/nav-builder.ts",
-  "shared/nav-menu.ts",
-  "uc/build-nav.ts"
-]

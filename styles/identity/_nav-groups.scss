@@ -38,8 +38,7 @@
     color 0.2s ease;
 }
 .orp-tr:hover,
-.orp-g[data-open] .orp-tr,
-.orp-tr.orp-on {
+.orp-g[data-open] .orp-tr {
   color: $c-white;
 }
 .orp-tr:hover,
@@ -99,11 +98,6 @@
   top: 100%;
   height: 18px;
 }
-.orp-g[data-g="ct"] .orp-dd {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-width: 350px;
-}
 .orp-di {
   display: flex;
   align-items: center;
@@ -123,11 +117,6 @@
 .orp-di:focus-visible {
   background: $c-violet-21;
   color: $c-white;
-}
-.orp-soc svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
 }
 @include below-tablet {
   body[data-ui="identity"] nav .orp-mb {
@@ -252,13 +241,6 @@
   }
   .orp-sa[data-open] .orp-sapi {
     padding-bottom: $space-2;
-  }
-  .orp-sapi.orp-sg {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .orp-sapi.orp-sg > * {
-    min-width: 0;
   }
   .orp-si {
     display: flex;

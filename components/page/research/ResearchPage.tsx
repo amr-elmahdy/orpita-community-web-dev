@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import { researchText } from "./content";
 
 /**
@@ -10,8 +10,7 @@ import { researchText } from "./content";
  * there is nothing to list yet. The middle carries one line and one paragraph and nothing else.
  */
 export default function ResearchPage({ locale, messages }: { locale: Locale; messages: Messages }) {
-  const t = researchText[locale];
-  const dir = locale === "ar" ? "rtl" : undefined;
+  const t = researchText;
   return (
     <>
       <div className="quiet-bg">
@@ -20,7 +19,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="game-research/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gm rs">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
@@ -35,10 +34,10 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
 
         <section className="gm-sec rs-empty" aria-labelledby="rs-empty-line">
           <div className="wrap">
-            <p className="rs-line" id="rs-empty-line" dir={dir}>
+            <p className="rs-line" id="rs-empty-line">
               {t.line}
             </p>
-            <p className="rs-text" dir={dir}>
+            <p className="rs-text">
               {t.text}
             </p>
           </div>

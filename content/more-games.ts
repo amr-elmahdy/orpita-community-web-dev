@@ -1,4 +1,4 @@
-// Game pages built from the old site's verified game data and each game's itch.io page. English only for now (the Arabic text is a copy of the English until it is translated).
+// Game pages built from the old site's verified game data and each game's itch.io page.
 import type { GameEntry, Credit } from "./types";
 import omd from "./games/one-more-day.json";
 import cat from "./games/catastrophe.json";

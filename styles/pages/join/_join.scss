@@ -1,4 +1,5 @@
 @use "../../base/tokens" as *;
+@use "../../base/closing-card" as *;
 /* ===== Join page: hero, countdown, committees, FAQ. Mobile first. ===== */
 .jn-lead {
   margin: 0;
@@ -292,7 +293,7 @@
 .cb-panel h3 {
   margin: 0 0 $space-2;
   font-size: clamp($fs-xl, 5.4vw, $fs-2xl);
-  color: $c-white;
+  color: var(--v5);
 }
 .cb-panel p {
   margin: 0;
@@ -608,7 +609,7 @@
   margin: 0;
   font-size: $fs-lg;
   line-height: 1.25;
-  color: $c-white;
+  color: var(--v5);
 }
 .as-body {
   display: flex;
@@ -704,8 +705,7 @@
   display: grid;
   justify-items: start;
   gap: $space-4;
-  padding: $space-7 $space-6;
-  border-radius: $radius-xl;
+  @include outer;
   background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
   box-shadow:
     inset 0 1px $c-purple-11,
@@ -720,11 +720,5 @@
 }
 .jn-close-box .btn {
   margin-top: $space-1;
-}
-@include desktop-up {
-  .jn-close-box {
-    padding: 48px;
-    border-radius: $radius-xl;
-  }
 }
 

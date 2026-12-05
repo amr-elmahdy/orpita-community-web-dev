@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 import type { ArticleEntry, ArticleText, GameEntry, GameText } from "./types";
 import gameJson from "./games/the-last-lantern.json";
 import { moreGames } from "./more-games";
@@ -7,7 +8,8 @@ import brackeysJson from "./news/brackeys-game-jam-2026-2.json";
 import miniJson from "./news/orpita-mini-game-jam-2026.json";
 import joinedJson from "./news/gmtk-game-jam-2025.json";
 
-type Pair<T> = Record<"en" | "ar", T>;
+/** Per-language text map. One language today, so this is a single-entry record. */
+type LocalizedText<T> = Record<Locale, T>;
 
 // Pages built so far. Everything else still lives on the old site (see BUILT_PAGES in lib/site.ts).
 export const games: GameEntry[] = [
@@ -60,7 +62,7 @@ export const games: GameEntry[] = [
         alt: "The Last Lantern",
       },
     ],
-    text: gameJson as unknown as Pair<GameText>,
+    text: gameJson as unknown as LocalizedText<GameText>,
   },
   ...moreGames,
 ];
@@ -71,7 +73,7 @@ const article = (slug: string, j: ArticleJson, width: number, height: number, me
   ...meta,
   hero: { src: j.hero, width, height, alt: "" },
   published: j.published,
-  text: j.text as Pair<ArticleText>,
+  text: j.text as LocalizedText<ArticleText>,
 });
 
 export const articles: ArticleEntry[] = [

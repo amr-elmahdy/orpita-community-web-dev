@@ -1,4 +1,4 @@
-/** News index route (/en/news, /ar/news). */
+/** News index route (/en/news). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import NewsPage from '@/components/page/news/NewsPage';

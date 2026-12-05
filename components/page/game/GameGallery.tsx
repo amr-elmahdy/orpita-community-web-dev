@@ -114,9 +114,8 @@ export default function GameGallery({ video, images, messages, credit }: { video
 
   const step = (d: number) => show((cur + d + n) % n);
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const rtl = document.documentElement.dir === "rtl";
-    if (e.key === "ArrowRight") step(rtl ? -1 : 1);
-    else if (e.key === "ArrowLeft") step(rtl ? 1 : -1);
+    if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
     else return;
     e.preventDefault();
   };

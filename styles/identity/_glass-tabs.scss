@@ -58,11 +58,6 @@ body[data-ui="identity"] .work-panel.upcoming .phase-label {
 body[data-ui="identity"] .mq {
   border-block: 0 !important;
 }
-body[data-ui="identity"] a:focus-visible,
-body[data-ui="identity"] button:focus-visible {
-  outline: 2px solid $c-accent !important;
-  outline-offset: 3px !important;
-}
 
 body[data-ui="identity"] .workflow {
   position: relative;
@@ -230,11 +225,6 @@ body[data-ui="identity"] #join .closing-path {
 body[data-ui="identity"] #join .closing-path:first-child {
   background: $c-violet-7 !important;
 }
-body[data-ui="identity"] #join .closing-path .closing-business,
-body[data-ui="identity"] #join .closing-path:last-child .btn {
-  background: $c-ink-2 !important;
-  border: 0 !important;
-}
 @include tablet-up {
   body[data-ui="identity"] #join .closing-path {
     padding: $space-7;
@@ -366,7 +356,6 @@ body[data-ui="identity"] .work-tab:after {
   }
 }
 body[data-ui="identity"] .games-all .btn,
-body[data-ui="identity"] .journey-all .btn,
 body[data-ui="identity"] #who-can-join .section-action .btn {
   background: var(--v3) !important;
   color: $c-white !important;

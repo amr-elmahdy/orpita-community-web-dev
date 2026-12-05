@@ -1,5 +1,9 @@
 # Theme audit
 
+> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
+> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
+> that change.
+
 The goal: every page should look like the home page. This audit says what each page uses today, so
 the gaps are concrete before anything is changed.
 
@@ -10,7 +14,7 @@ CSS declares, which is what a fix has to change.
 
 ## The pages
 
-Twelve routes, each reviewed in English and Arabic:
+Eleven routes, plus the 404 page:
 
 | Page | English | Arabic |
 | --- | --- | --- |
@@ -22,7 +26,6 @@ Twelve routes, each reviewed in English and Arabic:
 | News | `/en/news/` | `/ar/news/` |
 | Article | `/en/news/<slug>/` | `/ar/news/<slug>/` |
 | Seasons | `/en/seasons/` | `/ar/seasons/` |
-| Components gallery | `/en/components/` | English only |
 | Contact | `/en/contact/` | `/ar/contact/` |
 | Privacy | `/en/privacy/` | `/ar/privacy/` |
 | Under construction | `/en/under-construction/` | English only |

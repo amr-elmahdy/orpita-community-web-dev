@@ -1,9 +1,9 @@
-// Tests for the Seasons page, EN and AR. Saves screenshots to SHOTS_DIR (default /tmp/shots).
+// Tests for the Seasons page, English only. Saves screenshots to SHOTS_DIR (default /tmp/shots).
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
-// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+// The site is English only; robots follows the build mode.
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const PORT = 4307;
 const shots = process.env.SHOTS_DIR || '/tmp/shots';
@@ -13,7 +13,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '
 let failed = 0;
 const check = (n, ok, x = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}  ${x}`); if (!ok) failed++; };
 
-for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
+for (const locale of ['en']) for (const w of [390, 1360]) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -50,7 +50,7 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
 
   const t = `${locale} seasons @${w}`;
   check(`${t} status 200`, res.status() === 200);
-  check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
+  check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === 'ltr');
   check(`${t} canonical is the English URL`, info.canon?.endsWith(`/en/seasons/`), info.canon);
   check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} three season selector cards, one selected`, info.tabs === 3 && info.selected === 1 && info.picks === 3, `${info.tabs}/${info.selected}`);

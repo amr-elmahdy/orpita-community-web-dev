@@ -26,9 +26,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-[dir="rtl"] .gp-step svg {
-  transform: scaleX(-1);
-}
 /* Summary and Game info dialog */
 .gp-summary {
   display: flex;

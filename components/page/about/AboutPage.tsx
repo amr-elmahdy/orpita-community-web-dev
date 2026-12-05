@@ -7,7 +7,7 @@ import TeamCard from "../../shared/TeamCard";
 import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
 import Join from "../../home/Join";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 
 const STATS = [
   { value: "52+", label: "Participants" },
@@ -26,7 +26,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="about/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gm ab" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />

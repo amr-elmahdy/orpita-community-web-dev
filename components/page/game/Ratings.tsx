@@ -190,7 +190,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
         <div className="gp-ratings-grid glass" data-empty="">
           <p className="gp-ratings-error" role="alert">
             {messages.pages.ratingsError}{" "}
-            <button type="button" className="gp-retry" onClick={() => setReload((n) => n + 1)}>
+            <button type="button" className="btn s sm" onClick={() => setReload((n) => n + 1)}>
               {messages.pages.retry}
             </button>
           </p>

@@ -1,4 +1,4 @@
-/** About page route (/en/about, /ar/about). English copy on both routes until the Arabic text exists. */
+/** About page route (/en/about). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AboutPage from '@/components/page/about/AboutPage';

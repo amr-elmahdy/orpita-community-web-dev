@@ -1,5 +1,5 @@
 /**
- * Contact page (/en/contact, /ar/contact). English copy on both routes until the Arabic text exists.
+ * Contact page (/en/contact).
  *
  * Four routing cards, one per audience Amr listed (29 Nov): the curious, people who want to join,
  * partnerships, and sponsors/business. There is no contact form on purpose: each card sends people
@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import { SITE } from "@/lib/site";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
@@ -59,7 +59,7 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="contact/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp jn ct" lang="en" dir="ltr">
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />

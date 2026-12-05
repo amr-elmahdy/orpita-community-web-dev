@@ -278,23 +278,6 @@ nav img {
   gap: $space-2;
   align-items: center;
 }
-.lang {
-  display: flex;
-  font-size: $fs-xs;
-  border: 1px solid var(--line);
-  border-radius: $radius-pill;
-  padding: $space-1;
-}
-.lang span,
-.lang a {
-  padding: $space-1 $space-2;
-  border-radius: $radius-pill;
-  color: var(--mute);
-}
-.lang .on {
-  background: var(--v2);
-  color: $c-white;
-}
 /* Buttons live in base/_button.scss: one definition plus its variants. */
 @keyframes hit {
   0% {

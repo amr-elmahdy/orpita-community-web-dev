@@ -1,4 +1,4 @@
-/** Game industry research route (/en/game-research, /ar/game-research). */
+/** Game industry research route (/en/game-research). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ResearchPage from '@/components/page/research/ResearchPage';

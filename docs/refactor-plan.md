@@ -1,5 +1,9 @@
 # Refactor and simplification plan
 
+> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
+> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
+> that change.
+
 Companion to `docs/code-analysis.md`. That document says what the code looks like now; this one is
 the work, in order, with the check that proves each step did what it claims.
 
