@@ -30,7 +30,7 @@
 .jn-faq-q .num {
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.1em;
-  color: $c-mute;
+  color: var(--mute);
 }
 .jn-faq-q .q {
   flex: 1 1 auto;
@@ -38,7 +38,7 @@
 .jn-faq-q .chev {
   display: grid;
   place-items: center;
-  color: $c-mute;
+  color: var(--mute);
   transition: transform 0.35s var(--ease), color 0.3s;
 }
 .jn-faq-q .chev,

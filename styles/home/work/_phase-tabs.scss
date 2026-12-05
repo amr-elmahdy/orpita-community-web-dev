@@ -72,7 +72,7 @@
   font:
     500 12px/1 "JetBrains Mono",
     monospace;
-  color: $c-mute;
+  color: var(--mute);
 }
 .work-tab .tab-name {
   font-size: $fs-md;
