@@ -69,8 +69,8 @@ interface CreditGroup {
   people: Credit[];
 }
 export interface GameCredits {
-  /** Shown above the role columns. */
-  ceo: { name: string; title: string; note?: string };
+  /** Shown above the role columns. Omitted when the list names no one for it. */
+  ceo?: { name: string; title: string; note?: string };
   groups: CreditGroup[];
   source?: string;
 }
