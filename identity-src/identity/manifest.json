@@ -1,0 +1,11 @@
+[
+  "shared/workflow-outline.ts",
+  "home/archive-art-label.ts",
+  "home/timeline-snap.ts",
+  "home/work-tab-motion.ts",
+  "home/hero-foot-link.ts",
+  "home/hero-offscreen-pause.ts",
+  "home/roles-edge-fade.ts",
+  "home/hero-height-var.ts",
+  "home/workflow-offscreen-pause.ts"
+]

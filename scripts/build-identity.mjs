@@ -1,15 +1,16 @@
 /**
- * Joins the readable sources in identity-src/ into the scripts served from public/identity/.
- * Each identity-src/<name>/manifest.json lists the files for <name>.js in order, relative to
- * identity-src/. TypeScript parts are transpiled one by one (types stripped, the code kept
- * exactly as written) and the results are joined with a newline between them; the vendored
- * WebGL library stays plain JavaScript. Shared parts live in identity-src/shared/.
- * Run: node scripts/build-identity.mjs         (write the served files)
- *      node scripts/build-identity.mjs --check (fail if a served file is out of date)
+ * Joins the readable sources in identity-src/ into the one script served from public/identity/.
+ * identity-src/identity/manifest.json lists the files in order, relative to identity-src/.
+ * TypeScript parts are transpiled one by one (types stripped, the code kept exactly as written)
+ * and the results are joined with a newline between them. Shared parts live in
+ * identity-src/shared/. The output is generated, so it is not in git: npm run build makes it
+ * before next build.
+ * Run: node scripts/build-identity.mjs         (write the served file)
+ *      node scripts/build-identity.mjs --check (fail if the served file is out of date)
  * Types are checked separately: tsc -p identity-src
  */
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, extname, relative } from 'node:path';
 import ts from 'typescript';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -41,9 +42,27 @@ const toJs = (file, text) => {
   return out.outputText.trimEnd();
 };
 
+mkdirSync(join(root, 'public', 'identity'), { recursive: true });
+
+/** Every TypeScript part in identity-src, so a new file cannot be left out of the bundle. */
+const partsOnDisk = [];
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith('.ts')) partsOnDisk.push(relative(src, full));
+  }
+};
+walk(src);
+
 let stale = false;
-for (const name of ['home', 'site']) {
+for (const name of ['identity']) {
   const parts = JSON.parse(readFileSync(join(src, name, 'manifest.json'), 'utf8'));
+  const unlisted = partsOnDisk.filter((part) => !parts.includes(part));
+  if (unlisted.length) {
+    console.error(`not in ${name}/manifest.json: ${unlisted.join(', ')}`);
+    process.exit(1);
+  }
   const out = parts.map((f) => toJs(f, readFileSync(join(src, f), 'utf8'))).join('\n') + '\n';
   const target = join(root, 'public', 'identity', `${name}.js`);
   if (check) {
