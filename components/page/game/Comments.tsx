@@ -85,7 +85,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
   return (
     <li ref={li} className="gp-comment glass" tabIndex={0}>
       <div className="gp-comment-head">
-        <Avatar value={c.avatar} size={48} />
+        <Avatar value={c.avatar} size={48} seed={`${c.id}|${c.name}`} />
         <div className="gp-comment-who">
           <b>{c.name}</b>
           <small>{c.own ? "Your comment" : SOURCE_LABEL[c.source]}{c.edited ? " · edited" : ""}</small>
