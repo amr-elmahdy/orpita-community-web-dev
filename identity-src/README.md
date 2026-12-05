@@ -1,44 +1,43 @@
 # Identity scripts
 
-The three scripts the site loads from `public/identity/` are built from the parts in this folder.
+One script, `public/identity/identity.js`, is loaded on every English page from the layout. It is
+built from the parts in this folder.
 
 | Bundle | Loaded on | Parts |
 | --- | --- | --- |
-| `home.js` | `/en/` and `/ar/` | `home/manifest.json` |
-| `site.js` | every other `/en/` page | `site/manifest.json` |
-| `uc.js` | `/en/under-construction/` | `uc/manifest.json` |
+| `identity.js` | every `/en/` page | `identity/manifest.json` |
 
-`public/identity/boot.js` picks the bundle from the address and loads it.
+The footer and the navigation are not built here at all. `components/shared/Footer.tsx` and
+`components/shared/Nav.tsx` render them, so their markup and every link are in the page before a
+script runs. Only what needs the browser is a client component: the phone sheet
+(`components/shared/NavBehaviour.tsx`), the Discord block (`components/shared/DiscordWidget.tsx`) and
+the back-to-top link (`components/shared/BackToTop.tsx`). The addresses they use live in
+`lib/site.ts`.
 
-## How a bundle is built
+Every part runs on every page and does nothing where its elements are absent, so the bundle can
+stay one file.
 
-`scripts/build-identity.mjs` reads a manifest, strips the types from each TypeScript part, and joins
-the results into one file in the listed order. The parts are written as plain scripts, not modules:
-each one is an IIFE, and a later part can use what an earlier part defined, because they share one
-scope in the joined file. That is why order matters in a manifest.
+## How the bundle is built
+
+`scripts/build-identity.mjs` reads the manifest, strips the types from each TypeScript part, and
+joins the results into one file in the listed order. The parts are written as plain scripts, not
+modules: each one is an IIFE, and a later part can use what an earlier part defined, because they
+share one scope in the joined file. That is why order matters in the manifest.
+
+The output is generated, so it is not in git: `npm run build` makes it before `next build`.
 
 ```bash
-npm run identity                          # rebuild the served files
-node scripts/build-identity.mjs --check   # fail if a served file is out of date
+npm run build                             # generate identity.js, then build the site
+npm run identity                          # regenerate identity.js only
+node scripts/build-identity.mjs --check   # fail if the served file is out of date
 npx tsc -p identity-src                   # type-check the parts (strict)
 ```
 
-## Shared parts
-
-- `shared/footer-builder.ts` builds the footer and puts it on `window.__orpBuildFoot`. It also
-  renders the social icons the navigation reuses.
-- `shared/nav-builder.ts` builds the desktop dropdowns, the phone button and sheet, and the
-  scroll-spy dot, and puts it on `window.__orpBuildNavCore`. The two thin wrappers
-  (`shared/nav-menu.ts` for home and under-construction, `site/nav-menu-inner-pages.ts` for inner
-  pages) only pass their options.
-
-`globals.d.ts` declares what the parts put on `window`, so the type checker sees the contract.
-
 ## Things to know
 
-- The parts run before and after React hydrates. Several of them wait for a `__reactFiber` key on the
-  element they are about to change, so they never fight the renderer.
-- `home/13-vendor-ogl-and-tab-art.js` is the vendored OGL WebGL library plus Orpita's tab-art
-  shaders. It stays plain JavaScript and is not edited by hand.
+- The parts no longer wait for React to hydrate: the markup they used to add is React's now. Each
+  part still does nothing where its elements are absent, which is why one bundle can serve every page.
+- `scripts/build-identity.mjs` fails when a `.ts` part in `identity-src/` is not listed in the
+  manifest, so a new part cannot be left out by accident.
 - The parts are intentionally not linted as application code; `public/identity/` is generated and
   ignored by ESLint.

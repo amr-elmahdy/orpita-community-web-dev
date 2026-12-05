@@ -12,7 +12,7 @@ import Comments from "./game/Comments";
 import RateComment from "./game/RateComment";
 import Credits from "./game/Credits";
 import GameNews from "./game/GameNews";
-import SubNav from "./SubNav";
+import Nav from "@/components/shared/Nav";
 
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
 export default function GamePage({ game, locale, messages }: { game: GameEntry; locale: Locale; messages: Messages }) {
@@ -28,7 +28,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path={`games/${game.slug}/`} />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gp">
         <GameHero game={game} platforms={facts.platforms} locale={locale} messages={messages} />
         <QuickStats game={game} facts={facts} messages={messages} />

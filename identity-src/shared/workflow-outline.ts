@@ -296,7 +296,9 @@
     window.addEventListener("orientationchange", update);
     setTimeout(update, 500);
     setTimeout(update, 1500);
-    setInterval(update, 700);
+    /* Late layout: web fonts and the images above the section. */
+    document.fonts?.ready.then(update);
+    window.addEventListener("load", update);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

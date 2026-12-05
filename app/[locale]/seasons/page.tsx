@@ -1,4 +1,4 @@
-/** Seasons page route (/en/seasons, /ar/seasons). English copy on both routes until the Arabic text exists. */
+/** Seasons page route (/en/seasons). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SeasonsPage from '@/components/page/seasons/SeasonsPage';

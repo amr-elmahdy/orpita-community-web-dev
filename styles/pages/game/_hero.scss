@@ -95,7 +95,7 @@
   gap: $space-3;
   margin-top: $space-4;
 }
-.gp-actions .btn {
+.gp-actions .btn:not(.s) {
   gap: $space-2;
 }
 .gp-itch {

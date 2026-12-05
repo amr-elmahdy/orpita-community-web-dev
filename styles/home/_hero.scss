@@ -54,31 +54,6 @@
     scale: 0.96 1.05;
   }
 }
-.ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  border: 1px dashed var(--line);
-  translate: -50% -50%;
-  animation: rot var(--t) linear infinite;
-  pointer-events: none;
-}
-.ring i {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  translate: -50% -50%;
-  padding: $space-2 $space-3;
-  border-radius: $radius-pill;
-  font: 500 12px "JetBrains Mono";
-  color: var(--v5);
-  background: linear-gradient(135deg, $c-white-22, $c-white-08);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(10px);
-  white-space: nowrap;
-  animation: rot var(--t) linear infinite reverse;
-}
 @keyframes rot {
   to {
     rotate: 360deg;
@@ -89,16 +64,6 @@
   height: 380px;
   --t: 38s;
   animation-direction: reverse;
-}
-.ring b {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--v4);
-  box-shadow: 0 0 16px var(--v3);
-  left: 12%;
-  bottom: 12%;
 }
 .say {
   position: absolute;
@@ -120,36 +85,6 @@
 .say.on {
   opacity: 1;
   transform: none;
-}
-.pill {
-  display: inline-flex;
-  gap: $space-2;
-  align-items: center;
-  padding: $space-1 $space-3 $space-1 $space-1;
-  border-radius: $radius-pill;
-  border: 1px solid var(--line);
-  background: $c-white-08;
-  color: var(--mute);
-  font-size: $fs-sm;
-  backdrop-filter: blur(10px);
-}
-.pill b {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  background: linear-gradient(135deg, var(--v3), var(--v2));
-  color: $c-white;
-  font: 600 12px Sora;
-  padding: $space-1 $space-2;
-  border-radius: $radius-pill;
-}
-.pill b:before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $c-white;
-  animation: pl 1.6s infinite;
 }
 @keyframes pl {
   50% {
@@ -360,18 +295,12 @@ body {
   }
 }
 @include below-desktop {
-  .hero {
-    padding-top: 78px;
-  }
   .sh {
     padding-right: $space-7;
   }
   .quiet-bg i {
     width: 500px;
     height: 500px;
-  }
-  h1 {
-    font-size: 44px;
   }
   .meta {
     margin-top: $space-6;
@@ -383,10 +312,10 @@ body {
 @include reduced-motion {
   .rv,
   .sw i {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
@@ -666,15 +595,9 @@ body {
     font-size: $fs-xs;
   }
 
-  .hero9.type-variant h1 {
-    font-size: $fs-3xl;
-  }
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
     min-height: 1.35em;
-  }
-  .h9-foot {
-    bottom: 24px;
   }
 }
 @include small-screen {
@@ -773,12 +696,6 @@ body {
   z-index: 4;
   cursor: pointer;
 }
-.h9-foot {
-  bottom: 16px;
-}
-.h9-foot span {
-  height: 20px;
-}
 @include below-desktop {
   .hero9.type-variant h1 {
     font-size: 41px;
@@ -786,13 +703,6 @@ body {
   .hero9.type-variant .h9-final {
     font-size: 1em !important;
     letter-spacing: -0.055em;
-  }
-  .hero9.type-variant .h9-middle {
-    font-size: 0.63em;
-    max-width: 340px;
-  }
-  .hero9.type-variant .h9-top {
-    font-size: 0.66em;
   }
   .hero9 {
     min-height: 740px;
@@ -803,10 +713,6 @@ body {
     font-size: $fs-sm;
     line-height: 1.9;
     margin-top: $space-6;
-  }
-  #hero10-wave {
-    height: 27%;
-    opacity: 0.48;
   }
   .hero10-pause {
     font-size: $fs-2xs;
@@ -860,9 +766,6 @@ body {
       $c-black 80%
     );
   }
-  .hero9 {
-    min-height: 94svh;
-  }
 }
 
 // --- voxel-mascots ---
@@ -883,9 +786,6 @@ body {
   filter: drop-shadow(0 0 4px $c-violet-22);
 }
 @include below-desktop {
-  #hero12-mascots {
-    display: none;
-  }
   #hero10-wave {
     opacity: 0.72;
   }
@@ -1110,9 +1010,6 @@ body {
   .h9-foot svg {
     animation: none;
   }
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 // --- pause-and-stat-labels ---
@@ -1152,3 +1049,8 @@ body {
   white-space: nowrap;
 }
 
+
+/* Hero wave canvas: fades in once the WebGL scene has drawn its first frame. */
+#hero10-wave canvas { opacity: 0; transition: opacity 800ms ease; }
+#hero10-wave.wave-loaded canvas { opacity: 1; }
+@include reduced-motion { #hero10-wave canvas { transition: none; } }

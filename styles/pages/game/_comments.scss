@@ -403,13 +403,3 @@
 @include reduced-motion {
   .gp-skel-line { animation: none; }
 }
-.gp-retry {
-  border: 1px solid var(--line);
-  border-radius: $radius-md;
-  padding: $space-1 $space-3;
-  background: color-mix(in srgb, var(--v4) 10%, transparent);
-  color: var(--ink);
-  cursor: pointer;
-  font: inherit;
-}
-

@@ -9,11 +9,11 @@ import MoreArticles from "./article/MoreArticles";
 import RevealMotion from "../shared/RevealMotion";
 import ArticleRail from "./article/ArticleRail";
 import ScrollProgress from "../shared/ScrollProgress";
-import SubNav from "./SubNav";
+import Nav from "@/components/shared/Nav";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
-  // Older (Arabic) text still carries cta/source fields; show them as a cta block.
+  // Older articles still carry cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
   // Dek: the first sentence of the article's own opening paragraph (nothing is written for it).
   const first = t.blocks.find((b) => b.type === "text" && b.paragraphs.length > 0);
@@ -30,7 +30,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         <i />
       </div>
       <ScrollProgress />
-      <SubNav locale={locale} messages={messages} path={`news/${article.slug}/`} />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp cp-article ar">
         <header className={blocks[0]?.type === "facts" ? "ar-hero has-lead" : "ar-hero"}>
           <div className="ar-hero-media" aria-hidden="true">

@@ -29,7 +29,7 @@ export default function NewsSection({ titleId, title, items, locale, messages, c
                 <span className="mono">{item.date}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <a className="btn news-primary" href={pageUrl(locale, `news/${item.slug}/`)}>
+                <a className="btn s news-primary" href={pageUrl(locale, `news/${item.slug}/`)}>
                   {messages.story.readArticle} <Arrow />
                 </a>
               </div>

@@ -1,4 +1,4 @@
-/** Contact page route (/en/contact, /ar/contact). English copy on both routes until the Arabic text exists. */
+/** Contact page route (/en/contact). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ContactPage from '@/components/page/contact/ContactPage';

@@ -1,5 +1,4 @@
 @use "../../base/tokens" as *;
-@use "../../base/tokens";
 /* Gallery: reuses the home showcase classes (.gs, .gstage, .slide, .gthumbs, .gt). Wider screens and no side panel. */
 .gs.gp-gallery {
   display: block;

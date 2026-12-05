@@ -55,9 +55,6 @@
   align-items: center;
   margin: $space-1 0 $space-2;
 }
-.gd-lead {
-  min-height: 68px;
-}
 .game-dossier:focus-visible {
   outline: 1px solid $c-violet-78;
   outline-offset: 3px;
@@ -72,9 +69,6 @@
 }
 .game-dossier dt {
   flex-shrink: 0;
-}
-.game-dossier dd {
-  max-width: 59%;
 }
 .gside {
   padding-bottom: 0;

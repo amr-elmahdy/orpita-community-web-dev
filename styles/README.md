@@ -6,10 +6,10 @@ All styles are plain SCSS partials compiled into one global stylesheet. `globals
 styles/
   globals.scss        entry point: the ordered list of partials
   base/               tokens (fonts, breakpoints, mixins), @font-face, foundation (page background, nav, buttons,
-                      reveal, glass and glow-border), accessibility, RTL (Arabic) overrides
+                      reveal, glass and glow-border), accessibility
   home/               the home page: hero, sections, desktop layout, closing section
     hero/             layered hero refinements (quiet light, community first, brand artwork, wave, mascots, stats)
-    work-cycle/       "How we work": phase tabs, panels, glass surface, diagrams, mascot
+    work-cycle/       "How we work": phase tabs, panels, glass surface, work art, mascot
     games/            home games showcase and the game dossier
     story/            story journey, timeline, archive previews, news cards, article buttons
   pages/              inner pages, one folder per page type
@@ -28,7 +28,6 @@ styles/
 - **Motion.** Use transform and opacity only. Hover effects go inside `@media (hover: hover) and (pointer: fine)`. Honour `tokens.reduced-motion`. No infinite loops except the carousels and the article page background drift.
 - **Images are never stretched.** Use `object-fit: cover` with `object-position: center`.
 - **Colours** are CSS custom properties defined in `base/_foundation.scss` (royal purple family). Use them instead of hard-coded values.
-- **Arabic.** Layout flips with `dir="rtl"`. Put RTL-only fixes in `base/_rtl.scss`.
 
 ## Notes on the layered files
 
@@ -41,5 +40,4 @@ The scripts served from `public/identity/` are built from readable parts in `ide
 The parts are TypeScript: edit them, then run `npm run identity` to rebuild the served files.
 Types are checked with `tsc -p identity-src`, and `node scripts/build-identity.mjs --check` fails
 when a served file is out of date; `npm run typecheck` runs both. `identity-src/README.md` explains
-how the bundles are put together. The OGL WebGL library and the tab-art shaders are in
-`identity-src/home/13-vendor-ogl-and-tab-art.js` and are not edited by hand.
+how the bundles are put together.

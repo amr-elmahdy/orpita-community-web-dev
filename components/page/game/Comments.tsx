@@ -220,7 +220,7 @@ export default function Comments({
       {items === null && failed && (
         <p className="gp-comments-empty glass" role="alert">
           {loadError}{" "}
-          <button type="button" className="gp-retry" onClick={() => { setFailed(false); load(); }}>
+          <button type="button" className="btn s sm" onClick={() => { setFailed(false); load(); }}>
             {retry}
           </button>
         </p>
