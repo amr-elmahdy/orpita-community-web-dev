@@ -185,6 +185,11 @@
   margin-top: $space-6;
   overflow: visible;
 }
+.phase-art svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
 .work-panel.upcoming .phase-label {
   display: inline-block;
   border: 1px dashed var(--line);
@@ -315,8 +320,13 @@
     font-size: $fs-2xs;
   }
   .phase-art {
-    height: 105px;
+    height: 150px;
     margin-top: $space-5;
+    overflow: hidden;
+  }
+  .phase-art svg {
+    width: 170%;
+    margin-left: -35%;
   }
 }
 @include reduced-motion {
