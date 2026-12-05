@@ -1,0 +1,31 @@
+@use "../../base/tokens" as *;
+
+// --- mascot ---
+/* v29: full mascot angled toward the content, with a medium float. */
+.work-mini-mascot {
+  height: 115px;
+  top: -102px;
+  overflow: visible;
+  animation-duration: 5.5s;
+}
+@keyframes work-mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@include below-tablet {
+  .work-mini-mascot {
+    width: 58px;
+    height: 58px;
+    top: 0;
+    right: 7px;
+  }
+  .work-mini-mascot canvas {
+    width: 58px;
+    height: 58px;
+  }
+}
