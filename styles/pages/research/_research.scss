@@ -1,0 +1,24 @@
+@use "../../base/tokens" as *;
+/* Research: an empty page that reads as deliberate. One line, one paragraph, the site's own scale. */
+/* The games and news intros are one nowrap line; this one is longer, so it wraps on a phone. */
+.rs .gm-intro {
+  white-space: normal;
+  max-width: 62ch;
+}
+.rs-empty .wrap {
+  max-width: 760px;
+}
+.rs-line {
+  margin: 0 0 $space-4;
+  color: var(--ink);
+  font-size: clamp($fs-md, 3vw, $fs-2xl);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.rs-text {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--mute);
+  font-size: $fs-base;
+  line-height: 1.8;
+}

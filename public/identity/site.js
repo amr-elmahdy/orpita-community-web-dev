@@ -68,7 +68,7 @@ window.__orpBuildFoot = function (locale, copy) {
                 link(base + "seasons/", "Seasons") +
                 link(UNDER_CONSTRUCTION, "Collaboration") +
                 link(UNDER_CONSTRUCTION, "Orpita Game Jam")) +
-            column("Resources", link(UNDER_CONSTRUCTION, "Game-dev research") +
+            column("Resources", link(base + "game-research/", "Game industry research") +
                 link(UNDER_CONSTRUCTION, "Presskit") +
                 link("/en/privacy/", "Privacy")) +
             '<div class="of-dc" data-of-dc>' +
@@ -529,7 +529,7 @@ window.__orpBuildFoot = function (locale, copy) {
             t: "Resources",
             h: 1,
             i: [
-                ["Game-dev research", UNDER_CONSTRUCTION],
+                ["Game industry research", BASE + "game-research/"],
                 ["Presskit", UNDER_CONSTRUCTION],
             ],
         },

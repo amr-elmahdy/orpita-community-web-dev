@@ -85,7 +85,7 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
     ) +
     column(
       "Resources",
-      link(UNDER_CONSTRUCTION, "Game-dev research") +
+      link(base + "game-research/", "Game industry research") +
         link(UNDER_CONSTRUCTION, "Presskit") +
         link("/en/privacy/", "Privacy"),
     ) +
