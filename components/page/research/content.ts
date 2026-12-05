@@ -11,6 +11,6 @@ export const researchText: Record<Locale, { line: string; text: string }> = {
   },
   en: {
     line: "Nothing here (for now)",
-    text: "This section is for research into game development, market studies and a deeper understanding of what players prefer. Follow us to stay up to date with the latest.",
+    text: "This is where we'll share our research on game development, market studies and what players actually want. Follow us for the latest.",
   },
 };

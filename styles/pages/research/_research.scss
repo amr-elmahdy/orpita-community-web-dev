@@ -10,8 +10,8 @@
 }
 .rs-line {
   margin: 0 0 $space-4;
-  color: var(--ink);
-  font-size: clamp($fs-md, 3vw, $fs-2xl);
+  color: $c-white;
+  font-size: $fs-xl;
   font-weight: 600;
   line-height: 1.25;
 }
