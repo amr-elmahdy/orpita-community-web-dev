@@ -1,21 +1,17 @@
-/* ===== Contact page: routing cards (one per audience) and the social links strip ===== */
+/* ===== Contact page: four routing cards, the social strip and the email band ===== */
 @use "../../base/tokens" as *;
-.ct-lead {
-  margin: 0;
-  max-width: 620px;
-  font-size: clamp($fs-base, 3.6vw, $fs-md);
-  line-height: 1.6;
-  color: $c-violet-50;
-}
 
-.ct-sec {
-  padding: 72px 0 0;
+/* Small mono label above a heading or a card title, same as the other pages. */
+.ct-kicker {
+  margin: 0;
+  font: 500 12px/1 $font-mono;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $c-violet-74;
 }
 
 .ct-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 12px;
   gap: $space-3;
   margin: 0;
   padding: 0;
@@ -23,71 +19,42 @@
 }
 
 .ct-card {
-  position: relative;
-  overflow: hidden;
   display: grid;
-  grid-gap: 10px;
   gap: $space-2;
   align-content: start;
-  padding: $space-5 $space-5 $space-5;
+  padding: $space-5;
   border-radius: $radius-lg;
   background: var(--bg);
   box-shadow: inset 0 0 0 1px $c-white-14;
 }
 
-.ct-card:before {
-  content: "";
-  position: absolute;
-  right: -20%;
-  top: -40%;
-  width: 60%;
-  height: 70%;
-  background: $c-violet-12;
-  filter: blur(52px);
-  pointer-events: none;
-}
-
-.ct-card > * {
-  position: relative;
-}
-
-.ct-card h2 {
-  font-size: $fs-lg;
-  letter-spacing: -0.02em;
+.ct-card h3 {
+  font-size: $fs-md;
   line-height: 1.25;
 }
 
 .ct-card p {
   margin: 0;
   font-size: $fs-base;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--mute);
+}
+
+.ct-card .ct-kicker {
+  color: $c-violet-74;
 }
 
 .ct-actions {
   display: flex;
   flex-wrap: wrap;
   gap: $space-2;
-  margin-top: $space-1;
-}
-
-.ct-social {
-  text-align: center;
-}
-
-.ct-social h2 {
-  margin: 0 0 $space-4;
-  font-size: $fs-h2;
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  color: var(--v5);
+  margin-top: $space-2;
 }
 
 .ct-social-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: $space-3 $space-6;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: $space-2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -97,27 +64,33 @@
   display: grid;
   justify-items: center;
   gap: $space-2;
+  padding: $space-4 $space-2;
+  border-radius: $radius-lg;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px $c-white-14;
   color: var(--mute);
   font-size: $fs-xs;
   text-decoration: none;
   transition:
     color 0.26s var(--ease),
-    transform 0.26s var(--ease);
+    transform 0.26s var(--ease),
+    box-shadow 0.26s var(--ease);
+}
+
+.ct-social-row a:hover,
+.ct-social-row a:focus-visible {
+  color: $c-white;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px $c-white-1f;
 }
 
 .ct-social-row svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
-.ct-social-row a:hover {
-  color: $c-white;
-  transform: translateY(-2px);
-}
-
-@media (max-width: 700px) {
+@media (min-width: 760px) {
   .ct-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-

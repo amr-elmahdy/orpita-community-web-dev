@@ -81,7 +81,7 @@ const CARDS: { kicker: string; title: string; text: string; actions: CardAction[
   },
 ];
 
-/** Contact page: four routing cards (one per audience) and the social links strip. */
+/** Contact page: four routing cards (one per audience), the social strip and the email band. */
 export default function ContactPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
@@ -92,26 +92,39 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
         <i />
       </div>
       <SubNav locale={locale} messages={messages} path="contact/" />
-      <main id="main-content" className="cp gm ct" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
+      <main id="main-content" className="cp jn ct" lang="en" dir="ltr">
+        <header className="jn-hero">
+          <span className="jn-hero-glow" aria-hidden="true" />
+          <div className="jn-hero-body wrap">
+            <p className="ct-kicker">Contact</p>
             <h1>Contact Orpita</h1>
-            <p className="ct-lead">
+            <p className="jn-lead">
               Four doors, one community. Pick yours and we will take it from there.
             </p>
+            <div className="jn-hero-actions">
+              <a className="btn" href={`mailto:${EMAIL}`}>
+                Email the team <Arrow />
+              </a>
+              <a className="btn s" href={`/${locale}/join/`}>
+                Join the team
+              </a>
+            </div>
           </div>
         </header>
 
-        <section className="ct-sec" aria-label="Contact options">
+        <section className="jn-sec" id="doors" aria-labelledby="ct-doors-title">
           <div className="wrap">
+            <h2 className="section-title" id="ct-doors-title">
+              Four doors, one community
+            </h2>
+            <p className="jn-sec-lead">
+              Each one goes to the right person, so nobody has to guess where to start.
+            </p>
             <ul className="ct-grid">
               {CARDS.map((card) => (
                 <li className="ct-card" key={card.title}>
-                  <h2>{card.title}</h2>
+                  <p className="ct-kicker">{card.kicker}</p>
+                  <h3>{card.title}</h3>
                   <p>{card.text}</p>
                   <div className="ct-actions">
                     {card.actions.map((a) =>
@@ -120,10 +133,16 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
                           {a.label} <Arrow />
                         </a>
                       ) : (
-                        <a className="btn sm s" href={a.href} target="_blank" rel="noopener" key={a.label}>
+                        <a
+                          className="btn sm s"
+                          href={a.href}
+                          key={a.label}
+                          rel="noopener noreferrer"
+                          target={a.href.startsWith("mailto:") ? undefined : "_blank"}
+                        >
                           {a.label} <ExtArrow />
                         </a>
-                      )
+                      ),
                     )}
                   </div>
                 </li>
@@ -132,21 +151,42 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
           </div>
         </section>
 
-        <section className="ct-sec ct-social" aria-labelledby="ct-social-title">
+        <section className="jn-sec" id="social" aria-labelledby="ct-social-title">
           <div className="wrap">
-            <h2 id="ct-social-title">Or find us anywhere</h2>
+            <h2 className="section-title" id="ct-social-title">
+              Orpita elsewhere
+            </h2>
+            <p className="jn-sec-lead">
+              The same community, on the platforms we actually post to.
+            </p>
             <ul className="ct-social-row">
               {SOCIALS.map((s) => (
                 <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener" aria-label={`Orpita Community on ${s.name}`}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d={s.icon} />
                     </svg>
-                    <span>{s.name}</span>
+                    {s.name}
                   </a>
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="jn-sec jn-close" aria-labelledby="ct-close-title">
+          <div className="wrap">
+            <div className="jn-close-box">
+              <h2 className="section-title" id="ct-close-title">
+                Prefer email?
+              </h2>
+              <p className="jn-close-line">
+                Write to us any time and someone from the team will reply.
+              </p>
+              <a className="btn" href={`mailto:${EMAIL}`}>
+                {EMAIL} <Arrow />
+              </a>
+            </div>
           </div>
         </section>
       </main>

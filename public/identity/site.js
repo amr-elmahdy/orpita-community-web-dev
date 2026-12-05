@@ -80,6 +80,7 @@ window.__orpBuildFoot = function (locale, copy) {
                 link(UNDER_CONSTRUCTION, "Orpita Game Jam")) +
             column("Resources", link(base + "game-research/", "Game industry research") +
                 extLink(PRESSKIT, "Presskit") +
+                link(base + "contact/", "Contact") +
                 link("/en/privacy/", "Privacy")) +
             '<div class="of-dc" data-of-dc>' +
             '<div class="of-dc-head">' +
