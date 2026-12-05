@@ -3,6 +3,5 @@
   "shared/workflow-outline.ts",
   "site/hydration-gated-nav.ts",
   "shared/nav-builder.ts",
-  "site/nav-menu-inner-pages.ts",
-  "shared/old-domain-links.ts"
+  "site/nav-menu-inner-pages.ts"
 ]

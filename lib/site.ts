@@ -4,7 +4,7 @@ import type { Messages } from '@/i18n';
 
 /** Public identifiers shared by every language. Page text lives in i18n/. */
 export const SITE = {
-  origin: 'https://orpita-studio.web.app',
+  origin: 'https://orpita-community.web.app',
   email: 'orpitastudios@gmail.com',
   /** Public channels the site already links to: Discord invite and Instagram profile. */
   social: {
@@ -12,21 +12,21 @@ export const SITE = {
     instagram: 'https://www.instagram.com/orpita_community/',
   },
   /** Origin that serves /og-community.webp. Set NEXT_PUBLIC_ASSET_ORIGIN for a preview deploy. */
-  assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-studio.web.app',
+  assetOrigin: process.env.NEXT_PUBLIC_ASSET_ORIGIN || 'https://orpita-community.web.app',
 } as const;
 
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 
 /**
- * Pages already built in this app. Links to these stay inside the new site;
- * every other game, news and about page still opens on the old site.
+ * Pages already built in this app. Links to these open the page itself; anything
+ * still unbuilt goes to the under-construction page, never to the retired site.
  */
 const BUILT_PAGES = new Set(['about/', 'join/', 'contact/', 'seasons/', 'under-construction/', 'games/', 'news/', 'games/the-last-lantern/', 'games/one-more-day/', 'games/catastrophe/', 'games/rewind/', 'games/final-notice/', 'news/fcai-gd-club-jam-3/', 'news/gmtk-game-jam-2026/', 'news/brackeys-game-jam-2026-2/', 'news/orpita-mini-game-jam-2026/', 'news/gmtk-game-jam-2025/']);
 
 /** Link to a site page in one language: the new page when it exists, otherwise the old site. */
 export const pageUrl = (locale: Locale, path: string): string =>
-  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `${SITE.origin}/${locale}/${path}`;
+  BUILT_PAGES.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
 
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
