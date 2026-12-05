@@ -3,42 +3,42 @@
 @use "../../base/tokens" as *;
 
 body[data-ui="identity"] .timeline-scroll {
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     145deg,
     $c-violet-20,
     $c-indigo-4
-  ) !important;
+  );
 }
 body[data-ui="identity"] .ticker-toggle {
-  display: none !important;
+  display: none;
 }
 body[data-ui="identity"] .join-roles .section-action {
   margin-top: $space-7;
 }
 body[data-ui="identity"] .join-roles .section-action .btn {
-  background: var(--v3) !important;
-  color: $c-white !important;
-  border: 0 !important;
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
 }
 body[data-ui="identity"] .archive-art {
-  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat !important;
+  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
 }
 body[data-ui="identity"] .archive-art > * {
-  display: none !important;
+  display: none;
 }
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
     $c-violet-4,
     transparent 68%
-  ) !important;
+  );
 }
 body[data-ui="identity"] .timeline-scroll {
   scroll-snap-type: x proximity;
@@ -48,11 +48,11 @@ body[data-ui="identity"] .timeline-scroll .journey-step {
   scroll-snap-align: start;
 }
 body[data-ui="identity"] .mq {
-  padding-bottom: $space-5 !important;
+  padding-bottom: $space-5;
 }
 @include below-tablet {
   body[data-ui="identity"] .mq {
-    padding-bottom: $space-4 !important;
+    padding-bottom: $space-4;
   }
 }
 body[data-ui="identity"] #join.closing-connect {
@@ -60,7 +60,7 @@ body[data-ui="identity"] #join.closing-connect {
     180deg,
     $c-violet-12,
     $c-indigo-3
-  ) !important;
+  );
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   
@@ -70,15 +70,15 @@ body[data-ui="identity"] #join .closing-paths {
   gap: $space-6;
 }
 body[data-ui="identity"] #join .closing-path {
-  background: $c-ink-1 !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: $c-ink-1;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
 }
 body[data-ui="identity"] #join .closing-path:first-child {
-  background: $c-violet-7 !important;
+  background: $c-violet-7;
 }
 @include tablet-up {
   body[data-ui="identity"] #join .closing-path {

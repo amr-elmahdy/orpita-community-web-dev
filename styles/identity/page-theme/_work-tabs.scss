@@ -3,39 +3,39 @@
 @use "../../base/tokens" as *;
 
 body[data-ui="identity"] .work-tab {
-  color: var(--ink) !important;
+  color: var(--ink);
 }
 body[data-ui="identity"] .work-tab .num {
-  color: $c-white !important;
+  color: $c-white;
   
-  background: var(--v1) !important;
+  background: var(--v1);
 }
 body[data-ui="identity"] .work-tab .tab-note {
-  color: var(--mute) !important;
+  color: var(--mute);
 }
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   background: linear-gradient(
     135deg,
     $c-indigo-9,
     var(--v1)
-  ) !important;
-  border: 1px solid var(--line) !important;
+  );
+  border: 1px solid var(--line);
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] {
-  background: var(--v3) !important;
+  background: var(--v3);
   
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
-  background: $c-white !important;
-  color: $c-indigo-18 !important;
-  border-color: $c-white !important;
+  background: $c-white;
+  color: $c-indigo-18;
+  border-color: $c-white;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
-  color: $c-white !important;
+  color: $c-white;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
-  background: $c-white !important;
-  box-shadow: none !important;
+  background: $c-white;
+  box-shadow: none;
 }
 body[data-ui="identity"] .work-panel,
 body[data-ui="identity"] .work-panel.upcoming {
@@ -43,34 +43,34 @@ body[data-ui="identity"] .work-panel.upcoming {
     135deg,
     $c-indigo-9,
     var(--v1)
-  ) !important;
-  border: 1px solid var(--line) !important;
+  );
+  border: 1px solid var(--line);
   border-radius: $radius-xl;
 }
 body[data-ui="identity"] .work-phase {
-  background: $c-white-0f !important;
-  border-color: $c-purple-18 !important;
+  background: $c-white-0f;
+  border-color: $c-purple-18;
 }
 body[data-ui="identity"] .work-tab .tab-icon {
-  color: var(--mute) !important;
+  color: var(--mute);
 }
 body[data-ui="identity"] .role-icon {
-  color: $c-white !important;
-  border: 1px solid var(--line) !important;
+  color: $c-white;
+  border: 1px solid var(--line);
   background: linear-gradient(
     135deg,
     $c-indigo-9,
     var(--v1)
-  ) !important;
+  );
 }
 body[data-ui="identity"] .role-new,
 body[data-ui="identity"] .roles-grid .role-icon .role-new {
-  background: $c-purple-18 !important;
-  color: $c-white !important;
-  border: 1px solid var(--line) !important;
+  background: $c-purple-18;
+  color: $c-white;
+  border: 1px solid var(--line);
 }
 body[data-ui="identity"] .gstage {
-  background: var(--bg) !important;
-  border-color: $c-violet-17 !important;
+  background: var(--bg);
+  border-color: $c-violet-17;
   
 }

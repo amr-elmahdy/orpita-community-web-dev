@@ -7,15 +7,15 @@
 body[data-ui="identity"] #join.closing-connect {
   position: relative;
   overflow: hidden;
-  background: $c-white-09 !important;
+  background: $c-white-09;
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
-  border-radius: 32px !important;
-  padding: $pad-outer-desktop !important;
+  border-radius: 32px;
+  padding: $pad-outer-desktop;
 }
 body[data-ui="identity"] #join.closing-connect:before {
-  display: block !important;
-  content: "" !important;
+  display: block;
+  content: "";
   position: absolute;
   right: -60px;
   top: -120px;
@@ -44,28 +44,28 @@ body[data-ui="identity"] #join.closing-connect > * {
     align-items: center;
   }
   body[data-ui="identity"] #join .closing-intro {
-    margin: 0 !important;
+    margin: 0;
   }
   body[data-ui="identity"] #join.closing-connect h2.section-title {
-    font-size: clamp(38px, 4.4vw, 58px) !important;
-    line-height: 1.05 !important;
+    font-size: clamp(38px, 4.4vw, 58px);
+    line-height: 1.05;
     max-width: 520px;
   }
   body[data-ui="identity"] #join .closing-paths {
-    display: flex !important;
+    display: flex;
     flex-direction: column;
-    gap: $space-3 !important;
+    gap: $space-3;
   }
   body[data-ui="identity"] #join .closing-path:first-child {
-    padding: $pad-right !important;
+    padding: $pad-right;
     border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
       $c-violet-38,
       $c-violet-28
-    ) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    backdrop-filter: blur(20px) !important;
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-2xl;
@@ -75,21 +75,21 @@ body[data-ui="identity"] #join.closing-connect > * {
     color: $c-ink-pale;
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
-    background: $c-white !important;
-    color: $c-violet-deep !important;
+    background: $c-white;
+    color: $c-violet-deep;
     font-weight: 600;
     padding: $space-4 $space-6;
     font-size: $fs-sm;
-    box-shadow: 0 14px 34px -14px $c-black-99 !important;
+    box-shadow: 0 14px 34px -14px $c-black-99;
   }
   body[data-ui="identity"] #join .closing-path:last-child {
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
     gap: $space-1 $space-6;
-    padding: $pad-bottom-desktop !important;
+    padding: $pad-bottom-desktop;
     border-radius: $radius-lg;
-    background: $c-white-0a !important;
+    background: $c-white-0a;
   }
   body[data-ui="identity"] #join .closing-path:last-child > .mono {
     flex: 1 0 100%;
@@ -110,26 +110,26 @@ body[data-ui="identity"] #join.closing-connect > * {
 }
 @include below-desktop {
   body[data-ui="identity"] #join.closing-connect {
-    padding: $pad-outer-phone !important;
-    border-radius: $radius-xl !important;
+    padding: $pad-outer-phone;
+    border-radius: $radius-xl;
   }
   body[data-ui="identity"] #join .closing-path:first-child {
     background: linear-gradient(
       155deg,
       $c-violet-38,
       $c-violet-28
-    ) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    backdrop-filter: blur(20px) !important;
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
   body[data-ui="identity"] #join .closing-path:first-child .btn {
-    background: $c-white !important;
-    color: $c-violet-deep !important;
+    background: $c-white;
+    color: $c-violet-deep;
     font-weight: 600;
   }
   body[data-ui="identity"] #join .closing-path:last-child {
-    padding: $pad-bottom !important;
-    background: $c-white-0a !important;
+    padding: $pad-bottom;
+    background: $c-white-0a;
   }
   body[data-ui="identity"] #join .closing-path:last-child p {
     display: none;

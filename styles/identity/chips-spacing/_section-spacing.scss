@@ -14,18 +14,18 @@ body[data-ui="identity"] {
 body[data-ui="identity"]
   main
   > :is(#how, #who-we-are, #who-can-join, #games, #story, #join) {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 body[data-ui="identity"]
   main
   > :is(.hero9, .mq, #how, #who-we-are, #who-can-join, #games, #story)
   + :is(#how, #who-we-are, #who-can-join, #games, #story, #join) {
-  margin-top: var(--orp-sec) !important;
+  margin-top: var(--orp-sec);
 }
 body[data-ui="identity"] main > #join {
-  margin-bottom: var(--orp-sec) !important;
+  margin-bottom: var(--orp-sec);
 }
 /* v20 no grid behind the hero: the fade is painted in the grid layer's own background (_page-theme) */

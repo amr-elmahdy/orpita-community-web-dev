@@ -5,24 +5,24 @@
     transform 0.25s ease,
     background-color 0.25s ease,
     box-shadow 0.25s ease,
-    color 0.25s ease !important;
+    color 0.25s ease;
 }
 :is(main, header, nav) .btn .link-arrow {
-  transition: transform 0.25s ease !important;
+  transition: transform 0.25s ease;
 }
 :is(main, header, nav)
   .btn:is(:hover, :focus-visible)
   .link-arrow {
-  transform: translateX(4px) !important;
+  transform: translateX(4px);
 }
 :is(main, header, nav)
   .btn:not(.s):is(:hover, :focus-visible) {
-  background: $c-violet-64 !important;
-  border-color: transparent !important;
+  background: $c-violet-64;
+  border-color: transparent;
   transform: translateY(-2px);
   box-shadow:
     0 18px 38px -14px $c-violet-52,
-    inset 0 1px 0 $c-ink-6 !important;
+    inset 0 1px 0 $c-ink-6;
 }
 :is(main, header, nav)
   .btn:not(.s):active {
@@ -30,18 +30,18 @@
 }
 :is(main, header, nav)
   .btn.s:is(:hover, :focus-visible) {
-  background: $c-violet-30 !important;
-  border-color: transparent !important;
+  background: $c-violet-30;
+  border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -16px $c-violet-44 !important;
+  box-shadow: 0 14px 30px -16px $c-violet-44;
 }
 :is(main, header, nav)
   #join
   .closing-path:first-child
   .btn:is(:hover, :focus-visible) {
-  background: $c-violet-82 !important;
-  color: $c-violet-deep !important;
-  box-shadow: 0 18px 38px -14px $c-ink-8 !important;
+  background: $c-violet-82;
+  color: $c-violet-deep;
+  box-shadow: 0 18px 38px -14px $c-ink-8;
 }
 :is(main, header, nav) .btn:before {
   background: linear-gradient(
@@ -54,10 +54,10 @@
 @include reduced-motion {
   .btn,
   .btn .link-arrow {
-    transition: none !important;
+    transition: none;
   }
   .btn:hover,
   .btn:focus-visible {
-    transform: none !important;
+    transform: none;
   }
 }
