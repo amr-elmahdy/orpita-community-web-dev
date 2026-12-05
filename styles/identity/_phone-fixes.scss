@@ -46,9 +46,9 @@
     display: grid;
     place-items: center;
   }
-  body[data-ui="identity"] main .pause-chip {
-    position: relative;
-  }
+  /* The pause chip stays absolute (styles/pages/game/_gallery.scss) so it sits in the card's
+     top-right corner at every width. Its ::after touch target below is absolute on its own and
+     does not need the button to be positioned. */
   body[data-ui="identity"] main .pause-chip::after {
     content: "";
     position: absolute;
