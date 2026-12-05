@@ -3,9 +3,6 @@
 .gp-star {
   flex: none;
 }
-.gp-star {
-  flex: none;
-}
 html.gp-locked {
   overflow: hidden;
 }
@@ -18,7 +15,6 @@ html.gp-locked {
   display: flex;
 }
 .gp-overall {
-  order: -1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,7 +24,6 @@ html.gp-locked {
 
 .gp-big-star {
   position: relative;
-  display: grid;
   place-items: center;
 }
 .gp-big-star .gp-star {
@@ -48,7 +43,6 @@ html.gp-locked {
   justify-content: center;
 }
 .gp-cats li {
-  display: flex;
   align-items: baseline;
   gap: $space-2;
   border-bottom: 1px solid var(--line);
@@ -59,9 +53,6 @@ html.gp-locked {
 }
 .gp-cat-name {
   flex: 1;
-}
-.gp-cats b {
-  font-size: $fs-lg;
 }
 .gp-cats .gp-star {
   align-self: center;
@@ -110,14 +101,11 @@ html.gp-locked {
 .gp-wreath-inner {
   position: absolute;
   inset: 0;
-  display: grid;
   place-items: center;
   text-align: center;
 }
 .gp-wreath-inner b {
-  font-size: clamp($fs-2xs, 3.6vw, $fs-base);
   color: var(--ink);
-  max-width: 52%;
   line-height: 1.15;
 }
 .gp-record-name {
@@ -126,7 +114,6 @@ html.gp-locked {
 }
 .gp-record-rank {
   color: var(--mute);
-  font-size: $fs-base;
 }
 .gp-records p {
   margin: $space-4 0 0;
@@ -243,7 +230,6 @@ html.gp-locked {
   color: var(--v4);
 }
 .gp-wreath-inner b {
-  font-size: clamp($fs-md, 5.6vw, $fs-xl);
   max-width: none;
 }
 .gp-record-rank {
@@ -302,8 +288,6 @@ html.gp-locked {
 .gp-overall small {
   display: block;
   font: 500 10.5px/1.4 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--mute);
   margin-top: $space-1;
 }

@@ -28,17 +28,17 @@
 /* One muted line under a section heading: same gap under every H2 on the page.
    The site's global heading rules are !important, so these match them in kind. */
 .jn .section-title:not(.jn-count-title) {
-  margin: 0 0 $space-6 !important;
+  margin: 0 0 $space-6;
 }
 .jn-sec-lead {
   max-width: 60ch;
 }
 .jn .section-title + p.jn-sec-lead,
 .jn .section-title + p.jn-apply-lead {
-  margin: $space-3 0 $space-6 !important;
-  font-size: $fs-md !important;
-  line-height: 1.6 !important;
-  color: var(--mute) !important;
+  margin: $space-3 0 $space-6;
+  font-size: $fs-md;
+  line-height: 1.6;
+  color: var(--mute);
 }
 
 /* ===== hero ===== */
@@ -302,12 +302,12 @@
   color: $c-violet-77;
 }
 .cb-min {
-  margin: $space-3 0 0 !important;
+  margin: $space-3 0 0;
   padding-top: $space-3;
   border-top: 1px solid var(--line);
-  font-size: $fs-base !important;
-  line-height: 1.6 !important;
-  color: $c-violet-74 !important;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $c-violet-74;
 }
 .cb-min strong {
   display: block;
