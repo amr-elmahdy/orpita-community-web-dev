@@ -284,12 +284,12 @@
 
 #story > .wrap > .sh p,
 .journey-news .sh p {
-  position: static;
-  transform: none;
+  position: static !important;
+  transform: none !important;
   max-width: 100%;
-  margin: $space-4 0 0;
-  text-align: left;
-  width: auto;
+  margin: $space-4 0 0 !important;
+  text-align: left !important;
+  width: auto !important;
 }
 .journey-news .nc .im {
   border-radius: $radius-lg $radius-lg 0 0;
@@ -313,7 +313,7 @@
 }
 #story > .wrap > .sh p,
 .journey-news .sh p {
-  justify-self: start;
+  justify-self: start !important;
 }
 
 // --- timeline ---
@@ -601,37 +601,37 @@
 // --- archive-previews ---
 /* v37: consistent typography, one decorative silhouette, glass archive previews */
 h2.section-title {
-  font-family: $font-display;
-  font-size: clamp($fs-2xl, 4.1vw, $fs-4xl);
-  line-height: 1.16;
-  letter-spacing: -0.055em;
-  font-weight: 650;
-  color: $c-purple-41;
-  margin: 0;
-  text-align: left;
-  background: none;
-  -webkit-text-fill-color: initial;
+  font-family: $font-display !important;
+  font-size: clamp($fs-2xl, 4.1vw, $fs-4xl) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.055em !important;
+  font-weight: 650 !important;
+  color: $c-purple-41 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
 }
 h2.section-title + p {
-  font-family: $font-display;
-  font-size: $fs-base;
-  line-height: 1.85;
-  color: $c-violet-73;
-  margin: $space-5 0 0;
-  max-width: 590px;
-  text-align: left;
+  font-family: $font-display !important;
+  font-size: $fs-base !important;
+  line-height: 1.85 !important;
+  color: $c-violet-73 !important;
+  margin: $space-5 0 0 !important;
+  max-width: 590px !important;
+  text-align: left !important;
 }
 .work-heading,
 .roles-heading,
 #story > .wrap > .sh {
-  padding-left: 0;
-  text-align: left;
+  padding-left: 0 !important;
+  text-align: left !important;
 }
 .cta h2.section-title,
 .cta h2.section-title + p {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 #community-mascot {
   position: fixed;
@@ -774,13 +774,13 @@ h2.section-title + p {
 }
 
 #who-can-join .roles-heading {
-  text-align: center;
+  text-align: center !important;
   margin-left: auto;
   margin-right: auto;
 }
 #who-can-join .roles-heading h3.section-title {
-  text-align: center;
-  font-size: clamp($fs-xl, 3vw, $fs-3xl);
+  text-align: center !important;
+  font-size: clamp($fs-xl, 3vw, $fs-3xl) !important;
 }
 #who-can-join .roles-heading h3.section-title + p {
   text-align: center;
