@@ -293,7 +293,7 @@
 .cb-panel h3 {
   margin: 0 0 $space-2;
   font-size: clamp($fs-xl, 5.4vw, $fs-2xl);
-  color: $c-white;
+  color: var(--v5);
 }
 .cb-panel p {
   margin: 0;
@@ -609,7 +609,7 @@
   margin: 0;
   font-size: $fs-lg;
   line-height: 1.25;
-  color: $c-white;
+  color: var(--v5);
 }
 .as-body {
   display: flex;

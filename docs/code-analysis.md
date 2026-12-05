@@ -14,10 +14,10 @@ and served from Firebase Hosting. Two code layers live side by side:
 
 1. **The React layer.** `app/`, `components/`, `lib/`, `data/`, `content/`, `i18n/`. Pages are
    server components rendered at build time; client components are opted in one file at a time.
-2. **The identity layer.** `styles/identity/` (16 SCSS partials, 3,030 lines) and `identity-src/`
+2. **The identity layer.** `styles/identity/` (13 SCSS partials) and `identity-src/`
    (26 TypeScript files, 5,498 lines) which `scripts/build-identity.mjs` joins and transpiles into
    `public/identity/{boot,home,site,uc}.js`. It carries the navigation, the footer, the theme
-   overrides, the hover rules, the WebGL tab art and its static fallback.
+   overrides, the hover rules and the work-tab SVG.
 
 The second layer is why the CSS is hard to read. It was written to override the first layer from
 outside, so almost every rule in it exists to beat a rule in the React layer.
@@ -174,7 +174,8 @@ a file arrived, not what it does. Phase 11 of `docs/refactor-plan.md` renamed al
 (`_page-theme`, `_glass-tabs`, `_closing-cta`, `_buttons`, `_hero-overrides`, `_join-card`, `_footer-and-navbar`,
 `_hover-and-cards`, `_footer-flush`, `_chips-spacing`, `_tab-art`, `_webgl-canvas`, `_nav-groups`, `_static-art`,
 `_nav-direct-links`, `_phone-fixes`), and `styles/globals.scss` imports them in the same order as before, so the
-cascade is unchanged.
+cascade is unchanged. Three of those partials are gone now: `_tab-art`, `_webgl-canvas` and `_static-art`
+went with the WebGL work-tab art, which is one plain SVG in `components/home/WorkArt.tsx`.
 
 ## Route layer
 
@@ -185,7 +186,6 @@ The app has twelve routes, each built once per language unless noted:
 | `/` | `app/(entry)/page.tsx` | language redirect |
 | `/en/`, `/ar/` | `app/[locale]/page.tsx` | `Hero`, `Games`, `HowWeWork`, `Join`, `Nav`, `Footer` |
 | `/…/about/` | `about/page.tsx` | `page/about/AboutPage` |
-| `/…/components/` | `components/page.tsx` | `page/components/ComponentsPage` (English only) |
 | `/…/contact/` | `contact/page.tsx` | `page/contact/ContactPage` |
 | `/…/games/` | `games/page.tsx` | `page/games/GamesPage` |
 | `/…/games/[slug]/` | `games/[slug]/page.tsx` | `page/GamePage` |
@@ -197,8 +197,8 @@ The app has twelve routes, each built once per language unless noted:
 | `/…/under-construction/` | `under-construction/page.tsx` | `page/underconstruction/UnderConstructionPage` (English only) |
 
 Route files are thin and consistent in shape, with one exception: seven routes use the shared
-`staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `components` and
-`under-construction` hardcode English.
+`staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `under-construction`
+hardcodes English.
 
 ## Documentation drift
 
@@ -208,7 +208,7 @@ an article, a style or a block type. Two are out of date:
 
 - The root `README.md` describes `app/` as "routes: layout (metadata, JSON-LD, noindex), home,
   games, news". There are twelve.
-- `app/README.md` lists only home, games and news, and does not mention `about`, `components`,
+- `app/README.md` lists only home, games and news, and does not mention `about`,
   `contact`, `join`, `privacy`, `seasons` or `under-construction`.
 
 There is no document that describes the site as a whole: no site map, no architecture overview, and
