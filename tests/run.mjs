@@ -65,12 +65,10 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
     wave: document.querySelector('#hero10-wave').classList.contains('wave-loaded'),
     waveOpacity: getComputedStyle(document.querySelector('#hero10-wave canvas') || document.body).opacity,
     mascotCanvas: !!document.querySelector('#hero12-mascots canvas'),
-    workMascot: !!document.querySelector('.work-mini-mascot canvas'),
   }));
   check(`${w}px no page-width overflow`, m.overflow <= 0, String(m.overflow));
   check(`${w}px wave faded in after first frame`, m.wave);
   check(`${w}px hero mascots ${w >= 900 ? 'present' : 'absent'}`, m.mascotCanvas === (w >= 900));
-  check(`${w}px work mascot present`, m.workMascot);
   check(`${w}px no console or network errors`, errors.length === 0, errors.join(' | '));
   await page.close();
 }
@@ -94,16 +92,21 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   check('ticker toggle', await page.evaluate(() => document.querySelector('.ticker-toggle').getAttribute('aria-pressed') === 'true' && document.querySelector('.mq').classList.contains('ticker-paused')));
   }
 
-  // work tabs
-  await page.evaluate(() => document.querySelector('#how').scrollIntoView());
+  // work tabs: the season cycle lives on the join page now, not the home page.
+  await page.goto(new URL('/en/join/', base).href, { waitUntil: 'networkidle0' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.querySelector('#how-season, #how').scrollIntoView());
   await page.focus('#phase-tab-0');
   await page.keyboard.press('ArrowDown');
   check('work tabs: ArrowDown opens phase 2 and moves focus', await page.evaluate(() => document.activeElement.id === 'phase-tab-1' && document.querySelector('#phase-panel-1').hidden === false && document.querySelector('#phase-panel-0').hidden === true));
   await page.click('#phase-tab-2');
   check('work tabs: click opens phase 3', await page.evaluate(() => document.querySelector('#phase-tab-2').getAttribute('aria-expanded') === 'true' && !document.querySelector('#phase-panel-2').hidden));
   check('work glass outline is drawn', await page.evaluate(() => (document.querySelector('.work-glass path').getAttribute('d') || '').startsWith('M')));
+  check('work mascot present', await page.evaluate(() => !!document.querySelector('.work-mini-mascot canvas')));
 
-  // timeline
+  // timeline: back to the home page, which is where the story timeline lives.
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.querySelector('#story').scrollIntoView());
   await page.focus('.timeline-node');
   await sleep(300);
