@@ -629,9 +629,9 @@ h2.section-title + p {
 }
 .cta h2.section-title,
 .cta h2.section-title + p {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
 }
 #community-mascot {
   position: fixed;
@@ -774,13 +774,13 @@ h2.section-title + p {
 }
 
 #who-can-join .roles-heading {
-  text-align: center !important;
+  text-align: center;
   margin-left: auto;
   margin-right: auto;
 }
 #who-can-join .roles-heading h3.section-title {
-  text-align: center !important;
-  font-size: clamp($fs-xl, 3vw, $fs-3xl) !important;
+  text-align: center;
+  font-size: clamp($fs-xl, 3vw, $fs-3xl);
 }
 #who-can-join .roles-heading h3.section-title + p {
   text-align: center !important;
