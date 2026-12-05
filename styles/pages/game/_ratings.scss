@@ -36,8 +36,6 @@ html.gp-locked {
 }
 .gp-big-star b {
   grid-area: 1 / 1;
-  font-size: $fs-3xl;
-  padding-top: $space-2;
   color: var(--ink);
 }
 .gp-cats {
@@ -179,9 +177,6 @@ html.gp-locked {
   width: 112px;
   text-align: center;
   font-size: $fs-xs;
-}
-.gp-big-star b {
-  font-size: $fs-2xl;
 }
 .gp-cats {
   min-width: 0;
