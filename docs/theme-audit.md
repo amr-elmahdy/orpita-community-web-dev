@@ -26,7 +26,6 @@ Twelve routes, each reviewed in English and Arabic:
 | News | `/en/news/` | `/ar/news/` |
 | Article | `/en/news/<slug>/` | `/ar/news/<slug>/` |
 | Seasons | `/en/seasons/` | `/ar/seasons/` |
-| Components gallery | `/en/components/` | English only |
 | Contact | `/en/contact/` | `/ar/contact/` |
 | Privacy | `/en/privacy/` | `/ar/privacy/` |
 | Under construction | `/en/under-construction/` | English only |

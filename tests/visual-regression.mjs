@@ -42,7 +42,7 @@ const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const BASELINE = 'tests/visual-baseline';
 const OUTPUT = 'tests/output/visual';
 
-const PAGES = ['/en/', '/en/components/', '/en/join/'];
+const PAGES = ['/en/', '/en/join/'];
 const VIEWPORTS = [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }];
 
 const nameOf = (page, width) =>

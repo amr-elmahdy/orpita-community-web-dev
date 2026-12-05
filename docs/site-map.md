@@ -15,7 +15,6 @@ Every route, what renders it, and which styles apply. `…` stands for `/en`.
 | `/…/seasons/` | `seasons/page.tsx` | `page/seasons/SeasonsPage` | `pages/seasons/_seasons` |
 | `/…/contact/` | `contact/page.tsx` | `page/contact/ContactPage` | `pages/contact/_contact` |
 | `/…/privacy/` | `privacy/page.tsx` | `page/privacy/PrivacyPage` | `pages/shell` |
-| `/…/components/` | `components/page.tsx` | `page/components/ComponentsPage` | `pages/components/_components` |
 | `/…/under-construction/` | `under-construction/page.tsx` | `page/underconstruction/UnderConstructionPage` | `pages/shell` |
 | `/404.html` | `app/global-not-found.tsx` | `page/notfound/NotFoundPage` | `pages/notfound/_notfound` |
 | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` | generated | none |
