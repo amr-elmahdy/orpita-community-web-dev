@@ -311,19 +311,19 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   }
 }
 body[data-ui="identity"] #who-can-join .roles-heading {
-  margin-bottom: $space-5;
+  margin-bottom: $space-5 !important;
 }
 body[data-ui="identity"] #who-can-join .section-action {
-  margin-top: $space-6;
+  margin-top: $space-6 !important;
 }
 body[data-ui="identity"] .work-glass,
 body[data-ui="identity"] .work-glass-backdrop {
-  display: none;
+  display: none !important;
 }
 body[data-ui="identity"] .work-tab,
 body[data-ui="identity"] .work-tab:before,
 body[data-ui="identity"] .work-tab:after {
-  box-shadow: none;
+  box-shadow: none !important;
 }
 @keyframes orpPanelIn {
   from {
@@ -337,16 +337,16 @@ body[data-ui="identity"] .work-tab:after {
 }
 @include tablet-up {
   body[data-ui="identity"] .work-panel:not([hidden]) {
-    animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+    animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both !important;
   }
   body[data-ui="identity"] .work-tab {
-    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
   }
 }
 @include reduced-motion {
   body[data-ui="identity"] .work-panel {
-    animation: none;
-    transition: none;
+    animation: none !important;
+    transition: none !important;
   }
 }
 body[data-ui="identity"] .games-all .btn,
