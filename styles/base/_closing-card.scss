@@ -1,6 +1,23 @@
-@use "../base/tokens" as *;
-// Closing call to action.
-/* v42: quiet, inset closing glass with two clear routes */
+/* The closing card: home/about closing CTA (#join.closing-connect) and Join page box (.jn-close-box). */
+@use "tokens" as *;
+
+$pad-outer-desktop: $space-9;
+$pad-outer-phone: $space-6 $space-4;
+$pad-right: $space-7;
+$pad-right-desktop: $space-8;
+$pad-right-phone: $space-6 $space-5;
+$pad-bottom: $space-4 $space-5;
+$pad-bottom-desktop: $space-5 $space-6;
+
+@mixin outer {
+  padding: $pad-outer-phone;
+  border-radius: $radius-xl;
+  @include desktop-up {
+    padding: $pad-outer-desktop;
+    border-radius: 32px;
+  }
+}
+
 #join.closing-connect {
   position: relative;
   isolation: isolate;
@@ -8,8 +25,7 @@
   max-width: 1160px;
   width: calc(100% - 80px);
   margin: 105px auto 65px;
-  padding: 48px;
-  border-radius: $radius-xl;
+  @include outer;
   border: 1px solid var(--line);
   background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
   box-shadow:
@@ -56,7 +72,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: $space-7;
+  padding: $pad-right;
   border-radius: $radius-lg;
   background: linear-gradient(135deg, $c-purple-6, $c-violet-9);
   border: 1px solid var(--line);
@@ -93,8 +109,6 @@
   #join.closing-connect {
     width: calc(100% - 40px);
     margin: $space-10 auto $space-8;
-    padding: $space-6 $space-5;
-    border-radius: $radius-xl;
   }
   #join .closing-intro {
     margin-bottom: $space-6;
@@ -112,7 +126,7 @@
     gap: $space-3;
   }
   #join .closing-path {
-    padding: $space-6 $space-5;
+    padding: $pad-right-phone;
     border-radius: $radius-lg;
   }
   #join .closing-path h3 {
@@ -124,17 +138,3 @@
     margin-bottom: $space-5;
   }
 }
-
-#hero10-wave canvas {
-  opacity: 0;
-  transition: opacity 800ms ease;
-}
-#hero10-wave.wave-loaded canvas {
-  opacity: 1;
-}
-@include reduced-motion {
-  #hero10-wave canvas {
-    transition: none;
-  }
-}
-
