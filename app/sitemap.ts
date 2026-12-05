@@ -7,7 +7,7 @@ import { canonicalFor, SITE } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  /* Arabic is closed, so the map lists English only. */
+  /* The site is English-only, so the map lists English URLs only. */
   const languages = { en: canonicalFor('en') };
   const home = [{ url: canonicalFor('en'), alternates: { languages } }];
   const paths = [

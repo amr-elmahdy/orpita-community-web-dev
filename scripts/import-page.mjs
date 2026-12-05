@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 const old = process.env.OLD_SITE;
 const [kind, slug] = process.argv.slice(2);
 const img = (p) => p.replace('/assets/imgs/', '/images/');
-const langs = ['en', 'ar'];
+const langs = ['en'];
 if (kind === 'game') {
   const { games } = await import(`${old}/content/games.mjs`);
   const g = games.find((x) => x.slug === slug);

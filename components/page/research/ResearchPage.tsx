@@ -10,8 +10,7 @@ import { researchText } from "./content";
  * there is nothing to list yet. The middle carries one line and one paragraph and nothing else.
  */
 export default function ResearchPage({ locale, messages }: { locale: Locale; messages: Messages }) {
-  const t = researchText[locale];
-  const dir = locale === "ar" ? "rtl" : undefined;
+  const t = researchText;
   return (
     <>
       <div className="quiet-bg">
@@ -35,10 +34,10 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
 
         <section className="gm-sec rs-empty" aria-labelledby="rs-empty-line">
           <div className="wrap">
-            <p className="rs-line" id="rs-empty-line" dir={dir}>
+            <p className="rs-line" id="rs-empty-line">
               {t.line}
             </p>
-            <p className="rs-text" dir={dir}>
+            <p className="rs-text">
               {t.text}
             </p>
           </div>

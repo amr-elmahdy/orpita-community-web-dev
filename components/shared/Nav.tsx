@@ -1,13 +1,8 @@
-/** Fixed top navigation with the language switch. */
-import type { Locale } from "@/i18n/config";
+/** Fixed top navigation for the home page: logo, two in-page links and the Join button. */
 import type { Messages } from "@/i18n";
-import Link from "next/link";
 import Arrow from "./Arrow";
 
-export default function Nav({ locale, messages }: { locale: Locale; messages: Messages }) {
-  /* The Arabic pages are not built yet and the Arabic site is paused, so the bar offers no way
-     into Arabic: on the Arabic routes it shows a single link back to English. */
-  const showLang = locale === "ar";
+export default function Nav({ messages }: { messages: Messages }) {
   return (
     <nav>
       <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
@@ -16,20 +11,6 @@ export default function Nav({ locale, messages }: { locale: Locale; messages: Me
         <a href="#story">{messages.nav.story}</a>
       </div>
       <div className="nr">
-        {showLang && (
-        <div className="lang" role="group" aria-label={messages.nav.language}>
-          <Link
-            className={locale !== "ar" ? "on" : undefined}
-            aria-current={locale !== "ar" ? "true" : undefined}
-            href="/en/"
-            hrefLang="en"
-            lang="en"
-            title={messages.nav.enLabel}
-          >
-            {messages.nav.en}
-          </Link>
-        </div>
-        )}
         <a className="btn sm" href="#join">
           {messages.nav.join}
           <Arrow />

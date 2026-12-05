@@ -13,7 +13,7 @@ const en = {
     ogLocale: 'en_US',
   },
   skip: 'Skip to main content',
-  nav: { logoAlt: 'Orpita', games: 'Games', story: 'Story', join: 'Join', language: 'Language', en: 'EN', ar: 'AR', enLabel: 'English', arLabel: 'العربية' },
+  nav: { logoAlt: 'Orpita', games: 'Games', story: 'Story', join: 'Join' },
   hero: {
     label: "A community for game makers to make a difference in Egypt's games industry",
     top: 'A community for',

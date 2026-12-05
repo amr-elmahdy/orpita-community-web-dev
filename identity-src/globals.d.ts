@@ -10,5 +10,5 @@ interface Window {
   /** The navigation, built by shared/nav-builder.ts through one of its thin wrappers. */
   __orpBuildNav: () => boolean;
   /** Builds the navigation. Options differ per bundle; see shared/nav-builder.ts. */
-  __orpBuildNavCore: (options: { createLinks?: boolean; skipArabic?: boolean }) => boolean;
+  __orpBuildNavCore: (options: { createLinks?: boolean}) => boolean;
 }

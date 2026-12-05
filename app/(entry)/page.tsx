@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
 
-// "/" sends visitors to the English site. The Arabic routes still exist by URL; nothing
-// redirects to them for now, so a visitor with an Arabic browser language lands on English.
+// "/" sends visitors to the English site.
 export const metadata: Metadata = {
   title: 'Orpita Community',
   robots: { index: false, follow: true },

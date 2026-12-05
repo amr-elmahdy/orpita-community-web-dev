@@ -153,10 +153,7 @@ body[data-ui="identity"] main .nc .btn {
 }
 body[data-ui="identity"]
   :is(main, header, nav)
-  :is(.gt, .h21-stats, .lang, .hero10-pause, span.btn.sm) {
-  border: 0 !important;
-}
-body[data-ui="identity"] :is(header, nav) .lang {
+  :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
   border: 0 !important;
 }
 body[data-ui="identity"] .quiet-bg {

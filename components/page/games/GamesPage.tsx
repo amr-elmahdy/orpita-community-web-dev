@@ -12,7 +12,7 @@ import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";
 
-/** Games overview: hero, two featured games, all games with filter and sort, timeline, jam placings, closing banner. English text on both language routes until the Arabic text exists. */
+/** Games overview: hero, two featured games, all games with filter and sort, timeline, jam placings, closing banner. */
 export default function GamesPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = overviewGames(locale);
   const featured = FEATURED.map((s) => all.find((g) => g.slug === s)!).filter(Boolean);

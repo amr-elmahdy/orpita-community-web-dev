@@ -166,7 +166,7 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
 
   return (
     <>
-      <SubNav locale={locale} messages={messages} path="components/" noLang />
+      <SubNav locale={locale} messages={messages} path="components/" />
       <main id="main-content" className="cp cg" lang="en" dir="ltr">
         <header className="cg-hero wrap">
           <h1>Component gallery</h1>
@@ -336,12 +336,11 @@ export default function ComponentsPage({ locale, messages }: { locale: Locale; m
             <Cell
               name="SubNav"
               file="components/page/SubNav.tsx"
-              note="The bar at the top of this page. States: default, current page marked, language switch (Arabic routes only)."
+              note="The bar at the top of this page. States: default, current page marked."
             >
               <p className="cg-p">
                 Live above this text: the bar under the site header is the component itself, with
-                &quot;Components&quot; as its current item. On English routes the language switch stays hidden
-                because the Arabic pages are not built yet.
+                &quot;Components&quot; as its current item.
               </p>
             </Cell>
 

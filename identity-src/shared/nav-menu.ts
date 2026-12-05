@@ -1,5 +1,5 @@
 /**
  * Home page and under-construction: the shared navigation, built on the bar the page already
- * renders. Arabic pages keep their server navigation.
+ * renders.
  */
-window.__orpBuildNav = () => window.__orpBuildNavCore({ skipArabic: true });
+window.__orpBuildNav = () => window.__orpBuildNavCore({});

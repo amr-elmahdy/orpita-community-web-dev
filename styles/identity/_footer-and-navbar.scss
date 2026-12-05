@@ -189,35 +189,6 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible, .orp-on) {
     opacity 0.25s ease;
   z-index: $z-base;
 }
-body[data-ui="identity"] nav .lang {
-  background: $c-white-12 !important;
-  padding: $space-1 !important;
-  gap: $space-1;
-}
-body[data-ui="identity"] nav .lang a {
-  padding: $space-1 $space-3;
-  color: var(--mute) !important;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-}
-body[data-ui="identity"] nav .lang a:not(.on):is(:hover, :focus-visible) {
-  background: $c-white-1a !important;
-  color: $c-white !important;
-}
-body[data-ui="identity"] nav .lang .on {
-  background: $c-violet-39 !important;
-  color: $c-white !important;
-  text-decoration: none !important;
-}
-body[data-ui="identity"] nav .lang a {
-  text-decoration: none !important;
-}
-@include below-tablet {
-  body[data-ui="identity"] nav .lang a {
-    padding: $space-2 $space-3;
-  }
-}
 @include reduced-motion {
   .orp-pill {
     transition: none;
@@ -230,9 +201,6 @@ body[data-ui="identity"] nav .lang a {
   }
   body[data-ui="identity"] nav .nr {
     gap: $space-2 !important;
-  }
-  body[data-ui="identity"] nav .lang a {
-    padding: $space-2 $space-2;
   }
   body[data-ui="identity"] nav .btn.sm {
     padding: $space-2 $space-3 !important;

@@ -660,7 +660,6 @@ window.__orpBuildFoot = function (locale, copy) {
                 return true;
         return false;
     }
-    const locale = location.pathname.indexOf("/ar") === 0 ? "ar" : "en";
     function footer() {
         var _a;
         const foot = document.querySelector("footer");
@@ -673,7 +672,7 @@ window.__orpBuildFoot = function (locale, copy) {
         const lines = foot.querySelectorAll(".wrap>span");
         if (lines.length < 2)
             return false;
-        foot.appendChild(window.__orpBuildFoot(locale, (_a = lines[0].textContent) !== null && _a !== void 0 ? _a : undefined));
+        foot.appendChild(window.__orpBuildFoot("en", (_a = lines[0].textContent) !== null && _a !== void 0 ? _a : undefined));
         foot.classList.add("orp-footed");
         return true;
     }
@@ -4941,8 +4940,6 @@ ${re(r)}`)),
     }
     window.__orpBuildNavCore = function (options) {
         var _a, _b;
-        if (options.skipArabic && location.pathname.indexOf("/ar") === 0)
-            return true;
         const nav = document.querySelector("nav");
         if (!nav || nav.querySelector(".orp-nm"))
             return true;
@@ -5209,6 +5206,6 @@ ${re(r)}`)),
 "use strict";
 /**
  * Home page and under-construction: the shared navigation, built on the bar the page already
- * renders. Arabic pages keep their server navigation.
+ * renders.
  */
-window.__orpBuildNav = () => window.__orpBuildNavCore({ skipArabic: true });
+window.__orpBuildNav = () => window.__orpBuildNavCore({});

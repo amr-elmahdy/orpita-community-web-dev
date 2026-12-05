@@ -4,7 +4,7 @@ The three scripts the site loads from `public/identity/` are built from the part
 
 | Bundle | Loaded on | Parts |
 | --- | --- | --- |
-| `home.js` | `/en/` and `/ar/` | `home/manifest.json` |
+| `home.js` | `/en/` | `home/manifest.json` |
 | `site.js` | every other `/en/` page | `site/manifest.json` |
 | `uc.js` | `/en/under-construction/` | `uc/manifest.json` |
 

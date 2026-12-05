@@ -1,5 +1,5 @@
 /**
- * Seasons page (/en/seasons, /ar/seasons). English copy on both routes until the Arabic text exists.
+ * Seasons page (/en/seasons).
  *
  * The record of every season: what each one ran, what it made, where it competed, who it worked
  * with and who led it. The three-phase explanation of a season stays on the Join page; this page

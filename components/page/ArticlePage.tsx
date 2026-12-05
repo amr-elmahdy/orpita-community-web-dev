@@ -13,7 +13,7 @@ import SubNav from "./SubNav";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
-  // Older (Arabic) text still carries cta/source fields; show them as a cta block.
+  // Older articles still carry cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
   // Dek: the first sentence of the article's own opening paragraph (nothing is written for it).
   const first = t.blocks.find((b) => b.type === "text" && b.paragraphs.length > 0);

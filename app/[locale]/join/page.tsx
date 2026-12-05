@@ -1,4 +1,4 @@
-/** Join page route (/en/join, /ar/join). English copy on both routes until the Arabic text exists. */
+/** Join page route (/en/join). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import JoinPage from '@/components/page/join/JoinPage';

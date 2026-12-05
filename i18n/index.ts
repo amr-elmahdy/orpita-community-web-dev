@@ -1,8 +1,7 @@
-import ar from './ar';
 import type { Locale } from './config';
 import en, { type Messages } from './en';
 
-const catalog: Record<Locale, Messages> = { en, ar };
+const catalog: Record<Locale, Messages> = { en };
 
 export const getMessages = (locale: Locale): Messages => catalog[locale];
 

@@ -6,7 +6,7 @@ All styles are plain SCSS partials compiled into one global stylesheet. `globals
 styles/
   globals.scss        entry point: the ordered list of partials
   base/               tokens (fonts, breakpoints, mixins), @font-face, foundation (page background, nav, buttons,
-                      reveal, glass and glow-border), accessibility, RTL (Arabic) overrides
+                      reveal, glass and glow-border), accessibility
   home/               the home page: hero, sections, desktop layout, closing section
     hero/             layered hero refinements (quiet light, community first, brand artwork, wave, mascots, stats)
     work-cycle/       "How we work": phase tabs, panels, glass surface, diagrams, mascot
@@ -28,7 +28,6 @@ styles/
 - **Motion.** Use transform and opacity only. Hover effects go inside `@media (hover: hover) and (pointer: fine)`. Honour `tokens.reduced-motion`. No infinite loops except the carousels and the article page background drift.
 - **Images are never stretched.** Use `object-fit: cover` with `object-position: center`.
 - **Colours** are CSS custom properties defined in `base/_foundation.scss` (royal purple family). Use them instead of hard-coded values.
-- **Arabic.** Layout flips with `dir="rtl"`. Put RTL-only fixes in `base/_rtl.scss`.
 
 ## Notes on the layered files
 

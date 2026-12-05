@@ -1,5 +1,5 @@
 /**
- * Contact page (/en/contact, /ar/contact). English copy on both routes until the Arabic text exists.
+ * Contact page (/en/contact).
  *
  * Four routing cards, one per audience Amr listed (29 Nov): the curious, people who want to join,
  * partnerships, and sponsors/business. There is no contact form on purpose: each card sends people

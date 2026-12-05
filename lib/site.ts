@@ -87,7 +87,7 @@ export function pageMetadata(opts: { locale: Locale; path: string; title: string
     description,
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
-      /* Arabic is closed: the canonical is the English page and no alternate points at /ar/. */
+      /* The site is English-only: the canonical is the English page. */
       canonical: `${SITE.origin}/en/${path}`,
       languages: { en: `${SITE.origin}/en/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
     },
