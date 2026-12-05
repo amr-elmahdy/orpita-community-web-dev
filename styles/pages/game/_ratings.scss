@@ -43,7 +43,6 @@ html.gp-locked {
   justify-content: center;
 }
 .gp-cats li {
-  display: flex;
   align-items: baseline;
   gap: $space-2;
   border-bottom: 1px solid var(--line);
