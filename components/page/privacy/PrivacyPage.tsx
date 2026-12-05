@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Footer from "../../shared/Footer";
+import { SITE } from "@/lib/site";
 import SubNav from "../SubNav";
 import Arrow from "../../shared/Arrow";
 
@@ -45,7 +46,7 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
         <section><h2>Your choices</h2>
           {process.env.NEXT_PUBLIC_COMMENT_LIFECYCLE === "true" && <p>While this browser still recognizes your account, you can edit or delete your own comment. A deleted comment is no longer shown on the site and you cannot bring it back. We may still keep deleted comments and earlier versions in our records. They are not available to other visitors through the site. After deleting, you can write a new comment on that page. Only one comment from your account is visible on a page at a time.</p>}
           <p>You can browse without rating or commenting. You can remove the saved anonymous account and remembered name by clearing this site&apos;s data in your browser. This does not remove ratings or comments already stored with us.</p>
-          <p>To ask about your data or request removal of a comment, email <a href="mailto:orpitastudios@gmail.com">orpitastudios@gmail.com</a>. Include a link to the page and enough detail to find the comment. We may need more information to check the request.</p>
+          <p>To ask about your data or request removal of a comment, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Include a link to the page and enough detail to find the comment. We may need more information to check the request.</p>
         </section>
       </div>
     </main>
