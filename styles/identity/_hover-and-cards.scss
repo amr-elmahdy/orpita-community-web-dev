@@ -14,11 +14,11 @@
       box-shadow 0.25s ease;
   }
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .tab-name {
-    color: $c-ink-pale !important;
+    color: $c-ink-pale;
   }
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .num {
-    color: $c-ink-pale !important;
-    background-color: $c-white-1a !important;
+    color: $c-ink-pale;
+    background-color: $c-white-1a;
   }
   body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
     transform: translateY(-1px);
@@ -51,7 +51,7 @@
   }
   body[data-ui="identity"] .chapter-card:hover,
   body[data-ui="identity"] .timeline-live:hover {
-    transform: translateY(-2px) !important;
+    transform: translateY(-2px);
   }
   body[data-ui="identity"] .mqt span {
     transition:
@@ -59,17 +59,17 @@
       color 0.25s ease;
   }
   body[data-ui="identity"] .mqt span:hover {
-    -webkit-text-stroke-color: $c-ink-10 !important;
+    -webkit-text-stroke-color: $c-ink-10;
   }
   body[data-ui="identity"] .hero9 .hero10-pause:hover {
-    transform: scale(1.07) !important;
-    background: $c-white-1a !important;
+    transform: scale(1.07);
+    background: $c-white-1a;
   }
 }
 @include reduced-motion {
   body[data-ui="identity"]
     :is(.work-tab, .role, .gt, .chapter-card, .hero10-pause):hover {
-    transform: none !important;
+    transform: none;
   }
 }
 /* v24 cards react on hover; links/buttons inside stay in place (individual translate property counters the lift) */
@@ -85,7 +85,7 @@
     translate: 0 -4px;
     box-shadow:
       0 26px 50px -22px $c-violet-38,
-      inset 0 1px 0 $c-ink-3 !important;
+      inset 0 1px 0 $c-ink-3;
   }
   body[data-ui="identity"]
     main
@@ -97,7 +97,7 @@
       background-color 0.25s ease,
       box-shadow 0.25s ease,
       color 0.25s ease,
-      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   body[data-ui="identity"]
     main
@@ -111,6 +111,6 @@
   body[data-ui="identity"] main .work-panel:hover {
     box-shadow:
       0 30px 60px -28px $c-violet-38,
-      inset 0 1px 0 $c-white-1a !important;
+      inset 0 1px 0 $c-white-1a;
   }
 }

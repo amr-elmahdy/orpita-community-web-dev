@@ -1,0 +1,44 @@
+@use "../../base/tokens" as *;
+
+// --- pause-and-stat-labels ---
+/* Hero pause button as a round icon button, and larger stat labels. Loaded after the older hero rules. */
+.hero9 .h21-stats span {
+  font-size: $fs-xs;
+  line-height: 1.35;
+}
+.hero9 .hero10-pause {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: $c-violet-73;
+  font-size: 0;
+}
+.hero9 .hero10-pause:focus-visible,
+.hero9 .hero10-pause:hover {
+  color: $c-violet-80;
+  border-color: $c-violet-31;
+}
+.hero9 .hero10-pause svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.hero9 .hero10-pause .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* Hero wave canvas: fades in once the WebGL scene has drawn its first frame. */
+#hero10-wave canvas { opacity: 0; transition: opacity 800ms ease; }
+#hero10-wave.wave-loaded canvas { opacity: 1; }
+@include reduced-motion { #hero10-wave canvas { transition: none; } }

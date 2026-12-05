@@ -1,0 +1,35 @@
+@use "../tokens" as *;
+
+/* ===== glass + glow border ===== */
+.glass {
+  position: relative;
+  border-radius: $radius-xl;
+  background: $c-white-09;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px $c-black;
+}
+.glass:after {
+  display: none;
+}
+@keyframes spin {
+  to {
+    --a: 360deg;
+  }
+}
+.sp:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--px, 50%) var(--py, 50%),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.sp:hover:before {
+  opacity: 1;
+}

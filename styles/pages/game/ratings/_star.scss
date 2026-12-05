@@ -1,0 +1,28 @@
+@use "../../../base/tokens";
+/* Liquid star */
+.gp-big-star .gp-liquid-star .gp-star-base {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+.gp-liquid {
+  transform: translateY(0);
+}
+.gp-liquid-star.on .gp-liquid {
+  animation: gp-rise-liquid 1.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.gp-wave {
+  animation: gp-slosh 3.2s linear infinite;
+}
+.gp-wave-b {
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+}
+.gp-liquid-star:not(.on) .gp-liquid {
+  transform: translateY(var(--lift));
+}
+@include tokens.reduced-motion {
+  .gp-wave,
+    .gp-liquid-star.on .gp-liquid {
+      animation: none;
+    }
+}

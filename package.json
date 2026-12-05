@@ -5,7 +5,7 @@
   "description": "Orpita Community website, Next.js + TypeScript + SCSS static export",
   "scripts": {
     "dev": "node scripts/build-identity.mjs && next dev",
-    "build": "node scripts/build-identity.mjs && next build",
+    "build": "node scripts/build-identity.mjs && next build && node scripts/check-routes.mjs && node scripts/check-links.mjs",
     "start": "npx serve out",
     "lint": "eslint . && stylelint \"styles/**/*.scss\"",
     "typecheck": "tsc --noEmit && tsc -p identity-src && node scripts/build-identity.mjs",
@@ -14,7 +14,9 @@
     "test:visual": "V43_DIR=../orpita-studio-web/preview-site node tests/compare-with-v43.mjs",
     "serve": "node tests/static-server.mjs out 4100",
     "audit:css": "node scripts/css-audit.mjs",
-    "visual:regression": "node tests/visual-regression.mjs"
+    "visual:regression": "node tests/visual-regression.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",

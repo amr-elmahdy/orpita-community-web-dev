@@ -32,15 +32,11 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: $space-4;
   padding-bottom: $space-5;
 }
 .gp-icon {
-  width: 88px;
-  height: 88px;
   flex: none;
   object-fit: cover;
-  border-radius: $radius-xl;
   border: 1px solid var(--line);
   box-shadow: 0 16px 40px -12px $c-black;
 }
@@ -51,7 +47,6 @@
 }
 .gp-id h1 {
   margin: 0;
-  font-size: clamp($fs-2xl, 8vw, $fs-4xl);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -66,15 +61,12 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
   gap: $space-1;
 }
 .gp-badges li {
-  padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
   background: $c-white-12;
-  font-size: $fs-xs;
   color: var(--ink);
 }
 .gp-platforms {
@@ -139,7 +131,6 @@
 }
 .gp-star-line {
   fill: none;
-  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
@@ -150,11 +141,6 @@
   .gp-id {
       padding-bottom: $space-7;
       gap: $space-6;
-    }
-  .gp-icon {
-      width: 128px;
-      height: 128px;
-      border-radius: 30px;
     }
   .gp-stats li {
       padding: $space-5 $space-4;
@@ -189,13 +175,7 @@
 .gp-id h1 {
   font-size: clamp($fs-xl, 6.2vw, $fs-4xl);
 }
-.gp-badges li {
-  padding: $space-1 $space-2;
-  font-size: $fs-2xs;
-}
 .gp-icon {
-  width: 72px;
-  height: 72px;
   border-radius: $radius-md;
 }
 .gp-id {
@@ -244,7 +224,6 @@
 }
 .gp-star-line {
   stroke-width: 0.9;
-  stroke-opacity: 0.55;
 }
 .gp-ext {
   width: 16px;

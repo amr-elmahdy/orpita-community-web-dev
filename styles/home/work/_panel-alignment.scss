@@ -1,0 +1,34 @@
+@use "../../base/tokens" as *;
+
+// --- panel-alignment ---
+/* v25: top alignment and equal-height desktop panels. */
+@include tablet-up {
+  .workflow {
+    grid-template-rows: 104px 104px 1fr;
+  }
+  .work-phase .work-tab {
+    margin-top: 0;
+  }
+  .work-panel {
+    height: var(--work-panel-height, 480px);
+    min-height: 480px;
+  }
+  .work-panel .phase-art {
+    position: absolute;
+    bottom: 26px;
+    left: 44px;
+    width: calc(100% - 88px);
+    margin: 0;
+  }
+}
+.h21-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+.h21-stats {
+  animation: rise9 0.8s 1.45s both;
+}
+@include reduced-motion {
+  .h21-stats {
+    animation: none;
+  }
+}

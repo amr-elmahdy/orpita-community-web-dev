@@ -1,0 +1,55 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] .work-tab {
+  color: var(--ink);
+}
+body[data-ui="identity"] .work-tab .num {
+  color: $c-white;
+  
+  background: var(--v1);
+}
+body[data-ui="identity"] .work-tab .tab-note {
+  color: var(--mute);
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
+  background: $c-white;
+  color: $c-indigo-18;
+  border-color: $c-white;
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
+  color: $c-white;
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
+  background: $c-white;
+  box-shadow: none;
+}
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-phase {
+  background: $c-white-0f;
+  border-color: $c-purple-18;
+}
+body[data-ui="identity"] .work-tab .tab-icon {
+  color: var(--mute);
+}
+body[data-ui="identity"] .role-icon {
+  color: $c-white;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    135deg,
+    $c-indigo-9,
+    var(--v1)
+  );
+}
+body[data-ui="identity"] .role-new,
+body[data-ui="identity"] .roles-grid .role-icon .role-new {
+  background: $c-purple-18;
+  color: $c-white;
+  border: 1px solid var(--line);
+}
+body[data-ui="identity"] .gstage {
+  background: var(--bg);
+  border-color: $c-violet-17;
+  
+}

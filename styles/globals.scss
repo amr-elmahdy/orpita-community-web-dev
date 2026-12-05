@@ -1,7 +1,18 @@
+// The site's stylesheet, in layer order. Next.js loads this one file for every
+// page, so the order below is the cascade: tokens first, then the base layer,
+// then the home page, then the inner pages, and the identity layer last, where
+// it restates the nav, footer, cards and tabs on top of the pages.
+//
+// Splitting a partial is safe; reordering these lines is not. If a rule has to
+// move between layers, move the rule, not the @use.
+
+// Tokens and the base layer: fonts, palette, elements, the shared button.
 @use "base/tokens";
 @use "base/fonts";
 @use "base/foundation";
 @use "base/button";
+
+// The home page: hero, sections, the desktop pass, work cycle, game cards, story.
 @use "home/hero";
 @use "home/sections";
 @use "home/desktop";
@@ -10,9 +21,13 @@
 @use "home/games/detail-schema";
 @use "home/games/dossier";
 @use "home/story";
+
+// Shared pieces that sit between the home page and the inner pages.
 @use "base/closing-card";
 @use "base/accessibility";
 @use "pages/shell";
+
+// Inner pages, one block per page.
 @use "pages/join/join";
 @use "pages/contact/contact";
 @use "pages/game/hero" as game-hero;
@@ -38,6 +53,8 @@
 @use "pages/seasons/seasons" as seasons;
 @use "pages/news/seasons-link" as news-seasons;
 @use "pages/notfound/notfound" as notfound;
+
+// The identity layer, last: it overrides what the pages above set.
 @use "identity/page-theme" as page-theme;
 @use "identity/glass-tabs" as glass-tabs;
 @use "identity/closing-cta" as closing-cta;

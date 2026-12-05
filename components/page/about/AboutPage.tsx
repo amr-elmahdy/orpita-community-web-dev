@@ -1,13 +1,12 @@
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { teamBoard } from "@/data/team";
 import WhoWeAre from "./WhoWeAre";
-import Arrow from "../../shared/Arrow";
 import TeamCard from "../../shared/TeamCard";
-import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
 import Join from "../../home/Join";
-import Nav from "@/components/shared/Nav";
 
 const STATS = [
   { value: "52+", label: "Participants" },
@@ -20,21 +19,8 @@ const STATS = [
 export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm ab" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>About Orpita Community</h1>
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm ab">
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="About Orpita Community">
             <p className="ab-lead">
               A game development community in Egypt. We learn together, make games together, and
               help each other get better at both.
@@ -47,8 +33,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
                 </li>
               ))}
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <WhoWeAre pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
 
@@ -76,8 +61,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
         </section>
 
         <Join locale={locale} messages={messages} />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

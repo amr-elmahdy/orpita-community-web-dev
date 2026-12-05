@@ -1,0 +1,40 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Records: same border for every card, tilt + glow, sparkles */
+.gp-records li {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease), border-color 0.35s, box-shadow 0.35s;
+  will-change: transform;
+}
+.gp-records li:active {
+  border-color: color-mix(in srgb, var(--v4) 67%, transparent);
+  box-shadow: 0 0 36px -8px color-mix(in srgb, var(--v4) 67%, transparent);
+}
+.gp-records li:active:before {
+  opacity: 1;
+}
+@include hover {
+  .gp-records li:hover {
+      transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
+      animation: gp-ring 2.4s ease-in-out infinite;
+    }
+}
+.gp-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: gp-twinkle 2.6s ease-in-out infinite;
+}
+.gp-records li:hover .gp-spark {
+  animation-duration: 1.2s;
+}
+@include tokens.reduced-motion {
+  .gp-spark {
+      animation: none;
+      opacity: 0.6;
+    }
+  .gp-records li:hover {
+      animation: none;
+    }
+}

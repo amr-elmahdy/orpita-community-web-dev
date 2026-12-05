@@ -7,7 +7,7 @@
 }
 @include tablet-up {
   nav:has(.orp-nm) .nl {
-    display: none !important;
+    display: none;
   }
   body[data-ui="identity"] nav .orp-nm {
     display: flex;
@@ -100,7 +100,9 @@
   .orp-sheet {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    // One above $z-modal (1000), so the sheet stays over the skip link the way the
+    // old 99999 did, and over the nav (50) and the grain overlay (60).
+    z-index: $z-modal + 1;
     display: flex;
     flex-direction: column;
     background: $c-indigo-13;
@@ -190,7 +192,7 @@
   .orp-sheet,
   .orp-sap,
   .orp-si {
-    transition: none !important;
+    transition: none;
   }
 }
 

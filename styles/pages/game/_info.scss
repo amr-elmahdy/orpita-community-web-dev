@@ -48,7 +48,6 @@
 }
 .gp-dialog {
   /* Phones: a sheet pinned to the bottom. */
-  margin: auto 0 0;
   inset-inline: 0;
   width: 100%;
   max-width: none;
@@ -108,21 +107,15 @@
 .gp-dialog-body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: $space-4 $space-4 $space-6;
   display: flex;
   flex-direction: column;
-  gap: $space-4;
 }
 .gp-dialog-body .cp-block {
   padding: $space-4;
 }
 .gp-info {
   margin: 0;
-  display: grid;
   gap: $space-3;
-  padding: $space-4;
-  border-radius: $radius-lg;
-  border: 1px solid var(--line);
 }
 .gp-info dt {
   font: 500 12px/1 "JetBrains Mono", monospace;
@@ -137,7 +130,6 @@
 }
 @include tokens.tablet-up {
   .gp-dialog {
-      margin: auto;
       width: min(720px, calc(100% - 48px));
       max-height: 84dvh;
       border-radius: $radius-xl;

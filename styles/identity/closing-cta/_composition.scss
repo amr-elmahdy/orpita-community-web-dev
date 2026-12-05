@@ -1,0 +1,141 @@
+// Split out of styles/identity/_closing-cta.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+@use "../../base/closing-card" as *;
+
+/* closing CTA v2: composition */
+body[data-ui="identity"] #join.closing-connect {
+  position: relative;
+  overflow: hidden;
+  background: $c-white-09;
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border-radius: 32px;
+  padding: $pad-outer-desktop;
+}
+body[data-ui="identity"] #join.closing-connect:before {
+  display: block;
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -120px;
+  width: 620px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    $c-violet-30,
+    $c-violet-10 50%,
+    transparent 70%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: $z-base;
+}
+body[data-ui="identity"] #join.closing-connect > * {
+  position: relative;
+  z-index: $z-raised;
+}
+@include desktop-up {
+  body[data-ui="identity"] #join.closing-connect {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    column-gap: $space-9;
+    align-items: center;
+  }
+  body[data-ui="identity"] #join .closing-intro {
+    margin: 0;
+  }
+  body[data-ui="identity"] #join.closing-connect h2.section-title {
+    font-size: clamp(38px, 4.4vw, 58px);
+    line-height: 1.05;
+    max-width: 520px;
+  }
+  body[data-ui="identity"] #join .closing-paths {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+  body[data-ui="identity"] #join .closing-path:first-child {
+    padding: $pad-right;
+    border-radius: $radius-xl;
+    background: linear-gradient(
+      155deg,
+      $c-violet-38,
+      $c-violet-28
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+  body[data-ui="identity"] #join .closing-path:first-child h3 {
+    font-size: $fs-2xl;
+    color: $c-white;
+  }
+  body[data-ui="identity"] #join .closing-path:first-child p {
+    color: $c-ink-pale;
+  }
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
+    background: $c-white;
+    color: $c-violet-deep;
+    font-weight: 600;
+    padding: $space-4 $space-6;
+    font-size: $fs-sm;
+    box-shadow: 0 14px 34px -14px $c-black-99;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-1 $space-6;
+    padding: $pad-bottom-desktop;
+    border-radius: $radius-lg;
+    background: $c-white-0a;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child > .mono {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child h3 {
+    font-size: $fs-lg;
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child p {
+    display: none;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child .btn {
+    margin: 0;
+    padding: $space-3 $space-4;
+  }
+}
+@include below-desktop {
+  body[data-ui="identity"] #join.closing-connect {
+    padding: $pad-outer-phone;
+    border-radius: $radius-xl;
+  }
+  body[data-ui="identity"] #join .closing-path:first-child {
+    background: linear-gradient(
+      155deg,
+      $c-violet-38,
+      $c-violet-28
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+  body[data-ui="identity"] #join .closing-path:first-child .btn {
+    background: $c-white;
+    color: $c-violet-deep;
+    font-weight: 600;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child {
+    padding: $pad-bottom;
+    background: $c-white-0a;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child p {
+    display: none;
+  }
+  body[data-ui="identity"] #join .closing-path:last-child h3 {
+    margin: $space-2 0 $space-3;
+    font-size: $fs-lg;
+  }
+}

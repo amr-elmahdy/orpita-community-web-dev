@@ -1,0 +1,78 @@
+@use "../../base/tokens" as *;
+
+// --- hero ---
+// Original hero and marquee styles.
+/* ===== hero ===== */
+.hero {
+  min-height: 100svh;
+  padding: 90px 0 40px;
+  display: flex;
+  align-items: center;
+}
+@keyframes rot {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pl {
+  50% {
+    opacity: 0.25;
+  }
+}
+h1 {
+  font-size: $fs-page-h1;
+  font-weight: 650;
+  line-height: 1.15;
+  margin: $space-5 0 $space-5;
+  letter-spacing: -0.045em;
+}
+.acts {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+/* ===== marquee ===== */
+.mq {
+  border-block: 1px solid var(--line);
+  padding: $space-5 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
+}
+.mqw {
+  will-change: transform;
+  transform: skewX(var(--sk, 0deg));
+  filter: blur(var(--bl, 0px));
+}
+.mqt {
+  display: flex;
+  width: max-content;
+  animation: mq 34s linear infinite;
+}
+.mqt span {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  padding-right: $space-8;
+  font: 700 clamp(22px, 5vw, 34px) Sora;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px $c-white-40;
+  white-space: nowrap;
+}
+.mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--v3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--v3);
+}
+.mqt span:nth-child(even) {
+  color: $c-white-2e;
+  -webkit-text-stroke: 0;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
