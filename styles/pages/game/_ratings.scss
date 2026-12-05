@@ -88,8 +88,6 @@ html.gp-locked {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: $space-2;
 }
 .gp-records li {
   display: flex;
@@ -229,9 +227,6 @@ html.gp-locked {
     }
 }
 /* Records */
-.gp-records ul {
-  gap: $space-2;
-}
 .gp-wreath-inner {
   flex-direction: column;
   align-content: center;
