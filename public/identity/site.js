@@ -600,8 +600,6 @@ window.__orpBuildFoot = function (locale, copy) {
     }
     window.__orpBuildNavCore = function (options) {
         var _a, _b;
-        if (options.skipArabic && location.pathname.indexOf("/ar") === 0)
-            return true;
         const nav = document.querySelector("nav");
         if (!nav || nav.querySelector(".orp-nm"))
             return true;

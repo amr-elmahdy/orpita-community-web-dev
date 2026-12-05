@@ -9,8 +9,6 @@
     return false;
   }
 
-  const locale = location.pathname.indexOf("/ar") === 0 ? "ar" : "en";
-
   function footer(): boolean {
     const foot = document.querySelector("footer");
     if (!foot) return true;
@@ -18,7 +16,7 @@
     if (!hydrated(foot)) return false;
     const lines = foot.querySelectorAll(".wrap>span");
     if (lines.length < 2) return false;
-    foot.appendChild(window.__orpBuildFoot(locale, lines[0].textContent ?? undefined));
+    foot.appendChild(window.__orpBuildFoot("en", lines[0].textContent ?? undefined));
     foot.classList.add("orp-footed");
     return true;
   }

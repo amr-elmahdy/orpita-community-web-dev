@@ -36,8 +36,6 @@
   interface BuildOptions {
     /** Create the link list when the page renders the bar without one (inner pages). */
     createLinks?: boolean;
-    /** Leave the Arabic pages alone; they keep the server navigation. */
-    skipArabic?: boolean;
   }
 
   const UNDER_CONSTRUCTION = "/en/under-construction/";
@@ -111,8 +109,6 @@
   }
 
   window.__orpBuildNavCore = function (options: BuildOptions): boolean {
-    if (options.skipArabic && location.pathname.indexOf("/ar") === 0) return true;
-
     const nav = document.querySelector<HTMLElement>("nav");
     if (!nav || nav.querySelector(".orp-nm")) return true;
 
