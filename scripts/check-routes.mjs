@@ -30,9 +30,37 @@ for (const route of listed) {
   if (!existsSync(route.component)) errors.push(`lib/routes.ts points ${route.path} at ${route.component}, which does not exist`)
 }
 
+
+// Slug pages: games and articles are built from content/, one folder per slug,
+// so they are not in the route list. A game or an article that exists but is not
+// treated as built sends every link to it to the placeholder page, which is
+// exactly what happened once. When an export is present, check the links too.
+const slugDirs = (dir, ext) => {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true })
+    .map((e) => (e.isDirectory() ? e.name : e.name.endsWith(ext) ? e.name.slice(0, -ext.length) : null))
+    .filter((name) => name && !name.startsWith('_') && name !== 'index' && name !== 'featured')
+}
+
+const slugs = [
+  ...slugDirs('content/games', '.json').map((slug) => ({ slug, page: `games/${slug}/index.html`, index: 'en/games/index.html', href: `/en/games/${slug}/` })),
+  ...slugDirs('content/news', '.json').map((slug) => ({ slug, page: `news/${slug}/index.html`, index: 'en/news/index.html', href: `/en/news/${slug}/` })),
+]
+
+if (existsSync('out')) {
+  for (const item of slugs) {
+    const page = join('out/en', item.page)
+    if (!existsSync(page)) errors.push(`content has ${item.slug} but ${page} was not built`)
+    const index = join('out', item.index)
+    if (existsSync(index) && !readFileSync(index, 'utf8').includes(`href="${item.href}"`)) {
+      errors.push(`${item.index} does not link to ${item.href}, so that page is only reachable as the placeholder`)
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`check-routes: ${errors.length} problem(s)`)
   for (const e of errors) console.error(`  ${e}`)
   process.exit(1)
 }
-console.log(`check-routes: ${listed.length} pages, list and app folders agree`)
+console.log(`check-routes: ${listed.length} pages, list and app folders agree, ${slugs.length} slug pages linked`)
