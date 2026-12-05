@@ -1,6 +1,5 @@
 // Split out of styles/identity/_chips-spacing.scss, one file per subject.
 // Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
 
 /* v17 perf: hero background layers do no work while the hero is off screen */
 html.orp-hero-off #hero10-wave,
