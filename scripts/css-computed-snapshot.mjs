@@ -95,6 +95,11 @@ if (SAVE) {
   const before = JSON.parse(readFileSync(COMPARE, 'utf8'))
   let diffs = 0
   for (const key of Object.keys(before)) {
+    if ((current[key] || []).length !== before[key].length) {
+      console.log(`${key}: element count ${before[key].length} -> ${(current[key] || []).length}, the page did not render`)
+      diffs += 1
+      continue
+    }
     const a = new Map(before[key].map(([i, sel, v]) => [i, [sel, v]]))
     const b = new Map(current[key].map(([i, sel, v]) => [i, [sel, v]]))
     for (const [i, [sel, va]] of a) {
