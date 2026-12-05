@@ -52,16 +52,16 @@ $pad-bottom-desktop: $space-5 $space-6;
   margin-bottom: $space-4;
 }
 #join.closing-connect h2.section-title {
-  text-align: left !important;
-  font-size: clamp(30px, 3.6vw, 44px) !important;
-  margin: 0 !important;
+  text-align: left;
+  font-size: clamp(30px, 3.6vw, 44px);
+  margin: 0;
   max-width: 680px;
 }
 #join.closing-connect h2.section-title + p {
-  text-align: left !important;
-  margin: $space-4 0 0 !important;
-  font-size: $fs-sm !important;
-  max-width: 600px !important;
+  text-align: left;
+  margin: $space-4 0 0;
+  font-size: $fs-sm;
+  max-width: 600px;
 }
 #join .closing-paths {
   display: grid;
@@ -114,12 +114,12 @@ $pad-bottom-desktop: $space-5 $space-6;
     margin-bottom: $space-6;
   }
   #join.closing-connect h2.section-title {
-    font-size: $fs-2xl !important;
-    line-height: 1.2 !important;
+    font-size: $fs-2xl;
+    line-height: 1.2;
   }
   #join.closing-connect h2.section-title + p {
-    font-size: $fs-xs !important;
-    line-height: 1.85 !important;
+    font-size: $fs-xs;
+    line-height: 1.85;
   }
   #join .closing-paths {
     grid-template-columns: 1fr;
