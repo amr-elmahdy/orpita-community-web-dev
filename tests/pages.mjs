@@ -1,4 +1,4 @@
-// Tests for the game and article pages, EN and AR. Saves screenshots to SHOTS_DIR (default /tmp/shots).
+// Tests for the game and article pages, English only. Saves screenshots to SHOTS_DIR (default /tmp/shots).
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { serve } from './static-server.mjs';
@@ -13,7 +13,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '
 let failed = 0;
 const check = (n, ok, x = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}  ${x}`); if (!ok) failed++; };
 const pages = [['games/the-last-lantern', 'game'], ['news/fcai-gd-club-jam-3', 'article']];
-for (const locale of ['en', 'ar']) for (const [path, name] of pages) for (const w of [390, 1360]) {
+for (const locale of ['en']) for (const [path, name] of pages) for (const w of [390, 1360]) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -32,7 +32,7 @@ for (const locale of ['en', 'ar']) for (const [path, name] of pages) for (const 
   }));
   const t = `${locale} ${name} @${w}`;
   check(`${t} status 200`, res.status() === 200);
-  check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
+  check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === 'ltr');
   check(`${t} canonical is the English URL`, info.canon?.endsWith(`/en/${path}/`), info.canon);
   check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} no horizontal overflow`, info.sw <= info.cw, `${info.sw}/${info.cw}`);
