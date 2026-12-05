@@ -178,15 +178,6 @@ body[data-ui="identity"] .work-phase {
   background: $c-white-0f !important;
   border-color: $c-purple-18 !important;
 }
-body[data-ui="identity"] .diagram-node {
-  color: $c-white !important;
-  border-color: $c-violet-32 !important;
-  background: var(--v1) !important;
-}
-body[data-ui="identity"] .diagram-dot {
-  background: $c-accent !important;
-  box-shadow: 0 0 12px $c-violet-32 !important;
-}
 body[data-ui="identity"] .work-tab .tab-icon {
   color: var(--mute) !important;
 }
