@@ -45,6 +45,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Fill the frame by cropping, never by stretching. The frame keeps one shape, so the
+     slideshow does not jump between images. */
+  object-fit: cover;
 }
 .ab-copy p {
   margin: 0;

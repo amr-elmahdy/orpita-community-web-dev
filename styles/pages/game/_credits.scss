@@ -51,6 +51,21 @@
   min-width: 210px;
   scroll-snap-align: start;
 }
+/* On a phone the groups stack, one under the next, so no name is cut and nothing scrolls sideways. */
+@include below-tablet {
+  .gp-credits-cols {
+    flex-direction: column;
+    overflow: visible;
+    gap: $space-5;
+  }
+  .gp-credits-cols > li {
+    min-width: 0;
+    width: 100%;
+  }
+  .gp-credits-cols h3 {
+    white-space: normal;
+  }
+}
 @include tokens.desktop-up {
   .gp-credits-cols {
       display: grid;
