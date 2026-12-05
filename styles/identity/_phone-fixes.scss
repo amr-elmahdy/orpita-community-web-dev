@@ -63,8 +63,10 @@
   body[data-ui="identity"] main .orp-roles .orp-role:nth-child(n + 5) {
     display: none !important;
   }
+  /* The stage image covers the frame: it is taller than the box and cropped, so no letterbox
+     band is left empty under it. */
   body[data-ui="identity"] main #games .slide img {
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: 50% 12% !important;
     background: $c-indigo-13;
   }
