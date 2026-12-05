@@ -49,7 +49,7 @@ export default function AboutMedia({ pauseLabel, resumeLabel }: { pauseLabel: st
     <div className="ab-media">
       <div className="gstage ab-stage">
         {IMAGES.map((image, i) => (
-          <div key={image.src} className={i === cur ? "slide on" : "slide"}>
+          <div key={image.src} className={i === cur ? "slide on" : "slide"} inert={i !== cur}>
             <img src={image.src} alt={image.alt} loading={i === 0 ? "eager" : "lazy"} />
           </div>
         ))}
