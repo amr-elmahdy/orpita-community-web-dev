@@ -473,7 +473,7 @@
     max-width: 56ch;
   }
   .cb-min {
-    margin: 0 !important;
+    margin: 0;
     align-self: stretch;
     display: grid;
     align-content: center;
@@ -643,16 +643,16 @@
 @include desktop-up {
   /* The closing call to action ends this page too: intro on top, the two routes side by side. */
   body[data-ui="identity"] main.jn #join.closing-connect {
-    display: block !important;
+    display: block;
   }
   body[data-ui="identity"] main.jn #join.closing-connect > .closing-paths {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: $space-5 !important;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-5;
     align-items: stretch;
   }
   body[data-ui="identity"] main.jn #join .closing-intro {
-    margin: 0 0 $space-6 !important;
+    margin: 0 0 $space-6;
   }
   .as-nav {
     display: flex;
@@ -689,9 +689,9 @@
    the text is always readable. */
 .jn .work-panel,
 .jn .work-panel * {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none !important;
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
 .jn .work-panel {
   isolation: auto;
@@ -699,7 +699,7 @@
 
 /* ===== closing call to action: the site heading and button in the closing glass ===== */
 .jn-close .section-title {
-  margin: 0 !important;
+  margin: 0;
 }
 .jn-close-box {
   display: grid;

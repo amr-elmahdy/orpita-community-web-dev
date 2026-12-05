@@ -223,13 +223,6 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
     line-height: 1.2;
     margin: $space-5 0 $space-4;
   }
-  body[data-ui="identity"] #join .closing-path:first-child p {
-    font-size: $fs-base;
-    max-width: 420px;
-  }
-}
-body[data-ui="identity"] .hero9 {
-  padding-bottom: 64px !important;
 }
 body[data-ui="identity"] .hero9 .h21-stats {
   position: relative;

@@ -55,7 +55,7 @@ export default async function LocaleLayout({
       <body id="top" data-ui="identity">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
         {children}
-        <Script src="/identity/boot.js" strategy="afterInteractive" />
+        <Script src="/identity/identity.js" strategy="afterInteractive" />
       </body>
     </html>
   );

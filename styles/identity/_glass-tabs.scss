@@ -302,18 +302,12 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
     gap: $space-2 !important;
     border-radius: $radius-lg;
   }
-  body[data-ui="identity"] #who-can-join .role[data-new="true"] {
-    padding-right: $space-8;
-  }
   body[data-ui="identity"] #who-can-join .role-label {
     font-size: $fs-2xs !important;
   }
   body[data-ui="identity"] #who-can-join .role .role-icon {
     width: 34px !important;
     height: 34px !important;
-  }
-  body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
-    right: 6px !important;
   }
 }
 body[data-ui="identity"] #who-can-join .roles-heading {

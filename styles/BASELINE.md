@@ -1,7 +1,10 @@
 # Styles baseline (phase 0 of the refactor)
 
-Measured on `main` on 4 December 2026, before any restructuring. Every later phase is
-compared against this file, and `styles/css-budget.json` holds the same numbers as a gate.
+Two tables live here. The first is the phase-0 record, measured on `main` on 4 December 2026
+before any restructuring; it is kept as history. The second is the current shape of `styles/`,
+measured on `main` at `2d322c6` (5 December 2026) after the identity cleanup merged. Every
+later phase is compared against the current table, and `styles/css-budget.json` holds the same
+numbers as a gate.
 
 ```
 npm run audit:css          # print the table
@@ -11,6 +14,65 @@ npm run audit:css -- --check # fail when a number is worse than css-budget.json
 
 Lower a budget value in the same PR that improves it. Never raise one without saying why in
 the PR body.
+
+`lines` and `rules` carry 1% headroom over the measured shape (14,332 lines and 2,620 rules are
+budgeted at 14,475 and 2,646) so ordinary work does not trip the gate; `!important` and every
+other count are exact, so any new `!important` fails CI on the commit that adds it.
+
+## stylelint
+
+`stylelint.config.mjs` holds one rule against new free numbers in the properties that already
+have a token scale: `z-index` (`$z-*`), `border-radius` (`$radius-*`), and `padding`, `margin`
+and `gap` (`$space-*`). A declaration passes when it reads a token, a custom property or a
+length function, or when it is a structural keyword. `npm run lint` runs it after eslint, and
+CI runs `npm run lint`.
+
+The rule reports at `warning`, never `error`, so the 139 literals that are still in the tree do
+not fail CI. The ratchet to `error` happens per file as those literals are tokenised; until
+then the warnings are the list of what is left.
+
+## Current shape (main, 2d322c6)
+
+| Metric | Now |
+| --- | --- |
+| SCSS files | 55 |
+| Lines | 14,332 |
+| `!important` | 566 |
+| Rules (`{`) | 2,620 |
+| Hard-coded hex colours | 222 (211 distinct) |
+| `rgba()` values | 3 |
+| `var(--…)` uses | 728 |
+| Distinct font sizes | 65 (336 written as literal px) |
+| Distinct border radii | 22 |
+| Distinct z-index values | 21 |
+| Distinct breakpoints | 10 |
+| Raw `@media` blocks | 29 |
+| `tokens.*` mixin uses | 156 |
+| `:is(#zz…)` specificity hacks | 0 |
+| `body:has(…)` selectors | 0 |
+| Selectors defined in more than one file | 130 |
+| Global class names | 568 |
+
+By layer:
+
+| Layer | Files | Lines | `!important` |
+| --- | --- | --- | --- |
+| base | 7 | 1,127 | 23 |
+| entry | 1 | 54 | 0 |
+| home | 8 | 4,229 | 98 |
+| identity | 13 | 2,578 | 419 |
+| pages | 26 | 6,341 | 26 |
+
+The identity layer still loads last in `globals.scss`, so it wins every tie without needing
+that many overrides; most of its `!important` are there to beat the layer before it. 419 of the
+566 remaining `!important` sit in `styles/identity/`, so that layer, not the others, is what
+holds the number up.
+
+The budget gate is only as useful as the number it holds: the earlier budget still carried
+59 files, 15,344 lines and 629 `!important`, which was 63 `!important` looser than the code. It
+now holds the measured values, so any new `!important` fails CI.
+
+## Phase 0 record (main, 4 December 2026, before restructuring)
 
 | Metric | Baseline |
 | --- | --- |
@@ -39,9 +101,6 @@ By layer:
 | home | 25 | 4,554 | 118 |
 | pages | 26 | 6,661 | 44 |
 | identity | 16 | 3,026 | 488 |
-
-The identity layer loads last in `globals.scss`, so it wins every tie without needing that
-many overrides; most of its `!important` are there to beat the layer before it.
 
 ## Phase 2: tokens (PR #7)
 
