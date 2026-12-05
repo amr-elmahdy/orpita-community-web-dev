@@ -4,7 +4,7 @@ import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import WorkCycle from "../../home/WorkCycle";
 import WorkMascot from "../../home/WorkMascot";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import ApplySteps from "./ApplySteps";
 import CommitteeBoard from "./CommitteeBoard";
 import Countdown from "./Countdown";
@@ -35,7 +35,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="join/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp jn" lang="en" dir="ltr">
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />

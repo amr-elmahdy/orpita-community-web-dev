@@ -42,7 +42,7 @@ const toJs = (file, text) => {
 };
 
 let stale = false;
-for (const name of ['home', 'site', 'uc']) {
+for (const name of ['home', 'site']) {
   const parts = JSON.parse(readFileSync(join(src, name, 'manifest.json'), 'utf8'));
   const out = parts.map((f) => toJs(f, readFileSync(join(src, f), 'utf8'))).join('\n') + '\n';
   const target = join(root, 'public', 'identity', `${name}.js`);

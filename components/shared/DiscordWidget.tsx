@@ -2,9 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const DISCORD = "https://discord.gg/9afUNNWVM6";
-const SERVER_ID = "1546927242896998442";
-
 type Member = { username?: string; avatar_url?: string };
 type Channel = { name?: string };
 type Widget = { name?: string; presence_count?: number; members?: Member[]; channels?: Channel[] };
@@ -18,12 +15,12 @@ const BRAND =
  * server name, who is online and the voice channels once Discord answers. If the request fails
  * the block keeps the plain "Join the server" state and the button still works.
  */
-export default function DiscordWidget() {
+export default function DiscordWidget({ invite, serverId }: { invite: string; serverId: string }) {
   const [data, setData] = useState<Widget | null>(null);
 
   useEffect(() => {
     let live = true;
-    fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`)
+    fetch(`https://discord.com/api/guilds/${serverId}/widget.json`)
       .then((res) => (res.ok ? res.json() : null))
       .then((json: Widget | null) => {
         if (live && json) setData(json);
@@ -34,7 +31,7 @@ export default function DiscordWidget() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [serverId]);
 
   const online = data ? (data.presence_count ?? data.members?.length ?? 0) : 0;
   const members = (data?.members ?? []).slice(0, 4);
@@ -86,7 +83,7 @@ export default function DiscordWidget() {
           </ul>
         </div>
       </div>
-      <a className="of-dc-btn" href={DISCORD} target="_blank" rel="noopener noreferrer">
+      <a className="of-dc-btn" href={invite} target="_blank" rel="noopener noreferrer">
         Join Discord
       </a>
     </div>

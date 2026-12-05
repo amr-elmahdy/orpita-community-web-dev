@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import { getGame } from "@/content";
 import { getGameFacts } from "@/data/games";
 import { seasons } from "@/data/seasons";
@@ -75,7 +75,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="seasons/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gm sn" lang="en" dir="ltr">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />

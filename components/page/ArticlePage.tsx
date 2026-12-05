@@ -9,7 +9,7 @@ import MoreArticles from "./article/MoreArticles";
 import RevealMotion from "../shared/RevealMotion";
 import ArticleRail from "./article/ArticleRail";
 import ScrollProgress from "../shared/ScrollProgress";
-import SubNav from "./SubNav";
+import Nav from "@/components/shared/Nav";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
@@ -30,7 +30,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         <i />
       </div>
       <ScrollProgress />
-      <SubNav locale={locale} messages={messages} path={`news/${article.slug}/`} />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp cp-article ar">
         <header className={blocks[0]?.type === "facts" ? "ar-hero has-lead" : "ar-hero"}>
           <div className="ar-hero-media" aria-hidden="true">

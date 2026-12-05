@@ -2,14 +2,14 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Footer from "../../shared/Footer";
 import { SITE } from "@/lib/site";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import Arrow from "../../shared/Arrow";
 
 export default function PrivacyPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
   return <>
     <div className="quiet-bg" aria-hidden="true"><i /><i /><i /><i /></div>
-    <SubNav locale={locale} messages={messages} path="privacy/" />
+    <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
     <main id="main-content" className="cp gm privacy-page" lang="en" dir="ltr">
       <header className="gm-hero">
         <span className="gm-hero-glow" aria-hidden="true" />

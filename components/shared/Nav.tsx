@@ -3,17 +3,12 @@
  * All of it is markup on the server; NavBehaviour only opens and closes the sheet.
  */
 import Link from "next/link";
+import { NAV_LINKS } from "@/lib/site";
 import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
 import NavBehaviour from "./NavBehaviour";
 
 const BASE = "/en/";
-const LINKS: [key: string, label: string, href: string][] = [
-  ["gm", "Games", BASE + "games/"],
-  ["nw", "News", BASE + "news/"],
-  ["cm", "Seasons", BASE + "seasons/"],
-  ["ab", "About", BASE + "about/"],
-];
 
 const BARS = (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
@@ -27,29 +22,45 @@ const CROSS = (
   </svg>
 );
 
-export default function Nav({ messages, joinHref = "#join" }: { messages: Messages; joinHref?: string }) {
+export default function Nav({
+  messages,
+  joinHref = "#join",
+  homeHref,
+}: {
+  messages: Messages;
+  /** Where the Join button goes: the home page's join section, or the join page elsewhere. */
+  joinHref?: string;
+  /** Where the logo goes. Omitted on the home page, where the logo is not a link. */
+  homeHref?: string;
+}) {
   return (
     <>
       <nav>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
+        {homeHref ? (
+          <a href={homeHref} aria-label={messages.nav.logoAlt}>
+            <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
+          </a>
+        ) : (
+          <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
+        )}
         <span className="orp-word" aria-hidden="true">
           Orpita Community
         </span>
 
         <div className="nl">
-          {LINKS.map(([key, label, href]) => (
-            <a key={key} href={href}>
-              {label}
+          {NAV_LINKS.map((link) => (
+            <a key={link.label} href={link.href}>
+              {link.label}
             </a>
           ))}
         </div>
 
         <div className="orp-nm">
-          {LINKS.map(([key, label, href]) => (
-            <div className="orp-g" data-g={key} key={key}>
-              <a className="orp-tr orp-ln" href={href}>
-                {label}
+          {NAV_LINKS.map((link) => (
+            <div className="orp-g" key={link.label}>
+              <a className="orp-tr orp-ln" href={link.href}>
+                {link.label}
               </a>
             </div>
           ))}
@@ -75,9 +86,9 @@ export default function Nav({ messages, joinHref = "#join" }: { messages: Messag
           </button>
         </div>
         <div className="orp-sh-body">
-          {LINKS.map(([key, label, href]) => (
-            <a className="orp-sat orp-sln" href={href} key={key}>
-              {label}
+          {NAV_LINKS.map((link) => (
+            <a className="orp-sat orp-sln" href={link.href} key={link.label}>
+              {link.label}
             </a>
           ))}
         </div>

@@ -1,0 +1,34 @@
+name: Identity preview
+# Builds the identity-to-react branch and deploys it to one ephemeral channel on the dedicated
+# preview site (noindex), so the URL always shows the newest push:
+# orpita-community-preview--identity-<hash>.web.app
+# It never touches orpita-community.web.app and never replaces the preview site's live channel.
+on:
+  push:
+    branches: [identity-to-react]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run identity
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        id: deploy
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: orpita-community
+          channelId: identity
+          expires: 30d
+      - name: Preview URL
+        run: |
+          echo "Preview channel: ${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"

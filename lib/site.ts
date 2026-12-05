@@ -32,6 +32,60 @@ export const SITE = {
 /** The URL of one public profile, by the name the site shows. */
 export const socialUrl = (name: string): string => SITE.socials.find((s) => s.name === name)?.url ?? '';
 
+/** The site navigation, in the order the bar shows it. */
+export const NAV_LINKS: { label: string; href: string }[] = [
+  { label: 'Games', href: '/en/games/' },
+  { label: 'News', href: '/en/news/' },
+  { label: 'Seasons', href: '/en/seasons/' },
+  { label: 'About', href: '/en/about/' },
+];
+
+/** One footer link. An external link keeps its absolute address and opens in its own tab. */
+export type FooterLink = { label: string; href: string; external?: boolean };
+
+/** The footer columns, in order. */
+export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Games', href: '/en/games/' },
+      { label: 'News', href: '/en/news/' },
+      { label: 'Our Story', href: '/en/#story' },
+      { label: 'About', href: '/en/about/' },
+    ],
+  },
+  {
+    title: 'Community',
+    links: [
+      { label: 'Join Orpita', href: '/en/join/' },
+      { label: 'Seasons', href: '/en/seasons/' },
+      { label: 'Collaboration', href: '/en/under-construction/' },
+      { label: 'Orpita Game Jam', href: '/en/under-construction/' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Game industry research', href: '/en/game-research/' },
+      { label: 'Presskit', href: SITE.pressKit, external: true },
+      { label: 'Contact', href: '/en/contact/' },
+      { label: 'Privacy', href: '/en/privacy/' },
+    ],
+  },
+];
+
+/** The footer's social row, in the footer's order: the address, the six profiles, Discord. */
+export const FOOTER_SOCIALS: SocialChannel[] = [
+  { name: 'Email', url: `mailto:${SITE.email}` },
+  { name: 'Facebook', url: socialUrl('Facebook') },
+  { name: 'Instagram', url: socialUrl('Instagram') },
+  { name: 'LinkedIn', url: socialUrl('LinkedIn') },
+  { name: 'YouTube', url: socialUrl('YouTube') },
+  { name: 'itch.io', url: socialUrl('itch.io') },
+  { name: 'GitHub', url: socialUrl('GitHub') },
+  { name: 'Discord', url: SITE.discord.invite },
+];
+
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 

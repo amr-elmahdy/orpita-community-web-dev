@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
+import Nav from "@/components/shared/Nav";
 import { researchText } from "./content";
 
 /**
@@ -19,7 +19,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
         <i />
         <i />
       </div>
-      <SubNav locale={locale} messages={messages} path="game-research/" />
+      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
       <main id="main-content" className="cp gm rs">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />

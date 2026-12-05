@@ -1,3 +1,3 @@
-/* loads the home script on /en/, the nav and footer builder on under-construction, the shared nav and footer script on other /en pages */
-(function(){var p=location.pathname.replace(/\/+$/,'/'),home=/^\/en\/$/.test(p),s=document.createElement('script');
-s.src=home?'/identity/home.js':(p==='/en/under-construction/'?'/identity/uc.js':(p.indexOf('/en/')===0?'/identity/site.js':''));if(!s.src)return;s.async=false;document.head.appendChild(s)})();
+/* loads the home bundle on /en/ and the shared bundle on the other English pages */
+(function(){var p=location.pathname.replace(/\/+$/,'/'),s=document.createElement('script');
+s.src=/^\/en\/$/.test(p)?'/identity/home.js':(p.indexOf('/en/')===0?'/identity/site.js':'');if(!s.src)return;s.async=false;document.head.appendChild(s)})();
