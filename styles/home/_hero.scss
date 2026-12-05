@@ -54,31 +54,6 @@
     scale: 0.96 1.05;
   }
 }
-.ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  border: 1px dashed var(--line);
-  translate: -50% -50%;
-  animation: rot var(--t) linear infinite;
-  pointer-events: none;
-}
-.ring i {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  translate: -50% -50%;
-  padding: $space-2 $space-3;
-  border-radius: $radius-pill;
-  font: 500 12px "JetBrains Mono";
-  color: var(--v5);
-  background: linear-gradient(135deg, $c-white-22, $c-white-08);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(10px);
-  white-space: nowrap;
-  animation: rot var(--t) linear infinite reverse;
-}
 @keyframes rot {
   to {
     rotate: 360deg;
@@ -89,16 +64,6 @@
   height: 380px;
   --t: 38s;
   animation-direction: reverse;
-}
-.ring b {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--v4);
-  box-shadow: 0 0 16px var(--v3);
-  left: 12%;
-  bottom: 12%;
 }
 .say {
   position: absolute;
@@ -120,36 +85,6 @@
 .say.on {
   opacity: 1;
   transform: none;
-}
-.pill {
-  display: inline-flex;
-  gap: $space-2;
-  align-items: center;
-  padding: $space-1 $space-3 $space-1 $space-1;
-  border-radius: $radius-pill;
-  border: 1px solid var(--line);
-  background: $c-white-08;
-  color: var(--mute);
-  font-size: $fs-sm;
-  backdrop-filter: blur(10px);
-}
-.pill b {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  background: linear-gradient(135deg, var(--v3), var(--v2));
-  color: $c-white;
-  font: 600 12px Sora;
-  padding: $space-1 $space-2;
-  border-radius: $radius-pill;
-}
-.pill b:before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $c-white;
-  animation: pl 1.6s infinite;
 }
 @keyframes pl {
   50% {
