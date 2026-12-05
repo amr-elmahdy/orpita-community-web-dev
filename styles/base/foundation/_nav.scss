@@ -1,0 +1,119 @@
+@use "../tokens" as *;
+
+/* ===== nav ===== */
+nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $z-sticky;
+  width: calc(100% - 24px);
+  max-width: 940px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-2 $space-2 $space-2 $space-4;
+  border-radius: $radius-pill;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, $c-white-14, $c-white-05);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    0 10px 40px -10px $c-ink-9,
+    inset 0 1px $c-white-22;
+  animation: navin 1s var(--ease) both 0.2s;
+}
+@keyframes navin {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30px);
+    filter: blur(10px);
+  }
+}
+nav img {
+  height: 28px;
+  display: block;
+}
+.nl {
+  display: none;
+  gap: $space-6;
+  font-size: $fs-base;
+  font-weight: 500;
+}
+.nl a {
+  color: var(--mute);
+  text-decoration: none;
+  transition: 0.3s;
+}
+.nl a:hover {
+  color: $c-white;
+}
+.nr {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+}
+/* Buttons live in base/_button.scss: one definition plus its variants. */
+@keyframes hit {
+  0% {
+    filter: blur(0);
+  }
+  25% {
+    filter: blur(5px);
+    letter-spacing: 0.06em;
+    transform: translate(calc(var(--x) + 6px), var(--y)) skewX(-8deg);
+  }
+  60% {
+    filter: blur(1px);
+    transform: translate(calc(var(--x) - 2px), var(--y));
+  }
+  100% {
+    filter: blur(0);
+  }
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.sw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.05em 0.12em;
+  margin: 0 -0.05em;
+}
+.sw i {
+  --i: 0;
+  display: inline-block;
+  font-style: normal;
+  transform: translateX(-0.6em) skewX(-24deg);
+  opacity: 0;
+  filter: blur(12px);
+  transition:
+    transform 1.1s var(--ease),
+    opacity 0.8s,
+    filter 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 40ms + var(--d, 0s));
+}
+.in .sw i {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.static .rv,
+.static .sw i,
+.static .rv * {
+  transition: none !important;
+}
+.static .rv {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.static .sw i {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

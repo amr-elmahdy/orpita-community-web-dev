@@ -1,0 +1,230 @@
+@use "../tokens" as *;
+
+// Design tokens, resets, background stack, nav, buttons, glass surfaces.
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* Single source of truth for the site theme: the palette locked on the home
+   screen. Every partial consumes these variables; pages declare no colours of
+   their own (one-off decorative alpha values excepted). */
+:root {
+  /* Surfaces and ink */
+  --bg: #040316;
+  --ink: #f5f0f8;
+  --mute: #d2d3da;
+  --line: rgba(201, 184, 255, 0.18);
+  /* Glass ramps (translucent over --bg) */
+  --v1: rgba(34, 27, 78, 0.6);
+  --v2: rgba(46, 37, 104, 0.6);
+  /* Violet ramp */
+  --v3: #6a46b8;
+  --v4: #b9a4ff;
+  --v4-hi: #c9b8ff; /* a custom property cannot take a Sass variable without interpolation, and interpolating costs an extra rule in the audit */
+  --v5: #ede8ff;
+  /* Bright accents for glows and gradient highlights */
+  --accent: #7c5cff;
+  --accent-deep: #4a2fe0;
+  /* Solid deep violet for gradient stops and text on accents */
+  --deep: #2a1a8c;
+  /* Mono stack, identical to the fallback the pages already pass for this property, so
+     defining it here changes no glyph. */
+  --font-mono: #{$font-mono};
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mx: 50vw;
+  --my: 30vh;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */
+  background-image: radial-gradient(
+    75% 40% at 100% 100%,
+    $c-violet-12,
+    transparent 72%
+  );
+  color: var(--ink);
+  font:
+    400 16px/1.65 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page
+     shorter than the screen puts the footer on the bottom edge instead of ending
+     mid-screen. Flex, not position: fixed, so it still follows the content on long
+     pages and never covers anything. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+small {
+  font-size: $fs-xs;
+}
+h1,
+h2,
+h3,
+.d {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.mono {
+  font:
+    500 12px/1 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 $space-5;
+}
+.grad {
+  background: linear-gradient(
+    100deg,
+    $c-white,
+    var(--v5) 30%,
+    var(--v3) 75%,
+    var(--v2)
+  );
+  background-size: 200% 100%;
+  color: transparent;
+  animation: gs 7s ease-in-out infinite alternate;
+}
+@keyframes gs {
+  to {
+    background-position: 100% 0;
+  }
+}
+.mesh i {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  opacity: 0.6;
+}
+.mesh i:nth-child(1) {
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(circle, var(--accent-deep), transparent 65%);
+  top: -25vmax;
+  left: -20vmax;
+  animation: dr1 22s ease-in-out infinite alternate;
+}
+.mesh i:nth-child(2) {
+  width: 50vmax;
+  height: 50vmax;
+  background: radial-gradient(circle, var(--deep), transparent 65%);
+  bottom: -20vmax;
+  right: -15vmax;
+  animation: dr2 26s ease-in-out infinite alternate;
+}
+.mesh i:nth-child(3) {
+  width: 34vmax;
+  height: 34vmax;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 53%, transparent), transparent 65%);
+  top: 30vh;
+  left: 35vw;
+  animation: dr3 30s ease-in-out infinite alternate;
+  opacity: 0.35;
+}
+@keyframes dr1 {
+  to {
+    transform: translate(18vmax, 12vmax) scale(1.2);
+  }
+}
+@keyframes dr2 {
+  to {
+    transform: translate(-16vmax, -10vmax) scale(1.15);
+  }
+}
+@keyframes dr3 {
+  to {
+    transform: translate(-22vw, 18vh) scale(0.8);
+  }
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask: radial-gradient(
+    ellipse 90% 90% at 50% 30%,
+    $c-black 20%,
+    transparent 80%
+  );
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
+}
+.grid.hi {
+  background-image:
+    linear-gradient($c-violet-43 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-43 1px, transparent 1px);
+  -webkit-mask: radial-gradient(
+    circle 240px at var(--mx) var(--my),
+    $c-black,
+    transparent 70%
+  );
+  mask: radial-gradient(
+    circle 240px at var(--mx) var(--my),
+    $c-black,
+    transparent 70%
+  );
+}
+@keyframes bm {
+  from {
+    top: -260px;
+  }
+  to {
+    top: 100%;
+  }
+}
+#net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+.prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--v2), var(--v4));
+  z-index: $z-nav;
+}
+main,
+nav,
+footer {
+  position: relative;
+  z-index: 2;
+}
+main {
+  overflow: clip;
+  /* The one part of the page that grows, so the footer is pushed to the bottom edge. */
+  flex: 1 0 auto;
+}
