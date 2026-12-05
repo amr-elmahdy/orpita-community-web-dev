@@ -83,10 +83,6 @@
   color: $c-purple-38;
   margin: $space-3 0 $space-3;
 }
-.gd-lead {
-  color: $c-purple-39;
-  max-width: 330px;
-}
 .game-dossier dl {
   margin: $space-5 0 $space-5;
   border-top: 1px solid var(--line);
@@ -99,14 +95,6 @@
   border-bottom: 1px solid var(--line);
   font-size: $fs-2xs;
   line-height: 1.6;
-}
-.game-dossier dt {
-  color: $c-violet-66;
-}
-.game-dossier dd {
-  margin: 0;
-  text-align: right;
-  color: $c-purple-39;
 }
 @include desktop-up {
   .gs {
@@ -213,3 +201,173 @@
   }
 }
 
+
+
+// moved here so this component has a single owner
+.gt i {
+  display: none;
+}
+.gt.on i {
+  animation: none;
+}
+.gt {
+  --game-progress: 0;
+}
+.gt.on .thumb-progress rect {
+  opacity: 1;
+}
+.gt.on {
+  border-color: $c-purple-18;
+  box-shadow: 0 10px 28px -16px $c-violet-31;
+}
+.dossier-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: $space-4 $space-4 $space-4;
+  scrollbar-width: thin;
+  scrollbar-color: $c-purple-21 transparent;
+  scrollbar-gutter: stable;
+}
+.dossier-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.dossier-scroll::-webkit-scrollbar-thumb {
+  background: $c-purple-21;
+  border-radius: $radius-sm;
+}
+.dossier-scroll:focus-visible {
+  outline: 1px solid $c-purple-25;
+  outline-offset: -1px;
+  border-radius: $radius-md;
+}
+.product-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+  border-top: 1px solid var(--line);
+  margin-top: $space-5;
+  padding-top: $space-4;
+}
+.product-metrics span {
+  display: block;
+  font-size: $fs-2xs;
+  color: $c-purple-34;
+  margin-bottom: $space-2;
+}
+.product-metrics strong {
+  font-size: $fs-xl;
+  font-weight: 500;
+  line-height: 1.3;
+  color: $c-purple-41;
+  letter-spacing: -0.035em;
+}
+.platforms {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: $space-2 $space-3;
+}
+.platforms span {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+}
+.platforms img {
+  width: 16px;
+  height: 15px;
+  display: block;
+}
+.jam-details {
+  padding-top: $space-1;
+}
+.jam-details h4 {
+  font-size: $fs-xs;
+  color: $c-violet-74;
+  line-height: 1.8;
+  font-weight: 500;
+  margin: $space-2 0 $space-3;
+}
+.jam-results {
+  display: grid;
+  gap: 0;
+}
+.jam-results > div {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-2 0;
+  border-bottom: 1px solid var(--line);
+  font-size: $fs-2xs;
+  color: $c-violet-73;
+}
+.jam-results strong {
+  font-weight: 500;
+  color: $c-purple-41;
+}
+.jam-empty {
+  font-size: $fs-2xs;
+  line-height: 1.8;
+  color: $c-purple-32;
+  margin-top: $space-2;
+}
+a.btn:not(.s) {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, $c-violet-44, $c-indigo-9);
+  box-shadow:
+    inset 0 1px $c-white-25,
+    0 12px 30px -20px $c-violet-27;
+  color: $c-white;
+  backdrop-filter: blur(16px);
+  gap: $space-3;
+}
+.btn:before {
+  display: none;
+}
+.btn:hover:not(.s) {
+  border-color: $c-violet-40;
+  background-color: $c-violet-18;
+}
+.btn:focus-visible .link-arrow {
+  transform: translateX(4px);
+}
+.btn.s {
+  border: 0;
+  background: $c-violet-20;
+  box-shadow: none;
+  font: 600 $fs-sm Sora;
+  gap: $space-3;
+}
+.btn.s:not(.sm, .news-primary) {
+  min-height: 50px;
+}
+.nav .btn .link-arrow {
+  width: 16px;
+  height: 16px;
+}
+.cta .btn {
+  color: $c-white;
+}
+.rating-value {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  white-space: nowrap;
+}
+.rating-value svg {
+  width: 20px;
+  height: 20px;
+  fill: $c-purple-40;
+  flex-shrink: 0;
+}
+.rating-value small {
+  font-size: $fs-2xs;
+  letter-spacing: 0;
+  color: $c-violet-73;
+}
+
+@include reduced-motion {
+  .btn:hover .link-arrow {
+    transform: none;
+  }
+}

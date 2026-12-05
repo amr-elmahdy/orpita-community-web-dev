@@ -55,10 +55,6 @@
   align-items: center;
   margin: $space-1 0 $space-2;
 }
-.game-dossier:focus-visible {
-  outline: 1px solid $c-violet-78;
-  outline-offset: 3px;
-}
 .game-dossier dl {
   margin: $space-4 0;
 }
@@ -66,9 +62,6 @@
   padding: $space-2 0;
   min-height: 36px;
   align-items: center;
-}
-.game-dossier dt {
-  flex-shrink: 0;
 }
 .gside {
   padding-bottom: 0;
@@ -116,15 +109,6 @@
   }
 }
 
-.gt i {
-  display: none;
-}
-.gt.on i {
-  animation: none;
-}
-.gt {
-  --game-progress: 0;
-}
 .thumb-progress {
   position: absolute;
   inset: 0;
@@ -148,13 +132,6 @@
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 * (1 - var(--game-progress)));
   opacity: 0;
-}
-.gt.on .thumb-progress rect {
-  opacity: 1;
-}
-.gt.on {
-  border-color: $c-purple-18;
-  box-shadow: 0 10px 28px -16px $c-violet-31;
 }
 
 @include desktop-up {
