@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
 const PORT = 4301;
+// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const shots = process.env.SHOTS_DIR || '/tmp/shots';
 fs.mkdirSync(shots, { recursive: true });
 const server = await serve('out', PORT);
@@ -31,8 +33,8 @@ for (const locale of ['en', 'ar']) for (const [path, name] of pages) for (const 
   const t = `${locale} ${name} @${w}`;
   check(`${t} status 200`, res.status() === 200);
   check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
-  check(`${t} canonical`, info.canon?.endsWith(`/${locale}/${path}/`), info.canon);
-  check(`${t} noindex`, /noindex/.test(info.robots || ''));
+  check(`${t} canonical is the English URL`, info.canon?.endsWith(`/en/${path}/`), info.canon);
+  check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} no horizontal overflow`, info.sw <= info.cw, `${info.sw}/${info.cw}`);
   check(`${t} no broken images`, info.broken === 0);
   check(`${t} no console errors`, errors.length === 0, errors.join(' | '));
