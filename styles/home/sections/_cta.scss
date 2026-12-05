@@ -1,0 +1,35 @@
+@use "../../base/tokens" as *;
+
+.cta:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient($c-white-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+}
+.cta > * {
+  position: relative;
+}
+.cta .mini {
+  width: 84px;
+  margin: 0 auto $space-4;
+  filter: drop-shadow(0 0 24px $c-white-66);
+  animation: bob 3s ease-in-out infinite;
+}
+.cta h2 {
+  margin: $space-3 0 $space-3;
+}
+.cta p {
+  color: $c-violet-80;
+  max-width: 420px;
+  margin: 0 auto $space-6;
+}
+.cta .btn {
+  background: $c-white;
+  color: var(--deep);
+  box-shadow: 0 16px 40px -12px $c-black-99;
+}

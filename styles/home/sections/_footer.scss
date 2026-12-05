@@ -1,0 +1,16 @@
+@use "../../base/tokens" as *;
+
+footer {
+  margin-top: $space-10;
+  border-top: 1px solid var(--line);
+  padding: $space-7 0;
+  color: var(--mute);
+  font-size: $fs-base;
+}
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+/* sidekick */

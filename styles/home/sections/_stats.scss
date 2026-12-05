@@ -1,0 +1,55 @@
+@use "../../base/tokens" as *;
+
+.cell {
+  padding: $space-6;
+  overflow: hidden;
+}
+.big {
+  font: 800 clamp(56px, 16vw, 96px) Sora;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+.cell p {
+  color: var(--mute);
+  font-size: $fs-base;
+  margin-top: $space-2;
+  max-width: 380px;
+}
+.rank {
+  margin-top: $space-5;
+  position: relative;
+  height: 44px;
+}
+.rank .tr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: 4px;
+  border-radius: $radius-xs;
+  background: $c-white-14;
+}
+.rank .fl {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  height: 4px;
+  width: 0;
+  border-radius: $radius-xs;
+  background: linear-gradient(90deg, var(--v2), var(--v5));
+  transition: width 2.4s var(--ease) 0.3s;
+}
+.in .rank .fl {
+  width: 5.5%;
+}
+.rank small {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  font: 500 12px "JetBrains Mono";
+  color: var(--mute);
+}
+.tl.in:before {
+  transform: none;
+}
+/* news */

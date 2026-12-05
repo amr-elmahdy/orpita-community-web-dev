@@ -1,0 +1,27 @@
+@use "../../base/tokens" as *;
+
+.kick {
+  display: none;
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 45;
+  display: flex;
+  align-items: flex-end;
+  gap: $space-2;
+  pointer-events: none;
+}
+.kick .mini {
+  width: 38px;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 80%, transparent));
+  animation: bob 3.5s ease-in-out infinite;
+}
+.kick .say {
+  position: static;
+  opacity: 0;
+  transition: 0.5s var(--ease);
+  font-size: $fs-xs;
+}
+.kick .say.on {
+  opacity: 1;
+}
