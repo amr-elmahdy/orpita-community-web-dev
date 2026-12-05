@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
       canonical: canonicalFor('en'),
-      /* Arabic is closed: no alternate points at /ar/, and the canonical is always English. */
+      /* The site is English-only: the canonical is always the English URL. */
       languages: { en: canonicalFor('en'), 'x-default': canonicalFor('en') },
     },
     openGraph: {

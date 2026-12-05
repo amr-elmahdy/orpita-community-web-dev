@@ -28,7 +28,7 @@ export interface NewsRow {
 /** Month and year as a short label: "October 2026" becomes "Oct 2026". */
 export const shortDate = (time: number) => new Date(time).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-/** One row per article, built from the article data. English text on both language routes until the Arabic text exists. */
+/** One row per article, built from the article data. */
 export function newsRows(locale: Locale): NewsRow[] {
   return articles.map((a) => {
     const t = a.text.en;

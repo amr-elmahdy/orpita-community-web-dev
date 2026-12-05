@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="en" dir="ltr">
       <body>
-        <SubNav locale="en" messages={getMessages('en')} path="" noLang />
+        <SubNav locale="en" messages={getMessages('en')} path="" />
         <NotFoundPage />
         <Footer messages={getMessages('en')} />
       </body>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Arrow from "../../shared/Arrow";
 
 const GLYPHS = "#%&@01<>/\\|";
@@ -40,13 +41,11 @@ export default function NotFoundPage() {
   const [path, setPath] = useState<string | null>(null);
   const [reduced, setReduced] = useState(false);
   const [boom, setBoom] = useState(0);
-  const [loc, setLoc] = useState("en");
   const decoded = useDecode(path, reduced);
 
   useEffect(() => {
     const p = decodeURI(location.pathname).slice(0, 48);
     setPath(p || "/");
-    setLoc(/^\/ar(\/|$)/i.test(location.pathname) ? "ar" : "en");
     const r = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduced(r);
     if (r) return;
@@ -134,12 +133,12 @@ export default function NotFoundPage() {
             <span>Signal lost at</span> <code dir="ltr">{decoded || "\u00a0"}</code>
           </p>
           <div className="nf-actions">
-            <a className="btn" href={`/${loc}/`}>
+            <Link className="btn" href="/en/">
               Back to Orpita <Arrow />
-            </a>
-            <a className="nf-ghost" href={`/${loc}/games/`}>
+            </Link>
+            <Link className="nf-ghost" href="/en/games/">
               Browse games <Arrow />
-            </a>
+            </Link>
           </div>
         </div>
       </main>

@@ -29,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <i />
         <i />
       </div>
-      <Nav locale={locale} messages={messages} />
+      <Nav messages={messages} />
       <main id="main-content" tabIndex={-1}>
         <Hero messages={messages} />
         <Ticker t={messages.ticker} />

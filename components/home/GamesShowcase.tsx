@@ -219,10 +219,8 @@ export default function GamesShowcase({
   const onThumbKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = list.length;
     let next = i;
-    // Thumbnails run right to left in Arabic, so the arrow keys swap.
-    const rtl = document.documentElement.dir === "rtl";
-    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = (i + 1) % n;
-    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = (i + n - 1) % n;
+    if (e.key === "ArrowRight") next = (i + 1) % n;
+    else if (e.key === "ArrowLeft") next = (i + n - 1) % n;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = n - 1;
     else return;
