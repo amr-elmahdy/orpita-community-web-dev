@@ -2,6 +2,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";
+import { roles } from "@/data/roles";
 import Arrow from "../shared/Arrow";
 
 export default function Join({
@@ -21,6 +22,8 @@ export default function Join({
   memberOnly?: boolean;
 }) {
   const t = messages.join;
+  /* The role icons and names, in one rail above the member button. */
+  const roleLabels = messages.how.roles;
   return (
     <section className="cta closing-connect" id="join">
       <div className="closing-intro">
@@ -31,6 +34,14 @@ export default function Join({
         <article className="closing-path">
           <h3>{t.memberTitle}</h3>
           <p>{t.memberText}</p>
+          <div className="orp-roles" aria-hidden="true">
+            {roles.map((role, i) => (
+              <span className="orp-role" key={roleLabels[i]}>
+                {role.icon}
+                <b>{roleLabels[i].replace(/\s*\(.*\)\s*$/, "")}</b>
+              </span>
+            ))}
+          </div>
           <a className="btn" href={memberHref ?? `/${locale}/join/`}>
             {memberCta ?? t.memberCta}
             <Arrow />
