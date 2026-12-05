@@ -16,9 +16,6 @@ html.gp-locked {
 }
 .gp-ratings-grid {
   display: flex;
-  flex-direction: column;
-  gap: $space-6;
-  padding: $space-6 $space-5;
 }
 .gp-overall {
   order: -1;
@@ -39,8 +36,6 @@ html.gp-locked {
 }
 .gp-big-star b {
   grid-area: 1 / 1;
-  font-size: $fs-3xl;
-  padding-top: $space-2;
   color: var(--ink);
 }
 .gp-cats {
@@ -75,8 +70,6 @@ html.gp-locked {
   fill: var(--v4);
 }
 .gp-cats small {
-  min-width: 78px;
-  font-size: $fs-xs;
   color: var(--mute);
   opacity: 0.8;
 }
@@ -95,8 +88,6 @@ html.gp-locked {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: $space-2;
 }
 .gp-records li {
   display: flex;
@@ -168,7 +159,6 @@ html.gp-locked {
 }
 .gp-big-star .gp-star-line {
   stroke: var(--v4);
-  stroke-opacity: 0.7;
   stroke-width: 0.8;
 }
 .gp-ratings-grid {
@@ -183,9 +173,6 @@ html.gp-locked {
   width: 112px;
   text-align: center;
   font-size: $fs-xs;
-}
-.gp-big-star b {
-  font-size: $fs-2xl;
 }
 .gp-cats {
   min-width: 0;
@@ -240,14 +227,6 @@ html.gp-locked {
     }
 }
 /* Records */
-.gp-records ul {
-  gap: $space-2;
-}
-.gp-records li {
-  padding: $space-2 $space-1 $space-3;
-  border-radius: $radius-lg;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
-}
 .gp-wreath-inner {
   flex-direction: column;
   align-content: center;

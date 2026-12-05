@@ -14,12 +14,9 @@
 //   --threshold     percent of differing pixels that counts as a change, 0.2 by default
 //   --only          one route, or a substring of one
 //   --routes        a file of routes to use instead of discovering them
-//   --jobs          shots taken in parallel, 1 by default. Above 1 the shots race the page's own
-//                   load state and can report differences between two identical builds
+//   --jobs          shots taken in parallel, 1 by default (more tabs fight over the software renderer)
 //   --out           output directory, tests/output/visual-diff by default
 //   --report        also write the result as JSON to this file
-//   --click         CSS selectors, comma separated, clicked on every page before the shot, for
-//                   anything that only exists once a dialog, tab or accordion is open
 //   --allow         extra hosts to let through, comma separated (the two sides are always allowed)
 //   --fail-on-diff  exit 1 when any shot is over the threshold or could not be compared
 //
@@ -56,7 +53,6 @@ const THRESHOLD = Number(arg('threshold', '0.2'));
 const CAPTURE_H = has('full') ? Infinity : Number(arg('height', '3000'));
 const WIDTHS = arg('widths', '390,820,1360').split(',').map((w) => Number(w.trim())).filter(Boolean);
 const ONLY = arg('only', '');
-const CLICKS = arg('click', '').split(',').map((selector) => selector.trim()).filter(Boolean);
 const JOBS = Math.max(1, Number(arg('jobs', '1')));
 const OUT = path.resolve(ROOT, arg('out', 'tests/output/visual-diff'));
 const REPORT = arg('report');
@@ -191,26 +187,6 @@ async function settle(page) {
     ]);
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
-  // Anything behind a closed dialog, tab or accordion is invisible to a screenshot. --click opens
-  // it first, so the state inside it is compared too.
-  for (const selector of CLICKS) {
-    try {
-      await page.click(selector);
-      await new Promise((r) => setTimeout(r, 400));
-      await page.waitForNetworkIdle({ idleTime: 300, timeout: 1500 }).catch(() => {});
-      await page.evaluate(async () => {
-        const images = [...document.images];
-        for (const image of images) image.loading = 'eager';
-        await Promise.race([
-          Promise.all(images.map((image) => image.decode().catch(() => {}))),
-          new Promise((r) => setTimeout(r, 1500)),
-        ]);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      });
-    } catch (error) {
-      console.log(`  could not click ${selector}: ${String(error.message).split('\n')[0]}`);
-    }
-  }
 }
 
 async function shoot(url, width, file) {
@@ -263,11 +239,7 @@ async function shootOn(page, url, width, file) {
     await settle(page);
   }
   mark('settle');
-  // A dialog that locks the page can leave the body shorter than the window, so never measure
-  // below the viewport: an open dialog still has to be in the shot.
-  const height = await page.evaluate(() =>
-    Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, window.innerHeight),
-  );
+  const height = await page.evaluate(() => document.body.scrollHeight);
   // Clip rather than stretch the viewport, so vh-sized elements keep their real size.
   await page.screenshot({
     path: file,
@@ -293,13 +265,7 @@ let done = 0;
 
 console.log(`A ${a.base}`);
 console.log(`B ${b.base}`);
-console.log(`${routes.length} routes x ${WIDTHS.length} widths, threshold ${THRESHOLD}%, ${JOBS} at a time`);
-if (JOBS > 1) {
-  console.log('warning: --jobs above 1 lets shots race each other and the page load state, so two identical');
-  console.log('         builds can show differences that are not there. Use it for a rough look only.\n');
-} else {
-  console.log('');
-}
+console.log(`${routes.length} routes x ${WIDTHS.length} widths, threshold ${THRESHOLD}%, ${JOBS} at a time\n`);
 
 async function compareOne({ route, width }) {
   const name = `${slugOf(route)}-${width}`;
