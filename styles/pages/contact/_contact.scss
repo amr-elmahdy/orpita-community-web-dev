@@ -1,4 +1,4 @@
-/* ===== Contact page: one hero, four doors, a small social row, the address once ===== */
+/* ===== Contact page: four doors, then the address once and the footer's social row ===== */
 @use "../../base/tokens" as *;
 
 /* Small mono label above the hero title, same as the other pages. */
@@ -10,23 +10,7 @@
   color: $c-violet-74;
 }
 
-/* The quiet second way in beside the one hero button. */
-.ct-inline {
-  font-size: $fs-base;
-  color: var(--mute);
-  text-decoration: none;
-  border-bottom: 1px solid $c-white-14;
-  padding-bottom: 2px;
-  transition: color 0.26s var(--ease), border-color 0.26s var(--ease);
-}
-
-.ct-inline:hover,
-.ct-inline:focus-visible {
-  color: $c-white;
-  border-color: $c-white-1f;
-}
-
-/* Four doors: one row on desktop, two by two on a tablet, one column on a phone. */
+/* Four doors: full cards that carry the page, two across once there is room. */
 .ct-grid {
   display: grid;
   gap: $space-3;
@@ -37,309 +21,107 @@
 
 .ct-card {
   display: grid;
-  gap: $space-2;
+  gap: $space-3;
   align-content: start;
-  padding: $space-4;
+  padding: $space-6;
   border-radius: $radius-lg;
+  border: 1px solid var(--line);
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  box-shadow: inset 0 1px $c-white-14;
 }
 
 .ct-card h2 {
   margin: 0;
-  font-size: $fs-md;
+  font-family: $font-display;
+  font-size: $fs-lg;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .ct-card p {
   margin: 0;
+  max-width: 42ch;
   font-size: $fs-base;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--mute);
 }
 
-.ct-link {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  margin-top: $space-1;
-  font-size: $fs-base;
-  color: var(--v4);
-  text-decoration: none;
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-2;
 }
 
-.ct-link svg {
-  width: 14px;
-  height: 14px;
+/* The address, once, as a line with the copy control beside it. */
+.ct-foot {
+  padding-bottom: $space-8;
 }
 
-.ct-link:hover,
-.ct-link:focus-visible {
-  color: $c-white;
-}
-
-/* Social: one quiet row of marks, not six boxes. */
-.ct-social-title {
-  margin: 0 0 $space-3 !important;
-  font: 500 12px/1 $font-mono;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $c-violet-74;
-}
-
-.ct-icons {
+.ct-mail-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $space-2;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ct-icons a {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: $radius-pill;
-  color: var(--mute);
-  box-shadow: inset 0 0 0 1px $c-white-14;
-  transition: color 0.26s var(--ease), box-shadow 0.26s var(--ease);
-}
-
-.ct-icons svg {
-  width: 18px;
-  height: 18px;
-}
-
-.ct-icons a:hover,
-.ct-icons a:focus-visible {
-  color: $c-white;
-  box-shadow: inset 0 0 0 1px $c-white-1f;
-}
-
-/* The address, written out once, as a button that copies it. */
-.ct-mail {
-  display: inline-flex;
-  align-items: center;
   gap: $space-3;
-  padding: $space-3 $space-4;
-  border: 0;
-  border-radius: $radius-pill;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px $c-white-1f;
-  color: $c-white;
-  font: inherit;
-  cursor: pointer;
-  transition: box-shadow 0.26s var(--ease), background 0.26s var(--ease);
+  margin: 0 0 $space-5;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid var(--line);
 }
 
-.ct-mail:hover,
-.ct-mail:focus-visible {
-  background: $c-violet-12;
-  box-shadow: inset 0 0 0 1px $c-violet-22;
-}
-
-.ct-mail-text {
-  font-size: $fs-base;
-}
-
-.ct-mail-state {
-  font: 500 $fs-xs/1 $font-mono;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: $c-violet-74;
-}
-
-@include tablet-up {
-  .ct-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@include desktop-up {
-  .ct-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* ===== the closing block: address and links in one panel ===== */
-/* Same language as the home page's closing section (inset glass, one intro, one
-   action), shaped for this page. The social row and the email band it replaces
-   are gone. */
-.ct-connect {
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  max-width: 1160px;
-  width: calc(100% - 40px);
-  margin: $space-8 auto $space-8;
-  padding: $space-5;
-  border-radius: $radius-xl;
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
-  box-shadow:
-    inset 0 1px $c-purple-11,
-    0 20px 60px $c-black-22;
-  backdrop-filter: blur(20px);
-  overflow: hidden;
-}
-
-.ct-mono {
-  display: block;
-  margin-bottom: $space-3;
-  font: 500 11px/1.6 $font-mono;
+.ct-mail-label {
+  font: 500 11px/1 $font-mono;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: $c-purple-35;
 }
 
-.ct-connect-grid {
-  display: grid;
-  gap: $space-5;
-}
-
-.ct-connect-intro h2 {
-  margin: 0 0 $space-3 !important;
-  font-family: $font-display;
-  font-size: clamp(26px, 3.4vw, 40px) !important;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  text-align: left !important;
-  color: $c-purple-42;
-}
-
-.ct-connect-intro p {
-  margin: 0 !important;
-  max-width: 46ch;
-  font-size: $fs-sm !important;
-  line-height: 1.65 !important;
-  color: var(--mute) !important;
-  text-align: left !important;
-}
-
-.ct-connect-mail {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-}
-
-.ct-connect-list {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ct-connect-list a {
-  display: flex;
+.ct-mail {
+  display: inline-flex;
   align-items: center;
   gap: $space-3;
-  padding: $space-2 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: $c-purple-42;
-  font-size: $fs-base;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.24s var(--ease), border-color 0.24s var(--ease);
+  font: inherit;
+  cursor: pointer;
 }
 
-.ct-connect-list a:hover,
-.ct-connect-list a:focus-visible {
-  color: $c-white;
-  border-color: $c-white-14;
+.ct-mail-text {
+  font-size: $fs-md;
+  letter-spacing: -0.01em;
 }
 
-.ct-connect-icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
+.ct-mail-state {
+  padding: 4px 10px;
   border-radius: $radius-pill;
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
+  font: 500 $fs-xs/1 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--mute);
+  transition: color 0.24s var(--ease), box-shadow 0.24s var(--ease);
 }
 
-.ct-connect-icon svg {
-  width: 15px;
-  height: 15px;
-}
-
-.ct-connect-list a > svg:last-child {
-  width: 14px;
-  height: 14px;
-  margin-left: auto;
-  opacity: 0.5;
-}
-
-.ct-connect-foot {
-  margin: $space-5 0 0;
-  padding-top: $space-4;
-  border-top: 1px solid var(--line);
-  font-size: $fs-xs;
-}
-
-.ct-connect-foot a {
-  color: var(--mute);
-  text-decoration: none;
-  border-bottom: 1px solid $c-white-14;
-}
-
-.ct-connect-foot a:hover {
+.ct-mail:hover .ct-mail-state,
+.ct-mail:focus-visible .ct-mail-state {
   color: $c-white;
+  box-shadow: inset 0 0 0 1px $c-violet-22;
 }
 
-/* Direction A, the one the page ships: intro and address on one line, the links
-   across the panel below a hairline. */
-.ct-connect[data-variant="one-door"] .ct-connect-grid {
-  align-items: end;
-}
-
-.ct-connect[data-variant="one-door"] .ct-connect-links {
-  padding-top: $space-5;
-  border-top: 1px solid var(--line);
-}
-
-.ct-connect[data-variant="one-door"] .ct-connect-list {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 $space-5;
-}
-
-/* Direction B: the panel splits in two, the address on the left and the links as a
-   column on the right, with a hairline between them. */
-.ct-connect[data-variant="two-halves"] .ct-connect-grid {
-  align-items: start;
+/* The social row is the footer's own row: same markup, same sizes, no new styling. */
+.ct-socials .of-icons {
+  margin-top: 0;
 }
 
 @include tablet-up {
-  .ct-connect {
-    width: calc(100% - 64px);
+  .ct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4;
+  }
+
+  .ct-card {
     padding: $space-7;
-  }
-
-  .ct-connect[data-variant="one-door"] .ct-connect-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    align-items: end;
-  }
-
-  .ct-connect[data-variant="one-door"] .ct-connect-links {
-    grid-column: 1 / -1;
-  }
-
-  .ct-connect[data-variant="one-door"] .ct-connect-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .ct-connect[data-variant="two-halves"] .ct-connect-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  }
-
-  .ct-connect[data-variant="two-halves"] .ct-connect-links {
-    padding-left: $space-7;
-    border-left: 1px solid var(--line);
   }
 }
