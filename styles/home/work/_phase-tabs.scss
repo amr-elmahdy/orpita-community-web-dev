@@ -148,16 +148,6 @@
 .work-panel[hidden] {
   display: none;
 }
-.work-panel .phase-label {
-  display: block;
-  font:
-    500 12px/1.6 "JetBrains Mono",
-    monospace;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $c-violet-74;
-  margin-bottom: $space-4;
-}
 .work-panel h3 {
   font-size: clamp($fs-xl, 2.65vw, $fs-3xl);
   line-height: 1.2;
@@ -184,15 +174,6 @@
   display: block;
   height: 100%;
   width: 100%;
-}
-.work-panel.upcoming .phase-label {
-  display: inline-block;
-  border: 1px dashed var(--line);
-  padding: $space-1 $space-2;
-  border-radius: $radius-xs;
-  margin-top: -5px;
-  margin-bottom: $space-4;
-  color: $c-purple-38;
 }
 .work-panel.upcoming {
   background:
@@ -299,14 +280,6 @@
   .work-panel p {
     font-size: $fs-xs;
     line-height: 1.95;
-  }
-  .work-panel .phase-label {
-    font-size: $fs-2xs;
-    margin-bottom: $space-3;
-  }
-  .work-panel.upcoming .phase-label {
-    margin-top: 0;
-    font-size: $fs-2xs;
   }
   .phase-art {
     height: 150px;

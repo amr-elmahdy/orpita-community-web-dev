@@ -15,16 +15,6 @@
   .hero {
     padding: 120px 0 56px;
   }
-  .stage {
-    order: 0;
-    height: 640px;
-  }
-  .mascot {
-    width: 290px;
-  }
-  .scroll {
-    display: block;
-  }
   section {
     padding-top: 110px;
   }
@@ -71,50 +61,9 @@
   .hero {
     padding-top: 82px;
   }
-  .stage {
-    height: 230px;
-  }
-  .mascot {
-    width: 135px;
-  }
   h1 {
     font-size: 46px;
     margin: $space-4 0;
-  }
-  .sub {
-    font-size: $fs-md;
-    margin-bottom: $space-5;
-  }
-  .meta {
-    gap: $space-6;
-  }
-  .meta b {
-    font-size: $fs-xl;
-  }
-  .meta > div > span {
-    font-size: $fs-2xs;
-  }
-  .step {
-    grid-template-columns: 38px 1fr;
-    padding: $space-5;
-    gap: $space-2 $space-4;
-  }
-  .step .n {
-    font-size: $fs-2xl;
-    grid-row: span 2;
-  }
-  .step h3 {
-    font-size: $fs-lg;
-  }
-  .step p {
-    grid-column: 2;
-    font-size: $fs-sm;
-  }
-  .step .bar {
-    grid-column: 2;
-  }
-  .big {
-    font-size: 60px;
   }
   .news {
     gap: 0;
@@ -138,9 +87,6 @@
     aspect-ratio: 1;
     border-radius: $radius-md;
   }
-  .nc .tx {
-    padding: $space-1 0;
-  }
   .nc h3 {
     font-size: $fs-md;
   }
@@ -149,9 +95,6 @@
   }
   .nc .mono {
     font-size: $fs-2xs;
-  }
-  .kick {
-    display: none;
   }
   .gstage {
     aspect-ratio: 1;
@@ -167,25 +110,13 @@
   .gt {
     min-height: 44px;
   }
-  .rank small {
-    font-size: $fs-2xs;
-  }
 }
 @include small-screen {
   h1 {
     font-size: $fs-3xl;
   }
-  .meta {
-    gap: $space-4;
-  }
   .wrap {
     padding: 0 $space-4;
   }
-}
-.static .hero {
-  min-height: 0;
-}
-.static .rank .fl {
-  width: 5.5%;
 }
 

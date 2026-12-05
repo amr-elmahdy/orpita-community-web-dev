@@ -2,10 +2,7 @@
 // so the compiled cascade is unchanged and globals.scss keeps using this file.
 
 @forward 'sections/base';
-@forward 'sections/steps';
 @forward 'sections/gallery';
-@forward 'sections/stats';
 @forward 'sections/news-cards';
 @forward 'sections/cta';
 @forward 'sections/footer';
-@forward 'sections/kick';

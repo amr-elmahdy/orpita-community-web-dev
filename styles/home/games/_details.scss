@@ -48,11 +48,6 @@
   color: $c-violet-81;
   max-width: 340px;
 }
-.info .chip {
-  font-size: $fs-2xs;
-  padding: $space-1 $space-2;
-  letter-spacing: 0.07em;
-}
 .info .btn {
   font-size: $fs-2xs;
   padding: $space-2 $space-3;
@@ -63,10 +58,6 @@
   background: $c-purple-13;
   border-color: $c-purple-19;
   box-shadow: none;
-}
-.info .chip.a {
-  background: $c-purple-28;
-  border: 1px solid var(--line);
 }
 .game-dossier {
   min-height: 100%;
@@ -183,12 +174,6 @@
   }
   #games {
     padding-top: $space-10;
-  }
-  .info .tag {
-    gap: $space-1;
-  }
-  .info .chip {
-    font-size: $fs-2xs;
   }
   .slide:after {
     background: linear-gradient(
