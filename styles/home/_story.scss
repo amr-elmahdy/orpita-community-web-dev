@@ -613,19 +613,19 @@ h2.section-title {
   -webkit-text-fill-color: initial;
 }
 h2.section-title + p {
-  font-family: $font-display !important;
-  font-size: $fs-base !important;
-  line-height: 1.85 !important;
-  color: $c-violet-73 !important;
-  margin: $space-5 0 0 !important;
-  max-width: 590px !important;
-  text-align: left !important;
+  font-family: $font-display;
+  font-size: $fs-base;
+  line-height: 1.85;
+  color: $c-violet-73;
+  margin: $space-5 0 0;
+  max-width: 590px;
+  text-align: left;
 }
 .work-heading,
 .roles-heading,
 #story > .wrap > .sh {
-  padding-left: 0 !important;
-  text-align: left !important;
+  padding-left: 0;
+  text-align: left;
 }
 .cta h2.section-title,
 .cta h2.section-title + p {
