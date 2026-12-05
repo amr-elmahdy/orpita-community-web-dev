@@ -5,7 +5,7 @@ name: Identity preview
 # It never touches orpita-community.web.app and never replaces the preview site's live channel.
 on:
   push:
-    branches: [identity-to-react]
+    branches: [identity-to-react, identity-cleanup]
   workflow_dispatch:
 permissions:
   contents: read
