@@ -15,10 +15,6 @@ body[data-ui="identity"] .chapter-card,
 body[data-ui="identity"] #story .journey-news .nc,
 body[data-ui="identity"] .role-icon,
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after,
-body[data-ui="identity"] #join .closing-path {
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
-}
 body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border: 0;
 }
