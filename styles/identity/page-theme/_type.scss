@@ -1,0 +1,60 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+/* The palette lives once in base/_foundation.scss :root; no overrides here. */
+body[data-ui="identity"] h1,
+body[data-ui="identity"] h2,
+body[data-ui="identity"] h3,
+body[data-ui="identity"] h4,
+body[data-ui="identity"] h2.section-title,
+body[data-ui="identity"] .games-heading h2,
+body[data-ui="identity"] .work-panel h3,
+body[data-ui="identity"] .work-heading,
+body[data-ui="identity"] .game-dossier h3,
+body[data-ui="identity"] .journey-title,
+body[data-ui="identity"]
+  .journey-step:nth-last-child(2)
+  .timeline-node
+  .journey-title,
+body[data-ui="identity"] #join .closing-path h3 {
+  color: var(--v5) !important;
+}
+body[data-ui="identity"] h2.section-title + p,
+body[data-ui="identity"] .sh p,
+body[data-ui="identity"] #story > .wrap > .sh p,
+body[data-ui="identity"] .journey-news .sh p {
+  color: var(--mute) !important;
+}
+body[data-ui="identity"] .hero9 .h9-desc,
+body[data-ui="identity"] .hero9 p,
+body[data-ui="identity"] .work-panel p,
+body[data-ui="identity"] .step p,
+body[data-ui="identity"] .nc p,
+body[data-ui="identity"] .nc-copy p,
+body[data-ui="identity"] .journey-news .nc-copy p,
+body[data-ui="identity"] .chapter-card p,
+body[data-ui="identity"] .journey-next p,
+body[data-ui="identity"] #join .closing-path p,
+body[data-ui="identity"] .cta p {
+  color: var(--ink) !important;
+}
+body[data-ui="identity"] .game-dossier dt,
+body[data-ui="identity"] .product-metrics span,
+body[data-ui="identity"] .jam-results > div,
+body[data-ui="identity"] .jam-footnote {
+  color: var(--mute) !important;
+}
+body[data-ui="identity"] .game-dossier dd,
+body[data-ui="identity"] .product-metrics strong,
+body[data-ui="identity"] .role-label {
+  color: var(--ink) !important;
+}
+body[data-ui="identity"] .mono,
+body[data-ui="identity"] .timeline-node > .mono,
+body[data-ui="identity"] #join .closing-intro > .mono,
+body[data-ui="identity"] #join .closing-path > .mono,
+body[data-ui="identity"] .work-panel .phase-label,
+body[data-ui="identity"] .hero9 .h21-stats span {
+  color: var(--mute) !important;
+}

@@ -1,0 +1,96 @@
+// Split out of styles/identity/_glass-tabs.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] .mq {
+  border-block: 0 !important;
+}
+
+body[data-ui="identity"] .workflow {
+  position: relative;
+  isolation: isolate;
+}
+body[data-ui="identity"] .workflow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    $c-violet-21,
+    $c-indigo-6
+  );
+}
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-panel.upcoming,
+body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"],
+body[data-ui="identity"]
+  .work-phase:nth-last-child(n)
+  .work-tab[aria-expanded="true"] {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:before,
+body[data-ui="identity"] .work-tab[aria-expanded="true"]:after {
+  display: none !important;
+}
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(
+    145deg,
+    $c-violet-18,
+    $c-indigo-2
+  ) !important;
+  
+  
+}
+@include tablet-up {
+  body[data-ui="identity"] .workflow::after {
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    clip-path: var(--shape, inset(0 0 0 309px round 23px));
+  }
+}
+@include below-tablet {
+  body[data-ui="identity"] .workflow::after {
+    display: none;
+  }
+  body[data-ui="identity"] .work-phase.is-active {
+    background: linear-gradient(
+      145deg,
+      $c-violet-21,
+      $c-indigo-6
+    ) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
+    backdrop-filter: blur(22px) saturate(1.15) !important;
+    border-radius: $radius-xl !important;
+    overflow: hidden;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
+    border-radius: 0 !important;
+  }
+  body[data-ui="identity"]
+    .work-phase:nth-last-child(n)
+    .work-tab[aria-expanded="true"] {
+    border-radius: 0 !important;
+  }
+  body[data-ui="identity"] .work-tab:not([aria-expanded="true"]) {
+    border-radius: $radius-xl !important;
+  }
+}

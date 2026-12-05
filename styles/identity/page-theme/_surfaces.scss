@@ -1,0 +1,71 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] #roles p,
+body[data-ui="identity"] .sh > p,
+body[data-ui="identity"] section > .wrap > p {
+  color: var(--mute) !important;
+}
+
+body[data-ui="identity"] .work-panel,
+body[data-ui="identity"] .work-tab[aria-expanded="true"],
+body[data-ui="identity"] .game-dossier,
+body[data-ui="identity"] .chapter-card,
+body[data-ui="identity"] #story .journey-news .nc,
+body[data-ui="identity"] .role-icon,
+body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after,
+body[data-ui="identity"] #join .closing-path {
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+body[data-ui="identity"] .work-tab[aria-expanded="true"] {
+  border: 0 !important;
+}
+
+body[data-ui="identity"] {
+  position: relative;
+}
+body[data-ui="identity"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  /* Grid plus the fade that keeps it off the hero. The fade is a background layer, not a mask:
+     mask-image rasterised the whole document-tall layer at once, which dropped and re-drew tiles
+     while scrolling on phones. */
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--bg) 0,
+      var(--bg) calc(var(--orp-hh, 700px) - 20px),
+      transparent calc(var(--orp-hh, 700px) + 200px)
+    ),
+    linear-gradient($c-violet-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-14 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  background-position: 0 0, -28px 0, -28px 0;
+}
+body[data-ui="identity"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    $c-clear 0,
+    $c-indigo-11 45%,
+    var(--bg) 90%
+  );
+}
+body[data-ui="identity"] .hero9 {
+  background: linear-gradient(
+    to top,
+    $c-violet-56 0,
+    $c-violet-53 32%,
+    $c-indigo-5 60%,
+    $c-clear 85%
+  ) !important;
+}

@@ -1,0 +1,44 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] .btn:not(.s) {
+  background: var(--v3) !important;
+  color: $c-white !important;
+  border: 0 !important;
+  box-shadow:
+    0 14px 34px -14px $c-violet-48,
+    inset 0 1px $c-white-40 !important;
+}
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] .journey-news .btn,
+body[data-ui="identity"] #story .btn:not(.s),
+body[data-ui="identity"] .info .btn {
+  background: $c-violet-18 !important;
+  color: $c-white !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+body[data-ui="identity"] .info .game-actions .btn:not(.s) {
+  background: var(--v3) !important;
+  color: $c-white !important;
+  border: 0 !important;
+}
+body[data-ui="identity"] .mq {
+  background: linear-gradient(
+    90deg,
+    var(--bg),
+    $c-violet-8 50%,
+    var(--bg)
+  ) !important;
+  
+}
+body[data-ui="identity"] .mq .mqt span,
+body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
+  color: var(--mute) !important;
+}
+body[data-ui="identity"] .mqt span:after {
+  background: $c-accent-mid !important;
+  box-shadow: 0 0 14px $c-accent-mid !important;
+}

@@ -1,0 +1,31 @@
+// Split out of styles/identity/_glass-tabs.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] .gstage,
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] .journey-next .btn,
+body[data-ui="identity"] .info .btn,
+body[data-ui="identity"] .work-tab .num,
+body[data-ui="identity"] .role-icon .role-new,
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] #story .btn:not(.s),
+body[data-ui="identity"] .info .btn:not(:first-child) {
+  background: $c-violet-20 !important;
+}
+
+body[data-ui="identity"] .work-tab .num {
+  background: $c-ink-2 !important;
+}
+
+body[data-ui="identity"] .upcoming-tag,
+body[data-ui="identity"] .work-panel.upcoming .phase-label {
+  background: $c-ink-2 !important;
+}

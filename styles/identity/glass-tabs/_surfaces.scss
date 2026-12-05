@@ -1,0 +1,33 @@
+// Split out of styles/identity/_glass-tabs.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+/* v4: one-shape tabs, no outlines, deeper glass */
+body[data-ui="identity"] .game-dossier,
+body[data-ui="identity"] .chapter-card,
+body[data-ui="identity"] #story .journey-news .nc,
+body[data-ui="identity"] .role-icon,
+body[data-ui="identity"] #join .closing-path {
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
+  backdrop-filter: blur(22px) saturate(1.15) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-ui="identity"] .cta,
+body[data-ui="identity"] #join.closing-connect {
+  background: radial-gradient(
+    70% 110% at 20% 0,
+    $c-violet-28,
+    $c-indigo-4 55%,
+    $c-indigo-7
+  ) !important;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 0 !important;
+  box-shadow: none !important;
+}
