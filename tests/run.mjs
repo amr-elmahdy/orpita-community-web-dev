@@ -41,7 +41,9 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   check('HTML has the first game dossier', html.includes('Visual novel') && html.includes('Spooktober VN Jam 2026'));
   check('HTML has 12 timeline cards', (html.match(/id="chapter-pop-\d+"/g) || []).length === 12);
   check('HTML has 3 news cards', (html.match(/class="glass nc sp"/g) || []).length === 3);
-  check('HTML has noindex meta', /<meta name="robots" content="noindex, ?nofollow"/.test(html));
+  // robots follows the build mode: a preview build is noindex, an indexable one is index.
+  const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
+  check(`HTML robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /<meta name="robots" content="index, ?follow"/.test(html) : /<meta name="robots" content="noindex, ?nofollow"/.test(html));
   check('HTML has canonical', html.includes('<link rel="canonical" href="https://orpita-community.web.app/en/"'));
   check('HTML has og:image 1200x630', html.includes('og:image:width" content="1200"') && html.includes('og:image:height" content="630"'));
   const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
