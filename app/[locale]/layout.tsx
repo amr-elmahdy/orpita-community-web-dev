@@ -22,13 +22,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // Previews stay out of search results; only a production build with NEXT_PUBLIC_INDEXABLE=1 is indexable.
     robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
-      canonical: url,
-      languages: { en: canonicalFor('en'), ar: canonicalFor('ar'), 'x-default': canonicalFor('en') },
+      canonical: canonicalFor('en'),
+      /* Arabic is closed: no alternate points at /ar/, and the canonical is always English. */
+      languages: { en: canonicalFor('en'), 'x-default': canonicalFor('en') },
     },
     openGraph: {
       type: 'website',
       locale: messages.meta.ogLocale,
-      alternateLocale: locales.filter((l) => l !== locale).map((l) => getMessages(l).meta.ogLocale),
       siteName: messages.meta.siteName,
       title: messages.meta.title,
       description: messages.meta.socialDescription,

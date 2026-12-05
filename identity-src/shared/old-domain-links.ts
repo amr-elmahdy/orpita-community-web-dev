@@ -5,7 +5,6 @@
 (function () {
   const PAGES: Record<string, true> = {
     "/en/": true,
-    "/ar/": true,
     "/en/games/": true,
     "/en/news/": true,
     "/en/about/": true,

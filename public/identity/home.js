@@ -5198,7 +5198,6 @@ window.__orpBuildNav = () => window.__orpBuildNavCore({ skipArabic: true });
 (function () {
     const PAGES = {
         "/en/": true,
-        "/ar/": true,
         "/en/games/": true,
         "/en/news/": true,
         "/en/about/": true,
