@@ -41,7 +41,7 @@ body[data-ui="identity"] .work-panel.upcoming::before,
 body[data-ui="identity"] .work-panel.upcoming::after {
   display: none !important;
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .jam-diagram .phase-diagram::before {
     width: 118px;
     height: 71px;

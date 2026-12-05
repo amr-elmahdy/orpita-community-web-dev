@@ -28,9 +28,7 @@ html.gp-locked {
   gap: $space-2;
   color: var(--mute);
 }
-.gp-overall small {
-  color: var(--mute);
-}
+
 .gp-big-star {
   position: relative;
   display: grid;
@@ -51,7 +49,6 @@ html.gp-locked {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: $space-1;
   flex: 1;
   justify-content: center;
 }
@@ -59,7 +56,6 @@ html.gp-locked {
   display: flex;
   align-items: baseline;
   gap: $space-2;
-  padding: $space-2 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
@@ -153,18 +149,12 @@ html.gp-locked {
   .gp-ratings-grid {
       flex-direction: row;
       align-items: center;
-      padding: $space-7 $space-8;
-      gap: $space-8;
     }
   .gp-overall {
       order: 0;
-      flex: 0 0 240px;
     }
 }
-.gp-star-base {
-  fill: var(--v4);
-  opacity: 0.3;
-}
+
 .gp-big-star .gp-star-line {
   stroke-width: 1.1;
 }
@@ -175,7 +165,6 @@ html.gp-locked {
 }
 .gp-big-star b {
   padding-top: 0;
-  line-height: 1;
 }
 .gp-big-star .gp-star-line {
   stroke: var(--ink);
@@ -212,7 +201,6 @@ html.gp-locked {
 }
 .gp-cats li {
   display: block;
-  padding: $space-2 0;
 }
 .gp-cat-name {
   display: block;
@@ -225,7 +213,7 @@ html.gp-locked {
   min-width: 0;
   height: 6px;
   border-radius: $radius-sm;
-  background: #ffffff1a;
+  background: $c-white-1a;
   overflow: hidden;
 }
 .gp-bar i {
@@ -265,13 +253,11 @@ html.gp-locked {
 }
 .gp-records li {
   padding: $space-2 $space-1 $space-3;
-  border: 1px solid var(--line);
   border-radius: $radius-lg;
   background: linear-gradient(180deg, color-mix(in srgb, var(--v4) 8%, transparent), transparent);
 }
 .gp-wreath-inner {
   flex-direction: column;
-  gap: $space-1;
   align-content: center;
 }
 .gp-wreath-inner {
@@ -450,7 +436,7 @@ html.gp-locked {
   gap: $space-1;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff0a;
+  background: $c-white-0a;
 }
 .gp-tabs button {
   appearance: none;
@@ -467,8 +453,8 @@ html.gp-locked {
   color: var(--ink);
 }
 .gp-tabs button.on {
-  color: #fff;
-  background: linear-gradient(135deg, #805bc9, #57348b);
+  color: $c-white;
+  background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 .gp-ratings-grid {
@@ -510,8 +496,8 @@ html.gp-locked {
   padding: $space-3 $space-2 $space-4;
   border: 1px solid var(--line);
   border-radius: $radius-xl;
-  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), #ffffff06;
-  box-shadow: inset 0 1px #ffffff14;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), $c-white-06;
+  box-shadow: inset 0 1px $c-white-14;
 }
 .gp-records li:before {
   content: "";
@@ -529,7 +515,7 @@ html.gp-locked {
   width: 40%;
   z-index: $z-below;
   transform: skewX(-18deg);
-  background: linear-gradient(90deg, transparent, #ffffff26, transparent);
+  background: linear-gradient(90deg, transparent, $c-white-26, transparent);
   opacity: 0;
 }
 .gp-wreath svg {
@@ -555,14 +541,14 @@ html.gp-locked {
       grid-template-columns: repeat(4, 1fr);
     }
 }
-@media (hover: hover) {
+@include hover {
   .gp-records li {
       transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
     }
   .gp-records li:hover {
       transform: translateY(-6px);
       border-color: color-mix(in srgb, var(--v4) 67%, transparent);
-      box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px #ffffff22;
+      box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px $c-white-22;
     }
   .gp-records li:hover:before {
       opacity: 1;
@@ -623,10 +609,10 @@ html.gp-locked {
 .gp-records li:active:before {
   opacity: 1;
 }
-@media (hover: hover) {
+@include hover {
   .gp-records li:hover {
       transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
-      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px #ffffff22;
+      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
       animation: gp-ring 2.4s ease-in-out infinite;
     }
 }
@@ -692,7 +678,7 @@ html.gp-locked {
   line-height: 0;
 }
 .gp-rate-stars svg path {
-  fill: #ffffff10;
+  fill: $c-white-10;
   stroke: var(--v4);
   stroke-width: 1.2;
   stroke-linejoin: round;
@@ -712,7 +698,7 @@ html.gp-locked {
 }
 .gp-rate-err {
   margin: $space-2 0 0;
-  color: #fca5a5;
+  color: $c-red;
 }
 /* Same small purple tag as the role badges elsewhere on the site, a little larger for reading. */
 .gp-rank {
@@ -720,8 +706,8 @@ html.gp-locked {
   padding: $space-1 $space-2;
   border: 1px solid var(--line);
   border-radius: $radius-xs;
-  background: #281846;
-  color: #d9c2f3;
+  background: $c-violet-58;
+  color: $c-purple-41;
   font-size: $fs-2xs;
   line-height: 1;
   letter-spacing: 0.07em;
@@ -790,7 +776,7 @@ html.gp-locked {
   display: block;
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #ffffff0a 25%, #ffffff1f 50%, #ffffff0a 75%);
+  background: linear-gradient(90deg, $c-white-0a 25%, $c-white-1f 50%, $c-white-0a 75%);
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
 }
@@ -799,11 +785,11 @@ html.gp-locked {
   width: 104px;
   height: 104px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #ffffff0a 25%, #ffffff1f 50%, #ffffff0a 75%);
+  background: linear-gradient(90deg, $c-white-0a 25%, $c-white-1f 50%, $c-white-0a 75%);
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .gp-skel-bar i, .gp-skel-star { animation: none; }
 }
 .gp-ratings-error {

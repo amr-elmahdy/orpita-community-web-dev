@@ -1,13 +1,38 @@
-import { useId } from "react";
+"use client";
+
+import { useId, useState } from "react";
 import { GLYPHS } from "./AvatarGlyphs";
 
-/** Built-in SVG avatar (number) or an image URL (imported comments). Always round. */
-export default function Avatar({ value, size = 48 }: { value: number | string; size?: number }) {
+/** A stable pick from the built-in avatars for one person, so a fallback never changes between loads. */
+const seedIndex = (seed: string, n: number) => {
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return h % n;
+};
+
+/**
+ * Built-in SVG avatar (number) or an image URL (imported comments). Always round.
+ * An image that fails to load (a file that was never added) falls back to a built-in avatar
+ * instead of a broken picture; the pick follows `seed`, so the same person keeps the same one.
+ */
+export default function Avatar({ value, size = 48, seed }: { value: number | string; size?: number; seed?: string }) {
   const id = useId();
-  if (typeof value === "string") {
-    return <img className="gp-avatar" src={value} width={size} height={size} alt="" loading="lazy" />;
+  const [broken, setBroken] = useState(false);
+  const fallback = GLYPHS[seed ? seedIndex(seed, GLYPHS.length) : 0] ?? GLYPHS[0];
+  const g = typeof value === "number" ? (GLYPHS[value] ?? GLYPHS[0]) : fallback;
+  if (typeof value === "string" && !broken) {
+    return (
+      <img
+        className="gp-avatar"
+        src={value}
+        width={size}
+        height={size}
+        alt=""
+        loading="lazy"
+        onError={() => setBroken(true)}
+      />
+    );
   }
-  const g = GLYPHS[value] ?? GLYPHS[0];
   return (
     <svg className="gp-avatar" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <defs>
@@ -25,4 +50,3 @@ export default function Avatar({ value, size = 48 }: { value: number | string; s
     </svg>
   );
 }
-

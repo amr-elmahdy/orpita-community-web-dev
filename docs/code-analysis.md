@@ -84,14 +84,24 @@ and it means a rule cannot be read without knowing what the page markup contains
 
 ### Specificity hacks
 
-The audit counts 20 id hacks. `#zz` and `#zy` are ids that exist nowhere in the markup; they are in
-the selector only to raise its specificity above a competing rule. One example:
+The audit counts 0 id hacks. It counted 29 at the start: `#zz` and `#zy` are ids that exist nowhere in the
+markup, written into a selector only to raise its specificity above a competing rule. The worst of them was
 
 ```scss
 body:has(.hero9, nav) main > :is(.hero9, #zz) + :is(.mq, #zy)
 ```
 
-Eight compound levels deep. Nothing in that selector says what it styles.
+Eight compound levels deep, and nothing in it says what it styles. All 29 are gone. The `body:has(...)`
+gate became `body[data-ui="identity"]` with the same specificity, so the rules that only needed `#zz` to
+outrank that gate lost the id without losing a winner. The two that were genuinely outranking a
+sibling rule were resolved by fixing the sibling rather than keeping the boost: the `.mq` ticker was
+dropped from the two spacing lists that would otherwise have applied their padding reset to it once the
+boost was gone, and it keeps the margin it had from the one sibling rule that already covered it.
+
+Every removal was checked with the pixel guard at 320 / 390 / 1280 on home, components and join. The
+hover-only rules cannot show up in a static capture, so those were checked against the compiled CSS
+instead: no rule declaring `translate` or `box-shadow` on `.nc`, `.closing-path`, `.game-dossier` or
+`.work-panel` can outrank them now.
 
 ### Duplicate selectors
 
@@ -122,9 +132,16 @@ What the tokens do not cover:
 
 ### Breakpoints
 
-98 raw `@media` blocks and 33 mixin media, over 15 distinct breakpoints. The boundary is written
-both ways: `max-width: 759px` 20 times and `min-width: 760px` 8 times, `max-width: 899px` 3 times
-and `min-width: 900px` 10 times, with one-offs at 520, 560, 640, 700, 860, 1000, 1024, 1100, 1600.
+30 raw `@media` blocks and 162 mixin media, over 12 distinct breakpoints. It was 98 raw and 33 mixin
+over 15: the boundary used to be written both ways (`max-width: 759px` 20 times and `min-width: 760px`
+8 times, `max-width: 899px` 3 times and `min-width: 900px` 10 times), and every one of those is now a
+mixin call. `styles/base/_tokens.scss` owns the scale: `below-tablet` (759), `tablet-up` (760),
+`below-desktop` (899), `desktop-up` (900), `small-screen` (350), `reduced-motion`, and the pointer
+capability set `hover`, `hover-pointer`, `motion-ok`, `hover-motion`.
+
+What is left is deliberate: one-off widths at 520, 560, 640, 700, 860, 1000, 1024, 1100 and 1600,
+which are single-use and would only hide their number behind a name, and three queries that combine
+hover with a width.
 
 ## The component layer
 

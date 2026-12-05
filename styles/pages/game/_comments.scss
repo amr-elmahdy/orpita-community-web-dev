@@ -35,7 +35,7 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #ffffff10;
+  background: $c-white-10;
   color: var(--ink);
   font-size: $fs-lg;
   line-height: 1;
@@ -72,11 +72,11 @@
   flex-direction: column;
   gap: $space-3;
   height: 390px;
-  border-color: #b899d02e;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), #ffffff08 55%);
+  border-color: $c-violet-15;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), $c-white-08 55%);
   box-shadow:
-    inset 0 1px #ffffff1a,
-    0 18px 36px -26px #4c2fb0;
+    inset 0 1px $c-white-1a,
+    0 18px 36px -26px $c-violet-60;
   transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
 }
 .gp-comment.glass:after {
@@ -86,17 +86,17 @@
 .gp-comment:focus-visible {
   border-color: color-mix(in srgb, var(--v4) 53%, transparent);
   box-shadow:
-    inset 0 1px #ffffff26,
+    inset 0 1px $c-white-26,
     0 0 0 3px color-mix(in srgb, var(--v4) 25%, transparent);
   outline: none;
 }
-@media (hover: hover) {
+@include hover {
   .gp-comment:hover {
       border-color: color-mix(in srgb, var(--v4) 47%, transparent);
-      background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 18%, transparent), #ffffff0b 55%);
+      background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 18%, transparent), $c-white-0b 55%);
       box-shadow:
-        inset 0 1px #ffffff26,
-        0 18px 34px -22px #6d4ae0;
+        inset 0 1px $c-white-26,
+        0 18px 34px -22px $c-violet-62;
     }
 }
 .gp-comment-head {
@@ -150,7 +150,7 @@
   overscroll-behavior-y: contain;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: #b899d088 transparent;
+  scrollbar-color: $c-purple-27 transparent;
   display: flex;
   flex-direction: column;
   gap: $space-3;
@@ -175,7 +175,7 @@
   padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff0d;
+  background: $c-white-0d;
   color: var(--ink);
   font-size: $fs-sm;
   cursor: pointer;
@@ -267,7 +267,7 @@
   padding: $space-3 $space-3;
   border-radius: $radius-md;
   border: 1px solid var(--line);
-  background: #ffffff0d;
+  background: $c-white-0d;
   color: var(--ink);
   font: inherit;
   resize: vertical;
@@ -331,8 +331,8 @@
   gap: $space-3;
   padding: $space-5 $space-5;
   border-radius: $radius-xl;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), #ffffff08 60%);
-  border-color: #b899d02e;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), $c-white-08 60%);
+  border-color: $c-violet-15;
 }
 .gp-ratecta-card:after {
   display: none;
@@ -361,13 +361,13 @@
 }
 .privacy-content section { margin: 0 0 32px; }
 .privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 12px; }
-.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: #d4d0df; }
-.privacy-content a { color: #c7b4ff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: $c-violet-79; }
+.privacy-content a { color: $c-violet-78; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .gp-comment:has(.gp-comment-form) { height: 690px; }
 .gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
 .gp-comment-manage button { border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent); border-radius: 12px; padding: 4px 12px; background: color-mix(in srgb, var(--v4) 10%, transparent); color: var(--ink); cursor: pointer; }
-.gp-comment-error { color: #fca5a5; font-size: 12px; margin: 0; }
+.gp-comment-error { color: $c-red; font-size: 12px; margin: 0; }
 .gp-comment .gp-comment-form { padding: 8px; border: 0; background: none; }
 
 /* Loading state: shimmering placeholder cards while comments load. */
@@ -385,7 +385,7 @@
   display: block;
   height: 14px;
   border-radius: $radius-sm;
-  background: linear-gradient(90deg, #ffffff0a 25%, #ffffff1f 50%, #ffffff0a 75%);
+  background: linear-gradient(90deg, $c-white-0a 25%, $c-white-1f 50%, $c-white-0a 75%);
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
 }
@@ -400,7 +400,7 @@
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .gp-skel-line { animation: none; }
 }
 .gp-retry {

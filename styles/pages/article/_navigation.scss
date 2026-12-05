@@ -31,7 +31,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #8f82c4;
+      color: $c-violet-69;
     }
   .ar-rail ol {
       list-style: none;
@@ -45,7 +45,7 @@
       padding: $space-1 0 $space-1 $space-3;
       font-size: $fs-xs;
       line-height: 1.35;
-      color: #9a90c4;
+      color: $c-purple-33;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -82,7 +82,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #8f82c4;
+      color: $c-violet-69;
     }
   .ar-rail-facts dd {
       margin: 0;
@@ -91,7 +91,7 @@
       color: var(--v5);
     }
 }
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   .ar-rail {
       transition: none;
     }
@@ -116,7 +116,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), #ffffff14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -140,7 +140,7 @@
 .ar-steps li:last-child:nth-child(odd) {
   grid-column: auto;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .ar-steps li:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);

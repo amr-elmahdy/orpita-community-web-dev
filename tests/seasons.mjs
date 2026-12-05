@@ -3,6 +3,8 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
+// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const PORT = 4307;
 const shots = process.env.SHOTS_DIR || '/tmp/shots';
 fs.mkdirSync(shots, { recursive: true });
@@ -49,8 +51,8 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
   const t = `${locale} seasons @${w}`;
   check(`${t} status 200`, res.status() === 200);
   check(`${t} one h1, lang/dir`, info.h1 === 1 && info.lang === locale && info.dir === (locale === 'ar' ? 'rtl' : 'ltr'));
-  check(`${t} canonical`, info.canon?.endsWith(`/${locale}/seasons/`), info.canon);
-  check(`${t} noindex`, /noindex/.test(info.robots || ''));
+  check(`${t} canonical is the English URL`, info.canon?.endsWith(`/en/seasons/`), info.canon);
+  check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} three season selector cards, one selected`, info.tabs === 3 && info.selected === 1 && info.picks === 3, `${info.tabs}/${info.selected}`);
   check(`${t} three panels, one visible`, info.panels === 3 && info.visible === 1, `${info.panels}/${info.visible}`);
   check(`${t} hidden panels still carry text`, info.hiddenText);
@@ -102,7 +104,9 @@ for (const locale of ['en', 'ar']) for (const w of [390, 1360]) {
     };
   });
   check(`${t} Season 1 panel opens`, s1.id === 'season-panel-1', s1.id);
-  check(`${t} Season 1 board of four: three portraits, one frame`, s1.board === 4 && s1.portraits === 3 && s1.frames === 1, `${s1.board}/${s1.portraits}/${s1.frames}`);
+  // The frame is the fallback for a member without an approved photo, not a designed empty slot
+  // (components/shared/TeamCard.tsx:11-13), so all four board members now have portraits.
+  check(`${t} Season 1 board of four: four portraits, no empty frame`, s1.board === 4 && s1.portraits === 4 && s1.frames === 0, `${s1.board}/${s1.portraits}/${s1.frames}`);
   check(`${t} Season 1 lists Amr as Founder, Head of Game Design`, s1.founder);
 
   // Season 3's board stays hidden until its heads are public.

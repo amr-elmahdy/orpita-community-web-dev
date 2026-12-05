@@ -83,7 +83,7 @@
     bottom: auto;
     width: auto;
     height: 2px;
-    background: linear-gradient(90deg, var(--v3), #ffffff10);
+    background: linear-gradient(90deg, var(--v3), $c-white-10);
     transform-origin: 0 50%;
     transform: scaleX(0);
   }
@@ -136,7 +136,6 @@
     margin-bottom: $space-5;
   }
   .meta {
-    margin-top: $space-6;
     gap: $space-6;
   }
   .meta b {
@@ -213,9 +212,7 @@
   .info p {
     font-size: $fs-sm;
   }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+
   .btn {
     padding: $space-3 $space-5;
     font-size: $fs-sm;

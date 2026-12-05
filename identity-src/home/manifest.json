@@ -13,6 +13,5 @@
   "home/12-workflow-offscreen-pause.ts",
   "home/13-vendor-ogl-and-tab-art.js",
   "shared/nav-builder.ts",
-  "shared/nav-menu.ts",
-  "shared/old-domain-links.ts"
+  "shared/nav-menu.ts"
 ]

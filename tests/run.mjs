@@ -41,8 +41,10 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   check('HTML has the first game dossier', html.includes('Visual novel') && html.includes('Spooktober VN Jam 2026'));
   check('HTML has 12 timeline cards', (html.match(/id="chapter-pop-\d+"/g) || []).length === 12);
   check('HTML has 3 news cards', (html.match(/class="glass nc sp"/g) || []).length === 3);
-  check('HTML has noindex meta', /<meta name="robots" content="noindex, ?nofollow"/.test(html));
-  check('HTML has canonical', html.includes('<link rel="canonical" href="https://orpita-studio.web.app/en/"'));
+  // robots follows the build mode: a preview build is noindex, an indexable one is index.
+  const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
+  check(`HTML robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /<meta name="robots" content="index, ?follow"/.test(html) : /<meta name="robots" content="noindex, ?nofollow"/.test(html));
+  check('HTML has canonical', html.includes('<link rel="canonical" href="https://orpita-community.web.app/en/"'));
   check('HTML has og:image 1200x630', html.includes('og:image:width" content="1200"') && html.includes('og:image:height" content="630"'));
   const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
   let ok = false; try { ok = JSON.parse(ld[1])['@graph'].length === 3; } catch {}
@@ -65,12 +67,10 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
     wave: document.querySelector('#hero10-wave').classList.contains('wave-loaded'),
     waveOpacity: getComputedStyle(document.querySelector('#hero10-wave canvas') || document.body).opacity,
     mascotCanvas: !!document.querySelector('#hero12-mascots canvas'),
-    workMascot: !!document.querySelector('.work-mini-mascot canvas'),
   }));
   check(`${w}px no page-width overflow`, m.overflow <= 0, String(m.overflow));
   check(`${w}px wave faded in after first frame`, m.wave);
   check(`${w}px hero mascots ${w >= 900 ? 'present' : 'absent'}`, m.mascotCanvas === (w >= 900));
-  check(`${w}px work mascot present`, m.workMascot);
   check(`${w}px no console or network errors`, errors.length === 0, errors.join(' | '));
   await page.close();
 }
@@ -94,16 +94,21 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   check('ticker toggle', await page.evaluate(() => document.querySelector('.ticker-toggle').getAttribute('aria-pressed') === 'true' && document.querySelector('.mq').classList.contains('ticker-paused')));
   }
 
-  // work tabs
-  await page.evaluate(() => document.querySelector('#how').scrollIntoView());
+  // work tabs: the season cycle lives on the join page now, not the home page.
+  await page.goto(new URL('/en/join/', base).href, { waitUntil: 'networkidle0' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.querySelector('#how-season, #how').scrollIntoView());
   await page.focus('#phase-tab-0');
   await page.keyboard.press('ArrowDown');
   check('work tabs: ArrowDown opens phase 2 and moves focus', await page.evaluate(() => document.activeElement.id === 'phase-tab-1' && document.querySelector('#phase-panel-1').hidden === false && document.querySelector('#phase-panel-0').hidden === true));
   await page.click('#phase-tab-2');
   check('work tabs: click opens phase 3', await page.evaluate(() => document.querySelector('#phase-tab-2').getAttribute('aria-expanded') === 'true' && !document.querySelector('#phase-panel-2').hidden));
   check('work glass outline is drawn', await page.evaluate(() => (document.querySelector('.work-glass path').getAttribute('d') || '').startsWith('M')));
+  check('work mascot present', await page.evaluate(() => !!document.querySelector('.work-mini-mascot canvas')));
 
-  // timeline
+  // timeline: back to the home page, which is where the story timeline lives.
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.querySelector('#story').scrollIntoView());
   await page.focus('.timeline-node');
   await sleep(300);
@@ -136,7 +141,11 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   check('thumbnails: End selects the last game', (await idx()) === 4);
   await page.keyboard.press('Home');
   check('thumbnails: Home selects the first game', (await idx()) === 0);
-  check('only the selected slide is interactive', await page.evaluate(() => [...document.querySelectorAll('.slide')].every((s, i) => s.inert === (i !== 0))));
+  check('only the selected slide is interactive', await page.evaluate(() => {
+    /* .slide is shared with the story carousel further up the page, so scope this to the games stage. */
+    const slides = [...document.querySelectorAll('#games .slide')];
+    return slides.length > 1 && slides.every((s, i) => s.inert === (i !== 0));
+  }));
   await page.close();
 }
 {

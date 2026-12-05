@@ -27,7 +27,7 @@
   padding: $space-2 $space-2;
   border-radius: $radius-md;
   border: 1px solid var(--line);
-  background: #ffffff0f;
+  background: $c-white-0f;
   color: var(--ink);
   font: inherit;
   font-size: $fs-sm;
@@ -36,7 +36,7 @@
 }
 .gm-sel.open .gm-sel-btn {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
-  background: #ffffff1a;
+  background: $c-white-1a;
 }
 .gm-sel-btn span {
   flex: 1;
@@ -76,7 +76,7 @@
   background: color-mix(in srgb, var(--deep) 95%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 40px -10px #000c;
+  box-shadow: 0 18px 40px -10px $c-ink-11;
 }
 .gm-sel-list li {
   padding: $space-2 $space-3;
@@ -87,11 +87,11 @@
   cursor: pointer;
 }
 .gm-sel-list li.hot {
-  background: #ffffff14;
-  color: #fff;
+  background: $c-white-14;
+  color: $c-white;
 }
 .gm-sel-list li[aria-selected="true"] {
-  color: #fff;
+  color: $c-white;
   font-weight: 600;
 }
 .gm-empty {
@@ -130,6 +130,12 @@
   border-radius: $radius-xl;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
+/* The card carries its own light violet fill, so it reads as a card at every width and does not
+   depend on the shared .glass surface or on what is behind it. */
+.gm-card.glass {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
+  border: 1px solid var(--line);
+}
 .gm-card-media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -157,7 +163,7 @@
   object-fit: cover;
   border-radius: $radius-lg;
   border: 1px solid var(--line);
-  box-shadow: 0 8px 24px #0008;
+  box-shadow: 0 8px 24px $c-black-88;
 }
 .gm-card-body {
   flex: 1;
@@ -173,7 +179,7 @@
   letter-spacing: -0.02em;
 }
 .gm-card h3 a {
-  color: #fff;
+  color: $c-white;
   text-decoration: none;
 }
 .gm-card h3 a:before {
@@ -186,7 +192,7 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.5;
-  color: #b9b0dc;
+  color: $c-violet-77;
 }
 .gm-card-stats {
   margin: 0;
@@ -232,7 +238,7 @@
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff12;
+  background: $c-white-12;
   color: var(--ink);
   font-size: $fs-sm;
   font-weight: 600;
@@ -242,7 +248,7 @@
   width: 16px;
   height: 16px;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .gm-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
@@ -254,7 +260,7 @@
       transform: translateX(3px);
     }
   .gm-card-play:hover {
-      background: #ffffff20;
+      background: $c-white-20;
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
 }
@@ -272,7 +278,7 @@
   padding: 0 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: #ffffff0f;
+  background: $c-white-0f;
   color: var(--v5);
   font: 600 14px $font-display;
   cursor: pointer;
@@ -281,7 +287,7 @@
 .gm-pager button.on {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, transparent), color-mix(in srgb, var(--accent-deep) 80%, transparent));
-  color: #fff;
+  color: $c-white;
 }
 .gm-pager button:disabled {
   opacity: 0.4;
@@ -291,11 +297,11 @@
   width: 20px;
   height: 20px;
 }
-@media (hover: hover) and (pointer: fine) {
+@include hover-pointer {
   .gm-pager button:not(.on):not(:disabled):hover {
       border-color: color-mix(in srgb, var(--v4) 40%, transparent);
-      background: #ffffff1c;
-      color: #fff;
+      background: $c-white-1c;
+      color: $c-white;
     }
 }
 

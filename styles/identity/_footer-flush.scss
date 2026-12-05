@@ -12,8 +12,8 @@ body[data-ui="identity"] .orp-foot {
   padding: 60px max(24px, calc((100% - 1160px) / 2)) 26px;
   background: linear-gradient(
     180deg,
-    rgba(24, 18, 70, 0.5),
-    rgba(10, 7, 36, 0.92)
+    $c-indigo-8,
+    $c-indigo-14
   );
   -webkit-backdrop-filter: blur(26px);
   backdrop-filter: blur(26px);
@@ -37,8 +37,13 @@ body[data-ui="identity"] .orp-foot {
   .orp-foot .of-col:last-child {
     grid-column: auto;
   }
+  /* The Discord block needs the whole row: in a single column it shrinks to a narrow card with
+     two empty columns beside it. */
+  .orp-foot .of-dc {
+    grid-column: 1/-1;
+  }
 }
-@media (max-width: 759px) {
+@include below-tablet {
   body[data-ui="identity"] .orp-foot {
     width: 100%;
     border-radius: 0 !important;
@@ -80,7 +85,7 @@ body[data-ui="identity"] .orp-foot {
   line-height: 1.05;
   margin: $space-3 0 $space-4;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: $c-white;
 }
 .orp-uc p {
   color: var(--mute);

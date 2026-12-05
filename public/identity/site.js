@@ -8,6 +8,9 @@ window.__orpBuildFoot = function (locale, copy) {
     const DISCORD = "https://discord.gg/9afUNNWVM6";
     const DISCORD_SERVER_ID = "1546927242896998442";
     const UNDER_CONSTRUCTION = "/en/under-construction/";
+    /* The press kit is a Drive folder, not a page: absolute, opened in its own tab, never
+       rewritten to a locale path. */
+    const PRESSKIT = "https://drive.google.com/drive/folders/1AbD3GUGil3eUmGOLwBDCExIrHnAJOb4M";
     const ICONS = {
         fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
         ig: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
@@ -16,7 +19,8 @@ window.__orpBuildFoot = function (locale, copy) {
         gh: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
         yt: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
         li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-        dc: '<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>',
+        /* Tabler Icons, brand-discord, outline (MIT). Kept as paths so it stays inline like the others. */
+        dc: '<path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"/><path d="M7 16.5c3.5 1 6.5 1 10 0"/>',
     };
     const SOCIALS = [
         ["mail", "mailto:orpitastudios@gmail.com", "Email"],
@@ -28,12 +32,6 @@ window.__orpBuildFoot = function (locale, copy) {
         ["gh", "https://github.com/Orpita-Community", "GitHub"],
         ["dc", DISCORD, "Discord"],
     ];
-    /** Brand marks are filled shapes, not the stroke set the other icons come from. */
-    function iconSolid(key) {
-        return ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' +
-            ICONS[key] +
-            "</svg>");
-    }
     function icon(key) {
         return ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
             ICONS[key] +
@@ -44,6 +42,10 @@ window.__orpBuildFoot = function (locale, copy) {
     }
     function link(href, text) {
         return '<a href="' + href + '">' + text + "</a>";
+    }
+    /** A link that leaves the site: new tab, no opener, no locale rewriting. */
+    function extLink(href, text) {
+        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
     }
     const socials = SOCIALS.map(([key, href, label]) => {
         const external = href.indexOf("http") === 0;
@@ -56,9 +58,12 @@ window.__orpBuildFoot = function (locale, copy) {
             '" title="' +
             label +
             '">' +
-            (key === "dc" ? iconSolid(key) : icon(key)) +
+            icon(key) +
             "</a>");
     }).join("");
+    /* The Discord mark in brand blurple. The block header shows the real logo, filled; the social
+       row above keeps the monochrome outline glyph the other icons use. */
+    const DC_BRAND = '<svg class="of-dc-mark" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
     const element = document.createElement("div");
     element.className = "orp-foot";
     element.innerHTML =
@@ -73,12 +78,13 @@ window.__orpBuildFoot = function (locale, copy) {
                 link(base + "seasons/", "Seasons") +
                 link(UNDER_CONSTRUCTION, "Collaboration") +
                 link(UNDER_CONSTRUCTION, "Orpita Game Jam")) +
-            column("Resources", link(UNDER_CONSTRUCTION, "Game-dev research") +
-                link(UNDER_CONSTRUCTION, "Presskit") +
+            column("Resources", link(base + "game-research/", "Game industry research") +
+                extLink(PRESSKIT, "Presskit") +
+                link(base + "contact/", "Contact") +
                 link("/en/privacy/", "Privacy")) +
             '<div class="of-dc" data-of-dc>' +
             '<div class="of-dc-head">' +
-            '<span class="of-dc-logo">' + iconSolid("dc") + "</span>" +
+            '<span class="of-dc-logo">' + DC_BRAND + "</span>" +
             '<span class="of-dc-txt"><b data-of-dc-name>Orpita Discord</b>' +
             '<small class="of-dc-status"><i class="of-dc-dot" data-of-dc-dot data-live="false" aria-hidden="true"></i>' +
             '<span data-of-dc-count>Join the server</span></small></span>' +
@@ -180,6 +186,12 @@ window.__orpBuildFoot = function (locale, copy) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     /** Panel heights remembered before a tab opens, used by the phone collapse animation. */
     const openHeights = new WeakMap();
+    /**
+     * Panels with a phone animation in flight. The observer below watches the very attributes this
+     * animation writes (a collapsing panel is unhidden so it can be seen shrinking, then hidden
+     * again), so it has to ignore its own writes or it starts the same collapse forever.
+     */
+    const animating = new WeakSet();
     let current = null;
     let frame = 0;
     /** Rounds to two decimals so the generated path stays short. */
@@ -361,6 +373,10 @@ window.__orpBuildFoot = function (locale, copy) {
     function expand(panel) {
         if (reduced.matches || !isPhone())
             return;
+        /* Reopened while it was still collapsing: drop the collapse and open it from the top. */
+        if (animating.has(panel))
+            clearInlineStyles(panel);
+        animating.add(panel);
         const height = panel.scrollHeight;
         panel.style.overflow = "hidden";
         panel.style.height = "0px";
@@ -370,15 +386,18 @@ window.__orpBuildFoot = function (locale, copy) {
         panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
         panel.style.height = height + "px";
         panel.style.opacity = "1";
-        setTimeout(() => clearInlineStyles(panel), 420);
+        setTimeout(() => {
+            clearInlineStyles(panel);
+            release(panel);
+        }, 420);
     }
     function collapse(panel) {
         const height = openHeights.get(panel);
-        if (reduced.matches || !isPhone() || !height)
+        if (reduced.matches || !isPhone() || !height || animating.has(panel))
             return;
         const phase = panel.closest(".work-phase");
         const tab = phase === null || phase === void 0 ? void 0 : phase.querySelector(".work-tab");
-        panel._orpBusy = true;
+        animating.add(panel);
         panel.removeAttribute("hidden");
         panel.style.overflow = "hidden";
         panel.style.minHeight = "0px";
@@ -391,10 +410,16 @@ window.__orpBuildFoot = function (locale, copy) {
             clearInlineStyles(panel);
             if (tab && tab.getAttribute("aria-expanded") !== "true")
                 panel.setAttribute("hidden", "");
+            release(panel);
         }, 400);
-        setTimeout(() => {
-            panel._orpBusy = false;
-        }, 260);
+    }
+    /**
+     * Lets go of a panel once its animation has finished. The mutation observer delivers its
+     * callback as a microtask after the current task, so the flag has to outlive the write that
+     * ended the animation; it is dropped in the next task instead.
+     */
+    function release(panel) {
+        setTimeout(() => animating.delete(panel), 0);
     }
     function clearInlineStyles(panel) {
         for (const key of ["overflow", "height", "minHeight", "opacity", "transition"]) {
@@ -418,11 +443,11 @@ window.__orpBuildFoot = function (locale, copy) {
             records.forEach((record) => {
                 const target = record.target;
                 if (record.attributeName === "hidden" && target.classList.contains("work-panel")) {
-                    if (target.hasAttribute("hidden")) {
-                        if (!target._orpBusy)
-                            collapse(target);
-                    }
-                    else if (!target._orpBusy)
+                    if (animating.has(target))
+                        return;
+                    if (target.hasAttribute("hidden"))
+                        collapse(target);
+                    else
                         expand(target);
                 }
             });
@@ -518,15 +543,9 @@ window.__orpBuildFoot = function (locale, copy) {
     const GROUPS = [
         { k: "gm", t: "Games", l: BASE + "games/", i: [] },
         { k: "nw", t: "News", l: BASE + "news/", i: [] },
-        {
-            k: "cm",
-            t: "Community",
-            i: [
-                ["Seasons", BASE + "seasons/"],
-                ["Orpita Game Jam", UNDER_CONSTRUCTION],
-                ["Collaboration", UNDER_CONSTRUCTION],
-            ],
-        },
+        /* Seasons is a plain link: the bar has no dropdowns left until the jam and collaboration
+           pages exist, and both of those stay in the footer for now. */
+        { k: "cm", t: "Seasons", l: BASE + "seasons/", i: [] },
         { k: "ab", t: "About", l: BASE + "about/", i: [] },
         /* kept for later, hidden from the nav: Resources returns when Presskit and Research exist */
         {
@@ -534,7 +553,7 @@ window.__orpBuildFoot = function (locale, copy) {
             t: "Resources",
             h: 1,
             i: [
-                ["Game-dev research", UNDER_CONSTRUCTION],
+                ["Game industry research", BASE + "game-research/"],
                 ["Presskit", UNDER_CONSTRUCTION],
             ],
         },
@@ -852,45 +871,3 @@ window.__orpBuildFoot = function (locale, copy) {
  * renders the bar without one.
  */
 window.__orpBuildNav = () => window.__orpBuildNavCore({ createLinks: true });
-"use strict";
-/**
- * Old-domain links: pages that exist on this site stay local, the rest go to the
- * under-construction page. Runs again whenever React adds or replaces links.
- */
-(function () {
-    const PAGES = {
-        "/en/": true,
-        "/ar/": true,
-        "/en/games/": true,
-        "/en/news/": true,
-        "/en/about/": true,
-        "/en/join/": true,
-        "/en/seasons/": true,
-        "/en/news/brackeys-game-jam-2026-2/": true,
-        "/en/news/gmtk-game-jam-2026/": true,
-        "/en/news/orpita-mini-game-jam-2026/": true,
-        "/en/news/gmtk-game-jam-2025/": true,
-        "/en/news/fcai-gd-club-jam-3/": true,
-    };
-    const OLD_DOMAIN = /^https?:\/\/orpita-studio\.web\.app(\/[^#?]*)?([#?].*)?$/;
-    let pending = 0;
-    function fix() {
-        pending = 0;
-        document
-            .querySelectorAll('a[href*="orpita-studio.web.app"]')
-            .forEach((link) => {
-            var _a;
-            const match = OLD_DOMAIN.exec((_a = link.getAttribute("href")) !== null && _a !== void 0 ? _a : "");
-            if (!match)
-                return;
-            const path = match[1] || "/";
-            link.setAttribute("href", PAGES[path] ? path + (match[2] || "") : "/en/under-construction/");
-        });
-    }
-    function schedule() {
-        if (!pending)
-            pending = window.setTimeout(fix, 60);
-    }
-    fix();
-    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-})();
