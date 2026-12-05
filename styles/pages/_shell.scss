@@ -303,11 +303,3 @@
       }
     }
 }
-/* Reading progress bar (article pages): above the header, soft glow on the fill edge */
-html[dir="rtl"] .prog {
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 70%, var(--v4));
-  box-shadow: 0 0 12px 1px color-mix(in srgb, var(--accent) 67%, transparent);
-}
-
-
