@@ -101,7 +101,9 @@ window.__orpBuildFoot = function (locale: string, copy?: string): HTMLElement {
       link(base + "game-research/", "Game industry research") +
         extLink(PRESSKIT, "Presskit") +
         link(base + "contact/", "Contact") +
-        link("/en/privacy/", "Privacy"),
+        link(base + "terms/", "Terms") +
+        link(base + "code-of-conduct/", "Code of Conduct") +
+        link(base + "privacy/", "Privacy"),
     ) +
     '<div class="of-dc" data-of-dc>' +
     '<div class="of-dc-head">' +
