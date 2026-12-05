@@ -35,9 +35,11 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
                   <span className="mono">{item.date}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
-                  <a className="btn news-primary" href={item.href}>
-                    {t.readArticle} <Arrow />
-                  </a>
+                  {item.href && (
+                    <a className="btn news-primary" href={item.href}>
+                      {item.cta} <Arrow />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

@@ -38,29 +38,44 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
               <span className="mono">{m.date}</span>
               <span className="journey-title">{m.title}</span>
             </button>
-            <a
-              aria-label={fill(t.readArticleNamed, { title: m.title })}
-              className={
-                m.poster
-                  ? "chapter-card timeline-popover poster-card"
-                  : "chapter-card timeline-popover"
-              }
-              hidden
-              href={m.href}
-              id={`chapter-pop-${i}`}
-            >
-              {m.art ? (
-                <ArchiveArt label={m.alt} id={`archive-grad-${i}`} />
+            {(() => {
+              const cardClass = m.poster
+                ? "chapter-card timeline-popover poster-card"
+                : "chapter-card timeline-popover";
+              const body = (
+                <>
+                  {m.art ? (
+                    <ArchiveArt label={m.alt} id={`archive-grad-${i}`} />
+                  ) : (
+                    <img alt={m.alt} loading="lazy" src={m.image} />
+                  )}
+                  <div>
+                    <p>{m.text}</p>
+                    {m.href && (
+                      <span className="btn sm">
+                        {m.cta} <Arrow />
+                      </span>
+                    )}
+                  </div>
+                </>
+              );
+              /* A chapter with no page of its own keeps its card, without a link or a button. */
+              return m.href ? (
+                <a
+                  aria-label={fill(t.readArticleNamed, { title: m.title })}
+                  className={cardClass}
+                  hidden
+                  href={m.href}
+                  id={`chapter-pop-${i}`}
+                >
+                  {body}
+                </a>
               ) : (
-                <img alt={m.alt} loading="lazy" src={m.image} />
-              )}
-              <div>
-                <p>{m.text}</p>
-                <span className="btn sm">
-                  {m.cta} <Arrow />
-                </span>
-              </div>
-            </a>
+                <div className={cardClass} hidden id={`chapter-pop-${i}`}>
+                  {body}
+                </div>
+              );
+            })()}
           </li>
         ))}
         <li className="journey-next">
