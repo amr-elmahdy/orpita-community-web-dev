@@ -14,7 +14,7 @@ CSS declares, which is what a fix has to change.
 
 ## The pages
 
-Twelve routes, each reviewed in English and Arabic:
+Eleven routes, plus the 404 page:
 
 | Page | English | Arabic |
 | --- | --- | --- |

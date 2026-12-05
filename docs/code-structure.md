@@ -22,13 +22,13 @@ out/                         static HTML, CSS, JS, images
 **1. The React layer.** Routes in `app/`, components in `components/`, helpers in `lib/`, text in
 `i18n/` and `content/`, numbers in `data/`. It renders the page markup at build time.
 
-**2. The identity layer.** `styles/identity/` (16 SCSS partials) plus `identity-src/` (26 TypeScript
+**2. The identity layer.** `styles/identity/` (13 SCSS partials) plus `identity-src/` (26 TypeScript
 files). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
 types stripped and joins them into `public/identity/{boot,home,site,uc}.js`. `app/[locale]/layout.tsx`
 loads `boot.js`, which loads `home.js` on the home page and `site.js` on the inner pages.
 
 The identity layer was written to override the React layer from outside: the navigation, the footer,
-the theme, the hover rules, the WebGL tab art and its static fallback all live there. That is why the
+the theme, the hover rules and the work-tab SVG all live there. That is why the
 CSS has 446 `:has()` selectors and 657 `!important` uses, and it is what `docs/refactor-plan.md`
 takes apart.
 

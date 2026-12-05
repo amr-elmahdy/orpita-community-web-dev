@@ -51,7 +51,7 @@
   line-height: 1.15;
   font-weight: 650;
   letter-spacing: -0.04em;
-  color: $c-white;
+  color: var(--v5);
   text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .gm-intro {
@@ -103,7 +103,7 @@
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.055em;
-  color: $c-white;
+  color: var(--v5);
 }
 .gm-sec-feat {
   padding-top: $space-2;
