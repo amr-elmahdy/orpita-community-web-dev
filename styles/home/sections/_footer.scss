@@ -7,10 +7,4 @@ footer {
   color: var(--mute);
   font-size: $fs-base;
 }
-footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-3;
-  flex-wrap: wrap;
-}
 /* sidekick */

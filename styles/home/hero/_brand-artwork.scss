@@ -114,10 +114,6 @@
   width: 1px;
   background: $c-purple-20;
 }
-.h9-foot i {
-  font-style: normal;
-  font-size: $fs-md;
-}
 @keyframes rise9 {
   from {
     opacity: 0;
@@ -231,12 +227,6 @@
   .h9-final > span {
     opacity: 1;
   }
-}
-.static .hero9 * {
-  animation: none !important;
-}
-.static .h9-final > span {
-  opacity: 1;
 }
 
 .hero9,
