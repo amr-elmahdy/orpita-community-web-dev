@@ -35,10 +35,10 @@
 }
 .jn .section-title + p.jn-sec-lead,
 .jn .section-title + p.jn-apply-lead {
-  margin: $space-3 0 $space-6 !important;
-  font-size: $fs-md !important;
-  line-height: 1.6 !important;
-  color: var(--mute) !important;
+  margin: $space-3 0 $space-6;
+  font-size: $fs-md;
+  line-height: 1.6;
+  color: var(--mute);
 }
 
 /* ===== hero ===== */
