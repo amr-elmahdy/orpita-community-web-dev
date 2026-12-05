@@ -102,7 +102,7 @@ sibling rule were resolved by fixing the sibling rather than keeping the boost: 
 dropped from the two spacing lists that would otherwise have applied their padding reset to it once the
 boost was gone, and it keeps the margin it had from the one sibling rule that already covered it.
 
-Every removal was checked with the pixel guard at 320 / 390 / 1280 on home, components and join. The
+Every removal was checked with the pixel guard at 320 / 390 / 1280 on home and join. The
 hover-only rules cannot show up in a static capture, so those were checked against the compiled CSS
 instead: no rule declaring `translate` or `box-shadow` on `.nc`, `.closing-path`, `.game-dossier` or
 `.work-panel` can outrank them now.
@@ -150,8 +150,7 @@ hover with a width.
 ## The component layer
 
 - 39 of 148 TypeScript files are client components. The split is deliberate and documented.
-- Largest files: `components/page/components/ComponentsPage.tsx` 1,114 lines,
-  `identity-src/shared/nav-builder.ts` 374, `components/home/GamesShowcase.tsx` 316,
+- Largest files: `identity-src/shared/nav-builder.ts` 374, `components/home/GamesShowcase.tsx` 316,
   `components/page/seasons/SeasonTabs.tsx` 316, `identity-src/shared/workflow-outline.ts` 286,
   `components/page/game/AvatarGlyphs.tsx` 281, `data/phases.tsx` 268.
 - No `any` in the codebase, no `TODO` or `FIXME` markers, four `console` calls (three in hero

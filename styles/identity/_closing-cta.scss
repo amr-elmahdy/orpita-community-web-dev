@@ -1,5 +1,6 @@
 /* closing CTA v2: composition */
 @use "../base/tokens" as *;
+@use "../base/closing-card" as *;
 body[data-ui="identity"] #join.closing-connect {
   position: relative;
   overflow: hidden;
@@ -7,7 +8,7 @@ body[data-ui="identity"] #join.closing-connect {
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
   border-radius: 32px !important;
-  padding: $space-9 !important;
+  padding: $pad-outer-desktop !important;
 }
 body[data-ui="identity"] #join.closing-connect:before {
   display: block !important;
@@ -53,7 +54,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     gap: $space-3 !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child {
-    padding: $space-7 !important;
+    padding: $pad-right !important;
     border-radius: $radius-xl;
     background: linear-gradient(
       155deg,
@@ -83,7 +84,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     align-items: center;
     flex-wrap: wrap;
     gap: $space-1 $space-6;
-    padding: $space-5 $space-6 !important;
+    padding: $pad-bottom-desktop !important;
     border-radius: $radius-lg;
     background: $c-white-0a !important;
   }
@@ -106,7 +107,7 @@ body[data-ui="identity"] #join.closing-connect > * {
 }
 @include below-desktop {
   body[data-ui="identity"] #join.closing-connect {
-    padding: $space-6 $space-4 !important;
+    padding: $pad-outer-phone !important;
     border-radius: $radius-xl !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child {
@@ -124,7 +125,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     font-weight: 600;
   }
   body[data-ui="identity"] #join .closing-path:last-child {
-    padding: $space-4 $space-5 !important;
+    padding: $pad-bottom !important;
     background: $c-white-0a !important;
   }
   body[data-ui="identity"] #join .closing-path:last-child p {
@@ -135,8 +136,7 @@ body[data-ui="identity"] #join.closing-connect > * {
     font-size: $fs-lg;
   }
 }
-body[data-ui="identity"] main .games-all a.btn,
-body[data-ui="identity"] main .journey-all a.btn {
+body[data-ui="identity"] main .games-all a.btn {
   background: var(--v3) !important;
   color: $c-white !important;
   border: 0 !important;
@@ -216,7 +216,7 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
     grid-column: 2;
     grid-row: 1/3;
     justify-content: space-between;
-    padding: $space-8 !important;
+    padding: $pad-right-desktop !important;
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-3xl;

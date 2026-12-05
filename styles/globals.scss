@@ -10,11 +10,10 @@
 @use "home/games/detail-schema";
 @use "home/games/dossier";
 @use "home/story";
-@use "home/closing";
+@use "base/closing-card";
 @use "base/accessibility";
 @use "pages/shell";
 @use "pages/join/join";
-@use "pages/components/components";
 @use "pages/contact/contact";
 @use "pages/game/hero" as game-hero;
 @use "pages/game/gallery" as game-gallery;
@@ -49,9 +48,6 @@
 @use "identity/hover-and-cards" as hover-and-cards;
 @use "identity/footer-flush" as footer-flush;
 @use "identity/chips-spacing" as chips-spacing;
-@use "identity/tab-art" as tab-art;
-@use "identity/webgl-canvas" as webgl-canvas;
 @use "identity/nav-groups" as nav-groups;
-@use "identity/static-art" as static-art;
 @use "identity/nav-direct-links" as nav-direct-links;
 @use "identity/phone-fixes" as phone-fixes;

@@ -161,9 +161,14 @@ a.btn:not(.s) {
   gap: $space-2;
 }
 .btn.s {
-  border: 1px solid var(--line) !important;
-  background: linear-gradient(135deg, $c-purple-10, $c-purple-14) !important;
-  box-shadow: inset 0 1px $c-white-0a !important;
+  border: 0 !important;
+  background: $c-violet-20 !important;
+  box-shadow: none !important;
+  font: 600 $fs-sm Sora;
+  gap: $space-3;
+}
+.btn.s:not(.sm, .news-primary) {
+  min-height: 50px;
 }
 .nav .btn .link-arrow {
   width: 16px !important;

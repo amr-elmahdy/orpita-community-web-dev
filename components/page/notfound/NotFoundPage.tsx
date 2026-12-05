@@ -136,7 +136,7 @@ export default function NotFoundPage() {
             <Link className="btn" href="/en/">
               Back to Orpita <Arrow />
             </Link>
-            <Link className="nf-ghost" href="/en/games/">
+            <Link className="btn s" href="/en/games/">
               Browse games <Arrow />
             </Link>
           </div>
