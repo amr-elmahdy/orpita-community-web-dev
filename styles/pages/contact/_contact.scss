@@ -1,4 +1,4 @@
-/* ===== Contact page: four doors, then the address once and the footer's social row ===== */
+/* ===== Contact page: four doors, then the address once ===== */
 @use "../../base/tokens" as *;
 
 /* Small mono label above the hero title, same as the other pages. */
@@ -108,11 +108,6 @@
 .ct-mail:focus-visible .ct-mail-state {
   color: $c-white;
   box-shadow: inset 0 0 0 1px $c-violet-22;
-}
-
-/* The social row is the footer's own row: same markup, same sizes, no new styling. */
-.ct-socials .of-icons {
-  margin-top: 0;
 }
 
 @include tablet-up {

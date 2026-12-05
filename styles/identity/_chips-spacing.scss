@@ -18,15 +18,13 @@ html.orp-hero-off .hero9 *:after {
 .orp-foot .of-dc {
   grid-column: auto;
 }
-.orp-foot .of-icons,
-.ct-socials .of-icons {
+.orp-foot .of-icons {
   display: grid;
   grid-template-columns: repeat(4, 40px);
   
   margin-top: $space-4;
 }
-.orp-foot a.of-ic,
-.ct-socials a.of-ic {
+.orp-foot a.of-ic {
   
   
   
@@ -46,12 +44,10 @@ html.orp-hero-off .hero9 *:after {
   padding: 0;
   text-decoration: none;
 }
-.orp-foot a.of-ic svg,
-.ct-socials a.of-ic svg {
+.orp-foot a.of-ic svg {
   color: $c-ink-pale;
 }
-.orp-foot a.of-ic:is(:hover, :focus-visible),
-.ct-socials a.of-ic:is(:hover, :focus-visible) {
+.orp-foot a.of-ic:is(:hover, :focus-visible) {
   background: $c-violet-27;
   transform: translateY(-2px);
 }
@@ -135,18 +131,15 @@ html.orp-hero-off .hero9 *:after {
     font-size: $fs-lg !important;
   }
 }
-.orp-foot .of-icons,
-.ct-socials .of-icons {
+.orp-foot .of-icons {
   gap: $space-2;
 }
-.orp-foot a.of-ic,
-.ct-socials a.of-ic {
+.orp-foot a.of-ic {
   width: 40px;
   height: 40px;
   border-radius: $radius-md;
 }
-.orp-foot a.of-ic svg,
-.ct-socials a.of-ic svg {
+.orp-foot a.of-ic svg {
   width: 20px;
   height: 20px;
 }

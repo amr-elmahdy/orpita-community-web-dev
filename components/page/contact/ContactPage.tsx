@@ -12,8 +12,6 @@ import Arrow from "../../shared/Arrow";
 import Footer from "../../shared/Footer";
 import SubNav from "../SubNav";
 import { SITE } from "@/lib/site";
-import EmailCopy from "./EmailCopy";
-import { SOCIAL_LINKS } from "./socials";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
 const EMAIL = SITE.email;
@@ -113,34 +111,6 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
           </div>
         </section>
 
-        <section className="jn-sec ct-foot" aria-label="Email and social links">
-          <div className="wrap">
-            <p className="ct-mail-line">
-              <span className="ct-mail-label">Email</span>
-              <EmailCopy email={EMAIL} />
-            </p>
-            <div className="ct-socials">
-              <ul className="of-icons">
-                {SOCIAL_LINKS.map((s) => (
-                  <li key={s.name}>
-                    <a
-                      className="of-ic"
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.name}
-                      title={s.name}
-                    >
-                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d={s.icon} />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer messages={messages} />
     </>
