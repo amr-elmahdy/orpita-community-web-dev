@@ -627,15 +627,15 @@ body {
 .hero9 p,
 .hero9 a,
 .hero9 button {
-  font-family: Sora, Inter, sans-serif !important;
+  font-family: Sora, Inter, sans-serif;
 }
 .hero9 .h9-final {
   font-weight: 700;
   letter-spacing: -0.045em;
   min-height: 1.3em;
   padding: 0.05em 0 0.14em;
-  line-height: 1.12 !important;
-  font-size: 1.05em !important;
+  line-height: 1.12;
+  font-size: 1.05em;
   white-space: nowrap;
 }
 .hero9-content {
@@ -701,7 +701,7 @@ body {
     font-size: 41px;
   }
   .hero9.type-variant .h9-final {
-    font-size: 1em !important;
+    font-size: 1em;
     letter-spacing: -0.055em;
   }
   .hero9 {
