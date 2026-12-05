@@ -65,6 +65,9 @@ html.gp-locked {
 .gp-cat-name {
   flex: 1;
 }
+.gp-cats b {
+  font-size: $fs-lg;
+}
 .gp-cats .gp-star {
   align-self: center;
 }
@@ -152,6 +155,9 @@ html.gp-locked {
     }
 }
 
+.gp-big-star .gp-star-line {
+  stroke-width: 1.1;
+}
 .gp-big-star {
   display: flex;
   flex-direction: column;
@@ -159,6 +165,11 @@ html.gp-locked {
 }
 .gp-big-star b {
   padding-top: 0;
+}
+.gp-big-star .gp-star-line {
+  stroke: var(--ink);
+  stroke-opacity: 0.85;
+  stroke-width: 1.2;
 }
 .gp-big-star .gp-star-base {
   opacity: 0.12;
@@ -180,6 +191,9 @@ html.gp-locked {
   width: 112px;
   text-align: center;
   font-size: $fs-xs;
+}
+.gp-big-star b {
+  font-size: $fs-2xl;
 }
 .gp-cats {
   min-width: 0;
