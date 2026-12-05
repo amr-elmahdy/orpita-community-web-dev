@@ -164,6 +164,11 @@ a.btn:not(.s) {
   border: 0 !important;
   background: $c-violet-20 !important;
   box-shadow: none !important;
+  font-size: $fs-sm;
+  gap: $space-3;
+}
+.btn.s:not(.sm, .news-primary) {
+  min-height: 50px;
 }
 .nav .btn .link-arrow {
   width: 16px !important;
