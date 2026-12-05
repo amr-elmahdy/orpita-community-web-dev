@@ -38,7 +38,7 @@ takes apart.
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file
 up or down in that list changes the page. Current order:
 
-1. `base/` (tokens, fonts, foundation, button, accessibility, rtl)
+1. `base/` (tokens, fonts, foundation, button, accessibility)
 2. `home/` (hero, sections, desktop, work-cycle, games/*, story, closing)
 3. `pages/` (shell, then one folder per page type)
 4. `identity/` (16 partials, last, which is how they win)
@@ -53,21 +53,21 @@ Two rules for anyone editing styles:
 ```
 app/[locale]/<route>/page.tsx
   validate locale (isLocale)
-  getMessages(locale)              -> i18n/en.ts or i18n/ar.ts
+  getMessages(locale)              -> i18n/en.ts
   content/ or data/                -> typed rows and page blocks
   generateMetadata()               -> title, description, canonical, JSON-LD from lib/site.ts
   render components/page/<Area>/<Area>Page.tsx
 ```
 
-`content/` holds game and article bodies (JSON per slug, both languages). `data/` holds the home
-page's numbers, icons and structure. `i18n/` holds every other visible string, typed by `en.ts` so
-a missing Arabic key fails typecheck.
+`content/` holds game and article bodies (JSON per slug). `data/` holds the home page's numbers,
+icons and structure. `i18n/` holds every other visible string, typed by `en.ts`, so a missing key
+fails typecheck.
 
 ## Adding a page
 
 1. `app/[locale]/<route>/page.tsx` using `staticLocaleParams`, `getMessages`, and a component from
    `components/page/<route>/`.
-2. Text in `i18n/en.ts` then `i18n/ar.ts`.
+2. Text in `i18n/en.ts`.
 3. Styles in `styles/pages/<route>/_<route>.scss`, added to `styles/globals.scss` inside the `pages/`
    block.
 4. Add the route to `docs/site-map.md` and, if it is a new page type, to `components/README.md`.
@@ -81,7 +81,7 @@ a missing Arabic key fails typecheck.
 | `components/` | home sections, page templates, shared chrome | `components/README.md` |
 | `content/` | game and article bodies, one JSON per slug | `content/README.md` |
 | `data/` | home page numbers, phases, roles, story | `data/README.md` |
-| `i18n/` | English and Arabic strings, typed | `i18n/README.md` |
+| `i18n/` | English strings, typed | `i18n/README.md` |
 | `lib/` | Three.js scenes, formatting, Firebase, site constants | `lib/README.md` |
 | `styles/` | SCSS, ordered by `globals.scss` | `styles/README.md`, `styles/BASELINE.md` |
 | `identity-src/` | TypeScript parts compiled into `public/identity/*.js` | `identity-src/README.md` |

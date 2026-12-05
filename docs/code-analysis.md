@@ -1,5 +1,9 @@
 # Code analysis
 
+> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
+> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
+> that change.
+
 State: `main` at `296169cc` (after the phase 5 merges). Numbers come from the repo's own audit
 (`node scripts/css-audit.mjs`) and from reading the source at that commit.
 

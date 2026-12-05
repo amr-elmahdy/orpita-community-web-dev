@@ -1,5 +1,9 @@
 # Theme audit
 
+> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
+> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
+> that change.
+
 The goal: every page should look like the home page. This audit says what each page uses today, so
 the gaps are concrete before anything is changed.
 

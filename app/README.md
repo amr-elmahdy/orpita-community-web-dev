@@ -4,8 +4,8 @@ Next.js App Router. The site is a static export (`output: 'export'`), so every r
 
 ```
 app/
-  (entry)/              the bare root route that sends visitors to a language
-  [locale]/             every page, once per language (en, ar)
+  (entry)/              the bare root route that sends visitors to /en/
+  [locale]/             every page, in English
     layout.tsx          html shell, fonts, metadata, JSON-LD, global styles
     page.tsx            home page
     games/page.tsx      Games overview
