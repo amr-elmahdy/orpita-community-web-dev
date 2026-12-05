@@ -312,10 +312,10 @@ body {
 @include reduced-motion {
   .rv,
   .sw i {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
   }
 }
 
