@@ -302,12 +302,12 @@
   color: $c-violet-77;
 }
 .cb-min {
-  margin: $space-3 0 0 !important;
+  margin: $space-3 0 0;
   padding-top: $space-3;
   border-top: 1px solid var(--line);
-  font-size: $fs-base !important;
-  line-height: 1.6 !important;
-  color: $c-violet-74 !important;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $c-violet-74;
 }
 .cb-min strong {
   display: block;
