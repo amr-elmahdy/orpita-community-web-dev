@@ -15,7 +15,7 @@ body[data-ui="identity"]
   .timeline-node
   .journey-title,
 body[data-ui="identity"] #join .closing-path h3 {
-  color: $c-white !important;
+  color: var(--v5) !important;
 }
 body[data-ui="identity"] h2.section-title + p,
 body[data-ui="identity"] .sh p,
@@ -255,7 +255,7 @@ body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:afte
   box-shadow: 0 0 18px $c-violet-44 !important;
 }
 body[data-ui="identity"] .journey-next h3 {
-  color: $c-white !important;
+  color: var(--v5) !important;
 }
 body[data-ui="identity"] .upcoming-tag,
 body[data-ui="identity"] .work-panel.upcoming .phase-label {
