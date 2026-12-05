@@ -12,11 +12,11 @@ body[data-ui="identity"] #join .closing-path {
     145deg,
     $c-violet-20,
     $c-indigo-4
-  ) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
-  backdrop-filter: blur(22px) saturate(1.15) !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
 }
 body[data-ui="identity"] .cta,
 body[data-ui="identity"] #join.closing-connect {
@@ -25,9 +25,9 @@ body[data-ui="identity"] #join.closing-connect {
     $c-violet-28,
     $c-indigo-4 55%,
     $c-indigo-7
-  ) !important;
+  );
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
-  border: 0 !important;
-  box-shadow: none !important;
+  border: 0;
+  box-shadow: none;
 }

@@ -7,23 +7,23 @@ body[data-ui="identity"] .chapter-card {
     140deg,
     $c-indigo-9,
     var(--v1)
-  ) !important;
-  border: 1px solid var(--line) !important;
+  );
+  border: 1px solid var(--line);
 }
 body[data-ui="identity"] #story .journey-news .nc {
   background: linear-gradient(
     145deg,
     $c-indigo-9,
     var(--v1)
-  ) !important;
-  border: 1px solid var(--line) !important;
+  );
+  border: 1px solid var(--line);
 }
 body[data-ui="identity"] #story .journey-news .im,
 body[data-ui="identity"] .nc .im:after {
-  background-color: var(--v1) !important;
+  background-color: var(--v1);
 }
 body[data-ui="identity"] #story .journey-news .nc .mono {
-  color: var(--mute) !important;
+  color: var(--mute);
 }
 body[data-ui="identity"] .cta,
 body[data-ui="identity"] #join.closing-connect {
@@ -32,10 +32,10 @@ body[data-ui="identity"] #join.closing-connect {
     $c-indigo-19,
     var(--v2) 55%,
     $c-indigo-15
-  ) !important;
-  border-color: $c-purple-21 !important;
+  );
+  border-color: $c-purple-21;
 }
 body[data-ui="identity"] #join .closing-path {
   
-  border-color: $c-purple-21 !important;
+  border-color: $c-purple-21;
 }

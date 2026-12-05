@@ -109,18 +109,18 @@
 }
 
 .orp-foot .of-col h4 {
-  font-family: inherit !important;
-  font-size: $fs-lg !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.005em !important;
-  text-transform: none !important;
-  color: var(--v5) !important;
-  margin: 0 0 $space-2 !important;
+  font-family: inherit;
+  font-size: $fs-lg;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--v5);
+  margin: 0 0 $space-2;
   line-height: 1.25;
 }
 @media (max-width: 560px) {
   .orp-foot .of-col h4 {
-    font-size: $fs-lg !important;
+    font-size: $fs-lg;
   }
 }
 .orp-foot .of-icons {

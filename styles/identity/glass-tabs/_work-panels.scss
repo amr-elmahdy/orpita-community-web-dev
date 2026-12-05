@@ -3,7 +3,7 @@
 @use "../../base/tokens" as *;
 
 body[data-ui="identity"] .mq {
-  border-block: 0 !important;
+  border-block: 0;
 }
 
 body[data-ui="identity"] .workflow {
@@ -25,36 +25,36 @@ body[data-ui="identity"] .workflow::after {
 body[data-ui="identity"] .work-panel,
 body[data-ui="identity"] .work-panel.upcoming,
 body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"],
 body[data-ui="identity"]
   .work-phase:nth-last-child(n)
   .work-tab[aria-expanded="true"] {
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 body[data-ui="identity"] .work-tab[aria-expanded="true"]:before,
 body[data-ui="identity"] .work-tab[aria-expanded="true"]:after {
-  display: none !important;
+  display: none;
 }
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
-  border: 0 !important;
-  box-shadow: none !important;
+  border: 0;
+  box-shadow: none;
   background: linear-gradient(
     145deg,
     $c-violet-18,
     $c-indigo-2
-  ) !important;
+  );
   
   
 }
@@ -74,23 +74,23 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
       145deg,
       $c-violet-21,
       $c-indigo-6
-    ) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
-    backdrop-filter: blur(22px) saturate(1.15) !important;
-    border-radius: $radius-xl !important;
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    border-radius: $radius-xl;
     overflow: hidden;
-    border: 0 !important;
-    box-shadow: none !important;
+    border: 0;
+    box-shadow: none;
   }
   body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-    border-radius: 0 !important;
+    border-radius: 0;
   }
   body[data-ui="identity"]
     .work-phase:nth-last-child(n)
     .work-tab[aria-expanded="true"] {
-    border-radius: 0 !important;
+    border-radius: 0;
   }
   body[data-ui="identity"] .work-tab:not([aria-expanded="true"]) {
-    border-radius: $radius-xl !important;
+    border-radius: $radius-xl;
   }
 }

@@ -4,7 +4,7 @@
   body[data-ui="identity"]
     main
     :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
-    font-size: $fs-2xs !important;
+    font-size: $fs-2xs;
   }
   body[data-ui="identity"]
     main
@@ -15,23 +15,23 @@
       .upcoming-tag,
       .nc-copy .mono
     ) {
-    font-size: $fs-2xs !important;
+    font-size: $fs-2xs;
   }
   body[data-ui="identity"] main .role-new {
-    font-size: $fs-2xs !important;
+    font-size: $fs-2xs;
   }
   body[data-ui="identity"] main .btn.sm {
-    min-height: 44px !important;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   body[data-ui="identity"] main .slide .btn.sm {
-    font-size: $fs-xs !important;
+    font-size: $fs-xs;
     padding: $space-2 $space-4;
   }
   body[data-ui="identity"] nav .btn.sm {
-    min-height: 44px !important;
+    min-height: 44px;
   }
   /* Footer Discord join button: a full touch target on a phone. */
   .orp-foot .of-dc-btn {
@@ -49,18 +49,19 @@
     border-radius: 50%;
   }
   body[data-ui="identity"] main .orp-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    -webkit-mask-image: none;
+    mask-image: none;
   }
+  body[data-ui="identity"] #join .orp-roles .orp-role:nth-child(n + 5),
   body[data-ui="identity"] main .orp-roles .orp-role:nth-child(n + 5) {
-    display: none !important;
+    display: none;
   }
   /* The stage image covers the frame: it is taller than the box and cropped, so no letterbox
      band is left empty under it. */
   body[data-ui="identity"] main #games .slide img {
-    object-fit: cover !important;
-    object-position: 50% 12% !important;
+    object-fit: cover;
+    object-position: 50% 12%;
     background: $c-indigo-13;
   }
 }

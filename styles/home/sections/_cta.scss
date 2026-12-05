@@ -14,12 +14,6 @@
 .cta > * {
   position: relative;
 }
-.cta .mini {
-  width: 84px;
-  margin: 0 auto $space-4;
-  filter: drop-shadow(0 0 24px $c-white-66);
-  animation: bob 3s ease-in-out infinite;
-}
 .cta h2 {
   margin: $space-3 0 $space-3;
 }

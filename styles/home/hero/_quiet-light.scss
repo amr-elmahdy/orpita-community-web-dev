@@ -40,22 +40,9 @@ body {
   bottom: 0;
   right: -400px;
 }
-.grad {
-  animation: none;
-  background: linear-gradient(100deg, $c-violet-81, $c-violet-72);
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-.step,
-.step .bar i,
 .mqt,
-.pill b:before,
-.cta .mini {
+.pill b:before {
   animation: none;
-}
-.step .bar i {
-  transform: scaleX(1);
-  opacity: 0.35;
 }
 .mqt {
   width: 100%;
@@ -94,9 +81,6 @@ body {
   .quiet-bg i {
     width: 500px;
     height: 500px;
-  }
-  .meta {
-    margin-top: $space-6;
   }
   .mq {
     padding: $space-4 0;
