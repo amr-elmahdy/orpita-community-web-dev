@@ -290,7 +290,7 @@
     border: 0;
     border-top: 1px solid var(--line);
     border-radius: 0;
-    background: transparent !important;
+    background: transparent;
     backdrop-filter: none;
   }
   .work-panel h3 {
@@ -337,7 +337,7 @@
     grid-template-rows: 104px 104px 1fr;
   }
   .work-phase .work-tab {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
   .work-panel {
     height: var(--work-panel-height, 480px);
@@ -472,7 +472,7 @@
   }
   .work-panel,
   .work-panel.upcoming {
-    background: transparent !important;
+    background: transparent;
     border: 0;
     box-shadow: none;
     backdrop-filter: none;

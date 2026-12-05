@@ -36,8 +36,11 @@
   padding-bottom: $space-5;
 }
 .gp-icon {
+  width: 88px;
+  height: 88px;
   flex: none;
   object-fit: cover;
+  border-radius: $radius-xl;
   border: 1px solid var(--line);
   box-shadow: 0 16px 40px -12px $c-black;
 }
@@ -136,6 +139,7 @@
 }
 .gp-star-line {
   fill: none;
+  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
@@ -146,6 +150,11 @@
   .gp-id {
       padding-bottom: $space-7;
       gap: $space-6;
+    }
+  .gp-icon {
+      width: 128px;
+      height: 128px;
+      border-radius: 30px;
     }
   .gp-stats li {
       padding: $space-5 $space-4;
@@ -185,6 +194,8 @@
   font-size: $fs-2xs;
 }
 .gp-icon {
+  width: 72px;
+  height: 72px;
   border-radius: $radius-md;
 }
 .gp-id {
@@ -233,6 +244,7 @@
 }
 .gp-star-line {
   stroke-width: 0.9;
+  stroke-opacity: 0.55;
 }
 .gp-ext {
   width: 16px;
