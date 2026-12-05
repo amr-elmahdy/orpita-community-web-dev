@@ -1,0 +1,196 @@
+@use "../../base/tokens" as *;
+@use "../../base/closing-card" as *;
+/* ===== How to apply: stage cards in a transparent, sideways-scrolling track ===== */
+.as-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-5;
+}
+.jn-apply-lead {
+  margin: $space-2 0 $space-6;
+  max-width: 60ch;
+  font-size: $fs-md;
+  line-height: 1.6;
+  color: var(--mute);
+}
+/* The slider arrows, reused: they sit in the heading row instead of over the track. */
+.as-nav {
+  display: none;
+  gap: $space-2;
+  padding-bottom: $space-6;
+}
+.as-nav .gm-arrow {
+  position: static;
+  inset: auto;
+  flex: none;
+}
+.as-track {
+  display: flex;
+  gap: $space-4;
+  margin: 0;
+  padding: $space-1 0 $space-5;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.as-track::-webkit-scrollbar {
+  display: none;
+}
+.as-card {
+  position: relative;
+  flex: 0 0 min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5 $space-5 $space-5;
+  border-radius: $radius-lg;
+  background: linear-gradient(160deg, $c-violet-58, $c-violet-57);
+  box-shadow:
+    inset 0 0 0 1px $c-white-12,
+    0 18px 40px -30px $c-black;
+  scroll-snap-align: start;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.as-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px $c-violet-15,
+    0 24px 46px -28px $c-black;
+}
+/* A quiet arrow in the gap points on to the next stage. */
+.as-card::after {
+  content: "";
+  position: absolute;
+  top: 46px;
+  right: -13px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid $c-violet-63;
+  border-right: 1.5px solid $c-violet-63;
+  transform: rotate(45deg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.as-card:last-child::after {
+  display: none;
+}
+.as-head {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+.as-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  color: $c-violet-78;
+  background: radial-gradient(circle at 35% 30%, $c-violet-20, $c-white-06 70%);
+  box-shadow: inset 0 0 0 1px $c-white-1f;
+}
+.as-step {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 $space-1;
+  border-radius: 999px;
+  font: 600 12px/1 $font-mono;
+  letter-spacing: 0.02em;
+  color: $c-accent-text;
+  background: $c-violet-58;
+  box-shadow: 0 0 0 2px $c-violet-57;
+}
+.as-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.as-card h3 {
+  margin: 0;
+  font-size: $fs-lg;
+  line-height: 1.25;
+  color: var(--v5);
+}
+.as-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-4;
+}
+.as-card p {
+  margin: 0;
+  font-size: $fs-base;
+  line-height: 1.7;
+  color: $c-ink-mute;
+}
+.as-card p a {
+  color: $c-accent-text;
+  text-decoration: underline;
+  text-decoration-color: $c-violet-38;
+  text-underline-offset: 2px;
+}
+.as-card p a:is(:hover, :focus-visible) {
+  color: $c-white;
+}
+/* The card button is the site button; this only pins it to the bottom of the card. */
+.as-cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.as-card .btn {
+  min-height: 44px;
+}
+@include desktop-up {
+  /* The closing call to action ends this page too: intro on top, the two routes side by side. */
+  body[data-ui="identity"] main.jn #join.closing-connect {
+    display: block;
+  }
+  body[data-ui="identity"] main.jn #join.closing-connect > .closing-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-5;
+    align-items: stretch;
+  }
+  body[data-ui="identity"] main.jn #join .closing-intro {
+    margin: 0 0 $space-6;
+  }
+  .as-nav {
+    display: flex;
+  }
+  .jn-apply-lead {
+    margin-bottom: $space-7;
+  }
+  .as-card .btn {
+    min-height: 0;
+  }
+  .as-track {
+    gap: $space-5;
+  }
+  .as-card {
+    flex-basis: 336px;
+    padding: $space-6 $space-6 $space-6;
+  }
+  .as-card h3 {
+    font-size: $fs-lg;
+  }
+  .as-ico {
+    width: 58px;
+    height: 58px;
+  }
+  .as-ico svg {
+    width: 24px;
+    height: 24px;
+  }
+}
