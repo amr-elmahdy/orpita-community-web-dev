@@ -84,7 +84,7 @@
   margin: $space-3 0 $space-3;
 }
 .gd-lead {
-  color: $c-purple-39 !important;
+  color: $c-purple-39;
   max-width: 330px;
 }
 .game-dossier dl {
@@ -168,8 +168,8 @@
     right: -1px;
   }
   .how-heading .work-mini-mascot canvas {
-    width: 70px !important;
-    height: 70px !important;
+    width: 70px;
+    height: 70px;
   }
   .how-heading p {
     max-width: 310px;

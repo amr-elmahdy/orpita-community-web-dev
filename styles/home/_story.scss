@@ -475,7 +475,7 @@
   background: none;
 }
 .journey-step > .timeline-popover {
-  display: none !important;
+  display: none;
 }
 @include below-tablet {
   .timeline-scroll {
@@ -718,13 +718,13 @@ h2.section-title + p {
 }
 @include below-tablet {
   h2.section-title {
-    font-size: $fs-2xl !important;
-    line-height: 1.2 !important;
+    font-size: $fs-2xl;
+    line-height: 1.2;
   }
   h2.section-title + p {
-    font-size: $fs-xs !important;
-    margin-top: $space-4 !important;
-    line-height: 1.85 !important;
+    font-size: $fs-xs;
+    margin-top: $space-4;
+    line-height: 1.85;
   }
   .journey-next {
     width: 180px;
@@ -754,7 +754,7 @@ h2.section-title + p {
 }
 @include below-tablet {
   #story .journey-news .news {
-    display: flex !important;
+    display: flex;
     overflow-x: auto;
     gap: $space-3;
     scroll-snap-type: x mandatory;
@@ -863,7 +863,7 @@ h2.section-title + p {
 }
 @include below-desktop {
   #hero12-mascots {
-    display: none !important;
+    display: none;
   }
 }
 @include below-tablet {

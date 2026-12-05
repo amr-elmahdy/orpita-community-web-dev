@@ -265,7 +265,7 @@
       inset 0 1px $c-white-13;
   }
   .work-tab {
-    border: 0 !important;
+    border: 0;
     border-radius: 0;
     min-height: 78px;
     padding: $space-5 $space-5;
@@ -577,8 +577,8 @@
   animation: work-mascot-float 6s ease-in-out infinite;
 }
 .work-mini-mascot canvas {
-  width: 115px !important;
-  height: 115px !important;
+  width: 115px;
+  height: 115px;
   display: block;
 }
 .work-panel {
@@ -794,8 +794,8 @@
     right: 7px;
   }
   .work-mini-mascot canvas {
-    width: 58px !important;
-    height: 58px !important;
+    width: 58px;
+    height: 58px;
   }
 }
 
