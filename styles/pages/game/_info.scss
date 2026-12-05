@@ -107,10 +107,8 @@
 .gp-dialog-body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: $space-4 $space-4 $space-6;
   display: flex;
   flex-direction: column;
-  gap: $space-4;
 }
 .gp-dialog-body .cp-block {
   padding: $space-4;
