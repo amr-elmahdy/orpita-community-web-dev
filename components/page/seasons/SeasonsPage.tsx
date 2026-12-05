@@ -5,11 +5,10 @@
  * with and who led it. The three-phase explanation of a season stays on the Join page; this page
  * links there instead of repeating it.
  */
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "@/components/shared/Nav";
 import { getGame } from "@/content";
 import { getGameFacts } from "@/data/games";
 import { seasons } from "@/data/seasons";
@@ -69,14 +68,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
   const views = buildViews(locale);
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm sn" lang="en" dir="ltr">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm sn">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
@@ -133,8 +125,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
             </div>
           </div>
         </section>
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
       <SeasonsMotion />
     </>
   );

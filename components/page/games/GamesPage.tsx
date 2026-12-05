@@ -1,9 +1,8 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../shared/Footer";
 import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon } from "../Icons";
-import Nav from "@/components/shared/Nav";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
 import RevealMotion from "../../shared/RevealMotion";
@@ -22,14 +21,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
   const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
@@ -100,8 +92,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
           </div>
         </section>
         <RevealMotion variant="games" />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

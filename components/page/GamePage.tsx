@@ -1,8 +1,8 @@
+import PageShell from "../shared/PageShell";
 import type { GameEntry } from "@/content/types";
 import { getGameFacts } from "@/data/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../shared/Footer";
 import GameInfo from "./game/GameInfo";
 import GameHero from "./game/GameHero";
 import GameGallery from "./game/GameGallery";
@@ -12,7 +12,6 @@ import Comments from "./game/Comments";
 import RateComment from "./game/RateComment";
 import Credits from "./game/Credits";
 import GameNews from "./game/GameNews";
-import Nav from "@/components/shared/Nav";
 
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
 export default function GamePage({ game, locale, messages }: { game: GameEntry; locale: Locale; messages: Messages }) {
@@ -22,14 +21,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
   const images = game.gallery.map((img, i) => ({ ...img, alt: t.alts[i] ?? "" }));
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gp">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gp">
         <GameHero game={game} platforms={facts.platforms} locale={locale} messages={messages} />
         <QuickStats game={game} facts={facts} messages={messages} />
         <GameGallery video={game.youtube} images={images} messages={messages} />
@@ -39,8 +31,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
         <RateComment slug={game.slug} />
         {game.credits && <Credits credits={game.credits} />}
         {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} messages={messages} />}
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

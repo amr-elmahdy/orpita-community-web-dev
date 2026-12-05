@@ -1,8 +1,7 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "@/components/shared/Nav";
 import { researchText } from "./content";
 
 /**
@@ -13,14 +12,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
   const t = researchText;
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm rs">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm rs">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
@@ -42,8 +34,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
             </p>
           </div>
         </section>
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

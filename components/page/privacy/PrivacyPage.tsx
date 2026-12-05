@@ -1,16 +1,13 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../shared/Footer";
 import { SITE } from "@/lib/site";
-import Nav from "@/components/shared/Nav";
 import Arrow from "../../shared/Arrow";
 
 export default function PrivacyPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
   return <>
-    <div className="quiet-bg" aria-hidden="true"><i /><i /><i /><i /></div>
-    <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-    <main id="main-content" className="cp gm privacy-page" lang="en" dir="ltr">
+    <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
       <header className="gm-hero">
         <span className="gm-hero-glow" aria-hidden="true" />
         <div className="gm-hero-body wrap">
@@ -49,8 +46,7 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
           <p>To ask about your data or request removal of a comment, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Include a link to the page and enough detail to find the comment. We may need more information to check the request.</p>
         </section>
       </div>
-    </main>
-    <Footer messages={messages} />
+    </PageShell>
   </>;
 }
 

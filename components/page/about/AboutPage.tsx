@@ -1,13 +1,12 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { teamBoard } from "@/data/team";
 import WhoWeAre from "./WhoWeAre";
 import Arrow from "../../shared/Arrow";
 import TeamCard from "../../shared/TeamCard";
-import Footer from "../../shared/Footer";
 import HowWeWork from "../../home/HowWeWork";
 import Join from "../../home/Join";
-import Nav from "@/components/shared/Nav";
 
 const STATS = [
   { value: "52+", label: "Participants" },
@@ -20,14 +19,7 @@ const STATS = [
 export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm ab" lang="en" dir="ltr">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm ab">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
@@ -76,8 +68,7 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
         </section>
 
         <Join locale={locale} messages={messages} />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

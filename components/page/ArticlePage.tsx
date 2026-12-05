@@ -1,15 +1,14 @@
+import PageShell from "../shared/PageShell";
 import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
-import Footer from "../shared/Footer";
 import ArticleBlocks, { readingMinutes } from "./article/ArticleBlocks";
 import ArticleComments from "./article/ArticleComments";
 import MoreArticles from "./article/MoreArticles";
 import RevealMotion from "../shared/RevealMotion";
 import ArticleRail from "./article/ArticleRail";
 import ScrollProgress from "../shared/ScrollProgress";
-import Nav from "@/components/shared/Nav";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
@@ -23,15 +22,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const railFacts = firstFacts && firstFacts.type === "facts" ? firstFacts.facts.map((x) => ({ label: x.label, value: x.value })) : [];
   return (
     <>
-      <div className="quiet-bg ar-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <ScrollProgress />
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp cp-article ar">
+      <PageShell locale={locale} messages={messages} mainClassName="cp cp-article ar" bgClassName="ar-bg" beforeNav={<ScrollProgress />}>
         <header className={blocks[0]?.type === "facts" ? "ar-hero has-lead" : "ar-hero"}>
           <div className="ar-hero-media" aria-hidden="true">
             <img className="ar-hero-img" src={article.hero.src} width={article.hero.width} height={article.hero.height} alt="" />
@@ -81,8 +72,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         </article>
         <ArticleComments slug={article.slug} />
         <MoreArticles current={article.slug} locale={locale} messages={messages} />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

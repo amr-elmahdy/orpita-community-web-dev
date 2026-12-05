@@ -1,9 +1,8 @@
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
 import RevealMotion from "../../shared/RevealMotion";
-import Nav from "@/components/shared/Nav";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
 import { FEATURED_NEWS, newsRows, shortDate } from "./data";
@@ -16,14 +15,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
   const latest = shortDate(Math.max(...all.map((a) => a.time)));
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm nw">
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm nw">
         <header className="gm-hero">
           <span className="gm-hero-glow" aria-hidden="true" />
           <div className="gm-hero-body wrap">
@@ -70,8 +62,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
           </div>
         </section>
         <RevealMotion variant="games" />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }
