@@ -3,7 +3,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
-// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+// The site is English only; robots follows the build mode.
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const PORT = 4309;
 const shots = process.env.SHOTS_DIR || '/tmp/shots';

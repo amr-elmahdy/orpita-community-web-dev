@@ -76,7 +76,7 @@ folded in, and `!important` falls with the identity layer in phase 4.
 
 The styles have no pixel tests that run here (`npm run test:visual` needs the v43 build in
 `V43_DIR`). Until one exists, the visual reference is the deployed preview of `main`:
-https://orpita-community-preview.web.app/en/ and /ar/. Capture it before touching a file.
+https://orpita-community-preview.web.app/en/. Capture it before touching a file.
 
 ## Order of work
 

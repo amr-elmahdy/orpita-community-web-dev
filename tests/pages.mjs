@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { serve } from './static-server.mjs';
 
 const PORT = 4301;
-// Arabic is closed: every page canonicalizes to its English URL, and robots follows the build mode.
+// The site is English only; robots follows the build mode.
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
 const shots = process.env.SHOTS_DIR || '/tmp/shots';
 fs.mkdirSync(shots, { recursive: true });

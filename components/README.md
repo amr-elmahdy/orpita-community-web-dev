@@ -21,7 +21,7 @@ Components are server components by default and are rendered to HTML at build ti
 ## Conventions
 
 - One component per file; the file name is the component name (`GameHero.tsx` exports `GameHero`).
-- Text never lives in a component. It comes from `i18n/` (English and Arabic) or `content/` (game and article data). Components receive the locale and messages as props.
+- Text never lives in a component. It comes from `i18n/` (English) or `content/` (game and article data). Components receive the locale and messages as props.
 - Class names follow the style folder: `gp-` game page, `ar-` article, `gm-` Games page. The matching styles are in `styles/pages/...`.
 - Large artwork or lookup tables go in their own file (for example `page/game/AvatarGlyphs.tsx`, `shared/panorama.ts`).
 
