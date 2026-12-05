@@ -105,9 +105,7 @@ html.gp-locked {
   text-align: center;
 }
 .gp-wreath-inner b {
-  font-size: clamp($fs-2xs, 3.6vw, $fs-base);
   color: var(--ink);
-  max-width: 52%;
   line-height: 1.15;
 }
 .gp-record-name {
@@ -233,7 +231,6 @@ html.gp-locked {
   color: var(--v4);
 }
 .gp-wreath-inner b {
-  font-size: clamp($fs-md, 5.6vw, $fs-xl);
   max-width: none;
 }
 .gp-record-rank {
