@@ -3,8 +3,9 @@
 What this lane folded, moved or deleted in the styles restructure, with the reason for every
 exception. One owner per selector; the guard is a Next build against a Next build, 48 page
 snapshots (12 routes at 390, 768, 899 and 1280), 17,392 styled elements, identical before a push.
-Elements with a class or an id are keyed by document index; a bare tag is keyed by its path and
-capped at 80 per tag per page and width. A run takes about 75 seconds.
+Every element is keyed by `tag@path`, so a rule that moves later in the sheet cannot pass unseen,
+and bare tags are capped at 80 per tag per page and width. A run takes about 90 seconds (two runs
+measured 89 and 95 after the harness started reading twice).
 
 ## Component files created in this lane
 
@@ -113,6 +114,14 @@ A selector whose other writer sits outside this lane's files stays untouched.
 - `.work-phase`, `.work-phase.is-active`, `.work-phase:not(.is-active)`: AI 2's, together with the
   work-panel component. Not ours, not held for us.
 
+
+## The div.wrap flake at 1280
+
+One early run reported `/en/news/@1280 div.wrap` with `margin-left`/`margin-right` 90px -> 0px, and a
+rerun of the same build came back identical. The double-capture check landed in `5273426` (AI 1's
+harness fix): a snapshot is taken twice and the two captures must agree. The cause was a capture
+taken mid-settle, and the harness now waits for fonts and for the scroll size to stop changing
+before it reads. Since then the guard has not shown the row again.
 
 ## What no snapshot can see, per fold
 
