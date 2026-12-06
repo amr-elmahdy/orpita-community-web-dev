@@ -286,11 +286,23 @@ async function snapshot() {
             rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
             continue
           }
-          const handle = await page.$(sel.hover)
+          // Hover the element at THIS index, not the first match: hovering index 0
+          // and reading index 1 reports a hover state the element never had.
+          const handles = await page.$$(sel.hover)
+          const handle = handles[index]
           try {
+            if (!handle) throw new Error('no handle')
             await handle.hover()
           } catch {
             rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-failed' })
+            continue
+          }
+          const landed = await page.evaluate(({ hover, index }) => {
+            const host = document.querySelectorAll(hover)[index]
+            return host ? host.matches(':hover') : false
+          }, { hover: sel.hover, index })
+          if (!landed) {
+            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-not-landed' })
             continue
           }
           const settleAfter = await settleTransition(page, sel)
