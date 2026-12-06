@@ -60,3 +60,23 @@
   .hero9 p {
     color: var(--ink);
   }
+
+
+// The hero 9 action buttons.
+
+  .h9-acts {
+    justify-content: center;
+    gap: $space-3;
+    animation: rise9 0.8s 1.3s both;
+  }
+
+  .h9-acts {
+    margin-bottom: $space-7;
+  }
+
+  @include below-desktop {
+    .h9-acts {
+      gap: $space-2;
+      margin-bottom: $space-6;
+    }
+  }

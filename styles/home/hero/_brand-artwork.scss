@@ -64,12 +64,6 @@
   animation: rise9 0.8s 0.2s both;
 }
 
-.h9-acts {
-  justify-content: center;
-  gap: $space-3;
-  animation: rise9 0.8s 1.3s both;
-}
-
 @keyframes rise9 {
   from {
     opacity: 0;

@@ -7,10 +7,6 @@
   line-height: 1.4;
 }
 
-.h9-acts {
-  margin-bottom: $space-7;
-}
-
 .h21-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -44,10 +40,7 @@
     max-width: 345px;
   }
   
-  .h9-acts {
-    gap: $space-2;
-    margin-bottom: $space-6;
-  }
+  
   
   
   .h21-stats {
