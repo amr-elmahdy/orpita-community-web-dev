@@ -103,7 +103,32 @@ body[data-ui="identity"] .work-panel.orp-ghost {
   backdrop-filter: none;
 }
 
+/* .work-phase leads this file on purpose: its root rule has to sit ahead of the 759 band
+   below, because a root declaration that landed after the band's own .work-phase would take
+   the idle phase's background and border-color at 759 and change the sheet. */
+.work-phase {
+  display: contents;
+  background: $c-white-0f;
+  border-color: $c-purple-18;
+}
+
 @include below-tablet {
+  /* `border: 1px solid var(--line)` stays a shorthand on purpose. The var makes it a
+     pending-substitution value, so the CSSOM reports empty longhands for it; splitting it
+     into longhands would change what it means. */
+  .work-phase {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: $radius-md;
+    margin-bottom: $space-3;
+    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    backdrop-filter: blur(26px) saturate(0.8);
+    overflow: visible;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    border-color: $c-purple-16;
+    box-shadow: inset 0 1px $c-white-09, 0 12px 24px -20px $c-black-88;
+  }
+
   .work-phase {
     background: none;
     border-color: transparent;
