@@ -49,7 +49,9 @@ and without the site's scripts. Those folds carry a separate hover pass.
 
 ## Forced-declaration measurement
 
-At `a1119e5`, the built CSS contains **19 forced declarations**. Count declarations, not selectors:
+At `a1119e5`, the built CSS contains **19 forced declarations**. Written the way every count in this
+file is written from now on, with its denominator: forced declarations in the built sheet, main 551,
+tip 19. A bare 19 is a defect, not a shorthand. Count declarations, not selectors:
 parse every built CSS chunk with PostCSS and count `walkDecls` entries whose `important` flag is true.
 This includes nested media and keyframe contexts, ignores comments and counts a selector list once.
 Expanded Sass and minified Next output both give 19. `node scripts/css-audit.mjs` instead reports 21
@@ -57,6 +59,12 @@ raw source mentions, including comments at `components/_buttons.scss:307` and
 `pages/join/join/_hero.scss:28`. Follow-up for the audit owner: label or correct that source-mention
 metric. Nobody changes `css-audit.mjs` during this stage. Historical 19 counts below refer to compiled
 CSS, not raw source mentions.
+
+Two source-side numbers exist and neither is a property of the built sheet. `css-audit.mjs` prints 21
+raw mentions. A per-selector attribution count, which repeats a declaration for each media block and
+each place a mixin emits it, comes out at 31 on the same tree. Use 19 for anything that describes the
+build. The 21 and the 31 are attribution aids for answering "which rule carries this pin", and quoting
+either as a sheet count is wrong.
 
 ## Duplicate-keyframe audit
 
@@ -409,3 +417,163 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
+
+## The `.workflow:before` and `.work-glass` group
+
+Folded to one owner, `styles/home/work-cycle/_glass-surface.scss`, from four files:
+`home/work-cycle/_phase-tabs.scss` (base geometry and the phone band),
+`home/work-cycle/_glass-surface.scss` (the paint), `identity/glass-tabs/_timeline-and-join.scss`
+(the identity glow) and `identity/glass-tabs/_tab-shapes.scss` (the off switch). Order and media
+context are unchanged: eight rules before the fold, the same eight in the same order after it.
+
+Two declarations were removed as dead, proven in the compiled sheet rather than by source reading:
+`background: $c-violet-10` and `filter: blur(85px)` on the `.workflow:before` base. At 390, 759, 760,
+768, 899 and 1280 the computed `::before` background is the identity glow `rgba(168, 155, 200, 0.04)`
+and the computed filter is `blur(55px)`, both from later rules that win on specificity or on order.
+Nothing else in the unit was deleted.
+
+The finding this fold records: **the glass surface never paints anywhere.** `.work-glass` and
+`.work-glass-backdrop` carry `display: none` unconditionally, from a rule that sat last in the sheet
+with nothing after it contesting the property, and only `/en/join/` carries the markup at all. Both
+elements measure 0x0 with `display: none` at every width tested. So the fold is justified by the
+cascade alone: no pixel or box proof is possible on a display:none subtree, and none is claimed. The
+sculpted glass surface the file comment describes has not been on screen. Whether it is deleted is
+Amr's call, not this queue's.
+
+The placement is settled: the lead accepted one owner, with those two identity-layer rules parked
+in the home-layer file and commented there as such, so the next reader meets the reason where the
+rules live instead of in a commit message. The cascade is identical either way, because the glow
+wins on specificity and the off switch has nothing contesting it.
+
+## What the source audit proves, and what it does not
+
+A source-level walk of every commit from `da805f6` to `15f6e8e` compared each rule's subject, its
+media context and its own forced declarations before and after. It found no declaration that moved to
+a different selector, none that changed media context, and no moved selector that gained or lost a
+forced declaration or changed specificity. What it proves is exactly that: subject identity, media
+context identity and per-selector pin identity. Sheet order is not computed at source level and mixins
+are not expanded, so true winning is not proven in general. What is proven is the set of properties
+that decide winning on a moved rule, plus the three cases where a value actually changed and the
+before-tree was read by hand: the hero pause border colour, the chapter-card surface, and the nav
+entrance animation. Treat a clean result as covering those properties and no more.
+
+Two selectors this lane moved are applied by runtime script rather than by markup: `.work-panel.orp-ghost`
+(the class is added in `identity-src/home/work-tab-motion.ts`) and `html.orp-sh-lock`. The guard blocks
+scripts, so no snapshot ever puts the page in either state. A green guard is silent on them, not green:
+their rules can change and every snapshot will still agree with itself. How the guard handles them, a
+script-driven state check or a written exception in `docs/restructure/README.md`, is the guard owner's
+item. This note is the record of the gap, not a second check.
+
+## A removed key is a question, and the markup read answers it
+
+A key that disappears from the compiled sheet is not by itself a regression. Two rules paint nothing
+at all, and deleting them is a cleanup: `.pill b:before` and `.scroll:after`. No built page carries
+either class token; the scroll classes that do exist are `dossier-scroll` and `timeline-scroll`. Those
+rules were already painting nothing, so a vanished key was a vanished rule, not a vanished box.
+
+A key-set diff cannot tell those two apart on its own: a key that stops existing and a key that stops
+painting look identical in a set difference. The classification is the markup read. When a key
+vanishes, the first question is which built pages carry the selector's subject, and the answer decides
+whether there is a regression to report or a cleanup to record.
+
+## A duplicate is only dead if the surviving rule wins over it
+
+Two rules with the same specificity carrying the same declarations are not interchangeable. The later
+one wins. Deleting the later rule and keeping the earlier one changes the computed value, even though
+the declarations matched and the diff looks like a no-op.
+
+So an already-losing-copy claim has to name the rule that beat it. Same declarations at the same
+specificity is not the same as losing; a claim that does not name a beater, with an equal or better
+computed result on the element in the state the rule applies to, is a suspect, not a settled deletion.
+
+## Writing a forced-declaration count
+
+Give the pair with its denominator: forced declarations in the built sheet, main 551, tip 19. Never
+quote 19 alone, and never present it as the fold bar. The fold bar is per selector: did this fold remove
+a forced declaration that was winning, and which selector was it.
+
+The 19/31/21 labelling above still stands underneath: 19 is the tip's compiled count, 21 and 31 are
+source-side attribution aids, and none of them is the fold bar. The `19 to 19` comparisons earlier in
+this file are single-tree counts at the commits named, not main-to-tip pairs, and they are not a bar
+either.
+
+## Harness: a hover read needs a hover-capable pointer
+
+In a plain headless browser `matchMedia('(hover: hover)')` is false, so every rule inside
+`@media (hover: hover)` is inert and a pointer moved over the element produces no hover value at all.
+The reads here use Chrome's launch flags (`--blink-settings=primaryHoverType=2,availableHoverTypes=2,
+primaryPointerType=4,availablePointerTypes=4`), and every row logs `(hover: hover)` and
+`(pointer: fine)`, plus a min-width sanity check: at 390 every `min-width` query must read false and at
+1280 every one must read true. A row whose checks fail is unmeasured, not a value.
+
+We never used CDP media emulation. One earlier pass on the hero pause ran before the flags, on a plain
+headless launch: 8 rows, one selector, two builds, two widths, two states (hover and focus-visible),
+reading color, border-color, box-shadow, transform, background-color, outline and opacity in each.
+Those rows were taken without a hover-capable pointer. They are withdrawn as hover values and are not
+reopened as defects, because they are like-for-like comparisons between two builds. Nothing in this
+record implies a hover-capable pointer was present in them, and no row from that pass is relied on in
+any table, doc or report here.
+
+The stage-1 hover-set comparisons parsed `@media (hover: hover)` blocks out of the source. Those are
+structural facts about the stylesheet, not measurements.
+
+## Page height: the median of three
+
+A page height is the median of at least three reads on the same build, with the spread next to it. A
+row whose spread is over about 2px is quarantined: it is not reported as a difference and not used as
+evidence. The same page can differ by more than 70px between two loads of one build.
+
+Open and unattributed: `/en/` has an intermittent page-height band. At 390 one build read 5272 and
+5349 on consecutive loads, and the same band appeared at 768 and 899 across builds. It is not
+attributable to any section: the section stack and the hero's own boxes were identical in every load.
+Treat single reads of `/en/` height as unmeasured.
+
+## The hero pause, and why the pin did not reach it
+
+Main's hover and focus-visible on `.hero10-pause` compute the rest colour, `rgb(210, 211, 218)`. The
+identity pass pinned `color: var(--mute) !important` over the authored violet, so the button's hover
+never showed its own colour; that inert state is main's behaviour and deliberate. The pin is gone from
+the tip, so the same computed result is written as a real rule in `styles/components/_hero-pause.scss`,
+both arms, with no forced declaration.
+
+The same pin does reach `.ticker-toggle`: that element's rest state computes border-color
+`rgba(255, 255, 255, 0.25)`, the pin's literal. One pin selector, two subjects, and it wins on one and
+not the other. That is why reading main's sheet suggested a suppression on the hero pause that the
+element itself never showed. `.ticker-toggle` is `display: none` in the built sheet with no media block
+giving it another display, so it never renders at any width and its hover rules paint nothing on either
+build.
+
+`.game-dossier` is a `div` with no tabindex, so it cannot receive keyboard focus and its
+`:focus-visible` rule cannot be reached without forcing the state. It closes as a written exception,
+not as a measured delta.
+
+## Still single reads, therefore quarantined
+
+The join baseline in the glass-fold record (5180/4119/4141/4368) and the lantern interval pair
+(4838/4879) are single reads. Under the median-of-three rule above they are quarantined: the join
+baseline is not settled evidence and the glass-fold before-state needs a three-read re-measure before
+that line is relied on.
+
+## The earlier reflow rows, withdrawn
+
+The page-height deltas reported earlier for the three routes did not survive the median-of-three
+protocol. Both sets are kept here, because the correction is the record and a quietly replaced number
+is worse than a wrong one.
+
+What was claimed: lantern -41/-30/-30/-30, join -31/-30/-33/-30, home +2/+3/+4 with -34/-35 on tablet.
+What the protocol produced, tip minus main, medians of three reads per build per width: lantern
+-118/-107/-107/-35 with zero spread at every width; join -108, -30 (quarantined, main spread 76),
+-33, -30 (quarantined, main spread 5); home -81, -113, -113, +1 (quarantined, main spread 5). The old
+numbers cannot be reproduced on this pair with this harness, and the pair they were taken on is not
+recorded.
+
+Even where a row is tight, a page height is a whole-page delta and carries every lane's changes, so it
+cannot attribute a fold. Where a fold needs proving, the proof is the keyed structural diff and the
+per-element ancestor boxes, which were stable.
+
+## Harness dependence is open
+
+The same build measured 77px apart under two harnesses at `/en/` 390: 5276 under one and 5353 under
+another, three reads each, zero spread each. That is harness dependence, not load noise, and it is
+larger than anything our folds changed. No page-height number counts as evidence here until its
+harness is named in the row, and even then only as a whole-page delta.
