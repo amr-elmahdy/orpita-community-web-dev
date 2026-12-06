@@ -15,9 +15,3 @@ body[data-ui="identity"]
     transform: translateY(-10px);
   }
 }
-
-@include below-tablet {
-  body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: $c-white-06;
-  }
-}

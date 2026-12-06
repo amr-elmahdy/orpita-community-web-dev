@@ -114,6 +114,12 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     background: $c-white-06;
   }
 
+  /* The identity page's own copy of the rule above: same declaration, higher specificity
+     (0,3,1 against 0,2,0), moved here from identity/closing-cta/_inner-buttons-and-tabs.scss. */
+  body[data-ui="identity"] .work-phase:not(.is-active) {
+    background: $c-white-06;
+  }
+
   .work-phase.is-active {
     background: linear-gradient(145deg, $c-violet-21, $c-indigo-6);
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
