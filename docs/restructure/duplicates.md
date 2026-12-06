@@ -81,13 +81,15 @@ into, and the files that no longer write it.
   group rule to be handled as a unit.
 - **`#join.closing-connect h2.section-title + p`** is a sibling compound, not the heading element, and
   has the same shape as `.gp-id h1`: it moves with its neighbour, not alone.
-- **`#join.closing-connect`** and its `:before` are held on the other lane's branch, not folded here.
-  The fold that moved the card into the join closing card component also moved `width: calc(100% - 40px)`
-  and `margin: 72px auto 40px` out of a `below-tablet` block (max-width 759px) and into a
-  `below-desktop` block (max-width 899px). The declarations win in the same order as before, so a
-  colour and type comparison sees nothing, but between 760 and 899 the card became 40px wider with 20px
-  gutters instead of 40. At 800px wide it measured 720px before and 760px after. That is why the guard
-  now covers the band.
+- **`#join.closing-connect`** and its `:before` moved to the join closing card component on the other
+  lane's branch, and the first version of that fold changed a media context: it carried
+  `width: calc(100% - 40px)` and `margin: 72px auto 40px` out of a `below-tablet` block (max-width
+  759px) and into a `below-desktop` block (max-width 899px). The declarations still won in the same
+  order, so a colour and type comparison saw nothing, but between 760 and 899 the card became 40px
+  wider with 20px gutters instead of 40: at 800px wide it measured 720px before and 760px after. It
+  was held, the pair went back under `below-tablet`, and the merged result measures 680/720/819 at
+  760/800/899 with 40px gutters, the same as before the fold. That is why the guard now covers the
+  band.
 - **`.work-heading`** failed its fold with one declaration moving, and is reverted rather than patched.
   It has three writers and one of them is a shared colour list in `identity/page-theme/_type.scss`, so it
   needs the same treatment as `.gp-id h1`, as a unit with its neighbours.
@@ -101,6 +103,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 59 at the time of writing. Files 169, rules 2319,
+Duplicate selectors: 100 at the start of the queue, 56 at the time of writing. Files 169, rules 2319,
 `!important` 21. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
