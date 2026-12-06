@@ -92,3 +92,27 @@ A selector whose other writer sits outside this lane's files stays untouched.
 - `.orp-foot .of-brand`, `.of-dc`, `.of-top`: the writers sit in different media blocks
   (`max-width: 1000px`, `min-width: 760px and max-width: 1000px`, `max-width: 560px`). Same reason.
 - `.game-dossier`, every rule: owned by AI 2.
+
+## What no snapshot can see, per fold
+
+The guard renders at 390 and 1280 only, and forces reduced motion. For each fold, what a moved rule
+could still change:
+
+- `.mono`: nothing outside the guard: both rules were top-level and no hover or media rule sets a
+  mono font.
+- `.jam-results > div`: the deleted rule only set a colour the owner already set later; nothing
+  hover- or media-scoped.
+- `.ar-chips`: the animation and its reduced-motion block moved together, so the media context is the
+  same; the only thing no snapshot sees is the entrance animation itself, which reduced motion
+  disables in the guard either way.
+- `.product-metrics span` / `strong`: top-level only; the moved declarations are class-scoped.
+- `.slide:after`: the pseudo-element keeps its top-level position; the `below-tablet` rule in the
+  owner was not touched.
+- `.gp-overall small`, `.gp-record-name`, `.gp-record-rank`, `.gp-records ul`: all top-level, all
+  class-scoped; the summary rules that stay behind are the ones inside `tablet-up`.
+- `#join.closing-connect`: the card's narrow width and margin now sit under `below-tablet`, a band the
+  snapshots do not render; checked separately at 760, 800 and 899.
+- `.orp-foot .of-col a`: moved inside a `below-tablet` block, so it only shows in the 760 band;
+  checked at 760, 800 and 899.
+- `#who-can-join .role[data-new="true"]` padding: same, `below-tablet` only.
+- `.join-roles .section-action`: top-level margin, class-scoped, no hover rule involved.
