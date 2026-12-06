@@ -303,10 +303,12 @@ a.btn:not(.s) {
   }
 }
 
-.gp-actions .btn:hover {
+// .wrap.gp-actions carries one extra class so this hover shadow outranks the
+// shared button hover rule without !important.
+.wrap.gp-actions .btn:hover {
   @media (hover: hover) and (min-width: 1024px) {
     transform: translateY(-3px);
-    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent) !important;
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent);
   }
 }
 
@@ -325,7 +327,7 @@ a.btn:not(.s) {
   }
 
   @include tokens.reduced-motion {
-    animation: none !important;
+    animation: none;
   }
 }
 
