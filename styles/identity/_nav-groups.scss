@@ -6,9 +6,6 @@
   display: none;
 }
 @include tablet-up {
-  nav:has(.orp-nm) .nl {
-    display: none;
-  }
   nav .orp-nm {
     display: flex;
     align-items: center;
