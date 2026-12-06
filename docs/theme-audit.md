@@ -9,7 +9,8 @@ CSS declares, which is what a fix has to change.
 
 ## The pages
 
-Eleven routes, plus the 404 page:
+The page list itself lives in `lib/routes.ts` (`PAGES`); it is not maintained here. The table below is
+the set this audit measured at the time, kept as the record behind the numbers.
 
 | Page | Route |
 | --- | --- |
