@@ -19,7 +19,16 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border: 0;
 }
 
-body{
+body {
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-12, transparent 72% );
+  color: var(--ink);
+  font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page shorter than the screen puts the footer on the bottom edge instead of ending mid-screen. Flex, not position: fixed, so it still follows the content on long pages and never covers anything. */ display: flex;
+  flex-direction: column;
+  position: relative;
   position: relative;
 }
 body::before {
