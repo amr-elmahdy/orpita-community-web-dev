@@ -19,7 +19,7 @@ npm run test:visual # pixel compare with the v43 static page (set V43_DIR to its
 | File | What it covers |
 | --- | --- |
 | `docs/code-structure.md` | How the folders fit together: what each one owns and how a request flows through them. |
-| `docs/site-map.md` | Every route, and which component and stylesheet draw it. |
+| `docs/site-map.md` | The route model, pointing at `lib/routes.ts` for the page list. |
 | `docs/code-analysis.md` | Full read of the codebase: structure, naming, duplication, dead code, with the evidence behind each finding. |
 | `docs/quality.md` | Where quality stands after the refactor: the audit numbers, what improved, what is still open. |
 | `docs/refactor-plan.md` | The refactor that was executed, step by step, and the ones still worth doing. |
@@ -31,7 +31,8 @@ Folder-level notes live next to the code in each `README.md` (`styles/`, `compon
 ## Structure
 
 ```
-app/           routes: layout (metadata, JSON-LD, noindex), home, games, news
+app/           routes: layout (metadata, JSON-LD, noindex) and one folder per page; the page list is
+               lib/routes.ts
 components/    home/ (one file per home section; Games, Timeline, WorkCycle, Hero* are client components),
                page/ (game, article and Games overview pages), shared/ (nav, footer, arrows, scroll progress)
 content/       game and article data (JSON + types)
