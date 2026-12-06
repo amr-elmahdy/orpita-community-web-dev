@@ -24,13 +24,10 @@
     font-size: $fs-md;
   }
 }
-/* The featured card carries its own light violet fill, so it reads as a card at every width instead
-   of depending on the blurred tint layers behind it. */
-.nw-feat {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--bg) 70%, transparent));
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-}
+/* The surface belongs to the view, not to the wrapper. .gm-feat also holds the dots, so a fill
+   on the wrapper drew a second card around them and left the news card with an empty band the
+   games card does not have. The view already carries the violet wash below; the wrapper stays
+   invisible, exactly as it is on the games page. */
 /* The card's own surface carries a light violet wash, so it reads as a tinted panel at every width
    and does not depend on what is behind it. */
 .nw-feat .gm-feat-view {
