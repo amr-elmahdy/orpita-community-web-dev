@@ -1,4 +1,4 @@
-import type { Platform } from "@/data/games";
+import type { Platform } from "@/content/types";
 
 /** Brand marks from Simple Icons (CC0) and the globe from Lucide (ISC). See public/licenses. */
 const BRAND: Record<Exclude<Platform, "Browser">, string> = {

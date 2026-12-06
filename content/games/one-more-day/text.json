@@ -1,6 +1,13 @@
 {
   "en": {
     "jam": "GMTK Game Jam 2025",
+    "card": {
+      "jam": "GMTK Game Jam 2025",
+      "brief": "A hospital shift becomes a race against time.",
+      "lead": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
+      "published": "2 Aug 2025",
+      "emptyJamNote": "A visual novel jam entry."
+    },
     "tagline": "One more patient. One more decision. One more day.",
     "badges": [
       "Visual novel",

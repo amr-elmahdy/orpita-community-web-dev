@@ -1,6 +1,13 @@
 {
   "en": {
     "jam": "Orpita Mini Game Jam 2026",
+    "card": {
+      "jam": "Orpita Mini Game Jam",
+      "brief": "A retro adventure inside a corrupted computer.",
+      "lead": "Jump through a corrupted computer, battle viruses and find your way back to the real world.",
+      "published": "16 Jul 2026",
+      "emptyJamNote": "A community training jam."
+    },
     "tagline": "A retro platforming adventure.",
     "badges": [
       "Platformer",

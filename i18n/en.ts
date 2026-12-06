@@ -114,33 +114,6 @@ const en = {
     top: 'Top {value}%',
     footnote: 'Category rank ÷ total jam entries.',
     categories: { Visuals: 'Visuals', Audio: 'Audio', Innovation: 'Innovation', Narrative: 'Narrative', Artwork: 'Artwork', Enjoyment: 'Enjoyment', Creativity: 'Creativity' },
-    items: {
-      'final-notice': {
-        jam: 'Spooktober VN Jam 2026', brief: 'A quiet story, told one conversation at a time.',
-        lead: 'A quiet visual novel about people and kindness.', published: 'Sep 2026', kind: 'Visual novel',
-        emptyJamNote: 'A visual novel jam entry.',
-      },
-      catastrophe: {
-        jam: 'Brackeys Game Jam 2026.2', brief: 'A cursed casino. Nine lives on the table.',
-        lead: 'Play your cards against the Reaper in a cursed casino where your senses can betray you.',
-        published: '30 Aug 2026', kind: 'Card game', emptyJamNote: 'A visual novel jam entry.',
-      },
-      'the-last-lantern': {
-        jam: 'GMTK Game Jam 2026', brief: 'Keep the light alive. Find a way out.',
-        lead: 'Search a haunted mansion and keep a twenty-second lantern burning long enough to escape.',
-        published: '26 Jul 2026', kind: 'Horror exploration', emptyJamNote: 'A visual novel jam entry.',
-      },
-      rewind: {
-        jam: 'Orpita Mini Game Jam', brief: 'A retro adventure inside a corrupted computer.',
-        lead: 'Jump through a corrupted computer, battle viruses and find your way back to the real world.',
-        published: '16 Jul 2026', kind: 'Retro platformer', emptyJamNote: 'A community training jam.',
-      },
-      'one-more-day': {
-        jam: 'GMTK Game Jam 2025', brief: 'A hospital shift becomes a race against time.',
-        lead: 'Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.',
-        published: '2 Aug 2025', kind: 'Narrative adventure', emptyJamNote: 'A visual novel jam entry.',
-      },
-    } as Record<string, { jam: string; brief: string; lead: string; published: string; kind: string; emptyJamNote: string }>,
   },
   story: {
     title: 'Our story',

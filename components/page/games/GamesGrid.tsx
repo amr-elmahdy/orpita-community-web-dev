@@ -6,7 +6,7 @@ import Select, { FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
 import Pager from "../../shared/Pager";
 import { useFlip } from "../../shared/useFlip";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
-import type { OverviewGame } from "./data";
+import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
 type SortKey = "new" | "rating" | "plays" | "az";

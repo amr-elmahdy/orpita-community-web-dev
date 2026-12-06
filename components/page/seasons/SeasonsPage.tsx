@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import { getGame } from "@/content";
-import { getGameFacts } from "@/data/games";
+import { getGameFacts } from "@/content/games";
 import { seasons } from "@/data/seasons";
 import { team } from "@/data/team";
 import { newsRows, type NewsRow } from "../news/data";
