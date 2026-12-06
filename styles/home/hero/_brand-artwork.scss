@@ -13,12 +13,6 @@
     filter: blur(0);
   }
 }
-@font-face {
-  font-family: Orbitron;
-  src: url(/fonts/orbitron-700.woff2);
-  font-weight: 700;
-  font-display: swap;
-}
 .hero9 {
   min-height: min(880px, 100svh);
   padding: 140px 20px 105px;
@@ -56,7 +50,6 @@
   display: block;
 }
 .h9-final {
-  font-family: Orbitron, Sora, sans-serif;
   font-size: 0.92em;
   font-weight: 700;
   color: $c-violet-75;
