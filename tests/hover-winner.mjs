@@ -3,6 +3,7 @@
 // background) what is painted behind the element.
 //
 //   node tests/hover-winner.mjs http://localhost:4100
+//   node tests/hover-winner.mjs http://localhost:4100 '/en/|.role,/en/about/|.ab-li'
 //
 // Start the build first: node tests/static-server.mjs out 4100
 //
@@ -14,10 +15,16 @@
 import puppeteer from 'puppeteer-core'
 const base = process.argv[2]
 const PROPS = ['background', 'background-color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color']
-const targets = [
-  { page: '/en/', hover: '.hero9 .h9-acts .btn', read: null, label: 'hero-btn' },
-  { page: '/en/about/', hover: '.ab-li', read: null, label: 'ab-li' },
-]
+const argTargets = process.argv[3]
+const targets = argTargets
+  ? argTargets.split(',').map((t) => {
+      const [page, hover] = t.split('|')
+      return { page, hover, read: null, label: hover }
+    })
+  : [
+      { page: '/en/', hover: '.hero9 .h9-acts .btn', read: null, label: 'hero-btn' },
+      { page: '/en/about/', hover: '.ab-li', read: null, label: 'ab-li' },
+    ]
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars'] })
 const p = await b.newPage()
 const client = await p.createCDPSession()

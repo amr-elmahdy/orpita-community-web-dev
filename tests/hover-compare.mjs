@@ -2,6 +2,7 @@
 //
 //   node tests/hover-compare.mjs --save /tmp/hover-before.json
 //   node tests/hover-compare.mjs --compare /tmp/hover-before.json
+//   node tests/hover-compare.mjs --save out.json --pin-css ':root{--accent:#7c5cff}'
 //
 // Start the build first: node tests/static-server.mjs out 4100
 //
@@ -56,6 +57,10 @@ const WIDTHS = (arg('widths') || '390,1280').split(',').map(Number)
 // two runs of one build and no other row did. They are recorded in the output with
 // `state: 'excluded-continuous-animation'` so the count stays visible.
 const MAX_PER_SELECTOR = Number(arg('per-selector', '3'))
+// Optional CSS injected into every page before the read, so a known token
+// difference can be pinned out of the comparison. The pinned pass is reported
+// separately from the full pass; the two are never subtracted from each other.
+const PIN_CSS = arg('pin-css', '')
 
 const EXCLUDED = new Map([
   ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
@@ -238,6 +243,7 @@ async function snapshot() {
     await page.setViewport({ width, height: 900 })
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
+      if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
       await settle(page)
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
