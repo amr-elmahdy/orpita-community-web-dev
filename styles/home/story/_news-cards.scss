@@ -63,15 +63,7 @@
 #story .journey-news .nc-copy p {
   margin: 0 0 $space-5;
 }
-.timeline-scroll {
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 6px;
-}
-.timeline-scroll .journey-step,
-.timeline-scroll .journey-next {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
+
 @include below-desktop {
   #hero12-mascots {
     display: none;

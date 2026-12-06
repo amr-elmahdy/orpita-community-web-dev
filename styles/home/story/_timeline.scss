@@ -2,28 +2,7 @@
 
 // --- timeline ---
 /* v35: horizontal timeline with anchored transient preview cards */
-.timeline-scroll {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: $c-purple-21 transparent;
-  padding: $space-5 $space-1 $space-6;
-  margin: $space-7 -6px 0;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-}
-.timeline-scroll::-webkit-scrollbar {
-  height: 4px;
-}
-.timeline-scroll::-webkit-scrollbar-thumb {
-  background: $c-purple-21;
-  border-radius: $radius-xs;
-}
-.timeline-scroll:focus-visible {
-  outline: 1px solid $c-purple-23;
-  outline-offset: 4px;
-  border-radius: $radius-sm;
-}
+
 .journey {
   display: flex;
   width: max-content;
@@ -53,72 +32,10 @@
   height: 1px;
   background: $c-purple-23;
 }
-.timeline-node {
-  appearance: none;
-  width: 100%;
-  border: 0;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-  padding: 0 $space-6 $space-3 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: inherit;
-  position: relative;
-  font: inherit;
-}
-.timeline-orb {
-  width: 27px;
-  height: 27px;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin: 0 0 $space-6;
-  background: $c-ink-deep;
-  transition: border-color 0.2s;
-}
-.timeline-orb:after {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: $c-indigo-14;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
-}
-.timeline-node:hover .timeline-orb,
-.timeline-node[aria-expanded="true"] .timeline-orb {
-  border-color: $c-plum;
-}
-.timeline-node:hover .timeline-orb:after,
-.timeline-node[aria-expanded="true"] .timeline-orb:after {
-  background: $c-accent-text;
-  box-shadow: 0 0 18px $c-purple-22;
-}
-.timeline-node:focus-visible {
-  outline: 1px solid $c-purple-23;
-  outline-offset: 4px;
-  border-radius: $radius-sm;
-}
-.timeline-node > .mono {
-  font-size: $fs-2xs;
-  min-height: 20px;
-  margin-bottom: $space-2;
-}
-.timeline-node .journey-title {
-  font-size: $fs-md;
-  line-height: 1.5;
-  max-width: 165px;
-  letter-spacing: -0.035em;
-}
+
 .journey-next {
   padding: 49px 0 0;
 }
-
 
 .journey-next > .mono {
   font-size: $fs-2xs;
@@ -139,28 +56,16 @@
 .journey-step:last-of-type:before {
   background: none;
 }
-.journey-step > .timeline-popover {
-  display: none;
-}
+
 @include below-tablet {
-  .timeline-scroll {
-    margin-top: $space-6;
-    padding-bottom: $space-6;
-  }
+  
   .journey-step {
     width: 157px;
     flex-basis: 157px;
   }
-  .timeline-node .journey-title {
-    font-size: $fs-base;
-    max-width: 135px;
-  }
-  .timeline-node > .mono {
-    font-size: $fs-2xs;
-  }
-  .timeline-orb {
-    margin-bottom: $space-5;
-  }
+  
+  
+  
   
   .journey-next:before {
   left: -22px;
@@ -228,23 +133,6 @@
   background: none;
 }
 
-.timeline-scroll {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding-top: $space-7;
-  background: linear-gradient(180deg, $c-purple-2, transparent 85%);
-  border-radius: $radius-lg;
-}
-.timeline-node .journey-title {
-  transition: color 0.2s;
-}
-.timeline-node:hover .journey-title,
-.timeline-node[aria-expanded="true"] .journey-title {
-  color: $c-violet-80;
-}
-.timeline-node > .mono {
-  color: $c-purple-35;
-}
 .journey-next:after {
   content: "";
   position: absolute;
@@ -255,10 +143,7 @@
   border: 1px solid var(--line);
   border-radius: 50%;
 }
-.journey-step:nth-last-child(2) .timeline-node .journey-title {
-  color: $c-purple-42;
-}
-.timeline-node .journey-title,
+
 .journey-next p {
   unicode-bidi: plaintext;
 }

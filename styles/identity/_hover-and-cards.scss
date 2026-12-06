@@ -18,16 +18,9 @@
   body[data-ui="identity"] .role:hover svg {
     color: $c-white;
   }
-  body[data-ui="identity"] .timeline-node:hover .timeline-orb {
-    transform: scale(1.12);
-  }
-  body[data-ui="identity"] .timeline-orb {
-    transition:
-      transform 0.25s ease,
-      border-color 0.2s;
-  }
-  body[data-ui="identity"] .chapter-card:hover,
-  body[data-ui="identity"] .timeline-live:hover {
+  
+  
+  body[data-ui="identity"] .chapter-card:hover {
     transform: translateY(-2px);
   }
   
