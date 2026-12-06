@@ -57,6 +57,15 @@ export default function TermsPage({ locale, messages }: { locale: Locale; messag
               <li>Whether there is a formal takedown route for a comment, and how long we say a request takes to answer.</li>
               <li>Whether game downloads need their own terms, licences or a licence statement per game.</li>
             </ul>
+            <p className="legal-defaults-note">Defaults applied while the points above are open. Each line says what was open, what was picked, and that it can be changed.</p>
+            <ul className="legal-defaults">
+              <li>Open: governing law and courts. Picked: law of Egypt, courts of Alexandria. Changeable.</li>
+              <li>Open: whether Orpita is an entity or a group. Picked: an informal volunteer group of individuals, not a registered entity. Changeable.</li>
+              <li>Open: minimum age. Picked: 13 to comment or join the Discord, and under-18s take part in events with a guardian&apos;s consent. Changeable.</li>
+              <li>Open: takedown route and reply time. Picked: a removal request by email, answered within 7 days. Changeable.</li>
+              <li>Open: terms and licences for game downloads. Picked: no separate download terms here; each game keeps its own licence and links to it. Changeable.</li>
+            </ul>
+
           </section>
         </div>
       </main>

@@ -64,6 +64,16 @@ export default function CodeOfConductPage({ locale, messages }: { locale: Locale
               <li>Whether minors need a guardian&apos;s consent for events, and whether events need a separate safety note.</li>
               <li>Whether the code is adopted as-is by jam participants through the jam sign-up form.</li>
             </ul>
+            <p className="legal-defaults-note">Defaults applied while the points above are open. Each line says what was open, what was picked, and that it can be changed.</p>
+            <ul className="legal-defaults">
+              <li>Open: who handles reports. Picked: the organisers, reached at the email on this page, until a named moderation team exists. Changeable.</li>
+              <li>Open: how long a report takes to answer. Picked: an acknowledgement within 7 days. Changeable.</li>
+              <li>Open: appeal route. Picked: reply to the decision within 14 days and a second organiser reviews it. Changeable.</li>
+              <li>Open: Discord rules. Picked: the Discord keeps its own rules, linked from here, and this code applies on top. Changeable.</li>
+              <li>Open: minors at events. Picked: under-18s take part with a guardian&apos;s consent, and each event carries a short safety note. Changeable.</li>
+              <li>Open: jam adoption. Picked: signing up to a jam accepts this code. Changeable.</li>
+            </ul>
+
           </section>
         </div>
       </main>
