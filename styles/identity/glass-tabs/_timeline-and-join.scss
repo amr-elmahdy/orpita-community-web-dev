@@ -3,11 +3,3 @@
 @use "../../base/tokens" as *;
 
 
-body[data-ui="identity"] .workflow:before {
-  background: radial-gradient(
-    ellipse,
-    $c-violet-4,
-    transparent 68%
-  );
-}
-

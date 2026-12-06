@@ -69,6 +69,21 @@ short version:
 - Sibling compounds move with the sibling that owns the shape, not alone.
 - Selectors still being folded by another lane are listed in that lane's file, not here.
 
+## Differences from main that are not drift
+
+A pixel comparison against `main` will show these. Neither comes from this stage, and each one has a
+commit that says what it did.
+
+- **`--accent` is `#c9b8ff` here and `#7c5cff` on `main`.** Changed in `84a2a6f`, "One accent: --accent is
+  #c9b8ff", where the Sass token and the custom property were brought to one value; the message records
+  Amr's decision, the parts of the page it moves, and contrast going from 4.69:1 to 11.44:1. On `main`
+  the custom property was a literal that the token never fed, so `$c-accent` read `#c9b8ff` on both sides
+  while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
+  it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
+  page, where the mix percentages are identical on both sides.
+- **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
+  explanation is in `duplicates.md` so nobody re-opens it.
+
 ## Reproducing a check
 
 ```
