@@ -1,8 +1,10 @@
 # Components lane (AI 3)
 
 What this lane folded, moved or deleted in the styles restructure, with the reason for every
-exception. One owner per selector; the guard is a Next build against a Next build, 24 page
-snapshots at 390 and 1280, 4,458 elements, identical before a push.
+exception. One owner per selector; the guard is a Next build against a Next build, 48 page
+snapshots (12 routes at 390, 768, 899 and 1280), 17,392 styled elements, identical before a push.
+Elements with a class or an id are keyed by document index; a bare tag is keyed by its path and
+capped at 80 per tag per page and width. A run takes about 75 seconds.
 
 ## Component files created in this lane
 

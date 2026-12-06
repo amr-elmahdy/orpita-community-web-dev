@@ -67,14 +67,17 @@ const PROPS = [
 // with the media condition it sits under. Runs inside the page.
 function collectHoverRules() {
   const rules = []
+  // A style rule carries an (often empty) `cssRules` list in browsers with CSS
+  // nesting, so the selector has to be read before recursing or every rule is
+  // mistaken for a container and no hover selector is ever collected.
   const walk = (list, media) => {
     for (const rule of list) {
-      if (rule.cssRules && rule.conditionText !== undefined) {
-        walk(rule.cssRules, media ? `${media} and ${rule.conditionText}` : rule.conditionText)
-      } else if (rule.cssRules) {
-        walk(rule.cssRules, media)
-      } else if (rule.selectorText && rule.selectorText.includes(':hover')) {
+      if (rule.selectorText && rule.selectorText.includes(':hover')) {
         rules.push({ selector: rule.selectorText, media: media || null })
+      }
+      if (rule.cssRules && rule.cssRules.length) {
+        const inner = rule.conditionText ? (media ? `${media} and ${rule.conditionText}` : rule.conditionText) : media
+        walk(rule.cssRules, inner)
       }
     }
   }
@@ -90,13 +93,53 @@ function collectHoverRules() {
   return rules
 }
 
+// Splits a selector list on the commas that separate selectors, not the ones
+// inside `:is(...)`, `:not(...)` or `:has(...)`.
+function splitList(selector) {
+  const parts = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < selector.length; i++) {
+    const c = selector[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (c === ',' && depth === 0) {
+      parts.push(selector.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  parts.push(selector.slice(start).trim())
+  return parts.filter(Boolean)
+}
+
 // Splits `a b:hover c` into the element to hover (`a b`) and the element the
 // rule styles (`c`, read inside the hovered element).
 function splitSelector(part) {
-  const at = part.indexOf(':hover')
+  // Find the first `:hover` that is not inside `:is(...)`, `:not(...)` or `:has(...)`:
+  // a hover inside a functional pseudo cannot be driven by moving the pointer.
+  let depth = 0
+  let at = -1
+  for (let i = 0; i < part.length; i++) {
+    const c = part[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (depth === 0 && part.startsWith(':hover', i)) {
+      at = i
+      break
+    }
+  }
+  if (at === -1) return null
   const head = part.slice(0, at)
   const tail = part.slice(at + ':hover'.length)
-  const cut = Math.max(head.lastIndexOf(' '), head.lastIndexOf('>'), head.lastIndexOf('+'), head.lastIndexOf('~'))
+  // The compound that carries :hover ends at the last top-level combinator.
+  let cut = -1
+  depth = 0
+  for (let i = 0; i < head.length; i++) {
+    const c = head[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (depth === 0 && (c === ' ' || c === '>' || c === '+' || c === '~')) cut = i
+  }
   const hover = (cut === -1 ? head : head.slice(0, cut)).trim() || '*'
   const rest = (cut === -1 ? '' : head.slice(cut).trim() + ' ') + tail.replace(/^[>+~]\s*/, '')
   return { hover, read: rest.trim() }
@@ -105,7 +148,12 @@ function splitSelector(part) {
 async function readStyles(page, { hover, read }, index) {
   return page.evaluate(
     ({ hover, read, index, props }) => {
-      const hosts = document.querySelectorAll(hover)
+      let hosts
+      try {
+        hosts = document.querySelectorAll(hover)
+      } catch {
+        return { invalid: true }
+      }
       const host = hosts[index]
       if (!host) return { found: false }
       const el = read ? host.querySelector(read) : host
@@ -157,16 +205,30 @@ async function snapshot() {
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
       for (const rule of rules) {
-        const parts = rule.selector.split(',').map((p) => p.trim()).filter((p) => p.includes(':hover'))
+        const parts = splitList(rule.selector).filter((p) => p.includes(':hover'))
         for (const part of parts) {
           const sel = splitSelector(part)
+          if (!sel) {
+            rows.push({ selector: part, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
+            continue
+          }
           const mediaMatched = rule.media
             ? await page.evaluate((m) => matchMedia(m).matches, rule.media)
             : true
+          if (!mediaMatched) {
+            // The rule's own media query excludes this width, so the browser will
+            // not apply it here however the pointer moves. Recorded, not hovered.
+            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'media-not-matched' })
+            continue
+          }
           const index = 0
           await page.mouse.move(0, 0)
-          await settle(page, 120)
+          await settle(page, 90)
           const before = await readStyles(page, sel, index)
+          if (before.invalid) {
+            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'invalid-selector' })
+            continue
+          }
           if (!before.found || before.readFound === false) {
             rows.push({ selector: part, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
             continue
@@ -178,7 +240,7 @@ async function snapshot() {
             rows.push({ selector: part, media: rule.media, mediaMatched, state: 'hover-failed' })
             continue
           }
-          await settle(page, 700)
+          await settle(page, 550)
           const after = await readStyles(page, sel, index)
           const changed = {}
           for (const p of PROPS) {
