@@ -14,10 +14,10 @@
   inset: 0;
   background: linear-gradient(
     0deg,
-    $c-violet-56 0%,
-    $c-violet-53 14%,
-    $c-violet-33 32%,
-    $c-violet-6 51%,
+    $c-violet-950-a97 0%,
+    $c-violet-950-a87 14%,
+    $c-violet-950-a50 32%,
+    $c-violet-950-a07 51%,
     transparent 66%
   );
 }
@@ -35,7 +35,7 @@
 .info p {
   font-size: $fs-xs;
   line-height: 1.6;
-  color: $c-ink-pale;
+  color: $c-violet-125;
   max-width: 340px;
 }
 
@@ -87,10 +87,10 @@
   .slide:after {
     background: linear-gradient(
       0deg,
-      $c-violet-56 0%,
-      $c-violet-53 15%,
-      $c-violet-35 31%,
-      $c-violet-11 48%,
+      $c-violet-950-a97 0%,
+      $c-violet-950-a87 15%,
+      $c-violet-950-a50 31%,
+      $c-black-950-a13 48%,
       transparent 65%
     );
   }
@@ -118,18 +118,18 @@
   overscroll-behavior: contain;
   padding: $space-4 $space-4 $space-4;
   scrollbar-width: thin;
-  scrollbar-color: $c-purple-21 transparent;
+  scrollbar-color: $c-purple-300-a30 transparent;
   scrollbar-gutter: stable;
 }
 .dossier-scroll::-webkit-scrollbar {
   width: 4px;
 }
 .dossier-scroll::-webkit-scrollbar-thumb {
-  background: $c-purple-21;
+  background: $c-purple-300-a30;
   border-radius: $radius-sm;
 }
 .dossier-scroll:focus-visible {
-  outline: 1px solid $c-purple-25;
+  outline: 1px solid $c-purple-300-a44;
   outline-offset: -1px;
   border-radius: $radius-md;
 }
@@ -155,7 +155,7 @@
 }
 .jam-details h4 {
   font-size: $fs-xs;
-  color: $c-violet-74;
+  color: $c-violet-375;
   line-height: 1.8;
   font-weight: 500;
   margin: $space-2 0 $space-3;
@@ -164,7 +164,7 @@
 .jam-empty {
   font-size: $fs-2xs;
   line-height: 1.8;
-  color: $c-purple-32;
+  color: $c-purple-450;
   margin-top: $space-2;
 }
 
@@ -177,12 +177,12 @@
 .rating-value svg {
   width: 20px;
   height: 20px;
-  fill: $c-purple-40;
+  fill: $c-purple-250;
   flex-shrink: 0;
 }
 .rating-value small {
   font-size: $fs-2xs;
   letter-spacing: 0;
-  color: $c-violet-73;
+  color: $c-violet-400;
 }
 

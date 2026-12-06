@@ -25,11 +25,11 @@
 }
 
 :is(main, header, nav) .btn:not(.s):is(:hover, :focus-visible) {
-  background: $c-violet-64;
+  background: $c-violet-575;
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 18px 38px -14px $c-violet-52,
-    inset 0 1px 0 $c-ink-6;
+  box-shadow: 0 18px 38px -14px $c-violet-500-a85,
+    inset 0 1px 0 $c-white-50-a30;
 }
 
 :is(main, header, nav) .btn:not(.s):active {
@@ -37,23 +37,23 @@
 }
 
 :is(main, header, nav) .btn.s:is(:hover, :focus-visible) {
-  background: $c-violet-30;
+  background: $c-violet-400-a40;
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -16px $c-violet-44;
+  box-shadow: 0 14px 30px -16px $c-violet-500-a69;
 }
 
 :is(main, header, nav) #join .closing-path:first-child .btn:is(:hover, :focus-visible) {
-  background: $c-violet-82;
-  color: $c-violet-deep;
-  box-shadow: 0 18px 38px -14px $c-black-88;
+  background: $c-violet-100;
+  color: $c-violet-800;
+  box-shadow: 0 18px 38px -14px $c-black-950-a53;
 }
 
 :is(main, header, nav) .btn:before {
   background: linear-gradient(
     100deg,
     transparent,
-    $c-ink-6,
+    $c-white-50-a30,
     transparent
   );
 }
@@ -69,7 +69,7 @@
 }
 
 .hero9 .h9-acts .btn.s {
-  background: $c-violet-20;
+  background: $c-violet-500-a25;
 }
 
 /* The hero's own hover carries main's computed end state: main forced the shared hover
@@ -77,11 +77,11 @@
    rule so it wins on specificity instead of on a forced declaration. */
 .hero9 .h9-acts .btn:hover {
   border-color: transparent;
-  background-color: $c-violet-64;
+  background-color: $c-violet-575;
 }
 
 .hero9 .h9-acts .btn.s:hover {
-  background: $c-violet-30;
+  background: $c-violet-400-a40;
   border-color: transparent;
 }
 
@@ -124,8 +124,8 @@ a.btn:not(.s) {
 }
 
 .btn:hover:not(.s) {
-  border-color: $c-violet-40;
-  background-color: $c-violet-18;
+  border-color: $c-violet-200-a56;
+  background-color: $c-violet-600-a22;
 }
 
 .btn:focus-visible .link-arrow {
@@ -164,7 +164,7 @@ a.btn:not(.s) {
   min-height: 33px;
   padding: $space-2 $space-3;
   font-size: $fs-2xs;
-  background: $c-violet-17;
+  background: $c-violet-250-a21;
   gap: $space-2;
 
   @include below-desktop {
@@ -293,9 +293,9 @@ a.btn:not(.s) {
 }
 
 .ar-banner .btn {
-  background: $c-white;
+  background: $c-white-50;
   color: var(--deep);
-  box-shadow: 0 16px 40px -12px $c-black-88;
+  box-shadow: 0 16px 40px -12px $c-black-950-a53;
 }
 
 .ar-comments .gp-ratecta-card .btn {
@@ -332,22 +332,22 @@ a.btn:not(.s) {
 
 .btn:not(.s) {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
-  box-shadow: 0 14px 34px -14px $c-violet-48,
-    inset 0 1px $c-white-40;
+  box-shadow: 0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px $c-white-50-a25;
 }
 
 .journey-news .btn {
-  background: $c-violet-18;
-  color: $c-white;
+  background: $c-violet-600-a22;
+  color: $c-white-50;
   border: 1px solid var(--line);
   box-shadow: none;
 }
 
 .info .game-actions .btn:not(.s) {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
 }
 
@@ -358,9 +358,9 @@ a.btn:not(.s) {
   justify-self: start;
   margin-top: $space-1;
   gap: $space-3;
-  border-color: $c-purple-19;
-  background: $c-violet-18;
-  color: $c-white;
+  border-color: $c-purple-200-a29;
+  background: $c-violet-600-a22;
+  color: $c-white-50;
   box-shadow: none;
   border: 0;
 
@@ -378,10 +378,10 @@ a.btn:not(.s) {
   backdrop-filter: blur(10px);
   font: 600 $fs-sm Sora;
   gap: $space-3;
-  color: $c-white;
+  color: $c-white-50;
   box-shadow: none;
   border: 0;
-  background: $c-violet-20;
+  background: $c-violet-500-a25;
 }
 
 .gp-news .nc-btn {
@@ -403,49 +403,49 @@ a.btn:not(.s) {
 }
 
 .section-action .btn {
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
   box-shadow: none;
-  background: $c-violet-20;
+  background: $c-violet-500-a25;
 }
 
 #story .btn:not(.s) {
-  color: $c-white;
+  color: $c-white-50;
   border: 1px solid var(--line);
   box-shadow: none;
-  background: $c-violet-20;
+  background: $c-violet-500-a25;
 }
 
 .info .btn:not(:first-child) {
-  background: $c-violet-20;
+  background: $c-violet-500-a25;
 }
 
 .join-roles .section-action .btn {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
 }
 
 .games-all .btn {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
   padding: $space-4 $space-6;
   font-size: $fs-sm;
   font-weight: 600;
-  box-shadow: 0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-white-40;
+  box-shadow: 0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px 0 $c-white-50-a25;
 }
 
 #who-can-join .section-action .btn {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
   padding: $space-4 $space-6;
   font-size: $fs-sm;
   font-weight: 600;
-  box-shadow: 0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-white-40;
+  box-shadow: 0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px 0 $c-white-50-a25;
 }
 
 .journey-news .nc .btn {
@@ -454,13 +454,13 @@ a.btn:not(.s) {
 
 main .games-all a.btn {
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
   padding: $space-4 $space-6;
   font-size: $fs-sm;
   font-weight: 600;
-  box-shadow: 0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-white-40;
+  box-shadow: 0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px 0 $c-white-50-a25;
 }
 
 main .nc .btn {

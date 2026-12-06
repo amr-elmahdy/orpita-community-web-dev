@@ -48,7 +48,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg);
-  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-12, transparent 72% );
+  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-550-a14, transparent 72% );
   color: var(--ink);
   font: 400 16px/1.65 Inter, system-ui, sans-serif;
   overflow-x: hidden;
@@ -80,7 +80,7 @@ body[data-ui="identity"] h3 {
 .grad {
   background: linear-gradient(
     100deg,
-    $c-white,
+    $c-white-50,
     var(--v5) 30%,
     var(--v3) 75%,
     var(--v2)
@@ -149,23 +149,23 @@ body[data-ui="identity"] h3 {
   background-size: 56px 56px;
   -webkit-mask: radial-gradient(
     ellipse 90% 90% at 50% 30%,
-    $c-black 20%,
+    $c-black-950 20%,
     transparent 80%
   );
-  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black-950 20%, transparent 80%);
 }
 .grid.hi {
   background-image:
-    linear-gradient($c-violet-43 1px, transparent 1px),
-    linear-gradient(90deg, $c-violet-43 1px, transparent 1px);
+    linear-gradient($c-violet-300-a67 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-300-a67 1px, transparent 1px);
   -webkit-mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    $c-black,
+    $c-black-950,
     transparent 70%
   );
   mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    $c-black,
+    $c-black-950,
     transparent 70%
   );
 }

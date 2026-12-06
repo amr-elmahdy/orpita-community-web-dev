@@ -23,18 +23,18 @@
     6px/1.6 "JetBrains Mono",
     monospace;
   letter-spacing: 0.15em;
-  color: $c-purple-35;
+  color: $c-purple-350;
 }
 .archive-caption strong {
   font:
     600 22px/1.2 Sora,
     sans-serif;
   letter-spacing: -0.05em;
-  color: $c-purple-42;
+  color: $c-purple-225;
 }
 .archive-caption small {
   font-size: $fs-2xs;
-  color: $c-purple-35;
+  color: $c-purple-350;
 }
 
 .journey-all {
@@ -72,7 +72,7 @@
 }
 .journey-news .news {
   scrollbar-width: thin;
-  scrollbar-color: $c-purple-21 transparent;
+  scrollbar-color: $c-purple-300-a30 transparent;
   margin-top: 0;
 }
 @include below-tablet {

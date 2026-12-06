@@ -8,8 +8,8 @@
   z-index: $z-modal;
   padding: $space-3 $space-4;
   border-radius: $radius-md;
-  background: $c-accent-text;
-  color: $c-violet-57;
+  background: $c-purple-200;
+  color: $c-violet-900;
   font: 600 14px Inter;
   text-decoration: none;
 }
@@ -17,7 +17,7 @@
   top: 16px;
 }
 :focus-visible {
-  outline: 2px solid $c-accent-text;
+  outline: 2px solid $c-purple-200;
   outline-offset: 4px;
 }
 #main-content {

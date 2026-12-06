@@ -28,14 +28,14 @@
 // was reverted, so the authored value is the intended one.
 .hero9 .hero10-pause:focus-visible,
 .hero9 .hero10-pause:hover {
-  color: $c-violet-80;
-  border-color: $c-violet-80;
+  color: $c-violet-150;
+  border-color: $c-violet-150;
 }
 
 @include hover {
   .hero9 .hero10-pause:hover {
     transform: scale(1.07);
-    background: $c-white-1a;
+    background: $c-white-50-a10;
   }
 
   .hero10-pause {

@@ -16,7 +16,7 @@ footer.orp-footed > .wrap {
   display: block;
   font-size: $fs-lg;
   font-weight: 600;
-  color: $c-white;
+  color: $c-white-50;
   letter-spacing: -0.01em;
 }
 .orp-foot .of-brand p {
@@ -31,7 +31,7 @@ footer.orp-footed > .wrap {
   font: 500 12px/1 var(--mono, ui-monospace, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $c-ink-mute;
+  color: $c-violet-250;
 }
 .orp-foot .of-col {
   display: flex;
@@ -41,7 +41,7 @@ footer.orp-footed > .wrap {
 }
 .orp-foot .of-col a,
 .orp-foot .of-up {
-  color: $c-ink-pale;
+  color: $c-violet-125;
   font-size: $fs-base;
   padding: $space-2 $space-3;
   margin: 0 0 0 -12px;
@@ -55,8 +55,8 @@ footer.orp-footed > .wrap {
 }
 .orp-foot .of-col a:is(:hover, :focus-visible),
 .orp-foot .of-up:is(:hover, :focus-visible) {
-  background: $c-violet-24;
-  color: $c-white;
+  background: $c-violet-500-a32;
+  color: $c-white-50;
   transform: translateX(2px);
 }
 .orp-foot .of-bot {
@@ -66,7 +66,7 @@ footer.orp-footed > .wrap {
   gap: $space-3;
   margin-top: $space-7;
   padding-top: $space-5;
-  color: $c-ink-mute;
+  color: $c-violet-250;
   font-size: $fs-sm;
   position: relative;
 }
@@ -79,9 +79,9 @@ footer.orp-footed > .wrap {
   height: 1px;
   background: linear-gradient(
     90deg,
-    $c-clear,
-    $c-violet-14,
-    $c-clear
+    $c-violet-200-a00,
+    $c-violet-200-a14,
+    $c-violet-200-a00
   );
 }
 .orp-foot .of-up {

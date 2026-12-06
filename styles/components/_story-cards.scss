@@ -12,7 +12,7 @@
   margin: $space-2 0 $space-5 $space-4;
   border-radius: $radius-lg;
   /* The identity surface wins over the base glass edge: flat card, no border. */
-  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  background: linear-gradient(145deg, $c-violet-500-a25, $c-indigo-800-a36);
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
   backdrop-filter: blur(22px) saturate(1.15);
   border: 0;
@@ -36,7 +36,7 @@
   padding: 0;
   border: 0;
   border-radius: $radius-lg;
-  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  background: linear-gradient(145deg, $c-violet-500-a25, $c-indigo-800-a36);
   overflow: hidden;
   box-shadow: none;
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
@@ -60,7 +60,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 50%, $c-violet-57);
+  background: linear-gradient(transparent 50%, $c-violet-900);
 }
 
 .nc .im:after {

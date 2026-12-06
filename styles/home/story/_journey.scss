@@ -11,7 +11,7 @@
   top: 17px;
   bottom: 167px;
   width: 1px;
-  background: linear-gradient(var(--v3), $c-violet-23);
+  background: linear-gradient(var(--v3), $c-violet-700-a30);
   /* The timeline draws its own horizontal stations, so this line is not shown. */
   display: none;
 }
@@ -23,9 +23,9 @@
   width: 13px;
   height: 13px;
   border: 1px solid var(--line);
-  background: $c-ink-deep;
+  background: $c-indigo-950-a95;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px $c-ink-deep;
+  box-shadow: 0 0 0 6px $c-indigo-950-a95;
 }
 
 .chapter-card > img {
@@ -106,6 +106,6 @@
 }
 .journey-news .news::-webkit-scrollbar-thumb {
   border-radius: $radius-xs;
-  background: $c-purple-21;
+  background: $c-purple-300-a30;
 }
 

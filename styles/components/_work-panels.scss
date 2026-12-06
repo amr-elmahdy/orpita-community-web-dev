@@ -12,12 +12,12 @@
   padding: $space-8 $space-8 $space-6;
   border: 1px solid var(--line);
   border-radius: $radius-xl;
-  background: $c-white-0f;
+  background: $c-white-50-a06;
   backdrop-filter: blur(24px);
-  box-shadow: inset 0 1px $c-white-14, 0 18px 65px -35px $c-black-88;
+  box-shadow: inset 0 1px $c-white-50-a08, 0 18px 65px -35px $c-black-950-a53;
   overflow: visible;
   animation: work-reveal 0.45s ease both;
-  border-color: $c-purple-18;
+  border-color: $c-purple-300-a26;
 }
 @include reduced-motion {
   .work-panel {
@@ -46,7 +46,7 @@
     border-radius: 0 0 $radius-md $radius-md;
     background: transparent;
     backdrop-filter: none;
-    border-top-color: $c-purple-13;
+    border-top-color: $c-white-50-a08;
     box-shadow: none;
     overflow: visible;
   }
@@ -58,8 +58,8 @@
 
 .work-panel.upcoming {
   background:
-    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
-    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
+    radial-gradient(ellipse at 100% 0, $c-purple-400-a07, transparent 65%),
+    linear-gradient(140deg, $c-white-50-a02, $c-violet-200-a00 70%);
 }
 
 @include tablet-up {
@@ -87,8 +87,8 @@ body[data-ui="identity"] .work-panel.orp-ghost {
 
   main .work-panel:hover {
     box-shadow:
-      0 30px 60px -28px $c-violet-38,
-      inset 0 1px 0 $c-white-1a;
+      0 30px 60px -28px $c-violet-500-a55,
+      inset 0 1px 0 $c-white-50-a10;
   }
 }
 
@@ -108,8 +108,8 @@ body[data-ui="identity"] .work-panel.orp-ghost {
    the idle phase's background and border-color at 759 and change the sheet. */
 .work-phase {
   display: contents;
-  background: $c-white-0f;
-  border-color: $c-purple-18;
+  background: $c-white-50-a06;
+  border-color: $c-purple-300-a26;
 }
 
 @include below-tablet {
@@ -121,12 +121,12 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     border: 1px solid var(--line);
     border-radius: $radius-md;
     margin-bottom: $space-3;
-    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    background: linear-gradient(125deg, $c-white-50-a06, $c-white-50-a02);
     backdrop-filter: blur(26px) saturate(0.8);
     overflow: visible;
     transition: box-shadow 0.3s, border-color 0.3s;
-    border-color: $c-purple-16;
-    box-shadow: inset 0 1px $c-white-09, 0 12px 24px -20px $c-black-88;
+    border-color: $c-white-50-a12;
+    box-shadow: inset 0 1px $c-white-50-a04, 0 12px 24px -20px $c-black-950-a53;
   }
 
   .work-phase {
@@ -136,17 +136,17 @@ body[data-ui="identity"] .work-panel.orp-ghost {
   }
 
   .work-phase:not(.is-active) {
-    background: $c-white-06;
+    background: $c-white-50-a02;
   }
 
   /* The identity page's own copy of the rule above: same declaration, higher specificity
      (0,3,1 against 0,2,0), moved here from identity/closing-cta/_inner-buttons-and-tabs.scss. */
   body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: $c-white-06;
+    background: $c-white-50-a02;
   }
 
   .work-phase.is-active {
-    background: linear-gradient(145deg, $c-violet-21, $c-indigo-6);
+    background: linear-gradient(145deg, $c-violet-500-a26, $c-indigo-850-a42);
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
     backdrop-filter: blur(22px) saturate(1.15);
     border: 0;
@@ -188,8 +188,8 @@ body[data-ui="identity"] .work-panel.orp-ghost {
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    $c-violet-21,
-    $c-indigo-6
+    $c-violet-500-a26,
+    $c-indigo-850-a42
   );
 }
 @include tablet-up {

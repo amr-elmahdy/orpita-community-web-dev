@@ -45,8 +45,8 @@
     :is(.nc, .closing-path, .game-dossier):hover {
     translate: 0 -4px;
     box-shadow:
-      0 26px 50px -22px $c-violet-38,
-      inset 0 1px 0 $c-white-1f;
+      0 26px 50px -22px $c-violet-500-a55,
+      inset 0 1px 0 $c-white-50-a12;
   }
   main
     :is(.nc, .closing-path, .game-dossier)

@@ -16,10 +16,10 @@
   align-self: center;
   border-radius: 50%;
   letter-spacing: -0.04em;
-  color: $c-white;
+  color: $c-white-50;
   border: 0;
   box-shadow: none;
-  background: $c-white-14;
+  background: $c-white-50-a08;
 
   @include below-tablet {
     width: 37px;
@@ -110,14 +110,14 @@
   bottom: 28%;
   width: 2px;
   border-radius: $radius-xs;
-  background: $c-white;
+  background: $c-white-50;
   box-shadow: none;
   display: none;
 }
 
 .work-tab:hover {
-  color: $c-violet-82;
-  background-color: $c-violet-3;
+  color: $c-violet-100;
+  background-color: $c-white-50-a02;
 }
 
 .work-tab:focus-visible {
@@ -159,9 +159,9 @@
   // The shadow the base rule gives the number is cleared by the identity
   // surface, which is the value the tab renders with today.
   box-shadow: none;
-  color: $c-indigo-18;
-  border-color: $c-white;
-  background: $c-white;
+  color: $c-indigo-750;
+  border-color: $c-white-50;
+  background: $c-white-50;
 }
 
 .work-tab:not([aria-expanded="true"]):after {
@@ -169,8 +169,8 @@
   box-shadow: none;
   background: linear-gradient(
     145deg,
-    $c-violet-20,
-    $c-indigo-4
+    $c-violet-500-a25,
+    $c-indigo-800-a36
   );
   opacity: 0.4;
 
@@ -181,8 +181,8 @@
     z-index: $z-below;
     border: 1px solid var(--line);
     border-radius: $radius-lg;
-    background: linear-gradient(125deg, $c-violet-3, $c-violet-2);
-    box-shadow: inset 0 1px $c-white-05;
+    background: linear-gradient(125deg, $c-white-50-a02, $c-purple-400-a02);
+    box-shadow: inset 0 1px $c-white-50-a02;
   }
 
   @include motion-ok {
@@ -256,9 +256,9 @@
 }
 
 .work-tab[aria-expanded="true"] {
-  border-color: $c-violet-17;
+  border-color: $c-violet-250-a21;
   border-right-color: transparent;
-  color: $c-white;
+  color: $c-white-50;
   background: none;
   box-shadow: none;
   backdrop-filter: none;
@@ -267,13 +267,13 @@
   -webkit-backdrop-filter: none;
 
   @include below-tablet {
-    background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
-    box-shadow: inset 0 1px $c-white-0f;
+    background: linear-gradient(105deg, $c-white-50-a06, $c-white-50-a02);
+    box-shadow: inset 0 1px $c-white-50-a06;
   }
 }
 
 .work-tab[aria-expanded="true"] .tab-note {
-  color: $c-white;
+  color: $c-white-50;
 }
 
 .work-phase:nth-last-child(n) .work-tab[aria-expanded="true"] {
@@ -308,12 +308,12 @@
 }
 
 .work-tab[aria-expanded="false"] {
-  color: $c-indigo-24;
+  color: $c-indigo-300;
 }
 
 .work-tab[aria-expanded="false"] .num {
-  background: $c-white-14;
-  color: $c-violet-55;
+  background: $c-white-50-a08;
+  color: $c-violet-150-a92;
   opacity: 1;
 }
 
@@ -322,12 +322,12 @@
 }
 
 .work-tab[aria-expanded="true"] .tab-name {
-  color: $c-white;
+  color: $c-white-50;
 }
 
 .work-tab[aria-expanded="false"]:hover {
   @include tablet-up {
-    color: $c-ink-10;
+    color: $c-white-50-a75;
   }
 
   @include hover {
@@ -337,13 +337,13 @@
 
 .work-tab[aria-expanded="false"]:hover .tab-name {
   @include hover {
-    color: $c-ink-pale;
+    color: $c-violet-125;
   }
 }
 
 .work-tab[aria-expanded="false"]:hover .num {
   @include hover {
-    color: $c-ink-pale;
-    background-color: $c-white-1a;
+    color: $c-violet-125;
+    background-color: $c-white-50-a10;
   }
 }

@@ -26,8 +26,8 @@ body::before {
       var(--bg) calc(var(--orp-hh, 700px) - 20px),
       transparent calc(var(--orp-hh, 700px) + 200px)
     ),
-    linear-gradient($c-violet-14 1px, transparent 1px),
-    linear-gradient(90deg, $c-violet-14 1px, transparent 1px);
+    linear-gradient($c-violet-200-a14 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-200-a14 1px, transparent 1px);
   background-size: 100% 100%, 56px 56px, 56px 56px;
   background-position: 0 0, -28px 0, -28px 0;
 }
@@ -39,8 +39,8 @@ body::after {
   pointer-events: none;
   background: linear-gradient(
     to top,
-    $c-clear 0,
-    $c-indigo-11 45%,
+    $c-violet-200-a00 0,
+    $c-indigo-950-a65 45%,
     var(--bg) 90%
   );
 }
