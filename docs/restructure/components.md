@@ -44,6 +44,18 @@ snapshots at 390 and 1280, 4,458 elements, identical before a push.
   `font-size` still wins inside the merged rule.
 - `.gp-record-name`: the ratings tabs file is the owner (after summary). The summary rule moved into
   it.
+- `.gp-record-rank`: the ratings records file is the owner (after summary). The summary rule moved
+  into it.
+- `#join.closing-connect`: the join closing card component is the owner. The whole base rule moved
+  into it, base declarations first so the component's later values still win, and the base
+  `below-tablet` width and margin moved into the component's own `below-tablet` block.
+- `.orp-foot .of-col a`: `styles/identity/_footer-flush.scss` is the owner. The footer-and-navbar
+  rule sat inside a `below-tablet` block, so it moved into a `below-tablet` block in the owner: the
+  media context is the same, not hoisted.
+- `.join-roles .section-action`: `styles/components/_join-roles.scss` is the owner; the prefixed rule
+  moved out of `glass-tabs/_timeline-and-join.scss`.
+- `#who-can-join .role[data-new="true"]` padding: `styles/components/_roles-grid.scss` is the owner;
+  the rule moved out of `glass-tabs/_tab-shapes.scss`, inside the same `below-tablet` block.
 
 ## Ownership declared
 
@@ -70,8 +82,13 @@ A selector whose other writer sits outside this lane's files stays untouched.
 - `#who-can-join .role .role-icon`, `#who-can-join .roles-grid .role-icon .role-new`: the other
   writer is `styles/identity/glass-tabs/_tab-shapes.scss`.
 - `.role-label`: the other writer is `styles/home/work-cycle/_accents-and-art.scss`.
-- `.work-phase:not(.is-active)`: the other writers are `styles/components/_work-panels.scss` and the
-  work-cycle files.
+- `.work-phase:not(.is-active)`: the other writers are `styles/identity/closing-cta/_inner-buttons-and-tabs.scss`
+  and `styles/components/_work-panels.scss`.
 - `.work-glass`, `.workflow:before`: the other writers are `glass-tabs/_tab-shapes.scss` and
   `glass-tabs/_timeline-and-join.scss`.
+- `.gp-bar`, `.gp-bar i`, `.gp-cats li`: the summary rules sit inside `@include tokens.tablet-up`,
+  so folding them would hoist media-scoped declarations to the top level. They stay until that can be
+  done with the media context preserved.
+- `.orp-foot .of-brand`, `.of-dc`, `.of-top`: the writers sit in different media blocks
+  (`max-width: 1000px`, `min-width: 760px and max-width: 1000px`, `max-width: 560px`). Same reason.
 - `.game-dossier`, every rule: owned by AI 2.
