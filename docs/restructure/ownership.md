@@ -432,8 +432,7 @@ cascade alone: no pixel or box proof is possible on a display:none subtree, and 
 sculpted glass surface the file comment describes has not been on screen. Whether it is deleted is
 Amr's call, not this queue's.
 
-One open question on the placement, not on the cascade: folding to one owner meant the identity glow
-(`body[data-ui="identity"] .workflow:before`) and the off switch left `identity/glass-tabs/` for the
-home-layer owner file. The cascade is identical either way, because the glow wins on specificity and
-the off switch has nothing contesting it. Whether those two rules belong back in the identity layer
-is the lead's call.
+The placement is settled: the lead accepted one owner, with those two identity-layer rules parked
+in the home-layer file and commented there as such, so the next reader meets the reason where the
+rules live instead of in a commit message. The cascade is identical either way, because the glow
+wins on specificity and the off switch has nothing contesting it.
