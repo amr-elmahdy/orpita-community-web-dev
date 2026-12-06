@@ -3,10 +3,6 @@
 // --- timeline ---
 /* v35: horizontal timeline with anchored transient preview cards */
 
-.journey:before {
-  display: none;
-}
-
 .journey-step:before {
   content: "";
   position: absolute;
@@ -20,11 +16,6 @@
 .journey-next > .mono {
   font-size: $fs-2xs;
 }
-.journey-next h3 {
-  font-size: $fs-xl;
-  margin: $space-3 0 $space-2;
-}
-
 .journey-next .upcoming-tag {
   font-size: $fs-2xs;
   margin-top: $space-2;
@@ -50,10 +41,6 @@
   .journey-next .journey-dot {
     top: 7px;
   }
-  .journey-next h3 {
-    font-size: $fs-xl;
-  }
-  
   .journey-news {
     margin-top: $space-9;
   }

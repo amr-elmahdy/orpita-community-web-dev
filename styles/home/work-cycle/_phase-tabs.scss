@@ -15,8 +15,10 @@
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
-  color: $c-purple-39;
+  color: var(--ink);
   max-width: 550px;
+  position: relative;
+  z-index: $z-raised;
 }
 .work-panel p + p {
   margin-top: $space-3;
