@@ -186,6 +186,14 @@ a.btn:not(.s) {
   min-height: 50px;
 }
 
+.section-primary {
+  min-height: 49px;
+
+  @include below-desktop {
+    min-height: 46px;
+  }
+}
+
 .nav .btn .link-arrow {
   width: 16px;
   height: 16px;
