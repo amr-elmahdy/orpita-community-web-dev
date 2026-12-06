@@ -123,3 +123,23 @@
       font-size: 0.58em;
     }
   }
+
+
+// The top line in the hero 9 type variant.
+
+  .hero9.type-variant .h9-top {
+    font-size: 0.66em;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  .hero9.type-variant .h9-top {
+    font-size: 0.64em;
+    line-height: 1.4;
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-top {
+      font-size: 0.75em;
+    }
+  }
