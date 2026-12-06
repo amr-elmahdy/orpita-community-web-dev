@@ -52,19 +52,6 @@
 }
 
 
-.game-dossier dl {
-  margin: $space-5 0 $space-5;
-  border-top: 1px solid var(--line);
-}
-.game-dossier dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-4;
-  padding: $space-3 0;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-2xs;
-  line-height: 1.6;
-}
 @include desktop-up {
   .gs {
   display: grid;

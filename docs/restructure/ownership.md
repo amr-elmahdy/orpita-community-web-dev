@@ -43,6 +43,11 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | `755f3fd` | `.hero10-pause` hover and focus | `components/_hero-pause.scss` | `home/hero/_pause-and-stat-labels.scss`, `identity/_hover-and-cards.scss` |
 | `b2805ef` | new owner file for the game dossier, plus its `@use` line | `components/_game-dossier.scss` | `home/games/_details.scss`, `home/games/_detail-schema.scss`, `home/games/_dossier.scss`, `identity/page-theme/_dossier-and-journey.scss` |
 | `742f833` | `body[data-ui="identity"] .game-dossier` border | `components/_game-dossier.scss` | `identity/page-theme/_surfaces.scss` line 9 |
+| `006ccc0` | `@keyframes orpPanelIn`, and an empty `@include tablet-up {}` block that emitted nothing | `components/_work-panels.scss` | `identity/glass-tabs/_tab-shapes.scss` |
+| `6e07d1f` | `body[data-ui="identity"] .game-dossier` background, backdrop-filter, border and box-shadow | `components/_game-dossier.scss` | `identity/glass-tabs/_surfaces.scss` lines 5-16 |
+| `0fb3904` | the dossier facts list and metric rows, 7 descendant rules | `components/_game-dossier.scss` | `home/games/_dossier.scss` |
+| `e5201e5` | `.workflow::after` backdrop, base plus its tablet-up and below-tablet blocks | `components/_work-panels.scss` | `identity/glass-tabs/_work-panels.scss` |
+| the commit that carries this document | `.game-dossier dl` and `.game-dossier dl > div` | `components/_game-dossier.scss` | `home/games/_details.scss` |
 
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
@@ -51,6 +56,12 @@ the built sheet, never by count alone: a count can agree while a name is wrong.
 At `742f833`: 37 `components/` `@use` lines for 37 files, sorted name lists identical, every partial's
 classes present in the built sheet, `!important` 19, and the element comparison identical against a
 baseline built at the tip the last fold started from.
+
+At the commit that carries this document: 41 `components/` `@use` lines for 41 files, names identical
+by sorted diff, `!important` still 19, hover selector sets unchanged at 93 entries and 80 unique
+selectors, and the element comparison identical against a baseline built at `1be1fa9`. That tip was
+itself a real merge commit of the lead's branch rather than a fast-forward, because this lane had
+commits of its own by then.
 
 ## Exceptions, and why they are exceptions
 
@@ -78,6 +89,30 @@ Where the halves live now: `body[data-ui="identity"] .game-dossier { border: 0 }
 next to a comment naming the other half and where it went. A later reader should not read the split as
 an oversight; this paragraph is the reason it is shaped that way.
 
+### The same split again at `6e07d1f`
+
+`identity/glass-tabs/_surfaces.scss` held the same pair of subjects as line 9, this time carrying the
+dossier's identity background, backdrop-filter, border and box-shadow:
+
+```
+body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon { ... }
+```
+
+It was split the same way and for the same reason: the dossier half moved to the end of
+`components/_game-dossier.scss`, after the border rule from `742f833`, and the `.role-icon` half stayed
+in place with a comment naming the other half. Both halves are single-subject at 0,2,1, before and
+after, so neither cascade moved; the sheet's rule count did not change, because the dossier half landed
+next to the dossier border rule and the minifier folded them into one rule.
+
+### Declarations that were already losing
+
+A rule that moves later in the sheet can start winning a fight it used to lose. In `0fb3904` two
+declarations did exactly that: `.game-dossier dt { color: $c-violet-66 }` and the colour inside
+`.game-dossier dd`. Both were already losing to `components/_typography.scss`, which sets those colours
+and sits earlier in the source order, so carrying them into the dossier owner would have changed the
+rendered colour. They were dropped, with a comment in place of each, and the element comparison stayed
+identical. A fold may drop a declaration that provably never wins; it may not change a value that does.
+
 ### Lists that stay whole on purpose
 
 Some lists name subjects owned by different files: the reduced-motion list, the closing-CTA border
@@ -94,17 +129,19 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 ## What is still open
 
-- `.game-dossier` is still written outside its owner file by `home/games/_dossier.scss` (the
-  product-facts, `dt` and `dd` rules), `home/games/_details.scss` (the `dl` and `dl > div` rules),
-  `identity/_hover-and-cards.scss` (the shared hover list) and `identity/glass-tabs/_surfaces.scss`
-  line 6, which also sets the dossier's background, backdrop-filter and box-shadow.
+- `.game-dossier` now has one writer of its own properties outside its owner file: the shared hover
+  list `:is(.nc, .closing-path, .game-dossier)` in `identity/_hover-and-cards.scss`, which stays whole
+  and therefore still needs a hover pass. `components/_typography.scss` and `components/_elements.scss`
+  name `.game-dossier dt`, `dd` and `h3`, but those are the typography and elements owners writing
+  their own subjects.
 - `.chapter-card` keeps its hover layer in `identity/_hover-and-cards.scss`, so it needs a hover pass.
 - The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
   `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
   half of that group while it works.
-- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched.
-- `identity/glass-tabs/_surfaces.scss` line 6 becomes this lane's group after the story and journey
-  group, and its write list goes to the lead for clearance before any edit.
+- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `home/work-cycle/_phase-tabs.scss`
+  and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
+- `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
+  the keyframes and the empty media block out of it.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
