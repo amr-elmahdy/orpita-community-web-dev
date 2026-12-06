@@ -22,10 +22,10 @@ body[data-ui="identity"] #join .closing-path h3 {
 body[data-ui="identity"] h2.section-title + p,
 body[data-ui="identity"] .sh p,
 body[data-ui="identity"] #story > .wrap > .sh p,
-body[data-ui="identity"] .journey-news .sh p {
+.journey-news .sh p {
   color: var(--mute);
 }
-body[data-ui="identity"] .hero9 .h9-desc,
+.hero9 .h9-desc,
 body[data-ui="identity"] .hero9 p,
 body[data-ui="identity"] .work-panel p,
 body[data-ui="identity"] .step p,
