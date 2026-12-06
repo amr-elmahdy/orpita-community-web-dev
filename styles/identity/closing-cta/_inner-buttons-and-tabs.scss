@@ -60,20 +60,14 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   }
 }
 @include desktop-up {
-  body[data-ui="identity"] #join .closing-paths {
-    display: contents;
-  }
+  
   body[data-ui="identity"] #join .closing-intro {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
     margin: 0 0 $space-7;
   }
-  body[data-ui="identity"] #join .closing-path:last-child {
-    grid-column: 1;
-    grid-row: 2;
-    
-  }
+  
   
 }
 @include motion-ok {

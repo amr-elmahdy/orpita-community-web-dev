@@ -2,21 +2,10 @@
 // Rules are unchanged and stay in their original order.
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
-h1,
-h2,
-body[data-ui="identity"] h3,
-h4,
-h2.section-title,
-.games-heading h2,
-.work-panel h3,
-.work-heading,
-body[data-ui="identity"] .game-dossier h3,
-body[data-ui="identity"] .journey-title,
-body[data-ui="identity"]
+h1, h2, body[data-ui="identity"] h3, h4, h2.section-title, .games-heading h2, .work-panel h3, .work-heading, body[data-ui="identity"] .game-dossier h3, body[data-ui="identity"] .journey-title, body[data-ui="identity"]
   .journey-step:nth-last-child(2)
   .timeline-node
-  .journey-title,
-body[data-ui="identity"] #join .closing-path h3 {
+  .journey-title {
   color: var(--v5);
 }
 body[data-ui="identity"] h2.section-title + p,
@@ -25,17 +14,7 @@ body[data-ui="identity"] #story > .wrap > .sh p,
 .journey-news .sh p {
   color: var(--mute);
 }
-.hero9 .h9-desc,
-.hero9 p,
-.work-panel p,
-.step p,
-.nc p,
-.nc-copy p,
-.journey-news .nc-copy p,
-.chapter-card p,
-.journey-next p,
-#join .closing-path p,
-.cta p {
+.hero9 .h9-desc, .hero9 p, .work-panel p, .step p, .nc p, .nc-copy p, .journey-news .nc-copy p, .chapter-card p, .journey-next p, .cta p {
   color: var(--ink);
 }
 body[data-ui="identity"] .game-dossier dt,
@@ -48,10 +27,6 @@ body[data-ui="identity"] .jam-results > div {
 .role-label {
   color: var(--ink);
 }
-body[data-ui="identity"] .mono,
-body[data-ui="identity"] .timeline-node > .mono,
-body[data-ui="identity"] #join .closing-intro > .mono,
-body[data-ui="identity"] #join .closing-path > .mono,
-body[data-ui="identity"] .hero9 .h21-stats span {
+body[data-ui="identity"] .mono, body[data-ui="identity"] .timeline-node > .mono, body[data-ui="identity"] #join .closing-intro > .mono, body[data-ui="identity"] .hero9 .h21-stats span {
   color: var(--mute);
 }

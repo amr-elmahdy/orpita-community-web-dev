@@ -51,39 +51,15 @@ body[data-ui="identity"] #join.closing-connect > * {
     margin: 0;
   }
   
-  body[data-ui="identity"] #join .closing-paths {
-    display: flex;
-    flex-direction: column;
-    gap: $space-3;
-  }
   
   
   
-  body[data-ui="identity"] #join .closing-path:last-child {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: $space-1 $space-6;
-    padding: $pad-bottom-desktop;
-    border-radius: $radius-lg;
-    background: $c-white-0a;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child > .mono {
-    flex: 1 0 100%;
-    margin: 0;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child h3 {
-    font-size: $fs-lg;
-    margin: 0;
-    flex: 1 1 auto;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child p {
-    display: none;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child .btn {
-    margin: 0;
-    padding: $space-3 $space-4;
-  }
+  
+  
+  
+  
+  
+  
 }
 @include below-desktop {
   body[data-ui="identity"] #join.closing-connect {
@@ -92,15 +68,7 @@ body[data-ui="identity"] #join.closing-connect > * {
   }
   
   
-  body[data-ui="identity"] #join .closing-path:last-child {
-    padding: $pad-bottom;
-    background: $c-white-0a;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child p {
-    display: none;
-  }
-  body[data-ui="identity"] #join .closing-path:last-child h3 {
-    margin: $space-2 0 $space-3;
-    font-size: $fs-lg;
-  }
+  
+  
+  
 }
