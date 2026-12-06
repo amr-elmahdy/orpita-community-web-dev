@@ -12,6 +12,9 @@ body[data-ui="identity"] #join.closing-connect {
   backdrop-filter: blur(28px);
   border-radius: $radius-2xl;
   padding: $pad-outer-desktop;
+  border-color: $c-purple-21;
+  border: 0;
+  box-shadow: none;
 }
 body[data-ui="identity"] #join.closing-connect:before {
   display: block;
@@ -40,8 +43,9 @@ body[data-ui="identity"] #join.closing-connect > * {
   body[data-ui="identity"] #join.closing-connect {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
-    column-gap: $space-9;
-    align-items: center;
+    column-gap: 48px;
+    align-items: stretch;
+    grid-template-rows: auto 1fr;
   }
   body[data-ui="identity"] #join .closing-intro {
     margin: 0;
@@ -55,17 +59,6 @@ body[data-ui="identity"] #join.closing-connect > * {
     display: flex;
     flex-direction: column;
     gap: $space-3;
-  }
-  body[data-ui="identity"] #join .closing-path:first-child {
-    padding: $pad-right;
-    border-radius: $radius-xl;
-    background: linear-gradient(
-      155deg,
-      $c-violet-38,
-      $c-violet-28
-    );
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-2xl;

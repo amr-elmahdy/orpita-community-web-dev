@@ -66,9 +66,6 @@ body[data-ui="identity"] #join .closing-path {
   border: 0;
   box-shadow: none;
 }
-body[data-ui="identity"] #join .closing-path:first-child {
-  background: $c-violet-7;
-}
 @include tablet-up {
   body[data-ui="identity"] #join .closing-path {
     padding: $space-7;

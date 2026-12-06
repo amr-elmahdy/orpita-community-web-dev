@@ -1,5 +1,8 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
+body[data-ui="identity"] #join .closing-path:first-child {
+  background: $c-violet-7;
+}
 @include desktop-up {
   body[data-ui="identity"] #join.closing-connect h2.section-title {
     font-size: clamp(46px, 5.2vw, 72px);
@@ -26,6 +29,11 @@
     );
     justify-content: center;
     align-self: stretch;
+    border-radius: $radius-xl;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    grid-column: 2;
+    grid-row: 1/3;
   }
   body[data-ui="identity"] #join .closing-path:first-child h3 {
     font-size: $fs-xl;
