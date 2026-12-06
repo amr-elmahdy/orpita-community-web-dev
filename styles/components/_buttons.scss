@@ -77,9 +77,17 @@
   background: $c-violet-20;
 }
 
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
 .hero9 .h9-acts .btn:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-20;
+  border-color: transparent;
+  background-color: $c-violet-64;
+}
+
+.hero9 .h9-acts .btn.s:hover {
+  background: $c-violet-30;
+  border-color: transparent;
 }
 
 .hero9 .h9-acts .btn:before {
