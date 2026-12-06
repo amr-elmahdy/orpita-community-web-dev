@@ -64,7 +64,7 @@ export default function CodeOfConductPage({ locale, messages }: { locale: Locale
               <li>Whether minors need a guardian&apos;s consent for events, and whether events need a separate safety note.</li>
               <li>Whether the code is adopted as-is by jam participants through the jam sign-up form.</li>
             </ul>
-            <p className="legal-defaults-note">Defaults applied while the points above are open. Each line says what was open, what was picked, and that it can be changed.</p>
+            <p className="legal-defaults-note" style={{ marginTop: '32px' }}>Defaults applied while the points above are open. Each line says what was open, what was picked, and that it can be changed.</p>
             <ul className="legal-defaults">
               <li>Open: who handles reports. Picked: the organisers, reached at the email on this page, until a named moderation team exists. Changeable.</li>
               <li>Open: how long a report takes to answer. Picked: an acknowledgement within 7 days. Changeable.</li>
