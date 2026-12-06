@@ -1,0 +1,30 @@
+@use "../base/tokens" as *;
+
+// The journey section container.
+// One file, one owner.
+
+  .journey {
+    list-style: none;
+    position: relative;
+    margin: 48px auto 0;
+    padding: 0 0 0 $space-8;
+    max-width: 850px;
+  }
+
+  @include below-tablet {
+    .journey {
+      margin-top: $space-7;
+      padding-left: $space-6;
+    }
+  }
+
+  .journey {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    position: relative;
+    align-items: stretch;
+  }

@@ -3,16 +3,6 @@
 // --- timeline ---
 /* v35: horizontal timeline with anchored transient preview cards */
 
-.journey {
-  display: flex;
-  width: max-content;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-  position: relative;
-  align-items: stretch;
-}
 .journey:before {
   display: none;
 }
