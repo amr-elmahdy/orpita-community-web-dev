@@ -77,9 +77,17 @@
   background: $c-violet-20;
 }
 
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
 .hero9 .h9-acts .btn:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-20;
+  border-color: transparent;
+  background-color: $c-violet-64;
+}
+
+.hero9 .h9-acts .btn.s:hover {
+  background: $c-violet-30;
+  border-color: transparent;
 }
 
 .hero9 .h9-acts .btn:before {
@@ -96,9 +104,6 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   gap: $space-3;
-  transition: background 0.25s,
-    border-color 0.25s,
-    transform 0.3s;
 
   @include below-desktop {
     font-size: $fs-2xs;
@@ -109,8 +114,6 @@
 }
 
 .hero9 .h9-acts .btn svg {
-  width: 20px;
-  height: 20px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -118,11 +121,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: translate 0.25s;
-
-  @include below-desktop {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 .btn {
@@ -185,6 +183,14 @@ a.btn:not(.s) {
   min-height: 50px;
 }
 
+.section-primary {
+  min-height: 49px;
+
+  @include below-desktop {
+    min-height: 46px;
+  }
+}
+
 .nav .btn .link-arrow {
   width: 16px;
   height: 16px;
@@ -214,16 +220,6 @@ a.btn:not(.s) {
   }
 }
 
-.game-actions .link-arrow {
-  width: 16px;
-  height: 16px;
-
-  @include below-desktop {
-    width: 12px;
-    height: 12px;
-  }
-}
-
 .btn .link-arrow {
   display: block;
   width: 16px;
@@ -242,6 +238,16 @@ a.btn:not(.s) {
   }
 }
 
+.game-actions .link-arrow {
+  width: 16px;
+  height: 16px;
+
+  @include below-desktop {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 .chapter-card .btn {
   font-size: $fs-2xs;
 
@@ -249,13 +255,6 @@ a.btn:not(.s) {
     font-size: $fs-2xs;
     padding: $space-2 $space-3;
     gap: $space-1;
-  }
-}
-
-.chapter-card .link-arrow {
-  @include below-tablet {
-    width: 16px;
-    height: 16px;
   }
 }
 
@@ -451,11 +450,6 @@ a.btn:not(.s) {
   font-size: $fs-2xs;
   display: inline-flex;
   text-decoration: none;
-}
-
-#story .journey-news .nc-btn svg {
-  width: 16px;
-  height: 16px;
 }
 
 .gp-news .nc-copy .nc-btn {
