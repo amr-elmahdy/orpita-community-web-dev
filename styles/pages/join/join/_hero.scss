@@ -61,11 +61,7 @@
   justify-items: start;
   gap: $space-3;
 }
-.jn-hero h1 {
-  font: 650 $fs-page-h1/1.15 $font-display;
-  letter-spacing: -0.03em;
-  max-width: 15ch;
-}
+
 .jn-hero-actions {
   display: flex;
   flex-wrap: wrap;

@@ -44,15 +44,7 @@
   align-items: flex-start;
   gap: $space-3;
 }
-.gm-hero h1 {
-  margin: 0;
-  font-size: $fs-page-h1;
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  color: var(--v5);
-  text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
-}
+
 .gm-intro {
   margin: 0;
   font-size: clamp($fs-2xs, 3.2vw, $fs-md);
