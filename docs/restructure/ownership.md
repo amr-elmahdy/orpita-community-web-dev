@@ -224,6 +224,16 @@ evidence that covered it instead.
   rules appear only as beaten candidates, plus the element comparison, identical with the deletion
   stashed and restored.
 
+## Named limits of the mascot proof
+
+- **Animation-time comparison.** The supplemental mascot comparison pauses every animation at a
+  fixed 1000ms. Unfrozen reads differ by which animation time they catch and were discarded as
+  evidence, not used to establish equivalence. The fixed-time comparison establishes matching
+  computed values at that sampled time, not a visual comparison of every frame.
+- **Canvas graphic.** The canvas graphic is not visually claimed: scripts and images are blocked in
+  the static capture. The float proof rests on the compiled definition plus the live keyframe and
+  timing read. The static phase-section image establishes layout and readability, not canvas paint.
+
 ## Exceptions, and why they are exceptions
 
 ### Phase unit move after `146ae7d`
