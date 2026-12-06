@@ -37,26 +37,6 @@ body main > #join.closing-connect {
   padding: $pad-outer-desktop;
 }
 
-#join.closing-connect:before {
-  display: block;
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -120px;
-  width: 620px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    $c-violet-30,
-    $c-violet-10 50%,
-    transparent 70%
-  );
-  filter: blur(36px);
-  pointer-events: none;
-  z-index: $z-base;
-}
-
 #join.closing-connect > * {
   position: relative;
   z-index: $z-raised;
@@ -121,3 +101,31 @@ body main > #join.closing-connect {
     margin: $space-10 auto $space-8;
   }
 }
+
+
+// the closing card edge, folded here on the owner file
+
+  #join.closing-connect:before {
+    display: none;
+    content: none;
+  }
+
+  #join.closing-connect:before {
+    display: block;
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -120px;
+    width: 620px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+    circle,
+    $c-violet-30,
+    $c-violet-10 50%,
+    transparent 70%
+  );
+    filter: blur(36px);
+    pointer-events: none;
+    z-index: $z-base;
+  }

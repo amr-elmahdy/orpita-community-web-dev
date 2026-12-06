@@ -1,7 +1,7 @@
 {
   "files": 177,
-  "lines": 14201,
-  "rules": 2322,
+  "lines": 14208,
+  "rules": 2323,
   "important": 21,
   "hex": 208,
   "hexDistinct": 208,
@@ -16,7 +16,7 @@
   "mixinMedia": 307,
   "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 24,
+  "duplicateSelectors": 23,
   "globalClasses": 524,
   "_note": "duplicateSelectors counts a selector written in the same media context in two or more files, after the 2026-12-06 parser fix. It fell from 171 to 100 on the same tree because @include lines, keyframe steps and fragments of multi-line selector lists were never selectors. important counts source tokens, so it reads 21: two of those hits are comments and mixins are not expanded. The built stylesheet has 19 forced declarations, and that is the figure to quote. Correcting the script is a separate change."
 }
