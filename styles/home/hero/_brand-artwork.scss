@@ -83,20 +83,6 @@
   font-size: $fs-sm;
   padding: $space-4 $space-6;
 }
-.h9-foot {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  translate: -50% 0;
-  color: $c-purple-31;
-  display: grid;
-  gap: $space-2;
-}
-.h9-foot span {
-  height: 32px;
-  width: 1px;
-  background: $c-purple-20;
-}
 @keyframes rise9 {
   from {
     opacity: 0;
