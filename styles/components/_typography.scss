@@ -27,7 +27,6 @@ h2.section-title + p {
   color: var(--mute);
 }
 
-.game-dossier dt,
 .product-metrics span {
   color: var(--mute);
 }
@@ -52,9 +51,7 @@ h2.section-title + p {
   max-width: 110px;
 }
 
-.game-dossier dd,
-.product-metrics strong,
-.role-label {
+.product-metrics strong, .role-label {
   color: var(--ink);
 }
 

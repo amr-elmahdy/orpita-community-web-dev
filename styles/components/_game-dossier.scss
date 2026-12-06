@@ -12,25 +12,9 @@
   padding: $space-3 0;
   align-items: flex-start;
 }
-.game-dossier dt {
-  font-size: $fs-2xs;
-  line-height: 1.7;
-}
-.game-dossier dd {
-  font-size: $fs-2xs;
-  max-width: 70%;
-  line-height: 1.7;
-}
+
 // The colour this rule used to set here never won: styles/components/_typography.scss sets
 // .game-dossier dt later in the source order, so it is dropped rather than carried over.
-.game-dossier dd {
-  margin: 0;
-  text-align: right;
-  /* The colour that used to sit here never won; _typography.scss sets it. */
-}
-.game-dossier dt {
-  flex-shrink: 0;
-}
 
 // The facts list frame, moved here from home/games/_details.scss, in its original order:
 // before the row padding below, which is what wins for padding today.
@@ -94,7 +78,7 @@
   background: linear-gradient( 140deg, $c-indigo-9, var(--v1) );
 }
 
-.game-dossier dl, .product-metrics, .game-dossier dl > div {
+.game-dossier dl, .game-dossier dl > div {
   border-color: $c-violet-15;
 }
 
@@ -119,3 +103,47 @@ body[data-ui="identity"] .game-dossier {
   border: 0;
   box-shadow: none;
 }
+
+
+// the dossier key and value pair, and its metrics row
+
+  .product-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+    border-top: 1px solid var(--line);
+    margin-top: $space-5;
+    padding-top: $space-4;
+  }
+
+  .game-dossier dt {
+    color: var(--mute);
+  }
+
+  .game-dossier dd {
+    color: var(--ink);
+  }
+
+  .game-dossier dt {
+    font-size: $fs-2xs;
+    line-height: 1.7;
+  }
+
+  .game-dossier dd {
+    font-size: $fs-2xs;
+    max-width: 70%;
+    line-height: 1.7;
+  }
+
+  .game-dossier dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .game-dossier dt {
+    flex-shrink: 0;
+  }
+
+  .product-metrics {
+    border-color: $c-violet-15;
+  }
