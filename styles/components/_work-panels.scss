@@ -144,6 +144,15 @@ body[data-ui="identity"] .work-panel.orp-ghost {
   }
 }
 
+/* The panel-out animation, moved here from identity/closing-cta/_inner-buttons-and-tabs.scss
+   so it sits with the rule that uses it. Top level, no media context. */
+@keyframes orpPanelOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 /* The workflow backdrop, moved here from identity/glass-tabs/_work-panels.scss. The base rule
    is top level, the blur and the shape are tablet-up, and the backdrop is off below tablet. */
 .workflow::after {

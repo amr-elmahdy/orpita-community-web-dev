@@ -54,6 +54,8 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | `0fb3904` | the dossier facts list and metric rows, 7 descendant rules | `components/_game-dossier.scss` | `home/games/_dossier.scss` |
 | `e5201e5` | `.workflow::after` backdrop, base plus its tablet-up and below-tablet blocks | `components/_work-panels.scss` | `identity/glass-tabs/_work-panels.scss` |
 | the commit that carries this document | `.game-dossier dl` and `.game-dossier dl > div` | `components/_game-dossier.scss` | `home/games/_details.scss` |
+| `f82f3a1` | `body[data-ui="identity"] .work-phase:not(.is-active)` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
+| this commit | `@keyframes orpPanelOut` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
 
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
@@ -90,6 +92,16 @@ evidence that covered it instead.
   their index changed, which is all a pseudo-element's paint depends on.
 - the commit that carries this document, the `dl` rules: `dl`, `dt` and `dd` again carry no class, so
   the same dossier probe is the evidence, and it is identical before and after.
+
+- `f82f3a1`, the identity copy of `.work-phase:not(.is-active)`: it only applies under
+  `data-ui="identity"` below 760 pixels, so the element comparison can only speak for the pages that
+  render a work phase there. The specificity claim is carried by the sheet - the selector is present
+  verbatim in the 759 band with its declarations, outranking the two neighbours - and the emptied
+  `@include below-tablet` wrapper in the identity file was removed on a sheet diff that shows nothing
+  else moved.
+- this commit, the panel-out keyframes: nothing the comparison can see. Top level with no media
+  context, text unchanged, proved by a sheet diff that shows the block gone from one index and present
+  at another, byte-identical.
 
 ## Exceptions, and why they are exceptions
 
@@ -172,6 +184,23 @@ competitor wins or the rule they share, say which of the four kinds it is, and s
 the forced-declaration count are unchanged afterwards. A fold that carries a competitor with it is not
 an exception to the one-subject-per-commit rule; the pair is the subject.
 
+### A copy that wins on specificity, not on order
+
+The identity layer sometimes writes the same declaration our owner file already writes, scoped to the
+identity pages. `body[data-ui="identity"] .work-phase:not(.is-active)` is that shape: it sets
+`background: $c-white-06`, which `components/_work-panels.scss` also sets, but at 0,3,1 against our
+0,2,0, so it wins on specificity and not on order.
+
+A fold like that carries the whole selector across rather than merging the declaration into ours,
+because merging would drop the scope and the specificity with it. The sheet then shows the two
+declarations folded into one rule carrying both selectors - `.work-phase:not(.is-active),
+body[data-ui=identity] .work-phase:not(.is-active)` - which is correct: in a selector list each
+selector keeps its own specificity, so the identity one still outranks `.work-phase` (0,1,0) and
+`.work-phase:not(.is-active)` (0,2,0) in the same 759 block, and the element comparison stays identical.
+
+The rule to carry forward: when a fold moves a copy that outranks the owner's own rule, prove the
+specificity still wins in the sheet at the new position, not only that the page computes the same value.
+
 ### Declarations that were already losing
 
 A rule that moves later in the sheet can start winning a fight it used to lose. In `0fb3904` two
@@ -210,6 +239,12 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
   and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
+- `.work-phase:not(.is-active)` now has one owner. `.work-phase.is-active` is still written outside its
+  owner by `home/work-cycle/_glass-surface.scss`, `home/work-cycle/_phase-tabs.scss` and
+  `home/work-cycle/_accents-and-art.scss` - the last two are AI 1's right now.
+- `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
+  `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
+  lane must not touch.
 - `home/work-cycle/_accents-and-art.scss`, `home/work-cycle/_phase-tabs.scss` and
   `home/games/_details.scss` are AI 1's, together in one commit, for the `.work-heading` fold and the
   `.how-heading` competitor that has to move with it. Stay out of all three until the lead says it
