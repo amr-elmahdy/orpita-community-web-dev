@@ -214,3 +214,36 @@ is his decision goes here, one line each: commit, what went, and the message tha
   Not a regression, do not restore it.
 - 41e60d8, removed the metrics tooltip sentence. Amr answered "remove it" (Arabic) at 05:04:17 on
   2026-12-06. Not a regression, do not restore it.
+
+## The button file is split, and why
+
+`styles/base/_button.scss` holds the button's shape and its two variants, and it loads
+fourth in `styles/globals.scss`, right after `base/foundation`. The contextual
+overrides that restyle the button load late, in `styles/components/_button-overrides.scss`,
+at the end of the components block.
+
+That split is the cascade, not tidiness. Everything that restyles a button sits in a
+layer that loads after the base, so it wins on source order at equal specificity. When
+the base and the overrides are in one file at the end of the sheet, the base beats the
+layers that come before it instead, and equal-specificity pairs silently flip. That is
+what happened during the restructure: the button family moved from the fourth `@use`
+to the twenty-second entry of the components block, and the timeline card CTA lost its
+padding to `.btn.sm` because `.timeline-live .btn` in `base/accessibility` no longer
+came after it.
+
+Two things to keep true if anyone joins these files again.
+
+`.btn.s` stays with the overrides. Main's `.btn.s` was a glass variant that never
+touched border or background-color. The rule here has been rewritten to zero the
+border and restate the background, so it is an override in all but name. Moved to the
+base position it suppresses `.journey-news .btn` and the news card buttons lose their
+background and gain a 1px border.
+
+The order of the two files is the contract. Base first, overrides last. A rule that has
+to beat the base belongs in the overrides file, and a rule that the base should beat
+belongs in the base file, not in a later layer with a longer selector.
+
+Seven states that were pinned dead on main now work, and two values were restored to
+main during this stage. The seven are the closed work tab's border, inset shadow and
+gradient, and four more recorded in `duplicates.md`. The two restores are the timeline
+card CTA's 8px 12px padding, and the story paragraph's authored leading and measure.
