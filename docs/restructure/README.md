@@ -208,6 +208,31 @@ equal specificity, or more specific anywhere in the file - and report those rule
 It needs no browser, no build and no baseline, so it belongs in the lint step beside
 stylelint, and it would have caught all three before any of them reached a screenshot.
 
+## Colour tokens: what was merged, and what stays separate
+
+Tiers 1 to 3 of the colour audit are applied. 35 names nothing referenced were deleted; ten
+groups that held one colour under a Sass name and a custom property were merged to the custom
+property; and ten tokens whose base colour is identical and whose alpha differs by a couple of
+percent were merged inside their ramp. Every merge used complete linkage with a diameter of
+2.0 dE_ok, never a chain: chaining at that threshold walks across the palette and produces one
+cluster whose ends are nowhere near each other.
+
+The threshold was computed on each colour composited over the page background, which flatters
+translucent colours. That is why the merges are restricted to pairs with the same base colour
+and a different alpha: a pair that differs in both would look merged on this background and
+different on any other.
+
+Tier 4 - the nineteen clusters that join a translucent purple to a translucent white because
+they land on the same pixel over `#040316` - stays unmerged, on purpose. Amr's reasoning, in his
+terms: a translucent colour is a colour plus how much of what is beneath it shows through, so
+its value is not the pixel it produces over one background. Two tokens that composite to the
+same pixel on `#040316` will differ on any other background, and merging them would encode the
+background into the token name.
+
+The measurement was worth making: knowing the palette contains pairs that read identically today
+is useful. Acting on it would have been the error. Nobody should re-propose that merge in six
+months on the same delta-E numbers and think it was missed.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
