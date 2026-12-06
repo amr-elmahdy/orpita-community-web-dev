@@ -339,6 +339,26 @@ independent painted-instance count over the same change is 1021 instances, the e
 Both are producible from the same change and neither is wrong. A number without its unit is the
 same fault as a count without its pool.
 
+## The site key is the only thing keeping a push to main off the public origin
+
+Two files decide where a push to `main` publishes, and only one of them names the site.
+
+- `firebase.json` sets `hosting.site` to `"orpita-community-preview"`. That single key is what sends the
+deploy to the noindex preview site.
+- The `deploy` job in `.github/workflows/ci.yml` names `projectId: orpita-community` and `channelId: live`.
+It does not name a site. With `hosting.site` deleted or changed to the project's default site, the same
+job publishes to the real public origin, `orpita-community.web.app`.
+
+So a merge that touches `firebase.json` or any file under `.github/workflows/` carries one check before it
+lands: read `hosting.site` and confirm it still names the preview site, and confirm the `projectId` and
+`channelId` pair was not changed. Put the two values you read in the merge message. Nothing else in the
+pipeline guards this. A wrong site key deploys silently and the deploy log still looks green.
+
+Current state, verified on 2026-12-06: the default site is disabled at Amr's request and returns 404 at
+both `/` and `/en/`. Publishing to `orpita-community.web.app` is a deliberate launch step, not something a
+merge should ever do by accident. The launch-time checks, including the canonical origin that assumes that
+domain, are in `docs/launch.md`.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
