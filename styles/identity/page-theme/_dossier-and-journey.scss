@@ -53,8 +53,30 @@ body[data-ui="identity"] .upcoming-tag {
   border-color: $c-violet-32;
 }
 .journey-next .journey-dot {
+  top: 79px;
+  border-style: dashed;
+  box-shadow: 0 0 0 6px $c-ink-deep;
+  left: 0;
+  top: 7px;
+  width: 13px;
+  height: 13px;
+  background: $c-ink-deep;
+  box-shadow: 0 0 0 7px $c-ink-deep;
   border-color: $c-accent;
 }
 .journey-next:before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 0;
+  height: 79px;
+  border-left: 1px dashed var(--line);
+  left: -177px;
+  right: 177px;
+  top: 13px;
+  height: 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+  width: 190px;
   border-top-color: $c-violet-32;
 }
