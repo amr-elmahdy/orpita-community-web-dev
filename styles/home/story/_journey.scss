@@ -40,17 +40,6 @@
   letter-spacing: -0.04em;
   color: $c-purple-42;
 }
-.chapter-card {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: $space-6;
-  align-items: center;
-  padding: $space-5;
-  margin: $space-2 0 $space-5 $space-4;
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
-  background: linear-gradient(140deg, $c-violet-7, $c-purple-2);
-}
 .chapter-card > img {
   width: 180px;
   height: 132px;
@@ -131,13 +120,6 @@
   }
   .journey-title {
     font-size: $fs-lg;
-  }
-  .chapter-card {
-    grid-template-columns: 86px 1fr;
-    gap: $space-3;
-    padding: $space-3;
-    margin: $space-2 0 $space-4;
-    border-radius: $radius-md;
   }
   .chapter-card > img {
     width: 86px;
