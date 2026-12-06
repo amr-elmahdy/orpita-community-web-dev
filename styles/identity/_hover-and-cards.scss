@@ -83,7 +83,7 @@
   body[data-ui="identity"] .work-panel {
     transition: box-shadow 0.3s ease;
   }
-  body[data-ui="identity"] main .work-panel:hover {
+  main .work-panel:hover {
     box-shadow:
       0 30px 60px -28px $c-violet-38,
       inset 0 1px 0 $c-white-1a;
