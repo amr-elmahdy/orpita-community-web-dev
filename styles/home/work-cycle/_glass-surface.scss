@@ -42,12 +42,9 @@
   
   
   
-  .work-phase.is-active {
-    border-color: $c-purple-19;
-    box-shadow:
-      inset 0 1px $c-white-17,
-      0 18px 35px -25px $c-black-88;
-  }
+  /* The second dead copy of .work-phase.is-active's border-color and box-shadow (the
+     first was in _phase-tabs.scss). components/_work-panels.scss sets both again later
+     in the sheet at the same 0,2,0, so this one never won either. Dropped as dead. */
   
   
 }

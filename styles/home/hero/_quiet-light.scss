@@ -4,11 +4,6 @@
 // Hero refinements, wave volume, mascots and the stats row.
 /* v6: quiet, page-anchored light. No pointer tracking, particles or scan wave. */
 
-@include desktop-up {
-  .hero {
-    min-height: 780px;
-  }
-}
 @include reduced-motion {
   .rv {
     opacity: 1;

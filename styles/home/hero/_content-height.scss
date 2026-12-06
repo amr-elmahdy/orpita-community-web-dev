@@ -2,25 +2,6 @@
 
 // --- content-height ---
 /* v22: the hero follows its content, never the screen height. */
-.hero9 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: auto;
-  min-height: 0;
-  padding: 145px $space-5 100px;
-  background: linear-gradient(
-    to top,
-    $c-violet-56 0,
-    $c-violet-53 32%,
-    $c-indigo-5 60%,
-    $c-clear 85%
-  );
-}
 
 @keyframes scroll-cue {
   0%,
@@ -39,12 +20,3 @@
   scroll-margin-top: 100px;
 }
 
-@include below-desktop {
-  .hero9 {
-    height: auto;
-    min-height: 0;
-    padding: 130px $space-4 100px;
-  }
-  
-  
-}

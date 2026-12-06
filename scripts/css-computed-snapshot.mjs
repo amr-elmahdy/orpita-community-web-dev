@@ -91,8 +91,26 @@ async function snapshot() {
         const anims = document.getAnimations ? document.getAnimations() : []
         Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { clearTimeout(t); resolve() })
       }))
-      await page.evaluate(() => new Promise((r) => setTimeout(r, 120)))
-      const rows = await page.evaluate(({ props, tags, cap, perTagCap }) => {
+      // Wait for the fonts and for a layout that has stopped changing size, then read.
+      // Two captures of one build must agree before either is used: a capture taken
+      // mid-settle can disagree with itself and read as a styling change in either
+      // direction, which is worse than a slow guard.
+      await page.evaluate(() => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}))
+      await page.evaluate(() => new Promise((resolve) => {
+        let last = ''
+        let stable = 0
+        let ticks = 0
+        const tick = () => {
+          const size = document.documentElement.scrollWidth + 'x' + document.documentElement.scrollHeight
+          if (size === last) stable += 1
+          else { stable = 0; last = size }
+          ticks += 1
+          if (stable >= 2 || ticks > 30) return resolve()
+          setTimeout(tick, 100)
+        }
+        tick()
+      }))
+      const capture = () => page.evaluate(({ props, tags, cap, perTagCap }) => {
         const els = Array.from(document.querySelectorAll('body *'))
         const list = []
         let skipped = 0
@@ -145,6 +163,37 @@ async function snapshot() {
         const keptKeys = new Set(kept.map(([k]) => k))
         return { rows: list.filter(([k, sel]) => !tagRows.includes([k, sel]) || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
       }, { props: PROPS, tags: TAG_ONLY, cap: TAG_CAP, perTagCap: TAG_PER_CAP })
+      let rows = null
+      let lastPair = null
+      for (let attempt = 0; attempt < 4 && !rows; attempt += 1) {
+        const first = await capture()
+        await page.evaluate(() => new Promise((r) => setTimeout(r, 150)))
+        const second = await capture()
+        lastPair = [first.rows, second.rows]
+        if (JSON.stringify(first.rows) === JSON.stringify(second.rows)) rows = first
+      }
+      if (!rows) {
+        const [a, b] = lastPair
+        const A = new Map(a.map(([k, sel, v]) => [k, [sel, v]]))
+        const B = new Map(b.map(([k, sel, v]) => [k, [sel, v]]))
+        const lines = []
+        for (const k of new Set([...A.keys(), ...B.keys()])) {
+          const x = A.get(k)
+          const y = B.get(k)
+          if (!x || !y || x[0] !== y[0]) { lines.push(`${k}: ${x ? x[0] : 'missing'} / ${y ? y[0] : 'missing'}`); continue }
+          const pa = x[1].split('|')
+          const pb = y[1].split('|')
+          const ch = pa.map((v2, i) => (v2 === pb[i] ? null : `${v2} / ${pb[i]}`)).filter(Boolean)
+          if (ch.length) lines.push(`${k} ${x[0]}: ${ch.join('; ')}`)
+        }
+        const stem = `/tmp/snapshot-unstable-${path.replace(/[^a-z0-9]+/gi, '_')}-${width}`
+        writeFileSync(`${stem}-a.json`, JSON.stringify(a))
+        writeFileSync(`${stem}-b.json`, JSON.stringify(b))
+        console.log(`NOT STABLE ${path}@${width}: two captures of one build disagreed in all four attempts`)
+        for (const line of lines.slice(0, 20)) console.log(`    ${line}`)
+        console.log(`    both captures kept at ${stem}-a.json and ${stem}-b.json`)
+        process.exit(3)
+      }
       out[path + '@' + width] = rows.rows
       stats.push({ key: path + '@' + width, tagRows: rows.tagRows, kept: rows.keptTagRows })
       if (SAVE && rows.tagRows > rows.keptTagRows) {

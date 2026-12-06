@@ -2,12 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-
-.gt.on {
-  border-color: var(--v3);
-  box-shadow: 0 10px 28px -14px $c-violet-48;
-}
-
 body[data-ui="identity"] .journey:before {
   background: linear-gradient(var(--v3), $c-violet-23);
 }
