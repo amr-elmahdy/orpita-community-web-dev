@@ -38,7 +38,18 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   const html = await (await fetch(base)).text();
   check('HTML has the h1 with an accessible name', /<h1[^>]*aria-label="A community for game makers/.test(html));
   for (const t of ['Final Notice', 'Catastrophe', 'The Last Lantern', 'Rewind', 'One More Day']) check(`HTML has game card: ${t}`, html.includes(`alt="${t} cover artwork"`));
-  check('HTML has the first game dossier', html.includes('Visual novel') && html.includes('Spooktober VN Jam 2026'));
+  // The home dossier renders the jam label, the jam results, the platforms and the summary. The
+  // genre badge is on the game page hero, so that assertion lives on the page that shows it.
+  check(
+    'HTML has the first game dossier',
+    html.includes('<h4>Spooktober VN Jam 2026</h4>') &&
+      html.includes('class="jam-results"') &&
+      html.includes('Top 40.0%') &&
+      html.includes('/images/icons/') &&
+      html.includes('A quiet visual novel about people and kindness.'),
+  );
+  const gameHtml = await (await fetch(`${base}games/final-notice/`)).text();
+  check('HTML has the genre badge on the game page', gameHtml.includes('>Visual novel<'));
   check('HTML has 12 timeline cards', (html.match(/id="chapter-pop-\d+"/g) || []).length === 12);
   check('HTML has 3 news cards', (html.match(/class="glass nc sp"/g) || []).length === 3);
   // robots follows the build mode: a preview build is noindex, an indexable one is index.
