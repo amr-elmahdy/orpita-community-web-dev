@@ -283,7 +283,19 @@ async function settle(page, cap = 900) {
 async function snapshot() {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars'],
+    // A hover-capable pointer has to be emulated or every hover rule behind a
+    // capability query is inert: this headless Chrome reports hover:none and
+    // pointer:coarse by default, so `@media (hover: hover)` never matched and no
+    // row measured a hover-capability rule. The blink settings below set the
+    // primary and available hover/pointer types without touching viewport media
+    // queries, which CDP Emulation.setEmulatedMedia did break (a (min-width:760px)
+    // rule then reported as applying at innerWidth 390).
+    args: [
+      '--no-sandbox',
+      '--disable-dev-shm-usage',
+      '--hide-scrollbars',
+      '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
+    ],
   })
   const page = await browser.newPage()
   await page.setRequestInterception(true)
@@ -307,6 +319,7 @@ async function snapshot() {
         innerWidth: window.innerWidth,
         tabletUp: matchMedia('(min-width: 760px)').matches,
         hoverMedia: matchMedia('(hover: hover)').matches,
+        pointerFine: matchMedia('(pointer: fine)').matches,
       }))
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
