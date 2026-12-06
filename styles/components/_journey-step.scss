@@ -21,3 +21,14 @@
       flex-basis: 157px;
     }
   }
+
+
+// The connector before the second to last journey step.
+
+  .journey-step:nth-last-child(2):before {
+    background: none;
+  }
+
+  .journey-step:nth-last-child(2):before {
+    background: $c-purple-23;
+  }

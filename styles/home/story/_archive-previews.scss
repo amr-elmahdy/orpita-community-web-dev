@@ -51,9 +51,7 @@ h2.section-title + p {
   margin-top: $space-7;
   margin-top: $space-6;
 }
-.journey-step:nth-last-child(2):before {
-  background: $c-purple-23;
-}
+
 .journey-step:last-child:before {
   display: none;
 }
