@@ -1,9 +1,0 @@
-// Split out of styles/identity/_glass-tabs.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
-
-/* NEW badge on icon corner */
-#who-can-join .role[data-new="true"] {
-  padding-right: $space-4;
-}
-/* The role icon and badge geometry now live in components/_roles-grid.scss. */
