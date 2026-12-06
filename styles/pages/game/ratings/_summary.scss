@@ -24,13 +24,6 @@ html.gp-locked {
   position: relative;
   place-items: center;
 }
-.gp-big-star .gp-star {
-  grid-area: 1 / 1;
-}
-.gp-big-star b {
-  grid-area: 1 / 1;
-  color: var(--ink);
-}
 .gp-cats {
   list-style: none;
   margin: 0;
@@ -39,12 +32,6 @@ html.gp-locked {
   flex-direction: column;
   flex: 1;
   justify-content: center;
-}
-.gp-cats li {
-  align-items: baseline;
-  gap: $space-2;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
 }
 .gp-cats li:last-child {
   border-bottom: 0;
@@ -99,15 +86,8 @@ html.gp-locked {
   flex-direction: column;
   gap: $space-1;
 }
-.gp-big-star b {
-  padding-top: 0;
-}
 .gp-big-star .gp-star-base {
   opacity: 0.12;
-}
-.gp-big-star .gp-star-line {
-  stroke: var(--v4);
-  stroke-width: 0.8;
 }
 
 .gp-overall {
@@ -121,28 +101,11 @@ html.gp-locked {
   min-width: 0;
   gap: $space-1;
 }
-.gp-cats li {
-  display: block;
-}
 .gp-cat-name {
   display: block;
   font-size: $fs-2xs;
   color: var(--mute);
   margin-bottom: $space-1;
-}
-.gp-bar {
-  flex: 1;
-  min-width: 0;
-  height: 6px;
-  border-radius: $radius-sm;
-  background: $c-white-1a;
-  overflow: hidden;
-}
-.gp-bar i {
-  display: block;
-  height: 100%;
-  border-radius: $radius-sm;
-  background: linear-gradient(90deg, var(--v3), var(--v5));
 }
 .gp-cats b {
   font-size: $fs-base;
