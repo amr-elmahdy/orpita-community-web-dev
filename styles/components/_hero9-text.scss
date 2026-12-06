@@ -51,17 +51,6 @@
     }
   }
 
-// The hero 9 paragraph under the copy.
-
-  .hero9 p {
-    font-family: Sora, Inter, sans-serif;
-  }
-
-  .hero9 p {
-    color: var(--ink);
-  }
-
-
 // The hero 9 action buttons.
 
   .h9-acts {
@@ -81,65 +70,8 @@
     }
   }
 
+  
 
-// The final hero 9 line.
+  
 
-  .hero9 .h9-final {
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    min-height: 1.3em;
-    padding: 0.05em 0 0.14em;
-    line-height: 1.12;
-    font-size: 1.05em;
-    white-space: nowrap;
-  }
-
-  .hero9 .h9-final {
-    color: $c-violet-150;
-  }
-
-
-// The middle line in the hero 9 type variant.
-
-  .hero9.type-variant .h9-middle {
-    font-size: 0.42em;
-    max-width: 760px;
-    line-height: 1.45;
-    letter-spacing: -0.035em;
-    order: 1;
-    margin: auto;
-    text-wrap: balance;
-  }
-
-  @include below-desktop {
-    .hero9.type-variant .h9-middle {
-      font-size: 0.59em;
-      max-width: 345px;
-    }
-  }
-
-  @include below-desktop {
-    .hero9.type-variant .h9-middle {
-      font-size: 0.58em;
-    }
-  }
-
-
-// The top line in the hero 9 type variant.
-
-  .hero9.type-variant .h9-top {
-    font-size: 0.66em;
-    line-height: 1.45;
-    letter-spacing: -0.03em;
-  }
-
-  .hero9.type-variant .h9-top {
-    font-size: 0.64em;
-    line-height: 1.4;
-  }
-
-  @include below-desktop {
-    .hero9.type-variant .h9-top {
-      font-size: 0.75em;
-    }
-  }
+  

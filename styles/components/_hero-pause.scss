@@ -22,21 +22,8 @@
 
 // Hover and keyboard focus tint the button the identity violet, and hover lifts it.
 // On main the identity pass's forced pin (color: var(--mute) !important) outranked
-// this rule, so main's hover rendered the rest grey; that pin is gone on this
-// branch and the authored violet is what applies. Measured on main under mode A:
-// color and border-color rgb(210, 211, 218). The commit that pinned the grey back
-// was reverted, so the authored value is the intended one.
-.hero9 .hero10-pause:focus-visible,
-.hero9 .hero10-pause:hover {
-  color: $c-violet-150;
-  border-color: $c-violet-150;
-}
 
 @include hover {
-  .hero9 .hero10-pause:hover {
-    transform: scale(1.07);
-    background: $c-white-50-a10;
-  }
 
   .hero10-pause {
     transition:
