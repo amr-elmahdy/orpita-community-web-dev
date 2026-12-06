@@ -5,9 +5,7 @@
   .wrap {
     padding: 0 $space-8;
   }
-  .hero {
-    padding: 120px 0 $space-9;
-  }
+  
   
   
   
@@ -26,9 +24,7 @@
 }
 
 @include below-desktop {
-  .hero {
-    padding-top: 82px;
-  }
+  
   h1 {
     font-size: 46px;
     margin: $space-4 0;
