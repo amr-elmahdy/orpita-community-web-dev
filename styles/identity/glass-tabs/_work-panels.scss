@@ -2,28 +2,4 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-.workflow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: $z-below;
-  pointer-events: none;
-  background: linear-gradient(
-    145deg,
-    $c-violet-21,
-    $c-indigo-6
-  );
-}
-@include tablet-up {
-  .workflow::after {
-    -webkit-backdrop-filter: blur(22px) saturate(1.15);
-    backdrop-filter: blur(22px) saturate(1.15);
-    clip-path: var(--shape, inset(0 0 0 309px round 23px));
-  }
-}
-@include below-tablet {
-  .workflow::after {
-    display: none;
-  }
-  
-}
+// The workflow backdrop moved to styles/components/_work-panels.scss, the file that owns it.

@@ -4,6 +4,50 @@
 // Rules are unchanged and stay in their original order: the panel sizing from
 // home/games, then the identity surface, then the shared border colour.
 
+// The facts list and the metric rows, moved here from home/games/_dossier.scss.
+.game-dossier .product-facts {
+  margin: $space-5 0 $space-5;
+}
+.game-dossier .product-facts > div {
+  padding: $space-3 0;
+  align-items: flex-start;
+}
+.game-dossier dt {
+  font-size: $fs-2xs;
+  line-height: 1.7;
+}
+.game-dossier dd {
+  font-size: $fs-2xs;
+  max-width: 70%;
+  line-height: 1.7;
+}
+// The colour this rule used to set here never won: styles/components/_typography.scss sets
+// .game-dossier dt later in the source order, so it is dropped rather than carried over.
+.game-dossier dd {
+  margin: 0;
+  text-align: right;
+  /* The colour that used to sit here never won; _typography.scss sets it. */
+}
+.game-dossier dt {
+  flex-shrink: 0;
+}
+
+// The facts list frame, moved here from home/games/_details.scss, in its original order:
+// before the row padding below, which is what wins for padding today.
+.game-dossier dl {
+  margin: $space-5 0 $space-5;
+  border-top: 1px solid var(--line);
+}
+.game-dossier dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-3 0;
+  border-bottom: 1px solid var(--line);
+  font-size: $fs-2xs;
+  line-height: 1.6;
+}
+
 .game-dossier {
   min-height: 100%;
 }
@@ -59,4 +103,19 @@
    styles/identity/page-theme/_surfaces.scss. */
 body[data-ui="identity"] .game-dossier {
   border: 0;
+}
+
+/* The identity page's deeper glass on the dossier. Same two-subject list as the border rule
+   above, split the same way; the .role-icon half stays in
+   styles/identity/glass-tabs/_surfaces.scss. */
+body[data-ui="identity"] .game-dossier {
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
 }

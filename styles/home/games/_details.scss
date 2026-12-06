@@ -1,10 +1,6 @@
 @use "../../base/tokens" as *;
 // Games showcase and the selected-game dossier.
 /* v30: one persistent decoration; selected-game editorial details */
-.how-heading {
-  position: relative;
-  max-width: none;
-}
 .how-heading p {
   max-width: 445px;
 }
@@ -12,10 +8,7 @@
   top: calc(100% + 55px - 102px);
   right: 35px;
 }
-.games-heading {
-  max-width: 760px;
-  margin-bottom: $space-8;
-}
+
 
 .games-heading p {
   max-width: 490px;
@@ -52,19 +45,6 @@
 }
 
 
-.game-dossier dl {
-  margin: $space-5 0 $space-5;
-  border-top: 1px solid var(--line);
-}
-.game-dossier dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-4;
-  padding: $space-3 0;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-2xs;
-  line-height: 1.6;
-}
 @include desktop-up {
   .gs {
   display: grid;
@@ -90,9 +70,7 @@
     max-width: 270px;
   }
   
-  .games-heading {
-    margin-bottom: $space-7;
-  }
+
   
   .games-heading p {
     font-size: $fs-sm;
@@ -117,9 +95,7 @@
     max-width: 310px;
   }
   
-  .games-heading {
-    margin-bottom: $space-7;
-  }
+
   #games {
     padding-top: $space-10;
   }

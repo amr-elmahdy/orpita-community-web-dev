@@ -45,6 +45,13 @@ h2.section-title + p {
   letter-spacing: -0.035em;
 }
 
+.role-label {
+  font:
+    500 12px/1.5 Sora,
+    sans-serif;
+  max-width: 110px;
+}
+
 .game-dossier dd,
 .product-metrics strong,
 .role-label {
@@ -61,4 +68,10 @@ h2.section-title + p {
 
 .mono, #join .closing-intro > .mono, .hero9 .h21-stats span {
   color: var(--mute);
+}
+
+@include below-tablet {
+  .role-label {
+    font-size: $fs-2xs;
+  }
 }

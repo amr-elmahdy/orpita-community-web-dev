@@ -2,9 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .join-roles .section-action {
-  margin-top: $space-7;
-}
 
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
