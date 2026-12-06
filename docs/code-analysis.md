@@ -174,26 +174,19 @@ went with the WebGL work-tab art, which is one plain SVG in `components/home/Wor
 
 ## Route layer
 
-The app has twelve routes, each built once per language unless noted:
+The page list lives in `lib/routes.ts`: `PAGES` holds every page with a folder under `app/[locale]/`
+(path, sitemap flag, component, nav label), and `BUILT_PATHS` and `SITEMAP_PATHS` are derived from it.
+`scripts/check-routes.mjs` fails the build when the folders and that list disagree. The list is not
+repeated here; a copy in prose drifts, and this section used to be one.
 
-| Route | Page file | Component |
-| --- | --- | --- |
-| `/` | `app/(entry)/page.tsx` | language redirect |
-| `/en/` | `app/[locale]/page.tsx` | `Hero`, `Games`, `HowWeWork`, `Join`, `Nav`, `Footer` |
-| `/…/about/` | `about/page.tsx` | `page/about/AboutPage` |
-| `/…/contact/` | `contact/page.tsx` | `page/contact/ContactPage` |
-| `/…/games/` | `games/page.tsx` | `page/games/GamesPage` |
-| `/…/games/[slug]/` | `games/[slug]/page.tsx` | `page/GamePage` |
-| `/…/join/` | `join/page.tsx` | `page/join/JoinPage` |
-| `/…/news/` | `news/page.tsx` | `page/news/NewsPage` |
-| `/…/news/[slug]/` | `news/[slug]/page.tsx` | `page/ArticlePage` |
-| `/…/privacy/` | `privacy/page.tsx` | `page/privacy/PrivacyPage` |
-| `/…/seasons/` | `seasons/page.tsx` | `page/seasons/SeasonsPage` |
-| `/…/under-construction/` | `under-construction/page.tsx` | `page/underconstruction/UnderConstructionPage` (English only) |
+The routing notes that do not fit in a list:
 
-Route files are thin and consistent in shape, with one exception: seven routes use the shared
-`staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `under-construction`
-hardcodes English.
+- `/` sends visitors to `/en/` (`app/(entry)/page.tsx`); `/404.html` comes from `app/global-not-found.tsx`.
+- The per-game and per-article pages get their slugs from `content/`, so they are not in `PAGES`;
+  `lib/site.ts` adds them to the built set.
+- Route files are thin and consistent in shape, with one exception: seven routes use the shared
+  `staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `under-construction`
+  filters to English.
 
 ## Documentation drift
 
