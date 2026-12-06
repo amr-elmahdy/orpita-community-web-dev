@@ -23,9 +23,7 @@ body[data-ui="identity"]
   :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
   border: 0;
 }
-body[data-ui="identity"] .quiet-bg {
-  background-image: none;
-}
+
 @keyframes orpPanelOut {
   to {
     opacity: 0;
