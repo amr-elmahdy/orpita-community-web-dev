@@ -63,11 +63,7 @@
 .h9-middle {
   animation: rise9 0.8s 0.2s both;
 }
-.h9-desc {
-  margin: $space-7 auto $space-6;
-  font-size: $fs-md;
-  line-height: 1.9;
-}
+
 .h9-acts {
   justify-content: center;
   gap: $space-3;
@@ -140,10 +136,7 @@
     font-size: 0.77em;
     line-height: 1.5;
   }
-  .h9-desc {
-  font-size: $fs-base;
-  margin: $space-6 auto $space-6;
-}
+  
   
 
   .hero9.type-variant .h9-final {
@@ -196,8 +189,5 @@
     font-size: 1em;
     letter-spacing: -0.055em;
   }
-  .h9-desc {
-  font-size: $fs-sm;
-  line-height: 1.9;
-}
+  
 }
