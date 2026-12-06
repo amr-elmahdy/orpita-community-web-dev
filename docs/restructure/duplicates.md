@@ -121,6 +121,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 39 at the time of writing. Files 169, rules 2316,
+Duplicate selectors: 100 at the start of the queue, 37 at the time of writing. Files 169, rules 2316,
 `!important` 21. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
