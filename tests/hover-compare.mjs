@@ -261,8 +261,11 @@ async function snapshot() {
           // its second or later match, and stopping at the first hid that.
           const count = await page.evaluate((h) => document.querySelectorAll(h).length, sel.hover)
           for (let index = 0; index < Math.min(MAX_PER_SELECTOR, count); index++) {
+          // Un-hover first and wait the same transition out, or the "before" read
+          // catches the previous element's transition mid-flight and two builds
+          // disagree on a number that is only a frame time.
           await page.mouse.move(0, 0)
-          await settle(page, 90)
+          await settleTransition(page, sel)
           const before = await readStyles(page, sel, index)
           if (before.invalid) {
             rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector' })
