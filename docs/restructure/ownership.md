@@ -151,6 +151,12 @@ at equal specificity, moving our selector alone changes the winner, because the 
 was doing work. In that case the competitor moves with it, in the same commit, and the fold names the
 competitor.
 
+An ordinary fold moves one selector into its owner file. A unit move moves the selector together with
+whatever else decides the same element: the competitor that outranks it, the rule it shares its
+declarations with, the forced-declaration list it sits in, or the media block that carries its
+behaviour. The test is simple - if moving the selector on its own would change which declaration wins,
+or would write the same declaration twice, it is a unit move and the neighbours travel with it.
+
 Four kinds of dependency show up, and a fold should say which one it is:
 
 - **A same-element competitor.** Another selector lands on the same element at the same specificity and
