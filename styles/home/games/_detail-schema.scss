@@ -111,7 +111,7 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  z-index: 3;
+  z-index: $z-3;
 }
 .thumb-progress rect {
   width: calc(100% - 3px);

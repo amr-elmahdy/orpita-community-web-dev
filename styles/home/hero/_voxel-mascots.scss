@@ -5,7 +5,7 @@
 #hero12-mascots {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: $z-2;
   pointer-events: none;
 }
 #hero12-mascots canvas {

@@ -18,7 +18,7 @@
   overflow: hidden;
 }
 .hero9-content {
-  z-index: 3;
+  z-index: $z-3;
 }
 .hero9:after {
   background: radial-gradient(

@@ -30,7 +30,7 @@
   right: 35px;
   pointer-events: none;
   overflow: hidden;
-  z-index: 3;
+  z-index: $z-3;
   animation: work-mascot-float 6s ease-in-out infinite;
 }
 .work-mini-mascot canvas {
