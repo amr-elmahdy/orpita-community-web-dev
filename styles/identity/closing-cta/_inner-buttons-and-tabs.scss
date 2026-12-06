@@ -74,11 +74,7 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
     grid-row: 2;
     
   }
-  body[data-ui="identity"] #join .closing-path:first-child h3 {
-    font-size: $fs-3xl;
-    line-height: 1.2;
-    margin: $space-5 0 $space-4;
-  }
+  
 }
 body[data-ui="identity"] .hero9 .h21-stats {
   position: relative;
