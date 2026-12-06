@@ -58,12 +58,6 @@ raw source mentions, including comments at `components/_buttons.scss:307` and
 metric. Nobody changes `css-audit.mjs` during this stage. Historical 19 counts below refer to compiled
 CSS, not raw source mentions.
 
-Two source-side numbers exist and neither is a property of the built sheet. `css-audit.mjs` prints 21
-raw mentions. A per-selector attribution count, which repeats a declaration for each media block and
-each place a mixin emits it, comes out at 31 on the same tree. Use 19 for anything that describes the
-build. The 21 and the 31 are attribution aids for answering "which rule carries this pin", and quoting
-either as a sheet count is wrong.
-
 ## Duplicate-keyframe audit
 
 Run `node scripts/keyframes-audit.mjs`. At `d1d747a`: 48 names, 50 source definitions, two duplicated
@@ -415,49 +409,3 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
-
-## The `.workflow:before` and `.work-glass` group
-
-Folded to one owner, `styles/home/work-cycle/_glass-surface.scss`, from four files:
-`home/work-cycle/_phase-tabs.scss` (base geometry and the phone band),
-`home/work-cycle/_glass-surface.scss` (the paint), `identity/glass-tabs/_timeline-and-join.scss`
-(the identity glow) and `identity/glass-tabs/_tab-shapes.scss` (the off switch). Order and media
-context are unchanged: eight rules before the fold, the same eight in the same order after it.
-
-Two declarations were removed as dead, proven in the compiled sheet rather than by source reading:
-`background: $c-violet-10` and `filter: blur(85px)` on the `.workflow:before` base. At 390, 759, 760,
-768, 899 and 1280 the computed `::before` background is the identity glow `rgba(168, 155, 200, 0.04)`
-and the computed filter is `blur(55px)`, both from later rules that win on specificity or on order.
-Nothing else in the unit was deleted.
-
-The finding this fold records: **the glass surface never paints anywhere.** `.work-glass` and
-`.work-glass-backdrop` carry `display: none` unconditionally, from a rule that sat last in the sheet
-with nothing after it contesting the property, and only `/en/join/` carries the markup at all. Both
-elements measure 0x0 with `display: none` at every width tested. So the fold is justified by the
-cascade alone: no pixel or box proof is possible on a display:none subtree, and none is claimed. The
-sculpted glass surface the file comment describes has not been on screen. Whether it is deleted is
-Amr's call, not this queue's.
-
-The placement is settled: the lead accepted one owner, with those two identity-layer rules parked
-in the home-layer file and commented there as such, so the next reader meets the reason where the
-rules live instead of in a commit message. The cascade is identical either way, because the glow
-wins on specificity and the off switch has nothing contesting it.
-
-## What the source audit proves, and what it does not
-
-A source-level walk of every commit from `da805f6` to `15f6e8e` compared each rule's subject, its
-media context and its own forced declarations before and after. It found no declaration that moved to
-a different selector, none that changed media context, and no moved selector that gained or lost a
-forced declaration or changed specificity. What it proves is exactly that: subject identity, media
-context identity and per-selector pin identity. Sheet order is not computed at source level and mixins
-are not expanded, so true winning is not proven in general. What is proven is the set of properties
-that decide winning on a moved rule, plus the three cases where a value actually changed and the
-before-tree was read by hand: the hero pause border colour, the chapter-card surface, and the nav
-entrance animation. Treat a clean result as covering those properties and no more.
-
-Two selectors this lane moved are applied by runtime script rather than by markup: `.work-panel.orp-ghost`
-(the class is added in `identity-src/home/work-tab-motion.ts`) and `html.orp-sh-lock`. The guard blocks
-scripts, so no snapshot ever puts the page in either state. A green guard is silent on them, not green:
-their rules can change and every snapshot will still agree with itself. How the guard handles them, a
-script-driven state check or a written exception in `docs/restructure/README.md`, is the guard owner's
-item. This note is the record of the gap, not a second check.

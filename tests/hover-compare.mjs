@@ -2,6 +2,7 @@
 //
 //   node tests/hover-compare.mjs --save /tmp/hover-before.json
 //   node tests/hover-compare.mjs --compare /tmp/hover-before.json
+//   node tests/hover-compare.mjs --save out.json --pin-css ':root{--accent:#7c5cff}'
 //
 // Start the build first: node tests/static-server.mjs out 4100
 //
@@ -50,6 +51,22 @@ const PAGES = (arg('pages') || [
 ].join(',')).split(',').map((p) => p.trim()).filter(Boolean)
 const WIDTHS = (arg('widths') || '390,1280').split(',').map(Number)
 
+// Selectors excluded by name, agreed with the leader. Each one styles a value that
+// a continuous animation rewrites on every frame, so two captures can never agree
+// on it: proven by a same-build double capture, where these rows differed between
+// two runs of one build and no other row did. They are recorded in the output with
+// `state: 'excluded-continuous-animation'` so the count stays visible.
+const MAX_PER_SELECTOR = Number(arg('per-selector', '3'))
+// Optional CSS injected into every page before the read, so a known token
+// difference can be pinned out of the comparison. The pinned pass is reported
+// separately from the full pass; the two are never subtracted from each other.
+const PIN_CSS = arg('pin-css', '')
+
+const EXCLUDED = new Map([
+  ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
+  ['.gp-records li:hover .gp-spark', 'spark: rotate and opacity are driven by a running animation, so the value is a frame time'],
+])
+
 // Only properties a hover rule plausibly drives. Reading every computed
 // property would bury a real change in sub-pixel noise from layout.
 const PROPS = [
@@ -67,14 +84,17 @@ const PROPS = [
 // with the media condition it sits under. Runs inside the page.
 function collectHoverRules() {
   const rules = []
+  // A style rule carries an (often empty) `cssRules` list in browsers with CSS
+  // nesting, so the selector has to be read before recursing or every rule is
+  // mistaken for a container and no hover selector is ever collected.
   const walk = (list, media) => {
     for (const rule of list) {
-      if (rule.cssRules && rule.conditionText !== undefined) {
-        walk(rule.cssRules, media ? `${media} and ${rule.conditionText}` : rule.conditionText)
-      } else if (rule.cssRules) {
-        walk(rule.cssRules, media)
-      } else if (rule.selectorText && rule.selectorText.includes(':hover')) {
+      if (rule.selectorText && rule.selectorText.includes(':hover')) {
         rules.push({ selector: rule.selectorText, media: media || null })
+      }
+      if (rule.cssRules && rule.cssRules.length) {
+        const inner = rule.conditionText ? (media ? `${media} and ${rule.conditionText}` : rule.conditionText) : media
+        walk(rule.cssRules, inner)
       }
     }
   }
@@ -90,13 +110,53 @@ function collectHoverRules() {
   return rules
 }
 
+// Splits a selector list on the commas that separate selectors, not the ones
+// inside `:is(...)`, `:not(...)` or `:has(...)`.
+function splitList(selector) {
+  const parts = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < selector.length; i++) {
+    const c = selector[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (c === ',' && depth === 0) {
+      parts.push(selector.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  parts.push(selector.slice(start).trim())
+  return parts.filter(Boolean)
+}
+
 // Splits `a b:hover c` into the element to hover (`a b`) and the element the
 // rule styles (`c`, read inside the hovered element).
 function splitSelector(part) {
-  const at = part.indexOf(':hover')
+  // Find the first `:hover` that is not inside `:is(...)`, `:not(...)` or `:has(...)`:
+  // a hover inside a functional pseudo cannot be driven by moving the pointer.
+  let depth = 0
+  let at = -1
+  for (let i = 0; i < part.length; i++) {
+    const c = part[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (depth === 0 && part.startsWith(':hover', i)) {
+      at = i
+      break
+    }
+  }
+  if (at === -1) return null
   const head = part.slice(0, at)
   const tail = part.slice(at + ':hover'.length)
-  const cut = Math.max(head.lastIndexOf(' '), head.lastIndexOf('>'), head.lastIndexOf('+'), head.lastIndexOf('~'))
+  // The compound that carries :hover ends at the last top-level combinator.
+  let cut = -1
+  depth = 0
+  for (let i = 0; i < head.length; i++) {
+    const c = head[i]
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (depth === 0 && (c === ' ' || c === '>' || c === '+' || c === '~')) cut = i
+  }
   const hover = (cut === -1 ? head : head.slice(0, cut)).trim() || '*'
   const rest = (cut === -1 ? '' : head.slice(cut).trim() + ' ') + tail.replace(/^[>+~]\s*/, '')
   return { hover, read: rest.trim() }
@@ -105,7 +165,12 @@ function splitSelector(part) {
 async function readStyles(page, { hover, read }, index) {
   return page.evaluate(
     ({ hover, read, index, props }) => {
-      const hosts = document.querySelectorAll(hover)
+      let hosts
+      try {
+        hosts = document.querySelectorAll(hover)
+      } catch {
+        return { invalid: true }
+      }
       const host = hosts[index]
       if (!host) return { found: false }
       const el = read ? host.querySelector(read) : host
@@ -124,6 +189,31 @@ async function readStyles(page, { hover, read }, index) {
     },
     { hover, read, index, props: PROPS },
   )
+}
+
+// Waits out the transition the hovered element declares, with a hard cap so a
+// stuck or infinite transition cannot hang the run. Reading the end state is the
+// difference between a real change and a mid-transition number.
+async function settleTransition(page, { hover, read }, cap = 2500) {
+  const ms = await page.evaluate(
+    ({ hover, read, cap }) => {
+      const host = document.querySelector(hover)
+      const el = host && (read ? host.querySelector(read) : host)
+      if (!el) return 0
+      const cs = getComputedStyle(el)
+      const durations = cs.transitionDuration.split(',').map((d) => parseFloat(d) * 1000 || 0)
+      const delays = cs.transitionDelay.split(',').map((d) => parseFloat(d) * 1000 || 0)
+      const longest = Math.max(...durations.map((d, i) => d + (delays[i] || 0)))
+      // Floor of 1.5s whenever the element declares any transition: a read taken
+      // 450ms into a 300ms background transition returns the at-rest colour,
+      // which is neither state and reads as a difference between two builds.
+      const floor = longest > 0 ? 1500 : 120
+      return Math.min(Math.max(longest + 100, floor), cap)
+    },
+    { hover, read, cap },
+  )
+  if (ms > 0) await new Promise((r) => setTimeout(r, ms))
+  return ms
 }
 
 async function settle(page, cap = 900) {
@@ -153,32 +243,69 @@ async function snapshot() {
     await page.setViewport({ width, height: 900 })
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
+      if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
       await settle(page)
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
       for (const rule of rules) {
-        const parts = rule.selector.split(',').map((p) => p.trim()).filter((p) => p.includes(':hover'))
+        const parts = splitList(rule.selector).filter((p) => p.includes(':hover'))
         for (const part of parts) {
           const sel = splitSelector(part)
+          if (!sel) {
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
+            continue
+          }
           const mediaMatched = rule.media
             ? await page.evaluate((m) => matchMedia(m).matches, rule.media)
             : true
-          const index = 0
-          await page.mouse.move(0, 0)
-          await settle(page, 120)
-          const before = await readStyles(page, sel, index)
-          if (!before.found || before.readFound === false) {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
+          if (EXCLUDED.has(part)) {
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
             continue
           }
-          const handle = await page.$(sel.hover)
+          if (!mediaMatched) {
+            // The rule's own media query excludes this width, so the browser will
+            // not apply it here however the pointer moves. Recorded, not hovered.
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'media-not-matched' })
+            continue
+          }
+          // Up to three elements per selector: a rule can behave differently on
+          // its second or later match, and stopping at the first hid that.
+          const count = await page.evaluate((h) => document.querySelectorAll(h).length, sel.hover)
+          for (let index = 0; index < Math.min(MAX_PER_SELECTOR, count); index++) {
+          // Un-hover first and wait the same transition out, or the "before" read
+          // catches the previous element's transition mid-flight and two builds
+          // disagree on a number that is only a frame time.
+          await page.mouse.move(0, 0)
+          const settleBefore = await settleTransition(page, sel)
+          const before = await readStyles(page, sel, index)
+          if (before.invalid) {
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector' })
+            continue
+          }
+          if (!before.found || before.readFound === false) {
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
+            continue
+          }
+          // Hover the element at THIS index, not the first match: hovering index 0
+          // and reading index 1 reports a hover state the element never had.
+          const handles = await page.$$(sel.hover)
+          const handle = handles[index]
           try {
+            if (!handle) throw new Error('no handle')
             await handle.hover()
           } catch {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'hover-failed' })
+            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-failed' })
             continue
           }
-          await settle(page, 700)
+          const landed = await page.evaluate(({ hover, index }) => {
+            const host = document.querySelectorAll(hover)[index]
+            return host ? host.matches(':hover') : false
+          }, { hover: sel.hover, index })
+          if (!landed) {
+            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-not-landed' })
+            continue
+          }
+          const settleAfter = await settleTransition(page, sel)
           const after = await readStyles(page, sel, index)
           const changed = {}
           for (const p of PROPS) {
@@ -186,13 +313,16 @@ async function snapshot() {
           }
           rows.push({
             selector: part,
+            index,
             media: rule.media,
             mediaMatched,
             state: 'hovered',
             tag: before.tag,
             box: before.box,
+            settleMs: { before: settleBefore, after: settleAfter },
             changed,
           })
+          }
         }
       }
       out[`${path}@${width}`] = rows
@@ -213,6 +343,13 @@ function load(file) {
 const { out, stats } = await snapshot()
 for (const line of stats) console.log('  ' + line)
 
+const tally = {}
+for (const rows of Object.values(out)) for (const r of rows) tally[r.state] = (tally[r.state] || 0) + 1
+const unique = new Set()
+for (const rows of Object.values(out)) for (const r of rows) unique.add(r.selector)
+console.log(`coverage: ${unique.size} unique :hover selectors in the stylesheets, ${Object.values(out).reduce((n, r) => n + r.length, 0)} rows over ${Object.keys(out).length} page/width snapshots`)
+for (const [state, n] of Object.entries(tally).sort((a, b) => b[1] - a[1])) console.log(`  ${state}: ${n}`)
+
 if (SAVE) {
   const body = JSON.stringify(out)
   writeFileSync(SAVE, SAVE.endsWith('.gz') ? gzipSync(body) : body)
@@ -224,7 +361,7 @@ if (SAVE) {
   for (const key of Object.keys(out)) {
     const b = base[key] || []
     const a = out[key]
-    const bySel = (rows) => new Map(rows.map((r) => [r.selector, r]))
+    const bySel = (rows) => new Map(rows.map((r) => [`${r.selector}#${r.index || 0}`, r]))
     const bm = bySel(b)
     const am = bySel(a)
     for (const [sel, row] of am) {
@@ -253,6 +390,9 @@ if (SAVE) {
   else {
     for (const d of diffs.slice(0, 200)) console.log('  ' + d)
     console.log(`DIFFERENT: ${diffs.length} hover difference(s)`)
+    console.log('Before calling any row a finding, name the winning rule for it with the cascade read:')
+    console.log('  node tests/hover-winner.mjs <base-url>   (edit its TARGETS to the differing rows)')
+    console.log('A finding without a named winning rule, its file, its line and its specificity is not a finding.')
     process.exitCode = 1
   }
 }

@@ -1,8 +1,11 @@
 # Components lane (AI 3)
 
 What this lane folded, moved or deleted in the styles restructure, with the reason for every
-exception. One owner per selector; the guard is a Next build against a Next build, 24 page
-snapshots at 390 and 1280, 4,458 elements, identical before a push.
+exception. One owner per selector; the guard is a Next build against a Next build, 48 page
+snapshots (12 routes at 390, 768, 899 and 1280), 17,392 styled elements, identical before a push.
+Every element is keyed by `tag@path`, so a rule that moves later in the sheet cannot pass unseen,
+and bare tags are capped at 80 per tag per page and width. A run takes about 90 seconds (two runs
+measured 89 and 95 after the harness started reading twice).
 
 ## Component files created in this lane
 
@@ -112,6 +115,14 @@ A selector whose other writer sits outside this lane's files stays untouched.
   work-panel component. Not ours, not held for us.
 
 
+## The div.wrap flake at 1280
+
+One early run reported `/en/news/@1280 div.wrap` with `margin-left`/`margin-right` 90px -> 0px, and a
+rerun of the same build came back identical. The double-capture check landed in `5273426` (AI 1's
+harness fix): a snapshot is taken twice and the two captures must agree. The cause was a capture
+taken mid-settle, and the harness now waits for fonts and for the scroll size to stop changing
+before it reads. Since then the guard has not shown the row again.
+
 ## What no snapshot can see, per fold
 
 The guard renders at 390, 768, 899 and 1280, and forces reduced motion. For each fold, what a moved rule
@@ -147,6 +158,25 @@ could still change:
   the snapshots cannot see is that the dropped `color: $c-purple-39` was already losing to
   `var(--ink)`; that is proven by the compiled sheet (`.role-label` colour sits in the later
   `components/_typography.scss` group), not by a rendered page.
+
+## Deletions of dead declarations, with the proof
+
+Standard: name the rule by its subject, give the count of rules walked, and show the deleted
+declaration is gone. Every count below is from the compiled sheet of `aa150b6` (`styles/globals.scss`
+compiled straight with sass, 2,386 rule blocks walked).
+
+- `.mono` — deleted `color: var(--v4)`. The subject `.mono` now appears in 16 rules; none of them
+  sets `var(--v4)` (`grep -n '\.mono' | grep -c 'var(--v4)'` returns 0). The colour that survives on
+  that subject is `var(--mute)`, from the shared group `.mono, #join .closing-intro > .mono,
+  .hero9 .h21-stats span`.
+- `.product-metrics span` / `.product-metrics strong` — deleted their colour declarations. The subject
+  `.product-metrics` now appears in 5 rules; the only colour left under it is
+  `.product-metrics span { color: var(--mute) }`, and no `.product-metrics` rule carries a purple.
+- `.role-label` — deleted `color: $c-purple-39` and the `below-tablet` `font-size: $fs-2xs`. The
+  subject now appears in 5 rules: the moved `font`/`max-width` rule, the shared group's
+  `color: var(--ink)`, its `below-tablet` `font-size: 12px`, and the two `#who-can-join` rules. None
+  of them carries `#c5b9d3`. That value still appears twice in the sheet, under `.work-panel p` and
+  `.gd-lead`, which is expected: the token is shared and only the `.role-label` use of it was dead.
 
 ## Moves as a unit, and same-element competitors
 
