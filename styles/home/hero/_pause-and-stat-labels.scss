@@ -20,8 +20,4 @@
   white-space: nowrap;
 }
 
-
-/* Hero wave canvas: fades in once the WebGL scene has drawn its first frame. */
-#hero10-wave canvas { opacity: 0; transition: opacity 800ms ease; }
 #hero10-wave.wave-loaded canvas { opacity: 1; }
-@include reduced-motion { #hero10-wave canvas { transition: none; } }
