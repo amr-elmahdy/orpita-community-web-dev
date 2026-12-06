@@ -1,7 +1,23 @@
 /* v15 hover: only on clickable elements; cards that are not links do not react */
 @use "../base/tokens" as *;
 @include hover {
-  body[data-ui="identity"] .role, body[data-ui="identity"] .hero10-pause, body[data-ui="identity"] .chapter-card {
+  body[data-ui="identity"] .role {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .hero10-pause {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .chapter-card {
     transition:
       transform 0.25s ease,
       background-color 0.25s ease,
