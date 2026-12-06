@@ -1,0 +1,54 @@
+@use "../base/tokens" as *;
+
+// The work heading: one owner for the heading block that titles the work panels, the
+// archive previews and the games section. One block per source rule, in the order the
+// sheet resolved them, because three classes land on the same element: .work-heading,
+// .games-heading and .how-heading, and which max-width and margin-bottom wins depends
+// on that order alone. Written before in home/work-cycle/_phase-tabs.scss,
+// home/games/_details.scss, home/story/_archive-previews.scss and
+// identity/page-theme/_type.scss.
+
+.work-heading {
+  margin-bottom: $space-8;
+  max-width: 570px;
+}
+
+@include below-tablet {
+  .work-heading {
+    margin-bottom: $space-6;
+  }
+}
+
+// Same element as .work-heading: the join page's heading carries this class, and its
+// max-width: none is the declaration that wins there.
+.how-heading {
+  position: relative;
+  max-width: none;
+}
+
+// Same element again on the home and games pages: max-width 760 is the winner there.
+.games-heading {
+  max-width: 760px;
+  margin-bottom: $space-8;
+}
+
+@include below-desktop {
+  .games-heading {
+    margin-bottom: $space-7;
+  }
+}
+
+@include below-tablet {
+  .games-heading {
+    margin-bottom: $space-7;
+  }
+}
+
+.work-heading {
+  padding-left: 0;
+  text-align: left;
+}
+
+.work-heading {
+  color: var(--v5);
+}
