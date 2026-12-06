@@ -3,9 +3,7 @@
 // --- accents-and-art ---
 /* v27: shared purple accents, the work art and committee roles. */
 
-.season-cycle {
-  padding-bottom: 45px;
-}
+
 .work-mini-mascot {
   position: absolute;
   width: 115px;
@@ -158,9 +156,7 @@
     font-size: $fs-2xs;
     margin-top: -4px;
   }
-  .season-cycle {
-    padding-bottom: $space-8;
-  }
+
 }
 @include reduced-motion {
   .work-mini-mascot {

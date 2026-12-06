@@ -129,6 +129,20 @@ and declarations, and the unchanged 44 import names still match 44 partials.
 No hover, forced declaration or identity copy. The `.h21-stats` pair in panel-alignment stays byte
 for byte unchanged. What no snapshot sees: live SVG motion; no animation rule is moved here.
 
+| this season commit | `.season-cycle` plus `.jn .season-cycle` | `components/_season-cycle.scss` | `_phase-tabs.scss`, `_accents-and-art.scss`, join `_hero.scss`, join `_desktop.scss` |
+
+Season-cycle: four source files become one owner. Preserve the root/below-tablet/root/below-tablet
+sequence and the qualified join root/desktop-up overrides; each retains its own media condition.
+No hover, forced declaration or identity copy. Join `_hero.scss` and `_desktop.scss` are used only
+for their season-cycle rules under one-use grants. No other selector in either file is changed. At this commit against `733c341`, the repo guard is
+identical across 48 snapshots and 17392 elements; season computed properties agree at
+390/759/760/768/899/1280. Compiled forced declarations remain 19; all 97 hover entries match with
+contexts and declarations; 45 component import names match 45 partials. The optimizer formerly
+combined the desktop join override with `.jn-sec`; after moving it the equivalent season rule is
+separate, and `.jn-sec` keeps its original padding.
+What no snapshot sees: page scripts that may alter surrounding content; this fold only moves padding
+and position declarations and changes no state or motion.
+
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
 the built sheet, never by count alone: a count can agree while a name is wrong.
