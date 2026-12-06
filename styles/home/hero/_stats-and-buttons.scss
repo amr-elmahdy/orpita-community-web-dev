@@ -4,16 +4,7 @@
 /* v22: a quiet stats row and one shared glass-button system. */
 .hero9.type-variant .h9-top {
   font-size: 0.64em;
-}
-.hero9.type-variant .h9-middle {
-  font-size: 0.42em;
-  max-width: 760px;
-  line-height: 1.45;
-}
-.hero9 {
-  padding-top: 136px;
-  padding-bottom: 90px;
-  min-height: max(844px, 100svh);
+  line-height: 1.4;
 }
 .h9-desc {
   margin: $space-5 auto $space-6;
@@ -91,10 +82,6 @@
   color: $c-violet-73;
 }
 @include below-desktop {
-  .hero9 {
-    min-height: max(870px, 100svh);
-    padding: 125px $space-4 95px;
-  }
   .hero9.type-variant .h9-top {
     font-size: 0.75em;
   }

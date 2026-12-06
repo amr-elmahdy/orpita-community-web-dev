@@ -13,31 +13,23 @@
     filter: blur(0);
   }
 }
-.hero9 {
-  min-height: min(880px, 100svh);
-  padding: 140px $space-5 105px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  isolation: isolate;
-}
 .hero9:before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: $z-below;
-  background: radial-gradient(
-    ellipse 70% 70% at 50% 95%,
-    $c-violet-16,
-    transparent 75%
-  );
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 100%,
+      $c-purple-9,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 50% 70%,
+      $c-violet-5,
+      transparent 75%
+    );
   pointer-events: none;
-}
-.hero9-content {
-  width: 100%;
-  max-width: 1050px;
 }
 .hero9 h1 {
   margin: 0;
@@ -150,8 +142,7 @@
   font-size: clamp(43px, 6vw, 76px);
   line-height: 1.2;
 }
-.hero9.type-variant .h9-top,
-.hero9.type-variant .h9-middle {
+.hero9.type-variant .h9-top {
   font-size: 0.66em;
   line-height: 1.45;
   letter-spacing: -0.03em;
@@ -168,9 +159,6 @@
   display: flex;
   flex-direction: column;
 }
-.hero9.type-variant .h9-middle {
-  order: 1;
-}
 .hero9.type-variant .h9-final > span {
   animation: none;
 }
@@ -178,11 +166,6 @@
   display: none;
 }
 @include below-desktop {
-  .hero9 {
-    min-height: 690px;
-    min-height: 94svh;
-    padding: 125px $space-4 105px;
-  }
   .hero9 h1 {
     font-size: 45px;
     line-height: 1.22;
@@ -239,22 +222,8 @@
   font-size: 1.05em;
   white-space: nowrap;
 }
-.hero9-content {
-  position: relative;
-  z-index: $z-2;
-}
 .hero9.type-variant h1 {
   font-size: clamp(42px, 6.8vw, 85px);
-}
-.hero9.type-variant .h9-middle {
-  font-size: 0.48em;
-  letter-spacing: -0.035em;
-  max-width: 800px;
-  margin: auto;
-}
-.hero9.type-variant .h9-top {
-  font-size: 0.55em;
-  line-height: 1.4;
 }
 .h9-desc {
   margin-top: $space-6;
@@ -282,7 +251,11 @@
   inset: 0;
   pointer-events: none;
   z-index: $z-raised;
-  background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--bg) 38%, transparent), transparent 65%);
+  background: radial-gradient(
+    ellipse 60% 70% at 50% 20%,
+    $c-indigo-11,
+    transparent 95%
+  );
 }
 .hero10-pause {
   position: absolute;
@@ -304,11 +277,6 @@
   .hero9.type-variant .h9-final {
     font-size: 1em;
     letter-spacing: -0.055em;
-  }
-  .hero9 {
-    min-height: 740px;
-    min-height: 94svh;
-    padding: 125px $space-4 110px;
   }
   .h9-desc {
     font-size: $fs-sm;
