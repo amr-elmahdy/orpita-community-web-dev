@@ -94,9 +94,7 @@
     display: block;
     padding-bottom: 48px;
   }
-  .gstage {
-    aspect-ratio: 1.4;
-  }
+
   .gthumbs {
   grid-template-columns: repeat(5, 1fr);
   margin-top: $space-4;
@@ -180,12 +178,8 @@
   .info p {
     max-width: 260px;
   }
-  .gstage {
-    border-radius: $radius-xl;
-  }
+
 }
-
-
 
 // moved here so this component has a single owner
 .gt i {

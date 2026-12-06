@@ -25,9 +25,7 @@
   .sh p {
     justify-self: end;
   }
-  
-  
-  
+
   .gside {
     display: grid;
     gap: $space-3;
@@ -87,10 +85,6 @@
   .nc .mono {
     font-size: $fs-2xs;
   }
-  .gstage {
-    aspect-ratio: 1;
-  }
-  
 
   .btn {
     padding: $space-3 $space-5;

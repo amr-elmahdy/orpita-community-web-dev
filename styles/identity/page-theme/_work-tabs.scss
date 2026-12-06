@@ -2,10 +2,9 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-
 body[data-ui="identity"] .work-tab .num {
   color: $c-white;
-  
+
   background: var(--v1);
 }
 body[data-ui="identity"] .work-tab .tab-note {
@@ -42,8 +41,4 @@ body[data-ui="identity"] .roles-grid .role-icon .role-new {
   color: $c-white;
   border: 1px solid var(--line);
 }
-.gstage {
-  background: var(--bg);
-  border-color: $c-violet-17;
-  
-}
+

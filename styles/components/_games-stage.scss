@@ -1,0 +1,27 @@
+@use "../base/tokens" as *;
+
+// The game gallery stage: the picture panel beside the dossier, on the home games
+// showcase and on the game pages. This file is the only place that styles
+// .gstage, and the values here are the ones the site actually renders.
+.gstage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 0;
+  border-radius: $radius-xl;
+  background: var(--bg);
+  box-shadow: none;
+  transform-style: preserve-3d;
+}
+
+@include below-desktop {
+  .gstage {
+    aspect-ratio: 1;
+  }
+}
+
+@include desktop-up {
+  .gstage {
+    aspect-ratio: 1.4;
+  }
+}

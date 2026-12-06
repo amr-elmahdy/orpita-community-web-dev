@@ -13,15 +13,7 @@
 .gs {
   position: relative;
 }
-.gstage {
-  aspect-ratio: 4/5;
-  border-radius: $radius-xl;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: $c-violet-57;
-  box-shadow: 0 50px 100px -40px $c-indigo-12;
-  transform-style: preserve-3d;
-}
+
 .slide {
   position: absolute;
   inset: 0;
