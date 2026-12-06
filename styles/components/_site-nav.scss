@@ -25,6 +25,17 @@ nav {
   }
 }
 
+nav img {
+  height: 28px;
+  display: block;
+}
+
+@include desktop-up {
+  nav img {
+    height: 32px;
+  }
+}
+
 nav .nl a {
   position: relative;
   z-index: $z-raised;
