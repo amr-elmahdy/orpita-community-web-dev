@@ -78,7 +78,9 @@
 }
 
 /* The identity page's own glow, moved here from identity/glass-tabs/_timeline-and-join.scss.
-   It is the paint that actually wins today at every width, on its specificity. */
+   It is the paint that actually wins today at every width, on its specificity.
+   An identity-layer rule, parked in the home-layer owner file so this unit has one owner;
+   the lead accepted that placement. */
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
@@ -89,7 +91,9 @@ body[data-ui="identity"] .workflow:before {
 
 /* The glass surface is switched off on every page. Moved here from
    identity/glass-tabs/_tab-shapes.scss, where it was the last writer in the sheet;
-   it stays last here so nothing below it can turn the surface back on. */
+   it stays last here so nothing below it can turn the surface back on.
+   An identity-layer rule, parked in the home-layer owner file so this unit has one owner;
+   the lead accepted that placement. */
 .work-glass,
 .work-glass-backdrop {
   display: none;
