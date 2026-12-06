@@ -3,7 +3,9 @@
 @use "../../base/tokens" as *;
 
 /* v4: one-shape tabs, no outlines, deeper glass */
-body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon {
+/* The game dossier half of this pair now lives in styles/components/_game-dossier.scss,
+   which owns the dossier. The role icon stays here. */
+body[data-ui="identity"] .role-icon {
   background: linear-gradient(
     145deg,
     $c-violet-20,
@@ -14,4 +16,3 @@ body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon {
   border: 0;
   box-shadow: none;
 }
-
