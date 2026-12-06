@@ -133,12 +133,9 @@
     }
 }
 @include tokens.reduced-motion {
-  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-actions .btn, .gp-banner, .gp-ratings-grid, .gp-summary {
+  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-actions .btn, .gp-banner, .gp-ratings-grid, .gp-summary, .gp-records li {
       animation: none !important;
     }
-.gp-records li {
-  animation: none !important;
-}
 }
 .gp-star-base {
   opacity: 0.3;
