@@ -20,7 +20,7 @@ body[data-ui="identity"] main .nc .btn {
 }
 body[data-ui="identity"]
   :is(main, header, nav)
-  :is(.gt, .h21-stats, span.btn.sm) {
+  :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
   border: 0;
 }
 
@@ -31,14 +31,8 @@ body[data-ui="identity"]
   }
 }
 
-@include desktop-up {
-  
-  body[data-ui="identity"] #join .closing-intro {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    margin: 0 0 $space-7;
+@include below-tablet {
+  body[data-ui="identity"] .work-phase:not(.is-active) {
+    background: $c-white-06;
   }
-  
-  
 }

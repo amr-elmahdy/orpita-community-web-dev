@@ -1,0 +1,109 @@
+@use "../base/tokens" as *;
+@use "../base/closing-card" as *;
+
+// The closing card on /join and the home page: the big card itself and the
+// intro column inside it. One owner for every #join.closing-connect and
+// #join .closing-intro rule; the values are the ones the site renders today.
+
+#join.closing-connect {
+  position: relative;
+  overflow: hidden;
+  background: $c-white-09;
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border-radius: $radius-2xl;
+  border-color: $c-purple-21;
+  border: 0;
+  box-shadow: none;
+}
+
+/* The section spacing reset in the identity layer zeroes padding on a section
+   that sits directly under main, so the card states its own padding at the same
+   structural depth and wins on order. */
+body main > #join.closing-connect {
+  padding: $pad-outer-desktop;
+}
+
+#join.closing-connect:before {
+  display: block;
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -120px;
+  width: 620px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    $c-violet-30,
+    $c-violet-10 50%,
+    transparent 70%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: $z-base;
+}
+
+#join.closing-connect > * {
+  position: relative;
+  z-index: $z-raised;
+}
+
+@include desktop-up {
+  #join.closing-connect {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    column-gap: 48px;
+    align-items: stretch;
+    grid-template-rows: auto 1fr;
+  }
+
+  #join .closing-intro {
+    margin: 0;
+  }
+
+  #join .closing-intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin: 0 0 $space-7;
+  }
+
+  #join.closing-connect h2.section-title {
+    font-size: clamp(46px, 5.2vw, 72px);
+    line-height: 1.02;
+    max-width: 560px;
+    letter-spacing: -0.045em;
+  }
+
+  #join.closing-connect h2.section-title + p {
+    font-size: $fs-base;
+    line-height: 1.7;
+    margin: $space-5 0 0;
+    max-width: 440px;
+    color: var(--mute);
+  }
+
+  #join .closing-intro {
+    margin: 0 0 $space-8;
+  }
+}
+
+@include below-desktop {
+  body main > #join.closing-connect {
+    padding: $pad-outer-phone;
+  }
+
+  #join.closing-connect {
+    border-radius: $radius-xl;
+  }
+
+  #join.closing-connect h2.section-title {
+    font-size: $fs-3xl;
+    line-height: 1.08;
+  }
+
+  #join .closing-intro {
+    margin-bottom: $space-6;
+  }
+}
