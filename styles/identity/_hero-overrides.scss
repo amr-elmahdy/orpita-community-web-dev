@@ -13,16 +13,7 @@ body[data-ui="identity"] .hero9 .h21-stats {
     opacity: 1;
   }
 }
-body[data-ui="identity"] .hero9 {
-  padding-top: 124px;
-  padding-bottom: $space-7;
-}
-@include below-tablet {
-  body[data-ui="identity"] .hero9 {
-    padding-top: 112px;
-    padding-bottom: $space-9;
-  }
-}
+
 /* hero word: animated violet gradient */
 body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(

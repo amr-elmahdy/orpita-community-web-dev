@@ -7,6 +7,19 @@
 
 #join.closing-connect {
   position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 1160px;
+  width: calc(100% - 80px);
+  margin: 105px auto 65px;
+  @include outer;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
+  box-shadow:
+    inset 0 1px $c-purple-11,
+    0 20px 60px $c-black-22;
+  backdrop-filter: blur(20px);
+  text-align: left;
   overflow: hidden;
   background: $c-white-09;
   -webkit-backdrop-filter: blur(28px);
@@ -22,26 +35,6 @@
    structural depth and wins on order. */
 body main > #join.closing-connect {
   padding: $pad-outer-desktop;
-}
-
-#join.closing-connect:before {
-  display: block;
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -120px;
-  width: 620px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    $c-violet-30,
-    $c-violet-10 50%,
-    transparent 70%
-  );
-  filter: blur(36px);
-  pointer-events: none;
-  z-index: $z-base;
 }
 
 #join.closing-connect > * {
@@ -69,12 +62,7 @@ body main > #join.closing-connect {
     margin: 0 0 $space-7;
   }
 
-  #join.closing-connect h2.section-title {
-    font-size: clamp(46px, 5.2vw, 72px);
-    line-height: 1.02;
-    max-width: 560px;
-    letter-spacing: -0.045em;
-  }
+  
 
   #join.closing-connect h2.section-title + p {
     font-size: $fs-base;
@@ -98,12 +86,46 @@ body main > #join.closing-connect {
     border-radius: $radius-xl;
   }
 
-  #join.closing-connect h2.section-title {
-    font-size: $fs-3xl;
-    line-height: 1.08;
-  }
+  
 
   #join .closing-intro {
     margin-bottom: $space-6;
   }
 }
+
+/* The tablet band (760-899) keeps the desktop width; only below the tablet
+   breakpoint does the card go narrow. Same values the base rule had. */
+@include below-tablet {
+  #join.closing-connect {
+    width: calc(100% - 40px);
+    margin: $space-10 auto $space-8;
+  }
+}
+
+
+// the closing card edge, folded here on the owner file
+
+  #join.closing-connect:before {
+    display: none;
+    content: none;
+  }
+
+  #join.closing-connect:before {
+    display: block;
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -120px;
+    width: 620px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+    circle,
+    $c-violet-30,
+    $c-violet-10 50%,
+    transparent 70%
+  );
+    filter: blur(36px);
+    pointer-events: none;
+    z-index: $z-base;
+  }

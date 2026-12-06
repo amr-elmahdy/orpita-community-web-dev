@@ -5,19 +5,8 @@
   .wrap {
     padding: 0 $space-8;
   }
-  nav {
-    top: 16px;
-    padding: $space-2 $space-2 $space-2 $space-5;
-  }
-  nav img {
-    height: 32px;
-  }
-  .hero {
-    padding: 120px 0 $space-9;
-  }
-  section {
-    padding-top: 110px;
-  }
+  
+  
   
   
 
@@ -35,9 +24,7 @@
 }
 
 @include below-desktop {
-  .hero {
-    padding-top: 82px;
-  }
+  
   h1 {
     font-size: 46px;
     margin: $space-4 0;
@@ -64,20 +51,13 @@
     aspect-ratio: 1;
     border-radius: $radius-md;
   }
-  .nc h3 {
-    font-size: $fs-md;
-  }
-  .nc p {
-    font-size: $fs-sm;
-  }
+  
+  
   .nc .mono {
     font-size: $fs-2xs;
   }
 
-  .btn {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
+  
 
 }
 @include small-screen {

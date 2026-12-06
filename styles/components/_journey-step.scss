@@ -1,0 +1,34 @@
+@use "../base/tokens" as *;
+
+// A step in the journey timeline.
+// One file, one owner.
+
+  .journey-step {
+    padding-bottom: $space-3;
+  }
+
+  .journey-step {
+    width: 190px;
+    flex: 0 0 190px;
+    padding: 0;
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  @include below-tablet {
+    .journey-step {
+      width: 157px;
+      flex-basis: 157px;
+    }
+  }
+
+
+// The connector before the second to last journey step.
+
+  .journey-step:nth-last-child(2):before {
+    background: none;
+  }
+
+  .journey-step:nth-last-child(2):before {
+    background: $c-purple-23;
+  }

@@ -59,14 +59,6 @@ h3,
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
-.mono {
-  font:
-    500 12px/1 "JetBrains Mono",
-    monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
@@ -187,9 +179,7 @@ h3,
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
 }
 
-main,
-nav,
-footer {
+main {
   position: relative;
   z-index: $z-2;
 }

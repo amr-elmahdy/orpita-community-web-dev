@@ -7,9 +7,7 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.gp-credits h2 {
-  margin: 0 0 $space-5;
-}
+
 .gp-credits-ceo {
   display: flex;
   flex-direction: column;
@@ -61,16 +59,7 @@
       min-width: 0;
     }
 }
-.gp-credits-cols h3 {
-  margin: 0 0 $space-3;
-  padding-bottom: $space-2;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-sm;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v4);
-  white-space: nowrap;
-}
+
 .gp-credits-cols ul {
   list-style: none;
   margin: 0;

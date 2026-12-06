@@ -1,0 +1,148 @@
+# The styles restructure
+
+The site's CSS was written page by page over a long time, so the same selector is often styled in two
+or three files and which one wins depends on import order. That is the whole problem this stage solves.
+Nothing about how the site looks should change. What changes is where a rule is written: one selector in
+one place, one component in one file.
+
+This folder is the record. Each lane keeps its own file and edits nobody else's. This file is the index.
+
+## What was asked for
+
+- The current look, exactly. The browser's computed values are the specification, not a reading of the
+  source.
+- One clean file per component, under `styles/components/`.
+- One selector written in one place.
+- No identity prefix on selectors, no `!important` added, tokens only for colour, spacing and type.
+- Every fold proved before it lands, and every exception written down with its reason.
+
+## What green means
+
+A fold is green when both of these hold.
+
+1. **The built site computes the same values.** A Next build is compared against a saved baseline
+   element by element, in the browser, not in the source. The baseline is 48 page snapshots: 12 routes
+   at 390, 768, 899 and 1280 pixels wide. Elements with a class or an id are keyed by their path, and
+   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is 17,392 elements a run
+   and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
+   compared, plus `width`, `max-width`, `min-width` and the side margins.
+2. **No moved rule changed its media context.** A declaration that moves from a `below-tablet` block
+   into a `below-desktop` block wins the same declaration and applies in a different band, which is a
+   change the element comparison can only see if that band is snapshotted. The 768 and 899 widths exist
+   for exactly that, and every fold also records its before and after media context.
+
+Each page is read twice, after the fonts have loaded and the page has stopped changing size, and the two
+reads must agree before either one is used. If they never agree the run fails loudly, naming the page,
+the width and the declaration, and keeps both reads instead of picking one. A capture taken mid-settle
+can disagree with itself in either direction, which is worse than a slow guard: it can hide a real
+change as easily as invent one.
+
+## The files here
+
+| File | What it covers | Kept by |
+| --- | --- | --- |
+| `duplicates.md` | The duplicate queue: what counts as a duplicate, every fold with its owner file, and every exception with its reason. | The duplicates lane |
+| `ownership.md` | The component ownership map: which file owns which selector, the unit moves, and the rules that have to move with a neighbour. | The ownership lane |
+| `components.md` | The component files created, the shared lists that were split, and the hover and reduced-motion checks. | The components lane |
+
+## Where the numbers stand
+
+Duplicate selectors: 100 when the queue started, 23 now. Files 177, of which 50 are component owner
+files. Rules 2323. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
+script prints 21 because it scans source text with a regular expression: two of those hits are comments
+and it does not expand mixins. 19 is the number to quote; correcting the script's label is a separate
+change. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
+
+The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
+both raise the rule count for the same declarations, so the duplicate count is the number that matters
+and every rise in the rule count has a reason next to it in the lane files.
+
+## Exceptions that stay
+
+Each one is written up in full in the file that owns it, with the measurement that justifies it. The
+short version:
+
+- Selectors that share one forced reduced-motion rule with their neighbours move as a unit or not at
+  all, because splitting them adds a second forced declaration.
+- Selectors whose element carries two or three classes from different lanes move together, in the order
+  the compiled sheet resolves them. The work heading is the worked example in `duplicates.md`.
+- Sibling compounds move with the sibling that owns the shape, not alone.
+- Selectors still being folded by another lane are listed in that lane's file, not here.
+
+## Differences from main that are not drift
+
+A pixel comparison against `main` will show these. Neither comes from this stage, and each one has a
+commit that says what it did.
+
+- **`--accent` is `#c9b8ff` here and `#7c5cff` on `main`.** Changed in `84a2a6f`, "One accent: --accent is
+  #c9b8ff", where the Sass token and the custom property were brought to one value; the message records
+  Amr's decision, the parts of the page it moves, and contrast going from 4.69:1 to 11.44:1. On `main`
+  the custom property was a literal that the token never fed, so `$c-accent` read `#c9b8ff` on both sides
+  while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
+  it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
+  page, where the mix percentages are identical on both sides.
+- **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
+  explanation is in `duplicates.md` so nobody re-opens it.
+
+## Reproducing a check
+
+```
+npm run build
+node tests/static-server.mjs out 4100 &
+node scripts/css-computed-snapshot.mjs --compare tests/css-computed-baseline.json.gz
+node scripts/css-audit.mjs
+```
+
+The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
+green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
+the hover and focus states, which the element comparison deliberately leaves out.
+
+## The baseline is not a main snapshot
+
+Measured 2026-12-06, while restoring the button arrow size (0711299).
+
+`tests/css-computed-baseline.json.gz` holds the values the tree computed when the baseline was last
+saved, not the values main computes. Two checks show it:
+
+- The baseline records the hero arrow at 20px at 1280 and 16px at 390. Main computes 16px and 14px.
+  Those are the drifted sizes the arrow restore had to put back, so the baseline was saved after the
+  drift, not before it.
+- Comparing main's own build (2d322c6) against the baseline reports 48 diffs, and every one is
+  `element count 568 -> 567, the page did not render` at 1280. Main renders one fewer tracked element
+  per page than the baseline expects.
+
+So a green comparison on this branch means "unchanged since the baseline was saved". It does not mean
+"the same as main", and it did not catch a 208-row arrow drift across 16 buttons.
+
+Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
+that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
+first, or the new baseline records whatever that missing element is.
+
+## What a computed snapshot cannot prove
+
+A per-element computed read is blind to any change that leaves the computed style of the elements
+it weighs identical. It compares values on elements that still exist; it cannot see an element or a
+selector that stopped applying something invisible to those values.
+
+c623689 is the clean example. It deleted the `section-primary` class from two buttons and deleted
+its four rule blocks, and its message says "the computed snapshot is identical". The snapshot was
+green and the box was 3px shorter: the class was still setting `min-height`, and `min-height: 46px`
+against `auto` does not move a button whose content already fills it. The message is wrong and should
+not be quoted as evidence; the fix is 2771fbc.
+
+Two consequences.
+
+- A fold that deletes a selector must prove that selector's declarations were losing, not that the
+  page looked the same. "Nothing changed" is only a proof when the check could have failed.
+- Box geometry has to be weighed separately from computed style. That is the leaf-rect check: border
+  box rects for every tracked element, failing on a delta over 0.5px with no style delta.
+
+The same blindness ran the other way on the arrow sizes: the baseline recorded the drifted values,
+so a green comparison certified a tree that differed from main on 208 rows.
+
+## Conventions for anyone working here
+
+Probes and one-off scripts never enter the repo. Write them under /tmp or a gitignored path, so a
+stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
+before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`
+sat in a shell call that failed before it ran, and the following `git add -A` took the file in.

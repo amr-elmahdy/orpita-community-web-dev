@@ -1,28 +1,17 @@
 @use "../../base/tokens" as *;
 // Games showcase and the selected-game dossier.
 /* v30: one persistent decoration; selected-game editorial details */
-.how-heading {
-  position: relative;
-  max-width: none;
-}
 .how-heading p {
   max-width: 445px;
 }
-.how-heading .work-mini-mascot {
-  top: calc(100% + 55px - 102px);
-  right: 35px;
-}
-.games-heading {
-  max-width: 760px;
-  margin-bottom: $space-8;
-}
-.games-heading h2 {
-  color: $c-violet-74;
-}
+
 .games-heading p {
   max-width: 490px;
 }
 .slide:after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     0deg,
     $c-violet-56 0%,
@@ -42,46 +31,14 @@
   display: grid;
   gap: $space-2;
 }
-.info h3 {
-  font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  text-shadow: 0 2px 20px $c-black-88;
-}
+
 .info p {
   font-size: $fs-xs;
   line-height: 1.6;
   color: $c-ink-pale;
   max-width: 340px;
 }
-.info .btn {
-  font-size: $fs-2xs;
-  padding: $space-2 $space-3;
-  min-height: 0;
-  justify-self: start;
-  margin-top: $space-1;
-  gap: $space-3;
-  background: $c-purple-13;
-  border-color: $c-purple-19;
-  box-shadow: none;
-}
-.game-dossier {
-  min-height: 100%;
-}
 
-.game-dossier dl {
-  margin: $space-5 0 $space-5;
-  border-top: 1px solid var(--line);
-}
-.game-dossier dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-4;
-  padding: $space-3 0;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-2xs;
-  line-height: 1.6;
-}
 @include desktop-up {
   .gs {
   display: grid;
@@ -101,22 +58,14 @@
   padding: $space-6;
   gap: $space-2;
 }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+  
   .info p {
     font-size: $fs-2xs;
     max-width: 270px;
   }
-  .info .btn {
-    font-size: $fs-2xs;
-  }
-  .games-heading {
-    margin-bottom: $space-7;
-  }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-  }
+  
+
+  
   .games-heading p {
     font-size: $fs-sm;
     line-height: 1.85;
@@ -125,29 +74,13 @@
 
 }
 @include below-tablet {
-  .how-heading h2 {
-    padding-right: $space-10;
-  }
-  .how-heading .work-mini-mascot {
-    width: 70px;
-    height: 70px;
-    top: -14px;
-    right: -1px;
-  }
-  .how-heading .work-mini-mascot canvas {
-    width: 70px;
-    height: 70px;
-  }
+  
+
   .how-heading p {
     max-width: 310px;
   }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-    max-width: 335px;
-  }
-  .games-heading {
-    margin-bottom: $space-7;
-  }
+  
+
   #games {
     padding-top: $space-10;
   }
@@ -164,9 +97,7 @@
   .info {
 
 }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+  
   .info p {
     max-width: 260px;
   }
@@ -202,27 +133,7 @@
   outline-offset: -1px;
   border-radius: $radius-md;
 }
-.product-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-4;
-  border-top: 1px solid var(--line);
-  margin-top: $space-5;
-  padding-top: $space-4;
-}
-.product-metrics span {
-  display: block;
-  font-size: $fs-2xs;
-  color: $c-purple-34;
-  margin-bottom: $space-2;
-}
-.product-metrics strong {
-  font-size: $fs-xl;
-  font-weight: 500;
-  line-height: 1.3;
-  color: $c-accent-text;
-  letter-spacing: -0.035em;
-}
+
 .platforms {
   display: flex;
   justify-content: flex-end;
@@ -256,52 +167,6 @@
   color: $c-purple-32;
   margin-top: $space-2;
 }
-a.btn:not(.s) {
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-violet-44, $c-indigo-9);
-  box-shadow:
-    inset 0 1px $c-white-25,
-    0 12px 30px -20px $c-violet-27;
-  color: $c-white;
-  backdrop-filter: blur(16px);
-  gap: $space-3;
-}
-.btn:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
-  transform: skewX(-22deg);
-  transition: left 0.8s var(--ease);
-  display: none;
-}
-.btn:hover:not(.s) {
-  border-color: $c-violet-40;
-  background-color: $c-violet-18;
-}
-.btn:focus-visible .link-arrow {
-  transform: translateX(4px);
-}
-.btn.s {
-  background: linear-gradient(135deg, $c-white-14, $c-white-05);
-  box-shadow: inset 0 0 0 1px $c-white-26;
-  backdrop-filter: blur(10px);
-  border: 0;
-  background: $c-violet-20;
-  box-shadow: none;
-  font: 600 $fs-sm Sora;
-  gap: $space-3;
-}
-.btn.s:not(.sm, .nc-btn) {
-  min-height: 50px;
-}
-.nav .btn .link-arrow {
-  width: 16px;
-  height: 16px;
-}
 
 .rating-value {
   display: flex;
@@ -321,8 +186,3 @@ a.btn:not(.s) {
   color: $c-violet-73;
 }
 
-@include reduced-motion {
-  .btn:hover .link-arrow {
-    transform: none;
-  }
-}

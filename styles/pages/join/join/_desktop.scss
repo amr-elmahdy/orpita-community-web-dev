@@ -4,9 +4,7 @@
   .jn-sec {
     padding: $space-10 0 $space-8;
   }
-  .jn .season-cycle {
-    padding: $space-10 0 $space-8;
-  }
+
   .jn-hero {
     padding: 132px 0 $space-7;
   }
@@ -61,9 +59,7 @@
     width: 24px;
     height: 24px;
   }
-  .cb-panel h3 {
-    font-size: clamp($fs-xl, 2.4vw, $fs-2xl);
-  }
+  
   .cb-panel p {
     font-size: $fs-base;
     max-width: 56ch;

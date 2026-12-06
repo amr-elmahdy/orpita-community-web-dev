@@ -1,0 +1,34 @@
+@use "../base/tokens" as *;
+
+.season-cycle {
+  position: relative;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+@include below-tablet {
+  .season-cycle {
+      padding-top: $space-10;
+      padding-bottom: $space-10;
+    }
+}
+
+.season-cycle {
+  padding-bottom: 45px;
+}
+
+@include below-tablet {
+  .season-cycle {
+      padding-bottom: $space-8;
+    }
+}
+
+.jn .season-cycle {
+  padding: $space-8 0 $space-8;
+}
+
+@include desktop-up {
+  .jn .season-cycle {
+      padding: $space-10 0 $space-8;
+    }
+}
