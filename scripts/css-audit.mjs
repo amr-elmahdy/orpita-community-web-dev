@@ -42,6 +42,76 @@ function withoutKeyframes(text) {
     return lines.join('\n');
 }
 
+// Selectors, with the media context they are written in. The old regex matched any
+// line that ended in a brace, which counted @include lines, keyframe steps and the
+// tail of a multi-line selector list as selectors. This walks the braces instead and
+// joins nesting the way Sass does, so a duplicate means the same selector written in
+// the same media context in two files, which is the case import order can decide.
+const MEDIA_INCLUDE = /@include\s+(?:tokens\.)?(?:below-desktop|desktop-up|below-tablet|tablet-up|small-screen|reduced-motion|motion-ok|hover-motion|hover-pointer|hover)\b/;
+// Commas inside :is(), :not() and friends do not separate selectors.
+function splitTopLevel(text) {
+    const parts = [];
+    let depth = 0;
+    let current = '';
+    for (const ch of text) {
+        if (ch === '(' || ch === '[') depth += 1;
+        if (ch === ')' || ch === ']') depth -= 1;
+        if (ch === ',' && depth === 0) { parts.push(current); current = ''; continue; }
+        current += ch;
+    }
+    parts.push(current);
+    return parts;
+}
+function selectorContexts(text) {
+    const src = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\n)\s*\/\/[^\n]*/g, '$1');
+    const out = [];
+    const stack = [];
+    let prelude = '';
+    let i = 0;
+    const parentSelectors = () => {
+        for (let k = stack.length - 1; k >= 0; k -= 1) if (stack[k].type === 'rule') return stack[k].selectors;
+        return null;
+    };
+    const context = () => stack.filter((n) => n.type === 'media').map((n) => n.prelude).join(' && ');
+    const inKeyframes = () => stack.some((n) => n.type === 'keyframes');
+    while (i < src.length) {
+        const ch = src[i];
+        if (ch === '{') {
+            const preludeText = prelude.trim().replace(/\s+/g, ' ');
+            prelude = '';
+            if (preludeText.startsWith('@')) {
+                const type = /@(?:-\w+-)?keyframes/.test(preludeText) ? 'keyframes'
+                    : (/@media|@container/.test(preludeText) || MEDIA_INCLUDE.test(preludeText)) ? 'media'
+                    : 'at';
+                stack.push({ type, prelude: preludeText, selectors: null });
+            } else if (preludeText) {
+                const parent = parentSelectors();
+                const selectors = [];
+                for (const part of splitTopLevel(preludeText)) {
+                    const own = part.trim();
+                    if (!own) continue;
+                    if (!parent) selectors.push(own);
+                    else for (const base of parent) selectors.push(own.includes('&') ? own.replace(/&/g, base) : `${base} ${own}`);
+                }
+                const ctx = context();
+                if (!inKeyframes()) for (const selector of selectors) out.push({ selector, ctx });
+                stack.push({ type: 'rule', prelude: preludeText, selectors });
+            } else {
+                stack.push({ type: 'at', prelude: '', selectors: null });
+            }
+        } else if (ch === '}') {
+            stack.pop();
+            prelude = '';
+        } else if (ch === ';') {
+            prelude = '';
+        } else {
+            prelude += ch;
+        }
+        i += 1;
+    }
+    return out;
+}
+
 // Token values, so a measurement counts the value a declaration resolves to, not the
 // variable name: replacing 14px with $fs-base is not a new font size.
 const tokenValues = new Map();
@@ -82,6 +152,7 @@ const radii = new Set();
 const zIndexes = new Set();
 const breakpoints = new Set();
 const selectorFiles = new Map();
+const selectorNames = new Map();
 const classNames = new Set();
 
 for (const file of files) {
@@ -126,13 +197,15 @@ for (const file of files) {
 
     for (const match of text.matchAll(/\.([a-zA-Z_][\w-]*)/g)) classNames.add(match[1]);
 
-    for (const match of withoutKeyframes(text).matchAll(/^([^\n{}@/][^\n{}]*?)\{/gm)) {
-        for (const part of match[1].split(',')) {
-            const selector = part.replace(/\s+/g, ' ').trim();
-            if (!selector || selector.length > 80 || selector.startsWith('$') || selector.startsWith('%')) continue;
-            if (!selectorFiles.has(selector)) selectorFiles.set(selector, new Set());
-            selectorFiles.get(selector).add(file);
-        }
+    for (const { selector: raw, ctx } of selectorContexts(text)) {
+        // The identity prefix is specificity, not part of the selector's identity:
+        // the same rule written with and without it is one selector.
+        const selector = raw.replace(/^body\[data-ui="identity"\]\s+/, '');
+        if (!selector || selector.startsWith('$') || selector.startsWith('%')) continue;
+        const key = ctx ? `${selector}  @  ${ctx}` : selector;
+        if (!selectorFiles.has(key)) selectorFiles.set(key, new Set());
+        selectorFiles.get(key).add(file);
+        if (!selectorNames.has(key)) selectorNames.set(key, { selector, ctx });
     }
 }
 
@@ -142,12 +215,26 @@ metrics.radiusDistinct = radii.size;
 metrics.zIndexDistinct = zIndexes.size;
 metrics.breakpointsDistinct = breakpoints.size;
 metrics.globalClasses = classNames.size;
-const duplicated = [...selectorFiles.entries()].filter(([, set]) => set.size > 1).sort((a, b) => b[1].size - a[1].size);
+// A duplicate is one selector written in the same media context in two or more files:
+// that is the case where import order picks the winner. The same selector written in
+// different media contexts is a responsive override, not a duplicate.
+const duplicatedPairs = [...selectorFiles.entries()].filter(([, set]) => set.size > 1);
+const bySelector = new Map();
+for (const [key, set] of duplicatedPairs) {
+    const { selector } = selectorNames.get(key);
+    if (!bySelector.has(selector)) bySelector.set(selector, { files: new Set(), contexts: [] });
+    const entry = bySelector.get(selector);
+    for (const f of set) entry.files.add(f);
+    entry.contexts.push(key);
+}
+const duplicated = [...bySelector.entries()]
+    .map(([selector, entry]) => [selector, entry.files, entry.contexts])
+    .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
 metrics.duplicateSelectors = duplicated.length;
 
 const args = new Set(process.argv.slice(2));
 if (args.has('--json')) {
-    console.log(JSON.stringify({ metrics, layers, duplicated: duplicated.slice(0, 10).map(([selector, set]) => ({ selector, files: [...set].map((f) => relative(ROOT, f)) })) }, null, 2));
+    console.log(JSON.stringify({ metrics, layers, duplicated: duplicated.map(([selector, files, contexts]) => ({ selector, files: [...files].map((f) => relative(ROOT, f)), contexts: contexts.length })) }, null, 2));
     process.exit(0);
 }
 
@@ -158,12 +245,12 @@ console.log('\nby layer');
 for (const [layer, data] of Object.entries(layers)) console.log(`${layer.padEnd(12)} ${String(data.files).padStart(3)} files ${String(data.lines).padStart(6)} lines ${String(data.important).padStart(4)} !important`);
 if (duplicated.length) {
     console.log('\nselectors defined in more than one file');
-    for (const [selector, set] of duplicated.slice(0, 10)) console.log(`${String(set.size).padStart(2)}  ${selector}`);
+    for (const [selector, files, contexts] of duplicated.slice(0, 10)) console.log(`${String(files.size).padStart(2)}  ${selector}${contexts.length > 1 ? `  (${contexts.length} contexts)` : ''}`);
 }
 
 if (args.has('--check')) {
     const budget = JSON.parse(readFileSync(join(STYLES, 'css-budget.json'), 'utf8'));
-    const worse = Object.entries(budget).filter(([key, limit]) => metrics[key] > limit);
+    const worse = Object.entries(budget).filter(([key, limit]) => !key.startsWith('_') && metrics[key] > limit);
     if (worse.length) {
         console.error('\nover budget:');
         for (const [key, limit] of worse) console.error(`  ${key}: ${metrics[key]} (budget ${limit})`);

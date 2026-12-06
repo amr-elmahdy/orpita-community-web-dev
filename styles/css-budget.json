@@ -16,6 +16,7 @@
   "mixinMedia": 261,
   "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 171,
-  "globalClasses": 524
+  "duplicateSelectors": 100,
+  "globalClasses": 524,
+  "_note": "duplicateSelectors counts a selector written in the same media context in two or more files, after the 2026-12-06 parser fix. It fell from 171 to 100 on the same tree because @include lines, keyframe steps and fragments of multi-line selector lists were never selectors."
 }
