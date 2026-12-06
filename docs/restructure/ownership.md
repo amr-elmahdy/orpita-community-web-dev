@@ -748,3 +748,20 @@ about. Ours was safe for a reason the diff could not show: `#who-can-join .role 
 id, so it outranks `.role:hover .role-icon` whether or not either side is `!important`, and dropping the
 `!important` in the split changed nothing at rest or on hover on either build. That was known only
 after reading the computed values, which is the guard, not the reassurance.
+
+## Two states recorded as findings, not as fixes
+
+Both are written down so a later reader neither rediscovers them nor "fixes" them by accident. They are
+different in kind, and the difference is stated rather than smoothed over.
+
+`.gt.on` border-colour. Measured by this lane: `body[data-ui="identity"] :is(main, header, nav)
+:is(.gt, .h21-stats, .hero10-pause, span.btn.sm) { border: 0 !important }` at
+`styles/identity/_closing-cta.scss:154-158` computes a 0px border on `.gt` at 1280 with border-colour
+rgb(245, 240, 248). That colour is the reset of the shorthand through currentColor, not a colour chosen
+for `.gt`. Refused as a design call, not treated as a defect: nothing here is wrong that a fix would
+make right, and changing it would be a design change dressed as a correction.
+
+The mobile gradient at line 258 shadowed by line 279 of the same file. Not measured by this lane. This
+row is recorded as reported by AI 3's lane, with the line pair as it was given to us and no file name
+supplied, marked as noted with no action. It carries no computed values from us, and it should not be
+read as verified here.
