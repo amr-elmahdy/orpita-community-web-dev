@@ -60,3 +60,18 @@
 body[data-ui="identity"] .game-dossier {
   border: 0;
 }
+
+/* The identity page's deeper glass on the dossier. Same two-subject list as the border rule
+   above, split the same way; the .role-icon half stays in
+   styles/identity/glass-tabs/_surfaces.scss. */
+body[data-ui="identity"] .game-dossier {
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
