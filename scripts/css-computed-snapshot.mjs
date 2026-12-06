@@ -91,8 +91,26 @@ async function snapshot() {
         const anims = document.getAnimations ? document.getAnimations() : []
         Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { clearTimeout(t); resolve() })
       }))
-      await page.evaluate(() => new Promise((r) => setTimeout(r, 120)))
-      const rows = await page.evaluate(({ props, tags, cap, perTagCap }) => {
+      // Wait for the fonts and for a layout that has stopped changing size, then read.
+      // Two captures of one build must agree before either is used: a capture taken
+      // mid-settle can disagree with itself and read as a styling change in either
+      // direction, which is worse than a slow guard.
+      await page.evaluate(() => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}))
+      await page.evaluate(() => new Promise((resolve) => {
+        let last = ''
+        let stable = 0
+        let ticks = 0
+        const tick = () => {
+          const size = document.documentElement.scrollWidth + 'x' + document.documentElement.scrollHeight
+          if (size === last) stable += 1
+          else { stable = 0; last = size }
+          ticks += 1
+          if (stable >= 2 || ticks > 30) return resolve()
+          setTimeout(tick, 100)
+        }
+        tick()
+      }))
+      const capture = () => page.evaluate(({ props, tags, cap, perTagCap }) => {
         const els = Array.from(document.querySelectorAll('body *'))
         const list = []
         let skipped = 0
@@ -120,15 +138,19 @@ async function snapshot() {
           return parts.join('>')
         }
         const perTag = {}
-        els.forEach((el, i) => {
+        els.forEach((el) => {
           const cls = el.getAttribute('class') || ''
           // the Discord widget runs its own scripted cycle; its state is time, not CSS
           if (el.closest('.of-dc')) return
+          const tag0 = el.tagName.toLowerCase()
           if (cls || el.id) {
-            list.push([i, el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), read(el)])
+            // Keyed by path, not by document index: one element added by a script
+            // would otherwise shift every row after it and compare two different
+            // elements, which reads as a styling diff and is not one.
+            list.push([tag0 + '@' + pathOf(el), tag0 + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), read(el)])
             return
           }
-          const tag = el.tagName.toLowerCase()
+          const tag = tag0
           if (!tags.includes(tag)) return
           // Spread the budget across tags instead of taking the first N in document
           // order, so the end of a long page keeps its coverage.
@@ -136,11 +158,42 @@ async function snapshot() {
           if (perTag[tag] > perTagCap) { skipped += 1; return }
           list.push(['t:' + pathOf(el), tag, read(el)])
         })
-        const tagRows = list.filter(([k]) => typeof k === 'string')
+        const tagRows = list.filter(([k, sel]) => sel === sel.split('.')[0] && !sel.includes('#'))
         const kept = tagRows.length > cap ? tagRows.slice(0, cap) : tagRows
         const keptKeys = new Set(kept.map(([k]) => k))
-        return { rows: list.filter(([k]) => typeof k !== 'string' || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
+        return { rows: list.filter(([k, sel]) => !tagRows.includes([k, sel]) || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
       }, { props: PROPS, tags: TAG_ONLY, cap: TAG_CAP, perTagCap: TAG_PER_CAP })
+      let rows = null
+      let lastPair = null
+      for (let attempt = 0; attempt < 4 && !rows; attempt += 1) {
+        const first = await capture()
+        await page.evaluate(() => new Promise((r) => setTimeout(r, 150)))
+        const second = await capture()
+        lastPair = [first.rows, second.rows]
+        if (JSON.stringify(first.rows) === JSON.stringify(second.rows)) rows = first
+      }
+      if (!rows) {
+        const [a, b] = lastPair
+        const A = new Map(a.map(([k, sel, v]) => [k, [sel, v]]))
+        const B = new Map(b.map(([k, sel, v]) => [k, [sel, v]]))
+        const lines = []
+        for (const k of new Set([...A.keys(), ...B.keys()])) {
+          const x = A.get(k)
+          const y = B.get(k)
+          if (!x || !y || x[0] !== y[0]) { lines.push(`${k}: ${x ? x[0] : 'missing'} / ${y ? y[0] : 'missing'}`); continue }
+          const pa = x[1].split('|')
+          const pb = y[1].split('|')
+          const ch = pa.map((v2, i) => (v2 === pb[i] ? null : `${v2} / ${pb[i]}`)).filter(Boolean)
+          if (ch.length) lines.push(`${k} ${x[0]}: ${ch.join('; ')}`)
+        }
+        const stem = `/tmp/snapshot-unstable-${path.replace(/[^a-z0-9]+/gi, '_')}-${width}`
+        writeFileSync(`${stem}-a.json`, JSON.stringify(a))
+        writeFileSync(`${stem}-b.json`, JSON.stringify(b))
+        console.log(`NOT STABLE ${path}@${width}: two captures of one build disagreed in all four attempts`)
+        for (const line of lines.slice(0, 20)) console.log(`    ${line}`)
+        console.log(`    both captures kept at ${stem}-a.json and ${stem}-b.json`)
+        process.exit(3)
+      }
       out[path + '@' + width] = rows.rows
       stats.push({ key: path + '@' + width, tagRows: rows.tagRows, kept: rows.keptTagRows })
       if (SAVE && rows.tagRows > rows.keptTagRows) {
@@ -176,16 +229,26 @@ if (SAVE) {
     const b = new Map(current[key].map(([i, sel, v]) => [i, [sel, v]]))
     for (const [i, [sel, va]] of a) {
       const other = b.get(i)
-      if (!other) continue
+      if (!other) {
+        diffs += 1
+        console.log(`${key} ${sel}: gone, the element list changed here`)
+        continue
+      }
       const [sel2, vb] = other
+      if (sel !== sel2) {
+        diffs += 1
+        console.log(`${key} ${sel} -> ${sel2}: a different element sits here now`)
+        continue
+      }
       if (va === vb) continue
       const pa = va.split('|'), pb = vb.split('|')
       const changed = pa.map((x, k) => (x === pb[k] ? null : [x, pb[k]])).filter(Boolean)
       if (!changed.length) continue
       diffs += changed.length
-      console.log(`${key} ${typeof i === 'number' ? '#' + i : i} ${sel}`)
+      console.log(`${key} ${i} ${sel}`)
       for (const [x, y] of changed) console.log(`    ${x}  ->  ${y}`)
     }
+    for (const i of b.keys()) if (!a.has(i)) { diffs += 1; console.log(`${key} ${b.get(i)[0]}: new element`) }
   }
   console.log(diffs === 0 ? 'identical: every element computes the same values' : `DIFFERENT: ${diffs} declaration(s) changed`)
   process.exit(diffs === 0 ? 0 : 1)

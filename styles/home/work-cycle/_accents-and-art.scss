@@ -3,38 +3,16 @@
 // --- accents-and-art ---
 /* v27: shared purple accents, the work art and committee roles. */
 
-.season-cycle {
-  padding-bottom: 45px;
-}
-.work-mini-mascot {
-  position: absolute;
-  width: 115px;
-  height: 77px;
-  top: -57px;
-  right: 35px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: $z-3;
-  animation: work-mascot-float 6s ease-in-out infinite;
-}
-.work-mini-mascot canvas {
-  width: 115px;
-  height: 115px;
-  display: block;
-}
+
+
+
 
 .work-panel p {
   position: relative;
   z-index: $z-raised;
 }
-@keyframes work-mascot-float {
-  50% {
-    transform: translateY(-3px);
-  }
-}
-.phase-art {
-  filter: drop-shadow(0 0 12px $c-purple-9);
-}
+
+
 .join-roles {
   position: relative;
   padding: $space-8 0 $space-9;
@@ -109,11 +87,7 @@
   border-radius: $radius-xs;
   margin-top: -7px;
 }
-@include tablet-up {
-  .work-panel .phase-art {
-    bottom: 23px;
-  }
-}
+
 @media (max-width: 1099px) {
   .roles-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -164,14 +138,10 @@
     font-size: $fs-2xs;
     margin-top: -4px;
   }
-  .season-cycle {
-    padding-bottom: $space-8;
-  }
+
 }
 @include reduced-motion {
-  .work-mini-mascot {
-    animation: none;
-  }
+
   .role-icon {
     transition: none;
   }
@@ -196,22 +166,5 @@
   }
 }
 
-.work-phase {
-  display: contents;
-  background: $c-white-0f;
-  border-color: $c-purple-18;
-}
-@include below-tablet {
-  .work-phase {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: $radius-md;
-    margin-bottom: $space-3;
-    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
-    backdrop-filter: blur(26px) saturate(0.8);
-    overflow: visible;
-    transition: box-shadow 0.3s, border-color 0.3s;
-    border-color: $c-purple-16;
-    box-shadow: inset 0 1px $c-white-09, 0 12px 24px -20px $c-black-88;
-  }
-}
+/* .work-phase's root rule and its 759 band both moved to components/_work-panels.scss, where
+   the rest of the phase already lives. Nothing else in this file wrote it. */

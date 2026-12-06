@@ -10,7 +10,6 @@
 @use "base/tokens";
 @use "base/fonts";
 @use "base/foundation";
-@use "base/button";
 
 // The home page: hero, sections, the desktop pass, work cycle, game cards, story.
 @use "home/hero";
@@ -85,6 +84,9 @@
 @use "components/hero-scroll-cue";
 @use "components/story-cards";
 @use "components/work-panels";
+@use "components/phase-art";
+@use "components/season-cycle";
+@use "components/work-mini-mascot";
 @use "components/site-nav";
 @use "components/site-footer";
 @use "components/marquee";
@@ -122,3 +124,13 @@
 @use "components/story-section";
 
 @use "components/work-heading";
+
+@use "components/hero-shell";
+
+@use "components/mono-labels";
+
+@use "components/gallery-tile-on";
+
+@use "components/news-card-text";
+
+@use "components/stat-label";

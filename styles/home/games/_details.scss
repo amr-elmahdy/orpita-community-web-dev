@@ -4,11 +4,6 @@
 .how-heading p {
   max-width: 445px;
 }
-.how-heading .work-mini-mascot {
-  top: calc(100% + 55px - 102px);
-  right: 35px;
-}
-
 
 .games-heading p {
   max-width: 490px;
@@ -43,7 +38,6 @@
   color: $c-ink-pale;
   max-width: 340px;
 }
-
 
 @include desktop-up {
   .gs {
@@ -81,16 +75,7 @@
 }
 @include below-tablet {
   
-  .how-heading .work-mini-mascot {
-    width: 70px;
-    height: 70px;
-    top: -14px;
-    right: -1px;
-  }
-  .how-heading .work-mini-mascot canvas {
-    width: 70px;
-    height: 70px;
-  }
+
   .how-heading p {
     max-width: 310px;
   }
@@ -148,14 +133,7 @@
   outline-offset: -1px;
   border-radius: $radius-md;
 }
-.product-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-4;
-  border-top: 1px solid var(--line);
-  margin-top: $space-5;
-  padding-top: $space-4;
-}
+
 .platforms {
   display: flex;
   justify-content: flex-end;

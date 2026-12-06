@@ -11,9 +11,7 @@
   padding: $space-8 0 $space-6;
 }
 /* The season outline keeps its own padding on the home page; here it follows the page rhythm. */
-.jn .season-cycle {
-  padding: $space-8 0 $space-8;
-}
+
 /* In-page links (#roles, #season and the section ids) clear the fixed nav. */
 .jn [id] {
   scroll-margin-top: 96px;

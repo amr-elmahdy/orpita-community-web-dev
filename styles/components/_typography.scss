@@ -27,7 +27,6 @@ h2.section-title + p {
   color: var(--mute);
 }
 
-.game-dossier dt,
 .product-metrics span {
   color: var(--mute);
 }
@@ -52,9 +51,7 @@ h2.section-title + p {
   max-width: 110px;
 }
 
-.game-dossier dd,
-.product-metrics strong,
-.role-label {
+.product-metrics strong, .role-label {
   color: var(--ink);
 }
 
@@ -66,7 +63,7 @@ h2.section-title + p {
   text-transform: uppercase;
 }
 
-.mono, #join .closing-intro > .mono, .hero9 .h21-stats span {
+.mono {
   color: var(--mute);
 }
 

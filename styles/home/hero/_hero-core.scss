@@ -3,12 +3,7 @@
 // --- hero ---
 // Original hero and marquee styles.
 /* ===== hero ===== */
-.hero {
-  min-height: 100svh;
-  padding: 90px 0 $space-8;
-  display: flex;
-  align-items: center;
-}
+
 @keyframes rot {
   to {
     rotate: 360deg;

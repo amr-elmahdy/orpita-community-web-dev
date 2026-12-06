@@ -8,16 +8,3 @@ body[data-ui="identity"]
   :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
   border: 0;
 }
-
-@keyframes orpPanelOut {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-
-@include below-tablet {
-  body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: $c-white-06;
-  }
-}

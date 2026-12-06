@@ -1,0 +1,19 @@
+@use "../base/tokens" as *;
+
+// the paragraph inside a news card
+// One file, one owner.
+
+  .nc p {
+    color: var(--mute);
+    font-size: $fs-base;
+  }
+
+  @include below-desktop {
+    .nc p {
+      font-size: $fs-sm;
+    }
+  }
+
+  .nc p {
+    color: var(--ink);
+  }
