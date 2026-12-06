@@ -143,7 +143,7 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 24 at the time of writing. Files 177, rules 2319,
+Duplicate selectors: 100 at the start of the queue, 23 at the time of writing. Files 177, rules 2323,
 `!important` 19 in the built stylesheet. The audit prints 21 because it scans source text: two of the
 hits are comments and it does not expand mixins. Correcting the script is a separate change. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
