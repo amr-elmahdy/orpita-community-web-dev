@@ -2,13 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .prog {
-  background: linear-gradient(
-    90deg,
-    var(--v2),
-    var(--v3)
-  );
-}
 body[data-ui="identity"] .work-panel,
 body[data-ui="identity"] .work-panel.upcoming {
   background: var(--v2);
