@@ -79,7 +79,7 @@
 }
 
 .game-dossier dl, .game-dossier dl > div {
-  border-color: $c-violet-200-a18;
+  border-color: $role-border;
 }
 
 /* The identity page zeroes the dossier's border. That writer lives here now, keeping the
@@ -145,5 +145,5 @@ body[data-ui="identity"] .game-dossier {
   }
 
   .product-metrics {
-    border-color: $c-violet-200-a18;
+    border-color: $role-border;
   }

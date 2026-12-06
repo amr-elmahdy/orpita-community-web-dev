@@ -168,3 +168,13 @@ $c-black-950-a33: #00000055;
 $c-black-950-a53: #00000088;
 $c-black-950-a67: #000000aa;
 $c-black-950-a80: #000000cc;
+
+// Role layer. A role names the job a colour does, and points at exactly one primitive, so a
+// component asks for the border colour rather than for a violet at 18% alpha. Only the roles
+// whose value already exists as a primitive are here. The rest have no token to point at: the
+// theme stops in styles/base/foundation/_core.scss :root are literal hex, not tokens, and their
+// nearest primitive differs by dE 1.9 to 4.0, so defining those roles would change colour.
+// Tokenising the theme stops is what unlocks them.
+$role-border: $c-violet-200-a18;
+$role-danger: $c-red-250;
+$role-success: $c-green-400;

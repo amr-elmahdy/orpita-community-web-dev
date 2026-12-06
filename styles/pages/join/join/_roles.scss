@@ -59,7 +59,7 @@
 .as-card:hover {
   transform: translateY(-3px);
   box-shadow:
-    inset 0 0 0 1px $c-violet-200-a18,
+    inset 0 0 0 1px $role-border,
     0 24px 46px -28px $c-black-950;
 }
 /* A quiet arrow in the gap points on to the next stage. */

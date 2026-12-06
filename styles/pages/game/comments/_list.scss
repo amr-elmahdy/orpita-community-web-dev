@@ -68,7 +68,7 @@
   flex-direction: column;
   gap: $space-3;
   height: 390px;
-  border-color: $c-violet-200-a18;
+  border-color: $role-border;
   background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), $c-white-50-a04 55%);
   box-shadow:
     inset 0 1px $c-white-50-a10,
