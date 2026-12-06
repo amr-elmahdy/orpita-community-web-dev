@@ -23,6 +23,8 @@ $c-violet-125: #e6e0f5;
 $c-violet-150: #e6dcff;
 $c-violet-150-a84: #d9ccffd6;
 $c-violet-150-a92: #e4ddf5eb;
+// Zero-alpha end of a violet gradient. Fading to the keyword transparent interpolates through
+// transparent black and greys the middle of the fade; ending on the same hue at zero alpha keeps it violet.
 $c-violet-200-a00: #c9b8ff00;
 $c-violet-200-a14: #c9b8ff24;
 $c-violet-200-a18: #c9b8ff2e;
