@@ -56,6 +56,7 @@ into, and the files that no longer write it.
 | `.journey-news .nc-copy p` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `identity/page-theme/_type.scss` |
 | `.journey-step` | `styles/components/_journey-step.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
 | `.journey-step:nth-last-child(2):before` | `styles/components/_journey-step.scss` | `home/story/_archive-previews.scss`, `home/story/_timeline.scss` |
+| `.roles-grid .role-icon .role-new` | `styles/components/_roles-grid.scss` | `home/story/_article-buttons.scss`, `identity/page-theme/_work-tabs.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
@@ -81,6 +82,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 78 at the time of writing. Files 166, rules 2314.
+Duplicate selectors: 100 at the start of the queue, 74 at the time of writing. Files 166, rules 2314.
 Every fold above is guard-identical on the 24 snapshots, and each commit names its own media-context
 result.
