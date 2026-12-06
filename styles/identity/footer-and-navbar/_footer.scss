@@ -53,7 +53,7 @@ body[data-ui="identity"] .orp-foot {
   font: 500 12px/1 var(--mono, ui-monospace, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $c-violet-77;
+  color: $c-ink-mute;
 }
 .orp-foot .of-col {
   display: flex;
@@ -87,7 +87,7 @@ body[data-ui="identity"] .orp-foot {
   gap: $space-3;
   margin-top: $space-7;
   padding-top: $space-5;
-  color: $c-violet-77;
+  color: $c-ink-mute;
   font-size: $fs-sm;
   position: relative;
 }

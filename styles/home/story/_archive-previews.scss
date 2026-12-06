@@ -8,7 +8,7 @@ h2.section-title {
   line-height: 1.16;
   letter-spacing: -0.055em;
   font-weight: 650;
-  color: $c-purple-41;
+  color: $c-accent-text;
   margin: 0;
   text-align: left;
   background: none;
@@ -40,7 +40,7 @@ h2.section-title + p {
   position: relative;
   border-radius: $radius-md;
   overflow: hidden;
-  background: $c-indigo-13;
+  background: $c-ink-deep;
 }
 .archive-art > svg {
   height: 100%;
