@@ -395,7 +395,15 @@ async function snapshot() {
   await page.setRequestInterception(true)
   page.on('request', (req) => {
     const type = req.resourceType()
-    const blocked = type === 'image' || type === 'media' || type === 'font' || (!HYDRATED && type === 'script')
+    // The Discord widget is an async fetch that changes page height by up to
+    // 76.8px at 390 and about 5px at 1280, and it lands whenever it lands: two
+    // passes over the same build then disagree on every box below it and each
+    // difference is read as a styling change. It is blocked by name rather than
+    // by resource type because it arrives as an ordinary script/XHR, and every
+    // row records whether the block was on so no reader has to guess which
+    // instrument produced a height or a footer-geometry number.
+    const discord = /discord(app)?\.(com|gg|net)/i.test(req.url())
+    const blocked = discord || type === 'image' || type === 'media' || type === 'font' || (!HYDRATED && type === 'script')
     if (blocked) req.abort()
     else req.continue()
   })
@@ -424,6 +432,7 @@ async function snapshot() {
       await settle(page)
       if (HYDRATED) await settle(page, 4000)
       const env = await page.evaluate(() => ({
+        discordBlocked: true,
         innerWidth: window.innerWidth,
         tabletUp: matchMedia('(min-width: 760px)').matches,
         hoverMedia: matchMedia('(hover: hover)').matches,
