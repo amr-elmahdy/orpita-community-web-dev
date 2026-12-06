@@ -110,6 +110,15 @@ into, and the files that no longer write it.
   compiled sheet, changes nothing: the home page keeps 760px at 1280 and 899, the join page keeps
   1160px, and the mini mascot stays at left 1010px. Its `position` moved with its `max-width` in a
   second commit so the selector has one owner rather than two.
+- **The `.orp-foot` group** (`.orp-foot .of-brand`, `.of-dc`, `.of-top`, `.of-col a`) is held. The four
+  selectors are written across `identity/_footer-flush.scss`, `identity/chips-spacing/_footer-icons.scss`
+  and `identity/footer-and-navbar/_footer.scss`. Folding them together into one component file failed the
+  guard with 420 declarations changed and the footer columns shrinking from 192.5px to 129.25px. That is
+  the shape of a declaration disappearing at a width, not of an order flip, so it was not forced. A
+  per-occurrence comparison of the two compiled sheets afterwards was inconclusive: the parser that reads
+  them skips rules whose prelude starts with a comment, and the footer rules carry comments. The open
+  question is whether an occurrence inside a mixin include can be re-emitted from the compiled sheet
+  rather than the source text. Until that is answered the group stays as it is, with those numbers.
 - **`.hero9`** carries `.hero` and `.type-variant` on the same element, so it is not a selector that can
   move on its own. The home hero block sets `padding: 145px 20px 100px`, and the desktop layer's
   `.hero { padding: 120px 0 56px }` takes the horizontal padding to 0 from 900px up purely by being
