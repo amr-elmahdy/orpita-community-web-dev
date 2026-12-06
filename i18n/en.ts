@@ -104,7 +104,6 @@ const en = {
     detailsLabel: '{title} details',
     playCount: 'Play count',
     rating: 'Rating',
-    ratingNote: 'Site-computed rating out of 5, weighted by rating submissions. Jam data included only where verified.',
     published: 'Published',
     playDownload: 'Play & download',
     platformIcon: '{platform} icon',
