@@ -158,6 +158,8 @@ Reads taken before emulation were like-for-like but blind to rules inside a hove
 
 Guard note: selectors with a leading combinator (for example `> svg:last-child`) crash a naive `querySelector` walk with a SyntaxError. Use `:scope` and return target-not-found. The guard walks the same selectors.
 
+Winning a cascade without `!important` by raising specificity is a look change waiting to happen. The fold added `.wrap.gp-actions .btn:hover` to beat the shared button hover rule without `!important`; it declared its own transform and box-shadow and so changed the game-page buttons from main's -2px and rgba(124, 89, 210, 0.85) shadow to -3px and a color-mix shadow. The generic rule already computes main's values, so the override was removed rather than reshaped (checked on /en/games/final-notice/ and /en/games/the-last-lantern/ at 1280). It is the same hazard as stripping the identity prefix, one step earlier: a rule that used to lose, or that was never needed, starts to win.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
