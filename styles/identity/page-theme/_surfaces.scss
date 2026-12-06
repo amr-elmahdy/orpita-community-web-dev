@@ -6,7 +6,9 @@ body[data-ui="identity"] #roles p, body[data-ui="identity"] section > .wrap > p 
   color: var(--mute);
 }
 
-body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon {
+/* The game dossier half of this pair now lives in styles/components/_game-dossier.scss,
+   which owns the dossier. The role icon stays here. */
+body[data-ui="identity"] .role-icon {
   border: 0;
 }
 
