@@ -151,9 +151,50 @@ into one rule per selector, and emitting one block per source rule, both produce
 same declarations. The audit line that matters for this queue is the duplicate count; the rule count
 is watched so it never rises without a reason written down.
 
+## The queue at the merge, named
+
+Measured on `main` at `95cfb59` with `node scripts/css-audit.mjs --json`, which prints every selector its
+scan finds in more than one file. The live count is **21**, not the 23 this file carried while the folds
+were landing: two of them went with the last branches. All 21 are below, so the number has no unaccounted
+remainder. **8 held, 13 outstanding.**
+
+### Held, with the reason it is left alone
+
+| selector | files | writes | why it stays |
+|---|---|---|---|
+| `h1` | `base/foundation/_core.scss`, `home/hero/_hero-core.scss`, `identity/page-theme/_type.scss` | 3 | The bare element stage owns it. Quoted from this file: "The bare element rules, `h1`, `h2`, `h3` and `body`, are not folded here even though they read as duplicates. They belong to the element-selector stage, which decides the type scale and the page defaults as one pass; folding them under a duplicate queue would settle a type decision by accident." |
+| `h2` | `base/foundation/_core.scss`, `home/sections/_base.scss`, `identity/page-theme/_type.scss` | 3 | same |
+| `h3` | `base/foundation/_core.scss`, `identity/page-theme/_type.scss` | 2 | same |
+| `body` | `base/foundation/_core.scss`, `identity/page-theme/_surfaces.scss` | 2 | same, and `ownership.md` records it as intentional rather than unfinished: `body` keeps `min-height: 100vh` in core while the identity surfaces file owns its surfaces. |
+| `.orp-foot .of-brand` | `identity/_footer-flush.scss`, `identity/chips-spacing/_footer-icons.scss` | 2 | The footer group is held on a measurement, not on taste: folding the four together failed the guard with 420 declarations changed and the footer columns shrinking from 192.5px to 129.25px, and the per-occurrence comparison that was meant to explain it is not reliable on this sheet, reporting three occurrences of `.orp-foot .of-col a` where the sheet has at least four. Held until someone can explain the 420. |
+| `.orp-foot .of-dc` | `identity/_footer-flush.scss`, `identity/chips-spacing/_footer-icons.scss` | 2 | same |
+| `.orp-foot .of-top` | `identity/_footer-flush.scss`, `identity/chips-spacing/_footer-icons.scss` | 2 | same |
+| `.orp-foot .of-col a` | `identity/_footer-flush.scss`, `identity/footer-and-navbar/_footer.scss` | 2 | same |
+
+### Outstanding, with what remains
+
+Thirteen rows. Each one either has no reason on record or has a reason that is a lane-availability note,
+which the merge to `main` has changed, so none of them passes the test for held.
+
+| selector | files | writes | what remains |
+|---|---|---|---|
+| `.role-icon` | `home/work-cycle/_accents-and-art.scss`, `identity/glass-tabs/_surfaces.scss`, `identity/page-theme/_surfaces.scss`, `identity/page-theme/_work-tabs.scss` | 4 | The unprefix commits moved the prefix off this selector in three of these files, so it now appears unprefixed in four places with no owner chosen. It has to fold together with `.role-new` and `#who-can-join .role .role-icon`, because the badge rules are one unit in `identity/glass-tabs/_tab-shapes.scss`. |
+| `.journey-next h3` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `identity/page-theme/_dossier-and-journey.scss` | 3 | The only reason on record is that the story group belonged to the frontend lane while it worked. That hold ended when the branches merged, so it needs a story-group pass with a stated owner. |
+| `.journey:before` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `identity/page-theme/_dossier-and-journey.scss` | 3 | same |
+| `.work-panel p` | `home/work-cycle/_accents-and-art.scss`, `home/work-cycle/_phase-tabs.scss`, `identity/page-theme/_type.scss` | 3 | `ownership.md` records that it "remains deferred" and gives no cause. That is a status, not a reason: the pass needs to name what makes this selector unsafe to fold, or fold it. |
+| `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` | `components/_button-overrides.scss`, `identity/closing-cta/_inner-buttons-and-tabs.scss` | 2 | A shared border list whose identity copy `ownership.md` marks as another lane's and "must not touch". That is an ownership hold, not a technical one, and it sits behind the `.gt.on` border question in `README.md`: the list is what gives the gallery tile `border: 0` in every state. |
+| `.chapter-card p` | `home/story/_journey.scss`, `identity/page-theme/_type.scss` | 2 | No reason on record. Story group, so it moves with the two `.journey` rows above. |
+| `.h21-stats` | `home/hero/_stats-and-buttons.scss`, `home/work-cycle/_panel-alignment.scss` | 2 | No reason on record. The hero stat block and the work-cycle alignment file both write it; the fold needs to decide which owns it before it can name a winner. |
+| `.h21-stats strong` | `home/hero/_stats-and-buttons.scss`, `home/work-cycle/_panel-alignment.scss` | 2 | same |
+| `.role-new` | `home/work-cycle/_accents-and-art.scss`, `identity/page-theme/_work-tabs.scss` | 2 | No reason on record. Folds with `.role-icon` as one badge unit. |
+| `#story .journey-news .im` | `components/_story-cards.scss`, `home/story/_news-cards.scss` | 2 | The component file holds the folded copy and the home file still writes it. Story group, so it needs the same pass as the `.journey` rows. |
+| `#story .journey-news .nc` | `components/_story-cards.scss`, `home/story/_news-cards.scss` | 2 | same |
+| `#who-can-join .role .role-icon` | `components/_roles-grid.scss`, `identity/glass-tabs/_tab-shapes.scss` | 2 | The `_tab-shapes.scss` copy is another lane's file. Folds with `.role-icon` and `.role-new`. |
+| `#who-can-join .roles-grid .role-icon .role-new` | `components/_roles-grid.scss`, `identity/glass-tabs/_tab-shapes.scss` | 2 | same |
+
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 23 at the time of writing. Files 177, rules 2323,
+Duplicate selectors: 100 at the start of the queue, 23 at the time of writing, and **21 on `main` at `95cfb59`**, which is the count the table above accounts for: 8 held with a quoted reason and 13 outstanding. Nothing is in the queue without being named. Files 177, rules 2323,
 `!important` 19 in the built stylesheet. The audit prints 21 because it scans source text: two of the
 hits are comments and it does not expand mixins. Correcting the script is a separate change. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.

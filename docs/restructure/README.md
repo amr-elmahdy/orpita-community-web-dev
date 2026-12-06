@@ -47,11 +47,16 @@ change as easily as invent one.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 when the queue started, 23 now. Files 177, of which 50 are component owner
-files. Rules 2323. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
-script prints 21 because it scans source text with a regular expression: two of those hits are comments
-and it does not expand mixins. 19 is the number to quote; correcting the script's label is a separate
-change. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
+Measured on `main` at `95cfb59`: duplicate selectors 21, files 178 of which 50 are component owner files,
+rules 2320, forced declarations 19 in the built stylesheet and none added by this stage, identity
+prefixes on selectors none left, class selectors that only a page uses 525. The duplicate count is 21 and
+not the 23 this stage carried, because two went with its last branches; all 21 are named in
+`duplicates.md` under "The queue at the merge, named", 8 held with a quoted reason and 13 outstanding,
+so nothing in the queue is unaccounted for.
+
+The audit script prints 21 forced declarations where the built sheet has 19, because it scans source text
+with a regular expression: two of those hits are comments and it does not expand mixins. 19 is the number
+to quote; correcting the script's label is a separate change.
 
 The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
 both raise the rule count for the same declarations, so the duplicate count is the number that matters
@@ -83,6 +88,49 @@ commit that says what it did.
   page, where the mix percentages are identical on both sides.
 - **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
   explanation is in `duplicates.md` so nobody re-opens it.
+
+## The done test: now works, and back to main
+
+Amr set the test on 2026-12-06 at 12:26: "if they were supposed to work in the first place then make them
+work". So the deliverable is two lists, not a diff count. **Now works** is every behaviour that was dead
+on `main` and is meant to be alive here. **Back to main** is every value that rendered on `main` and has
+to survive. A row only appears below if the verification behind it is already recorded in this folder or
+in the lane file named beside it. Anything I could not tie to a recorded read is in the third list rather
+than guessed at.
+
+### Now works
+
+| behaviour | verification behind the row |
+|---|---|
+| Hero pause button hover: violet, colour and border-colour together | `ownership.md`, "Verification of five items against the deployed build", build `6099857`: rest `rgb(210, 211, 218)` on both; hover `rgb(210, 211, 218)` on `main` and `rgb(230, 220, 255)` on the deployed build. Real pointer, 1280. |
+| `.role:hover .role-icon` draws its shadow and lift | Same section: `main` rest and hover `none/none`; deployed rest `none/none`, hover `rgba(255,255,255,0.133) 0px 1px 0px 0px inset, rgba(160,137,214,0.533) 0px 13px 35px -20px` with `translateY(-4px)`. Mechanism: the `!important` pin is gone and `body[data-ui="identity"] .role-icon { box-shadow: none }` without it is outranked by `.role:hover .role-icon`. Commit `1eb5015`. |
+| Closed work tab draws a 1px violet border at tablet-up | "Known dead states": measured across all 13 media boundaries. `main` computes `border: none / 0px / rgb(169,169,184)` at every width from 760 up; the tip computes `solid / 1px / rgba(201,184,255,0.18)` from 760 up. The rule is right and the effect is new. |
+| Closed work tab's inset shadow and gradient show below tablet | Same row of "Known dead states": the `:167` block (border 0, 145deg gradient) was meant for below tablet only, and the tablet-up rule above it now leaves it the width it wanted. |
+| The archive card's planet artwork paints, instead of a placeholder document icon | `37908a6`. `.archive-art`'s hiding rule lost to the svg rule above it, which still carried `display: block`; the dead declaration came off both svg rules after establishing that no route, state or variant shows the inline svg. Verified at 390 and 1280 on all twelve routes against `main`. |
+
+### Back to main
+
+| value that rendered on main | verification behind the row |
+|---|---|
+| `.work-tab:hover` | `4230193`. On `main` two equal-specificity rules disagreed and the later one won (`_work-cycle.scss:438` over `:126`); the fold had kept the loser, which changed the computed value. Restored. |
+| `.journey-title` hover | `19da2c5`. The node sets `aria-expanded="true"` as soon as it is hovered, so the authored hover arm was never what a user saw; it is now inert the way `main` computes it. |
+| Game-page buttons: `-2px` transform and `main`'s shadow | `850b943`. The specificity override that won the cascade was removed rather than reshaped; the generic rule already computes `main`'s values, checked on `/en/games/final-notice/` and `/en/games/the-last-lantern/` at 1280. |
+| Timeline card CTA padding `8px 12px` | Restored after the button split let `.btn.sm` take it; the contract that keeps it is written in "The button file is split, and why" below. |
+| The story paragraph's authored leading and measure | Restored in `4b2d1bf` / `267b7a4` with the budget ratchet in `1855c97`. |
+| `.gt.on` has no border, in any state | "Known dead states": the tile has no border in any state on `main` and on the tip. Held as a design question for Amr, not restored, because ending the pin would give every resting tile a 1px border. |
+| Work-cycle tab open, timeline orb hover, timeline orb expanded | `ownership.md`, the same five-item section: background-image none, box-shadow none, badge background `rgb(255, 255, 255)`, bottom border-colour `rgb(255, 255, 255)` on both builds; the orb's hover and expanded shadow `rgba(128, 91, 201, 0.69) 0px 0px 18px 0px` on both. Unchanged from `main`. |
+
+### Not verified yet, so not claimed
+
+These have commits behind them and no recorded read of the property they were meant to change. They are
+not on either list until someone measures them.
+
+- **The hero CTA's font fallback chain**, `f8b4f86`. The commit restores a fallback chain; I have no
+  computed read of the CTA's `font-family` against `main` recorded anywhere.
+- **The secondary button's 49px height**, `96a629a`. It was shaved to match the primary so the pair is
+  one height. That is a change away from `main`, not a restore, and the pair was not re-read afterwards.
+- **The news card's second painted surface**, `a7055bb`. The finding is recorded as a nesting fault the
+  computed sweep could not see, with a screenshot at 390; there is no before/after computed read.
 
 ## Reproducing a check
 

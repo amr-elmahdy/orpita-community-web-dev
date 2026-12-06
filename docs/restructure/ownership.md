@@ -386,34 +386,49 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 ## What is still open
 
-- `.game-dossier` now has one writer of its own properties outside its owner file: the shared hover
-  list `:is(.nc, .closing-path, .game-dossier)` in `identity/_hover-and-cards.scss`, which stays whole
-  and therefore still needs a hover pass. `components/_typography.scss` and `components/_elements.scss`
-  name `.game-dossier dt`, `dd` and `h3`, but those are the typography and elements owners writing
-  their own subjects.
-- `.chapter-card` keeps its hover layer in `identity/_hover-and-cards.scss`, so it needs a hover pass.
-- The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
-  `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
-  half of that group while it works.
-- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `.work-panel p` remains
-  deferred; phase art and the panel-art compound now share `components/_phase-art.scss`.
-- `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
-  the keyframes and the empty media block out of it.
-- `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
-  `components/_work-panels.scss` as their owner. The root phase rule precedes its below-tablet block
-  so it cannot override that block's background or border-color at 759. The border remains
+Two lists. An entry is held only if the reason it stays is written down and still true; everything else
+is outstanding, with what remains said on the same line. Nothing was dropped from this section to make
+it look shorter: every entry that stood here before the merge is in one of the two lists.
+
+### Held, with the reason
+
+- **The `.work-phase` border shorthand.** Quoted from this file: "The border remains
   `border: 1px solid var(--line)`: pending substitution makes its CSSOM longhands empty, so do not
-  split the shorthand. The identity copy stays whole in the compiled comma list and still wins the
-  idle background at 0,3,1; see the specificity-copy exception above.
-  Every active-phase rule is inside max-width 759: at 760 and 899 the phase collapses to `*` plus
-  one root `.work-phase` rule. This is a finding, not missing evidence. The active/idle surface unit
-  lives below that boundary, checked at 390 and 759.
-- `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
-  `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
-  lane must not touch.
-- After this mascot move, this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss`
-  are released, and `_game-dossier.scss` goes to the integration lane. No further unit starts in
-  these files without a new lane ruling.
+  split the shorthand." Held until that substitution pass lands. Related and also held: every
+  active-phase rule is inside max-width 759, so at 760 and 899 the phase collapses to `*` plus one root
+  `.work-phase` rule. That is a finding about the sheet, not missing evidence; the active/idle surface
+  unit lives below that boundary and was checked at 390 and 759.
+
+### Outstanding, with what remains
+
+- **`.game-dossier` hover.** The shared hover list `:is(.nc, .closing-path, .game-dossier)` in
+  `identity/_hover-and-cards.scss` stays whole, so the dossier still has one writer of its own
+  properties outside its owner file. What remains is a hover pass over that list.
+- **`.chapter-card` hover.** Same file, same reason, same remaining work.
+- **The story and journey group.** `home/story/_journey.scss`, `_timeline.scss`,
+  `_archive-previews.scss` and `_news-cards.scss` were held because they belonged to the frontend
+  lane's half of that group while it worked. That hold ended at the merge to `main`, so what remains is
+  a story-group pass with a stated owner, not another wait.
+- **`.work-panel p`.** `pages/join/join/_season-panel.scss` is another lane's file and stays untouched.
+  The selector itself is recorded here only as "remains deferred", with no cause, so what remains is to
+  name what makes it unsafe to fold, or fold it. Phase art and the panel-art compound already share
+  `components/_phase-art.scss`.
+- **The role-icon badge rules.** `identity/glass-tabs/_tab-shapes.scss` is another lane's file for
+  `.role-icon`, `.role-new` and `#who-can-join .role .role-icon`. What remains is one badge unit across
+  that file and `components/_roles-grid.scss`.
+- **The shared button border list.** `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to
+  `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)`, which this lane must not
+  touch. What remains is an ownership decision on that list. It is the same list that gives the gallery
+  tile `border: 0` in every state, so it is tied to the `.gt.on` question in `README.md`.
+- **Writer counts.** Re-measured at the tip each group starts from, never carried forward from an older
+  tip, because a merge can move a writer without telling anyone. The counts in this file are stamped
+  with the tip they were read at; the merge to `main` is a new tip.
+
+### Closed, so nobody reopens it
+
+After the mascot move this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss` are
+released, `_game-dossier.scss` went to the integration lane, and no further unit starts in these files
+without a new lane ruling.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
