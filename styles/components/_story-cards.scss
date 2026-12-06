@@ -30,11 +30,28 @@
 }
 
 #story .journey-news .nc {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-lg;
   background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  overflow: hidden;
+  box-shadow: none;
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
   backdrop-filter: blur(22px) saturate(1.15);
-  border: 0;
-  box-shadow: none;
+  color: inherit;
+}
+
+#story .journey-news .im {
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  flex-shrink: 0;
+  margin: 0;
+  position: relative;
+  background-color: var(--v1);
 }
 
 /* Painted before the grouped rule below, which sets the colour layer under the gradient; the
@@ -46,7 +63,6 @@
   background: linear-gradient(transparent 50%, $c-violet-57);
 }
 
-#story .journey-news .im,
 .nc .im:after {
   background-color: var(--v1);
 }
