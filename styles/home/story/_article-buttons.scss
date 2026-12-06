@@ -5,7 +5,7 @@
 #story .journey-news article.nc {
   cursor: default;
 }
-#story .journey-news .news-primary {
+#story .journey-news .nc-btn {
   align-self: flex-start;
   margin-top: auto;
   padding: $space-3 $space-4;
@@ -13,7 +13,7 @@
   display: inline-flex;
   text-decoration: none;
 }
-#story .journey-news .news-primary svg {
+#story .journey-news .nc-btn svg {
   width: 16px;
   height: 16px;
 }
