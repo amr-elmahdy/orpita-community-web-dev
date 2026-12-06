@@ -728,3 +728,23 @@ to the footer's Discord card because the two numbers were close in magnitude. It
 delta sits in `section.gp-news`, and it appears and disappears between sessions on one build. Attributing
 by near-equal magnitude is the same error as the footer closure, and the record is more useful with it
 visible.
+
+## Record the build's own commit, not the shell's HEAD
+
+A build should carry the commit it was made from, stamped by the build itself, and a read should quote
+that stamp. `git rev-parse HEAD` in the shell is not the same thing: during a bisect the shell reports
+the branch while `out/` still holds the last bisected commit, and the pass looks clean because the
+tree at HEAD is clean. The stamp is the only value that cannot drift from the artifact.
+
+## A declaration comparison cannot see the subject set
+
+Comparing declarations as counted property-value pairs proves that no value changed for a given
+selector. It cannot see a change in which elements the selector matches, and a split is exactly that
+operation: one rule becomes two, and if one half keeps an identity prefix while the other drops it,
+every declaration is identical while the rule covers a different set.
+
+So a split has to be checked at the computed level, on the rest state and on the state the selector is
+about. Ours was safe for a reason the diff could not show: `#who-can-join .role .role-icon` carries an
+id, so it outranks `.role:hover .role-icon` whether or not either side is `!important`, and dropping the
+`!important` in the split changed nothing at rest or on hover on either build. That was known only
+after reading the computed values, which is the guard, not the reassurance.
