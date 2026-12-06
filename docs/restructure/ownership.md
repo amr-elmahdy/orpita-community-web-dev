@@ -18,6 +18,12 @@ writes `duplicates.md`, and nobody edits another lane's file.
    route at phone and desktop width. Every element must compute the same values afterwards.
 3. **Forced declarations.** `!important` is counted in the compiled sheet before and after. A count
    that rises means the fold is not done, even when the other two checks are quiet.
+4. **Breakpoint bands.** The element comparison samples two widths, so a rule that changes which
+   `@media` block it sits in can move between them unseen. Every commit is therefore also compared at
+   760, 800 and 899 pixels, against the build of its own first parent, because those are the edges the
+   tablet and desktop blocks switch at. One element is known to be nondeterministic there: the phase
+   panel on the join page animates in, and the frozen-animation state flips between runs of a single
+   build. It is called out rather than smoothed over; anything else at a band is a stop.
 
 What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
 states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
@@ -62,6 +68,28 @@ by sorted diff, `!important` still 19, hover selector sets unchanged at 93 entri
 selectors, and the element comparison identical against a baseline built at `1be1fa9`. That tip was
 itself a real merge commit of the lead's branch rather than a fast-forward, because this lane had
 commits of its own by then.
+
+## What no snapshot can see, per fold
+
+One sentence per fold, naming what a move changes that the element comparison cannot observe, and the
+evidence that covered it instead.
+
+- `006ccc0`, the panel-in keyframes: nothing the comparison can see, because the block is top level
+  with no media context and its text is unchanged, so the evidence is the sheet diff - gone from one
+  index, present at another, byte-identical - plus the frozen-animation element comparison.
+- `6e07d1f`, the identity surface rule: the declarations only apply under `data-ui="identity"`, and a
+  hover or scripted state on the dossier would not show. The dossier has no hover state of its own;
+  the shared hover list in `identity/_hover-and-cards.scss` is untouched and stays the remaining
+  writer.
+- `0fb3904`, the facts and metric rules: `dt` and `dd` carry no class, so the element comparison skips
+  them completely and cannot be cited for them. The evidence is a direct probe of every element inside
+  `.game-dossier` - 29 elements per band on the home page, 87 across the three bands, every computed
+  property, `dt` and `dd` included - identical before and after the fold.
+- `e5201e5`, the workflow backdrop: `.workflow::after` is a pseudo-element, and the comparison sees the
+  element, not the pseudo-element's own box. The three blocks are byte-identical in the sheet and only
+  their index changed, which is all a pseudo-element's paint depends on.
+- the commit that carries this document, the `dl` rules: `dl`, `dt` and `dd` again carry no class, so
+  the same dossier probe is the evidence, and it is identical before and after.
 
 ## Exceptions, and why they are exceptions
 
