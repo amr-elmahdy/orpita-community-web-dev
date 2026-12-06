@@ -21,6 +21,8 @@ export type PageRoute = {
 export const PAGES: readonly PageRoute[] = [
   { path: 'about/', sitemap: true, component: 'components/page/about/AboutPage.tsx', label: 'About' },
   { path: 'privacy/', sitemap: true, component: 'components/page/privacy/PrivacyPage.tsx', label: 'Privacy' },
+  { path: 'terms/', sitemap: true, component: 'components/page/legal/TermsPage.tsx', label: 'Terms' },
+  { path: 'code-of-conduct/', sitemap: true, component: 'components/page/legal/CodeOfConductPage.tsx', label: 'Code of Conduct' },
   { path: 'join/', sitemap: true, component: 'components/page/join/JoinPage.tsx', label: 'Join' },
   { path: 'games/', sitemap: true, component: 'components/page/games/GamesPage.tsx', label: 'Games' },
   { path: 'news/', sitemap: true, component: 'components/page/news/NewsPage.tsx', label: 'News' },
