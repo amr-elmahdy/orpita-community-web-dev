@@ -160,6 +160,7 @@ Guard note: selectors with a leading combinator (for example `> svg:last-child`)
 
 ## Conventions for anyone working here
 
+- The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
 Probes and one-off scripts never enter the repo. Write them under /tmp or a gitignored path, so a
 stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
 before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`

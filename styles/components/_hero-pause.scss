@@ -21,11 +21,11 @@
 }
 
 // Hover and keyboard focus deliberately keep the rest colour. On main that is
-// what the identity pass's forced pin (a forced mute colour) produced:
+// what the identity pass's forced pin (color: var(--mute) !important) produced:
 // it beat the authored violet, so the button's hover never showed its own colour.
 // The identity pass removed the pin; the same result is written here as a real
 // rule with no forced declaration. Measured on main under mode A: color and
-// border-color 210, 211, 218 on hover and on focus-visible, 390 and 1280.
+// border-color rgb(210, 211, 218) on hover and on focus-visible, 390 and 1280.
 .hero9 .hero10-pause:focus-visible,
 .hero9 .hero10-pause:hover {
   color: var(--mute);

@@ -161,7 +161,10 @@ for (const file of files) {
     const layer = layerOf(file);
     layers[layer] ??= { files: 0, lines: 0, important: 0, rules: 0 };
     const lines = text.split('\n').length;
-    const important = (text.match(/!important/g) || []).length;
+    // Comments explain why a rule exists and may name !important, rgb() or var(--x) in prose.
+    // Count code only, so nobody has to reword a comment to satisfy a counter.
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+    const important = (code.match(/!important/g) || []).length;
     /* An interpolation is #{$token}: it carries braces but it is a value, not a rule. */
     const rules = (text.replace(/#\{[^}]*\}/g, '').match(/{/g) || []).length;
 
@@ -174,8 +177,8 @@ for (const file of files) {
     layers[layer].rules += rules;
 
     for (const match of text.matchAll(/#([0-9a-fA-F]{3,8})\b/g)) { metrics.hex += 1; hexes.add(match[1].toLowerCase()); }
-    metrics.rgba += (text.match(/rgba?\(/g) || []).length;
-    metrics.vars += (text.match(/var\(--/g) || []).length;
+    metrics.rgba += (code.match(/rgba?\(/g) || []).length;
+    metrics.vars += (code.match(/var\(--/g) || []).length;
     for (const match of resolved.matchAll(/font-size:\s*([^;]+);/g)) {
         const value = valueOf(match[1]);
         fontSizes.add(value);
