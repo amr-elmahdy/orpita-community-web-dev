@@ -323,7 +323,7 @@ a.btn:not(.s) {
   font: 600 $fs-sm Sora;
   gap: $space-3;
 }
-.btn.s:not(.sm, .news-primary) {
+.btn.s:not(.sm, .nc-btn) {
   min-height: 50px;
 }
 .nav .btn .link-arrow {
