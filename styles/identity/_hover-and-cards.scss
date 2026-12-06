@@ -3,7 +3,6 @@
 @include hover {
   body[data-ui="identity"] .work-tab,
   body[data-ui="identity"] .role,
-  body[data-ui="identity"] .gt,
   body[data-ui="identity"] .hero10-pause,
   body[data-ui="identity"] .chapter-card {
     transition:
@@ -28,18 +27,6 @@
   }
   body[data-ui="identity"] .role:hover svg {
     color: $c-white;
-  }
-  body[data-ui="identity"] .gt:not(.on):hover {
-    transform: translateY(-2px);
-  }
-  body[data-ui="identity"] .gt:not(.on):hover img {
-    transform: scale(1.04);
-  }
-  body[data-ui="identity"] .gt img {
-    transition:
-      transform 0.35s ease,
-      opacity 0.25s ease,
-      filter 0.25s ease;
   }
   body[data-ui="identity"] .timeline-node:hover .timeline-orb {
     transform: scale(1.12);
