@@ -30,18 +30,18 @@ compare identical against that first-parent build. `146ae7d` is the worked examp
 active rules 3 to 1, all walked rules 1854 to 1852, with both removed copies absent and computed values
 unchanged. Counts alone do not prove a deletion safe.
 
-The guard behind all four checks is `scripts/css-computed-snapshot.mjs`, and its reference figures are
-48 page snapshots - 12 routes at 390, 768, 899 and 1280 - covering 17392 styled elements. Elements with
-a class or an id are keyed by document index, a bare tag by its path, and bare tags are capped at 80
-per tag per page and width. Run time is machine-dependent, about 75 seconds on the machine it was
-written for; it is not a property of the guard, and a faster run on another box measures the same
-things.
+The guard behind all four checks is `scripts/css-computed-snapshot.mjs`. As documented in
+`README.md`, its reference coverage is 48 page snapshots: 12 routes at 390, 768, 899 and 1280,
+covering 17392 elements. Class/id elements use `tag@path` keys, and bare tags use path keys too,
+with up to 80 of each tag per route and width. Run time is machine-dependent; the README's estimate
+is about 90 seconds including the build, not a fixed property of the guard.
 
 Confirmed harness nondeterminism: the 08:54 capture at `59134e2` recorded `/en/games` at 1280
 with `div.wrap` side margins `0px` rather than `90px`; a rebuild and repeat capture agreed, and another
-lane saw the same issue on another page. Until the guard's double-capture check lands, repeat any
-1280 `div.wrap` margin difference before calling it either a tree change or capture noise. Nothing
-in the tree was fixed, and the underlying timing cause has not been established.
+lane saw the same issue on another page. Nothing in the tree was fixed. The guard update merged from
+`5273426` now waits for fonts and stable document dimensions, then requires two reads to agree before
+using a capture. Four failed pairs stop the run and preserve both reads. This supersedes the manual
+second-capture rule for 1280 `div.wrap` differences; no specific underlying timing cause was proved.
 
 What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
 states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
