@@ -107,11 +107,7 @@
   border-radius: $radius-xs;
   margin-top: -7px;
 }
-@include tablet-up {
-  .work-panel .phase-art {
-    bottom: 23px;
-  }
-}
+
 @media (max-width: 1099px) {
   .roles-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));

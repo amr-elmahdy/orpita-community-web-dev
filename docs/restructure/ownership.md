@@ -118,6 +118,17 @@ Supplementary art/SVG computed values agree at 390/759/760/768/899/1280.
 What the guard cannot see: animated art paint
 and JS state changes; no art animation definition is changed by this fold.
 
+| this panel-art commit | `.work-panel .phase-art`, two tablet-up writers | `components/_phase-art.scss` | `home/work-cycle/_panel-alignment.scss`, `_accents-and-art.scss` |
+
+Panel-art compound: two source writers become one file. Both blocks stay min-width 760 and keep
+their order: absolute positioning, width and margin precede the bottom override from 26px to 23px.
+The compiler combines them into one min-width 760 block whose bottom is 23px. Against `325f5b4`,
+the repo guard is identical (48 snapshots, 17392 elements); art/SVG computed properties match at
+390/759/760/768/899/1280; forced declarations remain 19, all 97 hover entries match including context
+and declarations, and the unchanged 44 import names still match 44 partials.
+No hover, forced declaration or identity copy. The `.h21-stats` pair in panel-alignment stays byte
+for byte unchanged. What no snapshot sees: live SVG motion; no animation rule is moved here.
+
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
 the built sheet, never by count alone: a count can agree while a name is wrong.
