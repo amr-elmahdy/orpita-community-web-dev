@@ -76,10 +76,6 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   }
   
 }
-body[data-ui="identity"] .hero9 .h21-stats {
-  position: relative;
-  
-}
 @include motion-ok {
   body[data-ui="identity"] .work-tab {
     transition:

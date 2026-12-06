@@ -86,10 +86,6 @@
   color: $c-violet-73;
 }
 @include below-desktop {
-  .hero9 {
-    min-height: max(870px, 100svh);
-    padding: 125px $space-4 95px;
-  }
   .hero9.type-variant .h9-top {
     font-size: 0.75em;
   }

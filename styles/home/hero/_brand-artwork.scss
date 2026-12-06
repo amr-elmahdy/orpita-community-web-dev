@@ -168,11 +168,6 @@
   display: none;
 }
 @include below-desktop {
-  .hero9 {
-    min-height: 690px;
-    min-height: 94svh;
-    padding: 125px $space-4 105px;
-  }
   .hero9 h1 {
     font-size: 45px;
     line-height: 1.22;
@@ -294,11 +289,6 @@
   .hero9.type-variant .h9-final {
     font-size: 1em;
     letter-spacing: -0.055em;
-  }
-  .hero9 {
-    min-height: 740px;
-    min-height: 94svh;
-    padding: 125px $space-4 110px;
   }
   .h9-desc {
     font-size: $fs-sm;
