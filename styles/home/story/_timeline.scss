@@ -85,9 +85,7 @@
   .journey-news .nc-copy {
     padding: $space-3 $space-2;
   }
-  /* The artwork is full-bleed to the card's top and sides: the image fills the whole top area at
-     every width, cropped to the card, never padded inside it. */
-  .journey-news .im {
+  every width, cropped to the card {
     padding: 0;
   }
   .journey-news .nc-copy > .mono {

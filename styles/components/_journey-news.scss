@@ -1,0 +1,25 @@
+@use "../base/tokens" as *;
+
+// The journey news card image.
+// One file, one owner.
+
+  .journey-news .im {
+    height: 190px;
+  }
+
+  @include below-tablet {
+    .journey-news .im {
+      height: 160px;
+    }
+  }
+
+  .journey-news .im {
+    width: 100%;
+    display: block;
+  }
+
+  @include below-tablet {
+    .journey-news .im {
+      padding: 0;
+    }
+  }

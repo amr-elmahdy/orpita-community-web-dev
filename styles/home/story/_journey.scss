@@ -84,9 +84,7 @@
   line-height: 1.85;
   color: $c-violet-73;
 }
-.journey-news .im {
-  height: 190px;
-}
+
 .journey-news .im img {
   height: 100%;
   width: 100%;
@@ -137,16 +135,10 @@
   .journey-news .nc-copy {
     padding: $space-4;
   }
-  .journey-news .im {
-    height: 160px;
-  }
+  
   
 }
 
-.journey-news .im {
-  width: 100%;
-  display: block;
-}
 .journey-news .im > img {
   display: block;
   min-width: 100%;
