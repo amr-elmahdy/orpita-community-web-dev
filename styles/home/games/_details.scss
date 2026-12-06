@@ -67,19 +67,8 @@
 }
 .game-dossier {
   min-height: 100%;
-  padding: $space-7 $space-7 $space-6;
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  background: linear-gradient(140deg, $c-purple-8, $c-purple-1);
-  box-shadow: inset 0 1px $c-purple-7;
-  backdrop-filter: blur(24px);
 }
-.game-dossier h3 {
-  line-height: 1.18;
-  letter-spacing: -0.045em;
-  color: $c-purple-38;
-  margin: $space-3 0 $space-3;
-}
+
 .game-dossier dl {
   margin: $space-5 0 $space-5;
   border-top: 1px solid var(--line);

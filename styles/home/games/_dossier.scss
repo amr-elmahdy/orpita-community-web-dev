@@ -1,11 +1,14 @@
 @use "../../base/tokens" as *;
 /* v32 product dossier, contained scroll surface, unified actions */
-.game-dossier {
-  padding: $space-2;
-  overflow: hidden;
-  box-sizing: border-box;
-}
+
 .game-dossier h3 {
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  color: $c-purple-38;
+  margin: $space-3 0 $space-3;
+  display: flex;
+  align-items: center;
+  margin: $space-1 0 $space-2;
   min-height: 0;
   margin: $space-2 0 $space-3;
   font-size: $fs-2xl;
