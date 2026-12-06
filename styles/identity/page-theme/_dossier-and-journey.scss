@@ -29,7 +29,7 @@ body[data-ui="identity"] .journey:before {
   background: linear-gradient(var(--v3), $c-violet-23);
 }
 
-body[data-ui="identity"] .journey-next h3 {
+.journey-next h3 {
   color: var(--v5);
 }
 .journey-next .journey-dot {
