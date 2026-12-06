@@ -16,7 +16,7 @@ styles/
     shell.scss        shared page shell (.cp-*) and rules that belong to no single component
     game/             game page: hero, gallery, info dialog, ratings, comments, credits, news
     article/          news article page: hero, facts, people, navigation (rail, steps), content, CTA
-    notfound/         404 page ("Signal scanner": glitch bursts, radar sweep, pointer lean)
+    notfound/         404 page ("Signal scanner": continuous glitch with periodic intense bursts, radar sweep, pointer lean)
     games/            Games overview page: featured slider, grid and controls, overview and hero
 ```
 
