@@ -146,3 +146,16 @@ Probes and one-off scripts never enter the repo. Write them under /tmp or a giti
 stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
 before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`
 sat in a shell call that failed before it ran, and the following `git add -A` took the file in.
+
+## Content changes Amr authorised during the restructure
+
+A removal with no recorded reason reads as a regression to the next audit. Every content change that
+is his decision goes here, one line each: commit, what went, and the message that authorised it.
+
+- ab5365b, removed the jam method footnote "Category rank / total jam entries." from the game
+  dashboard, with its i18n string and both of its selector-list entries. Amr asked for it at
+  04:52:11 on 2026-12-06, WhatsApp wamid.HBgMMjAxMjAzMDc1OTAwFQIAEhggQUMzMEM1OTA2QkY5NUNFMzE2QUJCQjRBRTEyQzI4QTQ=;
+  the line about how the figure was calculated was broken and he wanted it gone rather than fixed.
+  Not a regression, do not restore it.
+- 41e60d8, removed the metrics tooltip sentence. Amr answered "remove it" (Arabic) at 05:04:17 on
+  2026-12-06. Not a regression, do not restore it.
