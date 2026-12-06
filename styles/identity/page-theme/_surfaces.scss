@@ -56,12 +56,3 @@ body::after {
     var(--bg) 90%
   );
 }
-.hero9 {
-  background: linear-gradient(
-    to top,
-    $c-violet-56 0,
-    $c-violet-53 32%,
-    $c-indigo-5 60%,
-    $c-clear 85%
-  );
-}

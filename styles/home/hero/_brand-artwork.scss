@@ -13,16 +13,6 @@
     filter: blur(0);
   }
 }
-.hero9 {
-  min-height: min(880px, 100svh);
-  padding: 140px $space-5 105px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  isolation: isolate;
-}
 .hero9:before {
   content: "";
   position: absolute;
