@@ -57,13 +57,7 @@
   body[data-ui="identity"] main .orp-roles .orp-role:nth-child(n + 5) {
     display: none;
   }
-  /* The stage image covers the frame: it is taller than the box and cropped, so no letterbox
-     band is left empty under it. */
-  body[data-ui="identity"] main #games .slide img {
-    object-fit: cover;
-    object-position: 50% 12%;
-    background: $c-ink-deep;
-  }
+  
 }
 nav > a:has(> img) + .orp-word {
   margin-inline-start: 4px;
