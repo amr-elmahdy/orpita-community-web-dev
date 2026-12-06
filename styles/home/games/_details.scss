@@ -33,7 +33,13 @@
   );
 }
 .info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   padding: $space-6 $space-6;
+  z-index: $z-3;
+  display: grid;
   gap: $space-2;
 }
 .info h3 {
@@ -89,10 +95,11 @@
 }
 @include desktop-up {
   .gs {
-    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
-    gap: $space-6;
-    align-items: start;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
+  gap: $space-6;
+  align-items: start;
+}
   .gside {
     align-self: stretch;
     display: block;
@@ -102,16 +109,18 @@
     aspect-ratio: 1.4;
   }
   .gthumbs {
-  }
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: $space-4;
+}
   .gt {
     aspect-ratio: 1.7;
   }
 }
 @include below-desktop {
   .info {
-    padding: $space-6;
-    gap: $space-2;
-  }
+  padding: $space-6;
+  gap: $space-2;
+}
   .info h3 {
     font-size: $fs-2xl;
   }
@@ -174,7 +183,8 @@
     );
   }
   .info {
-  }
+
+}
   .info h3 {
     font-size: $fs-2xl;
   }

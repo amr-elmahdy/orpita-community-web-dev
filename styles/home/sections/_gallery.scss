@@ -60,15 +60,7 @@
     transparent 65%
   );
 }
-.info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: $space-5;
-  z-index: $z-3;
-  display: grid;
-}
+
 .info > * {
   opacity: 0;
   transform: translateY(16px);

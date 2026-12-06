@@ -25,18 +25,11 @@
   .sh p {
     justify-self: end;
   }
-  .gs {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: $space-7;
-  }
+  
   .gstage {
     aspect-ratio: 16/11;
   }
-  .gthumbs {
-    grid-template-columns: repeat(5, 1fr);
-    margin-top: $space-4;
-  }
+  
   .gside {
     display: grid;
     gap: $space-3;
@@ -99,9 +92,7 @@
   .gstage {
     aspect-ratio: 1;
   }
-  .info {
-    padding: $space-4;
-  }
+  
 
   .btn {
     padding: $space-3 $space-5;
