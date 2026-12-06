@@ -27,6 +27,7 @@
 }
 
 #who-can-join .role .role-icon {
+  position: relative;
   width: 38px;
   height: 38px;
   border-radius: $radius-md;
@@ -46,6 +47,20 @@
   max-width: none;
   line-height: 1.35;
   color: var(--ink);
+}
+
+/* The identity badge geometry used to live in identity/glass-tabs/_tab-shapes.scss. */
+body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
+  right: -7px;
+  bottom: -6px;
+  top: auto;
+  transform: none;
+  font-size: 12px;
+  padding: $space-1 $space-1;
+  border-radius: $radius-xs;
+  background: var(--v3);
+  color: $c-white;
+  letter-spacing: 0.06em;
 }
 
 #who-can-join .roles-grid .role-icon .role-new {
@@ -138,3 +153,10 @@
   #who-can-join .roles-heading {
     margin-bottom: $space-5;
   }
+
+@include below-tablet {
+  body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
+    right: -6px;
+    bottom: -5px;
+  }
+}

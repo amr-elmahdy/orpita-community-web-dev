@@ -9,11 +9,6 @@ section > .wrap > p {
   color: var(--mute);
 }
 
-/* The game dossier half of this pair now lives in styles/components/_game-dossier.scss,
-   which owns the dossier. The role icon stays here. */
-.role-icon {
-  border: 0;
-}
 
 /* The body's surface: this block is the declared owner of the properties it sets here
    (background-color, the corner glow, color, font, overflow-x, font smoothing, and the flex

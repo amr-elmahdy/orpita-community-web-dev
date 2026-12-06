@@ -1,18 +1,2 @@
-// Split out of styles/identity/_glass-tabs.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
-
-/* v4: one-shape tabs, no outlines, deeper glass */
-/* The game dossier half of this pair now lives in styles/components/_game-dossier.scss,
-   which owns the dossier. The role icon stays here. */
-.role-icon {
-  background: linear-gradient(
-    145deg,
-    $c-violet-20,
-    $c-indigo-4
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(1.15);
-  backdrop-filter: blur(22px) saturate(1.15);
-  border: 0;
-  box-shadow: none;
-}
+// Empty on purpose: the role icon's glass surface now lives with the icon itself, in
+// styles/home/work-cycle/_accents-and-art.scss, which is the single writer of .role-icon.
