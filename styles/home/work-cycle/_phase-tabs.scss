@@ -33,10 +33,6 @@
   pointer-events: none;
 }
 
-.work-panel[hidden] {
-  display: none;
-}
-
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
@@ -57,11 +53,6 @@
   display: block;
   height: 100%;
   width: 100%;
-}
-.work-panel.upcoming {
-  background:
-    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
-    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
 }
 @keyframes work-reveal {
   from {

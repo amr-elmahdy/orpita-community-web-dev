@@ -20,11 +20,29 @@
   cursor: pointer;
 }
 
-// The hover rule in the identity layer lifts and tints the button; the border
-// stays the colour the rest state computes to, which is what the old cascade
-// produced before the border reset lost its extra specificity.
+// The identity layer tints the button on hover and on keyboard focus, and lifts
+// it on hover. The border colour is the identity violet: it used to be set twice,
+// once at violet-31 and once at violet-80, and violet-80 is the one that won.
+.hero9 .hero10-pause:focus-visible,
 .hero9 .hero10-pause:hover {
+  color: $c-violet-80;
   border-color: $c-violet-80;
+}
+
+@include hover {
+  .hero9 .hero10-pause:hover {
+    transform: scale(1.07);
+    background: $c-white-1a;
+  }
+
+  .hero10-pause {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
 }
 
 @include below-desktop {

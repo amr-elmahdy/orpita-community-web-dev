@@ -1,6 +1,3 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
 
-body[data-ui="identity"] .work-panel.orp-ghost {
-  animation: orpPanelOut 0.16s ease-in both;
-}
