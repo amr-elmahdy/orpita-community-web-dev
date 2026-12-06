@@ -15,14 +15,10 @@
   );
 }
 .hero9-content {
+  width: 100%;
+  max-width: 1050px;
+  position: relative;
   z-index: $z-3;
-}
-.hero9:after {
-  background: radial-gradient(
-    ellipse 60% 70% at 50% 20%,
-    color-mix(in srgb, var(--bg) 72%, transparent),
-    transparent 95%
-  );
 }
 @include below-desktop {
   #hero10-wave {

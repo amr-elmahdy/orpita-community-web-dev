@@ -6,26 +6,6 @@ body[data-ui="identity"] footer,
 body[data-ui="identity"] footer a {
   color: var(--mute);
 }
-.hero9:before {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 100%,
-      $c-purple-9,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 80% 60% at 50% 70%,
-      $c-violet-5,
-      transparent 75%
-    );
-}
-.hero9:after {
-  background: radial-gradient(
-    ellipse 60% 70% at 50% 20%,
-    $c-indigo-11,
-    transparent 95%
-  );
-}
 .hero9 .grad,
 .hero9 .h9-final,
 .h9-middle span {
