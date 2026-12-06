@@ -21,7 +21,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
   const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gm">
+      <PageShell locale={locale} messages={messages} path="games/" mainClassName="cp gm">
         <PageHero locale={locale} homeLabel={messages.pages.home} title="Games">
             <p className="gm-intro">Games our community made in game jams since {year}.</p>
             <ul className="gm-hero-stats">

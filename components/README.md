@@ -5,7 +5,7 @@ React components, grouped by where they are used.
 ```
 components/
   home/     one file per section of the home page
-  shared/   used on every page: Nav, Footer, Arrow, ExtArrow, ScrollProgress, PauseChip
+  shared/   used on every page: PageShell, SkipLink, Nav, Footer, Arrow, ExtArrow, ScrollProgress, PauseChip
   page/     inner pages
     GamePage.tsx, ArticlePage.tsx   page templates (they pick and order the blocks)
     Blocks.tsx, Icons.tsx   building blocks shared by both templates

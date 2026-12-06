@@ -102,6 +102,18 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   const ids = [...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
   check('No duplicate ids', new Set(ids).size === ids.length);
   check('skip link target exists', html.includes('id="main-content"'));
+  // The 404 is its own document (404.html), so it carries the shell's order itself: skip link, nav, main, footer.
+  const nf = fs.readFileSync('out/404.html', 'utf8');
+  const nfBody = nf.slice(nf.indexOf('<body'));
+  check('404 has the skip link before the nav', nfBody.indexOf('class="skip-link"') > -1 && nfBody.indexOf('class="skip-link"') < nfBody.indexOf('<nav'));
+  check('404 has the main landmark the skip link targets', /<main id="main-content"/.test(nfBody));
+  // The nav marks the page it is on, and the section a detail page sits in.
+  const navCurrent = (html) => [...html.matchAll(/<a class="orp-tr orp-ln" href="([^"]+)"( aria-current="page")?/g)].filter((m) => m[2]).map((m) => m[1]);
+  const navOf = (path) => navCurrent(fs.readFileSync(`out/${path}`, 'utf8'));
+  check('nav marks Games on the games page', JSON.stringify(navOf('en/games/index.html')) === '["/en/games/"]', JSON.stringify(navOf('en/games/index.html')));
+  check('nav marks Games on a game page', JSON.stringify(navOf('en/games/the-last-lantern/index.html')) === '["/en/games/"]', JSON.stringify(navOf('en/games/the-last-lantern/index.html')));
+  check('nav marks Seasons on the seasons page', JSON.stringify(navOf('en/seasons/index.html')) === '["/en/seasons/"]', JSON.stringify(navOf('en/seasons/index.html')));
+  check('nav marks nothing current on the 404', navCurrent(nf).length === 0, JSON.stringify(navCurrent(nf)));
   const missing = [...new Set([...html.matchAll(/(?:src|href)="(\/(?:images|fonts)\/[^"]+)"/g)].map((m) => m[1]))].filter((p) => !fs.existsSync('out' + p));
   check('Every local image/font referenced exists', missing.length === 0, missing.join(','));
   check('og image file exists', fs.existsSync('out/og-community.webp'));

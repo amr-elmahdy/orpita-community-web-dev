@@ -16,7 +16,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
   const latest = shortDate(Math.max(...all.map((a) => a.time)));
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gm nw">
+      <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">
         <PageHero locale={locale} homeLabel={messages.pages.home} title="News">
             <p className="gm-intro">Events, game news and devlogs from Orpita.</p>
             <ul className="gm-hero-stats">
