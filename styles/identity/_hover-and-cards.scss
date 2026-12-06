@@ -67,7 +67,7 @@
 }
 /* v24 cards react on hover; links/buttons inside stay in place (individual translate property counters the lift) */
 @include hover-motion {
-  body[data-ui="identity"] :is(.nc, .closing-path, .game-dossier) {
+  :is(.nc, .closing-path, .game-dossier) {
     transition:
       translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
       box-shadow 0.28s ease;
@@ -79,8 +79,7 @@
       0 26px 50px -22px $c-violet-38,
       inset 0 1px 0 $c-white-1f;
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier)
     :is(a, button) {
     translate: 0 0;
