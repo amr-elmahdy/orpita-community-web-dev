@@ -208,19 +208,11 @@
 }
 @include reduced-motion {
   
-  .work-tab,
   .work-tab .tab-icon {
     transition: none;
   }
 }
 @include reduced-motion {
-  .work-panel {
-    animation: none;
-    transition: none;
-  }
+  
 }
-.work-phase {
-  display: contents;
-  background: $c-white-0f;
-  border-color: $c-purple-18;
-}
+
