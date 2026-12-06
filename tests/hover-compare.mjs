@@ -6,6 +6,15 @@
 //
 // Start the build first: node tests/static-server.mjs out 4100
 //
+// Mode A, mandatory for every settled value: transitions and animations are
+// disabled by an injected stylesheet before any state is forced or any pointer
+// moves, and the read is taken in that state. It is injected once per page, right
+// after load and before the first row is touched. The one exception is reading a
+// transition or animation property itself, which needs transitions live and no
+// state forcing; this script reports no transition values, so it stays in mode A
+// throughout, and the settle floor it derives from transitionDuration reads 0
+// here for that reason.
+//
 // Why this exists: scripts/css-computed-snapshot.mjs runs with reduced motion and
 // never puts the pointer on anything, so it cannot see a `:hover` rule. This
 // script takes the `:hover` selectors out of the page's own stylesheets, hovers

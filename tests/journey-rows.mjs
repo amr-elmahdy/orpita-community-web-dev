@@ -4,6 +4,10 @@
 // (.timeline-node) with a real pointer, confirms host :hover before reading, waits
 // the settle with transitions off (mode A), reads the descendant .journey-title,
 // and records the attributes each read happened under.
+// Mode A, as defined for every settled value: transitions and animations are
+// disabled by an injected stylesheet before any state is forced or any pointer
+// moves, and the read is taken in that state. The stylesheet is injected once,
+// right after load and before the pointer moves.
 import puppeteer from 'puppeteer-core'
 
 const BASE = process.argv[2] || 'http://localhost:4100'
