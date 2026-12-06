@@ -556,6 +556,12 @@ async function snapshot() {
       const hovered = rows.filter((r) => r.state === 'hovered').length
       const moved = rows.filter((r) => r.state === 'hovered' && Object.keys(r.changed).length).length
       stats.push(`${path}@${width}: ${rows.length} hover selectors, ${hovered} hovered, ${moved} changed a value`)
+      // Progressive save. A pass over every page at both widths runs longer than
+      // one shell call is allowed, and a pass killed at the timeout used to lose
+      // every snapshot it had already taken. Writing after each page/width keeps
+      // finished snapshots on disk, so the remainder can be taken in a second run
+      // and merged, instead of restarting the whole pass.
+      if (SAVE) writeFileSync(SAVE, JSON.stringify(out))
     }
   }
   await browser.close()
