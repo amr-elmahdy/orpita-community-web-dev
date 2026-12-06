@@ -3,7 +3,13 @@
 // The site footer: one flush band across the page, on its own indigo wash, with
 // the brand block, the link columns and the Discord card inside it.
 footer {
+  position: relative;
+  z-index: $z-2;
+  margin-top: $space-10;
+  border-top: 1px solid var(--line);
+  padding: $space-7 0;
   color: var(--mute);
+  font-size: $fs-base;
 }
 
 footer a {
