@@ -71,6 +71,11 @@ into, and the files that no longer write it.
 | the eight `:is(main, header, nav) .btn` state rules | `styles/components/_buttons.scss` | `base/_button.scss` (file deleted) |
 | `.work-heading`, `.games-heading`, `.how-heading` | `styles/components/_work-heading.scss` | `home/work-cycle/_phase-tabs.scss`, `home/games/_details.scss`, `home/story/_archive-previews.scss`, `identity/page-theme/_type.scss` |
 | `.hero9` and `.hero` | `styles/components/_hero-shell.scss` | `home/_desktop.scss`, `home/hero/_content-height.scss`, `home/hero/_brand-artwork.scss`, `home/hero/_hero-core.scss`, `home/hero/_quiet-light.scss`, `identity/_hero-overrides.scss` |
+| `#join .closing-intro > .mono` | `styles/components/_mono-labels.scss` | `base/_closing-card.scss` |
+| `.nc p` | `styles/components/_news-card-text.scss` | `home/sections/_news-cards.scss`, `identity/page-theme/_type.scss` |
+| `.hero9 .h21-stats span` | `styles/components/_stat-label.scss` | `components/_typography.scss`, `home/hero/_pause-and-stat-labels.scss` |
+| `.gt.on` | `styles/components/_gallery-tile-on.scss` | `home/sections/_gallery.scss`, `identity/page-theme/_dossier-and-journey.scss` |
+| `.game-dossier dt`, `.game-dossier dd`, `.product-metrics` | `styles/components/_game-dossier.scss` | `components/_typography.scss`, `home/games/_details.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
@@ -129,7 +134,7 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 34 at the time of writing. Files 171, rules 2309,
+Duplicate selectors: 100 at the start of the queue, 24 at the time of writing. Files 177, rules 2319,
 `!important` 19 in the built stylesheet. The audit prints 21 because it scans source text: two of the
 hits are comments and it does not expand mixins. Correcting the script is a separate change. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.

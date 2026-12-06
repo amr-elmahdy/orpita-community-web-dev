@@ -47,8 +47,8 @@ change as easily as invent one.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 when the queue started, 34 now. Files 171, of which 44 are component owner
-files. Rules 2309. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
+Duplicate selectors: 100 when the queue started, 24 now. Files 177, of which 49 are component owner
+files. Rules 2319. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
 script prints 21 because it scans source text with a regular expression: two of those hits are comments
 and it does not expand mixins. 19 is the number to quote; correcting the script's label is a separate
 change. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
