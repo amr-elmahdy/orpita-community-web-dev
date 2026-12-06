@@ -55,18 +55,19 @@ into, and the files that no longer write it.
 | `.journey-news .nc` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
 | `.journey-news .nc-copy p` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `identity/page-theme/_type.scss` |
 | `.journey-step` | `styles/components/_journey-step.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
+| `.journey-news .nc-copy` and `.gp-news .nc-copy` | `styles/components/_news-card-copy.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `pages/game/_news.scss` |
 | `.journey-step:nth-last-child(2):before` | `styles/components/_journey-step.scss` | `home/story/_archive-previews.scss`, `home/story/_timeline.scss` |
 | `.roles-grid .role-icon .role-new` | `styles/components/_roles-grid.scss` | `home/story/_article-buttons.scss`, `identity/page-theme/_work-tabs.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
-- **`.journey-news .nc-copy`** is held, not folded. Folding it moved `padding-top` from 16px to 20px on
-  `/en/games/the-last-lantern` at 1280, on a `.nc-copy` inside `.journey-news` on the games page. The
-  competing write is on the game news card, not the story page, so the fold has to take that
-  occurrence too or keep the value it wins with. Held until that is understood, not patched.
 - **`.journey`** was folded and left the duplicate count unchanged. Its second write was inside a
   shared selector list, which the audit does not count as a duplicate. The fold is still right: one
   fewer writer. The metric is not the goal.
+- **`.journey-news .nc-copy`** and **`.gp-news .nc-copy`** are the same card under two page names, and
+  the two writes were overriding each other by file order. Folding the story name alone moved
+  `padding-top` from 16px to 20px on `/en/games/the-last-lantern` at 1280, because the game page's rule
+  only won by being imported later. They are now folded together into one file, which keeps both.
 - **`.gp-id h1`** shares one forced reduced-motion rule with `.gp-icon` and `.gp-meta`. Folding it alone
   put a second forced declaration in the compiled sheet for the same effect, so it waits for that
   group rule to be handled as a unit.
@@ -82,6 +83,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 74 at the time of writing. Files 166, rules 2314.
+Duplicate selectors: 100 at the start of the queue, 73 at the time of writing. Files 166, rules 2314.
 Every fold above is guard-identical on the 24 snapshots, and each commit names its own media-context
 result.
