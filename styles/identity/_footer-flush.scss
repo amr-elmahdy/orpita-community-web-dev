@@ -3,14 +3,6 @@
 .orp-foot .of-col a {
   width: auto;
 }
-@include below-tablet {
-  .orp-foot .of-col a {
-    padding: $space-3 $space-3;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-  }
-}
 @media (max-width: 1000px) {
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr 1fr;
