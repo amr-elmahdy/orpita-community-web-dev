@@ -15,15 +15,33 @@ writes `duplicates.md`, and nobody edits another lane's file.
    position, declarations and the `@media` block each rule sits in. A rule that moves without its
    media context is not the same rule.
 2. **Real-element computed style.** The same built site is compared element by element across every
-   route at phone and desktop width. Every element must compute the same values afterwards.
+   route at 390, 768, 899 and 1280. Every captured element must compute the same values afterwards.
 3. **Forced declarations.** `!important` is counted in the compiled sheet before and after. A count
    that rises means the fold is not done, even when the other two checks are quiet.
-4. **Breakpoint bands.** The element comparison samples two widths, so a rule that changes which
-   `@media` block it sits in can move between them unseen. Every commit is therefore also compared at
-   760, 800 and 899 pixels, against the build of its own first parent, because those are the edges the
-   tablet and desktop blocks switch at. One element is known to be nondeterministic there: the phase
-   panel on the join page animates in, and the frozen-animation state flips between runs of a single
-   build. It is called out rather than smoothed over; anything else at a band is a stop.
+4. **Breakpoint bands.** The guard includes 768 and 899 inside the tablet band, in addition to 390
+   and 1280. Keep each moved rule's media condition in the sheet enumeration as well, because samples
+   cannot prove every width. For the phase unit, inspect 759 and 760 on either side of its boundary.
+
+For a deletion, use a separate commit before moving its surviving unit. Build its first parent,
+enumerate every compiled rule with the subject and its media context, and name the winner of every
+deleted property on real elements. Then rebuild after deletion, record the subject-rule count and
+total walked-rule count, and verify the deleted declaration copies are gone. The repo guard must
+compare identical against that first-parent build. `146ae7d` is the worked example: phase-subject
+active rules 3 to 1, all walked rules 1854 to 1852, with both removed copies absent and computed values
+unchanged. Counts alone do not prove a deletion safe.
+
+The guard behind all four checks is `scripts/css-computed-snapshot.mjs`, and its reference figures are
+48 page snapshots - 12 routes at 390, 768, 899 and 1280 - covering 17392 styled elements. Elements with
+a class or an id are keyed by document index, a bare tag by its path, and bare tags are capped at 80
+per tag per page and width. Run time is machine-dependent, about 75 seconds on the machine it was
+written for; it is not a property of the guard, and a faster run on another box measures the same
+things.
+
+Confirmed harness nondeterminism: the 08:54 capture at `59134e2` recorded `/en/games` at 1280
+with `div.wrap` side margins `0px` rather than `90px`; a rebuild and repeat capture agreed, and another
+lane saw the same issue on another page. Until the guard's double-capture check lands, repeat any
+1280 `div.wrap` margin difference before calling it either a tree change or capture noise. Nothing
+in the tree was fixed, and the underlying timing cause has not been established.
 
 What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
 states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
@@ -56,6 +74,8 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | the commit that carries this document | `.game-dossier dl` and `.game-dossier dl > div` | `components/_game-dossier.scss` | `home/games/_details.scss` |
 | `f82f3a1` | `body[data-ui="identity"] .work-phase:not(.is-active)` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
 | this commit | `@keyframes orpPanelOut` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
+| `146ae7d` | the two dead `.work-phase.is-active` copies, `border-color` and `box-shadow` | nothing moves; both are deleted | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss` |
+| this move commit | `.work-phase` root and below-tablet rules, completing the phase unit | `components/_work-panels.scss` | `home/work-cycle/_accents-and-art.scss` |
 
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
@@ -102,8 +122,29 @@ evidence that covered it instead.
 - this commit, the panel-out keyframes: nothing the comparison can see. Top level with no media
   context, text unchanged, proved by a sheet diff that shows the block gone from one index and present
   at another, byte-identical.
+- `146ae7d`, the two dead `.work-phase.is-active` copies: nothing at all, because they never won a
+  declaration. Both sat in the 759 band only, and every property they set - `border-color` and
+  `box-shadow` - is set again by `components/_work-panels.scss` later in the same band at the same
+  0,2,0. The evidence is the resolved order read out of the compiled sheet at 390 and 759, where both
+  rules appear only as beaten candidates, plus the element comparison, identical with the deletion
+  stashed and restored.
 
 ## Exceptions, and why they are exceptions
+
+### Phase unit move after `146ae7d`
+
+The root `.work-phase` leads the phase section, before the below-tablet rules. Moving it after those
+rules would overwrite their idle background and border-color below 760. The build combines the two
+adjacent below-tablet `.work-phase` rules into one, dropping earlier losing declarations; this is
+compiler output, not a hand edit. Walked rules change from 1852 to 1851. The root declarations remain
+identical, the media condition remains max-width 759, and the repo guard compares against `146ae7d`.
+The JS active-state toggle and its transition remain outside the static guard; no hover selector is
+changed by this move. Against a post-deletion `146ae7d` capture, the repo guard is identical across
+48 snapshots and 17392 elements. Compiled `!important` remains 19 to 19, the 97 hover-rule entries
+including their media contexts and declarations match, and all 43 component `@use` names match the
+43 partial filenames. A supplementary all-computed-property check of all three phases also agrees
+at 390, 759, 760 and 899; it supplements, rather than replaces, the repo guard.
+
 
 ### The two-subject list split at `742f833`
 
@@ -245,9 +286,15 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
   and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
-- `.work-phase:not(.is-active)` now has one owner. `.work-phase.is-active` is still written outside its
-  owner by `home/work-cycle/_glass-surface.scss`, `home/work-cycle/_phase-tabs.scss` and
-  `home/work-cycle/_accents-and-art.scss` - the last two are AI 1's right now.
+- `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
+  `components/_work-panels.scss` as their owner. The root phase rule precedes its below-tablet block
+  so it cannot override that block's background or border-color at 759. The border remains
+  `border: 1px solid var(--line)`: pending substitution makes its CSSOM longhands empty, so do not
+  split the shorthand. The identity copy stays whole in the compiled comma list and still wins the
+  idle background at 0,3,1; see the specificity-copy exception above.
+  Every active-phase rule is inside max-width 759: at 760 and 899 the phase collapses to `*` plus
+  one root `.work-phase` rule. This is a finding, not missing evidence. The active/idle surface unit
+  lives below that boundary, checked at 390 and 759.
 - `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
   `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
   lane must not touch.
