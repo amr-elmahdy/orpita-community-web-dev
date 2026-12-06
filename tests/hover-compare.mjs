@@ -36,6 +36,10 @@
 //     behaves differently on its second or later match is not covered.
 //   - Transitions are waited out, but a hover rule that starts an infinite
 //     animation is read at whatever frame the wait lands on.
+//   - Fonts: every snapshot waits for document.fonts.ready (capped at 1500ms)
+//     before the first read and records the gate as env.fontsGate with
+//     env.fontsStatus. A late webfont swap reflows the page, so a read taken
+//     before it lands describes a different layout.
 import puppeteer from 'puppeteer-core'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
@@ -335,6 +339,17 @@ async function snapshot() {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
       if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
       if (MODE_A) await page.addStyleTag({ content: MODE_A_CSS })
+      // Fonts gate. A webfont that swaps in after load reflows the page and moves
+      // every box under the pointer, so a read taken before it lands is a read of a
+      // different layout: two harnesses can report the same build tens of pixels
+      // apart and both be honest. The gate is document.fonts.ready, capped so a
+      // font that never resolves cannot hang the pass, recorded on every row as
+      // env.fontsGate. A page-height difference is a smoke alarm for that, never
+      // evidence of a styling change on its own.
+      const fontsGate = await page.evaluate(() => Promise.race([
+        document.fonts ? document.fonts.ready.then(() => 'document.fonts.ready') : Promise.resolve('no-fonts-api'),
+        new Promise((r) => setTimeout(() => r('capped-1500ms'), 1500)),
+      ]).catch(() => 'error'))
       await settle(page)
       if (HYDRATED) await settle(page, 4000)
       const env = await page.evaluate(() => ({
@@ -342,7 +357,9 @@ async function snapshot() {
         tabletUp: matchMedia('(min-width: 760px)').matches,
         hoverMedia: matchMedia('(hover: hover)').matches,
         pointerFine: matchMedia('(pointer: fine)').matches,
+        fontsStatus: document.fonts ? document.fonts.status : 'no-fonts-api',
       }))
+      env.fontsGate = fontsGate
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
       for (const rule of rules) {
