@@ -33,7 +33,19 @@
   object-fit: cover;
   display: block;
 }
-
+#story .journey-news .im .archive-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+#story .journey-news .archive-art > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 #story .journey-news .archive-caption {
   inset: 22px;
   max-width: 66%;
@@ -42,18 +54,33 @@
 #story .journey-news .archive-caption strong {
   font-size: $fs-xl;
 }
-
+#story .journey-news .nc-copy {
+  padding: $space-6;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 #story .journey-news .nc-copy p {
   margin: 0 0 $space-5;
 }
-
+.timeline-scroll {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+}
+.timeline-scroll .journey-step,
+.timeline-scroll .journey-next {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
 @include below-desktop {
   #hero12-mascots {
     display: none;
   }
 }
 @include below-tablet {
-  
+  #story .journey-news .nc-copy {
+    padding: $space-5;
+  }
   #story .journey-news .nc-copy h3 {
     font-size: $fs-lg;
     line-height: 1.45;

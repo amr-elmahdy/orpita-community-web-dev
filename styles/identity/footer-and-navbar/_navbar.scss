@@ -17,7 +17,22 @@
   .orp-word {
     display: block;
   }
+  nav > img {
+    margin-inline-end: 0;
+  }
 }
-nav .nl a:is(:hover, :focus-visible) {
+@include tablet-up {
+  nav .nl {
+    gap: $space-1;
+    display: flex;
+  }
+}
+body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible) {
   color: $c-white;
+}
+@include below-tablet {
+  nav .btn.sm {
+    padding: $space-2 $space-3;
+    white-space: nowrap;
+  }
 }

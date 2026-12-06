@@ -14,8 +14,39 @@
   gap: $space-2;
   margin-top: $space-1;
 }
+.info .game-actions .btn {
+  margin: 0;
+  gap: $space-3;
+  min-height: 33px;
+  padding: $space-2 $space-3;
+  font-size: $fs-2xs;
+  background: $c-violet-17;
+}
+.info .game-actions .btn.s {
+  background: $c-indigo-5;
+}
+.game-dossier {
+  min-height: 650px;
+}
+.game-dossier h3 {
+  min-height: 66px;
+}
+.game-dossier dl > div {
+  padding: $space-2 0;
+  min-height: 36px;
+  align-items: center;
+}
 
 @include desktop-up {
+  .game-dossier {
+    height: var(--game-panel-height, 620px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: $c-purple-20 transparent;
+  }
+
   .game-actions {
     gap: $space-2;
   }
@@ -27,11 +58,53 @@
   .game-actions {
     gap: $space-2;
   }
-  
+  .info .game-actions .btn {
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+  }
 
-  
+  .info h3 {
+    margin-bottom: 0;
+  }
   .games-all {
     margin-top: $space-6;
+  }
+}
+
+.thumb-progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: $z-3;
+}
+.thumb-progress rect {
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  x: 1.5px;
+  y: 1.5px;
+  rx: 11px;
+  ry: 11px;
+  fill: none;
+  stroke: $c-purple-29;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 * (1 - var(--game-progress)));
+  opacity: 0;
+}
+
+@include desktop-up {
+  .thumb-progress rect {
+    rx: 9px;
+    ry: 9px;
+  }
+}
+@include reduced-motion {
+  .thumb-progress {
+    display: none;
   }
 }
 

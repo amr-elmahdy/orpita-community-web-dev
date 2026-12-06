@@ -116,7 +116,12 @@
   width: 24px;
   height: 24px;
 }
-
+.as-card h3 {
+  margin: 0;
+  font-size: $fs-lg;
+  line-height: 1.25;
+  color: var(--v5);
+}
 .as-body {
   display: flex;
   flex: 1;
@@ -143,7 +148,9 @@
   align-self: flex-start;
   margin-top: auto;
 }
-
+.as-card .btn {
+  min-height: 44px;
+}
 @include desktop-up {
   /* The closing call to action ends this page too: intro on top, the two routes side by side. */
   main.jn #join.closing-connect {
@@ -164,7 +171,9 @@
   .jn-apply-lead {
     margin-bottom: $space-7;
   }
-  
+  .as-card .btn {
+    min-height: 0;
+  }
   .as-track {
     gap: $space-5;
   }
@@ -172,7 +181,9 @@
     flex-basis: 336px;
     padding: $space-6 $space-6 $space-6;
   }
-  
+  .as-card h3 {
+    font-size: $fs-lg;
+  }
   .as-ico {
     width: 58px;
     height: 58px;

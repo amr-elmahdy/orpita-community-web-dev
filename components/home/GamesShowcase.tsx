@@ -301,7 +301,7 @@ export default function GamesShowcase({
         </div>
         <div className="section-action games-all">
           <a
-            className="btn section-primary"
+            className="btn"
             href={allGamesHref}
           >
             {t.seeAll} <Arrow />

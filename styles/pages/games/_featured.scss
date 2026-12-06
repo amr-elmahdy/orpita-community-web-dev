@@ -80,7 +80,14 @@
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px $c-black-88;
 }
-
+.gm-slide-id h3 {
+  margin: 0 0 $space-2;
+  font-size: clamp($fs-xl, 6vw, $fs-3xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--v5);
+}
 .gm-slide-meta {
   display: flex;
   flex-wrap: wrap;
@@ -124,7 +131,11 @@
   gap: $space-2;
   padding: $space-3 $space-4 $space-5;
 }
-
+.gm-slide-actions .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+  white-space: nowrap;
+}
 .gm-dots {
   display: flex;
   justify-content: center;
@@ -209,7 +220,9 @@
   .gm-slide-actions {
       padding: $space-4 $space-6 $space-6;
     }
-  
+  .gm-slide-actions .btn {
+      flex: 0 0 auto;
+    }
 }
 .gm-feat {
   position: relative;
@@ -288,6 +301,7 @@
       transform: scale(1.08);
     }
 }
+
 
 /* Below the desktop breakpoint the track is as tall as its tallest slide, and a shorter slide
    used to leave the bottom of its artwork showing under the panel. The media band now takes

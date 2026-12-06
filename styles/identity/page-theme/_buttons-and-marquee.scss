@@ -2,3 +2,42 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
+body[data-ui="identity"] .btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  box-shadow:
+    0 14px 34px -14px $c-violet-48,
+    inset 0 1px $c-white-40;
+}
+body[data-ui="identity"] .btn.s,
+body[data-ui="identity"] .section-action .btn,
+body[data-ui="identity"] .journey-news .btn,
+body[data-ui="identity"] #story .btn:not(.s),
+body[data-ui="identity"] .info .btn {
+  background: $c-violet-18;
+  color: $c-white;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body[data-ui="identity"] .info .game-actions .btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+}
+
+body[data-ui="identity"] .mq .mqt span,
+body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
+  color: var(--mute);
+}
+.mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--v3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--v3);
+  display: none;
+  background: $c-accent-mid;
+  box-shadow: 0 0 14px $c-accent-mid;
+}

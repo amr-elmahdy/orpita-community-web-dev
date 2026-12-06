@@ -1,10 +1,7 @@
 @use "tokens" as *;
-// The button: one definition and its two variants. This partial loads with the base layer, at the
-// top of the sheet, which is where main had it: every contextual override that restyles the
-// button (hero actions, game actions, join cards, nav, page action rows) has to beat it, and it
-// can only do that if it comes later. Those overrides load at the end of the components block, in
-// components/_button-overrides.scss.
-
+// The button. One definition and its two variants; every contextual override (hero actions,
+// game actions, join cards, nav) lives with the component that owns it and is listed at the
+// bottom of this file so phase 4 can fold them in one at a time.
 .btn {
   --x: 0px;
   --y: 0px;
@@ -22,35 +19,81 @@
   cursor: pointer;
   overflow: hidden;
   background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
-  box-shadow: 0 16px 40px -14px $c-indigo-12,
+  box-shadow:
+    0 16px 40px -14px $c-indigo-12,
     inset 0 1px $c-white-55;
   transform: translate(var(--x), var(--y));
-  transition: transform 0.3s var(--ease),
+  transition:
+    transform 0.3s var(--ease),
     box-shadow 0.4s;
-
-  @include below-desktop {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
-}
-
-.btn:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
-  transform: skewX(-22deg);
-  transition: left 0.8s var(--ease);
-  display: none;
 }
 
 .btn:hover:before {
   left: 140%;
 }
+
 .btn.sm {
   padding: $space-2 $space-4;
   font-size: $fs-sm;
 }
+
+// The button's states, folded in from the identity layer so one file owns the button:
+// hover, focus-visible, the secondary tint and the transition set.
+:is(main, header, nav) .btn {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+:is(main, header, nav) .btn .link-arrow {
+  transition: transform 0.25s ease;
+}
+:is(main, header, nav)
+  .btn:is(:hover, :focus-visible)
+  .link-arrow {
+  transform: translateX(4px);
+}
+:is(main, header, nav)
+  .btn:not(.s):is(:hover, :focus-visible) {
+  background: $c-violet-64;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px -14px $c-violet-52,
+    inset 0 1px 0 $c-ink-6;
+}
+:is(main, header, nav)
+  .btn:not(.s):active {
+  transform: translateY(0);
+}
+:is(main, header, nav)
+  .btn.s:is(:hover, :focus-visible) {
+  background: $c-violet-30;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px $c-violet-44;
+}
+:is(main, header, nav)
+  #join
+  .closing-path:first-child
+  .btn:is(:hover, :focus-visible) {
+  background: $c-violet-82;
+  color: $c-violet-deep;
+  box-shadow: 0 18px 38px -14px $c-black-88;
+}
+:is(main, header, nav) .btn:before {
+  background: linear-gradient(
+    100deg,
+    transparent,
+    $c-ink-6,
+    transparent
+  );
+}
+
+// Override sites that restate the button's geometry, for phase 4 to fold in:
+//   identity/_01-base-identity.scss, _02-glass-tabs, _03-closing-cta, _06, _07, _16
+//   home/_desktop.scss             tighter padding at the desktop breakpoint
+//   home/games/_dossier.scss       glass secondary, arrow sizing
+//   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
+//   pages/*/                       per-page action rows

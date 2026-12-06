@@ -3,8 +3,21 @@
 // --- phase-tabs ---
 // How we work: connected phase tabs, glass outline, the work art and roles.
 /* v24: connected phase tabs, stacked accordions on small screens. */
-
-
+.season-cycle {
+  position: relative;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.work-heading {
+  margin-bottom: $space-8;
+  max-width: 570px;
+}
+.work-heading h2 {
+  font-size: clamp(38px, 5.1vw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin-bottom: $space-5;
+}
 .work-heading p {
   max-width: 445px;
   font-size: $fs-base;
@@ -12,6 +25,28 @@
   color: $c-violet-73;
 }
 
+.workflow:before {
+  content: "";
+  position: absolute;
+  width: 55%;
+  height: 75%;
+  right: 4%;
+  top: 5%;
+  background: $c-violet-10;
+  filter: blur(85px);
+  z-index: $z-below;
+  pointer-events: none;
+}
+
+.work-panel[hidden] {
+  display: none;
+}
+.work-panel h3 {
+  font-size: clamp($fs-xl, 2.65vw, $fs-3xl);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: $space-5;
+}
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
@@ -20,6 +55,23 @@
 }
 .work-panel p + p {
   margin-top: $space-3;
+}
+.phase-art {
+  display: block;
+  width: 100%;
+  height: 137px;
+  margin-top: $space-6;
+  overflow: visible;
+}
+.phase-art svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.work-panel.upcoming {
+  background:
+    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
+    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
 }
 @keyframes work-reveal {
   from {
@@ -30,31 +82,62 @@
   }
 }
 @include below-tablet {
-
-  
-  
+  .season-cycle {
+    padding-top: $space-10;
+    padding-bottom: $space-10;
+  }
+  .work-heading {
+    margin-bottom: $space-6;
+  }
+  .work-heading h2 {
+    font-size: $fs-3xl;
+    margin-bottom: $space-4;
+  }
   .work-heading p {
     font-size: $fs-sm;
     line-height: 1.85;
     max-width: 310px;
   }
   
-  /* .work-phase.is-active used to set border-color and box-shadow here. The same
-     element's border and shadow are set again by components/_work-panels.scss, later
-     in the sheet at the same 0,2,0, so this copy never won a single declaration.
-     Dropped as dead; the compiled sheet before this commit shows both properties
-     resolved from _work-panels.scss at 390 and 759, and neither rule exists above 759. */
+  .workflow:before {
+    width: 90%;
+    height: 60%;
+    right: -10%;
+    top: 12%;
+  }
+  
+  .work-phase.is-active {
+    border-color: $c-purple-21;
+    box-shadow:
+      0 0 36px -20px $c-purple-26,
+      inset 0 1px $c-white-13;
+  }
   
 
   
   
   
   
-  
+  .work-panel h3 {
+    font-size: $fs-xl;
+    line-height: 1.24;
+    margin-bottom: $space-4;
+  }
   .work-panel p {
     font-size: $fs-xs;
     line-height: 1.95;
   }
-
+  .phase-art {
+    height: 150px;
+    margin-top: $space-5;
+    overflow: hidden;
+  }
+  .phase-art svg {
+    width: 170%;
+    margin-left: -35%;
+  }
+}
+@include reduced-motion {
+  
 }
 

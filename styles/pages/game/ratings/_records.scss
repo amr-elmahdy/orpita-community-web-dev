@@ -2,6 +2,7 @@
 @use "../../../base/tokens";
 /* Records */
 
+
 .gp-wreath-inner small {
   font: 500 clamp(8px, 2.4vw, 12px) / 1 "JetBrains Mono", monospace;
   letter-spacing: 0.16em;
@@ -10,7 +11,6 @@
 }
 
 .gp-record-rank {
-  color: var(--mute);
   font-size: $fs-2xs;
 }
 .gp-keys {
@@ -50,13 +50,9 @@
   stroke-linejoin: round;
 }
 .gp-big-star .gp-star {
-  grid-area: 1 / 1;
   filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--v4) 33%, transparent));
 }
 .gp-big-star b {
-  grid-area: 1 / 1;
-  color: var(--ink);
-  padding-top: 0;
   font-size: $fs-3xl;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -67,12 +63,13 @@
   color: var(--mute);
   letter-spacing: 0;
 }
-.gp-cats li {
+.gp-overall small {
   display: block;
-  align-items: baseline;
-  gap: $space-2;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+  font: 500 10.5px/1.4 "JetBrains Mono", monospace;
+  color: var(--mute);
+  margin-top: $space-1;
+}
+.gp-cats li {
   padding: $space-2 0;
 }
 .gp-cat-head {
@@ -98,18 +95,8 @@
 .gp-bar {
   display: block;
   width: 100%;
-  flex: 1;
-  min-width: 0;
-  height: 6px;
-  border-radius: $radius-sm;
-  background: $c-white-1a;
-  overflow: hidden;
 }
 .gp-bar i {
-  display: block;
-  height: 100%;
-  border-radius: $radius-sm;
-  background: linear-gradient(90deg, var(--v3), var(--v5));
   transform-origin: left center;
   animation: gp-grow 0.9s var(--ease) both;
 }
@@ -146,7 +133,7 @@
     }
 }
 @include tokens.reduced-motion {
-  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-banner, .gp-summary, .gp-records li {
+  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-actions .btn, .gp-banner, .gp-ratings-grid, .gp-summary, .gp-records li {
       animation: none !important;
     }
 }
@@ -155,7 +142,5 @@
   fill: var(--v4);
 }
 .gp-big-star .gp-star-line {
-  stroke: var(--v4);
-  stroke-width: 0.8;
   stroke-opacity: 0.3;
 }
