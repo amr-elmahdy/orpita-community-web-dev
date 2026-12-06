@@ -10,3 +10,11 @@
   overflow: visible;
 }
 
+/* Left in the page layer by the s30-story fold: moved to the component layer it would sit after
+   the home page's own .journey-news top margin and win, which lifted the story news block 16px
+   on a phone. It stays here so that margin keeps its winner. */
+@include below-tablet {
+  .journey-news {
+    margin-top: $space-9;
+  }
+}

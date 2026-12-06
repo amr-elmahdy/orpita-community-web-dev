@@ -417,12 +417,26 @@ in is named as the owner, which is the exception this file already records.
 
 ### Outstanding, with what remains
 
-- **The story and journey group.** `home/story/_journey.scss`, `_timeline.scss`, `_archive-previews.scss`
-  and `_news-cards.scss` still write subjects whose owner is `components/_story-cards.scss`,
-  `_journey-news.scss` and `_timeline.scss`. What remains is the move itself: four page files into the
-  component owners, as one unit with the full guard before and after, because the page layer sits
-  before the component layer and every moved rule starts winning fights it used to lose. Not started in
-  the `s28-ownership` window, which ran without the guard.
+Nothing is outstanding. The last item, the story and journey group, closed on `s30-story`; see below.
+
+### Closed on `s30-story`
+
+One commit, pushed, off `main` at `b8c9047`. `home/story/_journey.scss`, `_timeline.scss`,
+`_archive-previews.scss` and `_news-cards.scss` folded into `components/_journey-news.scss`,
+`_timeline.scss` and `_story-cards.scss`, each file's block placed above the rules already in its
+owner so its order against them is the one it had. `_article-buttons.scss` stays, the only page-layer
+file left in `home/story/`.
+
+The guard was the full computed snapshot: 12 pages at 390, 768, 899 and 1280, 17,488 styled elements,
+identical before and after. Getting there took three folds, and two are worth recording because they
+are the page-before-component trap this item was held for:
+
+| What flipped | Why | How it closed |
+| --- | --- | --- |
+| `.journey-news .news` margin reset and phone grid | In the component layer they came after `pages/game/_news.scss` and beat `.gp-news .news` at equal specificity, which collapsed the game page's news cards from a 360px column to three 111px ones | `pages/game/_news.scss` now writes `.gp-news.journey-news .news`, naming the block's own two classes, so the page keeps its values |
+| `.journey-news` top margin at 390 | Moved, it came after the home page's own top margin for the story news block and lifted it from 40px to 56px | The rule went back to the page layer, `home/story/_article-buttons.scss`, with the reason written where it lives |
+
+Both are recorded in the files themselves, not only here.
 
 ## The `.workflow:before` and `.work-glass` group
 

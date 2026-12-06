@@ -15,7 +15,9 @@
   padding-top: 0;
 }
 
-.gp-news .news {
+/* The story section's own .journey-news .news rules now live in the component layer, after this
+   page layer, so this selector names the block's own two classes to keep the game page's values. */
+.gp-news.journey-news .news {
   display: grid;
   grid-template-columns: minmax(0, 360px);
   gap: $space-4;
@@ -23,7 +25,9 @@
   overflow: visible;
 }
 @include tokens.tablet-up {
-  .gp-news .news {
+  /* The story section's own .journey-news .news rules now live in the component layer, after this
+   page layer, so this selector names the block's own two classes to keep the game page's values. */
+.gp-news.journey-news .news {
       grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
     }
 }
