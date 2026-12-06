@@ -109,6 +109,9 @@
   gap: $space-1;
 }
 .gp-wreath-inner b {
+  color: var(--ink);
+  line-height: 1.15;
+  max-width: none;
   font-size: clamp($fs-lg, 5.4vw, $fs-2xl);
   text-shadow: 0 0 14px color-mix(in srgb, var(--v4) 60%, transparent);
 }
