@@ -78,6 +78,12 @@ const PIN_CSS = arg('pin-css', '')
 // window returns the at-rest colour for both builds. `--no-mode-a` exists to
 // diagnose a read, never to report one.
 const MODE_A = !process.argv.includes('--no-mode-a')
+// Two harness modes, labelled on every row. Static aborts scripts: valid for pure
+// CSS rows and for state held in the HTML. Hydrated lets the app run and waits for
+// it to settle: required for any row whose state is set by JavaScript, because a
+// script-aborted page never sets it and the row then reports a state the element
+// never has in a browser.
+const HYDRATED = process.argv.includes('--hydrated')
 const MODE_A_CSS = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 
 const EXCLUDED = new Map([
@@ -283,7 +289,8 @@ async function snapshot() {
   await page.setRequestInterception(true)
   page.on('request', (req) => {
     const type = req.resourceType()
-    if (type === 'image' || type === 'media' || type === 'font' || type === 'script') req.abort()
+    const blocked = type === 'image' || type === 'media' || type === 'font' || (!HYDRATED && type === 'script')
+    if (blocked) req.abort()
     else req.continue()
   })
   const out = {}
@@ -295,6 +302,12 @@ async function snapshot() {
       if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
       if (MODE_A) await page.addStyleTag({ content: MODE_A_CSS })
       await settle(page)
+      if (HYDRATED) await settle(page, 4000)
+      const env = await page.evaluate(() => ({
+        innerWidth: window.innerWidth,
+        tabletUp: matchMedia('(min-width: 760px)').matches,
+        hoverMedia: matchMedia('(hover: hover)').matches,
+      }))
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
       for (const rule of rules) {
@@ -352,13 +365,14 @@ async function snapshot() {
           try {
             if (!handle) throw new Error('no handle')
             await handle.hover()
-          } catch {
+          } catch (error) {
             rows.push({
               selector: part,
               index,
               media: rule.media,
               mediaMatched,
               state: 'hover-failed',
+              error: String((error && error.message) || error).slice(0, 200),
               modeA: MODE_A,
               readMode: 'real-pointer',
               hostState: await readHostState(page, sel, index),
@@ -407,7 +421,7 @@ async function snapshot() {
           }
         }
       }
-      out[`${path}@${width}`] = rows
+      out[`${path}@${width}`] = rows.map((r) => ({ ...r, harness: HYDRATED ? 'hydrated' : 'static', env }))
       const hovered = rows.filter((r) => r.state === 'hovered').length
       const moved = rows.filter((r) => r.state === 'hovered' && Object.keys(r.changed).length).length
       stats.push(`${path}@${width}: ${rows.length} hover selectors, ${hovered} hovered, ${moved} changed a value`)
