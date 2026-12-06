@@ -1,0 +1,29 @@
+@use "../base/tokens" as *;
+
+// The story page's chapter card and its journey news cards. Both are one glass
+// shape: a soft violet-to-indigo wash over a blurred backdrop, no border and no
+// shadow, with the image plate filled to the card's own accent.
+.chapter-card {
+  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+
+#story .journey-news .nc {
+  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+
+#story .journey-news .im,
+.nc .im:after {
+  background-color: var(--v1);
+}
+
+#story .journey-news .nc .mono {
+  color: var(--mute);
+}
