@@ -31,6 +31,19 @@ snapshots at 390 and 1280, 4,458 elements, identical before a push.
 - `.ar-chips`: the animation moved from the article hero into the article content file, which is the
   `.ar-chips` owner. The hero keeps `.ar-dek`. The reduced-motion block moved with it, so the media
   context of every moved rule is unchanged.
+- `.product-metrics span` and `.product-metrics strong`: typography is the owner. The game details
+  file's rules were deleted and their layout declarations moved into standalone typography rules.
+  - Removed dead declarations: `color: $c-purple-34` and `color: $c-accent-text` from the game
+    details rules, reason: typography sets `var(--mute)` and `var(--ink)` later, so those values
+    never reached the page.
+- `.slide:after`: the game details file is the owner. The gallery file's `content`, `position` and
+  `inset` moved there; its gradient was already overridden by the later details gradient. Both rules
+  were top-level, so the media context is unchanged.
+- `.gp-overall small`: the rankline file is the owner (last of the ratings files in cascade order).
+  The records file's rule moved into it, with the `font` shorthand first so the rankline
+  `font-size` still wins inside the merged rule.
+- `.gp-record-name`: the ratings tabs file is the owner (after summary). The summary rule moved into
+  it.
 
 ## Ownership declared
 
