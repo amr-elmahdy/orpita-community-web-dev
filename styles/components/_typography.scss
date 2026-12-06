@@ -3,6 +3,26 @@
 // The page typography: the dossier terms, the mono labels and the journey title.
 // One owner for these selectors; the values are the ones the site renders today.
 
+// h2.section-title + p, folded from home/story/_archive-previews.scss. One block per source
+// occurrence, each in its own media context, in the order the sheet resolved them.
+h2.section-title + p {
+  font-family: $font-display;
+  font-size: $fs-base;
+  line-height: 1.85;
+  color: $c-violet-73;
+  margin: $space-5 0 0;
+  max-width: 590px;
+  text-align: left;
+}
+
+@include below-tablet {
+  h2.section-title + p {
+    font-size: $fs-xs;
+    margin-top: $space-4;
+    line-height: 1.85;
+  }
+}
+
 h2.section-title + p {
   color: var(--mute);
 }
