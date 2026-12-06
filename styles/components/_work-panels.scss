@@ -52,6 +52,46 @@
   }
 }
 
+.work-panel[hidden] {
+  display: none;
+}
+
+.work-panel.upcoming {
+  background:
+    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
+    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
+}
+
+@include tablet-up {
+  .work-panel.upcoming {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    border-radius: $radius-xl;
+  }
+
+  .work-panel:not([hidden]) {
+    animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+  }
+}
+
+body[data-ui="identity"] .work-panel.orp-ghost {
+  animation: orpPanelOut 0.16s ease-in both;
+}
+
+@include hover-motion {
+  .work-panel {
+    transition: box-shadow 0.3s ease;
+  }
+
+  main .work-panel:hover {
+    box-shadow:
+      0 30px 60px -28px $c-violet-38,
+      inset 0 1px 0 $c-white-1a;
+  }
+}
+
 .work-panel,
 .work-panel.upcoming,
 .work-phase:nth-last-child(n) .work-panel {
