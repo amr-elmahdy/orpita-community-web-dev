@@ -232,7 +232,7 @@
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-12;
+  background: $c-white-14;
   color: var(--ink);
   font-size: $fs-sm;
   font-weight: 600;
@@ -254,7 +254,7 @@
       transform: translateX(3px);
     }
   .gm-card-play:hover {
-      background: $c-white-20;
+      background: $c-white-1f;
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
 }
@@ -294,7 +294,7 @@
 @include hover-pointer {
   .gm-pager button:not(.on):not(:disabled):hover {
       border-color: color-mix(in srgb, var(--v4) 40%, transparent);
-      background: $c-white-1c;
+      background: $c-white-1a;
       color: $c-white;
     }
 }
