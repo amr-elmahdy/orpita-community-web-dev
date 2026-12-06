@@ -48,8 +48,10 @@ change as easily as invent one.
 ## Where the numbers stand
 
 Duplicate selectors: 100 when the queue started, 37 now. Files 169, of which 43 are component owner
-files. Rules 2316. Forced declarations 21, counted in the compiled sheet before and after every fold,
-and none added. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
+files. Rules 2316. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
+script prints 21 because it scans source text with a regular expression: two of those hits are comments
+and it does not expand mixins. 19 is the number to quote; correcting the script's label is a separate
+change. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
 
 The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
 both raise the rule count for the same declarations, so the duplicate count is the number that matters
