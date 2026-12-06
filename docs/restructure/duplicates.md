@@ -22,8 +22,11 @@ are held as a third queue rather than shared between two agents.
 
 ## The bar every fold has to clear
 
-1. **Identical built site.** Every element on all 24 page snapshots at 390 and 1280 computes the same
-   values afterwards. The baseline was captured from the browser, not from the source.
+1. **Identical built site.** Every element on all 48 page snapshots, 12 routes at 390, 768, 899 and
+   1280, computes the same values afterwards. The baseline was captured from the browser, not from the
+   source. Elements with a class or an id are keyed by document index; a bare tag such as a `dt` or a
+   `p` is keyed by its path, so a tag-level rule that moves later in the sheet cannot pass unseen.
+   Widths, side margins and padding are compared too, not only colour and type.
 2. **Same media context.** The selector's rules must sit in the same media contexts before and after.
    The element comparison runs without hover and without reduced motion, so a rule that escapes its
    `@media (hover: hover)` block passes the first check and still breaks hover.
@@ -58,6 +61,11 @@ into, and the files that no longer write it.
 | `.journey-news .nc-copy` and `.gp-news .nc-copy` | `styles/components/_news-card-copy.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `pages/game/_news.scss` |
 | `.journey-step:nth-last-child(2):before` | `styles/components/_journey-step.scss` | `home/story/_archive-previews.scss`, `home/story/_timeline.scss` |
 | `.roles-grid .role-icon .role-new` | `styles/components/_roles-grid.scss` | `home/story/_article-buttons.scss`, `identity/page-theme/_work-tabs.scss` |
+| `.journey-title` | `styles/components/_journey.scss` | `identity/page-theme/_type.scss` |
+| `.upcoming-tag` | `styles/components/_upcoming-tag.scss` | `home/story/_journey.scss`, `components/_role-badges.scss` |
+| `#who-can-join .roles-heading` | `styles/components/_roles-grid.scss` | `home/story/_archive-previews.scss` |
+| `h2.section-title + p` | `styles/components/_typography.scss` | `home/story/_archive-previews.scss` |
+| `#story` | `styles/components/_story-section.scss` | `base/_accessibility.scss`, `home/story/_journey.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
@@ -73,6 +81,16 @@ into, and the files that no longer write it.
   group rule to be handled as a unit.
 - **`#join.closing-connect h2.section-title + p`** is a sibling compound, not the heading element, and
   has the same shape as `.gp-id h1`: it moves with its neighbour, not alone.
+- **`#join.closing-connect`** and its `:before` are held on the other lane's branch, not folded here.
+  The fold that moved the card into the join closing card component also moved `width: calc(100% - 40px)`
+  and `margin: 72px auto 40px` out of a `below-tablet` block (max-width 759px) and into a
+  `below-desktop` block (max-width 899px). The declarations win in the same order as before, so a
+  colour and type comparison sees nothing, but between 760 and 899 the card became 40px wider with 20px
+  gutters instead of 40. At 800px wide it measured 720px before and 760px after. That is why the guard
+  now covers the band.
+- **`.work-heading`** failed its fold with one declaration moving, and is reverted rather than patched.
+  It has three writers and one of them is a shared colour list in `identity/page-theme/_type.scss`, so it
+  needs the same treatment as `.gp-id h1`, as a unit with its neighbours.
 
 ## A note on rule counts
 
@@ -83,6 +101,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 73 at the time of writing. Files 166, rules 2314.
-Every fold above is guard-identical on the 24 snapshots, and each commit names its own media-context
-result.
+Duplicate selectors: 100 at the start of the queue, 59 at the time of writing. Files 169, rules 2319,
+`!important` 21. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
+media-context result.
