@@ -47,7 +47,7 @@ change as easily as invent one.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 when the queue started, 39 now. Files 169, of which 43 are component owner
+Duplicate selectors: 100 when the queue started, 37 now. Files 169, of which 43 are component owner
 files. Rules 2316. Forced declarations 21, counted in the compiled sheet before and after every fold,
 and none added. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
 
