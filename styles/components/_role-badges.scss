@@ -2,19 +2,9 @@
 
 // The new-role badge and the upcoming tag: flat, no border, no shadow.
 
-.upcoming-tag {
-  color: var(--mute);
-  border-color: $c-violet-32;
-}
-
-.role-icon .role-new,
-.upcoming-tag {
+.role-icon .role-new {
   border: 0;
   box-shadow: none;
-}
-
-.upcoming-tag {
-  background: $c-white-14;
 }
 
 @include below-tablet {

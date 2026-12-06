@@ -119,6 +119,8 @@
   color: var(--mute);
 }
 .gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
   font-size: $fs-base;
 }
 @include tokens.tablet-up {
