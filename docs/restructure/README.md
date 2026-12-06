@@ -1,0 +1,78 @@
+# The styles restructure
+
+The site's CSS was written page by page over a long time, so the same selector is often styled in two
+or three files and which one wins depends on import order. That is the whole problem this stage solves.
+Nothing about how the site looks should change. What changes is where a rule is written: one selector in
+one place, one component in one file.
+
+This folder is the record. Each lane keeps its own file and edits nobody else's. This file is the index.
+
+## What was asked for
+
+- The current look, exactly. The browser's computed values are the specification, not a reading of the
+  source.
+- One clean file per component, under `styles/components/`.
+- One selector written in one place.
+- No identity prefix on selectors, no `!important` added, tokens only for colour, spacing and type.
+- Every fold proved before it lands, and every exception written down with its reason.
+
+## What green means
+
+A fold is green when both of these hold.
+
+1. **The built site computes the same values.** A Next build is compared against a saved baseline
+   element by element, in the browser, not in the source. The baseline is 48 page snapshots: 12 routes
+   at 390, 768, 899 and 1280 pixels wide. Elements with a class or an id are keyed by their path, and
+   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is 17,392 elements a run
+   and about 75 seconds including the build. Colour, type, spacing, size, position and shadow are all
+   compared, plus `width`, `max-width`, `min-width` and the side margins.
+2. **No moved rule changed its media context.** A declaration that moves from a `below-tablet` block
+   into a `below-desktop` block wins the same declaration and applies in a different band, which is a
+   change the element comparison can only see if that band is snapshotted. The 768 and 899 widths exist
+   for exactly that, and every fold also records its before and after media context.
+
+Animations are allowed to finish before a snapshot is taken, and two snapshots of one build must agree,
+because a reveal caught mid-flight reports differences that are not styling changes.
+
+## The files here
+
+| File | What it covers | Kept by |
+| --- | --- | --- |
+| `duplicates.md` | The duplicate queue: what counts as a duplicate, every fold with its owner file, and every exception with its reason. | The duplicates lane |
+| `ownership.md` | The component ownership map: which file owns which selector, the unit moves, and the rules that have to move with a neighbour. | The ownership lane |
+| `components.md` | The component files created, the shared lists that were split, and the hover and reduced-motion checks. | The components lane |
+
+## Where the numbers stand
+
+Duplicate selectors: 100 when the queue started, 47 now. Files 170, of which 43 are component owner
+files. Rules 2316. Forced declarations 21, counted in the compiled sheet before and after every fold,
+and none added. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
+
+The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
+both raise the rule count for the same declarations, so the duplicate count is the number that matters
+and every rise in the rule count has a reason next to it in the lane files.
+
+## Exceptions that stay
+
+Each one is written up in full in the file that owns it, with the measurement that justifies it. The
+short version:
+
+- Selectors that share one forced reduced-motion rule with their neighbours move as a unit or not at
+  all, because splitting them adds a second forced declaration.
+- Selectors whose element carries two or three classes from different lanes move together, in the order
+  the compiled sheet resolves them. The work heading is the worked example in `duplicates.md`.
+- Sibling compounds move with the sibling that owns the shape, not alone.
+- Selectors still being folded by another lane are listed in that lane's file, not here.
+
+## Reproducing a check
+
+```
+npm run build
+node tests/static-server.mjs out 4100 &
+node scripts/css-computed-snapshot.mjs --compare tests/css-computed-baseline.json.gz
+node scripts/css-audit.mjs
+```
+
+The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
+green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
+the hover and focus states, which the element comparison deliberately leaves out.
