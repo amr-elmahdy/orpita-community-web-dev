@@ -34,6 +34,10 @@ nav img {
   nav img {
     height: 32px;
   }
+
+  nav > img {
+    margin-inline-end: 0;
+  }
 }
 
 nav .nl a {

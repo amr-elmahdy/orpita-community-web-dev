@@ -17,9 +17,6 @@
   .orp-word {
     display: block;
   }
-  nav > img {
-    margin-inline-end: 0;
-  }
 }
 nav .nl a:is(:hover, :focus-visible) {
   color: $c-white;
