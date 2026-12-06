@@ -242,3 +242,18 @@ shadow painting, so the class is half-shadowed. Nobody has ruled on whether that
 happen: this page records the measurement, and the decision is Amr's and still open. Do not read this
 section as saying the shadow is accepted, intended or correct, and do not treat the half-shadowed
 state as a design choice anyone made on purpose.
+
+## `.slide:after`
+
+main's `styles/home/_sections.scss:136` is a bare `.slide:after`, not prefixed with
+`body[data-ui="identity"]`. It carries the `color-mix(in srgb, var(--bg) 95%, transparent)` gradient,
+and on main it was already losing: a later rule with the same literal selector takes the background.
+In the compiled sheet the order is the `color-mix` rule first, then the two `$c-violet` gradient
+rules, the second of those inside its media block, and the last one wins.
+
+So deleting that losing bare rule in `74456e4` was safe, and the computed gradient is identical on
+both builds at 1280 and 390, on every page that carries `.slide`: `/en/`, `/en/about/`, the four game
+pages and the two news pages, 36 elements in all, same count on both builds.
+
+It was still a live authored rule that was already overridden by order, and it is ours: the deletion
+is named here as this lane's. Restoring it would be a source-hygiene call, not a render change.
