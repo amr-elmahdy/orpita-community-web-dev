@@ -251,6 +251,26 @@ The measurement was worth making: knowing the palette contains pairs that read i
 is useful. Acting on it would have been the error. Nobody should re-propose that merge in six
 months on the same delta-E numbers and think it was missed.
 
+Two properties of the metric belong here with the merges, because both decide what the numbers
+mean.
+
+**The threshold is only meaningful inside an alpha band.** A distance measured over one
+background cannot decide whether two translucent colours are the same colour. An independent
+run at tip found the largest cluster holding `c-ink-deep` at alpha 0.949 with `c-white-03` at
+alpha 0.012; 15 of 31 non-singleton clusters with an internal alpha gap over 0.20 and 11 over
+0.40; the worst pair `c-violet-1` against `c-violet-56` at an alpha gap of 0.957 and 1.05 dE_ok;
+and 156 under-threshold pairs at tip with an alpha gap over 0.20. Any future merge carries the
+band as a condition. Do not rely on remembering why violet-17 to violet-15 was reverted.
+
+**Complete linkage is a partition, not an equivalence relation.** 197 cross-cluster pairs are
+still under 2.0 at tip. That is inherent to clustering a continuous space with a diameter rule,
+not a defect to fix, and it is why a cluster set is a proposal rather than a proof.
+
+The cluster counts are pool-dependent and must be quoted with their pool. The audit's figures
+come from pairs inside one alpha band - alpha within 0.05, both at or above 5% - where complete
+linkage at 2.0 gives 30 clusters. Over every pair with no alpha band the same rule gives 46
+non-singleton clusters. A count quoted without its pool is not reproducible.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
