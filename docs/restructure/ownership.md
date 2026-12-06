@@ -436,3 +436,18 @@ The placement is settled: the lead accepted one owner, with those two identity-l
 in the home-layer file and commented there as such, so the next reader meets the reason where the
 rules live instead of in a commit message. The cascade is identical either way, because the glow
 wins on specificity and the off switch has nothing contesting it.
+
+## What the source audit proves, and what it does not
+
+A source-level walk of every commit from `da805f6` to `15f6e8e` compared each rule's subject, its
+media context and its own forced declarations before and after. It found no declaration that moved to
+a different selector, none that changed media context, and no moved selector that gained or lost a
+forced declaration or changed specificity. What it proves is exactly that: subject identity, media
+context identity and per-selector pin identity. It does **not** prove sheet order, and it does not
+prove winning in general, because neither can be settled without the compiled sheet and the elements
+that match it. Treat a clean result as covering those three properties and no more.
+
+Two selectors this lane moved are applied by runtime script rather than by markup: `.work-panel.orp-ghost`
+(the class is added in `identity-src/home/work-tab-motion.ts`) and `html.orp-sh-lock`. The guard blocks
+scripts, so no snapshot ever puts the page in either state. A green guard is silent on them, not green:
+their rules can change and every snapshot will still agree with itself.
