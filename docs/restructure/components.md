@@ -193,3 +193,26 @@ Two fold shapes that a per-selector rule gets wrong:
   lane: `.how-heading` beats `.work-heading` on order at equal specificity, so `.work-heading` only
   moves safely together with `.how-heading`. Inside our folds, `.gp-overall small` and
   `.gp-record-name` were checked for this and had no such competitor at equal specificity.
+
+## A fold that duplicated instead of moving: `.orp-foot .of-col a`
+
+`82fe4dd` ("give .orp-foot .of-col a one owner, media context kept") added a `below-tablet` block to
+`styles/identity/_footer-flush.scss` declaring `padding: $space-3 $space-3`, `min-height: 44px`,
+`display: flex` and `align-items: center` on `.orp-foot .of-col a`.
+
+main already had that rule. It lives at `styles/identity/_footer-and-navbar.scss:120-125`, inside
+`below-tablet`, and compiles to `@media (max-width: 759px)`. The block added here was byte-identical,
+so the compiled sheet carried the same rule twice and the commit read as if it had introduced mobile
+tap targets when it had not. Measured at 390 on `/en/game-research/` with the Discord request blocked
+and a median of three reads, main, `82fe4dd`'s parent and the merged tip all return the same values:
+padding `12px` on all sides, `display: flex`, `min-height: 44px`, `align-items: center`, line-height
+`23.1px`, font-size `14px`.
+
+The duplicate was removed in a later commit (deletion-table row: duplicate removal, identical
+declarations, same media, earlier copy survives, computed values equal). Read this before treating
+that commit as a look change: it was a copy, not a new behaviour, and no reader should conclude the
+footer changed at either width.
+
+`.gt.on` stays dead on purpose: its surviving rule `components/_gallery-tile-on.scss` is outranked by
+the identity layer's `.gt` rule at equal specificity but later order, so the class still computes no
+border or shadow change. That is recorded here so a later reader does not mistake it for a deletion.
