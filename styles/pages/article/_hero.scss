@@ -104,16 +104,7 @@
 .ar-back:hover {
   border-color: color-mix(in srgb, var(--v4) 53%, transparent);
 }
-.ar-hero h1 {
-  margin: 0;
-  color: var(--v5);
-  font-size: $fs-page-h1;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-shadow: 0 2px 28px $c-ink-9;
-  text-wrap: balance;
-}
+
 .ar-dek {
   margin: 0;
   max-width: 60ch;
@@ -123,21 +114,15 @@
   text-wrap: pretty;
   text-shadow: 0 1px 14px $c-ink-9;
 }
-.ar-hero h1,
-.ar-dek,
-.ar-chips {
+.ar-dek, .ar-chips {
   animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
 }
-.ar-hero h1 {
-  animation-delay: 0.1s;
-}
+
 .ar-dek {
   animation-delay: 0.22s;
 }
 @include reduced-motion {
-  .ar-hero h1,
-    .ar-dek,
-    .ar-chips {
+  .ar-dek, .ar-chips {
       animation: none;
     }
 }

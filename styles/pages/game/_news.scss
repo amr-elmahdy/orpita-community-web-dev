@@ -14,9 +14,7 @@
 .gp-news.gp-game-news {
   padding-top: 0;
 }
-.gp-news h2 {
-  margin: 0 0 $space-1;
-}
+
 .gp-news .news {
   display: grid;
   grid-template-columns: minmax(0, 360px);
@@ -46,7 +44,6 @@
   align-items: flex-start;
   gap: $space-2;
 }
-.gp-news .nc-copy h3,
 .gp-news .nc-copy p {
   margin: 0;
 }
@@ -65,9 +62,7 @@
 .gp-news .nc-copy > .mono {
   font-size: $fs-2xs;
 }
-.gp-news .nc-copy h3 {
-  font-size: $fs-lg;
-}
+
 .gp-news .nc-copy p {
   font-size: $fs-sm;
 }

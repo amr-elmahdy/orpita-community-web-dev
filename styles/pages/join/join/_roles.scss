@@ -116,12 +116,7 @@
   width: 24px;
   height: 24px;
 }
-.as-card h3 {
-  margin: 0;
-  font-size: $fs-lg;
-  line-height: 1.25;
-  color: var(--v5);
-}
+
 .as-body {
   display: flex;
   flex: 1;
@@ -177,9 +172,7 @@
     flex-basis: 336px;
     padding: $space-6 $space-6 $space-6;
   }
-  .as-card h3 {
-    font-size: $fs-lg;
-  }
+  
   .as-ico {
     width: 58px;
     height: 58px;

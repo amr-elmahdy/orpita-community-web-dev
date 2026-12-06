@@ -41,16 +41,7 @@
   flex-direction: column;
   gap: $space-6;
 }
-.ar-text h2 {
-  position: relative;
-  margin: 0 0 $space-4;
-  padding-top: $space-4;
-  font-size: $fs-h2;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.055em;
-  color: var(--ink);
-}
+
 /* purple accent bar above every section title */
 .ar-text h2:before {
   content: "";
@@ -154,10 +145,7 @@
   gap: $space-3;
   margin: 0 0 $space-4;
 }
-.ar-sec-head h2 {
-  margin: 0;
-  padding-top: 0;
-}
+
 .ar-text .ar-sec-head h2:before {
   display: none;
 }

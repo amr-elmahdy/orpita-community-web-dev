@@ -69,12 +69,7 @@ body main > #join.closing-connect {
     margin: 0 0 $space-7;
   }
 
-  #join.closing-connect h2.section-title {
-    font-size: clamp(46px, 5.2vw, 72px);
-    line-height: 1.02;
-    max-width: 560px;
-    letter-spacing: -0.045em;
-  }
+  
 
   #join.closing-connect h2.section-title + p {
     font-size: $fs-base;
@@ -98,10 +93,7 @@ body main > #join.closing-connect {
     border-radius: $radius-xl;
   }
 
-  #join.closing-connect h2.section-title {
-    font-size: $fs-3xl;
-    line-height: 1.08;
-  }
+  
 
   #join .closing-intro {
     margin-bottom: $space-6;

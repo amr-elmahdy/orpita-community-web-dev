@@ -12,12 +12,7 @@
   margin-bottom: $space-8;
   max-width: 570px;
 }
-.work-heading h2 {
-  font-size: clamp(38px, 5.1vw, 68px);
-  line-height: 1.1;
-  letter-spacing: -0.055em;
-  margin-bottom: $space-5;
-}
+
 .work-heading p {
   max-width: 445px;
   font-size: $fs-base;
@@ -41,12 +36,7 @@
 .work-panel[hidden] {
   display: none;
 }
-.work-panel h3 {
-  font-size: clamp($fs-xl, 2.65vw, $fs-3xl);
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  margin-bottom: $space-5;
-}
+
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
@@ -89,10 +79,7 @@
   .work-heading {
     margin-bottom: $space-6;
   }
-  .work-heading h2 {
-    font-size: $fs-3xl;
-    margin-bottom: $space-4;
-  }
+  
   .work-heading p {
     font-size: $fs-sm;
     line-height: 1.85;
@@ -118,11 +105,7 @@
   
   
   
-  .work-panel h3 {
-    font-size: $fs-xl;
-    line-height: 1.24;
-    margin-bottom: $space-4;
-  }
+  
   .work-panel p {
     font-size: $fs-xs;
     line-height: 1.95;
@@ -136,8 +119,5 @@
     width: 170%;
     margin-left: -35%;
   }
-}
-@include reduced-motion {
-  
 }
 
