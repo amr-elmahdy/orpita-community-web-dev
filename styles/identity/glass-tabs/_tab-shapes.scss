@@ -2,10 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-.work-glass,
-.work-glass-backdrop {
-  display: none;
-}
 /* NEW badge on icon corner */
 #who-can-join .role[data-new="true"] {
   padding-right: $space-4;

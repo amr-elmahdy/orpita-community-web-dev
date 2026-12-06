@@ -96,3 +96,154 @@ node scripts/css-audit.mjs
 The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
 green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
 the hover and focus states, which the element comparison deliberately leaves out.
+
+## The baseline is not a main snapshot
+
+Measured 2026-12-06, while restoring the button arrow size (0711299).
+
+`tests/css-computed-baseline.json.gz` holds the values the tree computed when the baseline was last
+saved, not the values main computes. Two checks show it:
+
+- The baseline records the hero arrow at 20px at 1280 and 16px at 390. Main computes 16px and 14px.
+  Those are the drifted sizes the arrow restore had to put back, so the baseline was saved after the
+  drift, not before it.
+- Comparing main's own build (2d322c6) against the baseline reports 48 diffs, and every one is
+  `element count 568 -> 567, the page did not render` at 1280. Main renders one fewer tracked element
+  per page than the baseline expects.
+
+So a green comparison on this branch means "unchanged since the baseline was saved". It does not mean
+"the same as main", and it did not catch a 208-row arrow drift across 16 buttons.
+
+Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
+that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
+first, or the new baseline records whatever that missing element is.
+
+## What a computed snapshot cannot prove
+
+A per-element computed read is blind to any change that leaves the computed style of the elements
+it weighs identical. It compares values on elements that still exist; it cannot see an element or a
+selector that stopped applying something invisible to those values.
+
+c623689 is the clean example. It deleted the `section-primary` class from two buttons and deleted
+its four rule blocks, and its message says "the computed snapshot is identical". The snapshot was
+green and the box was 3px shorter: the class was still setting `min-height`, and `min-height: 46px`
+against `auto` does not move a button whose content already fills it. The message is wrong and should
+not be quoted as evidence; the fix is 2771fbc.
+
+Two consequences.
+
+- A fold that deletes a selector must prove that selector's declarations were losing, not that the
+  page looked the same. "Nothing changed" is only a proof when the check could have failed.
+- Box geometry has to be weighed separately from computed style. That is the leaf-rect check: border
+  box rects for every tracked element, failing on a delta over 0.5px with no style delta.
+
+The same blindness ran the other way on the arrow sizes: the baseline recorded the drifted values,
+so a green comparison certified a tree that differed from main on 208 rows.
+
+## How hover and state are measured
+
+Mode A is mandatory for every state read. Before any state is forced or the pointer moves, inject `*,*::before,*::after{transition:none!important;animation:none!important}` and read in that state. The only exception is reading a transition or animation property itself. Hover is read with a real pointer. A forced `:hover` is allowed only where equivalence with the real pointer is proven for that rule. Proven so far: `.journey-title`. A forced read with transitions live is not a measurement.
+
+A duplicate is only dead if the surviving rule wins over it. Every claim that a deleted rule was an already-losing copy must name the rule that beat it, by literal selector text, specificity and source order. A tie is recorded as a tie with both rules in order. Equal-specificity rules are decided by source order, so deleting or moving the later copy changes the computed value. `.work-tab:hover` was this case: `_work-cycle.scss:126` (0.035) and a later rule at `:438` (0.027) in main, the later one won, and the fold kept the loser. Restored in 4230193.
+
+Hover-capability emulation, verified on tip 19da2c5, /en/join/, headless Chrome:
+- launch flag: `--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4`
+- width 390: innerWidth 390, clientWidth 390, min-width 560/768/900 false/false/false, hover:hover true, pointer:fine true
+- width 1280: innerWidth 1280, clientWidth 1280, min-width 560/768/900 true/true/true, hover:hover true, pointer:fine true
+- CDP `Emulation.setEmulatedMedia` with hover/pointer features was rejected: hover stayed false, and a `(min-width: 760px)` rule reported as applying at innerWidth 390, so it corrupts media evaluation. Launch flags leave viewport media queries correct.
+- Effect on coverage, /en/join/ at 390: 13 hovered rows before emulation, 20 of 74 after.
+- Every read logs innerWidth, hover:hover and pointer:fine alongside the value.
+
+Reads taken before emulation were like-for-like but blind to rules inside a hover mixin. They are recorded as closed without hover emulation, not reopened as defects (main 2258 rows over 24 snapshots, tip 2182 over 24). `.journey-title` and `.role-icon` are the two rows closed that way.
+
+Guard note: selectors with a leading combinator (for example `> svg:last-child`) crash a naive `querySelector` walk with a SyntaxError. Use `:scope` and return target-not-found. The guard walks the same selectors.
+
+Winning a cascade without `!important` by raising specificity is a look change waiting to happen. The fold added `.wrap.gp-actions .btn:hover` to beat the shared button hover rule without `!important`; it declared its own transform and box-shadow and so changed the game-page buttons from main's -2px and rgba(124, 89, 210, 0.85) shadow to -3px and a color-mix shadow. The generic rule already computes main's values, so the override was removed rather than reshaped (checked on /en/games/final-notice/ and /en/games/the-last-lantern/ at 1280). It is the same hazard as stripping the identity prefix, one step earlier: a rule that used to lose, or that was never needed, starts to win.
+
+## Known dead states, with the reason
+
+Recorded so nobody rediscovers them. None of these changed between main and the restructure; Amr's rule is that a state meant to work should work, so each is either listed here as a deliberate or ambiguous case or fixed in its own commit.
+
+- `.gt.on` border-color (`_gallery-tile-on.scss`). The winner is `body[data-ui="identity"] :is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) { border: 0 }` (0,3,3), with an unprefixed copy at 0,2,2. The tile has no border in any state on main and on the tip. Ending the pin would also give every resting tile a 1px border, a look change, so it stays. A design question for Amr, not a restore.
+- `.work-tab[aria-expanded="true"]` below tablet (`_work-tabs.scss:258`). The block declares a mobile gradient and inset shadow. `.work-phase:nth-last-child(n) .work-tab[aria-expanded="true"]` at `:279` declares `background: none` and `box-shadow: none` at higher specificity in the same file, so the gradient never shows on either build. Two rules in one file disagree; left as is.
+- `.work-tab:not([aria-expanded="true"])::after` (`_work-tabs.scss:167`). The file wants a width split: a tablet-up rule gives it a 1px border and its own gradient, and the `:167` block (border 0, 145deg gradient) should show only below tablet. Measured across all 13 media boundaries, main computes `border: none / 0px / rgb(169,169,184)` at every width from 760 up, so the split never showed there; the tip computes `solid / 1px / rgba(201,184,255,0.18)` from 760 up, so the split shows now. The rule is right and the effect is new: a closed work tab draws a 1px violet border at tablet-up on this branch and drew none on main. Row, not a note.
+- `.timeline-node:hover .journey-title`. The component sets `aria-expanded="true"` on the node as soon as it is hovered, and the `[aria-expanded="true"]` rule (later, same specificity) holds `var(--v5)`. A hydrated hover read on node 5 gives rgb(237,232,255) at rest and on hover at both widths, with aria-expanded true when hovered. The authored hover arm (`$c-violet-80`) is never what a user sees, whatever its value; changing it is invisible. The `.journey-step:nth-last-child(2)` rule at `_timeline.scss:164` is a per-step pin to `var(--v5)`.
+- `.role:hover .role-icon` (`_accents-and-art.scss:70`). Beaten by `#who-can-join .role .role-icon { box-shadow: none; transform: none }` (`_roles-grid.scss:36-37`, 1,2,0). A state-blind pin; the two declarations come out (AI 3's file).
+
+A deploy must name the commit it was built from, and the tree must be clean at build time. A local edit in `out/` is invisible in a deploy log, so build, check `git status`, and then deploy the same commit.
+
+A read must record the commit the build reports, not the one `git HEAD` claims. During a bisect the
+working tree sits on another commit and the build follows it, so a pass can look clean, blocked,
+fonts-settled and repeatable while measuring the wrong commit. Reset any bisect before reading a
+lane's tip, and check the build timestamp against the commit being measured.
+
+### Re-committing another lane's change
+
+A lane that needs another lane's change in its own tree has two ways to take it, and they leave
+different fingerprints:
+
+- **Cherry-pick** (`git cherry-pick`) keeps the original author and stamps the person doing the pick
+  as committer, and adds an `-x` trailer naming the source commit. The patch-id matches the original.
+- **Re-commit with `--author`** (apply the change, then commit it with `--author` set) keeps the
+  original author and stamps the picker as committer too, but the patch is rebuilt, so the patch-id
+  does not match, there is no trailer, and a line of prose can drift on the way. 1de8943 and b4fe615
+  are this: AI 2 authored, AI 1a committed two to five minutes later, the same change as 48a2e9e and
+  eb0d19c with two prose lines shortened.
+
+Neither is wrong. What is wrong is leaving the next reader to work out which one happened from the
+committer date. A lane that re-commits another lane's change says so in the commit body, and names
+the commit it came from.
+
+## Conventions for anyone working here
+
+- The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
+Probes and one-off scripts never enter the repo. Write them under /tmp or a gitignored path, so a
+stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
+before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`
+sat in a shell call that failed before it ran, and the following `git add -A` took the file in.
+
+## Content changes Amr authorised during the restructure
+
+A removal with no recorded reason reads as a regression to the next audit. Every content change that
+is his decision goes here, one line each: commit, what went, and the message that authorised it.
+
+- ab5365b, removed the jam method footnote "Category rank / total jam entries." from the game
+  dashboard, with its i18n string and both of its selector-list entries. Amr asked for it at
+  04:52:11 on 2026-12-06, WhatsApp wamid.HBgMMjAxMjAzMDc1OTAwFQIAEhggQUMzMEM1OTA2QkY5NUNFMzE2QUJCQjRBRTEyQzI4QTQ=;
+  the line about how the figure was calculated was broken and he wanted it gone rather than fixed.
+  Not a regression, do not restore it.
+- 41e60d8, removed the metrics tooltip sentence. Amr answered "remove it" (Arabic) at 05:04:17 on
+  2026-12-06. Not a regression, do not restore it.
+
+## The button file is split, and why
+
+`styles/base/_button.scss` holds the button's shape and its two variants, and it loads
+fourth in `styles/globals.scss`, right after `base/foundation`. The contextual
+overrides that restyle the button load late, in `styles/components/_button-overrides.scss`,
+at the end of the components block.
+
+That split is the cascade, not tidiness. Everything that restyles a button sits in a
+layer that loads after the base, so it wins on source order at equal specificity. When
+the base and the overrides are in one file at the end of the sheet, the base beats the
+layers that come before it instead, and equal-specificity pairs silently flip. That is
+what happened during the restructure: the button family moved from the fourth `@use`
+to the twenty-second entry of the components block, and the timeline card CTA lost its
+padding to `.btn.sm` because `.timeline-live .btn` in `base/accessibility` no longer
+came after it.
+
+Two things to keep true if anyone joins these files again.
+
+`.btn.s` stays with the overrides. Main's `.btn.s` was a glass variant that never
+touched border or background-color. The rule here has been rewritten to zero the
+border and restate the background, so it is an override in all but name. Moved to the
+base position it suppresses `.journey-news .btn` and the news card buttons lose their
+background and gain a 1px border.
+
+The order of the two files is the contract. Base first, overrides last. A rule that has
+to beat the base belongs in the overrides file, and a rule that the base should beat
+belongs in the base file, not in a later layer with a longer selector.
+
+Seven states that were pinned dead on main now work, and two values were restored to
+main during this stage. The seven are the closed work tab's border, inset shadow and
+gradient, and four more recorded in `duplicates.md`. The two restores are the timeline
+card CTA's 8px 12px padding, and the story paragraph's authored leading and measure.

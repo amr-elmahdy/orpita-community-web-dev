@@ -30,10 +30,13 @@
 
 #story > .wrap > .sh p {
   font-size: $fs-base;
-  line-height: 1.8;
+  line-height: 1.85;
   margin-top: $space-4;
   margin-left: 0;
-  max-width: 100%;
+  // The reading measure main carried: 590px, restored here as a plain
+  // declaration so the .sh p default cannot beat it. Id-scoped to #story, so
+  // the roles and cta paragraphs keep their own measures.
+  max-width: 590px;
   text-align: left;
   position: static;
   transform: none;
@@ -44,7 +47,7 @@
 
   @include below-tablet {
     font-size: $fs-xs;
-    margin-top: $space-3;
+    margin-top: $space-4;
   }
 }
 

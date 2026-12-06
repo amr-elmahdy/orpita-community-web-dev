@@ -154,11 +154,11 @@
 }
 
 .timeline-node:hover .journey-title {
-  color: $c-violet-80;
+  color: var(--v5);
 }
 
 .timeline-node[aria-expanded="true"] .journey-title {
-  color: $c-violet-80;
+  color: var(--v5);
 }
 
 .journey-step:nth-last-child(2) .timeline-node .journey-title {
