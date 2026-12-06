@@ -1,0 +1,32 @@
+@use "../base/tokens" as *;
+
+// The paragraph inside the journey next panel. One file, one owner: the writes
+// that used to sit in home/story/_journey.scss, home/story/_timeline.scss and
+// identity/page-theme/_dossier-and-journey.scss are folded here, each rule in
+// the position the sheet resolved it in.
+
+  .journey-next p {
+    font-size: $fs-sm;
+    color: $c-violet-73;
+  }
+
+  .journey-next p {
+    font-size: $fs-2xs;
+    line-height: 1.8;
+    max-width: 165px;
+  }
+
+  @include below-tablet {
+    .journey-next p {
+      font-size: $fs-2xs;
+      max-width: 135px;
+    }
+  }
+
+  .journey-next p {
+    unicode-bidi: plaintext;
+  }
+
+  .journey-next p {
+    color: var(--ink);
+  }

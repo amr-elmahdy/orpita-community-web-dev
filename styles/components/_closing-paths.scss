@@ -1,0 +1,232 @@
+@use "../base/tokens" as *;
+
+// The closing CTA on /join and the home page: the headline card and the short
+// card with the buttons. One owner for every .closing-path rule; the values are
+// the ones the site renders today.
+
+#join .closing-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-6;
+
+  @include below-tablet {
+    grid-template-columns: 1fr;
+    gap: $space-3;
+  }
+
+  @include desktop-up {
+    display: contents;
+    flex-direction: column;
+    gap: $space-3;
+  }
+}
+
+#join .closing-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: $space-7;
+  border-radius: $radius-lg;
+  border: 0;
+  background: $c-ink-1;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+
+  @include below-tablet {
+    padding: $space-6 $space-5;
+  }
+
+  > .mono {
+    font-size: $fs-2xs;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+    color: var(--v5);
+    margin: $space-4 0 $space-3;
+  }
+
+  p {
+    font-size: $fs-xs;
+    line-height: 1.85;
+    color: var(--ink);
+    margin: 0 0 $space-6;
+    max-width: 360px;
+  }
+
+  .btn {
+    margin-top: auto;
+    padding: $space-3 $space-4;
+    font-size: $fs-2xs;
+  }
+
+  @include below-tablet {
+    h3 {
+      font-size: $fs-xl;
+      margin-top: $space-3;
+    }
+
+    p {
+      font-size: $fs-xs;
+      margin-bottom: $space-5;
+    }
+  }
+}
+
+// The headline card.
+#join .closing-path:first-child {
+  position: relative;
+  overflow: hidden;
+  background: $c-violet-7;
+
+  @include desktop-up {
+    padding: $space-8;
+    background: linear-gradient(155deg, $c-violet-21, $c-violet-16);
+    justify-content: space-between;
+    align-self: stretch;
+    border-radius: $radius-xl;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  @include below-desktop {
+    padding: $space-5 $space-5;
+    background: linear-gradient(155deg, $c-violet-21, $c-violet-16);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    right: -26px;
+    top: -26px;
+    width: 190px;
+    height: 190px;
+    background: url(/images/orpita.webp) center/contain no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    filter: saturate(0.6);
+
+    @include below-desktop {
+      width: 130px;
+      height: 130px;
+    }
+  }
+
+  > * {
+    position: relative;
+  }
+
+  @include desktop-up {
+    > .mono {
+      margin: 0 0 $space-8;
+    }
+
+    h3 {
+      font-size: $fs-2xl;
+      line-height: 1.3;
+      color: $c-white;
+      margin: 0 0 $space-3;
+    }
+
+    p {
+      font-size: $fs-base;
+      max-width: 380px;
+      margin: 0 0 $space-5;
+      color: var(--mute);
+    }
+
+    .btn {
+      background: $c-white;
+      color: $c-violet-deep;
+      font-weight: 600;
+      padding: $space-3 $space-5;
+      font-size: $fs-sm;
+      box-shadow: 0 14px 34px -14px $c-black-88;
+      align-self: flex-start;
+      margin-top: 0;
+    }
+  }
+
+  @include below-desktop {
+    h3 {
+      font-size: $fs-lg;
+      margin: $space-3 0 $space-2;
+    }
+
+    p {
+      font-size: $fs-xs;
+      margin-bottom: $space-4;
+    }
+
+    .btn {
+      padding: $space-3 $space-5;
+      font-size: $fs-xs;
+      background: $c-white;
+      color: $c-violet-deep;
+      font-weight: 600;
+    }
+  }
+}
+
+// The short card with the buttons.
+#join .closing-path:last-child {
+  @include below-desktop {
+    padding: $space-4 $space-5;
+    background: $c-white-0a;
+
+    p {
+      display: none;
+    }
+
+    h3 {
+      margin: $space-2 0 $space-3;
+      font-size: $fs-lg;
+    }
+  }
+
+  @include desktop-up {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-1 $space-6;
+    padding: $space-4 $space-6;
+    border-radius: $radius-lg;
+    background: $c-white-0a;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+
+    > .mono {
+      flex: 1 0 100%;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: $fs-md;
+      margin: 0;
+      flex: 1 1 auto;
+    }
+
+    p {
+      display: none;
+    }
+
+    .btn {
+      margin: 0;
+      padding: $space-3 $space-4;
+    }
+  }
+}

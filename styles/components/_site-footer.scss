@@ -1,0 +1,44 @@
+@use "../base/tokens" as *;
+
+// The site footer: one flush band across the page, on its own indigo wash, with
+// the brand block, the link columns and the Discord card inside it.
+footer {
+  position: relative;
+  z-index: $z-2;
+  margin-top: $space-10;
+  border-top: 1px solid var(--line);
+  padding: $space-7 0;
+  color: var(--mute);
+  font-size: $fs-base;
+}
+
+footer a {
+  color: var(--mute);
+}
+
+footer.orp-footed {
+  margin-top: $space-10;
+  padding: 0;
+  border: 0;
+}
+
+.orp-foot {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px max(24px, calc((100% - 1160px) / 2)) 26px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, $c-indigo-8, $c-indigo-14);
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+  box-shadow: none;
+  overflow: visible;
+}
+
+@include below-tablet {
+  .orp-foot {
+    padding: $space-7 $space-5 $space-5;
+  }
+}

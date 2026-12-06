@@ -1,5 +1,5 @@
 import type { GameEntry } from "@/content/types";
-import type { GameFacts } from "@/data/games";
+import type { GameFacts } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";

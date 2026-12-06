@@ -13,18 +13,20 @@ export type PageRoute = {
   sitemap: boolean;
   /** The page component that renders it. */
   component: string;
+  /** Short name the nav bar and footer show when they link to this page. */
+  label?: string;
 };
 
 /** Pages with a folder in app/[locale]/, in the order the site lists them. */
 export const PAGES: readonly PageRoute[] = [
-  { path: 'about/', sitemap: true, component: 'components/page/about/AboutPage.tsx' },
-  { path: 'privacy/', sitemap: true, component: 'components/page/privacy/PrivacyPage.tsx' },
-  { path: 'join/', sitemap: true, component: 'components/page/join/JoinPage.tsx' },
-  { path: 'games/', sitemap: true, component: 'components/page/games/GamesPage.tsx' },
-  { path: 'news/', sitemap: true, component: 'components/page/news/NewsPage.tsx' },
-  { path: 'seasons/', sitemap: true, component: 'components/page/seasons/SeasonsPage.tsx' },
-  { path: 'contact/', sitemap: true, component: 'components/page/contact/ContactPage.tsx' },
-  { path: 'game-research/', sitemap: true, component: 'components/page/research/ResearchPage.tsx' },
+  { path: 'about/', sitemap: true, component: 'components/page/about/AboutPage.tsx', label: 'About' },
+  { path: 'privacy/', sitemap: true, component: 'components/page/privacy/PrivacyPage.tsx', label: 'Privacy' },
+  { path: 'join/', sitemap: true, component: 'components/page/join/JoinPage.tsx', label: 'Join' },
+  { path: 'games/', sitemap: true, component: 'components/page/games/GamesPage.tsx', label: 'Games' },
+  { path: 'news/', sitemap: true, component: 'components/page/news/NewsPage.tsx', label: 'News' },
+  { path: 'seasons/', sitemap: true, component: 'components/page/seasons/SeasonsPage.tsx', label: 'Seasons' },
+  { path: 'contact/', sitemap: true, component: 'components/page/contact/ContactPage.tsx', label: 'Contact' },
+  { path: 'game-research/', sitemap: true, component: 'components/page/research/ResearchPage.tsx', label: 'Game industry research' },
   { path: 'under-construction/', sitemap: false, component: 'components/page/underconstruction/UnderConstructionPage.tsx' },
 ];
 

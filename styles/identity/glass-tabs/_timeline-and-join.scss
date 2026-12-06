@@ -2,37 +2,7 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .timeline-scroll {
-  background: none;
-  border: 0;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
-  background: linear-gradient(
-    145deg,
-    $c-violet-20,
-    $c-indigo-4
-  );
-}
-body[data-ui="identity"] .ticker-toggle {
-  display: none;
-}
-body[data-ui="identity"] .join-roles .section-action {
-  margin-top: $space-7;
-}
-body[data-ui="identity"] .join-roles .section-action .btn {
-  background: var(--v3);
-  color: $c-white;
-  border: 0;
-}
-body[data-ui="identity"] .archive-art {
-  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
-}
-body[data-ui="identity"] .archive-art > * {
-  display: none;
-}
+
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
@@ -40,42 +10,4 @@ body[data-ui="identity"] .workflow:before {
     transparent 68%
   );
 }
-body[data-ui="identity"] .timeline-scroll {
-  scroll-snap-type: x proximity;
-  scroll-padding-left: 6px;
-}
-body[data-ui="identity"] .timeline-scroll .journey-step {
-  scroll-snap-align: start;
-}
-body[data-ui="identity"] .mq {
-  padding-bottom: $space-5;
-}
-@include below-tablet {
-  body[data-ui="identity"] .mq {
-    padding-bottom: $space-4;
-  }
-}
-body[data-ui="identity"] #join .closing-paths {
-  gap: $space-6;
-}
-body[data-ui="identity"] #join .closing-path {
-  background: $c-ink-1;
-  background-image: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border: 0;
-  box-shadow: none;
-}
-body[data-ui="identity"] #join .closing-path:first-child {
-  background: $c-violet-7;
-}
-@include tablet-up {
-  body[data-ui="identity"] #join .closing-path {
-    padding: $space-7;
-  }
-}
-@include below-tablet {
-  body[data-ui="identity"] #join .closing-paths {
-    gap: $space-3;
-  }
-}
+

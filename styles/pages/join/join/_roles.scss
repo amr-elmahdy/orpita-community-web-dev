@@ -92,7 +92,7 @@
   height: 52px;
   flex: none;
   border-radius: 50%;
-  color: $c-violet-78;
+  color: $c-accent;
   background: radial-gradient(circle at 35% 30%, $c-violet-20, $c-white-06 70%);
   box-shadow: inset 0 0 0 1px $c-white-1f;
 }
@@ -105,7 +105,7 @@
   min-width: 22px;
   height: 22px;
   padding: 0 $space-1;
-  border-radius: 999px;
+  border-radius: $radius-full;
   font: 600 12px/1 $font-mono;
   letter-spacing: 0.02em;
   color: $c-accent-text;
@@ -116,12 +116,7 @@
   width: 24px;
   height: 24px;
 }
-.as-card h3 {
-  margin: 0;
-  font-size: $fs-lg;
-  line-height: 1.25;
-  color: var(--v5);
-}
+
 .as-body {
   display: flex;
   flex: 1;
@@ -148,21 +143,19 @@
   align-self: flex-start;
   margin-top: auto;
 }
-.as-card .btn {
-  min-height: 44px;
-}
+
 @include desktop-up {
   /* The closing call to action ends this page too: intro on top, the two routes side by side. */
-  body[data-ui="identity"] main.jn #join.closing-connect {
+  main.jn #join.closing-connect {
     display: block;
   }
-  body[data-ui="identity"] main.jn #join.closing-connect > .closing-paths {
+  main.jn #join.closing-connect > .closing-paths {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $space-5;
     align-items: stretch;
   }
-  body[data-ui="identity"] main.jn #join .closing-intro {
+  main.jn #join .closing-intro {
     margin: 0 0 $space-6;
   }
   .as-nav {
@@ -171,9 +164,7 @@
   .jn-apply-lead {
     margin-bottom: $space-7;
   }
-  .as-card .btn {
-    min-height: 0;
-  }
+  
   .as-track {
     gap: $space-5;
   }
@@ -181,9 +172,7 @@
     flex-basis: 336px;
     padding: $space-6 $space-6 $space-6;
   }
-  .as-card h3 {
-    font-size: $fs-lg;
-  }
+  
   .as-ico {
     width: 58px;
     height: 58px;

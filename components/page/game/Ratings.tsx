@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { JamResult } from "@/content/types";
-import type { GameFacts } from "@/data/games";
+import type { GameFacts } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";

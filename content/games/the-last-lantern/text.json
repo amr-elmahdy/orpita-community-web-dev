@@ -1,6 +1,13 @@
 {
   "en": {
     "jam": "GMTK Game Jam 2026",
+    "card": {
+      "jam": "GMTK Game Jam 2026",
+      "brief": "Keep the light alive. Find a way out.",
+      "lead": "Search a haunted mansion and keep a twenty-second lantern burning long enough to escape.",
+      "published": "26 Jul 2026",
+      "emptyJamNote": "A visual novel jam entry."
+    },
     "tagline": "\"You have 20 seconds of light. Make them count.\"",
     "badges": [
       "Horror",

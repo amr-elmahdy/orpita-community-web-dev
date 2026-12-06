@@ -6,10 +6,7 @@
   display: none;
 }
 @include tablet-up {
-  nav:has(.orp-nm) .nl {
-    display: none;
-  }
-  body[data-ui="identity"] nav .orp-nm {
+  nav .orp-nm {
     display: flex;
     align-items: center;
     gap: $space-1;
@@ -46,23 +43,11 @@
   background: $c-violet-21;
 }
 .orp-tr:focus-visible,
-.orp-di:focus-visible,
 .orp-mb:focus-visible,
 .orp-sat:focus-visible,
-.orp-si:focus-visible,
 .orp-sh-x:focus-visible {
   outline: 2px solid $c-accent;
   outline-offset: 2px;
-}
-.orp-g[data-open] .orp-ch {
-  transform: rotate(180deg);
-}
-
-.orp-g[data-open] .orp-dd {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition-delay: 0s;
 }
 .orp-g[data-open]::before {
   content: "";
@@ -72,27 +57,7 @@
   top: 100%;
   height: 18px;
 }
-.orp-di:hover,
-.orp-di:focus-visible {
-  background: $c-violet-21;
-  color: $c-white;
-}
 @include below-tablet {
-  body[data-ui="identity"] nav .orp-mb {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: $c-ink-2;
-    color: $c-white;
-    margin-inline-start: auto;
-    cursor: pointer;
-    flex: none;
-  }
   .orp-mb svg {
     width: 24px;
     height: 24px;
@@ -105,7 +70,7 @@
     z-index: $z-modal + 1;
     display: flex;
     flex-direction: column;
-    background: $c-indigo-13;
+    background: $c-ink-deep;
     -webkit-backdrop-filter: blur(28px);
     backdrop-filter: blur(28px);
     opacity: 0;
@@ -138,7 +103,7 @@
     height: 44px;
     border: 0;
     border-radius: 50%;
-    background: $c-ink-2;
+    background: $c-white-14;
     color: $c-white;
     display: inline-flex;
     align-items: center;
@@ -173,25 +138,10 @@
     cursor: pointer;
     text-align: left;
   }
-  .orp-sat .orp-ch {
-    width: 16px;
-    height: 16px;
-  }
-  .orp-sa[data-open] .orp-sat .orp-ch {
-    transform: rotate(180deg);
-  }
-  html.orp-sh-lock {
-    overflow: hidden;
-  }
 }
 @include reduced-motion {
   .orp-tr,
-  .orp-dd,
-  .orp-di,
-  .orp-ch,
-  .orp-sheet,
-  .orp-sap,
-  .orp-si {
+  .orp-sheet {
     transition: none;
   }
 }

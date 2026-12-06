@@ -1,13 +1,15 @@
 @use "../../../base/tokens" as *;
 /* Rating card: the overall rank gets its own full-width line under the bars and the star */
-.gp-ratings-grid {
-  flex-wrap: wrap;
-}
+
 .gp-ratings-grid .gp-cats {
   flex: 1 1 0;
   min-width: 0;
 }
 .gp-overall small {
+  display: block;
+  font: 500 10.5px/1.4 "JetBrains Mono", monospace;
+  color: var(--mute);
+  margin-top: $space-1;
   text-transform: none;
   letter-spacing: 0.02em;
   font-size: $fs-2xs;

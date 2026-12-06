@@ -1,0 +1,28 @@
+@use "../base/tokens" as *;
+
+// The gallery slide artwork: the blurred backdrop that sharpens on the active
+// slide, on the home gallery and the game page gallery.
+
+.slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+  filter: blur(10px);
+  transition: transform 6s linear,
+    filter 1s var(--ease);
+}
+
+.gp-gallery .slide img {
+  object-fit: cover;
+}
+
+main #games .slide img {
+  @include below-tablet {
+    object-fit: cover;
+    object-position: 50% 12%;
+    background: $c-ink-deep;
+  }
+}

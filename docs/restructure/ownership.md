@@ -1,0 +1,411 @@
+# Ownership: one file per component
+
+This stage gives every component's styles a single owner file under `styles/components/`, so a later
+edit changes one file instead of hunting through the identity layer and the page folders. A fold moves
+declarations; it does not change them. The compiled sheet keeps the same winners afterwards, and the
+only thing that moves is which file a rule was written in.
+
+The lane that owns this file is AI 2. AI 3 writes `components.md` in this folder, the frontend agent
+writes `duplicates.md`, and nobody edits another lane's file.
+
+## The bar every fold has to clear
+
+1. **Compiled rule identity.** Build the tip the fold starts from, keep that sheet as the baseline,
+   then build again after the fold and compare every rule that carries the subject's selector: sheet
+   position, declarations and the `@media` block each rule sits in. A rule that moves without its
+   media context is not the same rule.
+2. **Real-element computed style.** The same built site is compared element by element across every
+   route at 390, 768, 899 and 1280. Every captured element must compute the same values afterwards.
+3. **Forced declarations.** `!important` is counted in the compiled sheet before and after. A count
+   that rises means the fold is not done, even when the other two checks are quiet.
+4. **Breakpoint bands.** The guard includes 768 and 899 inside the tablet band, in addition to 390
+   and 1280. Keep each moved rule's media condition in the sheet enumeration as well, because samples
+   cannot prove every width. For the phase unit, inspect 759 and 760 on either side of its boundary.
+
+For a deletion, use a separate commit before moving its surviving unit. Build its first parent,
+enumerate every compiled rule with the subject and its media context, and name the winner of every
+deleted property on real elements. Then rebuild after deletion, record the subject-rule count and
+total walked-rule count, and verify the deleted declaration copies are gone. The repo guard must
+compare identical against that first-parent build. `146ae7d` is the worked example: phase-subject
+active rules 3 to 1, all walked rules 1854 to 1852, with both removed copies absent and computed values
+unchanged. Counts alone do not prove a deletion safe.
+
+The guard behind all four checks is `scripts/css-computed-snapshot.mjs`. As documented in
+`README.md`, its reference coverage is 48 page snapshots: 12 routes at 390, 768, 899 and 1280,
+covering 17392 elements. Class/id elements use `tag@path` keys, and bare tags use path keys too,
+with up to 80 of each tag per route and width. Run time is machine-dependent; the README's estimate
+is about 90 seconds including the build, not a fixed property of the guard.
+
+Confirmed harness nondeterminism: the 08:54 capture at `59134e2` recorded `/en/games` at 1280
+with `div.wrap` side margins `0px` rather than `90px`; a rebuild and repeat capture agreed, and another
+lane saw the same issue on another page. The capture was taken mid-settle. The harness fix landed in
+`5273426`: wait for fonts and stable scroll dimensions, then require two reads to agree before using
+a capture. Four failed pairs stop the run and preserve both reads. The harness issue is fixed; no
+site styling was changed. This supersedes the manual second-capture rule.
+
+What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
+states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
+and without the site's scripts. Those folds carry a separate hover pass.
+
+## Forced-declaration measurement
+
+At `a1119e5`, the built CSS contains **19 forced declarations**. Count declarations, not selectors:
+parse every built CSS chunk with PostCSS and count `walkDecls` entries whose `important` flag is true.
+This includes nested media and keyframe contexts, ignores comments and counts a selector list once.
+Expanded Sass and minified Next output both give 19. `node scripts/css-audit.mjs` instead reports 21
+raw source mentions, including comments at `components/_buttons.scss:307` and
+`pages/join/join/_hero.scss:28`. Follow-up for the audit owner: label or correct that source-mention
+metric. Nobody changes `css-audit.mjs` during this stage. Historical 19 counts below refer to compiled
+CSS, not raw source mentions.
+
+## Duplicate-keyframe audit
+
+Run `node scripts/keyframes-audit.mjs`. At `d1d747a`: 48 names, 50 source definitions, two duplicated
+names. A duplicated keyframe name is replaced wholesale by the later definition, invisible to the
+reduced-motion guard. The proof must include compiled definition count and a live keyframe read.
+`work-mascot-float` differs: the earlier 50% -3px loses to the later endpoints 0px and 50% -9px. Its
+planned deletion should leave 49 definitions and one duplicate. `orpBreath` is the harmless variant:
+identical bodies, redundant ownership, retained compiled definition at traversal position 1463 in
+`d1d747a`; both copies stay with the hero lane. Counts and positions belong to that tip, not future
+builds. The audit script is source inventory, not a substitute for the compiled and live proof.
+
+## Current deferrals
+
+`.work-panel p` is deferred to the element and typography pass. The shared comma list in
+`identity/page-theme/_type.scss` sets colour for hero description, step, news and chapter paragraphs
+too; choosing its owner means choosing for all of them. The list stays whole and untouched.
+
+## What has moved so far
+
+All of it on the `s23-ownership` lane. Each row is one commit; the subject is the selector whose
+ownership moved, "into" is the owner file, and "from" is where the declarations were written before.
+
+| Commit | Subject | Into | From |
+| --- | --- | --- | --- |
+| `da805f6` | `.nc .im:after` | `components/_story-cards.scss` | `home/sections/_news-cards.scss` |
+| `3e9a24e` | `nav .nl` | `components/_site-nav.scss` | `identity/footer-and-navbar/_navbar.scss`, `identity/_nav-groups.scss` |
+| `1eaf0ef` | `nav img` | `components/_site-nav.scss` | `base/foundation/_nav.scss`, `home/_desktop.scss` |
+| `31a5f0e` | `nav > img` | `components/_site-nav.scss` | `identity/footer-and-navbar/_navbar.scss` |
+| `032a627` | bare `nav` | `components/_site-nav.scss` | `base/foundation/_nav.scss`, `base/foundation/_core.scss` (the shared `main, nav, footer` group), `home/_desktop.scss` |
+| `9095678` | bare `footer` | `components/_site-footer.scss` | `home/sections/_footer.scss`, `base/foundation/_core.scss` |
+| `21765b5` | `html.orp-sh-lock` | `components/_site-nav.scss` | `identity/_nav-groups.scss` |
+| `ceaae35` | `.chapter-card` | `components/_story-cards.scss` | `home/story/_journey.scss` |
+| `ec789b7` | `.work-panel` base, reduced-motion, tablet-up and below-tablet blocks | `components/_work-panels.scss` | `home/work-cycle/_accents-and-art.scss` |
+| `f5afc3d` | the rest of `.work-panel` (hidden state, `.upcoming`, panel-in and panel-out animations, hover transition) | `components/_work-panels.scss` | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss`, `identity/glass-tabs/_tab-shapes.scss`, `identity/_join-card.scss`, `identity/_hover-and-cards.scss` |
+| `755f3fd` | `.hero10-pause` hover and focus | `components/_hero-pause.scss` | `home/hero/_pause-and-stat-labels.scss`, `identity/_hover-and-cards.scss` |
+| `b2805ef` | new owner file for the game dossier, plus its `@use` line | `components/_game-dossier.scss` | `home/games/_details.scss`, `home/games/_detail-schema.scss`, `home/games/_dossier.scss`, `identity/page-theme/_dossier-and-journey.scss` |
+| `742f833` | `body[data-ui="identity"] .game-dossier` border | `components/_game-dossier.scss` | `identity/page-theme/_surfaces.scss` line 9 |
+| `006ccc0` | `@keyframes orpPanelIn`, and an empty `@include tablet-up {}` block that emitted nothing | `components/_work-panels.scss` | `identity/glass-tabs/_tab-shapes.scss` |
+| `6e07d1f` | `body[data-ui="identity"] .game-dossier` background, backdrop-filter, border and box-shadow | `components/_game-dossier.scss` | `identity/glass-tabs/_surfaces.scss` lines 5-16 |
+| `0fb3904` | the dossier facts list and metric rows, 7 descendant rules | `components/_game-dossier.scss` | `home/games/_dossier.scss` |
+| `e5201e5` | `.workflow::after` backdrop, base plus its tablet-up and below-tablet blocks | `components/_work-panels.scss` | `identity/glass-tabs/_work-panels.scss` |
+| the commit that carries this document | `.game-dossier dl` and `.game-dossier dl > div` | `components/_game-dossier.scss` | `home/games/_details.scss` |
+| `f82f3a1` | `body[data-ui="identity"] .work-phase:not(.is-active)` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
+| this commit | `@keyframes orpPanelOut` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
+| `146ae7d` | the two dead `.work-phase.is-active` copies, `border-color` and `box-shadow` | nothing moves; both are deleted | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss` |
+| this move commit | `.work-phase` root and below-tablet rules, completing the phase unit | `components/_work-panels.scss` | `home/work-cycle/_accents-and-art.scss` |
+
+| this art commit | `.phase-art` plus SVG descendants | `components/_phase-art.scss` | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_accents-and-art.scss` |
+
+This phase-art commit moves five writer blocks for `.phase-art` and its SVG descendants from
+`home/work-cycle/_phase-tabs.scss` and `_accents-and-art.scss` to `components/_phase-art.scss`.
+Root sizing, max-width 759 cropping, root SVG sizing, max-width 759 SVG oversizing and root filter
+keep their media contexts and declarations. No hover, forced declaration or identity copy. The panel
+compound remains a separate unit until its own commit. At this commit against `a1119e5`: repo guard
+identical, 48 snapshots and 17392 elements; compiled forced declarations 19 to 19, hover entries 97
+to 97 with context and declarations identical, and 44 component imports matched by name to 44 files.
+Supplementary art/SVG computed values agree at 390/759/760/768/899/1280.
+What the guard cannot see: animated art paint
+and JS state changes; no art animation definition is changed by this fold.
+
+| this panel-art commit | `.work-panel .phase-art`, two tablet-up writers | `components/_phase-art.scss` | `home/work-cycle/_panel-alignment.scss`, `_accents-and-art.scss` |
+
+Panel-art compound: two source writers become one file. Both blocks stay min-width 760 and keep
+their order: absolute positioning, width and margin precede the bottom override from 26px to 23px.
+The compiler combines them into one min-width 760 block whose bottom is 23px. Against `325f5b4`,
+the repo guard is identical (48 snapshots, 17392 elements); art/SVG computed properties match at
+390/759/760/768/899/1280; forced declarations remain 19, all 97 hover entries match including context
+and declarations, and the unchanged 44 import names still match 44 partials.
+No hover, forced declaration or identity copy. The `.h21-stats` pair in panel-alignment stays byte
+for byte unchanged. What no snapshot sees: live SVG motion; no animation rule is moved here.
+
+| this season commit | `.season-cycle` plus `.jn .season-cycle` | `components/_season-cycle.scss` | `_phase-tabs.scss`, `_accents-and-art.scss`, join `_hero.scss`, join `_desktop.scss` |
+
+Season-cycle: four source files become one owner. Preserve the root/below-tablet/root/below-tablet
+sequence and the qualified join root/desktop-up overrides; each retains its own media condition.
+No hover, forced declaration or identity copy. Join `_hero.scss` and `_desktop.scss` are used only
+for their season-cycle rules under one-use grants. No other selector in either file is changed. At this commit against `733c341`, the repo guard is
+identical across 48 snapshots and 17392 elements; season computed properties agree at
+390/759/760/768/899/1280. Compiled forced declarations remain 19; all 97 hover entries match with
+contexts and declarations; 45 component import names match 45 partials. The optimizer formerly
+combined the desktop join override with `.jn-sec`; after moving it the equivalent season rule is
+separate, and `.jn-sec` keeps its original padding.
+What no snapshot sees: page scripts that may alter surrounding content; this fold only moves padding
+and position declarations and changes no state or motion.
+
+| this mascot-deletion commit | losing `work-mascot-float` 50% -3px definition | deleted, surviving definition stays in `_mascot.scss` | `home/work-cycle/_accents-and-art.scss` |
+
+The earlier mascot keyframes are deleted before moving the unit. Their 50% transform -3px never
+reached the built sheet: it keeps one whole later definition, endpoints 0px and 50% -9px. The proof
+is one compiled definition before and after, the live join mascot offsets 0/.5/1 with transforms
+0/-9/0 at 5.5 seconds unchanged, and the deleted -3px definition absent from the built sheet.
+At this deletion against `8643159`, the repo guard is identical (48 snapshots, 17392 elements,
+including 768 and 899). Parsed compiled rule/keyframe multisets match: 1990 entries before and
+after. The one retained definition shifts from traversal position 201 to 231 as the optimizer
+reorders output, but its body and the live animation are unchanged. Compiled forced declarations
+remain 19, all 97 hover entries match, and imports are unchanged at 45 matched component names.
+The source audit changes from 48 names/50 definitions/two duplicates to 48/49/one duplicate,
+`orpBreath`, still left with the hero lane. Reduced motion makes this invisible to the static guard.
+
+| this mascot move | `.work-mini-mascot`, canvas descendants, qualified heading copies and surviving keyframes | `components/_work-mini-mascot.scss` | `_accents-and-art.scss`, `_mascot.scss`, games `_details.scss` |
+
+Mascot unit: three source writers become one owner, preserving root animation, reduced-motion reset,
+later duration override, mobile sizing and qualified heading overrides in compiled source order.
+Only mascot lines in games `_details.scss` are touched. No hover, forced declaration or identity
+copy. The surviving whole keyframe definition moves with the unit; no losing definition can follow
+and replace it. What no snapshot sees: the live float, proved separately through compiled definition
+position/body and the live 0/.5/1 offsets, 0/-9/0 transform values and 5.5-second duration.
+Against `9139195`, the repo guard is identical (48 snapshots, 17392 elements). The one compiled
+definition moves from traversal position 231 to 1795, with the same full body and no later definition.
+Live timing and keyframes match. Supplemental all-computed checks agree at
+390/759/760/768/899/1280 after pausing each float at the same 1000ms timeline position; unfrozen
+reads differ in animation progress and are not evidence of a style difference. Forced declarations
+remain 19; all 97 hover entries match; 46 component import names match 46 partials.
+
+The lane also takes fast-forward merges of the lead's integration branch. After every merge the
+`@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
+the built sheet, never by count alone: a count can agree while a name is wrong.
+
+At `742f833`: 37 `components/` `@use` lines for 37 files, sorted name lists identical, every partial's
+classes present in the built sheet, `!important` 19, and the element comparison identical against a
+baseline built at the tip the last fold started from.
+
+At the commit that carries this document: 41 `components/` `@use` lines for 41 files, names identical
+by sorted diff, `!important` still 19, hover selector sets unchanged at 93 entries and 80 unique
+selectors, and the element comparison identical against a baseline built at `1be1fa9`. That tip was
+itself a real merge commit of the lead's branch rather than a fast-forward, because this lane had
+commits of its own by then.
+
+## What no snapshot can see, per fold
+
+One sentence per fold, naming what a move changes that the element comparison cannot observe, and the
+evidence that covered it instead.
+
+- `006ccc0`, the panel-in keyframes: nothing the comparison can see, because the block is top level
+  with no media context and its text is unchanged, so the evidence is the sheet diff - gone from one
+  index, present at another, byte-identical - plus the frozen-animation element comparison.
+- `6e07d1f`, the identity surface rule: the declarations only apply under `data-ui="identity"`, and a
+  hover or scripted state on the dossier would not show. The dossier has no hover state of its own;
+  the shared hover list in `identity/_hover-and-cards.scss` is untouched and stays the remaining
+  writer.
+- `0fb3904`, the facts and metric rules: `dt` and `dd` carry no class, so the element comparison skips
+  them completely and cannot be cited for them. The evidence is a direct probe of every element inside
+  `.game-dossier` - 29 elements per band on the home page, 87 across the three bands, every computed
+  property, `dt` and `dd` included - identical before and after the fold.
+- `e5201e5`, the workflow backdrop: `.workflow::after` is a pseudo-element, and the comparison sees the
+  element, not the pseudo-element's own box. The three blocks are byte-identical in the sheet and only
+  their index changed, which is all a pseudo-element's paint depends on.
+- the commit that carries this document, the `dl` rules: `dl`, `dt` and `dd` again carry no class, so
+  the same dossier probe is the evidence, and it is identical before and after.
+
+- `f82f3a1`, the identity copy of `.work-phase:not(.is-active)`: it only applies under
+  `data-ui="identity"` below 760 pixels, so the element comparison can only speak for the pages that
+  render a work phase there. The specificity claim is carried by the sheet - the selector is present
+  verbatim in the 759 band with its declarations, outranking the two neighbours - and the emptied
+  `@include below-tablet` wrapper in the identity file was removed on a sheet diff that shows nothing
+  else moved.
+- this commit, the panel-out keyframes: nothing the comparison can see. Top level with no media
+  context, text unchanged, proved by a sheet diff that shows the block gone from one index and present
+  at another, byte-identical.
+- `146ae7d`, the two dead `.work-phase.is-active` copies: nothing at all, because they never won a
+  declaration. Both sat in the 759 band only, and every property they set - `border-color` and
+  `box-shadow` - is set again by `components/_work-panels.scss` later in the same band at the same
+  0,2,0. The evidence is the resolved order read out of the compiled sheet at 390 and 759, where both
+  rules appear only as beaten candidates, plus the element comparison, identical with the deletion
+  stashed and restored.
+
+## Named limits of the mascot proof
+
+- **Animation-time comparison.** The supplemental mascot comparison pauses every animation at a
+  fixed 1000ms. Unfrozen reads differ by which animation time they catch and were discarded as
+  evidence, not used to establish equivalence. The fixed-time comparison establishes matching
+  computed values at that sampled time, not a visual comparison of every frame.
+- **Canvas graphic.** The canvas graphic is not visually claimed: scripts and images are blocked in
+  the static capture. The float proof rests on the compiled definition plus the live keyframe and
+  timing read. The static phase-section image establishes layout and readability, not canvas paint.
+
+## Exceptions, and why they are exceptions
+
+### Phase unit move after `146ae7d`
+
+The root `.work-phase` leads the phase section, before the below-tablet rules. Moving it after those
+rules would overwrite their idle background and border-color below 760. The build combines the two
+adjacent below-tablet `.work-phase` rules into one, dropping earlier losing declarations; this is
+compiler output, not a hand edit. Walked rules change from 1852 to 1851. The root declarations remain
+identical, the media condition remains max-width 759, and the repo guard compares against `146ae7d`.
+The JS active-state toggle and its transition remain outside the static guard; no hover selector is
+changed by this move. Against a post-deletion `146ae7d` capture, the repo guard is identical across
+48 snapshots and 17392 elements. Compiled `!important` remains 19 to 19, the 97 hover-rule entries
+including their media contexts and declarations match, and all 43 component `@use` names match the
+43 partial filenames. A supplementary all-computed-property check of all three phases also agrees
+at 390, 759, 760 and 899; it supplements, rather than replaces, the repo guard.
+
+
+### The two-subject list split at `742f833`
+
+`identity/page-theme/_surfaces.scss` line 9 held one rule with two subjects:
+
+```
+body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon { border: 0; }
+```
+
+The dossier half is ours; the role icon is not, and a file named for the dossier should not own
+another component's border. The rule was therefore split rather than moved whole.
+
+The usual rule is that shared lists stay whole, because splitting one changes what the other
+selectors in it see. This split was safe for a specific reason: both halves were single-subject, both
+sat at the same sheet position at the same specificity (0,2,1), and after the split each selector
+still sits alone at that specificity with nothing else in the sheet targeting either subject at that
+specificity or higher. So neither subject's cascade moved. The compiled sheet went from 1968 to 1969
+rules: one rule added, none lost.
+
+Where the halves live now: `body[data-ui="identity"] .game-dossier { border: 0 }` is at the end of
+`components/_game-dossier.scss`, top level with no media block, and
+`body[data-ui="identity"] .role-icon { border: 0 }` stays in `identity/page-theme/_surfaces.scss`,
+next to a comment naming the other half and where it went. A later reader should not read the split as
+an oversight; this paragraph is the reason it is shaped that way.
+
+### The same split again at `6e07d1f`
+
+`identity/glass-tabs/_surfaces.scss` held the same pair of subjects as line 9, this time carrying the
+dossier's identity background, backdrop-filter, border and box-shadow:
+
+```
+body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon { ... }
+```
+
+It was split the same way and for the same reason: the dossier half moved to the end of
+`components/_game-dossier.scss`, after the border rule from `742f833`, and the `.role-icon` half stayed
+in place with a comment naming the other half. Both halves are single-subject at 0,2,1, before and
+after, so neither cascade moved; the sheet's rule count did not change, because the dossier half landed
+next to the dossier border rule and the minifier folded them into one rule.
+
+### Folds that need a same-element competitor to move with them
+
+A fold cannot always take one selector. Where another rule lands on the same element and wins by order
+at equal specificity, moving our selector alone changes the winner, because the position in the sheet
+was doing work. In that case the competitor moves with it, in the same commit, and the fold names the
+competitor.
+
+An ordinary fold moves one selector into its owner file. A unit move moves the selector together with
+whatever else decides the same element: the competitor that outranks it, the rule it shares its
+declarations with, the forced-declaration list it sits in, or the media block that carries its
+behaviour. The test is simple - if moving the selector on its own would change which declaration wins,
+or would write the same declaration twice, it is a unit move and the neighbours travel with it.
+
+Four kinds of dependency show up, and a fold should say which one it is:
+
+- **A same-element competitor.** Another selector lands on the same element at the same specificity and
+  wins on order. Both move, or neither does.
+- **One rule, several subjects.** The selectors share a single declaration block, so moving one and
+  leaving the rest behind writes the same declarations twice in two places.
+- **A forced-declaration list.** The selectors share an `animation: none !important` or similar under
+  `@include tokens.reduced-motion`. Splitting the list puts a second forced declaration in the sheet for
+  one effect, which the forced-declaration check exists to prevent.
+- **A shared media block.** The selectors share one `@media` guard and the guard is the behaviour; move
+  one without the block and it lands in a different context.
+
+Examples:
+
+- `.work-heading` needs `.how-heading`. They land on the same element, and `.how-heading` in
+  `home/games/_details.scss` beats `.work-heading` on order at equal specificity, so a fold that moved
+  `.work-heading` alone would hand the heading back to the competitor's declarations. `.work-heading`
+  also shares one rule with `.roles-heading` in `home/story/_archive-previews.scss` -
+  `padding-left: 0; text-align: left` - while their per-selector rules sit in
+  `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_accents-and-art.scss`,
+  `components/_roles-grid.scss` and `components/_elements.scss`. So that fold is a same-element
+  competitor plus a shared rule, and the three files it touches are one commit.
+- `.gp-id h1` needs `.gp-icon`, `.gp-meta`, `.gp-banner`, `.gp-summary`, `.gp-bar i` and
+  `.gp-records li`: all seven sit in one `@include tokens.reduced-motion` block in
+  `pages/game/ratings/_records.scss` that sets `animation: none !important`. That is the
+  forced-declaration shape, and the note in `components/_elements.scss` already records why `.gp-id h1`
+  was left in place.
+
+To file a later fold here: name the competitor or the neighbours, give the file and line where the
+competitor wins or the rule they share, say which of the four kinds it is, and show that the winner and
+the forced-declaration count are unchanged afterwards. A fold that carries a competitor with it is not
+an exception to the one-subject-per-commit rule; the pair is the subject.
+
+### A copy that wins on specificity, not on order
+
+The identity layer sometimes writes the same declaration our owner file already writes, scoped to the
+identity pages. `body[data-ui="identity"] .work-phase:not(.is-active)` is that shape: it sets
+`background: $c-white-06`, which `components/_work-panels.scss` also sets, but at 0,3,1 against our
+0,2,0, so it wins on specificity and not on order.
+
+A fold like that carries the whole selector across rather than merging the declaration into ours,
+because merging would drop the scope and the specificity with it. The sheet then shows the two
+declarations folded into one rule carrying both selectors - `.work-phase:not(.is-active),
+body[data-ui=identity] .work-phase:not(.is-active)` - which is correct: in a selector list each
+selector keeps its own specificity, so the identity one still outranks `.work-phase` (0,1,0) and
+`.work-phase:not(.is-active)` (0,2,0) in the same 759 block, and the element comparison stays identical.
+
+The rule to carry forward: when a fold moves a copy that outranks the owner's own rule, prove the
+specificity still wins in the sheet at the new position, not only that the page computes the same value.
+
+### Declarations that were already losing
+
+A rule that moves later in the sheet can start winning a fight it used to lose. In `0fb3904` two
+declarations did exactly that: `.game-dossier dt { color: $c-violet-66 }` and the colour inside
+`.game-dossier dd`. Both were already losing to `components/_typography.scss`, which sets those colours
+and sits earlier in the source order, so carrying them into the dossier owner would have changed the
+rendered colour. They were dropped, with a comment in place of each, and the element comparison stayed
+identical. A fold may drop a declaration that provably never wins; it may not change a value that does.
+
+### Lists that stay whole on purpose
+
+Some lists name subjects owned by different files: the reduced-motion list, the closing-CTA border
+list, the hover list `:is(.nc, .closing-path, .game-dossier)`, and the hover list
+`:is(.work-tab, .role, .gt, .chapter-card, .hero10-pause)`. Splitting those would change the cascade
+each subject sees, so they stay where they are and are counted as remaining writers of every subject
+they name.
+
+### `html` and `body` keep two writers each
+
+`html` keeps a reduced-motion override in `base/_accessibility.scss` next to its own rules, and `body`
+keeps `min-height: 100vh` in `base/foundation/_core.scss` while `identity/page-theme/_surfaces.scss`
+owns its surfaces. Both are recorded as intentional, not as unfinished folds.
+
+## What is still open
+
+- `.game-dossier` now has one writer of its own properties outside its owner file: the shared hover
+  list `:is(.nc, .closing-path, .game-dossier)` in `identity/_hover-and-cards.scss`, which stays whole
+  and therefore still needs a hover pass. `components/_typography.scss` and `components/_elements.scss`
+  name `.game-dossier dt`, `dd` and `h3`, but those are the typography and elements owners writing
+  their own subjects.
+- `.chapter-card` keeps its hover layer in `identity/_hover-and-cards.scss`, so it needs a hover pass.
+- The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
+  `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
+  half of that group while it works.
+- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `.work-panel p` remains
+  deferred; phase art and the panel-art compound now share `components/_phase-art.scss`.
+- `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
+  the keyframes and the empty media block out of it.
+- `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
+  `components/_work-panels.scss` as their owner. The root phase rule precedes its below-tablet block
+  so it cannot override that block's background or border-color at 759. The border remains
+  `border: 1px solid var(--line)`: pending substitution makes its CSSOM longhands empty, so do not
+  split the shorthand. The identity copy stays whole in the compiled comma list and still wins the
+  idle background at 0,3,1; see the specificity-copy exception above.
+  Every active-phase rule is inside max-width 759: at 760 and 899 the phase collapses to `*` plus
+  one root `.work-phase` rule. This is a finding, not missing evidence. The active/idle surface unit
+  lives below that boundary, checked at 390 and 759.
+- `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
+  `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
+  lane must not touch.
+- After this mascot move, this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss`
+  are released, and `_game-dossier.scss` goes to the integration lane. No further unit starts in
+  these files without a new lane ruling.
+
+Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
+older tip, because a merge can move a writer without telling anyone.

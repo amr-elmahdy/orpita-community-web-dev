@@ -1,0 +1,47 @@
+@use "../base/tokens" as *;
+
+// The quiet background layer behind the hero: the grid and its blooms.
+// One owner for every .quiet-bg rule, in cascade order.
+
+.quiet-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: $z-base;
+  background-size: 64px 64px;
+  background-image: none;
+}
+
+.quiet-bg i {
+  position: absolute;
+  width: 850px;
+  height: 850px;
+  border-radius: 50%;
+  background: radial-gradient(circle, $c-violet-18, transparent 68%);
+
+  @include below-desktop {
+    width: 500px;
+    height: 500px;
+  }
+}
+
+.quiet-bg i:nth-child(1) {
+  top: -300px;
+  left: -350px;
+}
+
+.quiet-bg i:nth-child(2) {
+  top: 1100px;
+  right: -400px;
+}
+
+.quiet-bg i:nth-child(3) {
+  top: 2700px;
+  left: -350px;
+}
+
+.quiet-bg i:nth-child(4) {
+  bottom: 0;
+  right: -400px;
+}

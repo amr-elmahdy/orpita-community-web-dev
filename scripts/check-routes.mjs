@@ -10,7 +10,7 @@ import { join } from 'node:path'
 
 const ROUTE_DIR = 'app/[locale]'
 const source = readFileSync('lib/routes.ts', 'utf8')
-const listed = [...source.matchAll(/\{\s*path:\s*'([^']+)',\s*sitemap:\s*(true|false),\s*component:\s*'([^']+)'\s*\}/g)].map(
+const listed = [...source.matchAll(/\{\s*path:\s*'([^']+)',\s*sitemap:\s*(true|false),\s*component:\s*'([^']+)'(?:,\s*label:\s*'([^']+)')?\s*\}/g)].map(
   (m) => ({ path: m[1], sitemap: m[2] === 'true', component: m[3] }),
 )
 

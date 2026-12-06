@@ -17,7 +17,7 @@
 
 .sn-count {
   padding: $space-1 $space-2;
-  border-radius: 999px;
+  border-radius: $radius-full;
   background: $c-violet-20;
   box-shadow: inset 0 0 0 1px $c-violet-30;
   font-family: var(--font-mono, "JetBrains Mono", monospace);

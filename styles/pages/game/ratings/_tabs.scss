@@ -38,9 +38,7 @@
   background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
-.gp-ratings-grid {
-  margin-top: $space-3;
-}
+
 .gp-ratings-grid[data-empty] .gp-bar i {
   width: 0 !important;
 }
@@ -67,19 +65,14 @@
   padding: 0;
 }
 .gp-records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: $space-3;
 }
-.gp-records li {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: $space-3 $space-2 $space-4;
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), $c-white-06;
-  box-shadow: inset 0 1px $c-white-14;
-}
+
 .gp-records li:before {
   content: "";
   position: absolute;
@@ -100,12 +93,27 @@
   opacity: 0;
 }
 .gp-wreath svg {
+  width: 100%;
+  height: 100%;
+  display: block;
   filter: drop-shadow(0 0 7px color-mix(in srgb, var(--v4) 53%, transparent));
 }
 .gp-wreath-inner {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  text-align: center;
+  flex-direction: column;
+  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: $space-1;
 }
 .gp-wreath-inner b {
+  color: var(--ink);
+  line-height: 1.15;
+  max-width: none;
   font-size: clamp($fs-lg, 5.4vw, $fs-2xl);
   text-shadow: 0 0 14px color-mix(in srgb, var(--v4) 60%, transparent);
 }
@@ -115,6 +123,8 @@
   color: var(--mute);
 }
 .gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
   font-size: $fs-base;
 }
 @include tokens.tablet-up {
@@ -124,13 +134,9 @@
 }
 @include hover {
   .gp-records li {
-      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
-    }
-  .gp-records li:hover {
-      transform: translateY(-6px);
-      border-color: color-mix(in srgb, var(--v4) 67%, transparent);
-      box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px $c-white-22;
-    }
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+  
   .gp-records li:hover:before {
       opacity: 1;
     }

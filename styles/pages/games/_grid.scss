@@ -2,7 +2,7 @@
 /* all games: filter, sort, grid */
 .gm-tools {
   position: relative;
-  z-index: 5;
+  z-index: $z-5;
   display: flex;
   flex-wrap: wrap;
   gap: $space-2;
@@ -171,12 +171,7 @@
   gap: $space-2;
   padding: $space-4 $space-4 $space-4;
 }
-.gm-card h3 {
-  margin: 0;
-  font-size: $fs-lg;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
+
 .gm-card h3 a {
   color: var(--v5);
   text-decoration: none;
@@ -191,7 +186,7 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.5;
-  color: $c-violet-77;
+  color: $c-ink-mute;
 }
 .gm-card-stats {
   margin: 0;
@@ -230,7 +225,7 @@
 }
 .gm-card-play {
   position: relative;
-  z-index: 2;
+  z-index: $z-2;
   display: inline-flex;
   align-items: center;
   gap: $space-1;

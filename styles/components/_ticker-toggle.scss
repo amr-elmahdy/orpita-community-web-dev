@@ -1,0 +1,18 @@
+@use "../base/tokens" as *;
+
+// The ticker pause control in the corner of the marquee. The identity UI does not
+// show it, so the button keeps its place in the markup and stays hidden.
+.ticker-toggle {
+  display: none;
+  position: absolute;
+  right: 20px;
+  bottom: 7px;
+  z-index: $z-2;
+  background: $c-violet-57;
+  border: 1px solid $c-white-40;
+  border-radius: $radius-pill;
+  color: var(--mute);
+  padding: $space-1 $space-3;
+  font: 500 12px Inter;
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-import type { Game } from "@/data/games";
+import type { Game } from "@/content/games";
 import { fill, type Messages } from "@/i18n";
 import { formatNumber } from "@/lib/format";
 
@@ -33,7 +33,6 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
               <strong
                 className="rating-value"
                 dir="ltr"
-                title={t.ratingNote}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" />
@@ -82,7 +81,6 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
                   </div>
                 ))}
               </div>
-              <p className="jam-footnote">{t.footnote}</p>
             </>
           ) : (
             <p className="jam-empty">{game.emptyJamNote}</p>

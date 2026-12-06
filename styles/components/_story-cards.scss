@@ -1,0 +1,56 @@
+@use "../base/tokens" as *;
+
+// The story page's chapter card and its journey news cards. Both are one glass
+// shape: a soft violet-to-indigo wash over a blurred backdrop, no border and no
+// shadow, with the image plate filled to the card's own accent.
+.chapter-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: $space-6;
+  align-items: center;
+  padding: $space-5;
+  margin: $space-2 0 $space-5 $space-4;
+  border-radius: $radius-lg;
+  /* The identity surface wins over the base glass edge: flat card, no border. */
+  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+
+@include below-tablet {
+  .chapter-card {
+    grid-template-columns: 86px 1fr;
+    gap: $space-3;
+    padding: $space-3;
+    margin: $space-2 0 $space-4;
+    border-radius: $radius-md;
+  }
+}
+
+#story .journey-news .nc {
+  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+
+/* Painted before the grouped rule below, which sets the colour layer under the gradient; the
+   colour has to stay after the shorthand, so this block sits above it. */
+.nc .im:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, $c-violet-57);
+}
+
+#story .journey-news .im,
+.nc .im:after {
+  background-color: var(--v1);
+}
+
+#story .journey-news .nc .mono {
+  color: var(--mute);
+}

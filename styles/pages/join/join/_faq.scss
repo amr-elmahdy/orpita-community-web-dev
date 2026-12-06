@@ -79,9 +79,10 @@
   color: var(--mute);
 }
 @include reduced-motion {
-  .jn-faq-a,
-  .cb-panel,
-  .cb-panel-inner {
+  .jn-faq-a, .cb-panel {
     transition: none;
   }
+.cb-panel-inner {
+  transition: none;
+}
 }

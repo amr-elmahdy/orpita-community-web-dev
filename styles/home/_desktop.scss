@@ -5,50 +5,16 @@
   .wrap {
     padding: 0 $space-8;
   }
-  nav {
-    top: 16px;
-    padding: $space-2 $space-2 $space-2 $space-5;
-  }
-  nav img {
-    height: 32px;
-  }
-  .hero {
-    padding: 120px 0 56px;
-  }
-  section {
-    padding-top: 110px;
-  }
-  .sh {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-  }
-  .sh p {
-    justify-self: end;
-  }
-  .gs {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: $space-7;
-  }
-  .gstage {
-    aspect-ratio: 16/11;
-  }
-  .gthumbs {
-    grid-template-columns: repeat(5, 1fr);
-    margin-top: $space-4;
-  }
-  .gside {
-    display: grid;
-    gap: $space-3;
-    align-content: start;
-  }
+  
+  
+  
+  
+
   .news {
     grid-template-columns: repeat(3, 1fr);
     gap: $space-5;
   }
-  .cta {
-    padding: 90px 40px 80px;
-  }
+  
 }
 @include reduced-motion {
   * {
@@ -58,9 +24,7 @@
 }
 
 @include below-desktop {
-  .hero {
-    padding-top: 82px;
-  }
+  
   h1 {
     font-size: 46px;
     margin: $space-4 0;
@@ -87,29 +51,14 @@
     aspect-ratio: 1;
     border-radius: $radius-md;
   }
-  .nc h3 {
-    font-size: $fs-md;
-  }
-  .nc p {
-    font-size: $fs-sm;
-  }
+  
+  
   .nc .mono {
     font-size: $fs-2xs;
   }
-  .gstage {
-    aspect-ratio: 1;
-  }
-  .info {
-    padding: $space-4;
-  }
 
-  .btn {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
-  .gt {
-    min-height: 44px;
-  }
+  
+
 }
 @include small-screen {
   h1 {

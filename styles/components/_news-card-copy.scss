@@ -1,0 +1,30 @@
+@use "../base/tokens" as *;
+
+// The news card copy, one file for both pages that use it. The story page calls
+// it .journey-news .nc-copy and the game page calls it .gp-news .nc-copy; the
+// writes that used to override each other by file order now sit here in the
+// order the sheet resolved them.
+
+  .journey-news .nc-copy {
+    padding: $space-5;
+  }
+
+  @include below-tablet {
+    .journey-news .nc-copy {
+      padding: $space-4;
+    }
+  }
+
+  @include below-tablet {
+    .journey-news .nc-copy {
+      padding: $space-3 $space-2;
+    }
+  }
+
+  .gp-news .nc-copy {
+    padding: $space-4 $space-5 $space-6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+  }

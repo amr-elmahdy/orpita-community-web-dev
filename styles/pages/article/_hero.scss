@@ -8,7 +8,7 @@
   align-items: flex-end;
   min-height: 0;
   max-height: 55svh;
-  padding: 128px 20px 32px;
+  padding: 128px $space-5 $space-7;
   color: var(--ink);
   overflow: hidden;
 }
@@ -51,7 +51,7 @@
 .ar-hero-grid {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: $z-below-2;
   pointer-events: none;
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -62,7 +62,7 @@
 }
 .ar-hero-glow {
   position: absolute;
-  z-index: -2;
+  z-index: $z-below-2;
   pointer-events: none;
   left: 50%;
   bottom: -10%;
@@ -86,12 +86,12 @@
   position: absolute;
   top: 80px;
   left: 20px;
-  z-index: 2;
+  z-index: $z-2;
   display: inline-flex;
   align-items: center;
   gap: $space-2;
   padding: $space-2 $space-3 $space-2 $space-2;
-  border-radius: 999px;
+  border-radius: $radius-full;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 40%, transparent);
   backdrop-filter: blur(8px);
@@ -100,24 +100,11 @@
   font-weight: 500;
   text-decoration: none;
 }
-.ar-back .link-arrow {
-  width: 16px;
-  height: 16px;
-  transform: scaleX(-1);
-}
+
 .ar-back:hover {
   border-color: color-mix(in srgb, var(--v4) 53%, transparent);
 }
-.ar-hero h1 {
-  margin: 0;
-  color: var(--v5);
-  font-size: $fs-page-h1;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-shadow: 0 2px 28px $c-ink-9;
-  text-wrap: balance;
-}
+
 .ar-dek {
   margin: 0;
   max-width: 60ch;
@@ -127,28 +114,22 @@
   text-wrap: pretty;
   text-shadow: 0 1px 14px $c-ink-9;
 }
-.ar-hero h1,
-.ar-dek,
-.ar-chips {
+.ar-dek {
   animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
 }
-.ar-hero h1 {
-  animation-delay: 0.1s;
-}
+
 .ar-dek {
   animation-delay: 0.22s;
 }
 @include reduced-motion {
-  .ar-hero h1,
-    .ar-dek,
-    .ar-chips {
+  .ar-dek {
       animation: none;
     }
 }
 @include tokens.tablet-up {
   .ar-hero {
       max-height: 65vh;
-      padding: 170px 40px 56px;
+      padding: 170px $space-8 $space-9;
     }
   .ar-back {
       top: 96px;

@@ -17,10 +17,7 @@
   flex-wrap: wrap;
   gap: $space-2;
 }
-.gp-comment-form h3 {
-  margin: 0 0 $space-3;
-  font-size: $fs-lg;
-}
+
 .gp-avatar-pick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -83,7 +80,4 @@
   margin-top: $space-1;
   color: var(--v4);
 }
-.gp-comment-form .btn[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+

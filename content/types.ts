@@ -44,6 +44,8 @@ export interface JamResult {
 export interface GameText {
   /** Jam or event the game was made for, shown above the title in the popup. */
   jam: string;
+  /** Short forms for the home page slideshow and dossier; the full jam name is `jam`. */
+  card: { jam: string; brief: string; lead: string; published: string; emptyJamNote: string };
   tagline: string;
   /** Genre badges under the title. */
   badges: string[];

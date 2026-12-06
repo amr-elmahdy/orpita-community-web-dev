@@ -11,23 +11,23 @@
    their own (one-off decorative alpha values excepted). */
 :root {
   /* Surfaces and ink */
-  --bg: #040316;
-  --ink: #f5f0f8;
-  --mute: #d2d3da;
+  --bg: #{$c-indigo-25};
+  --ink: #{$c-ink-19};
+  --mute: #{$c-ink-17};
   --line: rgba(201, 184, 255, 0.18);
   /* Glass ramps (translucent over --bg) */
   --v1: rgba(34, 27, 78, 0.6);
   --v2: rgba(46, 37, 104, 0.6);
   /* Violet ramp */
-  --v3: #6a46b8;
-  --v4: #b9a4ff;
-  --v4-hi: #c9b8ff; /* a custom property cannot take a Sass variable without interpolation, and interpolating costs an extra rule in the audit */
-  --v5: #ede8ff;
+  --v3: #{$c-violet-61};
+  --v4: #{$c-violet-83};
+  --v4-hi: #{$c-accent};
+  --v5: #{$c-violet-84};
   /* Bright accents for glows and gradient highlights */
-  --accent: #c9b8ff; /* the one accent, same value as $c-accent ($c-violet-78); written out because a custom property cannot take a Sass variable without interpolation */
-  --accent-deep: #4a2fe0;
+  --accent: #{$c-accent}; /* the one accent */
+  --accent-deep: #{$c-indigo-26};
   /* Solid deep violet for gradient stops and text on accents */
-  --deep: #2a1a8c;
+  --deep: #{$c-indigo-17};
   /* Mono stack, identical to the fallback the pages already pass for this property, so
      defining it here changes no glyph. */
   --font-mono: #{$font-mono};
@@ -44,26 +44,6 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background-color: var(--bg);
-  /* The home screen's corner glow, shared by every page. */
-  background-image: radial-gradient(
-    75% 40% at 100% 100%,
-    $c-violet-12,
-    transparent 72%
-  );
-  color: var(--ink);
-  font:
-    400 16px/1.65 Inter,
-    system-ui,
-    sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  /* Sticky footer: the page is a flex column at least one viewport tall, so a page
-     shorter than the screen puts the footer on the bottom edge instead of ending
-     mid-screen. Flex, not position: fixed, so it still follows the content on long
-     pages and never covers anything. */
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
 }
@@ -78,14 +58,6 @@ h3,
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
-}
-.mono {
-  font:
-    500 12px/1 "JetBrains Mono",
-    monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
 }
 .wrap {
   max-width: 1240px;
@@ -201,27 +173,15 @@ h3,
 .grain {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: $z-sticky;
   pointer-events: none;
   opacity: 0.045;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
 }
-.prog {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--v2), var(--v4));
-  z-index: $z-nav;
-}
-main,
-nav,
-footer {
+
+main {
   position: relative;
-  z-index: 2;
+  z-index: $z-2;
 }
 main {
   overflow: clip;
