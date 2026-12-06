@@ -2,13 +2,7 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .btn.s,
-body[data-ui="identity"] .section-action .btn,
-body[data-ui="identity"] .journey-next .btn,
-body[data-ui="identity"] .info .btn,
-body[data-ui="identity"] .work-tab .num,
-body[data-ui="identity"] .role-icon .role-new,
-body[data-ui="identity"] .upcoming-tag {
+body[data-ui="identity"] .btn.s, body[data-ui="identity"] .section-action .btn, body[data-ui="identity"] .journey-next .btn, body[data-ui="identity"] .info .btn, body[data-ui="identity"] .role-icon .role-new, body[data-ui="identity"] .upcoming-tag {
   border: 0;
   box-shadow: none;
 }
@@ -17,10 +11,6 @@ body[data-ui="identity"] .section-action .btn,
 body[data-ui="identity"] #story .btn:not(.s),
 body[data-ui="identity"] .info .btn:not(:first-child) {
   background: $c-violet-20;
-}
-
-body[data-ui="identity"] .work-tab .num {
-  background: $c-white-14;
 }
 
 body[data-ui="identity"] .upcoming-tag {

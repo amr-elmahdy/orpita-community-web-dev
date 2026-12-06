@@ -6,11 +6,7 @@
 .work-glass-backdrop {
   display: none;
 }
-body[data-ui="identity"] .work-tab,
-body[data-ui="identity"] .work-tab:before,
-body[data-ui="identity"] .work-tab:after {
-  box-shadow: none;
-}
+
 @keyframes orpPanelIn {
   from {
     opacity: 0;
@@ -25,9 +21,6 @@ body[data-ui="identity"] .work-tab:after {
   .work-panel:not([hidden]) {
     animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
   }
-  
-}
-@include reduced-motion {
   
 }
 body[data-ui="identity"] .games-all .btn,

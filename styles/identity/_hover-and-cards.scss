@@ -1,10 +1,7 @@
 /* v15 hover: only on clickable elements; cards that are not links do not react */
 @use "../base/tokens" as *;
 @include hover {
-  body[data-ui="identity"] .work-tab,
-  body[data-ui="identity"] .role,
-  body[data-ui="identity"] .hero10-pause,
-  body[data-ui="identity"] .chapter-card {
+  body[data-ui="identity"] .role, body[data-ui="identity"] .hero10-pause, body[data-ui="identity"] .chapter-card {
     transition:
       transform 0.25s ease,
       background-color 0.25s ease,
@@ -12,16 +9,9 @@
       filter 0.25s ease,
       box-shadow 0.25s ease;
   }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .tab-name {
-    color: $c-ink-pale;
-  }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .num {
-    color: $c-ink-pale;
-    background-color: $c-white-1a;
-  }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
-    transform: translateY(-1px);
-  }
+  
+  
+  
   body[data-ui="identity"] .role:hover {
     transform: translateY(-2px);
   }
