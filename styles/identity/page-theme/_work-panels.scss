@@ -9,27 +9,3 @@ body[data-ui="identity"] .prog {
     var(--v3)
   );
 }
-body[data-ui="identity"] .work-panel,
-body[data-ui="identity"] .work-panel.upcoming {
-  background: var(--v2);
-  border: 0;
-  box-shadow: none;
-  border-radius: 0 $radius-xl $radius-xl $radius-xl;
-}
-body[data-ui="identity"] .work-phase:nth-last-child(2) .work-panel {
-  border-radius: $radius-xl;
-}
-body[data-ui="identity"] .work-phase:nth-last-child(1) .work-panel {
-  border-radius: $radius-xl $radius-xl $radius-xl 0;
-}
-
-@include below-tablet {
-  body[data-ui="identity"] .work-phase {
-    background: none;
-    border-color: transparent;
-    box-shadow: none;
-  }
-  body[data-ui="identity"] .work-phase:nth-child(n) .work-panel {
-    border-radius: 0 0 $radius-xl $radius-xl;
-  }
-}
