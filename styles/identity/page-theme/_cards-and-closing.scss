@@ -2,27 +2,3 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .chapter-card {
-  background: linear-gradient(
-    140deg,
-    $c-indigo-9,
-    var(--v1)
-  );
-  border: 1px solid var(--line);
-}
-body[data-ui="identity"] #story .journey-news .nc {
-  background: linear-gradient(
-    145deg,
-    $c-indigo-9,
-    var(--v1)
-  );
-  border: 1px solid var(--line);
-}
-body[data-ui="identity"] #story .journey-news .im,
-body[data-ui="identity"] .nc .im:after {
-  background-color: var(--v1);
-}
-body[data-ui="identity"] #story .journey-news .nc .mono {
-  color: var(--mute);
-}
-

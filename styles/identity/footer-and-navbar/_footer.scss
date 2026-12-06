@@ -3,26 +3,8 @@
 @use "../../base/tokens" as *;
 
 /* v14 footer + navbar */
-body[data-ui="identity"] footer.orp-footed {
-  border: 0;
-  padding: 0 0 $space-6;
-  margin-top: $space-9;
-}
 footer.orp-footed > .wrap {
   display: none;
-}
-body[data-ui="identity"] .orp-foot {
-  width: min(1160px, calc(100% - 48px));
-  
-  border-radius: $radius-2xl;
-  padding: $space-8 48px $space-6;
-  
-  
-  
-  box-shadow: none;
-  border: 0;
-  position: relative;
-  
 }
 
 .orp-foot .of-brand img {
@@ -105,12 +87,6 @@ body[data-ui="identity"] .orp-foot {
   margin: 0 -12px 0 0;
 }
 @include below-tablet {
-  body[data-ui="identity"] .orp-foot {
-    width: calc(100% - 24px);
-    border-radius: $radius-xl;
-    padding: $space-6 $space-5 $space-5;
-  }
-
   .orp-foot .of-dc {
   grid-column: 1/-1;
 }

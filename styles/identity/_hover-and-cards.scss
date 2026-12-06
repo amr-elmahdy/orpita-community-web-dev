@@ -1,7 +1,23 @@
 /* v15 hover: only on clickable elements; cards that are not links do not react */
 @use "../base/tokens" as *;
 @include hover {
-  body[data-ui="identity"] .role, body[data-ui="identity"] .hero10-pause, body[data-ui="identity"] .chapter-card {
+  body[data-ui="identity"] .role {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .hero10-pause {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .chapter-card {
     transition:
       transform 0.25s ease,
       background-color 0.25s ease,
@@ -25,7 +41,7 @@
   }
   
   
-  body[data-ui="identity"] .hero9 .hero10-pause:hover {
+  .hero9 .hero10-pause:hover {
     transform: scale(1.07);
     background: $c-white-1a;
   }
@@ -38,21 +54,19 @@
 }
 /* v24 cards react on hover; links/buttons inside stay in place (individual translate property counters the lift) */
 @include hover-motion {
-  body[data-ui="identity"] :is(.nc, .closing-path, .game-dossier) {
+  :is(.nc, .closing-path, .game-dossier) {
     transition:
       translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
       box-shadow 0.28s ease;
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier):hover {
     translate: 0 -4px;
     box-shadow:
       0 26px 50px -22px $c-violet-38,
       inset 0 1px 0 $c-white-1f;
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier)
     :is(a, button) {
     translate: 0 0;
@@ -63,16 +77,15 @@
       color 0.25s ease,
       translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier):hover
     :is(a, button) {
     translate: 0 4px;
   }
-  body[data-ui="identity"] .work-panel {
+  .work-panel {
     transition: box-shadow 0.3s ease;
   }
-  body[data-ui="identity"] main .work-panel:hover {
+  main .work-panel:hover {
     box-shadow:
       0 30px 60px -28px $c-violet-38,
       inset 0 1px 0 $c-white-1a;

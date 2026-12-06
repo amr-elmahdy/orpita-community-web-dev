@@ -4,28 +4,6 @@ body[data-ui="identity"] .hero9 .h21-stats {
   margin-bottom: 0;
   position: relative;
 }
-body[data-ui="identity"] .hero9 .h9-foot {
-  display: block;
-  position: absolute;
-  
-  right: 0;
-  bottom: 0;
-  
-  pointer-events: none;
-  font-size: 0;
-  line-height: 0;
-  background: linear-gradient(
-    to top,
-    $c-violet-25,
-    $c-clear
-  );
-  animation: orpBreath 3.6s ease-in-out infinite;
-  border: 0;
-}
-body[data-ui="identity"] .hero9 .h9-foot svg,
-body[data-ui="identity"] .hero9 .h9-foot * {
-  display: none;
-}
 @keyframes orpBreath {
   0%,
   100% {
@@ -33,12 +11,6 @@ body[data-ui="identity"] .hero9 .h9-foot * {
   }
   50% {
     opacity: 1;
-  }
-}
-@include reduced-motion {
-  body[data-ui="identity"] .hero9 .h9-foot {
-    animation: none;
-    opacity: 0.6;
   }
 }
 body[data-ui="identity"] .hero9 {
@@ -50,14 +22,6 @@ body[data-ui="identity"] .hero9 {
     padding-top: 112px;
     padding-bottom: $space-9;
   }
-}
-body[data-ui="identity"] .hero9 .h9-foot {
-  width: 100%;
-  height: 64px;
-  left: 0;
-  translate: none;
-  border-radius: 0;
-  background-color: transparent;
 }
 /* hero word: animated violet gradient */
 body[data-ui="identity"] #hero9-word {

@@ -27,20 +27,6 @@
   outline: 0;
 }
 
-.ticker-toggle {
-  position: absolute;
-  right: 20px;
-  bottom: 7px;
-  z-index: $z-2;
-  background: $c-violet-57;
-  border: 1px solid var(--line);
-  border-radius: $radius-pill;
-  color: $c-ink-mute;
-  padding: $space-1 $space-3;
-  font: 500 12px Inter;
-  cursor: pointer;
-}
-
 @include reduced-motion {
   
   html {

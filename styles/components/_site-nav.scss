@@ -1,0 +1,49 @@
+@use "../base/tokens" as *;
+
+// The floating navigation bar: one dark glass pill, with its links as quiet
+// pills of their own.
+nav {
+  background: $c-indigo-7;
+  -webkit-backdrop-filter: blur(26px) saturate(1.2);
+  backdrop-filter: blur(26px) saturate(1.2);
+  border: 0;
+  box-shadow:
+    0 18px 40px -22px $c-ink-9,
+    inset 0 1px 0 $c-white-14;
+}
+
+nav .nl a {
+  position: relative;
+  z-index: $z-raised;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  color: var(--mute);
+  transition: color 0.25s ease;
+}
+
+@include below-tablet {
+  nav {
+    padding: $space-2 $space-2 $space-2 $space-3;
+    gap: $space-2;
+  }
+
+  nav .nr {
+    gap: $space-2;
+  }
+
+  nav .orp-mb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $c-white-14;
+    color: $c-white;
+    margin-inline-start: auto;
+    cursor: pointer;
+    flex: none;
+  }
+}
