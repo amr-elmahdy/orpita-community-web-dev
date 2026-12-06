@@ -55,7 +55,7 @@ Each of app, components, content, data, i18n, lib, scripts, styles and tests has
 
 ## Identity layer
 
-`styles/identity/` (13 SCSS partials, loaded last in `styles/globals.scss`) and `public/identity/` (`boot.js`, `home.js`, `site.js`) carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, and one plain SVG for the work tabs. `app/[locale]/layout.tsx` loads `boot.js`, which picks `home.js` (/en/) or `site.js` (other /en pages).
+`styles/identity/` (13 modules over 33 partial files, loaded last in `styles/globals.scss`) and `public/identity/identity.js` carry the identity work: theme, shared navigation with grouped menu, shared footer, card hover rules, and one plain SVG for the work tabs. `identity.js` is generated: its parts are the 9 TypeScript files listed in `identity-src/identity/manifest.json`, and `app/[locale]/layout.tsx` loads the one file.
 
 
 ## App Check (preview preparation)
