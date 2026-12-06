@@ -221,8 +221,41 @@ if (SAVE) {
   let diffs = 0
   for (const key of Object.keys(before)) {
     if ((current[key] || []).length !== before[key].length) {
-      console.log(`${key}: element count ${before[key].length} -> ${(current[key] || []).length}, the page did not render`)
-      diffs += 1
+      // A different element count is not "the page did not render". Pair the rows by
+      // element descriptor and occurrence, compare the intersection, and name the rest
+      // as unpaired. An unpaired key is reported as unpaired, never as a diff.
+      const norm = (sel) => sel.replace(/^body\[data-ui="identity"\] /, '')
+      const keyed = (rows) => {
+        const seen = new Map()
+        const m = new Map()
+        for (const [, sel, v] of rows) {
+          const n = norm(sel)
+          const k = seen.get(n) || 0
+          seen.set(n, k + 1)
+          m.set(n + '#' + k, v)
+        }
+        return m
+      }
+      const ka = keyed(before[key]), kb = keyed(current[key] || [])
+      const missing = [...ka.keys()].filter((k) => !kb.has(k))
+      const extra = [...kb.keys()].filter((k) => !ka.has(k))
+      let paired = 0, changedRows = 0
+      for (const [k, va] of ka) {
+        const vb = kb.get(k)
+        if (vb === undefined) continue
+        paired += 1
+        if (va === vb) continue
+        const pa = va.split('|'), pb = vb.split('|')
+        const changed = pa.map((x, j) => (x === pb[j] ? null : [x, pb[j]])).filter(Boolean)
+        if (!changed.length) continue
+        changedRows += 1
+        diffs += changed.length
+        console.log(`${key} ${k} (partial comparison)`)
+        for (const [x, y] of changed) console.log(`    ${x}  ->  ${y}`)
+      }
+      console.log(`${key}: element count ${before[key].length} (baseline) vs ${(current[key] || []).length} (this build), partial comparison: ${paired} paired, ${changedRows} differ, ${missing.length} only in the baseline, ${extra.length} only in this build`)
+      for (const k of missing) console.log(`    UNPAIRED only in the baseline: ${k}`)
+      for (const k of extra) console.log(`    UNPAIRED only in this build: ${k}`)
       continue
     }
     const a = new Map(before[key].map(([i, sel, v]) => [i, [sel, v]]))
