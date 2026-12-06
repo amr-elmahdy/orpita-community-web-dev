@@ -554,3 +554,11 @@ nav .btn.sm {
     min-height: 44px;
   }
 }
+
+// Moved here from styles/base/_button.scss, which held the same eight rules a second time.
+// Override sites that restate the button's geometry, for the next pass to fold in one at a time:
+//   identity/_01-base-identity.scss, _02-glass-tabs, _03-closing-cta, _06, _07, _16
+//   home/_desktop.scss             tighter padding at the desktop breakpoint
+//   home/games/_dossier.scss       glass secondary, arrow sizing
+//   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
+//   pages/*/                       per-page action rows

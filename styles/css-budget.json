@@ -1,7 +1,7 @@
 {
-  "files": 170,
-  "lines": 14105,
-  "rules": 2316,
+  "files": 169,
+  "lines": 14046,
+  "rules": 2308,
   "important": 21,
   "hex": 208,
   "hexDistinct": 208,
@@ -16,7 +16,7 @@
   "mixinMedia": 296,
   "idHacks": 0,
   "hasSelectors": 0,
-  "duplicateSelectors": 47,
+  "duplicateSelectors": 39,
   "globalClasses": 524,
   "_note": "duplicateSelectors counts a selector written in the same media context in two or more files, after the 2026-12-06 parser fix. It fell from 171 to 100 on the same tree because @include lines, keyframe steps and fragments of multi-line selector lists were never selectors."
 }
