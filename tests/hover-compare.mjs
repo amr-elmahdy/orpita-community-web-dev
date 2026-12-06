@@ -3,6 +3,9 @@
 //   node tests/hover-compare.mjs --save /tmp/hover-before.json
 //   node tests/hover-compare.mjs --compare /tmp/hover-before.json
 //   node tests/hover-compare.mjs --save out.json --pin-css ':root{--accent:#7c5cff}'
+//   node tests/hover-compare.mjs --states --hydrated --save out.json
+//     --states puts .work-tab / .timeline-node / .gt into their open states before
+//     reading and labels every row stateSource: real | forced.
 //
 // Start the build first: node tests/static-server.mjs out 4100
 //
@@ -88,6 +91,45 @@ const MODE_A = !process.argv.includes('--no-mode-a')
 // script-aborted page never sets it and the row then reports a state the element
 // never has in a browser.
 const HYDRATED = process.argv.includes('--hydrated')
+// State dimension. Several subjects live in aria-expanded states a hover pass
+// never enters: `.work-tab` takes its aria-expanded from React state (a click,
+// not a hover), `.timeline-node` flips its own on hover from JavaScript, and
+// `.gt.on` is a class the app adds. A rule written for the open tab or the open
+// timeline node is therefore never read at all by a hover-only pass, and its
+// absence looks exactly like a deleted rule. `--states` puts the page into those
+// states before reading and labels every row with where the state came from:
+// `real` when the app set it, `forced` when this harness did. A forced row is
+// evidence of what the rule computes in that state, not of what a visitor sees on
+// that route at rest.
+const STATES = process.argv.includes('--states')
+const FORCED_ATTR = 'data-harness-state'
+
+// Runs in the page, after hydration and before any read. Only sets state that the
+// app itself owns through an attribute or class, so the forced row is the state
+// the app would have put the element in, not an invented one.
+async function applyStates(page) {
+  return page.evaluate((attr) => {
+    const done = []
+    const tabs = document.querySelectorAll('.work-tab')
+    tabs.forEach((el, i) => {
+      const open = i === 0
+      el.setAttribute('aria-expanded', open ? 'true' : 'false')
+      el.setAttribute(attr, 'work-tab:' + (open ? 'expanded' : 'collapsed'))
+      done.push('work-tab[' + i + ']=' + (open ? 'expanded' : 'collapsed'))
+    })
+    document.querySelectorAll('.timeline-node').forEach((el, i) => {
+      el.setAttribute('aria-expanded', 'true')
+      el.setAttribute(attr, 'timeline-node:expanded')
+      done.push('timeline-node[' + i + ']=expanded')
+    })
+    document.querySelectorAll('.gt').forEach((el, i) => {
+      el.classList.add('on')
+      el.setAttribute(attr, 'gt:on')
+      done.push('gt[' + i + ']=on')
+    })
+    return done
+  }, FORCED_ATTR)
+}
 const MODE_A_CSS = '#mode-a *, #mode-a *::before, #mode-a *::after { transition: none !important; animation: none !important; }'
 // The injected rule has to outrank the sheet, not just the element. `*` is
 // specificity (0,0,0) with !important, and an !important declaration on a
@@ -259,7 +301,7 @@ async function readStyles(page, { hover, read, descendant }, index) {
 // which state it measured.
 async function readHostState(page, { hover, read }, index) {
   return page.evaluate(
-    ({ hover, read, index }) => {
+    ({ hover, read, index, attr }) => {
       let hosts
       try {
         hosts = document.querySelectorAll(hover)
@@ -281,6 +323,9 @@ async function readHostState(page, { hover, read }, index) {
       }
       return {
         found: true,
+        // Where the state came from, so no reader has to guess whether an
+        // aria-expanded value was the app's or this harness's.
+        stateForced: host.hasAttribute(attr) || !!host.closest('[' + attr + ']'),
         ariaExpanded: host.getAttribute('aria-expanded'),
         hostHover: host.matches(':hover'),
         hostFocusVisible: host.matches(':focus-visible'),
@@ -288,7 +333,7 @@ async function readHostState(page, { hover, read }, index) {
         targetFocusVisible: target ? target.matches(':focus-visible') : null,
       }
     },
-    { hover, read, index },
+    { hover, read, index, attr: FORCED_ATTR },
   )
 }
 
@@ -386,6 +431,8 @@ async function snapshot() {
         fontsStatus: document.fonts ? document.fonts.status : 'no-fonts-api',
       }))
       env.fontsGate = fontsGate
+      const statesApplied = STATES ? await applyStates(page) : null
+      if (STATES) env.statesApplied = statesApplied
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
       for (const rule of rules) {
@@ -499,10 +546,22 @@ async function snapshot() {
           }
         }
       }
-      out[`${path}@${width}`] = rows.map((r) => ({ ...r, harness: HYDRATED ? 'hydrated' : 'static', env }))
+      out[`${path}@${width}`] = rows.map((r) => ({
+        ...r,
+        harness: HYDRATED ? 'hydrated' : 'static',
+        // real = the app set this element's state; forced = --states did.
+        stateSource: r.hostState && r.hostState.stateForced ? 'forced' : 'real',
+        env,
+      }))
       const hovered = rows.filter((r) => r.state === 'hovered').length
       const moved = rows.filter((r) => r.state === 'hovered' && Object.keys(r.changed).length).length
       stats.push(`${path}@${width}: ${rows.length} hover selectors, ${hovered} hovered, ${moved} changed a value`)
+      // Progressive save. A pass over every page at both widths runs longer than
+      // one shell call is allowed, and a pass killed at the timeout used to lose
+      // every snapshot it had already taken. Writing after each page/width keeps
+      // finished snapshots on disk, so the remainder can be taken in a second run
+      // and merged, instead of restarting the whole pass.
+      if (SAVE) writeFileSync(SAVE, JSON.stringify(out))
     }
   }
   await browser.close()
