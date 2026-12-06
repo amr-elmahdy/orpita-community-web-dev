@@ -1,0 +1,28 @@
+@use "../base/tokens" as *;
+
+// Element defaults: the rules that style a bare HTML element rather than a
+// class. One owner per element, in the order the sheet resolves them.
+
+section {
+  padding: 90px 0 0;
+
+  @include desktop-up {
+    padding-top: 110px;
+  }
+}
+
+.gp-dialog-body > section {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+.gp-dialog-body section {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+.privacy-content section {
+  margin: 0 0 $space-7;
+}
