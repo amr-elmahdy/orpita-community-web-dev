@@ -18,8 +18,8 @@
   object-position: center;
   z-index: $z-below-2;
   /* Fade the banner into the page background instead of painting a colour over it. */
-  -webkit-mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
-  mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, $c-black-950 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, $c-black-950 45%, transparent 100%);
 }
 .gp-hero:after {
   content: "";
@@ -38,7 +38,7 @@
   flex: none;
   object-fit: cover;
   border: 1px solid var(--line);
-  box-shadow: 0 16px 40px -12px $c-black;
+  box-shadow: 0 16px 40px -12px $c-black-950;
 }
 .gp-id-text {
   min-width: 0;
@@ -66,7 +66,7 @@
 .gp-badges li {
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-14;
+  background: $c-white-50-a08;
   color: var(--ink);
 }
 .gp-platforms {
@@ -158,7 +158,7 @@
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(8px);
-  color: $c-white;
+  color: $c-white-50;
   cursor: pointer;
   display: grid;
   place-items: center;

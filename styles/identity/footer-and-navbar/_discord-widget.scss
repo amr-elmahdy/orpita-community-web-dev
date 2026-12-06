@@ -9,7 +9,7 @@
   align-items: center;
   gap: $space-2;
   padding: $space-3;
-  background: $c-ink-13;
+  background: $c-black-750;
 }
 .orp-foot .of-dc-logo {
   display: grid;
@@ -18,8 +18,8 @@
   height: 36px;
   flex: none;
   border-radius: $radius-sm;
-  color: $c-white;
-  background: $c-indigo-23;
+  color: $c-white-50;
+  background: $c-indigo-500;
 }
 .orp-foot .of-dc-logo svg {
   width: 24px;
@@ -32,7 +32,7 @@
 }
 .orp-foot .of-dc-txt b {
   font: 600 13.5px/1.25 Sora, sans-serif;
-  color: $c-white;
+  color: $c-white-50;
 }
 .orp-foot .of-dc-status {
   display: flex;
@@ -40,17 +40,17 @@
   gap: $space-1;
   font-size: $fs-2xs;
   line-height: 1.2;
-  color: $c-ink-16;
+  color: $c-white-250;
 }
 .orp-foot .of-dc-dot {
   width: 7px;
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: $c-blue-1;
+  background: $c-blue-450;
 }
 .orp-foot .of-dc-dot[data-live="true"] {
-  background: $c-green;
+  background: $c-green-400;
 }
 .orp-foot .of-dc-body {
   display: grid;
@@ -85,13 +85,13 @@
   height: 22px;
   flex: none;
   border-radius: 50%;
-  background: $c-ink-14;
+  background: $c-black-700;
 }
 .orp-foot .of-dc-mname,
 .orp-foot .of-dc-chan span {
   font-size: $fs-xs;
   line-height: 1.2;
-  color: $c-ink-18;
+  color: $c-white-150;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -100,7 +100,7 @@
   width: 16px;
   height: 16px;
   flex: none;
-  color: $c-ink-15;
+  color: $c-white-400;
 }
 .orp-foot .of-dc-btn {
   margin: $space-2 $space-3 $space-3;
@@ -108,14 +108,14 @@
   border-radius: $radius-pill;
   text-align: center;
   font: 600 14px/1 Sora, sans-serif;
-  color: $c-white;
+  color: $c-white-50;
   text-decoration: none;
-  background: $c-indigo-23;
+  background: $c-indigo-500;
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 .orp-foot .of-dc-btn:is(:hover, :focus-visible) {
-  background: $c-indigo-21;
+  background: $c-indigo-550;
   transform: translateY(-1px);
 }

@@ -7,7 +7,7 @@
   padding: $space-5 0;
   border-block: 0;
   overflow: hidden;
-  background: linear-gradient( 90deg, var(--bg), $c-violet-8 50%, var(--bg) );
+  background: linear-gradient( 90deg, var(--bg), $c-violet-450-a10 50%, var(--bg) );
   position: relative;
   padding-bottom: $space-5;
 
@@ -43,7 +43,7 @@
   white-space: nowrap;
   gap: 0;
   font: 500 12px Inter;
-  color: $c-violet-66;
+  color: $c-violet-525;
   -webkit-text-stroke: 0;
   padding: 0;
 
@@ -54,7 +54,7 @@
 }
 
 .mqt span:nth-child(even) {
-  color: $c-white-33;
+  color: $c-white-50-a20;
   -webkit-text-stroke: 0;
 }
 
@@ -116,14 +116,14 @@
   content: "";
   width: 10px;
   height: 10px;
-  background: $c-accent-mid;
+  background: $c-violet-450;
   transform: rotate(45deg);
-  box-shadow: 0 0 14px $c-accent-mid;
+  box-shadow: 0 0 14px $c-violet-450;
   display: none;
 }
 
 .mqt span:hover {
   @include hover {
-    -webkit-text-stroke-color: $c-ink-10;
+    -webkit-text-stroke-color: $c-white-50-a75;
   }
 }

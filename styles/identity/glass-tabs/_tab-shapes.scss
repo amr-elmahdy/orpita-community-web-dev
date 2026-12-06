@@ -18,7 +18,7 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   padding: $space-1 $space-1;
   border-radius: $radius-xs;
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   letter-spacing: 0.06em;
 }
 @include below-tablet {

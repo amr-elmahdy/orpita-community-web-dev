@@ -66,7 +66,7 @@ h3,
 .grad {
   background: linear-gradient(
     100deg,
-    $c-white,
+    $c-white-50,
     var(--v5) 30%,
     var(--v3) 75%,
     var(--v2)
@@ -135,23 +135,23 @@ h3,
   background-size: 56px 56px;
   -webkit-mask: radial-gradient(
     ellipse 90% 90% at 50% 30%,
-    $c-black 20%,
+    $c-black-950 20%,
     transparent 80%
   );
-  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black 20%, transparent 80%);
+  mask: radial-gradient(ellipse 90% 90% at 50% 30%, $c-black-950 20%, transparent 80%);
 }
 .grid.hi {
   background-image:
-    linear-gradient($c-violet-43 1px, transparent 1px),
-    linear-gradient(90deg, $c-violet-43 1px, transparent 1px);
+    linear-gradient($c-violet-300-a67 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-300-a67 1px, transparent 1px);
   -webkit-mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    $c-black,
+    $c-black-950,
     transparent 70%
   );
   mask: radial-gradient(
     circle 240px at var(--mx) var(--my),
-    $c-black,
+    $c-black-950,
     transparent 70%
   );
 }

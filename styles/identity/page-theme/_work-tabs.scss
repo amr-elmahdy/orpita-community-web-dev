@@ -3,17 +3,17 @@
 @use "../../base/tokens" as *;
 
 .role-icon {
-  color: $c-white;
+  color: $c-white-50;
   border: 1px solid var(--line);
   background: linear-gradient(
     135deg,
-    $c-indigo-9,
+    $c-indigo-700-a58,
     var(--v1)
   );
 }
 body[data-ui="identity"] .role-new {
-  background: $c-purple-18;
-  color: $c-white;
+  background: $c-purple-300-a26;
+  color: $c-white-50;
   border: 1px solid var(--line);
 }
 

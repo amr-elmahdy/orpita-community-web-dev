@@ -11,7 +11,7 @@
   top: 17px;
   bottom: 167px;
   width: 1px;
-  background: linear-gradient($c-violet-71, $c-purple-31);
+  background: linear-gradient($c-violet-425, $c-purple-550);
 }
 
 .journey-dot {
@@ -21,9 +21,9 @@
   width: 13px;
   height: 13px;
   border: 1px solid var(--line);
-  background: $c-ink-deep;
+  background: $c-indigo-950-a95;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px $c-ink-deep;
+  box-shadow: 0 0 0 6px $c-indigo-950-a95;
 }
 
 .chapter-card > img {
@@ -35,14 +35,14 @@
 .chapter-card p {
   font-size: $fs-sm;
   line-height: 1.85;
-  color: $c-violet-73;
+  color: $c-violet-400;
   margin-bottom: $space-5;
 }
 
 .journey-next h3 {
   font-size: $fs-2xl;
   letter-spacing: -0.04em;
-  color: $c-purple-37;
+  color: $c-purple-300;
   margin: $space-2 0;
 }
 
@@ -104,6 +104,6 @@
 }
 .journey-news .news::-webkit-scrollbar-thumb {
   border-radius: $radius-xs;
-  background: $c-purple-21;
+  background: $c-purple-300-a30;
 }
 

@@ -3,7 +3,7 @@
 @use "../../base/tokens" as *;
 
 .journey:before {
-  background: linear-gradient(var(--v3), $c-violet-23);
+  background: linear-gradient(var(--v3), $c-violet-700-a30);
 }
 
 .journey-next h3 {
@@ -12,13 +12,13 @@
 .journey-next .journey-dot {
   top: 79px;
   border-style: dashed;
-  box-shadow: 0 0 0 6px $c-ink-deep;
+  box-shadow: 0 0 0 6px $c-indigo-950-a95;
   left: 0;
   top: 7px;
   width: 13px;
   height: 13px;
-  background: $c-ink-deep;
-  box-shadow: 0 0 0 7px $c-ink-deep;
+  background: $c-indigo-950-a95;
+  box-shadow: 0 0 0 7px $c-indigo-950-a95;
   border-color: var(--accent);
 }
 .journey-next:before {
@@ -35,5 +35,5 @@
   border: 0;
   border-top: 1px dashed var(--line);
   width: 190px;
-  border-top-color: $c-violet-32;
+  border-top-color: $c-violet-200-a45;
 }

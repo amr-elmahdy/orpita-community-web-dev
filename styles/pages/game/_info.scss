@@ -11,7 +11,7 @@
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   backdrop-filter: blur(8px);
-  color: $c-white;
+  color: $c-white-50;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -55,7 +55,7 @@
   padding: 0;
   border-radius: $radius-xl $radius-xl 0 0;
   border: 1px solid var(--line);
-  background: $c-indigo-14;
+  background: $c-indigo-950;
   color: var(--ink);
   overflow: hidden;
   flex-direction: column;
@@ -88,8 +88,8 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: $c-white-0f;
-  color: $c-white;
+  background: $c-white-50-a06;
+  color: $c-white-50;
   cursor: pointer;
   padding: 0;
 }

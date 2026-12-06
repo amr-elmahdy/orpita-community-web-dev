@@ -19,10 +19,10 @@ body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(
     100deg,
     var(--accent-deep) 0%,
-    $c-violet-65 22%,
+    $c-violet-550 22%,
     var(--v4) 45%,
-    $c-blue-2 68%,
-    $c-violet-68 85%,
+    $c-blue-400 68%,
+    $c-violet-475 85%,
     var(--accent-deep) 100%
   );
   background-size: 200% 100%;
@@ -32,7 +32,7 @@ body[data-ui="identity"] #hero9-word {
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: orpFlow 5.5s linear infinite;
-  filter: drop-shadow(0 0 22px $c-violet-26);
+  filter: drop-shadow(0 0 22px $c-violet-500-a35);
 }
 @keyframes orpFlow {
   from {

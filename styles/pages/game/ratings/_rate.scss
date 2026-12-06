@@ -40,7 +40,7 @@
   line-height: 0;
 }
 .gp-rate-stars svg path {
-  fill: $c-white-0f;
+  fill: $c-white-50-a06;
   stroke: var(--v4);
   stroke-width: 1.2;
   stroke-linejoin: round;
@@ -57,7 +57,7 @@
 
 .gp-rate-err {
   margin: $space-2 0 0;
-  color: $c-red;
+  color: $c-red-250;
 }
 /* Same small purple tag as the role badges elsewhere on the site, a little larger for reading. */
 .gp-rank {
@@ -65,8 +65,8 @@
   padding: $space-1 $space-2;
   border: 1px solid var(--line);
   border-radius: $radius-xs;
-  background: $c-violet-58;
-  color: $c-accent-text;
+  background: $c-violet-850;
+  color: $c-purple-200;
   font-size: $fs-2xs;
   line-height: 1;
   letter-spacing: 0.07em;

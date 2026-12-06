@@ -28,13 +28,13 @@
   gap: clamp($space-1, 1.5vw, $space-3);
   font: 650 clamp(120px, 20vw, 180px) / 0.9 Sora, system-ui, sans-serif;
   letter-spacing: -0.06em;
-  color: $c-white;
+  color: $c-white-50;
   text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .nf-d {
   position: relative;
   display: block;
-  background: linear-gradient(180deg, $c-white 30%, var(--v4));
+  background: linear-gradient(180deg, $c-white-50 30%, var(--v4));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -52,11 +52,11 @@
   transition: opacity 0.25s ease;
 }
 .nf-d:before {
-  color: $c-magenta;
+  color: $c-magenta-350;
   transform: translateX(calc(var(--px) * -10px));
 }
 .nf-d:after {
-  color: $c-blue-3;
+  color: $c-blue-200;
   transform: translateX(calc(var(--px) * 10px));
 }
 .nf.split .nf-d:before,

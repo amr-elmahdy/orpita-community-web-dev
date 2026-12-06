@@ -15,8 +15,8 @@
   gap: $space-2;
   padding: $space-2 $space-3 $space-2 $space-2;
   border-radius: $radius-full;
-  background: $c-white-14;
-  color: $c-ink-pale;
+  background: $c-white-50-a08;
+  color: $c-violet-125;
 }
 
 #join .orp-role svg {
@@ -66,10 +66,10 @@
 #join .orp-roles.orp-fade {
   -webkit-mask-image: linear-gradient(
     90deg,
-    $c-black calc(100% - 40px),
+    $c-black-950 calc(100% - 40px),
     transparent
   );
-  mask-image: linear-gradient(90deg, $c-black calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, $c-black-950 calc(100% - 40px), transparent);
 }
 
 #join .orp-roles::-webkit-scrollbar {

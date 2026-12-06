@@ -18,12 +18,12 @@ nav {
   border-radius: $radius-pill;
   /* The identity layer wins over the base glass edge: flat pill, no border. */
   border: 0;
-  background: $c-indigo-7;
+  background: $c-indigo-900-a50;
   -webkit-backdrop-filter: blur(26px) saturate(1.2);
   backdrop-filter: blur(26px) saturate(1.2);
   box-shadow:
-    0 18px 40px -22px $c-ink-9,
-    inset 0 1px 0 $c-white-14;
+    0 18px 40px -22px $c-black-950-a67,
+    inset 0 1px 0 $c-white-50-a08;
   animation: navin 1s var(--ease) both 0.2s;
 }
 
@@ -88,8 +88,8 @@ nav .nl a {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: $c-white-14;
-    color: $c-white;
+    background: $c-white-50-a08;
+    color: $c-white-50;
     margin-inline-start: auto;
     cursor: pointer;
     flex: none;

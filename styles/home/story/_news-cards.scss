@@ -9,9 +9,9 @@
   padding: 0;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
-  background: linear-gradient(145deg, $c-indigo-6, $c-violet-34);
+  background: linear-gradient(145deg, $c-indigo-850-a42, $c-violet-950-a47);
   overflow: hidden;
-  box-shadow: inset 0 1px $c-white-05;
+  box-shadow: inset 0 1px $c-white-50-a02;
   backdrop-filter: blur(12px);
   color: inherit;
 }
@@ -22,7 +22,7 @@
   flex-shrink: 0;
   margin: 0;
   position: relative;
-  background: $c-ink-deep;
+  background: $c-indigo-950-a95;
 }
 #story .journey-news .im:after {
   display: none;

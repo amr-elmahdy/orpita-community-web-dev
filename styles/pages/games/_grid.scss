@@ -26,7 +26,7 @@
   padding: $space-2 $space-2;
   border-radius: $radius-md;
   border: 1px solid var(--line);
-  background: $c-white-0f;
+  background: $c-white-50-a06;
   color: var(--ink);
   font: inherit;
   font-size: $fs-sm;
@@ -35,7 +35,7 @@
 }
 .gm-sel.open .gm-sel-btn {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
-  background: $c-white-1a;
+  background: $c-white-50-a10;
 }
 .gm-sel-btn span {
   flex: 1;
@@ -75,7 +75,7 @@
   background: color-mix(in srgb, var(--deep) 95%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 40px -10px $c-ink-11;
+  box-shadow: 0 18px 40px -10px $c-black-950-a80;
 }
 .gm-sel-list li {
   padding: $space-2 $space-3;
@@ -86,11 +86,11 @@
   cursor: pointer;
 }
 .gm-sel-list li.hot {
-  background: $c-white-14;
-  color: $c-white;
+  background: $c-white-50-a08;
+  color: $c-white-50;
 }
 .gm-sel-list li[aria-selected="true"] {
-  color: $c-white;
+  color: $c-white-50;
   font-weight: 600;
 }
 .gm-empty {
@@ -162,7 +162,7 @@
   object-fit: cover;
   border-radius: $radius-lg;
   border: 1px solid var(--line);
-  box-shadow: 0 8px 24px $c-black-88;
+  box-shadow: 0 8px 24px $c-black-950-a53;
 }
 .gm-card-body {
   flex: 1;
@@ -186,7 +186,7 @@
   margin: 0;
   font-size: $fs-base;
   line-height: 1.5;
-  color: $c-ink-mute;
+  color: $c-violet-250;
 }
 .gm-card-stats {
   margin: 0;
@@ -232,7 +232,7 @@
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-14;
+  background: $c-white-50-a08;
   color: var(--ink);
   font-size: $fs-sm;
   font-weight: 600;
@@ -254,7 +254,7 @@
       transform: translateX(3px);
     }
   .gm-card-play:hover {
-      background: $c-white-1f;
+      background: $c-white-50-a12;
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
 }
@@ -272,7 +272,7 @@
   padding: 0 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-0f;
+  background: $c-white-50-a06;
   color: var(--v5);
   font: 600 14px $font-display;
   cursor: pointer;
@@ -281,7 +281,7 @@
 .gm-pager button.on {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, transparent), color-mix(in srgb, var(--accent-deep) 80%, transparent));
-  color: $c-white;
+  color: $c-white-50;
 }
 .gm-pager button:disabled {
   opacity: 0.4;
@@ -294,8 +294,8 @@
 @include hover-pointer {
   .gm-pager button:not(.on):not(:disabled):hover {
       border-color: color-mix(in srgb, var(--v4) 40%, transparent);
-      background: $c-white-1a;
-      color: $c-white;
+      background: $c-white-50-a10;
+      color: $c-white-50;
     }
 }
 

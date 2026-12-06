@@ -36,11 +36,11 @@
 }
 .orp-tr:hover,
 .orp-g[data-open] .orp-tr {
-  color: $c-white;
+  color: $c-white-50;
 }
 .orp-tr:hover,
 .orp-g[data-open] .orp-tr {
-  background: $c-violet-21;
+  background: $c-violet-500-a26;
 }
 .orp-tr:focus-visible,
 .orp-mb:focus-visible,
@@ -70,7 +70,7 @@
     z-index: $z-modal + 1;
     display: flex;
     flex-direction: column;
-    background: $c-ink-deep;
+    background: $c-indigo-950-a95;
     -webkit-backdrop-filter: blur(28px);
     backdrop-filter: blur(28px);
     opacity: 0;
@@ -95,7 +95,7 @@
   .orp-sh-name {
     font-size: $fs-md;
     font-weight: 600;
-    color: $c-white;
+    color: $c-white-50;
     letter-spacing: -0.01em;
   }
   .orp-sh-x {
@@ -103,8 +103,8 @@
     height: 44px;
     border: 0;
     border-radius: 50%;
-    background: $c-white-14;
-    color: $c-white;
+    background: $c-white-50-a08;
+    color: $c-white-50;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -129,7 +129,7 @@
     font: inherit;
     font-size: $fs-lg;
     font-weight: 600;
-    color: $c-white;
+    color: $c-white-50;
     display: flex;
     align-items: center;
     justify-content: space-between;

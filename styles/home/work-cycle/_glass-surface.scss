@@ -24,7 +24,7 @@
   }
 }
 .workflow:before {
-  background: radial-gradient(ellipse, $c-white-0f, transparent 68%);
+  background: radial-gradient(ellipse, $c-white-50-a06, transparent 68%);
   filter: blur(55px);
 }
 
@@ -36,7 +36,7 @@
   overflow: visible;
   pointer-events: none;
   z-index: $z-below;
-  filter: drop-shadow(0 22px 35px $c-black-22);
+  filter: drop-shadow(0 22px 35px $c-black-950-a13);
 }
 @include tablet-up {
   
@@ -84,7 +84,7 @@
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
-    $c-white-05,
+    $c-white-50-a02,
     transparent 68%
   );
 }

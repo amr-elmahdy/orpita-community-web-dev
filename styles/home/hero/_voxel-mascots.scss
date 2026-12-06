@@ -21,15 +21,15 @@
   z-index: $z-base;
   pointer-events: none;
   opacity: 0.6;
-  mask-image: linear-gradient(transparent, $c-black 32%);
+  mask-image: linear-gradient(transparent, $c-black-950 32%);
   inset: 0 -24% -1px;
   width: 148%;
   height: 100%;
   opacity: 0.54;
-  mask-image: linear-gradient(transparent 0%, transparent 43%, $c-black 74%);
-  -webkit-mask-image: linear-gradient( transparent 0%, transparent 43%, $c-black 74% );
+  mask-image: linear-gradient(transparent 0%, transparent 43%, $c-black-950 74%);
+  -webkit-mask-image: linear-gradient( transparent 0%, transparent 43%, $c-black-950 74% );
   opacity: 0.84;
-  filter: drop-shadow(0 0 4px $c-violet-22);
+  filter: drop-shadow(0 0 4px $c-violet-500-a28);
 }
 @include below-desktop {
   #hero10-wave {
@@ -37,8 +37,8 @@
   width: 240%;
   height: 100%;
   opacity: 0.5;
-  mask-image: linear-gradient(transparent 0%, transparent 45%, $c-black 80%);
-  -webkit-mask-image: linear-gradient( transparent 0%, transparent 45%, $c-black 80% );
+  mask-image: linear-gradient(transparent 0%, transparent 45%, $c-black-950 80%);
+  -webkit-mask-image: linear-gradient( transparent 0%, transparent 45%, $c-black-950 80% );
   opacity: 0.72;
 }
 }
