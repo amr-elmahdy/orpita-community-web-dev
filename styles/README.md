@@ -35,9 +35,9 @@ The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep t
 
 ## Identity scripts
 
-The scripts served from `public/identity/` are built from readable parts in `identity-src/`
-(`home`, `site` and `uc` each have a `manifest.json`; shared parts are in `identity-src/shared/`).
-The parts are TypeScript: edit them, then run `npm run identity` to rebuild the served files.
+The script served from `public/identity/identity.js` is built from readable parts in `identity-src/`:
+9 TypeScript parts, listed in order in `identity-src/identity/manifest.json` (8 in `home/`, one
+shared part in `shared/`). Edit them, then run `npm run identity` to rebuild the served file.
 Types are checked with `tsc -p identity-src`, and `node scripts/build-identity.mjs --check` fails
 when a served file is out of date; `npm run typecheck` runs both. `identity-src/README.md` explains
 how the bundles are put together.

@@ -59,7 +59,7 @@
 }
 
 .game-dossier:focus-visible {
-  outline: 1px solid $c-accent;
+  outline: 1px solid var(--accent);
   outline-offset: 3px;
 }
 

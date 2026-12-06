@@ -117,11 +117,11 @@
 
 .work-tab:hover {
   color: $c-violet-82;
-  background-color: $c-purple-5;
+  background-color: $c-violet-3;
 }
 
 .work-tab:focus-visible {
-  outline: 2px solid $c-accent;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -268,7 +268,7 @@
 
   @include below-tablet {
     background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
-    box-shadow: inset 0 1px $c-white-0d;
+    box-shadow: inset 0 1px $c-white-0f;
   }
 }
 

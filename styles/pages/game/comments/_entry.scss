@@ -38,8 +38,8 @@
   padding-bottom: 80px;
 }
 
-.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 $space-3; color: $c-ink-17; }
-.privacy-content a { color: $c-accent; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 $space-3; color: var(--mute); }
+.privacy-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .gp-comment:has(.gp-comment-form) { height: 690px; }
 .gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: $space-2; font-size: 12px; }

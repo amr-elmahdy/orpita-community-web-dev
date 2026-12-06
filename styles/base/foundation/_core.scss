@@ -11,23 +11,22 @@
    their own (one-off decorative alpha values excepted). */
 :root {
   /* Surfaces and ink */
-  --bg: #{$c-indigo-25};
-  --ink: #{$c-ink-19};
-  --mute: #{$c-ink-17};
+  --bg: #040316;
+  --ink: #f5f0f8;
+  --mute: #d2d3da;
   --line: rgba(201, 184, 255, 0.18);
   /* Glass ramps (translucent over --bg) */
   --v1: rgba(34, 27, 78, 0.6);
   --v2: rgba(46, 37, 104, 0.6);
   /* Violet ramp */
-  --v3: #{$c-violet-61};
-  --v4: #{$c-violet-83};
-  --v4-hi: #{$c-accent};
-  --v5: #{$c-violet-84};
+  --v3: #6a46b8;
+  --v4: #b9a4ff;
+  --v5: #ede8ff;
   /* Bright accents for glows and gradient highlights */
-  --accent: #{$c-accent}; /* the one accent */
-  --accent-deep: #{$c-indigo-26};
+  --accent: #c9b8ff; /* the one accent */
+  --accent-deep: #4a2fe0;
   /* Solid deep violet for gradient stops and text on accents */
-  --deep: #{$c-indigo-17};
+  --deep: #2a1a8c;
   /* Mono stack, identical to the fallback the pages already pass for this property, so
      defining it here changes no glyph. */
   --font-mono: #{$font-mono};

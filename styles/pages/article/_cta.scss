@@ -41,8 +41,8 @@
   inset: 0;
   z-index: $z-below;
   background-image:
-    linear-gradient($c-white-12 1px, transparent 1px),
-    linear-gradient(90deg, $c-white-12 1px, transparent 1px);
+    linear-gradient($c-white-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
   background-size: 40px 40px;
   -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
   mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);

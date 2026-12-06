@@ -1,18 +1,13 @@
 @use "../base/tokens" as *;
 @use "../base/tokens";
+// The button's contextual overrides: its states, and the places that restyle it (hero actions,
+// game actions, journey cards, nav, closing paths, page action rows). The base shape and its two
+// variants live in base/_button.scss and load at the top of the sheet; these rules load with the
+// components block at the end, so they beat the base the way they did on main, where their owning
+// files sat after it.
 
-// The button: base shape, its two variants, the states, and the places that
-// restyle it (hero actions, game actions, journey cards, nav, closing paths).
+
 // One selector each, in the order the sheet resolves them.
-
-.btn:hover:before {
-  left: 140%;
-}
-
-.btn.sm {
-  padding: $space-2 $space-4;
-  font-size: $fs-sm;
-}
 
 :is(main, header, nav) .btn {
   transition: transform 0.25s ease,
@@ -123,51 +118,9 @@
   transition: translate 0.25s;
 }
 
-.btn {
-  --x: 0px;
-  --y: 0px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-2;
-  font: 600 14px Sora;
-  padding: $space-4 $space-6;
-  border-radius: $radius-pill;
-  color: $c-white;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
-  box-shadow: 0 16px 40px -14px $c-indigo-12,
-    inset 0 1px $c-white-55;
-  transform: translate(var(--x), var(--y));
-  transition: transform 0.3s var(--ease),
-    box-shadow 0.4s;
-
-  @include below-desktop {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
-}
-
 a.btn:not(.s) {
   backdrop-filter: blur(16px);
   gap: $space-3;
-}
-
-.btn:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
-  transform: skewX(-22deg);
-  transition: left 0.8s var(--ease);
-  display: none;
 }
 
 .btn:hover:not(.s) {
@@ -180,7 +133,9 @@ a.btn:not(.s) {
 }
 
 .btn.s:not(.sm, .nc-btn) {
-  min-height: 50px;
+  // 49, not 50: the primary beside it is 49 tall, and a pair that differs by 1px reads
+  // as a mistake. 49 clears the 48px tap floor.
+  min-height: 49px;
 }
 
 .section-primary {
@@ -299,15 +254,6 @@ a.btn:not(.s) {
 .gp-actions .btn:nth-child(2) {
   @media (hover: hover) and (min-width: 1024px) {
     animation-delay: 0.34s;
-  }
-}
-
-// .wrap.gp-actions carries one extra class so this hover shadow outranks the
-// shared button hover rule without !important.
-.wrap.gp-actions .btn:hover {
-  @media (hover: hover) and (min-width: 1024px) {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent);
   }
 }
 
@@ -556,3 +502,12 @@ nav .btn.sm {
 //   home/games/_dossier.scss       glass secondary, arrow sizing
 //   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
 //   pages/*/                       per-page action rows
+
+// Main put the font chain on everything inside the hero with one !important rule. That rule did not
+// survive the restructure, so the hero's CTA and its arrow were left on Sora alone and would drop to
+// the browser default the moment Sora fails to load. Restore the chain on the two that lost it.
+// It lives here, not in the hero partials, because those belong to another lane.
+.hero9 .btn,
+.hero9 .btn .link-arrow {
+  font-family: Sora, Inter, sans-serif;
+}

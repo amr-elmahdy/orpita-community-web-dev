@@ -12,19 +12,6 @@
   color: $c-violet-73;
 }
 
-.workflow:before {
-  content: "";
-  position: absolute;
-  width: 55%;
-  height: 75%;
-  right: 4%;
-  top: 5%;
-  background: $c-violet-10;
-  filter: blur(85px);
-  z-index: $z-below;
-  pointer-events: none;
-}
-
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
@@ -50,13 +37,6 @@
     font-size: $fs-sm;
     line-height: 1.85;
     max-width: 310px;
-  }
-  
-  .workflow:before {
-    width: 90%;
-    height: 60%;
-    right: -10%;
-    top: 12%;
   }
   
   /* .work-phase.is-active used to set border-color and box-shadow here. The same

@@ -15,11 +15,14 @@
   }
 }
 
+// The tile carries an inline svg as its pre-identity artwork, and the identity UI paints the
+// artwork from the background image instead, so the svg is hidden by the rule at the foot of this
+// file. It used to carry `display: block` here, which outranked that hiding rule and painted the
+// placeholder document over the real artwork on every archive card.
 .archive-art > svg {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  display: block;
 }
 
 #story .journey-news .archive-art {
@@ -39,7 +42,6 @@
 #story .journey-news .archive-art > svg {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
 }
 
