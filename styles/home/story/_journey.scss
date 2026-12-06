@@ -52,9 +52,6 @@
   object-fit: cover;
 }
 
-#story {
-  padding-bottom: 0;
-}
 @include below-tablet {
   
   .journey:before {
