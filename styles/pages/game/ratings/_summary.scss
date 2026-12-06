@@ -80,13 +80,7 @@ html.gp-locked {
   padding: 0;
   display: grid;
 }
-.gp-records li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: $space-1;
-}
+
 .gp-wreath {
   position: relative;
   width: 100%;

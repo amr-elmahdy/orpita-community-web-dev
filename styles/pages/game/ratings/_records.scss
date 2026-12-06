@@ -127,8 +127,8 @@
       filter: drop-shadow(0 8px 30px color-mix(in srgb, var(--v4) 60%, transparent));
     }
   .gp-records li {
-      transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
-    }
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
   .gp-records li:hover {
       transform: translateY(-6px);
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
@@ -142,17 +142,12 @@
     }
 }
 @include tokens.reduced-motion {
-  .gp-bar i,
-    .gp-id h1,
-    .gp-icon,
-    .gp-meta,
-    .gp-actions .btn,
-    .gp-banner,
-    .gp-records li,
-    .gp-ratings-grid,
-    .gp-summary {
+  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-actions .btn, .gp-banner, .gp-ratings-grid, .gp-summary {
       animation: none !important;
     }
+.gp-records li {
+  animation: none !important;
+}
 }
 .gp-star-base {
   opacity: 0.3;
