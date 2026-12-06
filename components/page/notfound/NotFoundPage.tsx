@@ -32,9 +32,16 @@ function useDecode(text: string | null, reduced: boolean) {
   return out;
 }
 
+// The glitch itself runs continuously in CSS. These time the stronger burst laid on top of it.
+const BURST_MS = 2500; // 2.5s of the loud version, then back to normal strength
+const BURST_GAP = 9000; // 9s between bursts, give or take the jitter below
+const BURST_GAP_JITTER = 2000;
+
 /**
- * "Lost signal" 404: a game level that failed to load. 4 [planet] 4, with glitch bursts (on load, every few seconds, on tap),
- * RGB-split layers that follow the pointer, and the wrong address decoded below. No continuous loop: bursts only, paused when the tab is hidden.
+ * "Lost signal" 404: a game level that failed to load. 4 [planet] 4 with a glitch that never stops: a low-amplitude
+ * RGB split, jitter and scanline run continuously in CSS, and every few seconds this script adds .glitch for a short,
+ * much stronger burst. RGB-split layers also follow the pointer, and the wrong address decodes below.
+ * Bursts are skipped while the tab is hidden; reduced motion turns the whole effect off.
  */
 export default function NotFoundPage() {
   const root = useRef<HTMLElement>(null);
@@ -57,14 +64,14 @@ export default function NotFoundPage() {
       clearTimeout(off);
       off = setTimeout(() => el.classList.remove("glitch"), ms);
     };
-    const idle = () => {
+    const schedule = () => {
       next = setTimeout(() => {
-        if (!document.hidden) burst(380);
-        idle();
-      }, 4000 + Math.random() * 2000);
+        if (!document.hidden) burst(BURST_MS);
+        schedule();
+      }, BURST_GAP + (Math.random() * 2 - 1) * BURST_GAP_JITTER);
     };
-    burst(950);
-    idle();
+    burst(BURST_MS);
+    schedule();
     (el as HTMLElement & { burst?: (ms: number) => void }).burst = burst;
     return () => {
       clearTimeout(off);

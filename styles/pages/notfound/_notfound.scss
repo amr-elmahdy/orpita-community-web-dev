@@ -1,6 +1,7 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
-/* ===== 404 "Lost signal": 4 [planet] 4 with glitch bursts. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
+/* ===== 404 "Lost signal": 4 [planet] 4 with a glitch that never stops. A low-amplitude RGB split, jitter and
+   scanline run continuously; the script adds .glitch on top for a short, much stronger burst. ===== */
 .nf {
   --px: 0;
   position: relative;
@@ -133,7 +134,7 @@
   width: 16px;
   height: 16px;
 }
-/* One scanline pass per burst. */
+/* The scanline sweeps all the time, faintly, and much faster during a burst. */
 .nf-scan {
   position: absolute;
   inset: 0;
@@ -141,33 +142,103 @@
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--v4) 15%, transparent) 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
+  animation: nf-scan-idle 5.5s linear infinite;
+}
+/* Baseline glitch: always on. Small slices, a slight jitter, the RGB copies held faintly visible. */
+.nf-d {
+  animation: nf-idle-jump 4.4s steps(1, end) infinite;
+}
+.nf-d:before,
+.nf-d:after {
+  opacity: 0.45;
+}
+.nf-d:before {
+  animation: nf-idle-a 3.2s steps(1, end) infinite;
+}
+.nf-d:after {
+  animation: nf-idle-b 2.7s steps(1, end) infinite;
+}
+.nf-planet {
+  animation: nf-idle-jump 5.1s steps(1, end) infinite;
+}
+.nf-planet .nf-p-a,
+.nf-planet .nf-p-b {
+  opacity: 0.4;
+}
+.nf-planet .nf-p-a {
+  animation: nf-idle-a 3.6s steps(1, end) infinite;
+}
+.nf-planet .nf-p-b {
+  animation: nf-idle-b 3s steps(1, end) infinite;
+}
+/* Burst: the same layers, far louder and much faster, for the 2.5s the script holds .glitch. */
+.nf.glitch .nf-code {
+  animation: nf-burst-shake 0.16s steps(1, end) infinite;
 }
 .nf.glitch .nf-scan {
-  animation: nf-scan 0.9s linear both;
+  animation: nf-scan 0.62s linear infinite;
 }
 .nf.glitch .nf-d:before,
 .nf.glitch .nf-d:after,
 .nf.glitch .nf-p-a,
 .nf.glitch .nf-p-b {
-  opacity: 0.9;
+  opacity: 0.95;
 }
 .nf.glitch .nf-d {
-  animation: nf-jump 0.9s steps(1, end) both;
+  animation: nf-jump 0.5s steps(1, end) infinite;
 }
 .nf.glitch .nf-d:before {
-  animation: nf-slice-a 0.9s steps(1, end) both;
+  animation: nf-slice-a 0.42s steps(1, end) infinite;
 }
 .nf.glitch .nf-d:after {
-  animation: nf-slice-b 0.9s steps(1, end) both;
+  animation: nf-slice-b 0.38s steps(1, end) infinite;
 }
 .nf.glitch .nf-planet {
-  animation: nf-jump 0.9s steps(1, end) both;
+  animation: nf-jump 0.46s steps(1, end) infinite;
 }
 .nf.glitch .nf-p-a {
-  animation: nf-slice-a 0.9s steps(1, end) both;
+  animation: nf-slice-a 0.44s steps(1, end) infinite;
 }
 .nf.glitch .nf-p-b {
-  animation: nf-slice-b 0.9s steps(1, end) both;
+  animation: nf-slice-b 0.4s steps(1, end) infinite;
+}
+@keyframes nf-scan-idle {
+  0% { opacity: 0; translate: 0 -20%; }
+  8% { opacity: 0.45; }
+  92% { opacity: 0.3; }
+  100% { opacity: 0; translate: 0 560%; }
+}
+@keyframes nf-idle-jump {
+  0%, 100% { translate: 0 0; }
+  11% { translate: -1px 0; }
+  23% { translate: 2px 1px; }
+  34% { translate: 0 0; }
+  57% { translate: -1px -1px; }
+  68% { translate: 0 0; }
+  86% { translate: 1px 0; }
+}
+@keyframes nf-idle-a {
+  0% { clip-path: inset(12% 0 72% 0); translate: -4px 0; }
+  22% { clip-path: inset(58% 0 22% 0); translate: 3px 0; }
+  41% { clip-path: inset(0 0 88% 0); translate: -2px 0; }
+  63% { clip-path: inset(74% 0 6% 0); translate: 4px 0; }
+  82% { clip-path: inset(34% 0 48% 0); translate: -3px 0; }
+  100% { clip-path: inset(0 0 100% 0); translate: 0; }
+}
+@keyframes nf-idle-b {
+  0% { clip-path: inset(64% 0 14% 0); translate: 3px 0; }
+  19% { clip-path: inset(8% 0 76% 0); translate: -4px 0; }
+  37% { clip-path: inset(42% 0 38% 0); translate: 2px 0; }
+  58% { clip-path: inset(78% 0 2% 0); translate: -3px 0; }
+  76% { clip-path: inset(18% 0 58% 0); translate: 4px 0; }
+  100% { clip-path: inset(0 0 100% 0); translate: 0; }
+}
+@keyframes nf-burst-shake {
+  0% { translate: -3px 0; rotate: -0.4deg; }
+  25% { translate: 4px 1px; rotate: 0.5deg; }
+  50% { translate: -5px -1px; rotate: -0.6deg; }
+  75% { translate: 3px 0; rotate: 0.3deg; }
+  100% { translate: -2px 1px; rotate: -0.2deg; }
 }
 @keyframes nf-scan {
   0% {
