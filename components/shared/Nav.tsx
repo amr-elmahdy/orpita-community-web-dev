@@ -38,6 +38,8 @@ export default function Nav({
   const base = homeHref ?? "/en/";
   /* The nav link that owns this page, marked aria-current="page" in the bar and in the sheet. */
   const current = currentPath ? navSectionFor(currentPath) : undefined;
+  /* Join is the CTA, not a nav link, so it marks itself from the path. */
+  const onJoin = !!currentPath && currentPath.replace(/^\/+/, "").startsWith("join");
   return (
     <>
       <nav>
@@ -67,7 +69,7 @@ export default function Nav({
         </button>
 
         <div className="nr">
-          <a className="btn sm" href={joinHref}>
+          <a className="btn sm" href={joinHref} aria-current={onJoin ? "page" : undefined}>
             {messages.nav.join}
             <Arrow />
           </a>
@@ -89,7 +91,7 @@ export default function Nav({
           ))}
         </div>
         <div className="orp-sh-foot">
-          <Link className="orp-sh-join" href={`${base}join/`}>
+          <Link className="orp-sh-join" href={`${base}join/`} aria-current={onJoin ? "page" : undefined}>
             Join Orpita
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 12h16m-6-6 6 6-6 6" />

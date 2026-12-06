@@ -28,7 +28,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
   const t = messages.how;
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp jn">
+      <PageShell locale={locale} messages={messages} path="join/" mainClassName="cp jn">
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">

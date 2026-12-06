@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Arrow from "../../shared/Arrow";
 
@@ -43,8 +43,11 @@ const BURST_GAP_JITTER = 2000;
  * much stronger burst. RGB-split layers also follow the pointer, and the wrong address decodes below.
  * Bursts are skipped while the tab is hidden; reduced motion turns the whole effect off.
  */
+/** The shell owns the landmark, so the glitch drives the element PageShell renders. */
+const nfRoot = () =>
+  document.getElementById("main-content") as (HTMLElement & { burst?: (ms: number) => void }) | null;
+
 export default function NotFoundPage() {
-  const root = useRef<HTMLElement>(null);
   const [path, setPath] = useState<string | null>(null);
   const [reduced, setReduced] = useState(false);
   const [boom, setBoom] = useState(0);
@@ -56,7 +59,8 @@ export default function NotFoundPage() {
     const r = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduced(r);
     if (r) return;
-    const el = root.current!;
+    const el = nfRoot();
+    if (!el) return;
     let off: ReturnType<typeof setTimeout>;
     let next: ReturnType<typeof setTimeout>;
     const burst = (ms: number) => {
@@ -82,7 +86,8 @@ export default function NotFoundPage() {
   // The RGB layers lean toward the pointer while it moves over the page.
   useEffect(() => {
     if (reduced) return;
-    const el = root.current!;
+    const el = nfRoot();
+    if (!el) return;
     let raf = 0;
     let calm: ReturnType<typeof setTimeout>;
     const move = (e: PointerEvent) => {
@@ -104,51 +109,43 @@ export default function NotFoundPage() {
 
   const reboot = () => {
     if (reduced) return;
-    (root.current as (HTMLElement & { burst?: (ms: number) => void }) | null)?.burst?.(520);
+    nfRoot()?.burst?.(520);
     setBoom((b) => b + 1);
   };
 
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <main id="main-content" className="nf" ref={root}>
-        <div className="nf-scan" aria-hidden="true" />
-        <div className="nf-body">
-          <h1 className="nf-code" aria-label="404">
-            <span className="nf-d" data-t="4" aria-hidden="true">4</span>
-            <button type="button" className="nf-planet" onClick={reboot} onMouseDown={(e) => e.preventDefault()} aria-label="Reboot the planet">
-              <img src="/images/orpita.webp" width={686} height={669} alt="" />
-              <img className="nf-p-a" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
-              <img className="nf-p-b" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
-              {boom > 0 && (
-                <span className="nf-stars" key={boom} aria-hidden="true">
-                  {STARS.map((s, i) => (
-                    <i key={i} style={{ "--dx": `${s.dx}px`, "--dy": `${s.dy}px` } as React.CSSProperties} />
-                  ))}
-                </span>
-              )}
-            </button>
-            <span className="nf-d" data-t="4" aria-hidden="true">4</span>
-          </h1>
-          <p className="nf-title">This level doesn&apos;t exist (yet).</p>
-          <p className="nf-path" aria-live="off">
-            <span>Signal lost at</span> <code dir="ltr">{decoded || "\u00a0"}</code>
-          </p>
-          <div className="nf-actions">
-            <Link className="btn" href="/en/">
-              Back to Orpita <Arrow />
-            </Link>
-            <Link className="btn s" href="/en/games/">
-              Browse games <Arrow />
-            </Link>
-          </div>
+      <div className="nf-scan" aria-hidden="true" />
+      <div className="nf-body">
+        <h1 className="nf-code" aria-label="404">
+          <span className="nf-d" data-t="4" aria-hidden="true">4</span>
+          <button type="button" className="nf-planet" onClick={reboot} onMouseDown={(e) => e.preventDefault()} aria-label="Reboot the planet">
+            <img src="/images/orpita.webp" width={686} height={669} alt="" />
+            <img className="nf-p-a" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
+            <img className="nf-p-b" src="/images/orpita.webp" width={686} height={669} alt="" aria-hidden="true" />
+            {boom > 0 && (
+              <span className="nf-stars" key={boom} aria-hidden="true">
+                {STARS.map((s, i) => (
+                  <i key={i} style={{ "--dx": `${s.dx}px`, "--dy": `${s.dy}px` } as React.CSSProperties} />
+                ))}
+              </span>
+            )}
+          </button>
+          <span className="nf-d" data-t="4" aria-hidden="true">4</span>
+        </h1>
+        <p className="nf-title">This level doesn&apos;t exist (yet).</p>
+        <p className="nf-path" aria-live="off">
+          <span>Signal lost at</span> <code dir="ltr">{decoded || "\u00a0"}</code>
+        </p>
+        <div className="nf-actions">
+          <Link className="btn" href="/en/">
+            Back to Orpita <Arrow />
+          </Link>
+          <Link className="btn s" href="/en/games/">
+            Browse games <Arrow />
+          </Link>
         </div>
-      </main>
+      </div>
     </>
   );
 }
