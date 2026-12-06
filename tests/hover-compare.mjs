@@ -50,6 +50,16 @@ const PAGES = (arg('pages') || [
 ].join(',')).split(',').map((p) => p.trim()).filter(Boolean)
 const WIDTHS = (arg('widths') || '390,1280').split(',').map(Number)
 
+// Selectors excluded by name, agreed with the leader. Each one styles a value that
+// a continuous animation rewrites on every frame, so two captures can never agree
+// on it: proven by a same-build double capture, where these rows differed between
+// two runs of one build and no other row did. They are recorded in the output with
+// `state: 'excluded-continuous-animation'` so the count stays visible.
+const EXCLUDED = new Map([
+  ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
+  ['.gp-records li:hover .gp-spark', 'spark: rotate and opacity are driven by a running animation, so the value is a frame time'],
+])
+
 // Only properties a hover rule plausibly drives. Reading every computed
 // property would bury a real change in sub-pixel noise from layout.
 const PROPS = [
@@ -174,6 +184,26 @@ async function readStyles(page, { hover, read }, index) {
   )
 }
 
+// Waits out the transition the hovered element declares, with a hard cap so a
+// stuck or infinite transition cannot hang the run. Reading the end state is the
+// difference between a real change and a mid-transition number.
+async function settleTransition(page, { hover, read }, cap = 1500) {
+  const ms = await page.evaluate(
+    ({ hover, read, cap }) => {
+      const host = document.querySelector(hover)
+      const el = host && (read ? host.querySelector(read) : host)
+      if (!el) return 0
+      const cs = getComputedStyle(el)
+      const durations = cs.transitionDuration.split(',').map((d) => parseFloat(d) * 1000 || 0)
+      const delays = cs.transitionDelay.split(',').map((d) => parseFloat(d) * 1000 || 0)
+      const longest = Math.max(...durations.map((d, i) => d + (delays[i] || 0)))
+      return Math.min(Math.max(longest + 100, 120), cap)
+    },
+    { hover, read, cap },
+  )
+  if (ms > 0) await new Promise((r) => setTimeout(r, ms))
+}
+
 async function settle(page, cap = 900) {
   await page.evaluate((cap) => new Promise((resolve) => {
     const t = setTimeout(resolve, cap)
@@ -208,6 +238,10 @@ async function snapshot() {
         const parts = splitList(rule.selector).filter((p) => p.includes(':hover'))
         for (const part of parts) {
           const sel = splitSelector(part)
+          if (EXCLUDED.has(part)) {
+            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
+            continue
+          }
           if (!sel) {
             rows.push({ selector: part, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
             continue
@@ -240,7 +274,7 @@ async function snapshot() {
             rows.push({ selector: part, media: rule.media, mediaMatched, state: 'hover-failed' })
             continue
           }
-          await settle(page, 550)
+          await settleTransition(page, sel)
           const after = await readStyles(page, sel, index)
           const changed = {}
           for (const p of PROPS) {
@@ -274,6 +308,13 @@ function load(file) {
 
 const { out, stats } = await snapshot()
 for (const line of stats) console.log('  ' + line)
+
+const tally = {}
+for (const rows of Object.values(out)) for (const r of rows) tally[r.state] = (tally[r.state] || 0) + 1
+const unique = new Set()
+for (const rows of Object.values(out)) for (const r of rows) unique.add(r.selector)
+console.log(`coverage: ${unique.size} unique :hover selectors in the stylesheets, ${Object.values(out).reduce((n, r) => n + r.length, 0)} rows over ${Object.keys(out).length} page/width snapshots`)
+for (const [state, n] of Object.entries(tally).sort((a, b) => b[1] - a[1])) console.log(`  ${state}: ${n}`)
 
 if (SAVE) {
   const body = JSON.stringify(out)
