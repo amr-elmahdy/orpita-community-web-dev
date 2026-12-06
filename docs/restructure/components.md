@@ -232,3 +232,10 @@ and the same declaration also appears unprefixed at `styles/components/_buttons.
 Either way the rule beats `.gt.on` through its `:is()` list: measured on the merged tip at 1280,
 `.gt.on` computes `border-top-width: 0px`, so the class still changes no border. It is recorded here
 so a later reader does not mistake the dead class for a deletion.
+
+The border is the only declaration that dies. `.gt.on` also carries a shadow, and that one is live:
+measured at 1280 on main (`2d322c6`) and on this branch's tip, `.gt.on` computes
+`box-shadow: rgba(106, 70, 184, 0.8) 0px 10px 28px -14px` in both builds, border `0px` in both.
+So the two sides are identical on this element: the class still paints its shadow, and nothing here
+changed it. Read the dead rule as "the border declaration is overridden", never as "the class does
+nothing".
