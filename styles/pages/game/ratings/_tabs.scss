@@ -38,9 +38,7 @@
   background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
-.gp-ratings-grid {
-  margin-top: $space-3;
-}
+
 .gp-ratings-grid[data-empty] .gp-bar i {
   width: 0 !important;
 }

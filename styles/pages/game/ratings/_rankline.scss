@@ -1,8 +1,6 @@
 @use "../../../base/tokens" as *;
 /* Rating card: the overall rank gets its own full-width line under the bars and the star */
-.gp-ratings-grid {
-  flex-wrap: wrap;
-}
+
 .gp-ratings-grid .gp-cats {
   flex: 1 1 0;
   min-width: 0;

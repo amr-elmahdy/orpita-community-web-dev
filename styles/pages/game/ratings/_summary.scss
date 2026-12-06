@@ -11,9 +11,7 @@ html.gp-locked {
   margin-top: $space-7;
   max-width: 980px;
 }
-.gp-ratings-grid {
-  display: flex;
-}
+
 .gp-overall {
   display: flex;
   flex-direction: column;
@@ -88,8 +86,6 @@ html.gp-locked {
   aspect-ratio: 1;
 }
 
-
-
 .gp-record-name {
   color: var(--ink);
   font-weight: 600;
@@ -106,10 +102,7 @@ html.gp-locked {
   color: var(--v4);
 }
 @include tokens.tablet-up {
-  .gp-ratings-grid {
-      flex-direction: row;
-      align-items: center;
-    }
+  
   .gp-overall {
       order: 0;
     }
@@ -130,12 +123,7 @@ html.gp-locked {
   stroke: var(--v4);
   stroke-width: 0.8;
 }
-.gp-ratings-grid {
-  flex-direction: row;
-  align-items: center;
-  gap: $space-4;
-  padding: $space-4 $space-3;
-}
+
 .gp-overall {
   order: 0;
   flex: 0 0 auto;
@@ -179,10 +167,7 @@ html.gp-locked {
   white-space: nowrap;
 }
 @include tokens.tablet-up {
-  .gp-ratings-grid {
-      padding: $space-7 $space-8;
-      gap: $space-8;
-    }
+  
   .gp-overall {
       width: 240px;
       flex: 0 0 240px;
