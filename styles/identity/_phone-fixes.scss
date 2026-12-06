@@ -17,19 +17,9 @@
     ) {
     font-size: $fs-2xs;
   }
-  body[data-ui="identity"] main .btn.sm {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  body[data-ui="identity"] main .slide .btn.sm {
-    font-size: $fs-xs;
-    padding: $space-2 $space-4;
-  }
-  body[data-ui="identity"] nav .btn.sm {
-    min-height: 44px;
-  }
+  
+  
+  
   /* Footer Discord join button: a full touch target on a phone. */
   .orp-foot .of-dc-btn {
     min-height: 44px;

@@ -63,9 +63,7 @@
   color: $c-violet-73;
   margin-bottom: $space-5;
 }
-.chapter-card .btn {
-  font-size: $fs-2xs;
-}
+
 .journey-next {
   padding: 62px $space-4 $space-5;
 }
@@ -156,15 +154,8 @@
     margin-bottom: $space-3;
     line-height: 1.7;
   }
-  .chapter-card .btn {
-    font-size: $fs-2xs;
-    padding: $space-2 $space-3;
-    gap: $space-1;
-  }
-  .chapter-card .link-arrow {
-    width: 16px;
-    height: 16px;
-  }
+  
+  
   .journey-next {
     padding: $space-9 $space-2 $space-4;
   }

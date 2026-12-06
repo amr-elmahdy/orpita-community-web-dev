@@ -37,40 +37,10 @@
   max-width: 70%;
   line-height: 1.7;
 }
-.btn .link-arrow {
-  display: block;
-  width: 16px;
-  height: 16px;
-  flex: none;
-  transition: transform 0.25s ease;
-  translate: none;
-}
-.btn:hover .link-arrow,
-.info .game-actions .btn {
-  gap: $space-2;
-}
-.game-actions .link-arrow {
-  width: 16px;
-  height: 16px;
-}
-@include below-desktop {
-  .btn .link-arrow {
-    width: 14px;
-    height: 14px;
-  }
-  .game-actions .link-arrow {
-    width: 12px;
-    height: 12px;
-  }
-}
+
 @include reduced-motion {
-  .btn .link-arrow {
-    transition: none;
-  }
+  
 }
-
-
-
 
 // moved here so this component has a single owner
 .gd-lead {

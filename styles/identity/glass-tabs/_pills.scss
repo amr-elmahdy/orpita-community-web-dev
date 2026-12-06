@@ -2,14 +2,3 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .btn.s, body[data-ui="identity"] .section-action .btn, body[data-ui="identity"] .journey-next .btn, body[data-ui="identity"] .info .btn {
-  border: 0;
-  box-shadow: none;
-}
-body[data-ui="identity"] .btn.s,
-body[data-ui="identity"] .section-action .btn,
-body[data-ui="identity"] #story .btn:not(.s),
-body[data-ui="identity"] .info .btn:not(:first-child) {
-  background: $c-violet-20;
-}
-

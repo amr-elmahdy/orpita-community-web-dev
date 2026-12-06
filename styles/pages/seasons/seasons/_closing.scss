@@ -1,7 +1,6 @@
 @use "../../../base/tokens" as *;
 /* Closing: two ways on from here. */
 
-
 .sn-next-grid {
   display: grid;
   gap: $space-3;
@@ -29,11 +28,6 @@
   font-size: $fs-sm;
   line-height: 1.6;
   color: var(--mute);
-}
-
-.sn-next-card .btn {
-  justify-self: start;
-  margin-top: $space-1;
 }
 
 @include tablet-up {

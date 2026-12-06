@@ -1,0 +1,556 @@
+@use "../base/tokens" as *;
+@use "../base/tokens";
+
+// The button: base shape, its two variants, the states, and the places that
+// restyle it (hero actions, game actions, journey cards, nav, closing paths).
+// One selector each, in the order the sheet resolves them.
+
+.btn:hover:before {
+  left: 140%;
+}
+
+.btn.sm {
+  padding: $space-2 $space-4;
+  font-size: $fs-sm;
+}
+
+:is(main, header, nav) .btn {
+  transition: transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+:is(main, header, nav) .btn .link-arrow {
+  transition: transform 0.25s ease;
+}
+
+:is(main, header, nav) .btn:is(:hover, :focus-visible) .link-arrow {
+  transform: translateX(4px);
+}
+
+:is(main, header, nav) .btn:not(.s):is(:hover, :focus-visible) {
+  background: $c-violet-64;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -14px $c-violet-52,
+    inset 0 1px 0 $c-ink-6;
+}
+
+:is(main, header, nav) .btn:not(.s):active {
+  transform: translateY(0);
+}
+
+:is(main, header, nav) .btn.s:is(:hover, :focus-visible) {
+  background: $c-violet-30;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px $c-violet-44;
+}
+
+:is(main, header, nav) #join .closing-path:first-child .btn:is(:hover, :focus-visible) {
+  background: $c-violet-82;
+  color: $c-violet-deep;
+  box-shadow: 0 18px 38px -14px $c-black-88;
+}
+
+:is(main, header, nav) .btn:before {
+  background: linear-gradient(
+    100deg,
+    transparent,
+    $c-ink-6,
+    transparent
+  );
+}
+
+.hero9 .btn {
+  font-size: $fs-sm;
+  padding: $space-4 $space-6;
+
+  @include below-desktop {
+    padding: $space-3 $space-4;
+    font-size: $fs-xs;
+  }
+}
+
+.hero9 .h9-acts .btn.s {
+  background: $c-violet-20;
+}
+
+.hero9 .h9-acts .btn:hover {
+  border-color: $c-violet-40;
+  background-color: $c-violet-20;
+}
+
+.hero9 .h9-acts .btn:before {
+  display: none;
+}
+
+.hero9 .h9-acts .btn:hover svg {
+  translate: 3px 0;
+}
+
+.hero9 .h9-acts .btn {
+  min-height: 50px;
+  border-radius: $radius-pill;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  gap: $space-3;
+  transition: background 0.25s,
+    border-color 0.25s,
+    transform 0.3s;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+    padding: $space-3 $space-4;
+    gap: $space-2;
+    min-height: 46px;
+  }
+}
+
+.hero9 .h9-acts .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s;
+
+  @include below-desktop {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.btn {
+  --x: 0px;
+  --y: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font: 600 14px Sora;
+  padding: $space-4 $space-6;
+  border-radius: $radius-pill;
+  color: $c-white;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
+  box-shadow: 0 16px 40px -14px $c-indigo-12,
+    inset 0 1px $c-white-55;
+  transform: translate(var(--x), var(--y));
+  transition: transform 0.3s var(--ease),
+    box-shadow 0.4s;
+
+  @include below-desktop {
+    padding: $space-3 $space-5;
+    font-size: $fs-sm;
+  }
+}
+
+a.btn:not(.s) {
+  backdrop-filter: blur(16px);
+  gap: $space-3;
+}
+
+.btn:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
+  transform: skewX(-22deg);
+  transition: left 0.8s var(--ease);
+  display: none;
+}
+
+.btn:hover:not(.s) {
+  border-color: $c-violet-40;
+  background-color: $c-violet-18;
+}
+
+.btn:focus-visible .link-arrow {
+  transform: translateX(4px);
+}
+
+.btn.s:not(.sm, .nc-btn) {
+  min-height: 50px;
+}
+
+.nav .btn .link-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.btn:hover .link-arrow {
+  gap: $space-2;
+
+  @include reduced-motion {
+    transform: none;
+  }
+}
+
+.info .game-actions .btn {
+  margin: 0;
+  min-height: 33px;
+  padding: $space-2 $space-3;
+  font-size: $fs-2xs;
+  background: $c-violet-17;
+  gap: $space-2;
+
+  @include below-desktop {
+    // phones keep the 44px touch target the nav and hero use
+    min-height: 44px;
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+  }
+}
+
+.game-actions .link-arrow {
+  width: 16px;
+  height: 16px;
+
+  @include below-desktop {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.btn .link-arrow {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.25s ease;
+  translate: none;
+
+  @include below-desktop {
+    width: 14px;
+    height: 14px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.chapter-card .btn {
+  font-size: $fs-2xs;
+
+  @include below-tablet {
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+    gap: $space-1;
+  }
+}
+
+.chapter-card .link-arrow {
+  @include below-tablet {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.jn-hero-actions .btn {
+  padding: $space-4 $space-6;
+}
+
+.as-card .btn {
+  min-height: 44px;
+
+  @include desktop-up {
+    min-height: 0;
+  }
+}
+
+.jn-close-box .btn {
+  margin-top: $space-1;
+}
+
+.gp-actions .btn:not(.s) {
+  gap: $space-2;
+}
+
+.gp-ext-arrow {
+  transition: transform 0.28s var(--ease);
+}
+
+.btn:hover .gp-ext-arrow {
+  transform: translate(2px, -2px);
+}
+
+.btn:focus-visible .gp-ext-arrow {
+  transform: translate(2px, -2px);
+}
+
+.gp-actions .btn:nth-child(1) {
+  @media (hover: hover) and (min-width: 1024px) {
+    animation-delay: 0.28s;
+  }
+}
+
+.gp-actions .btn:nth-child(2) {
+  @media (hover: hover) and (min-width: 1024px) {
+    animation-delay: 0.34s;
+  }
+}
+
+// .wrap.gp-actions carries one extra class so this hover shadow outranks the
+// shared button hover rule without !important.
+.wrap.gp-actions .btn:hover {
+  @media (hover: hover) and (min-width: 1024px) {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent);
+  }
+}
+
+.gp-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+
+  @include tokens.tablet-up {
+    flex: 0 0 auto;
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    animation: gp-rise 0.8s var(--ease) both;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
+  }
+
+  @include tokens.reduced-motion {
+    animation: none;
+  }
+}
+
+.gp-rate .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gp-comment-form .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ar-back .link-arrow {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+
+.ar-banner .btn {
+  background: $c-white;
+  color: var(--deep);
+  box-shadow: 0 16px 40px -12px $c-black-88;
+}
+
+.ar-comments .gp-ratecta-card .btn {
+  flex: 0 0 auto;
+
+  @media (max-width: 520px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.gm-slide-actions .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+  white-space: nowrap;
+
+  @include desktop-up {
+    flex: 0 0 auto;
+  }
+}
+
+.sn-next-card .btn {
+  justify-self: start;
+  margin-top: $space-1;
+}
+
+.nw-seasons .btn {
+  justify-self: start;
+
+  @include tablet-up {
+    justify-self: end;
+  }
+}
+
+.btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px $c-white-40;
+}
+
+.journey-news .btn {
+  background: $c-violet-18;
+  color: $c-white;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.info .game-actions .btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+}
+
+.info .btn {
+  font-size: $fs-2xs;
+  padding: $space-2 $space-3;
+  min-height: 0;
+  justify-self: start;
+  margin-top: $space-1;
+  gap: $space-3;
+  border-color: $c-purple-19;
+  background: $c-violet-18;
+  color: $c-white;
+  box-shadow: none;
+  border: 0;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+  }
+}
+
+.journey-next .btn {
+  border: 0;
+  box-shadow: none;
+}
+
+.btn.s {
+  backdrop-filter: blur(10px);
+  font: 600 $fs-sm Sora;
+  gap: $space-3;
+  color: $c-white;
+  box-shadow: none;
+  border: 0;
+  background: $c-violet-20;
+}
+
+.gp-news .nc-btn {
+  font-size: $fs-xs;
+}
+
+// the news-card button: a card's own action row, not the page's
+#story .journey-news .nc-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: $space-3 $space-4;
+  font-size: $fs-2xs;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+#story .journey-news .nc-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gp-news .nc-copy .nc-btn {
+  margin-top: $space-2;
+}
+
+.section-action .btn {
+  color: $c-white;
+  border: 0;
+  box-shadow: none;
+  background: $c-violet-20;
+}
+
+#story .btn:not(.s) {
+  color: $c-white;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  background: $c-violet-20;
+}
+
+.info .btn:not(:first-child) {
+  background: $c-violet-20;
+}
+
+.join-roles .section-action .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+}
+
+.games-all .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+#who-can-join .section-action .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+.journey-news .nc .btn {
+  border: 0;
+}
+
+main .games-all a.btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+main .nc .btn {
+  border: 0;
+}
+
+:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
+  border: 0;
+}
+
+main .btn.sm {
+  @include below-tablet {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+main .slide .btn.sm {
+  @include below-tablet {
+    font-size: $fs-xs;
+    padding: $space-2 $space-4;
+  }
+}
+
+nav .btn.sm {
+  @include below-tablet {
+    padding: $space-2 $space-3;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+}

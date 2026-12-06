@@ -19,10 +19,6 @@
   color: $c-violet-50;
 }
 
-.nw-seasons .btn {
-  justify-self: start;
-}
-
 @include tablet-up {
   .nw-seasons {
     grid-template-columns: 1fr auto;
@@ -31,7 +27,5 @@
     padding: $space-4 $space-5;
   }
 
-  .nw-seasons .btn {
-    justify-self: end;
-  }
+  
 }

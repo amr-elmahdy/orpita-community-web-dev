@@ -54,17 +54,7 @@
   color: $c-ink-pale;
   max-width: 340px;
 }
-.info .btn {
-  font-size: $fs-2xs;
-  padding: $space-2 $space-3;
-  min-height: 0;
-  justify-self: start;
-  margin-top: $space-1;
-  gap: $space-3;
-  background: $c-purple-13;
-  border-color: $c-purple-19;
-  box-shadow: none;
-}
+
 .game-dossier {
   min-height: 100%;
 }
@@ -108,9 +98,7 @@
     font-size: $fs-2xs;
     max-width: 270px;
   }
-  .info .btn {
-    font-size: $fs-2xs;
-  }
+  
   .games-heading {
     margin-bottom: $space-7;
   }
@@ -256,52 +244,6 @@
   color: $c-purple-32;
   margin-top: $space-2;
 }
-a.btn:not(.s) {
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-violet-44, $c-indigo-9);
-  box-shadow:
-    inset 0 1px $c-white-25,
-    0 12px 30px -20px $c-violet-27;
-  color: $c-white;
-  backdrop-filter: blur(16px);
-  gap: $space-3;
-}
-.btn:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
-  transform: skewX(-22deg);
-  transition: left 0.8s var(--ease);
-  display: none;
-}
-.btn:hover:not(.s) {
-  border-color: $c-violet-40;
-  background-color: $c-violet-18;
-}
-.btn:focus-visible .link-arrow {
-  transform: translateX(4px);
-}
-.btn.s {
-  background: linear-gradient(135deg, $c-white-14, $c-white-05);
-  box-shadow: inset 0 0 0 1px $c-white-26;
-  backdrop-filter: blur(10px);
-  border: 0;
-  background: $c-violet-20;
-  box-shadow: none;
-  font: 600 $fs-sm Sora;
-  gap: $space-3;
-}
-.btn.s:not(.sm, .nc-btn) {
-  min-height: 50px;
-}
-.nav .btn .link-arrow {
-  width: 16px;
-  height: 16px;
-}
 
 .rating-value {
   display: flex;
@@ -321,8 +263,3 @@ a.btn:not(.s) {
   color: $c-violet-73;
 }
 
-@include reduced-motion {
-  .btn:hover .link-arrow {
-    transform: none;
-  }
-}
