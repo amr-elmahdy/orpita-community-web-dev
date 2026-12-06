@@ -21,3 +21,28 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+
+  # Publishes the preview site, and only after every check above passed on the same commit.
+  # needs: check means this job never starts when check fails or is cancelled.
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run identity
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: orpita-community
+          channelId: live
