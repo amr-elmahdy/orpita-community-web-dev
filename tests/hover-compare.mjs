@@ -240,10 +240,6 @@ async function snapshot() {
         const parts = splitList(rule.selector).filter((p) => p.includes(':hover'))
         for (const part of parts) {
           const sel = splitSelector(part)
-          if (EXCLUDED.has(part)) {
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
-            continue
-          }
           if (!sel) {
             rows.push({ selector: part, index: 0, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
             continue
@@ -251,6 +247,10 @@ async function snapshot() {
           const mediaMatched = rule.media
             ? await page.evaluate((m) => matchMedia(m).matches, rule.media)
             : true
+          if (EXCLUDED.has(part)) {
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
+            continue
+          }
           if (!mediaMatched) {
             // The rule's own media query excludes this width, so the browser will
             // not apply it here however the pointer moves. Recorded, not hovered.
