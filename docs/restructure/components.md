@@ -213,6 +213,16 @@ declarations, same media, earlier copy survives, computed values equal). Read th
 that commit as a look change: it was a copy, not a new behaviour, and no reader should conclude the
 footer changed at either width.
 
-`.gt.on` stays dead on purpose: its surviving rule `components/_gallery-tile-on.scss` is outranked by
-the identity layer's `.gt` rule at equal specificity but later order, so the class still computes no
-border or shadow change. That is recorded here so a later reader does not mistake it for a deletion.
+`.gt.on` stays dead on purpose, and the measured reason is a `border: 0 !important` declaration at
+`styles/identity/_closing-cta.scss:154-158`:
+
+```scss
+body[data-ui="identity"]
+  :is(main, header, nav)
+  :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
+  border: 0 !important;
+}
+```
+
+That rule beats `.gt.on` through its `:is()` list, so the class computes no border or shadow change.
+It is recorded here so a later reader does not mistake the dead class for a deletion.
