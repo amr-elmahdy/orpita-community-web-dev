@@ -3,7 +3,7 @@
 @include below-tablet {
   body[data-ui="identity"]
     main
-    :is(.phase-label, .closing-intro, .closing-path, .journey-next .mono) {
+    :is(.closing-intro, .closing-path, .journey-next .mono) {
     font-size: $fs-2xs;
   }
   body[data-ui="identity"]
