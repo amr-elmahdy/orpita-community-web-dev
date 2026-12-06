@@ -3,7 +3,18 @@
 @use "../../base/tokens" as *;
 
 /* v4: one-shape tabs, no outlines, deeper glass */
-body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon {
+body[data-ui="identity"] .game-dossier {
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+.role-icon {
   background: linear-gradient(
     145deg,
     $c-violet-20,
