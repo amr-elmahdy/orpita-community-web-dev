@@ -1,6 +1,6 @@
 import PageShell from "../shared/PageShell";
 import type { GameEntry } from "@/content/types";
-import { getGameFacts } from "@/data/games";
+import { getGameFacts } from "@/content/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import GameInfo from "./game/GameInfo";
@@ -16,7 +16,7 @@ import GameNews from "./game/GameNews";
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
 export default function GamePage({ game, locale, messages }: { game: GameEntry; locale: Locale; messages: Messages }) {
   const facts = getGameFacts(game.slug);
-  if (!facts) throw new Error(`No verified facts for game "${game.slug}" in data/games.ts`);
+  if (!facts) throw new Error(`No verified facts for game "${game.slug}" in content/games`);
   const t = game.text[locale];
   const images = game.gallery.map((img, i) => ({ ...img, alt: t.alts[i] ?? "" }));
   return (

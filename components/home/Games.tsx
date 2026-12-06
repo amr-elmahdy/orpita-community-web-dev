@@ -1,4 +1,4 @@
-import { getGames } from "@/data/games";
+import { getGames } from "@/content/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";

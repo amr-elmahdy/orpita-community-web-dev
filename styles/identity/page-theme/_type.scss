@@ -2,14 +2,14 @@
 // Rules are unchanged and stay in their original order.
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
-body[data-ui="identity"] h1,
-body[data-ui="identity"] h2,
+h1,
+h2,
 body[data-ui="identity"] h3,
-body[data-ui="identity"] h4,
-body[data-ui="identity"] h2.section-title,
-body[data-ui="identity"] .games-heading h2,
-body[data-ui="identity"] .work-panel h3,
-body[data-ui="identity"] .work-heading,
+h4,
+h2.section-title,
+.games-heading h2,
+.work-panel h3,
+.work-heading,
 body[data-ui="identity"] .game-dossier h3,
 body[data-ui="identity"] .journey-title,
 body[data-ui="identity"]
@@ -22,10 +22,10 @@ body[data-ui="identity"] #join .closing-path h3 {
 body[data-ui="identity"] h2.section-title + p,
 body[data-ui="identity"] .sh p,
 body[data-ui="identity"] #story > .wrap > .sh p,
-body[data-ui="identity"] .journey-news .sh p {
+.journey-news .sh p {
   color: var(--mute);
 }
-body[data-ui="identity"] .hero9 .h9-desc,
+.hero9 .h9-desc,
 body[data-ui="identity"] .hero9 p,
 body[data-ui="identity"] .work-panel p,
 body[data-ui="identity"] .step p,
@@ -53,7 +53,6 @@ body[data-ui="identity"] .mono,
 body[data-ui="identity"] .timeline-node > .mono,
 body[data-ui="identity"] #join .closing-intro > .mono,
 body[data-ui="identity"] #join .closing-path > .mono,
-body[data-ui="identity"] .work-panel .phase-label,
 body[data-ui="identity"] .hero9 .h21-stats span {
   color: var(--mute);
 }

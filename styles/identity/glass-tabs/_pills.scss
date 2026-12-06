@@ -9,8 +9,7 @@ body[data-ui="identity"] .journey-next .btn,
 body[data-ui="identity"] .info .btn,
 body[data-ui="identity"] .work-tab .num,
 body[data-ui="identity"] .role-icon .role-new,
-body[data-ui="identity"] .upcoming-tag,
-body[data-ui="identity"] .work-panel.upcoming .phase-label {
+body[data-ui="identity"] .upcoming-tag {
   border: 0;
   box-shadow: none;
 }
@@ -22,10 +21,9 @@ body[data-ui="identity"] .info .btn:not(:first-child) {
 }
 
 body[data-ui="identity"] .work-tab .num {
-  background: $c-ink-2;
+  background: $c-white-14;
 }
 
-body[data-ui="identity"] .upcoming-tag,
-body[data-ui="identity"] .work-panel.upcoming .phase-label {
-  background: $c-ink-2;
+body[data-ui="identity"] .upcoming-tag {
+  background: $c-white-14;
 }

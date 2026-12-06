@@ -42,8 +42,7 @@ body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:afte
 body[data-ui="identity"] .journey-next h3 {
   color: var(--v5);
 }
-body[data-ui="identity"] .upcoming-tag,
-body[data-ui="identity"] .work-panel.upcoming .phase-label {
+body[data-ui="identity"] .upcoming-tag {
   color: var(--mute);
   border-color: $c-violet-32;
 }

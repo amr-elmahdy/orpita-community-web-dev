@@ -1,6 +1,6 @@
 // Index only: the partials are forwarded in their original source order,
 // so the compiled cascade is unchanged and globals.scss keeps using this file.
 
-@forward 'foundation/core';
-@forward 'foundation/nav';
-@forward 'foundation/glass';
+@forward 'core';
+@forward 'nav';
+@forward 'glass';

@@ -11,7 +11,7 @@
 .gm-hero {
   position: relative;
   isolation: isolate;
-  padding: 104px 0 24px;
+  padding: 104px 0 $space-6;
   overflow: hidden;
 }
 .gm-hero-glow {
@@ -94,7 +94,7 @@
   color: $c-white;
 }
 .gm-sec {
-  padding: 72px 0 0;
+  padding: $space-10 0 0;
 }
 .gm-sec > .wrap > h2 {
   margin: 0 0 $space-4;

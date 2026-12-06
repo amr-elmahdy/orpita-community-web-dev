@@ -1,6 +1,13 @@
 {
   "en": {
     "jam": "Spooktober Visual Novel Jam 2026",
+    "card": {
+      "jam": "Spooktober VN Jam 2026",
+      "brief": "A quiet story, told one conversation at a time.",
+      "lead": "A quiet visual novel about people and kindness.",
+      "published": "Sep 2026",
+      "emptyJamNote": "A visual novel jam entry."
+    },
     "tagline": "A story-driven visual novel.",
     "badges": [
       "Visual novel"

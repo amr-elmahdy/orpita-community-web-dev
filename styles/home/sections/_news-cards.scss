@@ -41,8 +41,8 @@
 /* cta */
 .cta {
   margin-top: 100px;
-  padding: 56px 20px 46px;
-  border-radius: 32px;
+  padding: $space-9 $space-5 46px;
+  border-radius: $radius-2xl;
   text-align: center;
   position: relative;
   overflow: hidden;

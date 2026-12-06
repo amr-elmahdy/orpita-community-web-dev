@@ -6,7 +6,7 @@ import { ExternalIcon, ItchIcon } from "../Icons";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
 import RevealMotion from "../../shared/RevealMotion";
-import { FEATURED, overviewGames } from "./data";
+import { FEATURED, overviewGames } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";

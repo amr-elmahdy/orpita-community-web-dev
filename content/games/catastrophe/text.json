@@ -1,6 +1,13 @@
 {
   "en": {
     "jam": "Brackeys Game Jam 2026.2",
+    "card": {
+      "jam": "Brackeys Game Jam 2026.2",
+      "brief": "A cursed casino. Nine lives on the table.",
+      "lead": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
+      "published": "30 Aug 2026",
+      "emptyJamNote": "A visual novel jam entry."
+    },
     "tagline": "You trusted the wrong cat once. Now you can't even trust yourself.",
     "badges": [
       "Card game"

@@ -1,4 +1,4 @@
-import type { Game } from "@/data/games";
+import type { Game } from "@/content/games";
 import { fill, type Messages } from "@/i18n";
 import { formatNumber } from "@/lib/format";
 
