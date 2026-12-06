@@ -29,9 +29,7 @@ body[data-ui="identity"] .jam-results strong {
   border-color: var(--v3);
   box-shadow: 0 10px 28px -14px $c-violet-48;
 }
-.thumb-progress rect {
-  stroke: $c-accent;
-}
+
 body[data-ui="identity"] .journey:before {
   background: linear-gradient(var(--v3), $c-violet-23);
 }
