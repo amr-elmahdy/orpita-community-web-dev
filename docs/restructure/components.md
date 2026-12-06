@@ -116,3 +116,19 @@ could still change:
   checked at 760, 800 and 899.
 - `#who-can-join .role[data-new="true"]` padding: same, `below-tablet` only.
 - `.join-roles .section-action`: top-level margin, class-scoped, no hover rule involved.
+
+## Moves as a unit, and same-element competitors
+
+Two fold shapes that a per-selector rule gets wrong:
+
+- **Moves as a unit**: a selector only keeps its result when it moves together with its neighbours.
+  Our folds that fit: the `.role-icon` move (three files had to move in the same commit, otherwise the
+  one left behind outranked the others and the border changed), `#join.closing-connect` (the base rule
+  and its `below-tablet` block moved together), and `.mono` (the font declarations had to land in a
+  standalone rule, not in the shared `.mono, #join .closing-intro > .mono, .hero9 .h21-stats span`
+  group, or the declarations leaked onto the two neighbours).
+- **Needs a same-element competitor to move with it**: the selector only wins because of order at
+  equal specificity, so the rule it beats has to move too or the result flips. Example outside this
+  lane: `.how-heading` beats `.work-heading` on order at equal specificity, so `.work-heading` only
+  moves safely together with `.how-heading`. Inside our folds, `.gp-overall small` and
+  `.gp-record-name` were checked for this and had no such competitor at equal specificity.
