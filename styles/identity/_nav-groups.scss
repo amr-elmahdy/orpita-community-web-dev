@@ -46,23 +46,11 @@
   background: $c-violet-21;
 }
 .orp-tr:focus-visible,
-.orp-di:focus-visible,
 .orp-mb:focus-visible,
 .orp-sat:focus-visible,
-.orp-si:focus-visible,
 .orp-sh-x:focus-visible {
   outline: 2px solid $c-accent;
   outline-offset: 2px;
-}
-.orp-g[data-open] .orp-ch {
-  transform: rotate(180deg);
-}
-
-.orp-g[data-open] .orp-dd {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition-delay: 0s;
 }
 .orp-g[data-open]::before {
   content: "";
@@ -71,11 +59,6 @@
   right: -10px;
   top: 100%;
   height: 18px;
-}
-.orp-di:hover,
-.orp-di:focus-visible {
-  background: $c-violet-21;
-  color: $c-white;
 }
 @include below-tablet {
   body[data-ui="identity"] nav .orp-mb {
@@ -173,25 +156,13 @@
     cursor: pointer;
     text-align: left;
   }
-  .orp-sat .orp-ch {
-    width: 16px;
-    height: 16px;
-  }
-  .orp-sa[data-open] .orp-sat .orp-ch {
-    transform: rotate(180deg);
-  }
   html.orp-sh-lock {
     overflow: hidden;
   }
 }
 @include reduced-motion {
   .orp-tr,
-  .orp-dd,
-  .orp-di,
-  .orp-ch,
-  .orp-sheet,
-  .orp-sap,
-  .orp-si {
+  .orp-sheet {
     transition: none;
   }
 }
