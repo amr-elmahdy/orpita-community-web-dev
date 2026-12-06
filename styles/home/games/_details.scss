@@ -21,6 +21,9 @@
   max-width: 490px;
 }
 .slide:after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     0deg,
     $c-violet-56 0%,

@@ -20,17 +20,6 @@
   transform: scale(1);
   filter: none;
 }
-.slide:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--bg) 95%, transparent) 0,
-    color-mix(in srgb, var(--bg) 53%, transparent) 35%,
-    transparent 65%
-  );
-}
 
 .info > * {
   opacity: 0;
