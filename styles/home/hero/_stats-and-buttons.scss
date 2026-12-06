@@ -18,46 +18,7 @@
 .h9-acts {
   margin-bottom: $space-7;
 }
-.hero9 .h9-acts .btn {
-  min-height: 50px;
-  border: 1px solid var(--line);
-  border-radius: $radius-pill;
-  background: linear-gradient(135deg, $c-violet-41, $c-violet-29);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow:
-    inset 0 1px 0 $c-white-2b,
-    0 8px 25px $c-indigo-1;
-  gap: $space-3;
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    transform 0.3s;
-}
-.hero9 .h9-acts .btn.s {
-  background: $c-violet-20;
-}
-.hero9 .h9-acts .btn:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-20;
-}
-.hero9 .h9-acts .btn:before {
-  display: none;
-}
-.hero9 .h9-acts .btn svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: translate 0.25s;
-}
-.hero9 .h9-acts .btn:hover svg {
-  translate: 3px 0;
-}
+
 .h21-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -98,16 +59,8 @@
     gap: $space-2;
     margin-bottom: $space-6;
   }
-  .hero9 .h9-acts .btn {
-    font-size: $fs-2xs;
-    padding: $space-3 $space-4;
-    gap: $space-2;
-    min-height: 46px;
-  }
-  .hero9 .h9-acts .btn svg {
-    width: 16px;
-    height: 16px;
-  }
+  
+  
   .h21-stats {
     gap: $space-2;
     padding: $space-4 0 0;

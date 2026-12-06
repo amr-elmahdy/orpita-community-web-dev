@@ -2,30 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .work-tab .num {
-  color: $c-white;
-
-  background: var(--v1);
-}
-body[data-ui="identity"] .work-tab .tab-note {
-  color: var(--mute);
-}
-body[data-ui="identity"] .work-tab[aria-expanded="true"] .num {
-  background: $c-white;
-  color: $c-indigo-18;
-  border-color: $c-white;
-}
-body[data-ui="identity"] .work-tab[aria-expanded="true"] .tab-note {
-  color: $c-white;
-}
-body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
-  background: $c-white;
-  box-shadow: none;
-}
-
-body[data-ui="identity"] .work-tab .tab-icon {
-  color: var(--mute);
-}
 body[data-ui="identity"] .role-icon {
   color: $c-white;
   border: 1px solid var(--line);

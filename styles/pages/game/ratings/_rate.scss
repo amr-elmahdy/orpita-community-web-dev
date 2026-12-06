@@ -57,10 +57,7 @@
 .gp-rate-stars button:hover svg path {
   transform: scale(1.15);
 }
-.gp-rate .btn[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+
 .gp-rate-err {
   margin: $space-2 0 0;
   color: $c-red;

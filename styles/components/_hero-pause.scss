@@ -1,0 +1,35 @@
+@use "../base/tokens" as *;
+
+// The round pause button in the hero. It sits over the artwork, so it is a
+// 34px glass circle with no fill of its own.
+.hero10-pause {
+  position: absolute;
+  right: 22px;
+  bottom: 17px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mute);
+  font-size: 0;
+  cursor: pointer;
+}
+
+// The hover rule in the identity layer lifts and tints the button; the border
+// stays the colour the rest state computes to, which is what the old cascade
+// produced before the border reset lost its extra specificity.
+.hero9 .hero10-pause:hover {
+  border-color: $c-violet-80;
+}
+
+@include below-desktop {
+  .hero10-pause {
+    right: 15px;
+    bottom: 15px;
+  }
+}

@@ -3,16 +3,7 @@
 section {
   padding: 90px 0 0;
 }
-.sh {
-  position: relative;
-  margin-bottom: $space-8;
-  display: grid;
-  gap: $space-3;
-}
-.sh p {
-  color: var(--mute);
-  max-width: 460px;
-}
+
 h2 {
   font-size: $fs-h2;
   font-weight: 650;

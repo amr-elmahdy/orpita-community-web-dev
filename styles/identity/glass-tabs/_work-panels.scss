@@ -2,17 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-.mq {
-  border-block: 1px solid var(--line);
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
-  position: relative;
-  padding-bottom: $space-8;
-  background: linear-gradient( 90deg, var(--bg), $c-violet-8 50%, var(--bg) );
-  border-block: 0;
-}
-
-
 .workflow::after {
   content: "";
   position: absolute;
@@ -25,42 +14,6 @@
     $c-indigo-6
   );
 }
-body[data-ui="identity"] .work-panel,
-body[data-ui="identity"] .work-panel.upcoming,
-body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-body[data-ui="identity"] .work-tab[aria-expanded="true"],
-body[data-ui="identity"]
-  .work-phase:nth-last-child(n)
-  .work-tab[aria-expanded="true"] {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.work-tab[aria-expanded="true"]:before,
-.work-tab[aria-expanded="true"]:after {
-  display: none;
-}
-body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
-  border: 0;
-  box-shadow: none;
-  background: linear-gradient(
-    145deg,
-    $c-violet-18,
-    $c-indigo-2
-  );
-  
-  
-}
 @include tablet-up {
   .workflow::after {
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
@@ -72,28 +25,5 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   .workflow::after {
     display: none;
   }
-  body[data-ui="identity"] .work-phase.is-active {
-    background: linear-gradient(
-      145deg,
-      $c-violet-21,
-      $c-indigo-6
-    );
-    -webkit-backdrop-filter: blur(22px) saturate(1.15);
-    backdrop-filter: blur(22px) saturate(1.15);
-    border-radius: $radius-xl;
-    overflow: hidden;
-    border: 0;
-    box-shadow: none;
-  }
-  body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-    border-radius: 0;
-  }
-  body[data-ui="identity"]
-    .work-phase:nth-last-child(n)
-    .work-tab[aria-expanded="true"] {
-    border-radius: 0;
-  }
-  body[data-ui="identity"] .work-tab:not([aria-expanded="true"]) {
-    border-radius: $radius-xl;
-  }
+  
 }

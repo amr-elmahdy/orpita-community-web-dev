@@ -6,18 +6,6 @@
   font-size: $fs-xs;
   line-height: 1.35;
 }
-.hero9 .hero10-pause {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: transparent;
-  border: 1px solid var(--line);
-  color: $c-violet-73;
-  font-size: 0;
-}
 .hero9 .hero10-pause:focus-visible,
 .hero9 .hero10-pause:hover {
   color: $c-violet-80;

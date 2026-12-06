@@ -131,11 +131,7 @@
   gap: $space-2;
   padding: $space-3 $space-4 $space-5;
 }
-.gm-slide-actions .btn {
-  flex: 1 1 180px;
-  justify-content: center;
-  white-space: nowrap;
-}
+
 .gm-dots {
   display: flex;
   justify-content: center;
@@ -220,9 +216,7 @@
   .gm-slide-actions {
       padding: $space-4 $space-6 $space-6;
     }
-  .gm-slide-actions .btn {
-      flex: 0 0 auto;
-    }
+  
 }
 .gm-feat {
   position: relative;
@@ -301,7 +295,6 @@
       transform: scale(1.08);
     }
 }
-
 
 /* Below the desktop breakpoint the track is as tall as its tallest slide, and a shorter slide
    used to leave the bottom of its artwork showing under the panel. The media band now takes

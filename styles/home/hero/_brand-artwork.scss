@@ -79,24 +79,7 @@
   gap: $space-3;
   animation: rise9 0.8s 1.3s both;
 }
-.hero9 .btn {
-  font-size: $fs-sm;
-  padding: $space-4 $space-6;
-}
-.h9-foot {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  translate: -50% 0;
-  color: $c-purple-31;
-  display: grid;
-  gap: $space-2;
-}
-.h9-foot span {
-  height: 32px;
-  width: 1px;
-  background: $c-purple-20;
-}
+
 @keyframes rise9 {
   from {
     opacity: 0;
@@ -177,10 +160,7 @@
   font-size: $fs-base;
   margin: $space-6 auto $space-6;
 }
-  .hero9 .btn {
-    padding: $space-3 $space-4;
-    font-size: $fs-xs;
-  }
+  
 
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
@@ -223,8 +203,6 @@
   font-size: clamp(42px, 6.8vw, 85px);
 }
 
-
-
 #hero10-wave canvas {
   display: block;
   width: 100%;
@@ -242,19 +220,6 @@
     transparent 95%
   );
 }
-.hero10-pause {
-  position: absolute;
-  bottom: 17px;
-  right: 22px;
-  background: $c-indigo-7;
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
-  color: $c-violet-73;
-  padding: $space-2 $space-3;
-  font-size: $fs-2xs;
-  z-index: 4;
-  cursor: pointer;
-}
 @include below-desktop {
   .hero9.type-variant h1 {
     font-size: 41px;
@@ -267,11 +232,6 @@
   font-size: $fs-sm;
   line-height: 1.9;
 }
-  .hero10-pause {
-    font-size: $fs-2xs;
-    right: 15px;
-    bottom: 15px;
-  }
 }
 @include small-screen {
   .hero9.type-variant h1 {

@@ -87,9 +87,7 @@
   gap: $space-3;
   margin-top: $space-4;
 }
-.gp-actions .btn:not(.s) {
-  gap: $space-2;
-}
+
 .gp-itch {
   width: 20px;
   height: 20px;
@@ -181,11 +179,7 @@
 .gp-id {
   gap: $space-3;
 }
-.gp-actions .btn {
-  flex: 1 1 0;
-  justify-content: center;
-  white-space: nowrap;
-}
+
 .gp-stats {
   background: none;
   border: 0;
@@ -208,9 +202,7 @@
       font-size: $fs-4xl;
     }
 
-  .gp-actions .btn {
-      flex: 0 0 auto;
-    }
+  
 }
 /* Round 3: smoother star, compact rating rows, desktop motion (English preview only) */
 .gp-star-fill,
@@ -231,18 +223,9 @@
   flex: none;
   overflow: visible;
 }
-.gp-ext-arrow {
-  transition: transform 0.28s var(--ease);
-}
-.btn:hover .gp-ext-arrow,
-.btn:focus-visible .gp-ext-arrow {
-  transform: translate(2px, -2px);
-}
+
 @media (hover: hover) and (min-width: 1024px) {
-  .gp-id h1,
-    .gp-icon,
-    .gp-meta,
-    .gp-actions .btn {
+  .gp-id h1, .gp-icon, .gp-meta {
       animation: gp-rise 0.8s var(--ease) both;
     }
   .gp-icon {
@@ -254,12 +237,8 @@
   .gp-meta {
       animation-delay: 0.2s;
     }
-  .gp-actions .btn:nth-child(1) {
-      animation-delay: 0.28s;
-    }
-  .gp-actions .btn:nth-child(2) {
-      animation-delay: 0.34s;
-    }
+  
+  
   .gp-banner {
       animation: gp-drift 14s ease-out both;
     }
@@ -284,13 +263,8 @@
   .gp-platform:hover svg {
       transform: scale(1.18);
     }
-  .gp-actions .btn {
-      transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
-    }
-  .gp-actions .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent) !important;
-    }
+  
+  
   .gp-stats li {
       transition: background 0.3s, transform 0.3s var(--ease);
       border-radius: $radius-md;
