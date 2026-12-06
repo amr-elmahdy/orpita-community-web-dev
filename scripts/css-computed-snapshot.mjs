@@ -33,7 +33,7 @@ const PAGES = [
 // below-tablet (max-width 759px) to below-desktop (max-width 899px) changes what
 // the site computes across that band and nowhere else, so a guard that only
 // looked at 390 and 1280 could not see it.
-const WIDTHS = [390, 768, 899, 1280]
+const WIDTHS = (arg('widths') || '390,768,899,1280').split(',').map(Number)
 const PROPS = [
   'color', 'background-color', 'background-image', 'background-clip', 'border-top-width',
   'border-top-style', 'border-top-color', 'border-right-color', 'border-bottom-color',
