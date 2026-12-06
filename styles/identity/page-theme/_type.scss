@@ -2,14 +2,14 @@
 // Rules are unchanged and stay in their original order.
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
-body[data-ui="identity"] h1,
-body[data-ui="identity"] h2,
+h1,
+h2,
 body[data-ui="identity"] h3,
-body[data-ui="identity"] h4,
-body[data-ui="identity"] h2.section-title,
-body[data-ui="identity"] .games-heading h2,
-body[data-ui="identity"] .work-panel h3,
-body[data-ui="identity"] .work-heading,
+h4,
+h2.section-title,
+.games-heading h2,
+.work-panel h3,
+.work-heading,
 body[data-ui="identity"] .game-dossier h3,
 body[data-ui="identity"] .journey-title,
 body[data-ui="identity"]
