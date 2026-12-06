@@ -150,6 +150,25 @@ could still change:
   `var(--ink)`; that is proven by the compiled sheet (`.role-label` colour sits in the later
   `components/_typography.scss` group), not by a rendered page.
 
+## Deletions of dead declarations, with the proof
+
+Standard: name the rule by its subject, give the count of rules walked, and show the deleted
+declaration is gone. Every count below is from the compiled sheet of `aa150b6` (`styles/globals.scss`
+compiled straight with sass, 2,386 rule blocks walked).
+
+- `.mono` — deleted `color: var(--v4)`. The subject `.mono` now appears in 16 rules; none of them
+  sets `var(--v4)` (`grep -n '\.mono' | grep -c 'var(--v4)'` returns 0). The colour that survives on
+  that subject is `var(--mute)`, from the shared group `.mono, #join .closing-intro > .mono,
+  .hero9 .h21-stats span`.
+- `.product-metrics span` / `.product-metrics strong` — deleted their colour declarations. The subject
+  `.product-metrics` now appears in 5 rules; the only colour left under it is
+  `.product-metrics span { color: var(--mute) }`, and no `.product-metrics` rule carries a purple.
+- `.role-label` — deleted `color: $c-purple-39` and the `below-tablet` `font-size: $fs-2xs`. The
+  subject now appears in 5 rules: the moved `font`/`max-width` rule, the shared group's
+  `color: var(--ink)`, its `below-tablet` `font-size: 12px`, and the two `#who-can-join` rules. None
+  of them carries `#c5b9d3`. That value still appears twice in the sheet, under `.work-panel p` and
+  `.gd-lead`, which is expected: the token is shared and only the `.role-label` use of it was dead.
+
 ## Moves as a unit, and same-element competitors
 
 Two fold shapes that a per-selector rule gets wrong:
