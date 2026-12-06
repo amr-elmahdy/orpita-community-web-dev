@@ -19,6 +19,15 @@
   box-shadow: none;
 }
 
+/* Painted before the grouped rule below, which sets the colour layer under the gradient; the
+   colour has to stay after the shorthand, so this block sits above it. */
+.nc .im:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, $c-violet-57);
+}
+
 #story .journey-news .im,
 .nc .im:after {
   background-color: var(--v1);
