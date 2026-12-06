@@ -79,10 +79,7 @@
   gap: $space-3;
   animation: rise9 0.8s 1.3s both;
 }
-.hero9 .btn {
-  font-size: $fs-sm;
-  padding: $space-4 $space-6;
-}
+
 @keyframes rise9 {
   from {
     opacity: 0;
@@ -163,10 +160,7 @@
   font-size: $fs-base;
   margin: $space-6 auto $space-6;
 }
-  .hero9 .btn {
-    padding: $space-3 $space-4;
-    font-size: $fs-xs;
-  }
+  
 
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
@@ -208,8 +202,6 @@
 .hero9.type-variant h1 {
   font-size: clamp(42px, 6.8vw, 85px);
 }
-
-
 
 #hero10-wave canvas {
   display: block;

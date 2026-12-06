@@ -74,9 +74,6 @@
 .gp-news .nc-copy p {
   font-size: $fs-sm;
 }
-.gp-news .nc-btn {
-  font-size: $fs-xs;
-}
 
 /* Below 900px a global reset (styles/home/_desktop.scss:172) turns every news card into a flat list
    row with card padding and a square thumbnail. These cards keep the card layout at every width, so

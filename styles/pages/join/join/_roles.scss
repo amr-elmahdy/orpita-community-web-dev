@@ -148,9 +148,7 @@
   align-self: flex-start;
   margin-top: auto;
 }
-.as-card .btn {
-  min-height: 44px;
-}
+
 @include desktop-up {
   /* The closing call to action ends this page too: intro on top, the two routes side by side. */
   main.jn #join.closing-connect {
@@ -171,9 +169,7 @@
   .jn-apply-lead {
     margin-bottom: $space-7;
   }
-  .as-card .btn {
-    min-height: 0;
-  }
+  
   .as-track {
     gap: $space-5;
   }

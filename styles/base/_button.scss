@@ -2,40 +2,6 @@
 // The button. One definition and its two variants; every contextual override (hero actions,
 // game actions, join cards, nav) lives with the component that owns it and is listed at the
 // bottom of this file so phase 4 can fold them in one at a time.
-.btn {
-  --x: 0px;
-  --y: 0px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-2;
-  font: 600 14px Sora;
-  padding: $space-4 $space-6;
-  border-radius: $radius-pill;
-  color: $c-white;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
-  box-shadow:
-    0 16px 40px -14px $c-indigo-12,
-    inset 0 1px $c-white-55;
-  transform: translate(var(--x), var(--y));
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.4s;
-}
-
-.btn:hover:before {
-  left: 140%;
-}
-
-.btn.sm {
-  padding: $space-2 $space-4;
-  font-size: $fs-sm;
-}
 
 // The button's states, folded in from the identity layer so one file owns the button:
 // hover, focus-visible, the secondary tint and the transition set.

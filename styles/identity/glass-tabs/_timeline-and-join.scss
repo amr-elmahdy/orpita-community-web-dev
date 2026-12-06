@@ -5,11 +5,6 @@
 body[data-ui="identity"] .join-roles .section-action {
   margin-top: $space-7;
 }
-body[data-ui="identity"] .join-roles .section-action .btn {
-  background: var(--v3);
-  color: $c-white;
-  border: 0;
-}
 
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(

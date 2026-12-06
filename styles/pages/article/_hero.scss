@@ -100,11 +100,7 @@
   font-weight: 500;
   text-decoration: none;
 }
-.ar-back .link-arrow {
-  width: 16px;
-  height: 16px;
-  transform: scaleX(-1);
-}
+
 .ar-back:hover {
   border-color: color-mix(in srgb, var(--v4) 53%, transparent);
 }

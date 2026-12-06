@@ -23,19 +23,7 @@
   }
   
 }
-body[data-ui="identity"] .games-all .btn,
-body[data-ui="identity"] #who-can-join .section-action .btn {
-  background: var(--v3);
-  color: $c-white;
-  border: 0;
-  padding: $space-4 $space-6;
-  font-size: $fs-sm;
-  font-weight: 600;
-  box-shadow:
-    0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-white-40;
-}
-body[data-ui="identity"] .journey-news .nc .btn,
+
 body[data-ui="identity"] .nc-btn {
   border: 0;
 }

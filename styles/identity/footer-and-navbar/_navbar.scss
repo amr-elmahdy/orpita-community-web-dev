@@ -30,9 +30,3 @@
 nav .nl a:is(:hover, :focus-visible) {
   color: $c-white;
 }
-@include below-tablet {
-  nav .btn.sm {
-    padding: $space-2 $space-3;
-    white-space: nowrap;
-  }
-}

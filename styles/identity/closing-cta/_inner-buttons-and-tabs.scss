@@ -3,19 +3,7 @@
 @use "../../base/tokens" as *;
 @use "../../base/closing-card" as *;
 
-body[data-ui="identity"] main .games-all a.btn {
-  background: var(--v3);
-  color: $c-white;
-  border: 0;
-  padding: $space-4 $space-6;
-  font-size: $fs-sm;
-  font-weight: 600;
-  box-shadow:
-    0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-white-40;
-}
-body[data-ui="identity"] main .nc-btn,
-body[data-ui="identity"] main .nc .btn {
+body[data-ui="identity"] main .nc-btn {
   border: 0;
 }
 body[data-ui="identity"]
