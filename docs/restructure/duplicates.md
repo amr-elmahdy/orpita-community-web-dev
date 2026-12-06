@@ -70,6 +70,7 @@ into, and the files that no longer write it.
 | `#story` | `styles/components/_story-section.scss` | `base/_accessibility.scss`, `home/story/_journey.scss` |
 | the eight `:is(main, header, nav) .btn` state rules | `styles/components/_buttons.scss` | `base/_button.scss` (file deleted) |
 | `.work-heading`, `.games-heading`, `.how-heading` | `styles/components/_work-heading.scss` | `home/work-cycle/_phase-tabs.scss`, `home/games/_details.scss`, `home/story/_archive-previews.scss`, `identity/page-theme/_type.scss` |
+| `.hero9` and `.hero` | `styles/components/_hero-shell.scss` | `home/_desktop.scss`, `home/hero/_content-height.scss`, `home/hero/_brand-artwork.scss`, `home/hero/_hero-core.scss`, `home/hero/_quiet-light.scss`, `identity/_hero-overrides.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
@@ -104,6 +105,13 @@ into, and the files that no longer write it.
   compiled sheet, changes nothing: the home page keeps 760px at 1280 and 899, the join page keeps
   1160px, and the mini mascot stays at left 1010px. Its `position` moved with its `max-width` in a
   second commit so the selector has one owner rather than two.
+- **`.hero9`** carries `.hero` and `.type-variant` on the same element, so it is not a selector that can
+  move on its own. The home hero block sets `padding: 145px 20px 100px`, and the desktop layer's
+  `.hero { padding: 120px 0 56px }` takes the horizontal padding to 0 from 900px up purely by being
+  imported later. Folding `.hero9` alone moved it into `components/`, which loads after the home and
+  identity layers, so the hero header's padding-right went from 0 to 20 at 1280 and the guard failed on
+  two declarations. Folded together as one unit in the order read out of the compiled sheet, the hero
+  keeps padding 0 horizontally at 1280 and 16 below 900, and the guard is identical.
 
 ## Deliberately deferred
 
@@ -121,7 +129,7 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 37 at the time of writing. Files 169, rules 2316,
+Duplicate selectors: 100 at the start of the queue, 34 at the time of writing. Files 171, rules 2309,
 `!important` 19 in the built stylesheet. The audit prints 21 because it scans source text: two of the
 hits are comments and it does not expand mixins. Correcting the script is a separate change. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
