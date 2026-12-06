@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
 import { articles, games } from '@/content';
-import { BUILT_PATHS } from '@/lib/routes';
+import { BUILT_PATHS, PAGES, type PageRoute } from '@/lib/routes';
 import type { Messages } from '@/i18n';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
@@ -39,44 +39,57 @@ export const SITE = {
 /** The URL of one public profile, by the name the site shows. */
 export const socialUrl = (name: string): string => SITE.socials.find((s) => s.name === name)?.url ?? '';
 
-/** The site navigation, in the order the bar shows it. */
-export const NAV_LINKS: { label: string; href: string }[] = [
-  { label: 'Games', href: '/en/games/' },
-  { label: 'News', href: '/en/news/' },
-  { label: 'Seasons', href: '/en/seasons/' },
-  { label: 'About', href: '/en/about/' },
-];
+/**
+ * One page from the route list, by path. Throws when the path is not a page the
+ * site builds, so a nav or footer link can never point at a page that does not exist.
+ */
+const route = (path: string): PageRoute => {
+  const page = PAGES.find((p) => p.path === path);
+  if (!page) throw new Error(`lib/site.ts links to "${path}", which is not in lib/routes.ts`);
+  return page;
+};
 
 /** One footer link. An external link keeps its absolute address and opens in its own tab. */
 export type FooterLink = { label: string; href: string; external?: boolean };
+
+/** Link to a listed page. The label overrides the page's short name only where the context words it differently. */
+const pageLink = (path: string, label?: string): FooterLink => ({ label: label ?? route(path).label ?? path, href: `/en/${path}` });
+
+/** The site navigation, in the order the bar shows it. */
+export const NAV_LINKS: { label: string; href: string }[] = [
+  pageLink('games/'),
+  pageLink('news/'),
+  pageLink('seasons/'),
+  pageLink('about/'),
+];
 
 /** The footer columns, in order. */
 export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Explore',
     links: [
-      { label: 'Games', href: '/en/games/' },
-      { label: 'News', href: '/en/news/' },
+      pageLink('games/'),
+      pageLink('news/'),
       { label: 'Our Story', href: '/en/#story' },
-      { label: 'About', href: '/en/about/' },
+      pageLink('about/'),
     ],
   },
   {
     title: 'Community',
     links: [
-      { label: 'Join Orpita', href: '/en/join/' },
-      { label: 'Seasons', href: '/en/seasons/' },
-      { label: 'Collaboration', href: '/en/under-construction/' },
-      { label: 'Orpita Game Jam', href: '/en/under-construction/' },
+      pageLink('join/', 'Join Orpita'),
+      pageLink('seasons/'),
+      pageLink('under-construction/', 'Collaboration'),
+      pageLink('under-construction/', 'Orpita Game Jam'),
     ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'Game industry research', href: '/en/game-research/' },
+      pageLink('game-research/'),
       { label: 'Presskit', href: SITE.pressKit, external: true },
-      { label: 'Contact', href: '/en/contact/' },
-      { label: 'Privacy', href: '/en/privacy/' },
+      pageLink('contact/'),
+      pageLink('privacy/'),
     ],
   },
 ];
