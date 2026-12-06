@@ -166,11 +166,33 @@ Recorded so nobody rediscovers them. None of these changed between main and the 
 
 - `.gt.on` border-color (`_gallery-tile-on.scss`). The winner is `body[data-ui="identity"] :is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) { border: 0 }` (0,3,3), with an unprefixed copy at 0,2,2. The tile has no border in any state on main and on the tip. Ending the pin would also give every resting tile a 1px border, a look change, so it stays. A design question for Amr, not a restore.
 - `.work-tab[aria-expanded="true"]` below tablet (`_work-tabs.scss:258`). The block declares a mobile gradient and inset shadow. `.work-phase:nth-last-child(n) .work-tab[aria-expanded="true"]` at `:279` declares `background: none` and `box-shadow: none` at higher specificity in the same file, so the gradient never shows on either build. Two rules in one file disagree; left as is.
-- `.work-tab:not([aria-expanded="true"])::after` at 1280 (`_work-tabs.scss:167`). A tablet-up rule gives it a 1px border and its own gradient at 1280, so the `:167` block (border 0, 145deg gradient) shows only below tablet. An intended width split.
+- `.work-tab:not([aria-expanded="true"])::after` (`_work-tabs.scss:167`). The file wants a width split: a tablet-up rule gives it a 1px border and its own gradient, and the `:167` block (border 0, 145deg gradient) should show only below tablet. Measured across all 13 media boundaries, main computes `border: none / 0px / rgb(169,169,184)` at every width from 760 up, so the split never showed there; the tip computes `solid / 1px / rgba(201,184,255,0.18)` from 760 up, so the split shows now. The rule is right and the effect is new: a closed work tab draws a 1px violet border at tablet-up on this branch and drew none on main. Row, not a note.
 - `.timeline-node:hover .journey-title`. The component sets `aria-expanded="true"` on the node as soon as it is hovered, and the `[aria-expanded="true"]` rule (later, same specificity) holds `var(--v5)`. A hydrated hover read on node 5 gives rgb(237,232,255) at rest and on hover at both widths, with aria-expanded true when hovered. The authored hover arm (`$c-violet-80`) is never what a user sees, whatever its value; changing it is invisible. The `.journey-step:nth-last-child(2)` rule at `_timeline.scss:164` is a per-step pin to `var(--v5)`.
 - `.role:hover .role-icon` (`_accents-and-art.scss:70`). Beaten by `#who-can-join .role .role-icon { box-shadow: none; transform: none }` (`_roles-grid.scss:36-37`, 1,2,0). A state-blind pin; the two declarations come out (AI 3's file).
 
 A deploy must name the commit it was built from, and the tree must be clean at build time. A local edit in `out/` is invisible in a deploy log, so build, check `git status`, and then deploy the same commit.
+
+A read must record the commit the build reports, not the one `git HEAD` claims. During a bisect the
+working tree sits on another commit and the build follows it, so a pass can look clean, blocked,
+fonts-settled and repeatable while measuring the wrong commit. Reset any bisect before reading a
+lane's tip, and check the build timestamp against the commit being measured.
+
+### Re-committing another lane's change
+
+A lane that needs another lane's change in its own tree has two ways to take it, and they leave
+different fingerprints:
+
+- **Cherry-pick** (`git cherry-pick`) keeps the original author and stamps the person doing the pick
+  as committer, and adds an `-x` trailer naming the source commit. The patch-id matches the original.
+- **Re-commit with `--author`** (apply the change, then commit it with `--author` set) keeps the
+  original author and stamps the picker as committer too, but the patch is rebuilt, so the patch-id
+  does not match, there is no trailer, and a line of prose can drift on the way. 1de8943 and b4fe615
+  are this: AI 2 authored, AI 1a committed two to five minutes later, the same change as 48a2e9e and
+  eb0d19c with two prose lines shortened.
+
+Neither is wrong. What is wrong is leaving the next reader to work out which one happened from the
+committer date. A lane that re-commits another lane's change says so in the commit body, and names
+the commit it came from.
 
 ## Conventions for anyone working here
 
