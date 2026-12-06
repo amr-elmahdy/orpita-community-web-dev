@@ -58,6 +58,12 @@ raw source mentions, including comments at `components/_buttons.scss:307` and
 metric. Nobody changes `css-audit.mjs` during this stage. Historical 19 counts below refer to compiled
 CSS, not raw source mentions.
 
+Two source-side numbers exist and neither is a property of the built sheet. `css-audit.mjs` prints 21
+raw mentions. A per-selector attribution count, which repeats a declaration for each media block and
+each place a mixin emits it, comes out at 31 on the same tree. Use 19 for anything that describes the
+build. The 21 and the 31 are attribution aids for answering "which rule carries this pin", and quoting
+either as a sheet count is wrong.
+
 ## Duplicate-keyframe audit
 
 Run `node scripts/keyframes-audit.mjs`. At `d1d747a`: 48 names, 50 source definitions, two duplicated
@@ -443,11 +449,15 @@ A source-level walk of every commit from `da805f6` to `15f6e8e` compared each ru
 media context and its own forced declarations before and after. It found no declaration that moved to
 a different selector, none that changed media context, and no moved selector that gained or lost a
 forced declaration or changed specificity. What it proves is exactly that: subject identity, media
-context identity and per-selector pin identity. It does **not** prove sheet order, and it does not
-prove winning in general, because neither can be settled without the compiled sheet and the elements
-that match it. Treat a clean result as covering those three properties and no more.
+context identity and per-selector pin identity. Sheet order is not computed at source level and mixins
+are not expanded, so true winning is not proven in general. What is proven is the set of properties
+that decide winning on a moved rule, plus the three cases where a value actually changed and the
+before-tree was read by hand: the hero pause border colour, the chapter-card surface, and the nav
+entrance animation. Treat a clean result as covering those properties and no more.
 
 Two selectors this lane moved are applied by runtime script rather than by markup: `.work-panel.orp-ghost`
 (the class is added in `identity-src/home/work-tab-motion.ts`) and `html.orp-sh-lock`. The guard blocks
 scripts, so no snapshot ever puts the page in either state. A green guard is silent on them, not green:
-their rules can change and every snapshot will still agree with itself.
+their rules can change and every snapshot will still agree with itself. How the guard handles them, a
+script-driven state check or a written exception in `docs/restructure/README.md`, is the guard owner's
+item. This note is the record of the gap, not a second check.
