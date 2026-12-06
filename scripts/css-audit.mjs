@@ -91,7 +91,8 @@ for (const file of files) {
     layers[layer] ??= { files: 0, lines: 0, important: 0, rules: 0 };
     const lines = text.split('\n').length;
     const important = (text.match(/!important/g) || []).length;
-    const rules = (text.match(/{/g) || []).length;
+    /* An interpolation is #{$token}: it carries braces but it is a value, not a rule. */
+    const rules = (text.replace(/#\{[^}]*\}/g, '').match(/{/g) || []).length;
 
     metrics.lines += lines;
     metrics.important += important;

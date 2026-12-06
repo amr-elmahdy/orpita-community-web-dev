@@ -13,7 +13,7 @@
 }
 .work-tab[aria-expanded="true"] .num {
   background: linear-gradient(145deg, $c-purple-18, $c-purple-15);
-  color: $c-violet-78;
+  color: $c-accent;
   border-color: $c-violet-32;
 }
 .workflow {
@@ -65,7 +65,7 @@
 .roles-heading h3 {
   font-size: clamp($fs-2xl, 3vw, $fs-3xl);
   line-height: 1.2;
-  color: $c-violet-78;
+  color: $c-accent;
   letter-spacing: -0.04em;
 }
 .roles-heading p {

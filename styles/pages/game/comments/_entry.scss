@@ -42,8 +42,8 @@
 }
 .privacy-content section { margin: 0 0 32px; }
 .privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 12px; }
-.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: $c-violet-79; }
-.privacy-content a { color: $c-violet-78; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: $c-ink-17; }
+.privacy-content a { color: $c-accent; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .gp-comment:has(.gp-comment-form) { height: 690px; }
 .gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }

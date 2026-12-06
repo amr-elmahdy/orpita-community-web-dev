@@ -37,8 +37,8 @@
   padding: $space-4 $space-4 $space-3;
   border: 0;
   border-radius: $radius-lg;
-  background: linear-gradient(165deg, $c-violet-58, $c-indigo-13 75%);
-  box-shadow: inset 0 0 0 1px $c-ink-2;
+  background: linear-gradient(165deg, $c-violet-58, $c-ink-deep 75%);
+  box-shadow: inset 0 0 0 1px $c-white-14;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -58,8 +58,8 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.14;
-  mask-image: linear-gradient(180deg, $c-ink-12, transparent 82%);
-  -webkit-mask-image: linear-gradient(180deg, $c-ink-12, transparent 82%);
+  mask-image: linear-gradient(180deg, $c-black, transparent 82%);
+  -webkit-mask-image: linear-gradient(180deg, $c-black, transparent 82%);
   pointer-events: none;
 }
 

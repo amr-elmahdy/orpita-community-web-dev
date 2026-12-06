@@ -96,7 +96,7 @@
 }
 .timeline-node:hover .timeline-orb:after,
 .timeline-node[aria-expanded="true"] .timeline-orb:after {
-  background: $c-purple-41;
+  background: $c-accent-text;
   box-shadow: 0 0 18px $c-purple-22;
 }
 .timeline-node:focus-visible {
