@@ -58,8 +58,8 @@ const TAG_ONLY = [
   'code', 'pre', 'svg', 'path', 'img', 'hr', 'main', 'section', 'article',
   'nav', 'header', 'footer', 'form', 'input', 'button',
 ]
-const TAG_CAP = 400
-const TAG_PER_CAP = 40
+const TAG_CAP = 1200
+const TAG_PER_CAP = 80
 const stats = []
 
 async function snapshot() {
