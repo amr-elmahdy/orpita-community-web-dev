@@ -409,3 +409,31 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
+
+## The `.workflow:before` and `.work-glass` group
+
+Folded to one owner, `styles/home/work-cycle/_glass-surface.scss`, from four files:
+`home/work-cycle/_phase-tabs.scss` (base geometry and the phone band),
+`home/work-cycle/_glass-surface.scss` (the paint), `identity/glass-tabs/_timeline-and-join.scss`
+(the identity glow) and `identity/glass-tabs/_tab-shapes.scss` (the off switch). Order and media
+context are unchanged: eight rules before the fold, the same eight in the same order after it.
+
+Two declarations were removed as dead, proven in the compiled sheet rather than by source reading:
+`background: $c-violet-10` and `filter: blur(85px)` on the `.workflow:before` base. At 390, 759, 760,
+768, 899 and 1280 the computed `::before` background is the identity glow `rgba(168, 155, 200, 0.04)`
+and the computed filter is `blur(55px)`, both from later rules that win on specificity or on order.
+Nothing else in the unit was deleted.
+
+The finding this fold records: **the glass surface never paints anywhere.** `.work-glass` and
+`.work-glass-backdrop` carry `display: none` unconditionally, from a rule that sat last in the sheet
+with nothing after it contesting the property, and only `/en/join/` carries the markup at all. Both
+elements measure 0x0 with `display: none` at every width tested. So the fold is justified by the
+cascade alone: no pixel or box proof is possible on a display:none subtree, and none is claimed. The
+sculpted glass surface the file comment describes has not been on screen. Whether it is deleted is
+Amr's call, not this queue's.
+
+One open question on the placement, not on the cascade: folding to one owner meant the identity glow
+(`body[data-ui="identity"] .workflow:before`) and the off switch left `identity/glass-tabs/` for the
+home-layer owner file. The cascade is identical either way, because the glow wins on specificity and
+the off switch has nothing contesting it. Whether those two rules belong back in the identity layer
+is the lead's call.
