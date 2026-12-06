@@ -213,8 +213,9 @@ declarations, same media, earlier copy survives, computed values equal). Read th
 that commit as a look change: it was a copy, not a new behaviour, and no reader should conclude the
 footer changed at either width.
 
-`.gt.on` stays dead on purpose, and the measured reason is a `border: 0 !important` declaration at
-`styles/identity/_closing-cta.scss:154-158`:
+`.gt.on` stays dead on purpose, and the measured reason is a `border: 0 !important` declaration.
+
+On main it sits at `styles/identity/_closing-cta.scss:154-158`:
 
 ```scss
 body[data-ui="identity"]
@@ -224,5 +225,10 @@ body[data-ui="identity"]
 }
 ```
 
-That rule beats `.gt.on` through its `:is()` list, so the class computes no border or shadow change.
-It is recorded here so a later reader does not mistake the dead class for a deletion.
+On this branch the same rule lives at `styles/identity/closing-cta/_inner-buttons-and-tabs.scss:6-9`
+and reads `border: 0` without `!important` (the identity `!important`s were dropped in `cb146fb6`),
+and the same declaration also appears unprefixed at `styles/components/_buttons.scss:524`.
+
+Either way the rule beats `.gt.on` through its `:is()` list: measured on the merged tip at 1280,
+`.gt.on` computes `border-top-width: 0px`, so the class still changes no border. It is recorded here
+so a later reader does not mistake the dead class for a deletion.
