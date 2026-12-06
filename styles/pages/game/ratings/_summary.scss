@@ -87,17 +87,8 @@ html.gp-locked {
   max-width: 150px;
   aspect-ratio: 1;
 }
-.gp-wreath svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.gp-wreath-inner {
-  position: absolute;
-  inset: 0;
-  place-items: center;
-  text-align: center;
-}
+
+
 .gp-wreath-inner b {
   color: var(--ink);
   line-height: 1.15;

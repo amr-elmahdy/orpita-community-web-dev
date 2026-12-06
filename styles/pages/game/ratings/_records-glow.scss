@@ -28,10 +28,13 @@
 }
 @include hover {
   .gp-records li:hover {
-      transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
-      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
-      animation: gp-ring 2.4s ease-in-out infinite;
-    }
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--v4) 67%, transparent);
+  box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px $c-white-22;
+  transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+  box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
+  animation: gp-ring 2.4s ease-in-out infinite;
+}
 }
 .gp-spark {
   transform-box: fill-box;
