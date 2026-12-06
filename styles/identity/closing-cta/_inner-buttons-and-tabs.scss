@@ -3,9 +3,6 @@
 @use "../../base/tokens" as *;
 @use "../../base/closing-card" as *;
 
-body[data-ui="identity"] main .nc-btn {
-  border: 0;
-}
 body[data-ui="identity"]
   :is(main, header, nav)
   :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {

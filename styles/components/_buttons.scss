@@ -441,6 +441,25 @@ a.btn:not(.s) {
   font-size: $fs-xs;
 }
 
+// the news-card button: a card's own action row, not the page's
+#story .journey-news .nc-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: $space-3 $space-4;
+  font-size: $fs-2xs;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+#story .journey-news .nc-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gp-news .nc-copy .nc-btn {
+  margin-top: $space-2;
+}
+
 .section-action .btn {
   color: $c-white;
   border: 0;
