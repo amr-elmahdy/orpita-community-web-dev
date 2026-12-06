@@ -47,11 +47,16 @@ change as easily as invent one.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 when the queue started, 23 now. Files 177, of which 50 are component owner
-files. Rules 2323. Forced declarations 19 in the built stylesheet, and none added by this stage. The audit
-script prints 21 because it scans source text with a regular expression: two of those hits are comments
-and it does not expand mixins. 19 is the number to quote; correcting the script's label is a separate
-change. Identity prefixes on selectors: none left. Class selectors that only a page uses: 524.
+Measured on `main` at `95cfb59`: duplicate selectors 21, files 178 of which 50 are component owner files,
+rules 2320, forced declarations 19 in the built stylesheet and none added by this stage, identity
+prefixes on selectors none left, class selectors that only a page uses 525. The duplicate count is 21 and
+not the 23 this stage carried, because two went with its last branches; all 21 are named in
+`duplicates.md` under "The queue at the merge, named", 8 held with a quoted reason and 13 outstanding,
+so nothing in the queue is unaccounted for.
+
+The audit script prints 21 forced declarations where the built sheet has 19, because it scans source text
+with a regular expression: two of those hits are comments and it does not expand mixins. 19 is the number
+to quote; correcting the script's label is a separate change.
 
 The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
 both raise the rule count for the same declarations, so the duplicate count is the number that matters
@@ -83,6 +88,49 @@ commit that says what it did.
   page, where the mix percentages are identical on both sides.
 - **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
   explanation is in `duplicates.md` so nobody re-opens it.
+
+## The done test: now works, and back to main
+
+Amr set the test on 2026-12-06 at 12:26: "if they were supposed to work in the first place then make them
+work". So the deliverable is two lists, not a diff count. **Now works** is every behaviour that was dead
+on `main` and is meant to be alive here. **Back to main** is every value that rendered on `main` and has
+to survive. A row only appears below if the verification behind it is already recorded in this folder or
+in the lane file named beside it. Anything I could not tie to a recorded read is in the third list rather
+than guessed at.
+
+### Now works
+
+| behaviour | verification behind the row |
+|---|---|
+| Hero pause button hover: violet, colour and border-colour together | `ownership.md`, "Verification of five items against the deployed build", build `6099857`: rest `rgb(210, 211, 218)` on both; hover `rgb(210, 211, 218)` on `main` and `rgb(230, 220, 255)` on the deployed build. Real pointer, 1280. |
+| `.role:hover .role-icon` draws its shadow and lift | Same section: `main` rest and hover `none/none`; deployed rest `none/none`, hover `rgba(255,255,255,0.133) 0px 1px 0px 0px inset, rgba(160,137,214,0.533) 0px 13px 35px -20px` with `translateY(-4px)`. Mechanism: the `!important` pin is gone and `body[data-ui="identity"] .role-icon { box-shadow: none }` without it is outranked by `.role:hover .role-icon`. Commit `1eb5015`. |
+| Closed work tab draws a 1px violet border at tablet-up | "Known dead states": measured across all 13 media boundaries. `main` computes `border: none / 0px / rgb(169,169,184)` at every width from 760 up; the tip computes `solid / 1px / rgba(201,184,255,0.18)` from 760 up. The rule is right and the effect is new. |
+| Closed work tab's inset shadow and gradient show below tablet | Same row of "Known dead states": the `:167` block (border 0, 145deg gradient) was meant for below tablet only, and the tablet-up rule above it now leaves it the width it wanted. |
+| The archive card's planet artwork paints, instead of a placeholder document icon | `37908a6`. `.archive-art`'s hiding rule lost to the svg rule above it, which still carried `display: block`; the dead declaration came off both svg rules after establishing that no route, state or variant shows the inline svg. Verified at 390 and 1280 on all twelve routes against `main`. |
+
+### Back to main
+
+| value that rendered on main | verification behind the row |
+|---|---|
+| `.work-tab:hover` | `4230193`. On `main` two equal-specificity rules disagreed and the later one won (`_work-cycle.scss:438` over `:126`); the fold had kept the loser, which changed the computed value. Restored. |
+| `.journey-title` hover | `19da2c5`. The node sets `aria-expanded="true"` as soon as it is hovered, so the authored hover arm was never what a user saw; it is now inert the way `main` computes it. |
+| Game-page buttons: `-2px` transform and `main`'s shadow | `850b943`. The specificity override that won the cascade was removed rather than reshaped; the generic rule already computes `main`'s values, checked on `/en/games/final-notice/` and `/en/games/the-last-lantern/` at 1280. |
+| Timeline card CTA padding `8px 12px` | Restored after the button split let `.btn.sm` take it; the contract that keeps it is written in "The button file is split, and why" below. |
+| The story paragraph's authored leading and measure | Restored in `4b2d1bf` / `267b7a4` with the budget ratchet in `1855c97`. |
+| `.gt.on` has no border, in any state | "Known dead states": the tile has no border in any state on `main` and on the tip. Held as a design question for Amr, not restored, because ending the pin would give every resting tile a 1px border. |
+| Work-cycle tab open, timeline orb hover, timeline orb expanded | `ownership.md`, the same five-item section: background-image none, box-shadow none, badge background `rgb(255, 255, 255)`, bottom border-colour `rgb(255, 255, 255)` on both builds; the orb's hover and expanded shadow `rgba(128, 91, 201, 0.69) 0px 0px 18px 0px` on both. Unchanged from `main`. |
+
+### Not verified yet, so not claimed
+
+These have commits behind them and no recorded read of the property they were meant to change. They are
+not on either list until someone measures them.
+
+- **The hero CTA's font fallback chain**, `f8b4f86`. The commit restores a fallback chain; I have no
+  computed read of the CTA's `font-family` against `main` recorded anywhere.
+- **The secondary button's 49px height**, `96a629a`. It was shaved to match the primary so the pair is
+  one height. That is a change away from `main`, not a restore, and the pair was not re-read afterwards.
+- **The news card's second painted surface**, `a7055bb`. The finding is recorded as a nesting fault the
+  computed sweep could not see, with a screenshot at 390; there is no before/after computed read.
 
 ## Reproducing a check
 
@@ -117,6 +165,27 @@ So a green comparison on this branch means "unchanged since the baseline was sav
 Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
 that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
 first, or the new baseline records whatever that missing element is.
+
+### What the wrong baseline cost, measured at the merge
+
+Re-measured on `main` at `5cbc3d9`, after the restructure merged: comparing main's own build against
+`tests/css-computed-baseline.json.gz` reports **1566 changed declarations** and two unpaired elements on
+every page. The file was saved at `f0d1386`, which is **181 commits** behind that main, so the gap is the
+whole restructure plus the token tiers, not a fault in the build being measured.
+
+Which checks that touched, so the blast radius is on the record:
+
+- Every guard result quoted in this folder names the commit it was compared against, and each of those was
+  a fresh snapshot of that commit's own build: the per-group stamps in `ownership.md`, the
+  "guard-identical on the 48 snapshots" line in `duplicates.md`, and the merge checks run from snapshots
+  taken at `28eabbb`, `56d434e` and `5cbc3d9`. None of them compared against the repo file.
+- The one comparison that did use the repo file was the legal-pages branch, where it reported the 1566
+  against main itself. It was discarded and re-run against a fresh snapshot of main at `5cbc3d9`, which
+  gave 224 declarations, every one of them footer geometry from the two added links.
+- The standing risk is the recipe below, which points a reader at the repo file. Until it is re-saved from
+  a main build, running it answers "unchanged since `f0d1386`", not "unchanged since main", and a green
+  result there proves nothing about parity with main.
+
 
 ## What a computed snapshot cannot prove
 
@@ -194,6 +263,123 @@ Neither is wrong. What is wrong is leaving the next reader to work out which one
 committer date. A lane that re-commits another lane's change says so in the commit body, and names
 the commit it came from.
 
+## Three faults the build did not catch
+
+Each of these compiled, passed the route and link checks, and shipped nothing visibly wrong to
+the person who ran the build. They were found by reading the result, not by the toolchain, and
+they are the argument for the checks above rather than for more care.
+
+- **A rule that could not win.** The archive card's hiding rule lost to `display: block` on the
+  svg rule two rules above it in the same file, so every archive card painted a placeholder
+  document over the planet artwork. The build was green.
+- **A button pair one pixel apart.** Two buttons that sat side by side at 50px and 49px, where
+  the eye reads a pair as a mistake. The build was green.
+- **A word boundary inside a name.** Replacing `$c-accent` with `var(--accent)` also rewrote
+  `$c-accent-text` into `var(--accent)-text` in thirteen places, because a hyphen counts as a
+  word boundary. That produced an invalid declaration, which the browser dropped silently: the
+  build stayed green and the only sign was a colour move on the role badges in the computed
+  snapshot. When replacing a token name, anchor the pattern on both sides - `(?![-\w])` after
+  the name - and let the snapshot, not the build, tell you whether it worked.
+
+## The follow-up worth building: a same-file dead-rule check
+
+Three rules in this restructure existed and could not win, and each was beaten by another
+rule in the same file. One of them was visible: the archive card artwork above. The other
+two were found by reading, not by a check.
+
+A computed snapshot finds that class of fault only when the losing rule was doing visible
+work, and a screenshot finds it only when someone happens to look at that card. The check
+itself is static and cheap: for each stylesheet, for each rule, ask whether every
+declaration in it is outmatched by another rule in the same file - later in the file at
+equal specificity, or more specific anywhere in the file - and report those rules as dead.
+It needs no browser, no build and no baseline, so it belongs in the lint step beside
+stylelint, and it would have caught all three before any of them reached a screenshot.
+
+## Colour tokens: what was merged, and what stays separate
+
+Tiers 1 to 3 of the colour audit are applied. 35 names nothing referenced were deleted; ten
+groups that held one colour under a Sass name and a custom property were merged to the custom
+property; and ten tokens whose base colour is identical and whose alpha differs by a couple of
+percent were merged inside their ramp. Every merge used complete linkage with a diameter of
+2.0 dE_ok, never a chain: chaining at that threshold walks across the palette and produces one
+cluster whose ends are nowhere near each other.
+
+The threshold was computed on each colour composited over the page background, which flatters
+translucent colours. That is why the merges are restricted to pairs with the same base colour
+and a different alpha: a pair that differs in both would look merged on this background and
+different on any other.
+
+Tier 4 - the nineteen clusters that join a translucent purple to a translucent white because
+they land on the same pixel over `#040316` - stays unmerged, on purpose. Amr's reasoning, in his
+terms: a translucent colour is a colour plus how much of what is beneath it shows through, so
+its value is not the pixel it produces over one background. Two tokens that composite to the
+same pixel on `#040316` will differ on any other background, and merging them would encode the
+background into the token name.
+
+The measurement was worth making: knowing the palette contains pairs that read identically today
+is useful. Acting on it would have been the error. Nobody should re-propose that merge in six
+months on the same delta-E numbers and think it was missed.
+
+Two properties of the metric belong here with the merges, because both decide what the numbers
+mean.
+
+**The threshold is only meaningful inside an alpha band.** A distance measured over one
+background cannot decide whether two translucent colours are the same colour. An independent
+run at tip found the largest cluster holding `c-ink-deep` at alpha 0.949 with `c-white-03` at
+alpha 0.012; 15 of 31 non-singleton clusters with an internal alpha gap over 0.20 and 11 over
+0.40; the worst pair `c-violet-1` against `c-violet-56` at an alpha gap of 0.957 and 1.05 dE_ok;
+and 156 under-threshold pairs at tip with an alpha gap over 0.20. Any future merge carries the
+band as a condition. Do not rely on remembering why violet-17 to violet-15 was reverted.
+
+**Complete linkage is a partition, not an equivalence relation.** 197 cross-cluster pairs are
+still under 2.0 at tip. That is inherent to clustering a continuous space with a diameter rule,
+not a defect to fix, and it is why a cluster set is a proposal rather than a proof.
+
+The cluster counts are pool-dependent and must be quoted with their pool. The audit's figures
+come from pairs inside one alpha band - alpha within 0.05, both at or above 5% - where complete
+linkage at 2.0 gives 30 clusters. Over every pair with no alpha band the same rule gives 46
+non-singleton clusters. A count quoted without its pool is not reproducible.
+
+Two independent lanes have since derived the unconditional figure from the same 207 tokens at
+28eabbb and both got 107 clusters, 46 of them non-singleton. So 46 is the number for the whole
+palette and 30 is the number for the alpha-banded pool; neither is a correction of the other.
+
+**Four of the ten merges that landed sit outside the complete-linkage clusters, and that is the
+right way round.** `$c-white-12` to `$c-white-14` (0.85 dE_ok), `$c-white-0d` to `$c-white-0f`
+(0.87), `$c-violet-10` to `$c-violet-12` (1.63) and `$c-white-2e` to `$c-white-33` (1.92) are
+each under the threshold on their own, but complete linkage excludes them because another
+would-be member of their cluster is over 2.0 from one of them. The diameter rule was always a
+proxy for the real question - are these the same colour - and tier 3 replaced the proxy with the
+actual test: identical base RGB, alpha as the only variable. A stricter condition supersedes the
+proxy, so those four merges are more defensible than the clustering around them, not less. They
+are not a deviation from the rule and must not be read as one.
+
+**Every count carries its unit.** The tier 3 verification reports 761 declarations moved; the
+independent painted-instance count over the same change is 1021 instances, the extra rows being
+200 `fill` and 64 `background-image` instances on elements the declaration count treats once.
+Both are producible from the same change and neither is wrong. A number without its unit is the
+same fault as a count without its pool.
+
+## The site key is the only thing keeping a push to main off the public origin
+
+Two files decide where a push to `main` publishes, and only one of them names the site.
+
+- `firebase.json` sets `hosting.site` to `"orpita-community-preview"`. That single key is what sends the
+deploy to the noindex preview site.
+- The `deploy` job in `.github/workflows/ci.yml` names `projectId: orpita-community` and `channelId: live`.
+It does not name a site. With `hosting.site` deleted or changed to the project's default site, the same
+job publishes to the real public origin, `orpita-community.web.app`.
+
+So a merge that touches `firebase.json` or any file under `.github/workflows/` carries one check before it
+lands: read `hosting.site` and confirm it still names the preview site, and confirm the `projectId` and
+`channelId` pair was not changed. Put the two values you read in the merge message. Nothing else in the
+pipeline guards this. A wrong site key deploys silently and the deploy log still looks green.
+
+Current state, verified on 2026-12-06: the default site is disabled at Amr's request and returns 404 at
+both `/` and `/en/`. Publishing to `orpita-community.web.app` is a deliberate launch step, not something a
+merge should ever do by accident. The launch-time checks, including the canonical origin that assumes that
+domain, are in `docs/launch.md`.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
@@ -247,3 +433,14 @@ Seven states that were pinned dead on main now work, and two values were restore
 main during this stage. The seven are the closed work tab's border, inset shadow and
 gradient, and four more recorded in `duplicates.md`. The two restores are the timeline
 card CTA's 8px 12px padding, and the story paragraph's authored leading and measure.
+
+A third row belongs on that list, and it is a behaviour rather than a value: the archive
+card artwork on the home page. `.archive-art` renders an inline svg as its pre-identity
+artwork, and the identity UI hides every child and paints `/images/orpita.webp` instead.
+When that hiding rule moved into `components/_archive-art.scss` it lost the
+`body[data-ui="identity"]` scope and the `!important` it had on main, and the svg rule two
+rules above it still carried `display: block`. At 0,1,1 against 0,1,0 the hiding rule could
+never win, so every archive card painted a placeholder document icon over the planet.
+Restored in 37908a6 by taking the dead `display: block` off both svg rules, after
+establishing that no route, state or variant ever shows the inline svg; verified at 390 and
+1280 on all twelve routes against main.

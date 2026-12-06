@@ -62,7 +62,6 @@
 @use "identity/hero-overrides" as hero-overrides;
 @use "identity/join-card" as join-card;
 @use "identity/footer-and-navbar" as footer-and-navbar;
-@use "identity/hover-and-cards" as hover-and-cards;
 @use "identity/footer-flush" as footer-flush;
 @use "identity/chips-spacing" as chips-spacing;
 @use "identity/nav-groups" as nav-groups;
@@ -135,3 +134,5 @@
 @use "components/news-card-text";
 
 @use "components/stat-label";
+
+@use "components/hover-lift";

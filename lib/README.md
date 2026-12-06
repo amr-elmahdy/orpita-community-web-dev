@@ -4,7 +4,8 @@ Code that is not a component: helpers, browser-only scenes and the Firebase laye
 
 ```
 lib/
-  site.ts            site constants (origin, email), page metadata and JSON-LD, BUILT_PAGES, pageUrl()
+  routes.ts          every page the site builds: PAGES, BUILT_PATHS, SITEMAP_PATHS
+  site.ts            site constants (origin, email), page metadata and JSON-LD, pageUrl()
   game-stats.ts      formatting and rank helpers (topPercent, RECORD_LIMIT, size labels)
   jams.ts            the jam each game was made for, with its logo
   timeline.ts        hover/focus/tap preview cards for the home timeline

@@ -19,13 +19,13 @@
     600 25px/1.2 Sora,
     sans-serif;
   letter-spacing: -0.04em;
-  color: $c-accent-text;
+  color: $c-purple-200;
 }
 .h21-stats span {
   font:
     400 12px/1.4 Sora,
     sans-serif;
-  color: $c-violet-73;
+  color: $c-violet-400;
 }
 @include below-desktop {
   
@@ -43,5 +43,22 @@
   }
   .h21-stats span {
     font-size: $fs-2xs;
+  }
+}
+
+// The stats row's alignment, border and entrance live here with the rest of the block:
+// panel-alignment used to own them in a separate file.
+.h21-stats {
+  max-width: 650px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  animation: rise9 0.8s 1.45s both;
+}
+.h21-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+@include reduced-motion {
+  .h21-stats {
+    animation: none;
   }
 }

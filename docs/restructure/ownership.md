@@ -98,6 +98,8 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | `9095678` | bare `footer` | `components/_site-footer.scss` | `home/sections/_footer.scss`, `base/foundation/_core.scss` |
 | `21765b5` | `html.orp-sh-lock` | `components/_site-nav.scss` | `identity/_nav-groups.scss` |
 | `ceaae35` | `.chapter-card` | `components/_story-cards.scss` | `home/story/_journey.scss` |
+| `7a3394f` | the `#who-can-join` badge unit (`.role-icon`, `.role-new`, `.role[data-new="true"]`) | `components/_roles-grid.scss` | `identity/glass-tabs/_tab-shapes.scss` |
+| `8f7706e` | the hover lift: `.chapter-card`, `:is(.nc, .closing-path, .game-dossier)`, the reduced-motion list | `components/_hover-lift.scss` | `identity/_hover-and-cards.scss` |
 | `ec789b7` | `.work-panel` base, reduced-motion, tablet-up and below-tablet blocks | `components/_work-panels.scss` | `home/work-cycle/_accents-and-art.scss` |
 | `f5afc3d` | the rest of `.work-panel` (hidden state, `.upcoming`, panel-in and panel-out animations, hover transition) | `components/_work-panels.scss` | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss`, `identity/glass-tabs/_tab-shapes.scss`, `identity/_join-card.scss`, `identity/_hover-and-cards.scss` |
 | `755f3fd` | `.hero10-pause` hover and focus | `components/_hero-pause.scss` | `home/hero/_pause-and-stat-labels.scss`, `identity/_hover-and-cards.scss` |
@@ -386,37 +388,41 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 
 ## What is still open
 
-- `.game-dossier` now has one writer of its own properties outside its owner file: the shared hover
-  list `:is(.nc, .closing-path, .game-dossier)` in `identity/_hover-and-cards.scss`, which stays whole
-  and therefore still needs a hover pass. `components/_typography.scss` and `components/_elements.scss`
-  name `.game-dossier dt`, `dd` and `h3`, but those are the typography and elements owners writing
-  their own subjects.
-- `.chapter-card` keeps its hover layer in `identity/_hover-and-cards.scss`, so it needs a hover pass.
-- The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
-  `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
-  half of that group while it works.
-- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `.work-panel p` remains
-  deferred; phase art and the panel-art compound now share `components/_phase-art.scss`.
-- `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
-  the keyframes and the empty media block out of it.
-- `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
-  `components/_work-panels.scss` as their owner. The root phase rule precedes its below-tablet block
-  so it cannot override that block's background or border-color at 759. The border remains
-  `border: 1px solid var(--line)`: pending substitution makes its CSSOM longhands empty, so do not
-  split the shorthand. The identity copy stays whole in the compiled comma list and still wins the
-  idle background at 0,3,1; see the specificity-copy exception above.
-  Every active-phase rule is inside max-width 759: at 760 and 899 the phase collapses to `*` plus
-  one root `.work-phase` rule. This is a finding, not missing evidence. The active/idle surface unit
-  lives below that boundary, checked at 390 and 759.
-- `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
-  `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
-  lane must not touch.
-- After this mascot move, this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss`
-  are released, and `_game-dossier.scss` goes to the integration lane. No further unit starts in
-  these files without a new lane ruling.
+One list now: what a fold cannot finish without the full guard. Everything that stood here as
+outstanding at the merge is either closed below or moved here with the reason it is still work.
 
-Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
-older tip, because a merge can move a writer without telling anyone.
+### Held, with the reason
+
+- **The `.work-phase` border shorthand.** Quoted from this file: "The border remains
+  `border: 1px solid var(--line)`: pending substitution makes its CSSOM longhands empty, so do not
+  split the shorthand." Held until that substitution pass lands. Related and also held: every
+  active-phase rule is inside max-width 759, so at 760 and 899 the phase collapses to `*` plus one root
+  `.work-phase` rule. That is a finding about the sheet, not missing evidence; the active/idle surface
+  unit lives below that boundary and was checked at 390 and 759.
+
+### Closed on `s28-ownership`
+
+Two commits, both pushed, both off `main`. The rule behind each line is that a rule gets one owning
+file; where a list names subjects owned by different files, the list stays whole and the file it lives
+in is named as the owner, which is the exception this file already records.
+
+| Item as it stood | Closed by |
+| --- | --- |
+| **The role-icon badge rules** (`identity/glass-tabs/_tab-shapes.scss` for `.role-icon`, `.role-new`, `#who-can-join .role .role-icon`) | `7a3394f`: all four rules, plus `#who-can-join .role[data-new="true"]`, moved into `components/_roles-grid.scss`, the owner of every `#who-can-join` rule. They sit above the rules already in that file, so each keeps its order against them, and no other file sets `position` on `.role-icon`. The identity partial is deleted and its `@use` removed. |
+| **`.chapter-card` hover** | `8f7706e`: the transition and the `translateY(-2px)` lift moved with the rest of `identity/_hover-and-cards.scss` into `components/_hover-lift.scss`. |
+| **`.game-dossier` hover** | `8f7706e`: same commit. `:is(.nc, .closing-path, .game-dossier)` stays whole, as the exceptions list requires, and `components/_hover-lift.scss` is its single owner. The dossier no longer has a writer of its own properties in the identity layer. |
+| **`.work-panel p`** | Closed as a recorded exception, no move. Its colour is one selector in the shared comma list at `identity/page-theme/_type.scss:8` (`.hero9 .h9-desc, .work-panel p, .step p, .nc-copy p, .chapter-card p`), which this file already lists under "Lists that stay whole on purpose": choosing an owner for `.work-panel p` alone means choosing for five subjects. That file is the named owner of that one declaration; the size and margin rules in `home/work-cycle/_phase-tabs.scss` and `_accents-and-art.scss` belong to the element and typography pass, not to ownership. |
+| **The shared button border list** | Closed as a recorded exception, no move. `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) { border: 0 }`. It is one rule with four subjects owned by different files, and it is the same list that gives the gallery tile `border: 0` in every state, so splitting it would move the `.gt.on` question into four files. Named owner: that file. Tied to the `.gt.on` question in `README.md`. |
+| **Writer counts** | Closed as a procedure, not a task: counts are re-measured at the tip each group starts from and stamped with it. They are not an open item; a count carrying an older tip's stamp is a stale number, and the rule is to re-read it, not to carry it. |
+
+### Outstanding, with what remains
+
+- **The story and journey group.** `home/story/_journey.scss`, `_timeline.scss`, `_archive-previews.scss`
+  and `_news-cards.scss` still write subjects whose owner is `components/_story-cards.scss`,
+  `_journey-news.scss` and `_timeline.scss`. What remains is the move itself: four page files into the
+  component owners, as one unit with the full guard before and after, because the page layer sits
+  before the component layer and every moved rule starts winning fights it used to lose. Not started in
+  the `s28-ownership` window, which ran without the guard.
 
 ## The `.workflow:before` and `.work-glass` group
 

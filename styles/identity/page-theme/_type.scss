@@ -2,9 +2,9 @@
 // Rules are unchanged and stay in their original order.
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
-h1, h2, body[data-ui="identity"] h3, h4 {
+h4 {
   color: var(--v5);
 }
-.hero9 .h9-desc, .work-panel p, .step p, .nc-copy p, .chapter-card p {
+.hero9 .h9-desc, .step p, .nc-copy p {
   color: var(--ink);
 }
