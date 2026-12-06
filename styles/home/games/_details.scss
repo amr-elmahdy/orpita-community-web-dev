@@ -94,9 +94,7 @@
   grid-template-columns: repeat(5, 1fr);
   margin-top: $space-4;
 }
-  .gt {
-    aspect-ratio: 1.7;
-  }
+
 }
 @include below-desktop {
   .info {
@@ -182,9 +180,7 @@
 .gt.on i {
   animation: none;
 }
-.gt {
-  --game-progress: 0;
-}
+
 .gt.on .thumb-progress rect {
   opacity: 1;
 }

@@ -1,0 +1,29 @@
+@use "../base/tokens" as *;
+
+// A game thumbnail: the small frame in the row under the stage. The row and its
+// active state live here too, so the thumbnails have one owner.
+.gt {
+  --game-progress: 0;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: $radius-md;
+  padding: 0;
+  background: $c-white-08;
+  color: inherit;
+  cursor: pointer;
+  transition: 0.4s var(--ease);
+}
+
+@include below-desktop {
+  .gt {
+    min-height: 44px;
+  }
+}
+
+@include desktop-up {
+  .gt {
+    aspect-ratio: 1.7;
+  }
+}
