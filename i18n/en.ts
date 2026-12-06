@@ -112,7 +112,6 @@ const en = {
     madeForJam: 'Made for a game jam',
     overall: 'Overall',
     top: 'Top {value}%',
-    footnote: 'Category rank ÷ total jam entries.',
     categories: { Visuals: 'Visuals', Audio: 'Audio', Innovation: 'Innovation', Narrative: 'Narrative', Artwork: 'Artwork', Enjoyment: 'Enjoyment', Creativity: 'Creativity' },
   },
   story: {

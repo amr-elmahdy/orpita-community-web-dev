@@ -82,7 +82,6 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
                   </div>
                 ))}
               </div>
-              <p className="jam-footnote">{t.footnote}</p>
             </>
           ) : (
             <p className="jam-empty">{game.emptyJamNote}</p>
