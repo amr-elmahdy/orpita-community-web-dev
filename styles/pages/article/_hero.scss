@@ -114,7 +114,7 @@
   text-wrap: pretty;
   text-shadow: 0 1px 14px $c-ink-9;
 }
-.ar-dek, .ar-chips {
+.ar-dek {
   animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
 }
 
@@ -122,7 +122,7 @@
   animation-delay: 0.22s;
 }
 @include reduced-motion {
-  .ar-dek, .ar-chips {
+  .ar-dek {
       animation: none;
     }
 }
