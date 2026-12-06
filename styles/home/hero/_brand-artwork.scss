@@ -21,12 +21,12 @@
   background:
     radial-gradient(
       ellipse 70% 55% at 50% 100%,
-      $c-purple-9,
+      $c-purple-400-a07,
       transparent 74%
     ),
     radial-gradient(
       ellipse 80% 60% at 50% 70%,
-      $c-violet-5,
+      $c-purple-400-a02,
       transparent 75%
     );
   pointer-events: none;
@@ -38,7 +38,7 @@
 .h9-final {
   font-size: 0.92em;
   font-weight: 700;
-  color: $c-violet-75;
+  color: $c-violet-350;
   display: inline-block;
   position: relative;
   overflow: hidden;
@@ -154,7 +154,7 @@
   z-index: $z-raised;
   background: radial-gradient(
     ellipse 60% 70% at 50% 20%,
-    $c-indigo-11,
+    $c-indigo-950-a65,
     transparent 95%
   );
 }

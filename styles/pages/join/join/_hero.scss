@@ -5,7 +5,7 @@
   max-width: 620px;
   font-size: clamp($fs-base, 3.6vw, $fs-md);
   line-height: 1.6;
-  color: $c-violet-50;
+  color: $c-violet-150-a84;
 }
 .jn-sec {
   padding: $space-8 0 $space-6;
@@ -49,7 +49,7 @@
   position: absolute;
   inset: -30% -20% auto;
   height: 460px;
-  background: radial-gradient(60% 60% at 50% 40%, $c-violet-22 0%, transparent 70%);
+  background: radial-gradient(60% 60% at 50% 40%, $c-violet-500-a28 0%, transparent 70%);
   filter: blur(30px);
   z-index: $z-below;
   pointer-events: none;
@@ -96,7 +96,7 @@
   font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-  color: $c-white;
+  color: $c-white-50;
 }
 .jn-unit span {
   font: 500 12px/1 $font-mono;
@@ -109,7 +109,7 @@
   font: 500 12px/1.4 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $c-violet-74;
+  color: $c-violet-375;
 }
 
 /* ===== the two jams ===== */
@@ -136,7 +136,7 @@
   padding: $space-4;
   border-radius: $radius-lg;
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  box-shadow: inset 0 0 0 1px $c-white-50-a08;
 }
 
 .jn-alt-card p {
@@ -150,7 +150,7 @@
   margin-top: $space-1;
   padding: $space-2 $space-3;
   border-radius: $radius-pill;
-  box-shadow: inset 0 0 0 1px $c-white-1f;
+  box-shadow: inset 0 0 0 1px $c-white-50-a12;
   font: 500 12px/1 $font-mono;
   letter-spacing: 0.12em;
   text-transform: uppercase;

@@ -41,7 +41,7 @@ section {
     font-size: $fs-3xl;
     margin-bottom: $space-4;
   }
-  color: $c-violet-74;
+  color: $c-violet-375;
 }
 
 .games-heading h2 {
@@ -248,7 +248,7 @@ h2.section-title {
   font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
   line-height: 1.12;
   letter-spacing: -0.045em;
-  text-shadow: 0 2px 20px $c-black-88;
+  text-shadow: 0 2px 20px $c-black-950-a53;
   @include below-desktop {
     font-size: $fs-2xl;
   }
@@ -423,7 +423,7 @@ h2.section-title {
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  text-shadow: 0 2px 28px $c-ink-9;
+  text-shadow: 0 2px 28px $c-black-950-a67;
   text-wrap: balance;
   animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
   animation-delay: 0.1s;

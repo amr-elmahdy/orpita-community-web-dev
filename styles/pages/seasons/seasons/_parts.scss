@@ -18,8 +18,8 @@
 .sn-count {
   padding: $space-1 $space-2;
   border-radius: $radius-full;
-  background: $c-violet-20;
-  box-shadow: inset 0 0 0 1px $c-violet-30;
+  background: $c-violet-500-a25;
+  box-shadow: inset 0 0 0 1px $c-violet-400-a40;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-2xs;
   font-weight: 400;
@@ -40,8 +40,8 @@
   margin: 0;
   border-radius: $radius-lg;
   overflow: hidden;
-  background: $c-indigo-14;
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  background: $c-indigo-950;
+  box-shadow: inset 0 0 0 1px $c-white-50-a08;
   transition:
     transform 0.45s var(--ease),
     box-shadow 0.45s var(--ease);
@@ -78,7 +78,7 @@
     transform: translateY(-4px);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent),
-      0 20px 44px -26px $c-black;
+      0 20px 44px -26px $c-black-950;
   }
 }
 
@@ -108,7 +108,7 @@
 
 .sn-jam:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1px $c-violet-27, 0 10px 26px $c-violet-35;
+  box-shadow: inset 0 0 0 1px $c-violet-400-a35, 0 10px 26px $c-violet-950-a50;
 }
 
 .sn-jam img {
@@ -116,7 +116,7 @@
   height: 52px;
   object-fit: contain;
   border-radius: $radius-sm;
-  background: $c-white-0f;
+  background: $c-white-50-a06;
   padding: $space-1;
 }
 
@@ -136,11 +136,11 @@
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-2xs;
   letter-spacing: 0.03em;
-  color: $c-purple-29;
+  color: $c-purple-200-a72;
 }
 
 .sn-jam-result {
   font-size: $fs-xs;
   line-height: 1.5;
-  color: $c-violet-40;
+  color: $c-violet-200-a56;
 }

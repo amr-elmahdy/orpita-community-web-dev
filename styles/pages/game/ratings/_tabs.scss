@@ -17,7 +17,7 @@
   gap: $space-1;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-0a;
+  background: $c-white-50-a04;
 }
 .gp-tabs button {
   appearance: none;
@@ -34,8 +34,8 @@
   color: var(--ink);
 }
 .gp-tabs button.on {
-  color: $c-white;
-  background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
+  color: $c-white-50;
+  background: linear-gradient(135deg, $c-violet-575, $c-indigo-700);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 
@@ -89,7 +89,7 @@
   width: 40%;
   z-index: $z-below;
   transform: skewX(-18deg);
-  background: linear-gradient(90deg, transparent, $c-white-26, transparent);
+  background: linear-gradient(90deg, transparent, $c-white-50-a15, transparent);
   opacity: 0;
 }
 .gp-wreath svg {

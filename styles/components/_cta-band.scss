@@ -8,11 +8,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient($c-white-14 1px, transparent 1px),
-    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
+  background-image: linear-gradient($c-white-50-a08 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-50-a08 1px, transparent 1px);
   background-size: 40px 40px;
-  -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
-  mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+  -webkit-mask: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
 }
 
 .cta {
@@ -22,12 +22,12 @@
   text-align: center;
   position: relative;
   overflow: hidden;
-  border-color: $c-purple-21;
+  border-color: $c-purple-300-a30;
   background: radial-gradient(
     70% 110% at 20% 0,
-    $c-violet-28,
-    $c-indigo-4 55%,
-    $c-indigo-7
+    $c-violet-750-a38,
+    $c-indigo-800-a36 55%,
+    $c-indigo-900-a50
   );
   border: 0;
   -webkit-backdrop-filter: blur(22px);

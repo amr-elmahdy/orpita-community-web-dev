@@ -6,8 +6,8 @@
 }
 .jn-faq-item {
   border-radius: $radius-lg;
-  background: $c-white-05;
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  background: $c-white-50-a02;
+  box-shadow: inset 0 0 0 1px $c-white-50-a08;
   overflow: hidden;
   transition:
     background 0.3s,
@@ -21,7 +21,7 @@
   padding: $space-4;
   border: 0;
   background: none;
-  color: $c-purple-42;
+  color: $c-purple-225;
   text-align: left;
   font: 500 15px/1.4 $font-display;
   cursor: pointer;
@@ -46,11 +46,11 @@
   height: 20px;
 }
 .jn-faq-item.open {
-  background: linear-gradient(135deg, $c-violet-58, $c-indigo-14 80%);
-  box-shadow: inset 0 0 0 1px $c-violet-22;
+  background: linear-gradient(135deg, $c-violet-850, $c-indigo-950 80%);
+  box-shadow: inset 0 0 0 1px $c-violet-500-a28;
 }
 .jn-faq-item.open .jn-faq-q {
-  color: $c-white;
+  color: $c-white-50;
 }
 .jn-faq-item.open .chev {
   transform: rotate(180deg);

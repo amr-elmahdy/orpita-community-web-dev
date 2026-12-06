@@ -9,10 +9,10 @@
   justify-items: start;
   gap: $space-4;
   @include outer;
-  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
+  background: linear-gradient(135deg, $c-indigo-850-a42, $c-violet-900-a67 70%);
   box-shadow:
-    inset 0 1px $c-purple-11,
-    inset 0 0 0 1px $c-violet-15;
+    inset 0 1px $c-white-50-a06,
+    inset 0 0 0 1px $role-border;
 }
 .jn-close-line {
   margin: 0;

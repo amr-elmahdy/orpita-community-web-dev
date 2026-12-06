@@ -103,7 +103,7 @@
   font-size: clamp($fs-lg, 5vw, $fs-2xl);
   font-weight: 650;
   letter-spacing: -0.02em;
-  color: $c-white;
+  color: $c-white-50;
 }
 .ab-stats span {
   font: 500 12px/1.2 $font-mono;
@@ -138,8 +138,8 @@
   padding-bottom: $space-3;
   border-radius: $radius-lg;
   overflow: hidden;
-  background: $c-indigo-14;
-  box-shadow: inset 0 0 0 1px $c-white-14;
+  background: $c-indigo-950;
+  box-shadow: inset 0 0 0 1px $c-white-50-a08;
   text-decoration: none;
   transition:
     transform 0.45s var(--ease),
@@ -160,8 +160,8 @@
   aspect-ratio: 720 / 766;
   width: 100%;
   background:
-    radial-gradient(120% 90% at 50% 0%, $c-violet-29, transparent 60%),
-    linear-gradient(160deg, $c-violet-deep, var(--bg) 75%);
+    radial-gradient(120% 90% at 50% 0%, $c-violet-550-a40, transparent 60%),
+    linear-gradient(160deg, $c-violet-800, var(--bg) 75%);
 }
 
 .sn-frame .sn-mono {
@@ -175,8 +175,8 @@
   height: 72px;
   margin: $space-1 auto $space-2;
   border-radius: 50%;
-  background: linear-gradient(150deg, $c-violet-36, $c-violet-45);
-  box-shadow: inset 0 0 0 1.5px $c-violet-39;
+  background: linear-gradient(150deg, $c-violet-550-a50, $c-violet-800-a70);
+  box-shadow: inset 0 0 0 1.5px $c-violet-400-a55;
   font-family: var(--font-display, Sora, sans-serif);
   font-size: $fs-xl;
   font-weight: 700;
@@ -195,7 +195,7 @@
   font-size: $fs-base;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: $c-white;
+  color: $c-white-50;
 }
 .ab-role {
   margin: $space-1 $space-3 0;
@@ -224,7 +224,7 @@
 }
 .ab-li:hover,
 .ab-li:focus-visible {
-  color: $c-white;
+  color: $c-white-50;
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
@@ -256,7 +256,7 @@
     transform: translateY(-4px);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent),
-      0 20px 44px -26px $c-black;
+      0 20px 44px -26px $c-black-950;
   }
 }
 @include reduced-motion {

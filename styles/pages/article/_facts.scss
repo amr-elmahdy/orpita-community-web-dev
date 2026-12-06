@@ -22,7 +22,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-50-a08 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition:

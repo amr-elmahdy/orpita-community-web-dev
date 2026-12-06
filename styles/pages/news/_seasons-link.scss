@@ -7,8 +7,8 @@
   margin: 0 0 $space-6;
   padding: $space-4 $space-4;
   border-radius: $radius-lg;
-  background: $c-violet-12;
-  box-shadow: inset 0 0 0 1px $c-violet-24;
+  background: $c-violet-550-a14;
+  box-shadow: inset 0 0 0 1px $c-violet-500-a32;
 }
 
 .nw-seasons p {
@@ -16,7 +16,7 @@
   max-width: 62ch;
   font-size: $fs-sm;
   line-height: 1.65;
-  color: $c-violet-50;
+  color: $c-violet-150-a84;
 }
 
 @include tablet-up {

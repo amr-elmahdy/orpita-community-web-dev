@@ -17,14 +17,14 @@
   gap: 0;
   align-content: center;
   justify-items: center;
-  color: $c-violet-74;
+  color: $c-violet-375;
   text-decoration: none;
   pointer-events: none;
   font-size: 0;
   line-height: 0;
   border: 0;
   border-radius: 0;
-  background: linear-gradient(to top, $c-violet-24, $c-clear);
+  background: linear-gradient(to top, $c-violet-500-a32, $c-violet-200-a00);
   transition:
     background 0.25s,
     color 0.25s;
@@ -36,7 +36,7 @@
   top: 1px;
   width: 1px;
   height: 13px;
-  background: linear-gradient(transparent, $c-violet-37);
+  background: linear-gradient(transparent, $c-violet-350-a53);
 }
 
 .hero9 .h9-foot svg,

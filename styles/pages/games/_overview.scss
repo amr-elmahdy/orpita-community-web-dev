@@ -22,8 +22,8 @@
   background:
     radial-gradient(50% 60% at 30% 30%, color-mix(in srgb, var(--accent-deep) 33%, transparent), transparent 70%),
     radial-gradient(40% 50% at 75% 20%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%);
-  -webkit-mask: linear-gradient($c-black 40%, transparent);
-  mask: linear-gradient($c-black 40%, transparent);
+  -webkit-mask: linear-gradient($c-black-950 40%, transparent);
+  mask: linear-gradient($c-black-950 40%, transparent);
 }
 .gm-hero:before {
   content: "";
@@ -31,11 +31,11 @@
   inset: 0;
   z-index: $z-below;
   background-image:
-    linear-gradient($c-white-0f 1px, transparent 1px),
-    linear-gradient(90deg, $c-white-0f 1px, transparent 1px);
+    linear-gradient($c-white-50-a06 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-50-a06 1px, transparent 1px);
   background-size: 44px 44px;
-  -webkit-mask: radial-gradient(70% 90% at 30% 0, $c-black, transparent 75%);
-  mask: radial-gradient(70% 90% at 30% 0, $c-black, transparent 75%);
+  -webkit-mask: radial-gradient(70% 90% at 30% 0, $c-black-950, transparent 75%);
+  mask: radial-gradient(70% 90% at 30% 0, $c-black-950, transparent 75%);
 }
 .gm .gm-hero-body {
   max-width: 1100px;
@@ -83,7 +83,7 @@
   font-size: clamp($fs-2xl, 8vw, $fs-3xl);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: $c-white;
+  color: $c-white-50;
 }
 .gm-sec {
   padding: $space-10 0 0;
@@ -124,11 +124,11 @@
   border-radius: $radius-xl;
   border: 1px solid transparent;
   text-decoration: none;
-  color: $c-white;
+  color: $c-white-50;
   background:
     radial-gradient(90% 200% at 0 0, color-mix(in srgb, var(--accent-deep) 33%, transparent), transparent 70%) padding-box,
     linear-gradient(160deg, color-mix(in srgb, var(--bg) 95%, transparent), color-mix(in srgb, var(--bg) 97%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), $c-white-1f 45%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), $c-white-50-a12 45%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
   box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--accent-deep) 47%, transparent);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }

@@ -10,22 +10,22 @@
   text-decoration: none;
 }
 .orp-sln {
-  background: $c-white-0f;
+  background: $c-white-50-a06;
   border-radius: $radius-lg;
   margin: 0 0 $space-2;
-  box-shadow: inset 0 1px 0 $c-white-0f;
+  box-shadow: inset 0 1px 0 $c-white-50-a06;
   box-sizing: border-box;
 }
 .orp-sln:active {
-  background: $c-violet-27;
+  background: $c-violet-400-a35;
 }
 .orp-sh-foot {
   flex: none;
   padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
   background: linear-gradient(
     180deg,
-    $c-clear,
-    $c-ink-deep 40%
+    $c-violet-200-a00,
+    $c-indigo-950-a95 40%
   );
 }
 .orp-sh-join {
@@ -36,13 +36,13 @@
   min-height: 54px;
   border-radius: $radius-pill;
   background: var(--v3);
-  color: $c-white;
+  color: $c-white-50;
   font-size: $fs-md;
   font-weight: 600;
   text-decoration: none;
   box-shadow:
-    0 14px 34px -14px $c-violet-48,
-    inset 0 1px 0 $c-ink-5;
+    0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px 0 $c-white-50-a22;
   transition: background-color 0.2s ease;
 }
 .orp-sh-join:active {

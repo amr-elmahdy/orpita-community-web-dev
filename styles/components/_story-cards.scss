@@ -12,7 +12,7 @@
   margin: $space-2 0 $space-5 $space-4;
   border-radius: $radius-lg;
   /* The identity surface wins over the base glass edge: flat card, no border. */
-  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  background: linear-gradient(145deg, $c-violet-500-a25, $c-indigo-800-a36);
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
   backdrop-filter: blur(22px) saturate(1.15);
   border: 0;
@@ -30,11 +30,28 @@
 }
 
 #story .journey-news .nc {
-  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-lg;
+  background: linear-gradient(145deg, $c-violet-500-a25, $c-indigo-800-a36);
+  overflow: hidden;
+  box-shadow: none;
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
   backdrop-filter: blur(22px) saturate(1.15);
-  border: 0;
-  box-shadow: none;
+  color: inherit;
+}
+
+#story .journey-news .im {
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  flex-shrink: 0;
+  margin: 0;
+  position: relative;
+  background-color: var(--v1);
 }
 
 /* Painted before the grouped rule below, which sets the colour layer under the gradient; the
@@ -43,10 +60,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 50%, $c-violet-57);
+  background: linear-gradient(transparent 50%, $c-violet-900);
 }
 
-#story .journey-news .im,
 .nc .im:after {
   background-color: var(--v1);
 }

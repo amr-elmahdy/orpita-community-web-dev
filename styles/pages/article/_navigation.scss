@@ -31,7 +31,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: $c-violet-69;
+      color: $c-violet-500;
     }
   .ar-rail ol {
       list-style: none;
@@ -45,7 +45,7 @@
       padding: $space-1 0 $space-1 $space-3;
       font-size: $fs-xs;
       line-height: 1.35;
-      color: $c-purple-33;
+      color: $c-purple-400;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -82,7 +82,7 @@
       font: 500 12px/1.2 "JetBrains Mono", monospace;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: $c-violet-69;
+      color: $c-violet-500;
     }
   .ar-rail-facts dd {
       margin: 0;
@@ -116,7 +116,7 @@
   border: 1px solid transparent;
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-14 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-50-a08 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;

@@ -1,23 +1,11 @@
 /* v16 footer: flush, edge to edge, grouped */
 @use "../base/tokens" as *;
-.orp-foot .of-col a {
-  width: auto;
-}
 @media (max-width: 1000px) {
-  .orp-foot .of-top {
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: $space-6 $space-6;
-  }
-  .orp-foot .of-brand {
-    grid-column: 1/-1;
-  }
+  /* The grid columns, the brand row and the Discord row at this width are owned by
+     chips-spacing/_footer-icons.scss, which writes them later. Only the column rule that is
+     unique to this file stays. */
   .orp-foot .of-col:last-child {
     grid-column: auto;
-  }
-  /* The Discord block needs the whole row: in a single column it shrinks to a narrow card with
-     two empty columns beside it. */
-  .orp-foot .of-dc {
-    grid-column: 1/-1;
   }
 }
 @include below-tablet {

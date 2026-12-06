@@ -32,7 +32,7 @@
   background:
     radial-gradient(90% 130% at 50% 0, color-mix(in srgb, var(--accent-deep) 40%, transparent), color-mix(in srgb, var(--deep) 20%, transparent) 50%, transparent 80%) padding-box,
     linear-gradient(160deg, color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--bg) 95%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), $c-white-1f 40%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 80%, transparent), $c-white-50-a12 40%, color-mix(in srgb, var(--accent-deep) 60%, transparent)) border-box;
   box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent-deep) 40%, transparent);
 }
 .ar-banner:before {
@@ -41,11 +41,11 @@
   inset: 0;
   z-index: $z-below;
   background-image:
-    linear-gradient($c-white-14 1px, transparent 1px),
-    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
+    linear-gradient($c-white-50-a08 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-50-a08 1px, transparent 1px);
   background-size: 40px 40px;
-  -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
-  mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+  -webkit-mask: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
 }
 
 .ar-banner-text {
@@ -53,7 +53,7 @@
   max-width: 460px;
   font-size: $fs-md;
   line-height: 1.6;
-  color: $c-violet-80;
+  color: $c-violet-150;
 }
 
 .ar-banner .link-ext {
@@ -80,7 +80,7 @@
   background:
     radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 25%, transparent), transparent 70%) padding-box,
     linear-gradient(160deg, color-mix(in srgb, var(--bg) 85%, transparent), color-mix(in srgb, var(--bg) 92%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 60%, transparent), $c-white-1a 45%, color-mix(in srgb, var(--accent-deep) 45%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 60%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 45%, transparent)) border-box;
   box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--accent-deep) 33%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
