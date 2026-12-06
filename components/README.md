@@ -6,10 +6,10 @@ React components, grouped by where they are used.
 components/
   home/     one file per section of the home page
   shared/   used by more than one page: the chrome every page wears (Nav, Footer,
-            PageShell, PageHero, ScrollProgress, BackToTop, PauseChip, DiscordWidget),
-            the small parts (Arrow, ExtArrow, Select, Pager, TeamCard, ModalDialog), the
-            hooks, and the sections two pages share (HowWeWork, Join, WorkCycle,
-            WorkMascot, RolesGrid, WorkArt)
+            PageShell, SkipLink, PageHero, ScrollProgress, BackToTop, PauseChip,
+            DiscordWidget), the small parts (Arrow, ExtArrow, Select, Pager,
+            TeamCard, ModalDialog), the hooks, and the sections two pages share
+            (HowWeWork, Join, WorkCycle, WorkMascot, RolesGrid, WorkArt)
   page/     inner pages
     GamePage.tsx, ArticlePage.tsx   page templates (they pick and order the blocks)
     Blocks.tsx, Icons.tsx   building blocks shared by both templates

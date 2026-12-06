@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import NotFoundPage from '@/components/page/notfound/NotFoundPage';
 import Nav from '@/components/shared/Nav';
 import Footer from '@/components/shared/Footer';
+import SkipLink from '@/components/shared/SkipLink';
 import { getMessages } from '@/i18n';
 import '@/styles/globals.scss';
 
@@ -13,12 +14,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function GlobalNotFound() {
+  const messages = getMessages('en');
+  /* The same order PageShell gives every other page: skip link, nav, main, footer. */
   return (
     <html lang="en" dir="ltr">
       <body id="top" data-ui="identity">
-        <Nav messages={getMessages("en")} joinHref="/en/join/" homeHref="/en/" />
+        <SkipLink label={messages.skip} />
+        <Nav messages={messages} joinHref="/en/join/" homeHref="/en/" />
         <NotFoundPage />
-        <Footer messages={getMessages('en')} />
+        <Footer messages={messages} />
       </body>
     </html>
   );

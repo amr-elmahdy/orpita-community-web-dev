@@ -19,7 +19,7 @@ const STATS = [
 export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gm ab">
+      <PageShell locale={locale} messages={messages} path="about/" mainClassName="cp gm ab">
         <PageHero locale={locale} homeLabel={messages.pages.home} title="About Orpita Community">
             <p className="ab-lead">
               A game development community in Egypt. We learn together, make games together, and

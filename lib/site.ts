@@ -63,6 +63,17 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   pageLink('about/'),
 ];
 
+/**
+ * The nav link a page belongs to, so the bar can mark it current: the page's own
+ * link, or the section it sits in (a game page marks Games, an article marks
+ * News). Undefined for a page in no section, such as the legal pages, Join and
+ * the 404, where the bar marks nothing.
+ */
+export const navSectionFor = (path: string): string | undefined => {
+  const url = `/en/${path}`;
+  return NAV_LINKS.find((link) => url === link.href || url.startsWith(link.href))?.href;
+};
+
 /** The footer columns, in order. */
 export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
