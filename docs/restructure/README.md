@@ -96,3 +96,24 @@ node scripts/css-audit.mjs
 The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
 green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
 the hover and focus states, which the element comparison deliberately leaves out.
+
+## The baseline is not a main snapshot
+
+Measured 2026-12-06, while restoring the button arrow size (0711299).
+
+`tests/css-computed-baseline.json.gz` holds the values the tree computed when the baseline was last
+saved, not the values main computes. Two checks show it:
+
+- The baseline records the hero arrow at 20px at 1280 and 16px at 390. Main computes 16px and 14px.
+  Those are the drifted sizes the arrow restore had to put back, so the baseline was saved after the
+  drift, not before it.
+- Comparing main's own build (2d322c6) against the baseline reports 48 diffs, and every one is
+  `element count 568 -> 567, the page did not render` at 1280. Main renders one fewer tracked element
+  per page than the baseline expects.
+
+So a green comparison on this branch means "unchanged since the baseline was saved". It does not mean
+"the same as main", and it did not catch a 208-row arrow drift across 16 buttons.
+
+Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
+that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
+first, or the new baseline records whatever that missing element is.
