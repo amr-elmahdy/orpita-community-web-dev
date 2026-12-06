@@ -38,26 +38,6 @@
   bottom: 0;
   right: -400px;
 }
-.mqt {
-  animation: none;
-}
-.mqt {
-  width: 100%;
-  justify-content: space-around;
-  gap: $space-6;
-  flex-wrap: wrap;
-}
-.mqt span {
-  font: 500 12px Inter;
-  color: $c-violet-66;
-  -webkit-text-stroke: 0;
-  padding: 0;
-  gap: 0;
-}
-
-.mqt span:nth-child(n + 6) {
-  display: none;
-}
 
 .cta:before {
   opacity: 0.3;
@@ -75,9 +55,7 @@
     width: 500px;
     height: 500px;
   }
-  .mq {
-    padding: $space-4 0;
-  }
+  
 }
 @include reduced-motion {
   .rv {

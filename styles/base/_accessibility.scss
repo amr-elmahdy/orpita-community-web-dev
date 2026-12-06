@@ -82,15 +82,9 @@
   font: 500 12px Inter;
   cursor: pointer;
 }
-.ticker-paused .mqt,
-.hero-motion-paused .mqt {
-  animation-play-state: paused !important;
-}
+
 @include reduced-motion {
-  .mq .mqt {
-  animation: none;
-  animation: none !important;
-}
+  
   html {
     scroll-behavior: auto !important;
   }

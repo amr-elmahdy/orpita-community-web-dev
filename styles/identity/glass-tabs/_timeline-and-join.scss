@@ -41,12 +41,4 @@ body[data-ui="identity"] .timeline-scroll {
 body[data-ui="identity"] .timeline-scroll .journey-step {
   scroll-snap-align: start;
 }
-body[data-ui="identity"] .mq {
-  padding-bottom: $space-5;
-}
-@include below-tablet {
-  body[data-ui="identity"] .mq {
-    padding-bottom: $space-4;
-  }
-}
 

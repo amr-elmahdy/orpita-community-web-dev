@@ -30,14 +30,8 @@
   body[data-ui="identity"] .timeline-live:hover {
     transform: translateY(-2px);
   }
-  body[data-ui="identity"] .mqt span {
-    transition:
-      -webkit-text-stroke-color 0.25s ease,
-      color 0.25s ease;
-  }
-  body[data-ui="identity"] .mqt span:hover {
-    -webkit-text-stroke-color: $c-ink-10;
-  }
+  
+  
   body[data-ui="identity"] .hero9 .hero10-pause:hover {
     transform: scale(1.07);
     background: $c-white-1a;
