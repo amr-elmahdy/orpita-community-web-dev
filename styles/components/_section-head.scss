@@ -30,7 +30,7 @@
 
 #story > .wrap > .sh p {
   font-size: $fs-base;
-  line-height: 1.8;
+  line-height: 1.85;
   margin-top: $space-4;
   margin-left: 0;
   // The reading measure main carried: 590px, restored here as a plain
@@ -47,7 +47,7 @@
 
   @include below-tablet {
     font-size: $fs-xs;
-    margin-top: $space-3;
+    margin-top: $space-4;
   }
 }
 
