@@ -2,7 +2,7 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .work-tab {
+.work-tab {
   color: var(--ink);
 }
 body[data-ui="identity"] .work-tab .num {
@@ -25,8 +25,8 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"]:before {
   background: $c-white;
   box-shadow: none;
 }
-body[data-ui="identity"] .work-panel,
-body[data-ui="identity"] .work-phase {
+.work-panel,
+.work-phase {
   background: $c-white-0f;
   border-color: $c-purple-18;
 }
@@ -48,7 +48,7 @@ body[data-ui="identity"] .roles-grid .role-icon .role-new {
   color: $c-white;
   border: 1px solid var(--line);
 }
-body[data-ui="identity"] .gstage {
+.gstage {
   background: var(--bg);
   border-color: $c-violet-17;
   

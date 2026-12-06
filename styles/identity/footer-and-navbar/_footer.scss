@@ -8,7 +8,7 @@ body[data-ui="identity"] footer.orp-footed {
   padding: 0 0 $space-6;
   margin-top: $space-9;
 }
-body[data-ui="identity"] footer.orp-footed > .wrap {
+footer.orp-footed > .wrap {
   display: none;
 }
 body[data-ui="identity"] .orp-foot {

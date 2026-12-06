@@ -19,10 +19,10 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border: 0;
 }
 
-body[data-ui="identity"] {
+body{
   position: relative;
 }
-body[data-ui="identity"]::before {
+body::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -43,7 +43,7 @@ body[data-ui="identity"]::before {
   background-size: 100% 100%, 56px 56px, 56px 56px;
   background-position: 0 0, -28px 0, -28px 0;
 }
-body[data-ui="identity"]::after {
+body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -56,7 +56,7 @@ body[data-ui="identity"]::after {
     var(--bg) 90%
   );
 }
-body[data-ui="identity"] .hero9 {
+.hero9 {
   background: linear-gradient(
     to top,
     $c-violet-56 0,
