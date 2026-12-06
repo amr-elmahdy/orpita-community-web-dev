@@ -97,3 +97,29 @@
   .hero9 .h9-final {
     color: $c-violet-80;
   }
+
+
+// The middle line in the hero 9 type variant.
+
+  @include below-desktop {
+    .hero9.type-variant .h9-middle {
+      font-size: 0.59em;
+      max-width: 345px;
+    }
+  }
+
+  .hero9.type-variant .h9-middle {
+    font-size: 0.42em;
+    max-width: 760px;
+    line-height: 1.45;
+    letter-spacing: -0.035em;
+    order: 1;
+    margin: auto;
+    text-wrap: balance;
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-middle {
+      font-size: 0.58em;
+    }
+  }

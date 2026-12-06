@@ -21,15 +21,7 @@
     $c-clear 85%
   );
 }
-.hero9.type-variant .h9-middle {
-  font-size: 0.42em;
-  max-width: 760px;
-  line-height: 1.45;
-  letter-spacing: -0.035em;
-  order: 1;
-  margin: auto;
-  text-wrap: balance;
-}
+
 @keyframes scroll-cue {
   0%,
   100% {
@@ -53,8 +45,6 @@
     min-height: 0;
     padding: 130px $space-4 100px;
   }
-  .hero9.type-variant .h9-middle {
-    font-size: 0.58em;
-  }
+  
   
 }
