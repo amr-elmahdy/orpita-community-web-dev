@@ -6,6 +6,10 @@
   min-width: 0;
 }
 .gp-overall small {
+  display: block;
+  font: 500 10.5px/1.4 "JetBrains Mono", monospace;
+  color: var(--mute);
+  margin-top: $space-1;
   text-transform: none;
   letter-spacing: 0.02em;
   font-size: $fs-2xs;
