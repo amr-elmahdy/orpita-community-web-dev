@@ -1,15 +1,5 @@
 @use "../../base/tokens" as *;
 
-.amb {
-  position: absolute;
-  inset: -10% -5%;
-  background-size: cover;
-  background-position: center;
-  filter: blur(90px) saturate(1.5);
-  opacity: 0.28;
-  transition: background-image 0.8s;
-  z-index: $z-below;
-}
 .gs {
   position: relative;
 }
