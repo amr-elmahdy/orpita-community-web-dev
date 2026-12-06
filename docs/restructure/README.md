@@ -166,6 +166,27 @@ Until the baseline is re-saved from a main build, quote a green guard as a no-re
 that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
 first, or the new baseline records whatever that missing element is.
 
+### What the wrong baseline cost, measured at the merge
+
+Re-measured on `main` at `5cbc3d9`, after the restructure merged: comparing main's own build against
+`tests/css-computed-baseline.json.gz` reports **1566 changed declarations** and two unpaired elements on
+every page. The file was saved at `f0d1386`, which is **181 commits** behind that main, so the gap is the
+whole restructure plus the token tiers, not a fault in the build being measured.
+
+Which checks that touched, so the blast radius is on the record:
+
+- Every guard result quoted in this folder names the commit it was compared against, and each of those was
+  a fresh snapshot of that commit's own build: the per-group stamps in `ownership.md`, the
+  "guard-identical on the 48 snapshots" line in `duplicates.md`, and the merge checks run from snapshots
+  taken at `28eabbb`, `56d434e` and `5cbc3d9`. None of them compared against the repo file.
+- The one comparison that did use the repo file was the legal-pages branch, where it reported the 1566
+  against main itself. It was discarded and re-run against a fresh snapshot of main at `5cbc3d9`, which
+  gave 224 declarations, every one of them footer geometry from the two added links.
+- The standing risk is the recipe below, which points a reader at the repo file. Until it is re-saved from
+  a main build, running it answers "unchanged since `f0d1386`", not "unchanged since main", and a green
+  result there proves nothing about parity with main.
+
+
 ## What a computed snapshot cannot prove
 
 A per-element computed read is blind to any change that leaves the computed style of the elements
