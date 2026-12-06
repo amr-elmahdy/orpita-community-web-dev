@@ -1,10 +1,6 @@
 // The page typography: the dossier terms, the mono labels and the journey title.
 // One owner for these selectors; the values are the ones the site renders today.
 
-.journey-title {
-  color: var(--v5);
-}
-
 h2.section-title + p {
   color: var(--mute);
 }
