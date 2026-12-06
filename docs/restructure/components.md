@@ -236,6 +236,9 @@ so a later reader does not mistake the dead class for a deletion.
 The border is the only declaration that dies. `.gt.on` also carries a shadow, and that one is live:
 measured at 1280 on main (`2d322c6`) and on this branch's tip, `.gt.on` computes
 `box-shadow: rgba(106, 70, 184, 0.8) 0px 10px 28px -14px` in both builds, border `0px` in both.
-So the two sides are identical on this element: the class still paints its shadow, and nothing here
-changed it. Read the dead rule as "the border declaration is overridden", never as "the class does
-nothing".
+
+That is a known state, not a settled one. The border rule shadows the class's border and leaves its
+shadow painting, so the class is half-shadowed. Nobody has ruled on whether that is what should
+happen: this page records the measurement, and the decision is Amr's and still open. Do not read this
+section as saying the shadow is accepted, intended or correct, and do not treat the half-shadowed
+state as a design choice anyone made on purpose.
