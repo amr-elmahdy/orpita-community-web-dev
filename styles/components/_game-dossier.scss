@@ -53,3 +53,10 @@
 .game-dossier dl, .product-metrics, .game-dossier dl > div {
   border-color: $c-violet-15;
 }
+
+/* The identity page zeroes the dossier's border. That writer lives here now, keeping the
+   place it had in the identity block; the .role-icon half of the same list stays in
+   styles/identity/page-theme/_surfaces.scss. */
+body[data-ui="identity"] .game-dossier {
+  border: 0;
+}

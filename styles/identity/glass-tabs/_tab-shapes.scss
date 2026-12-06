@@ -6,21 +6,6 @@
 .work-glass-backdrop {
   display: none;
 }
-
-@keyframes orpPanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@include tablet-up {
-  
-}
-
 /* NEW badge on icon corner */
 #who-can-join .role[data-new="true"] {
   padding-right: $space-4;

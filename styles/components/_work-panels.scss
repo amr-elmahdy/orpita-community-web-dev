@@ -124,3 +124,16 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     box-shadow: none;
   }
 }
+
+/* The panel-in animation, moved here from identity/glass-tabs/_tab-shapes.scss so it sits
+   with the rule that uses it. */
+@keyframes orpPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

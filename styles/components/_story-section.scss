@@ -1,0 +1,12 @@
+@use "../base/tokens" as *;
+
+// #story
+// One file, one owner.
+
+  #story {
+    padding-bottom: 0;
+  }
+
+  #story {
+    scroll-margin-top: 100px;
+  }

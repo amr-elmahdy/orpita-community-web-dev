@@ -2,10 +2,6 @@
 
 // --- stats-and-buttons ---
 /* v22: a quiet stats row and one shared glass-button system. */
-.hero9.type-variant .h9-top {
-  font-size: 0.64em;
-  line-height: 1.4;
-}
 
 .h21-stats {
   display: grid;
@@ -32,9 +28,7 @@
   color: $c-violet-73;
 }
 @include below-desktop {
-  .hero9.type-variant .h9-top {
-    font-size: 0.75em;
-  }
+  
   
   
   

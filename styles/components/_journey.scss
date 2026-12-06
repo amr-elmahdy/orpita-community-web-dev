@@ -28,3 +28,24 @@
     position: relative;
     align-items: stretch;
   }
+
+
+// The journey title line.
+
+  .journey-title {
+    font-size: $fs-xl;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+    color: $c-purple-42;
+  }
+
+  @include below-tablet {
+    .journey-title {
+      font-size: $fs-lg;
+    }
+  }
+
+  .journey-title {
+    color: var(--v5);
+  }

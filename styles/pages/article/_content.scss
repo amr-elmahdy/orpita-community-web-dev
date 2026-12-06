@@ -1,6 +1,7 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
 .ar-chips {
+  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -272,3 +273,8 @@
   filter: none;
 }
 
+@include reduced-motion {
+  .ar-chips {
+    animation: none;
+  }
+}

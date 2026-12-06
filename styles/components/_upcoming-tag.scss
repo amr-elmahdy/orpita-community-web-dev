@@ -1,0 +1,30 @@
+@use "../base/tokens" as *;
+
+// The upcoming tag on a journey card.
+// One file, one owner.
+
+  .upcoming-tag {
+    display: inline-block;
+    font-size: $fs-2xs;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px dashed var(--line);
+    border-radius: $radius-lg;
+    padding: $space-2 $space-3;
+    margin-top: $space-3;
+    color: $c-violet-73;
+  }
+
+  .upcoming-tag {
+    color: var(--mute);
+    border-color: $c-violet-32;
+  }
+
+  .upcoming-tag {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .upcoming-tag {
+    background: $c-white-14;
+  }

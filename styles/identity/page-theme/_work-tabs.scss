@@ -11,8 +11,7 @@ body[data-ui="identity"] .role-icon {
     var(--v1)
   );
 }
-body[data-ui="identity"] .role-new,
-body[data-ui="identity"] .roles-grid .role-icon .role-new {
+body[data-ui="identity"] .role-new {
   background: $c-purple-18;
   color: $c-white;
   border: 1px solid var(--line);

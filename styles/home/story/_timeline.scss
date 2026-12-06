@@ -6,13 +6,7 @@
 .journey:before {
   display: none;
 }
-.journey-step {
-  width: 190px;
-  flex: 0 0 190px;
-  padding: 0;
-  position: relative;
-  scroll-snap-align: start;
-}
+
 .journey-step:before {
   content: "";
   position: absolute;
@@ -41,10 +35,7 @@
 
 @include below-tablet {
   
-  .journey-step {
-    width: 157px;
-    flex-basis: 157px;
-  }
+  
   
   
   
@@ -80,9 +71,7 @@
   scroll-snap-type: none;
 }
   
-  .journey-news .nc-copy {
-    padding: $space-3 $space-2;
-  }
+  
   every width, cropped to the card {
     padding: 0;
   }
@@ -95,10 +84,6 @@
   .journey-all {
     margin-top: $space-6;
   }
-}
-
-.journey-step:nth-last-child(2):before {
-  background: none;
 }
 
 .journey-next:after {
