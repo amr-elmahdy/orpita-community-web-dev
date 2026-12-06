@@ -194,6 +194,24 @@ Neither is wrong. What is wrong is leaving the next reader to work out which one
 committer date. A lane that re-commits another lane's change says so in the commit body, and names
 the commit it came from.
 
+## Three faults the build did not catch
+
+Each of these compiled, passed the route and link checks, and shipped nothing visibly wrong to
+the person who ran the build. They were found by reading the result, not by the toolchain, and
+they are the argument for the checks above rather than for more care.
+
+- **A rule that could not win.** The archive card's hiding rule lost to `display: block` on the
+  svg rule two rules above it in the same file, so every archive card painted a placeholder
+  document over the planet artwork. The build was green.
+- **A button pair one pixel apart.** Two buttons that sat side by side at 50px and 49px, where
+  the eye reads a pair as a mistake. The build was green.
+- **A word boundary inside a name.** Replacing `$c-accent` with `var(--accent)` also rewrote
+  `$c-accent-text` into `var(--accent)-text` in thirteen places, because a hyphen counts as a
+  word boundary. That produced an invalid declaration, which the browser dropped silently: the
+  build stayed green and the only sign was a colour move on the role badges in the computed
+  snapshot. When replacing a token name, anchor the pattern on both sides - `(?![-\w])` after
+  the name - and let the snapshot, not the build, tell you whether it worked.
+
 ## The follow-up worth building: a same-file dead-rule check
 
 Three rules in this restructure existed and could not win, and each was beaten by another
