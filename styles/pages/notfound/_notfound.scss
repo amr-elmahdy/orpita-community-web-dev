@@ -1,7 +1,8 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
 /* ===== 404 "Lost signal": 4 [planet] 4 with a glitch that never stops. A low-amplitude RGB split, jitter and
-   scanline run continuously; the script adds .glitch on top for a short, much stronger burst. ===== */
+   scanline run continuously; the script adds .glitch on top for a short, louder burst. Every layer runs at the
+   speed the page always had (0.9s a cycle): the burst raises strength, never timing. ===== */
 .nf {
   --px: 0;
   position: relative;
@@ -142,41 +143,42 @@
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--v4) 15%, transparent) 50%, transparent 100%) 0 0 / 100% 18% no-repeat;
-  animation: nf-scan-idle 5.5s linear infinite;
+  animation: nf-scan-idle 0.9s linear infinite;
 }
 /* Baseline glitch: always on. Small slices, a slight jitter, the RGB copies held faintly visible. */
 .nf-d {
-  animation: nf-idle-jump 4.4s steps(1, end) infinite;
+  animation: nf-idle-jump 0.9s steps(1, end) infinite;
 }
 .nf-d:before,
 .nf-d:after {
   opacity: 0.45;
 }
 .nf-d:before {
-  animation: nf-idle-a 3.2s steps(1, end) infinite;
+  animation: nf-idle-a 0.9s steps(1, end) infinite;
 }
 .nf-d:after {
-  animation: nf-idle-b 2.7s steps(1, end) infinite;
+  animation: nf-idle-b 0.9s steps(1, end) infinite;
 }
 .nf-planet {
-  animation: nf-idle-jump 5.1s steps(1, end) infinite;
+  animation: nf-idle-jump 0.9s steps(1, end) infinite;
 }
 .nf-planet .nf-p-a,
 .nf-planet .nf-p-b {
   opacity: 0.4;
 }
 .nf-planet .nf-p-a {
-  animation: nf-idle-a 3.6s steps(1, end) infinite;
+  animation: nf-idle-a 0.9s steps(1, end) infinite;
 }
 .nf-planet .nf-p-b {
-  animation: nf-idle-b 3s steps(1, end) infinite;
+  animation: nf-idle-b 0.9s steps(1, end) infinite;
 }
-/* Burst: the same layers, far louder and much faster, for the 2.5s the script holds .glitch. */
+/* Burst: the same layers at the same 0.9s speed, only louder - opacity up, wider offsets, the code shakes -
+   for the 2.5s the script holds .glitch. */
 .nf.glitch .nf-code {
-  animation: nf-burst-shake 0.16s steps(1, end) infinite;
+  animation: nf-burst-shake 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-scan {
-  animation: nf-scan 0.62s linear infinite;
+  animation: nf-scan 0.9s linear infinite;
 }
 .nf.glitch .nf-d:before,
 .nf.glitch .nf-d:after,
@@ -185,22 +187,22 @@
   opacity: 0.95;
 }
 .nf.glitch .nf-d {
-  animation: nf-jump 0.5s steps(1, end) infinite;
+  animation: nf-jump 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-d:before {
-  animation: nf-slice-a 0.42s steps(1, end) infinite;
+  animation: nf-slice-a 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-d:after {
-  animation: nf-slice-b 0.38s steps(1, end) infinite;
+  animation: nf-slice-b 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-planet {
-  animation: nf-jump 0.46s steps(1, end) infinite;
+  animation: nf-jump 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-p-a {
-  animation: nf-slice-a 0.44s steps(1, end) infinite;
+  animation: nf-slice-a 0.9s steps(1, end) infinite;
 }
 .nf.glitch .nf-p-b {
-  animation: nf-slice-b 0.4s steps(1, end) infinite;
+  animation: nf-slice-b 0.9s steps(1, end) infinite;
 }
 @keyframes nf-scan-idle {
   0% { opacity: 0; translate: 0 -20%; }
