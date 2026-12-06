@@ -61,21 +61,6 @@
   height: 18px;
 }
 @include below-tablet {
-  body[data-ui="identity"] nav .orp-mb {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: $c-white-14;
-    color: $c-white;
-    margin-inline-start: auto;
-    cursor: pointer;
-    flex: none;
-  }
   .orp-mb svg {
     width: 24px;
     height: 24px;
