@@ -24,12 +24,7 @@
   line-height: 1.85;
   color: $c-violet-73;
 }
-.workflow {
-  display: grid;
-  grid-template-columns: fit-content(32%) minmax(0, 1fr);
-  isolation: isolate;
-  position: relative;
-}
+
 .workflow:before {
   content: "";
   position: absolute;
@@ -42,32 +37,8 @@
   z-index: $z-below;
   pointer-events: none;
 }
-.work-phase {
-  display: contents;
-}
-.work-tab {
-  grid-column: 1;
-  grid-row: var(--phase);
-  display: flex;
-  align-items: center;
-  text-align: left;
-  align-self: start;
-  min-height: 104px;
-  width: 100%;
-  padding: $space-6 $space-6 $space-6 $space-5;
-  border: 1px solid transparent;
-  border-radius: $radius-lg 0 0 $radius-lg;
-  color: $c-violet-66;
-  background: transparent;
-  cursor: pointer;
-  position: relative;
-  font-family: $font-display;
-  transition:
-    color 0.3s,
-    background 0.3s,
-    box-shadow 0.3s;
-  z-index: $z-2;
-}
+
+
 .work-tab .num {
   font:
     500 12px/1 "JetBrains Mono",
@@ -97,16 +68,7 @@
   stroke-width: 1.5;
   transition: transform 0.3s;
 }
-.work-tab[aria-expanded="true"] {
-  color: $c-violet-82;
-  background: linear-gradient(110deg, $c-violet-16, $c-purple-9);
-  border-color: $c-violet-17;
-  border-right-color: transparent;
-  box-shadow:
-    inset 0 1px $c-white-15,
-    -12px 3px 40px -17px $c-violet-30;
-  backdrop-filter: blur(22px);
-}
+
 .work-tab[aria-expanded="true"]:before {
   content: "";
   position: absolute;
@@ -126,25 +88,7 @@
   outline: 2px solid $c-accent;
   outline-offset: -2px;
 }
-.work-panel {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  position: relative;
-  min-width: 0;
-  min-height: 442px;
-  padding: $space-8 $space-8 $space-6;
-  border: 1px solid var(--line);
-  border-radius: 0 $radius-xl $radius-xl $radius-xl;
-  background:
-    radial-gradient(ellipse at 100% 0, $c-violet-8, transparent 65%),
-    linear-gradient(140deg, $c-purple-8, $c-purple-2 70%);
-  backdrop-filter: blur(24px);
-  box-shadow:
-    inset 0 1px $c-white-0d,
-    0 20px 70px -40px $c-violet-20;
-  overflow: hidden;
-  animation: work-reveal 0.45s ease both;
-}
+
 .work-panel[hidden] {
   display: none;
 }
@@ -216,39 +160,21 @@
     line-height: 1.85;
     max-width: 310px;
   }
-  .workflow {
-    display: block;
-  }
+  
   .workflow:before {
     width: 90%;
     height: 60%;
     right: -10%;
     top: 12%;
   }
-  .work-phase {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: $radius-md;
-    margin-bottom: $space-3;
-    background: linear-gradient(120deg, $c-purple-6, $c-purple-2);
-    backdrop-filter: blur(20px);
-    overflow: hidden;
-    transition:
-      box-shadow 0.3s,
-      border-color 0.3s;
-  }
+  
   .work-phase.is-active {
     border-color: $c-purple-21;
     box-shadow:
       0 0 36px -20px $c-purple-26,
       inset 0 1px $c-white-13;
   }
-  .work-tab {
-    border: 0;
-    border-radius: 0;
-    min-height: 78px;
-    padding: $space-5 $space-5;
-  }
+  
 
   .work-tab .tab-icon {
     margin-left: auto;
@@ -259,19 +185,8 @@
   .work-tab[aria-expanded="true"] .tab-icon {
     transform: rotate(-90deg);
   }
-  .work-tab[aria-expanded="true"] {
-    background: linear-gradient(100deg, $c-purple-15, $c-purple-5);
-    box-shadow: inset 0 1px $c-white-0d;
-  }
-  .work-panel {
-    padding: $space-6 $space-5 $space-4;
-    min-height: 0;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    backdrop-filter: none;
-  }
+  
+  
   .work-panel h3 {
     font-size: $fs-xl;
     line-height: 1.24;
@@ -292,11 +207,12 @@
   }
 }
 @include reduced-motion {
-  .work-panel {
-    animation: none;
-  }
-  .work-tab,
+  
   .work-tab .tab-icon {
     transition: none;
   }
 }
+@include reduced-motion {
+  
+}
+

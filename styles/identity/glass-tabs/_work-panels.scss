@@ -6,10 +6,7 @@
   border-block: 0;
 }
 
-.workflow {
-  position: relative;
-  isolation: isolate;
-}
+
 .workflow::after {
   content: "";
   position: absolute;
