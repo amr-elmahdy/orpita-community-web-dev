@@ -4,6 +4,7 @@ import { dirOf, isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { canonicalFor, INDEXABLE, jsonLdFor, SITE } from '@/lib/site';
 import Script from 'next/script';
+import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
 
 export const dynamicParams = false;
@@ -51,12 +52,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} dir={dirOf(locale)}>
-      <body id="top" data-ui="identity">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
-        {children}
-        <Script src="/identity/identity.js" strategy="afterInteractive" />
-      </body>
-    </html>
+    <RootDocument lang={locale} dir={dirOf(locale)}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(locale, getMessages(locale))) }} />
+      {children}
+      <Script src="/identity/identity.js" strategy="afterInteractive" />
+    </RootDocument>
   );
 }

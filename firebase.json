@@ -2,6 +2,13 @@
   "hosting": {
     "site": "orpita-community-preview",
     "public": "out",
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/en/",
+        "type": 302
+      }
+    ],
     "cleanUrls": false,
     "trailingSlash": true,
     "ignore": [
