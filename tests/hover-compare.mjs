@@ -197,7 +197,19 @@ async function readStyles(page, { hover, read }, index) {
       }
       const host = hosts[index]
       if (!host) return { found: false }
-      const el = read ? host.querySelector(read) : host
+      let el = host
+      if (read) {
+        // A rule can style a child of the hovered element as `> svg:last-child`,
+        // and a leading combinator is not a valid querySelector argument: :scope
+        // anchors it to the host. Without this the whole run dies on the first
+        // such rule once hover emulation makes it reachable.
+        const scoped = /^[>+~]/.test(read.trim()) ? ':scope ' + read.trim() : read
+        try {
+          el = host.querySelector(scoped)
+        } catch {
+          return { found: true, readFound: false }
+        }
+      }
       if (!el) return { found: true, readFound: false }
       const cs = getComputedStyle(el)
       const values = {}
@@ -229,7 +241,17 @@ async function readHostState(page, { hover, read }, index) {
       }
       const host = hosts[index]
       if (!host) return { found: false }
-      const target = read ? host.querySelector(read) : host
+      // Same :scope anchor as readStyles: a rule may style a child combinator of
+      // the host, and a leading combinator is not a valid querySelector argument.
+      let target = host
+      if (read) {
+        const scoped = /^[>+~]/.test(read.trim()) ? ':scope ' + read.trim() : read
+        try {
+          target = host.querySelector(scoped)
+        } catch {
+          target = null
+        }
+      }
       return {
         found: true,
         ariaExpanded: host.getAttribute('aria-expanded'),
