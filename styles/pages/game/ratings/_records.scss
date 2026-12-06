@@ -98,8 +98,18 @@
 .gp-bar {
   display: block;
   width: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: $radius-sm;
+  background: $c-white-1a;
+  overflow: hidden;
 }
 .gp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, var(--v3), var(--v5));
   transform-origin: left center;
   animation: gp-grow 0.9s var(--ease) both;
 }

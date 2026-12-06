@@ -107,20 +107,6 @@ html.gp-locked {
   color: var(--mute);
   margin-bottom: $space-1;
 }
-.gp-bar {
-  flex: 1;
-  min-width: 0;
-  height: 6px;
-  border-radius: $radius-sm;
-  background: $c-white-1a;
-  overflow: hidden;
-}
-.gp-bar i {
-  display: block;
-  height: 100%;
-  border-radius: $radius-sm;
-  background: linear-gradient(90deg, var(--v3), var(--v5));
-}
 .gp-cats b {
   font-size: $fs-base;
 }
