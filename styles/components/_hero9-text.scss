@@ -101,13 +101,6 @@
 
 // The middle line in the hero 9 type variant.
 
-  @include below-desktop {
-    .hero9.type-variant .h9-middle {
-      font-size: 0.59em;
-      max-width: 345px;
-    }
-  }
-
   .hero9.type-variant .h9-middle {
     font-size: 0.42em;
     max-width: 760px;
@@ -116,6 +109,13 @@
     order: 1;
     margin: auto;
     text-wrap: balance;
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-middle {
+      font-size: 0.59em;
+      max-width: 345px;
+    }
   }
 
   @include below-desktop {
