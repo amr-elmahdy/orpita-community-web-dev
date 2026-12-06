@@ -11,9 +11,7 @@ body[data-ui="identity"] h2.section-title + p {
 .hero9 .h9-desc, .hero9 p, .work-panel p, .step p, .nc p, .nc-copy p, .journey-news .nc-copy p, .chapter-card p, .journey-next p, .cta p {
   color: var(--ink);
 }
-body[data-ui="identity"] .game-dossier dt,
-body[data-ui="identity"] .product-metrics span,
-body[data-ui="identity"] .jam-results > div {
+body[data-ui="identity"] .game-dossier dt, body[data-ui="identity"] .product-metrics span {
   color: var(--mute);
 }
 .game-dossier dd,

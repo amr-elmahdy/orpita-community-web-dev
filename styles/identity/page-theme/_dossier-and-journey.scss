@@ -16,15 +16,10 @@
   border: 1px solid var(--line);
   background: linear-gradient( 140deg, $c-indigo-9, var(--v1) );
 }
-.game-dossier dl,
-.product-metrics,
-.game-dossier dl > div,
-.jam-results > div {
+.game-dossier dl, .product-metrics, .game-dossier dl > div {
   border-color: $c-violet-15;
 }
-body[data-ui="identity"] .jam-results strong {
-  color: $c-white;
-}
+
 .gt.on {
   border-color: var(--v3);
   box-shadow: 0 10px 28px -14px $c-violet-48;
