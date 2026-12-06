@@ -39,7 +39,7 @@ export default function HowWeWork({
           </div>
           <RolesGrid labels={t.roles} newTag={t.newTag} />
           <div className="section-action">
-            <a className="btn" href={`/${locale}/join/`}>
+            <a className="btn section-primary" href={`/${locale}/join/`}>
               {t.seeAll} <Arrow />
             </a>
           </div>

@@ -96,3 +96,84 @@ node scripts/css-audit.mjs
 The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
 green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
 the hover and focus states, which the element comparison deliberately leaves out.
+
+## The baseline is not a main snapshot
+
+Measured 2026-12-06, while restoring the button arrow size (0711299).
+
+`tests/css-computed-baseline.json.gz` holds the values the tree computed when the baseline was last
+saved, not the values main computes. Two checks show it:
+
+- The baseline records the hero arrow at 20px at 1280 and 16px at 390. Main computes 16px and 14px.
+  Those are the drifted sizes the arrow restore had to put back, so the baseline was saved after the
+  drift, not before it.
+- Comparing main's own build (2d322c6) against the baseline reports 48 diffs, and every one is
+  `element count 568 -> 567, the page did not render` at 1280. Main renders one fewer tracked element
+  per page than the baseline expects.
+
+So a green comparison on this branch means "unchanged since the baseline was saved". It does not mean
+"the same as main", and it did not catch a 208-row arrow drift across 16 buttons.
+
+Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
+that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
+first, or the new baseline records whatever that missing element is.
+
+## What a computed snapshot cannot prove
+
+A per-element computed read is blind to any change that leaves the computed style of the elements
+it weighs identical. It compares values on elements that still exist; it cannot see an element or a
+selector that stopped applying something invisible to those values.
+
+c623689 is the clean example. It deleted the `section-primary` class from two buttons and deleted
+its four rule blocks, and its message says "the computed snapshot is identical". The snapshot was
+green and the box was 3px shorter: the class was still setting `min-height`, and `min-height: 46px`
+against `auto` does not move a button whose content already fills it. The message is wrong and should
+not be quoted as evidence; the fix is 2771fbc.
+
+Two consequences.
+
+- A fold that deletes a selector must prove that selector's declarations were losing, not that the
+  page looked the same. "Nothing changed" is only a proof when the check could have failed.
+- Box geometry has to be weighed separately from computed style. That is the leaf-rect check: border
+  box rects for every tracked element, failing on a delta over 0.5px with no style delta.
+
+The same blindness ran the other way on the arrow sizes: the baseline recorded the drifted values,
+so a green comparison certified a tree that differed from main on 208 rows.
+
+## How hover and state are measured
+
+Mode A is mandatory for every state read. Before any state is forced or the pointer moves, inject `*,*::before,*::after{transition:none!important;animation:none!important}` and read in that state. The only exception is reading a transition or animation property itself. Hover is read with a real pointer. A forced `:hover` is allowed only where equivalence with the real pointer is proven for that rule. Proven so far: `.journey-title`. A forced read with transitions live is not a measurement.
+
+A duplicate is only dead if the surviving rule wins over it. Every claim that a deleted rule was an already-losing copy must name the rule that beat it, by literal selector text, specificity and source order. A tie is recorded as a tie with both rules in order. Equal-specificity rules are decided by source order, so deleting or moving the later copy changes the computed value. `.work-tab:hover` was this case: `_work-cycle.scss:126` (0.035) and a later rule at `:438` (0.027) in main, the later one won, and the fold kept the loser. Restored in 4230193.
+
+Hover-capability emulation, verified on tip 19da2c5, /en/join/, headless Chrome:
+- launch flag: `--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4`
+- width 390: innerWidth 390, clientWidth 390, min-width 560/768/900 false/false/false, hover:hover true, pointer:fine true
+- width 1280: innerWidth 1280, clientWidth 1280, min-width 560/768/900 true/true/true, hover:hover true, pointer:fine true
+- CDP `Emulation.setEmulatedMedia` with hover/pointer features was rejected: hover stayed false, and a `(min-width: 760px)` rule reported as applying at innerWidth 390, so it corrupts media evaluation. Launch flags leave viewport media queries correct.
+- Effect on coverage, /en/join/ at 390: 13 hovered rows before emulation, 20 of 74 after.
+- Every read logs innerWidth, hover:hover and pointer:fine alongside the value.
+
+Reads taken before emulation were like-for-like but blind to rules inside a hover mixin. They are recorded as closed without hover emulation, not reopened as defects (main 2258 rows over 24 snapshots, tip 2182 over 24). `.journey-title` and `.role-icon` are the two rows closed that way.
+
+Guard note: selectors with a leading combinator (for example `> svg:last-child`) crash a naive `querySelector` walk with a SyntaxError. Use `:scope` and return target-not-found. The guard walks the same selectors.
+
+## Conventions for anyone working here
+
+Probes and one-off scripts never enter the repo. Write them under /tmp or a gitignored path, so a
+stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
+before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`
+sat in a shell call that failed before it ran, and the following `git add -A` took the file in.
+
+## Content changes Amr authorised during the restructure
+
+A removal with no recorded reason reads as a regression to the next audit. Every content change that
+is his decision goes here, one line each: commit, what went, and the message that authorised it.
+
+- ab5365b, removed the jam method footnote "Category rank / total jam entries." from the game
+  dashboard, with its i18n string and both of its selector-list entries. Amr asked for it at
+  04:52:11 on 2026-12-06, WhatsApp wamid.HBgMMjAxMjAzMDc1OTAwFQIAEhggQUMzMEM1OTA2QkY5NUNFMzE2QUJCQjRBRTEyQzI4QTQ=;
+  the line about how the figure was calculated was broken and he wanted it gone rather than fixed.
+  Not a regression, do not restore it.
+- 41e60d8, removed the metrics tooltip sentence. Amr answered "remove it" (Arabic) at 05:04:17 on
+  2026-12-06. Not a regression, do not restore it.
