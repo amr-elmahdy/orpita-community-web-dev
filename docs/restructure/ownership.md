@@ -132,6 +132,40 @@ in place with a comment naming the other half. Both halves are single-subject at
 after, so neither cascade moved; the sheet's rule count did not change, because the dossier half landed
 next to the dossier border rule and the minifier folded them into one rule.
 
+### Folds that move as a unit
+
+Some selectors cannot be folded on their own. They keep their behaviour only when they move together
+with the selectors they share a rule or a media block with, because the rule is one decision about all
+of them, or because the group is what carries the effect. A fold like that is filed under this heading,
+names its neighbours, and moves them all in one commit.
+
+Three shapes turn up, and a fold should say which one it is:
+
+- **One rule, several subjects.** The selectors share a single declaration block, so moving one and
+  leaving the rest behind would leave the rule in two places and the same declarations written twice.
+- **A forced-declaration list.** The selectors share an `animation: none !important` or similar under
+  `@include tokens.reduced-motion`. Splitting the list puts a second forced declaration in the sheet
+  for one effect, which the forced-declaration check exists to prevent.
+- **A shared media block.** The selectors share one `@media` guard and the guard is the behaviour; move
+  one without the block and it lands in a different context.
+
+Two examples, both folded by other lanes:
+
+- `.work-heading` travels with `.roles-heading`. They share one rule in
+  `home/story/_archive-previews.scss` - `padding-left: 0; text-align: left` - while their own
+  per-selector rules are spread across `home/work-cycle/_phase-tabs.scss`,
+  `home/work-cycle/_accents-and-art.scss`, `components/_roles-grid.scss` and `components/_elements.scss`.
+  That is the one-rule shape.
+- `.gp-id h1` travels with `.gp-icon`, `.gp-meta`, `.gp-banner`, `.gp-summary`, `.gp-bar i` and
+  `.gp-records li`, because all seven sit in one `@include tokens.reduced-motion` block in
+  `pages/game/ratings/_records.scss` that sets `animation: none !important`. That is the
+  forced-declaration shape, and the note in `components/_elements.scss` already records why `.gp-id h1`
+  was left in place.
+
+To file a later fold here: name the neighbours, give the file and line of the shared rule, say which of
+the three shapes it is, and show the forced-declaration count unchanged afterwards. A fold that moves a
+group as a unit is not an exception to the one-subject-per-commit rule; the group is the subject.
+
 ### Declarations that were already losing
 
 A rule that moves later in the sheet can start winning a fight it used to lose. In `0fb3904` two
@@ -170,6 +204,8 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
   and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
+- `home/work-cycle/_accents-and-art.scss` is AI 1's for one fold, `.work-heading` together with
+  `.roles-heading`. Do not edit it.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
