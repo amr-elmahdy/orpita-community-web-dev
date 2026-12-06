@@ -42,21 +42,35 @@
 html {
   scroll-behavior: smooth;
 }
+/* The body's whole surface, in one place: base keeps the box, the background stack, the type
+   and the sticky-footer flex column, so no second file writes body. */
 body {
   min-height: 100vh;
   min-height: 100dvh;
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-12, transparent 72% );
+  color: var(--ink);
+  font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page shorter than the screen puts the footer on the bottom edge instead of ending mid-screen. Flex, not position: fixed, so it still follows the content on long pages and never covers anything. */ display: flex;
+  flex-direction: column;
+  position: relative;
 }
 small {
   font-size: $fs-xs;
 }
-h1,
-h2,
+/* h1 and h2 are owned by the files that give them their size (home/hero and home/sections);
+   this list keeps only the headings nothing else sizes. */
 h3,
 .d {
   font-family: $font-display;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
+}
+body[data-ui="identity"] h3 {
+  color: var(--v5);
 }
 .wrap {
   max-width: 1240px;

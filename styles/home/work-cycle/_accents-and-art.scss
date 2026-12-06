@@ -7,11 +7,6 @@
 
 
 
-.work-panel p {
-  position: relative;
-  z-index: $z-raised;
-}
-
 
 .join-roles {
   position: relative;
@@ -51,13 +46,12 @@
   border-radius: $radius-lg;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
-  background: linear-gradient(140deg, $c-violet-7, $c-purple-3);
-  box-shadow:
-    inset 0 1px $c-white-14,
-    0 12px 30px -23px $c-violet-31;
-  backdrop-filter: blur(22px);
-  color: $c-violet-74;
+  border: 0;
+  background: linear-gradient(145deg, $c-violet-20, $c-indigo-4);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  color: $c-white;
   transition:
     transform 0.3s,
     border-color 0.3s,
@@ -145,6 +139,14 @@
   .role-icon {
     transition: none;
   }
+}
+
+/* The identity theme used to restyle the badge from page-theme/work-tabs; the rule lives here
+   with the rest of the badge now. */
+body[data-ui="identity"] .role-new {
+  background: $c-purple-18;
+  color: $c-white;
+  border: 1px solid var(--line);
 }
 
 .workflow {

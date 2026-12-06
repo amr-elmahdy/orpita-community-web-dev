@@ -45,6 +45,7 @@ footer.orp-footed > .wrap {
   font-size: $fs-base;
   padding: $space-2 $space-3;
   margin: 0 0 0 -12px;
+  width: auto;
   border-radius: $radius-pill;
   transition:
     background-color 0.25s ease,

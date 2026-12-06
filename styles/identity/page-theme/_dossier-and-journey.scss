@@ -2,13 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-.journey:before {
-  background: linear-gradient(var(--v3), $c-violet-23);
-}
-
-.journey-next h3 {
-  color: var(--v5);
-}
 .journey-next .journey-dot {
   top: 79px;
   border-style: dashed;

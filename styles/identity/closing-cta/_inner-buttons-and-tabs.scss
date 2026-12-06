@@ -3,8 +3,4 @@
 @use "../../base/tokens" as *;
 @use "../../base/closing-card" as *;
 
-body[data-ui="identity"]
-  :is(main, header, nav)
-  :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
-  border: 0;
-}
+// The shared border reset lives in components/_button-overrides.scss, which owns the list.

@@ -11,7 +11,9 @@
   top: 17px;
   bottom: 167px;
   width: 1px;
-  background: linear-gradient($c-violet-71, $c-purple-31);
+  background: linear-gradient(var(--v3), $c-violet-23);
+  /* The timeline draws its own horizontal stations, so this line is not shown. */
+  display: none;
 }
 
 .journey-dot {
@@ -35,15 +37,15 @@
 .chapter-card p {
   font-size: $fs-sm;
   line-height: 1.85;
-  color: $c-violet-73;
+  color: var(--ink);
   margin-bottom: $space-5;
 }
 
 .journey-next h3 {
-  font-size: $fs-2xl;
+  font-size: $fs-xl;
   letter-spacing: -0.04em;
-  color: $c-purple-37;
-  margin: $space-2 0;
+  color: var(--v5);
+  margin: $space-3 0 $space-2;
 }
 
 .journey-news .im img {

@@ -6,24 +6,4 @@
 #who-can-join .role[data-new="true"] {
   padding-right: $space-4;
 }
-#who-can-join .role .role-icon {
-  position: relative;
-}
-body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
-  right: -7px;
-  bottom: -6px;
-  top: auto;
-  transform: none;
-  font-size: 12px;
-  padding: $space-1 $space-1;
-  border-radius: $radius-xs;
-  background: var(--v3);
-  color: $c-white;
-  letter-spacing: 0.06em;
-}
-@include below-tablet {
-  body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
-    right: -6px;
-    bottom: -5px;
-  }
-}
+/* The role icon and badge geometry now live in components/_roles-grid.scss. */
