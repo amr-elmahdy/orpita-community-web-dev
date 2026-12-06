@@ -241,6 +241,9 @@ async function readHostState(page, { hover, read }, index) {
 // stuck or infinite transition cannot hang the run. Reading the end state is the
 // difference between a real change and a mid-transition number.
 async function settleTransition(page, { hover, read }, cap = 2500) {
+  // Under mode A no element declares a transition, so there is nothing to wait
+  // out: the wait exists to read an end state, and mode A makes every read one.
+  if (MODE_A) return 0
   const ms = await page.evaluate(
     ({ hover, read, cap }) => {
       const host = document.querySelector(hover)
