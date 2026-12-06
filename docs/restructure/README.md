@@ -139,3 +139,10 @@ Two consequences.
 
 The same blindness ran the other way on the arrow sizes: the baseline recorded the drifted values,
 so a green comparison certified a tree that differed from main on 208 rows.
+
+## Conventions for anyone working here
+
+Probes and one-off scripts never enter the repo. Write them under /tmp or a gitignored path, so a
+stray `git add -A` cannot pick one up. Commits stage named paths, and the working tree is listed
+before every commit. scripts/_tmp_sp.mjs reached three pushed commits on 2026-12-06 because a `rm`
+sat in a shell call that failed before it ran, and the following `git add -A` took the file in.
