@@ -5,8 +5,8 @@ import type { Messages } from "@/i18n";
 import { teamBoard } from "@/data/team";
 import WhoWeAre from "./WhoWeAre";
 import TeamCard from "../../shared/TeamCard";
-import HowWeWork from "../../home/HowWeWork";
-import Join from "../../home/Join";
+import HowWeWork from "../../shared/HowWeWork";
+import Join from "../../shared/Join";
 
 const STATS = [
   { value: "52+", label: "Participants" },

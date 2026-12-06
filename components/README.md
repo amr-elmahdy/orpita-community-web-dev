@@ -5,7 +5,11 @@ React components, grouped by where they are used.
 ```
 components/
   home/     one file per section of the home page
-  shared/   used on every page: Nav, Footer, Arrow, ExtArrow, ScrollProgress, PauseChip
+  shared/   used by more than one page: the chrome every page wears (Nav, Footer,
+            PageShell, PageHero, ScrollProgress, BackToTop, PauseChip, DiscordWidget),
+            the small parts (Arrow, ExtArrow, Select, Pager, TeamCard, ModalDialog), the
+            hooks, and the sections two pages share (HowWeWork, Join, WorkCycle,
+            WorkMascot, RolesGrid, WorkArt)
   page/     inner pages
     GamePage.tsx, ArticlePage.tsx   page templates (they pick and order the blocks)
     Blocks.tsx, Icons.tsx   building blocks shared by both templates
@@ -16,11 +20,13 @@ components/
 
 ## Server and client components
 
-Components are server components by default and are rendered to HTML at build time (the site is a static export). A file starts with `"use client"` only when it needs state, effects, browser APIs or event handlers: for example `home/Hero*`, `home/Games`, `home/Timeline`, `home/WorkCycle`, the game page's gallery, ratings and comments, and the Games page's featured slider, grid and dropdowns.
+Components are server components by default and are rendered to HTML at build time (the site is a static export). A file starts with `"use client"` only when it needs state, effects, browser APIs or event handlers: for example `home/Hero*`, `home/Games`, `home/Timeline`, `shared/WorkCycle`, the game page's gallery, ratings and comments, and the Games page's featured slider, grid and dropdowns.
 
 ## Conventions
 
 - One component per file; the file name is the component name (`GameHero.tsx` exports `GameHero`).
+- A component lives where its callers are. `home/` is the home page's own sections, so nothing outside
+  `home/` imports from it; a section two pages show moves to `shared/`.
 - Text never lives in a component. It comes from `i18n/` (English) or `content/` (game and article data). Components receive the locale and messages as props.
 - Class names follow the style folder: `gp-` game page, `ar-` article, `gm-` Games page. The matching styles are in `styles/pages/...`.
 - Large artwork or lookup tables go in their own file (for example `page/game/AvatarGlyphs.tsx`, `shared/panorama.ts`).
