@@ -1,0 +1,86 @@
+# Duplicates: one writer per selector
+
+A duplicate here means one selector written in two or more files in the same media context. Those are
+the ones where the file import order silently decides which declaration wins, so an edit in the file
+you think owns the rule can have no effect at all. The same selector written in different media
+contexts is not a duplicate, it is a responsive override, and those stay as they are.
+
+## How the number is counted
+
+The audit script in `scripts/css-audit.mjs` used to count any line that ended in a brace, so it counted
+`@include below-tablet` lines, keyframe steps and the tail of a multi-line selector list as selectors.
+On the same tree that gave 171. It now walks the braces, joins nesting the way Sass does, splits
+selector lists only on commas outside parentheses, skips keyframe blocks, strips the identity prefix
+and keys every selector by the media context it is written in. The same tree gives 100, which is the
+number this queue works from. The budget file carries that number with a note saying why it moved.
+
+Of the 100, 23 belong to the other lanes (the nav and footer family, the work-cycle and glass-tabs
+files, `.game-dossier`, `.role-icon`, `.journey-next h3`, `.jam-results strong`, `.journey:before`, and
+the bare `h1`, `h2`, `html`, `body` and `main` rules that live in `styles/base/foundation/_core.scss`).
+That leaves 74 for this lane. 16 of those have writers in files on both sides of the split, so they
+are held as a third queue rather than shared between two agents.
+
+## The bar every fold has to clear
+
+1. **Identical built site.** Every element on all 24 page snapshots at 390 and 1280 computes the same
+   values afterwards. The baseline was captured from the browser, not from the source.
+2. **Same media context.** The selector's rules must sit in the same media contexts before and after.
+   The element comparison runs without hover and without reduced motion, so a rule that escapes its
+   `@media (hover: hover)` block passes the first check and still breaks hover.
+3. **No new forced declarations.** `!important` is counted in the compiled sheet before and after.
+
+The generator emits one block per source rule, in the order the sheet resolves it, wrapped in that
+rule's own media context. Merging a selector's writes into a single rule does not work: Sass always
+emits a rule's media blocks after its root declarations, so a root declaration from a later file stops
+beating an earlier file's media declaration. That is not theoretical, it moved three declarations on
+`.h9-desc` (the hero sat 4px lower) before the generator was changed.
+
+## What has moved so far
+
+Each row is one commit on `s19-rewrite`: the subject whose ownership moved, the owner file it moved
+into, and the files that no longer write it.
+
+| subject | owner file | written before in |
+|---|---|---|
+| `#hero10-wave canvas` | `styles/components/_hero-wave.scss` | `home/hero/_brand-artwork.scss`, `home/hero/_pause-and-stat-labels.scss` |
+| `#story .journey-news .nc-copy` | `styles/components/_journey-news.scss` | `home/story/_archive-previews.scss`, `home/story/_news-cards.scss` |
+| `.h9-acts` | `styles/components/_hero9-text.scss` | `home/hero/_brand-artwork.scss`, `home/hero/_stats-and-buttons.scss` |
+| `.h9-desc` | `styles/components/_hero9-text.scss` | `home/hero/_content-height.scss`, `home/hero/_brand-artwork.scss`, `home/hero/_stats-and-buttons.scss`, `identity/page-theme/_type.scss` |
+| `.hero9 .h9-final` | `styles/components/_hero9-text.scss` | `home/hero/_brand-artwork.scss`, `identity/page-theme/_hero-chrome.scss` |
+| `.hero9 p` | `styles/components/_hero9-text.scss` | `home/hero/_brand-artwork.scss`, `identity/page-theme/_type.scss` |
+| `.hero9.type-variant .h9-middle` | `styles/components/_hero9-text.scss` | `home/hero/_content-height.scss`, `home/hero/_stats-and-buttons.scss` |
+| `.hero9.type-variant .h9-top` | `styles/components/_hero9-text.scss` | `home/hero/_brand-artwork.scss`, `home/hero/_stats-and-buttons.scss` |
+| `.journey` | `styles/components/_journey.scss` | `home/story/_timeline.scss` |
+| `.journey-news .im` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
+| `.journey-news .nc` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
+| `.journey-news .nc-copy p` | `styles/components/_journey-news.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss`, `identity/page-theme/_type.scss` |
+| `.journey-step` | `styles/components/_journey-step.scss` | `home/story/_journey.scss`, `home/story/_timeline.scss` |
+| `.journey-step:nth-last-child(2):before` | `styles/components/_journey-step.scss` | `home/story/_archive-previews.scss`, `home/story/_timeline.scss` |
+
+## Exceptions, with the reason each one is left alone
+
+- **`.journey-news .nc-copy`** is held, not folded. Folding it moved `padding-top` from 16px to 20px on
+  `/en/games/the-last-lantern` at 1280, on a `.nc-copy` inside `.journey-news` on the games page. The
+  competing write is on the game news card, not the story page, so the fold has to take that
+  occurrence too or keep the value it wins with. Held until that is understood, not patched.
+- **`.journey`** was folded and left the duplicate count unchanged. Its second write was inside a
+  shared selector list, which the audit does not count as a duplicate. The fold is still right: one
+  fewer writer. The metric is not the goal.
+- **`.gp-id h1`** shares one forced reduced-motion rule with `.gp-icon` and `.gp-meta`. Folding it alone
+  put a second forced declaration in the compiled sheet for the same effect, so it waits for that
+  group rule to be handled as a unit.
+- **`#join.closing-connect h2.section-title + p`** is a sibling compound, not the heading element, and
+  has the same shape as `.gp-id h1`: it moves with its neighbour, not alone.
+
+## A note on rule counts
+
+Some folds make the rule count rise while the duplicate count falls. Splitting a shared selector list
+into one rule per selector, and emitting one block per source rule, both produce more rules for the
+same declarations. The audit line that matters for this queue is the duplicate count; the rule count
+is watched so it never rises without a reason written down.
+
+## Where the numbers stand
+
+Duplicate selectors: 100 at the start of the queue, 78 at the time of writing. Files 166, rules 2314.
+Every fold above is guard-identical on the 24 snapshots, and each commit names its own media-context
+result.
