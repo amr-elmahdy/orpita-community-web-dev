@@ -38,14 +38,42 @@ is about 90 seconds including the build, not a fixed property of the guard.
 
 Confirmed harness nondeterminism: the 08:54 capture at `59134e2` recorded `/en/games` at 1280
 with `div.wrap` side margins `0px` rather than `90px`; a rebuild and repeat capture agreed, and another
-lane saw the same issue on another page. Nothing in the tree was fixed. The guard update merged from
-`5273426` now waits for fonts and stable document dimensions, then requires two reads to agree before
-using a capture. Four failed pairs stop the run and preserve both reads. This supersedes the manual
-second-capture rule for 1280 `div.wrap` differences; no specific underlying timing cause was proved.
+lane saw the same issue on another page. The capture was taken mid-settle. The harness fix landed in
+`5273426`: wait for fonts and stable scroll dimensions, then require two reads to agree before using
+a capture. Four failed pairs stop the run and preserve both reads. The harness issue is fixed; no
+site styling was changed. This supersedes the manual second-capture rule.
 
 What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
 states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
 and without the site's scripts. Those folds carry a separate hover pass.
+
+## Forced-declaration measurement
+
+At `a1119e5`, the built CSS contains **19 forced declarations**. Count declarations, not selectors:
+parse every built CSS chunk with PostCSS and count `walkDecls` entries whose `important` flag is true.
+This includes nested media and keyframe contexts, ignores comments and counts a selector list once.
+Expanded Sass and minified Next output both give 19. `node scripts/css-audit.mjs` instead reports 21
+raw source mentions, including comments at `components/_buttons.scss:307` and
+`pages/join/join/_hero.scss:28`. Follow-up for the audit owner: label or correct that source-mention
+metric. Nobody changes `css-audit.mjs` during this stage. Historical 19 counts below refer to compiled
+CSS, not raw source mentions.
+
+## Duplicate-keyframe audit
+
+Run `node scripts/keyframes-audit.mjs`. At `d1d747a`: 48 names, 50 source definitions, two duplicated
+names. A duplicated keyframe name is replaced wholesale by the later definition, invisible to the
+reduced-motion guard. The proof must include compiled definition count and a live keyframe read.
+`work-mascot-float` differs: the earlier 50% -3px loses to the later endpoints 0px and 50% -9px. Its
+planned deletion should leave 49 definitions and one duplicate. `orpBreath` is the harmless variant:
+identical bodies, redundant ownership, retained compiled definition at traversal position 1463 in
+`d1d747a`; both copies stay with the hero lane. Counts and positions belong to that tip, not future
+builds. The audit script is source inventory, not a substitute for the compiled and live proof.
+
+## Current deferrals
+
+`.work-panel p` is deferred to the element and typography pass. The shared comma list in
+`identity/page-theme/_type.scss` sets colour for hero description, step, news and chapter paragraphs
+too; choosing its owner means choosing for all of them. The list stays whole and untouched.
 
 ## What has moved so far
 
@@ -76,6 +104,19 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | this commit | `@keyframes orpPanelOut` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
 | `146ae7d` | the two dead `.work-phase.is-active` copies, `border-color` and `box-shadow` | nothing moves; both are deleted | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss` |
 | this move commit | `.work-phase` root and below-tablet rules, completing the phase unit | `components/_work-panels.scss` | `home/work-cycle/_accents-and-art.scss` |
+
+| this art commit | `.phase-art` plus SVG descendants | `components/_phase-art.scss` | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_accents-and-art.scss` |
+
+This phase-art commit moves five writer blocks for `.phase-art` and its SVG descendants from
+`home/work-cycle/_phase-tabs.scss` and `_accents-and-art.scss` to `components/_phase-art.scss`.
+Root sizing, max-width 759 cropping, root SVG sizing, max-width 759 SVG oversizing and root filter
+keep their media contexts and declarations. No hover, forced declaration or identity copy. The panel
+compound remains a separate unit until its own commit. At this commit against `a1119e5`: repo guard
+identical, 48 snapshots and 17392 elements; compiled forced declarations 19 to 19, hover entries 97
+to 97 with context and declarations identical, and 44 component imports matched by name to 44 files.
+Supplementary art/SVG computed values agree at 390/759/760/768/899/1280.
+What the guard cannot see: animated art paint
+and JS state changes; no art animation definition is changed by this fold.
 
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against

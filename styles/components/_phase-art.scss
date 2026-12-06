@@ -1,0 +1,30 @@
+@use "../base/tokens" as *;
+
+.phase-art {
+  display: block;
+  width: 100%;
+  height: 137px;
+  margin-top: $space-6;
+  overflow: visible;
+}
+.phase-art svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+@include below-tablet {
+  .phase-art {
+    height: 150px;
+    margin-top: $space-5;
+    overflow: hidden;
+  }
+  .phase-art svg {
+    width: 170%;
+    margin-left: -35%;
+  }
+}
+
+.phase-art {
+  filter: drop-shadow(0 0 12px $c-purple-9);
+}
