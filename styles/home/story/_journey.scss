@@ -71,10 +71,7 @@
   margin-top: $space-3;
   color: $c-violet-73;
 }
-.journey-news .nc {
-  display: block;
-  text-decoration: none;
-}
+
 .journey-news .nc-copy {
   padding: $space-5;
 }
@@ -128,10 +125,7 @@
   
 
   
-  .journey-news .nc {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
+  
   .journey-news .nc-copy {
     padding: $space-4;
   }

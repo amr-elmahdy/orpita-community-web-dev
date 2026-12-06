@@ -23,3 +23,24 @@
       padding: 0;
     }
   }
+
+
+// The journey news card.
+
+  .journey-news .nc {
+    display: block;
+    text-decoration: none;
+  }
+
+  @include below-tablet {
+    .journey-news .nc {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+
+  @include below-tablet {
+    .journey-news .nc {
+      min-width: 0;
+    }
+  }
