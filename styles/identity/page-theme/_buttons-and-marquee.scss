@@ -25,20 +25,19 @@ body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   color: $c-white;
   border: 0;
 }
-body[data-ui="identity"] .mq {
-  background: linear-gradient(
-    90deg,
-    var(--bg),
-    $c-violet-8 50%,
-    var(--bg)
-  );
-  
-}
+
 body[data-ui="identity"] .mq .mqt span,
 body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
   color: var(--mute);
 }
-body[data-ui="identity"] .mqt span:after {
+.mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--v3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--v3);
+  display: none;
   background: $c-accent-mid;
   box-shadow: 0 0 14px $c-accent-mid;
 }

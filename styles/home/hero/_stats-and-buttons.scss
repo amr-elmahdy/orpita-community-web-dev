@@ -4,18 +4,13 @@
 /* v22: a quiet stats row and one shared glass-button system. */
 .hero9.type-variant .h9-top {
   font-size: 0.64em;
-}
-.hero9.type-variant .h9-middle {
-  font-size: 0.42em;
-  max-width: 760px;
-  line-height: 1.45;
-}
-.hero9 {
-  padding-top: 136px;
-  padding-bottom: 90px;
-  min-height: max(844px, 100svh);
+  line-height: 1.4;
 }
 .h9-desc {
+  color: $c-violet-73;
+  animation: rise9 0.8s 1.15s both;
+  margin-top: $space-6;
+  max-width: 570px;
   margin: $space-5 auto $space-6;
   font-size: $fs-base;
   line-height: 1.8;
@@ -64,12 +59,9 @@
   translate: 3px 0;
 }
 .h21-stats {
-  max-width: 650px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: $space-5 $space-2 0;
-  border-top: 1px solid var(--line);
   gap: $space-3;
 }
 .h21-stats div {
@@ -91,10 +83,6 @@
   color: $c-violet-73;
 }
 @include below-desktop {
-  .hero9 {
-    min-height: max(870px, 100svh);
-    padding: 125px $space-4 95px;
-  }
   .hero9.type-variant .h9-top {
     font-size: 0.75em;
   }
@@ -103,10 +91,9 @@
     max-width: 345px;
   }
   .h9-desc {
-    font-size: $fs-xs;
-    max-width: 335px;
-    margin: $space-6 auto;
-  }
+  font-size: $fs-xs;
+  margin: $space-6 auto;
+}
   .h9-acts {
     gap: $space-2;
     margin-bottom: $space-6;

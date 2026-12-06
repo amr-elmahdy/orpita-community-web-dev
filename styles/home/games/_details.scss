@@ -33,7 +33,13 @@
   );
 }
 .info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   padding: $space-6 $space-6;
+  z-index: $z-3;
+  display: grid;
   gap: $space-2;
 }
 .info h3 {
@@ -61,19 +67,8 @@
 }
 .game-dossier {
   min-height: 100%;
-  padding: $space-7 $space-7 $space-6;
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  background: linear-gradient(140deg, $c-purple-8, $c-purple-1);
-  box-shadow: inset 0 1px $c-purple-7;
-  backdrop-filter: blur(24px);
 }
-.game-dossier h3 {
-  line-height: 1.18;
-  letter-spacing: -0.045em;
-  color: $c-purple-38;
-  margin: $space-3 0 $space-3;
-}
+
 .game-dossier dl {
   margin: $space-5 0 $space-5;
   border-top: 1px solid var(--line);
@@ -89,29 +84,23 @@
 }
 @include desktop-up {
   .gs {
-    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
-    gap: $space-6;
-    align-items: start;
-  }
-  .gside {
-    align-self: stretch;
-    display: block;
-    padding-bottom: 48px;
-  }
-  .gstage {
-    aspect-ratio: 1.4;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
+  gap: $space-6;
+  align-items: start;
+}
+
   .gthumbs {
-  }
-  .gt {
-    aspect-ratio: 1.7;
-  }
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: $space-4;
+}
+
 }
 @include below-desktop {
   .info {
-    padding: $space-6;
-    gap: $space-2;
-  }
+  padding: $space-6;
+  gap: $space-2;
+}
   .info h3 {
     font-size: $fs-2xl;
   }
@@ -133,8 +122,7 @@
     line-height: 1.85;
     max-width: 310px;
   }
-  .gside {
-  }
+
 }
 @include below-tablet {
   .how-heading h2 {
@@ -174,19 +162,16 @@
     );
   }
   .info {
-  }
+
+}
   .info h3 {
     font-size: $fs-2xl;
   }
   .info p {
     max-width: 260px;
   }
-  .gstage {
-    border-radius: $radius-xl;
-  }
+
 }
-
-
 
 // moved here so this component has a single owner
 .gt i {
@@ -195,16 +180,11 @@
 .gt.on i {
   animation: none;
 }
-.gt {
-  --game-progress: 0;
-}
+
 .gt.on .thumb-progress rect {
   opacity: 1;
 }
-.gt.on {
-  border-color: $c-purple-18;
-  box-shadow: 0 10px 28px -16px $c-violet-31;
-}
+
 .dossier-scroll {
   height: 100%;
   overflow-y: auto;
@@ -307,6 +287,15 @@ a.btn:not(.s) {
   gap: $space-3;
 }
 .btn:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
+  transform: skewX(-22deg);
+  transition: left 0.8s var(--ease);
   display: none;
 }
 .btn:hover:not(.s) {
@@ -317,6 +306,9 @@ a.btn:not(.s) {
   transform: translateX(4px);
 }
 .btn.s {
+  background: linear-gradient(135deg, $c-white-14, $c-white-05);
+  box-shadow: inset 0 0 0 1px $c-white-26;
+  backdrop-filter: blur(10px);
   border: 0;
   background: $c-violet-20;
   box-shadow: none;

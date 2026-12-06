@@ -19,10 +19,19 @@ body[data-ui="identity"] .work-tab[aria-expanded="true"] {
   border: 0;
 }
 
-body[data-ui="identity"] {
+body {
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-12, transparent 72% );
+  color: var(--ink);
+  font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page shorter than the screen puts the footer on the bottom edge instead of ending mid-screen. Flex, not position: fixed, so it still follows the content on long pages and never covers anything. */ display: flex;
+  flex-direction: column;
+  position: relative;
   position: relative;
 }
-body[data-ui="identity"]::before {
+body::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -43,7 +52,7 @@ body[data-ui="identity"]::before {
   background-size: 100% 100%, 56px 56px, 56px 56px;
   background-position: 0 0, -28px 0, -28px 0;
 }
-body[data-ui="identity"]::after {
+body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -54,14 +63,5 @@ body[data-ui="identity"]::after {
     $c-clear 0,
     $c-indigo-11 45%,
     var(--bg) 90%
-  );
-}
-body[data-ui="identity"] .hero9 {
-  background: linear-gradient(
-    to top,
-    $c-violet-56 0,
-    $c-violet-53 32%,
-    $c-indigo-5 60%,
-    $c-clear 85%
   );
 }

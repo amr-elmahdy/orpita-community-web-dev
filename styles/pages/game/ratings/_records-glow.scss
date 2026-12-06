@@ -2,6 +2,19 @@
 @use "../../../base/tokens";
 /* Records: same border for every card, tilt + glow, sparkles */
 .gp-records li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: $space-3 $space-2 $space-4;
+  border: 1px solid var(--line);
+  border-radius: $radius-xl;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--v4) 14%, transparent), transparent 70%), $c-white-06;
+  box-shadow: inset 0 1px $c-white-14;
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.25s var(--ease), border-color 0.35s, box-shadow 0.35s;
   will-change: transform;
@@ -15,10 +28,13 @@
 }
 @include hover {
   .gp-records li:hover {
-      transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
-      box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
-      animation: gp-ring 2.4s ease-in-out infinite;
-    }
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--v4) 67%, transparent);
+  box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--v4) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 27%, transparent), inset 0 1px $c-white-22;
+  transform: perspective(700px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+  box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--v4) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--v4) 53%, transparent), inset 0 1px $c-white-22;
+  animation: gp-ring 2.4s ease-in-out infinite;
+}
 }
 .gp-spark {
   transform-box: fill-box;

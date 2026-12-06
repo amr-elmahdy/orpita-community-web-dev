@@ -26,12 +26,12 @@ body[data-ui="identity"] nav {
   .orp-word {
     display: block;
   }
-  body[data-ui="identity"] nav > img {
+  nav > img {
     margin-inline-end: 0;
   }
 }
 @include tablet-up {
-  body[data-ui="identity"] nav .nl {
+  nav .nl {
     gap: $space-1;
     display: flex;
   }
@@ -55,7 +55,7 @@ body[data-ui="identity"] nav .nl a:is(:hover, :focus-visible) {
   body[data-ui="identity"] nav .nr {
     gap: $space-2;
   }
-  body[data-ui="identity"] nav .btn.sm {
+  nav .btn.sm {
     padding: $space-2 $space-3;
     white-space: nowrap;
   }

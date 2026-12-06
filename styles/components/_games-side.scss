@@ -1,0 +1,16 @@
+@use "../base/tokens" as *;
+
+// The dossier column beside the stage, on the home games showcase. It is hidden
+// until there is room for two columns, then it takes the height of the stage.
+.gside {
+  display: none;
+}
+
+@include desktop-up {
+  .gside {
+    display: block;
+    gap: $space-3;
+    align-content: start;
+    align-self: start;
+  }
+}

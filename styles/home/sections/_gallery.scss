@@ -1,27 +1,9 @@
 @use "../../base/tokens" as *;
 
-.amb {
-  position: absolute;
-  inset: -10% -5%;
-  background-size: cover;
-  background-position: center;
-  filter: blur(90px) saturate(1.5);
-  opacity: 0.28;
-  transition: background-image 0.8s;
-  z-index: $z-below;
-}
 .gs {
   position: relative;
 }
-.gstage {
-  aspect-ratio: 4/5;
-  border-radius: $radius-xl;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: $c-violet-57;
-  box-shadow: 0 50px 100px -40px $c-indigo-12;
-  transform-style: preserve-3d;
-}
+
 .slide {
   position: absolute;
   inset: 0;
@@ -60,15 +42,7 @@
     transparent 65%
   );
 }
-.info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: $space-5;
-  z-index: $z-3;
-  display: grid;
-}
+
 .info > * {
   opacity: 0;
   transform: translateY(16px);
@@ -95,18 +69,7 @@
   gap: $space-2;
   margin-top: $space-3;
 }
-.gt {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: $radius-md;
-  padding: 0;
-  background: $c-white-08;
-  overflow: hidden;
-  cursor: pointer;
-  aspect-ratio: 1;
-  transition: 0.4s var(--ease);
-  color: inherit;
-}
+
 .gt img {
   position: absolute;
   inset: 0;
@@ -127,6 +90,4 @@
   transform: translateY(-4px);
   box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent);
 }
-.gside {
-  display: none;
-}
+

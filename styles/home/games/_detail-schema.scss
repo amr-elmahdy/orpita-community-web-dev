@@ -27,22 +27,16 @@
 }
 .game-dossier {
   min-height: 650px;
-  padding-top: $space-6;
 }
 .game-dossier h3 {
   min-height: 66px;
-  display: flex;
-  align-items: center;
-  margin: $space-1 0 $space-2;
 }
 .game-dossier dl > div {
   padding: $space-2 0;
   min-height: 36px;
   align-items: center;
 }
-.gside {
-  padding-bottom: 0;
-}
+
 @include desktop-up {
   .game-dossier {
     height: var(--game-panel-height, 620px);
@@ -53,9 +47,6 @@
     scrollbar-color: $c-purple-20 transparent;
   }
 
-  .gside {
-    align-self: start;
-  }
   .game-actions {
     gap: $space-2;
   }

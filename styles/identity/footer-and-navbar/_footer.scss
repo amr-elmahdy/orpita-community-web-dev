@@ -8,7 +8,7 @@ body[data-ui="identity"] footer.orp-footed {
   padding: 0 0 $space-6;
   margin-top: $space-9;
 }
-body[data-ui="identity"] footer.orp-footed > .wrap {
+footer.orp-footed > .wrap {
   display: none;
 }
 body[data-ui="identity"] .orp-foot {
@@ -24,11 +24,7 @@ body[data-ui="identity"] .orp-foot {
   position: relative;
   
 }
-.orp-foot .of-top {
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 1.25fr;
-  gap: $space-8;
-}
+
 .orp-foot .of-brand img {
   height: 34px;
   display: block;
@@ -116,8 +112,8 @@ body[data-ui="identity"] .orp-foot {
   }
 
   .orp-foot .of-dc {
-    grid-column: 1/-1;
-  }
+  grid-column: 1/-1;
+}
 
 
   .orp-foot .of-col a {

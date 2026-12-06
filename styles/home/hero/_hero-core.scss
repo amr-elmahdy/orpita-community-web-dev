@@ -33,10 +33,7 @@ h1 {
 }
 /* ===== marquee ===== */
 .mq {
-  border-block: 1px solid var(--line);
   padding: $space-5 0;
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
 }
 .mqw {
   will-change: transform;
@@ -59,14 +56,7 @@ h1 {
   -webkit-text-stroke: 1px $c-white-40;
   white-space: nowrap;
 }
-.mqt span:after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  background: var(--v3);
-  transform: rotate(45deg);
-  box-shadow: 0 0 16px var(--v3);
-}
+
 .mqt span:nth-child(even) {
   color: $c-white-2e;
   -webkit-text-stroke: 0;

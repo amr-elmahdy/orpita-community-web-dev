@@ -67,22 +67,10 @@
   font-size: $fs-2xs;
 }
 .journey-next {
-  margin-top: $space-2;
   padding: 62px $space-4 $space-5;
 }
-.journey-next:before {
-  content: "";
-  position: absolute;
-  left: -31px;
-  top: 0;
-  height: 79px;
-  border-left: 1px dashed var(--line);
-}
-.journey-next .journey-dot {
-  top: 79px;
-  border-style: dashed;
-  box-shadow: 0 0 0 6px $c-ink-deep;
-}
+
+
 .journey-next h3 {
   font-size: $fs-2xl;
   letter-spacing: -0.04em;
@@ -130,10 +118,7 @@
   width: 100%;
   object-fit: cover;
 }
-.journey-all {
-  text-align: center;
-  margin-top: $space-7;
-}
+
 #story > .wrap > .sh p {
   font-size: $fs-base;
   color: var(--mute);
@@ -191,18 +176,9 @@
   .journey-next {
     padding: $space-9 $space-2 $space-4;
   }
-  .journey-next:before {
-    left: -22px;
-    height: 70px;
-  }
+  
 
-  .journey-news .news {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: $space-3;
-    padding-bottom: $space-4;
-  }
+  
   .journey-news .nc {
     flex: 0 0 82%;
     scroll-snap-align: start;
@@ -250,10 +226,7 @@
   border-radius: $radius-lg $radius-lg 0 0;
   overflow: hidden;
 }
-.journey-news .news {
-  scrollbar-width: thin;
-  scrollbar-color: $c-purple-21 transparent;
-}
+
 .journey-news .news::-webkit-scrollbar {
   height: 3px;
 }

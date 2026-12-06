@@ -3,9 +3,7 @@
 // --- quiet-light ---
 // Hero refinements, wave volume, mascots and the stats row.
 /* v6: quiet, page-anchored light. No pointer tracking, particles or scan wave. */
-body {
-  position: relative;
-}
+
 .quiet-bg {
   position: absolute;
   inset: 0;
@@ -56,15 +54,11 @@ body {
   padding: 0;
   gap: 0;
 }
-.mqt span:after {
-  display: none;
-}
+
 .mqt span:nth-child(n + 6) {
   display: none;
 }
-.sh {
-  position: relative;
-}
+
 .cta:before {
   opacity: 0.3;
 }

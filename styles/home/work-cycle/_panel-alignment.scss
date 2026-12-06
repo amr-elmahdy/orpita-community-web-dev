@@ -3,16 +3,11 @@
 // --- panel-alignment ---
 /* v25: top alignment and equal-height desktop panels. */
 @include tablet-up {
-  .workflow {
-    grid-template-rows: 104px 104px 1fr;
-  }
+  
   .work-phase .work-tab {
     margin-top: 0;
   }
-  .work-panel {
-    height: var(--work-panel-height, 480px);
-    min-height: 480px;
-  }
+  
   .work-panel .phase-art {
     position: absolute;
     bottom: 26px;
@@ -25,6 +20,9 @@
   font-variant-numeric: tabular-nums;
 }
 .h21-stats {
+  max-width: 650px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
   animation: rise9 0.8s 1.45s both;
 }
 @include reduced-motion {

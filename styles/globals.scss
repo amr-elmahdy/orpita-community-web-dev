@@ -68,3 +68,14 @@
 @use "identity/nav-groups" as nav-groups;
 @use "identity/nav-direct-links" as nav-direct-links;
 @use "identity/phone-fixes" as phone-fixes;
+
+// The component layer, last of all: one file per component, the only place that
+// styles its own selectors. A component rewritten here has had its rules taken
+// out of the layers above, so what is left above is history, not cascade.
+@use "components/games-stage";
+@use "components/games-side";
+@use "components/games-thumbs";
+@use "components/games-ambient";
+@use "components/games-pause-chip";
+@use "components/game-ratings-grid";
+@use "components/closing-paths";
