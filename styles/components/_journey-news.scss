@@ -44,3 +44,25 @@
       min-width: 0;
     }
   }
+
+
+// The journey news card copy inside the story section.
+
+  @include below-tablet {
+    #story .journey-news .nc-copy {
+      padding: $space-4;
+    }
+  }
+
+  #story .journey-news .nc-copy {
+    padding: $space-6;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  @include below-tablet {
+    #story .journey-news .nc-copy {
+      padding: $space-5;
+    }
+  }
