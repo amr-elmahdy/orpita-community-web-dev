@@ -103,8 +103,6 @@ body main > #join.closing-connect {
   }
 
   #join.closing-connect {
-    width: calc(100% - 40px);
-    margin: $space-10 auto $space-8;
     border-radius: $radius-xl;
   }
 
@@ -112,5 +110,14 @@ body main > #join.closing-connect {
 
   #join .closing-intro {
     margin-bottom: $space-6;
+  }
+}
+
+/* The tablet band (760-899) keeps the desktop width; only below the tablet
+   breakpoint does the card go narrow. Same values the base rule had. */
+@include below-tablet {
+  #join.closing-connect {
+    width: calc(100% - 40px);
+    margin: $space-10 auto $space-8;
   }
 }
