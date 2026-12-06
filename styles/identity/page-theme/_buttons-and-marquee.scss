@@ -25,15 +25,7 @@ body[data-ui="identity"] .info .game-actions .btn:not(.s) {
   color: $c-white;
   border: 0;
 }
-.mq {
-  background: linear-gradient(
-    90deg,
-    var(--bg),
-    $c-violet-8 50%,
-    var(--bg)
-  );
-  
-}
+
 body[data-ui="identity"] .mq .mqt span,
 body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
   color: var(--mute);

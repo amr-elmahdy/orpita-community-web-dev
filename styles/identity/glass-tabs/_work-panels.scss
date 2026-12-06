@@ -3,6 +3,12 @@
 @use "../../base/tokens" as *;
 
 .mq {
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
+  position: relative;
+  padding-bottom: $space-8;
+  background: linear-gradient( 90deg, var(--bg), $c-violet-8 50%, var(--bg) );
   border-block: 0;
 }
 

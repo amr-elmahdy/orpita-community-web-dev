@@ -33,10 +33,7 @@ h1 {
 }
 /* ===== marquee ===== */
 .mq {
-  border-block: 1px solid var(--line);
   padding: $space-5 0;
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--bg), $c-white-05, var(--bg));
 }
 .mqw {
   will-change: transform;
