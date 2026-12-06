@@ -257,3 +257,63 @@ pages and the two news pages, 36 elements in all, same count on both builds.
 
 It was still a live authored rule that was already overridden by order, and it is ours: the deletion
 is named here as this lane's. Restoring it would be a source-hygiene call, not a render change.
+
+## `.gm-dots` nesting: a known limit of the computed sweep
+
+The transition dots are a direct child of `.gm-feat` on both pages, and the tree is the same on both
+builds. Rendered (hydrated) and in the server HTML, on `/en/news/` and `/en/games/`:
+
+```
+news:  body > main.cp.gm.nw > section.gm-sec.gm-sec-feat > div.wrap > div.gm-feat.nw-feat > div.gm-dots
+games: body > main.cp.gm    > section.gm-sec.gm-sec-feat > div.wrap > div.gm-feat          > div.gm-dots
+```
+
+Server HTML and hydrated DOM agree on all four combinations (news/games x `ff6d283`/`2d322c6`). The
+five children of `.gm-feat` are the same list in the same order on both pages: `div.gm-pano`,
+`div.gm-feat-view`, `button.gm-arrow-prev`, `button.gm-arrow-next`, `div.gm-dots`.
+
+One shared component renders both: `components/shared/SliderControls.tsx:17` emits `div.gm-dots`, and
+it is called as the last child of the `.gm-feat` div from `components/page/news/NewsFeatured.tsx:78`
+(inside `div.gm-feat.nw-feat`, line 26) and `components/page/games/GamesFeatured.tsx:106` (inside
+`div.gm-feat`, line 28). Same component, same nesting, no prop and no page markup moves the dots out.
+The only difference between the two trees is the `nw-feat` class.
+
+This is pre-existing, not this lane's: `git blame` on all four lines (`NewsFeatured.tsx:26`, `:78`,
+`GamesFeatured.tsx:28`, `:106`) and on `SliderControls.tsx:17` gives the same commit on both builds,
+`edfd1942` (Amr Elmahdy, 2026-11-27 18:05:42). The only diff in these three files between `2d322c6`
+and `ff6d283` is an unrelated import path (`OverviewGame` from `@/content/games`).
+
+What actually differs between the pages is the empty space *inside* the card, not the nesting. In
+`styles/pages/games/_featured.scss` a `@include tokens.below-desktop` block (main:310-315,
+`ff6d283`:296-301, commit `fcef969`) does
+
+```
+.gm-feat:not(.nw-feat) .gm-slide-media { flex: 1 1 auto; min-height: 0; }
+```
+
+so on games the media band absorbs the leftover height and the panel sits on the card's bottom edge.
+The `:not(.nw-feat)` scope keeps news out of it, so on a short item the leftover of the tallest slide
+stays at the bottom of `.gm-feat-view`, below the button, inside the border. Measured on the merged
+build (`ff6d283`), gap from `.gm-slide-actions` bottom to the slide bottom:
+
+| width | news | games |
+| --- | --- | --- |
+| 360 | 54.9px on slides 0, 2, 3; 0 on 1, 4 | 0 on all four |
+| 390 | 54.9px on slides 0, 2, 3; 0 on 1, 4 | 0 on all four |
+| 430 | 0 on all five | 0 |
+| 600 | 21.7px on 0, 1, 3, 4; 0 on 2 | 0 |
+| 768 / 1024 / 1280 | 0 on all five | 0 |
+
+Identical numbers on main `2d322c6` at 390 and 1280. The dots sit outside `.gm-feat-view` on both
+pages: view bottom equals dots top, 0px overlap, and `elementFromPoint` at each dot centre returns
+the dot's own `button`.
+
+### The limit
+
+A computed sweep compares values. This one compared hundreds of values across two builds and reported
+"identical to main" for this component, and that was true and useless at the same time: a sweep never
+asks whether the tree itself is right. Two different trees that compute to the same numbers pass it,
+and a nesting fault passes it by construction. The question that would have found this - is the dots
+node where it should be, and where is the card's bottom edge relative to it - is a question about
+structure and about which element the eye is calling "the container", not about any computed value.
+Read the DOM path first when a fault is described in terms of what contains what.
