@@ -120,15 +120,19 @@ async function snapshot() {
           return parts.join('>')
         }
         const perTag = {}
-        els.forEach((el, i) => {
+        els.forEach((el) => {
           const cls = el.getAttribute('class') || ''
           // the Discord widget runs its own scripted cycle; its state is time, not CSS
           if (el.closest('.of-dc')) return
+          const tag0 = el.tagName.toLowerCase()
           if (cls || el.id) {
-            list.push([i, el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), read(el)])
+            // Keyed by path, not by document index: one element added by a script
+            // would otherwise shift every row after it and compare two different
+            // elements, which reads as a styling diff and is not one.
+            list.push([tag0 + '@' + pathOf(el), tag0 + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), read(el)])
             return
           }
-          const tag = el.tagName.toLowerCase()
+          const tag = tag0
           if (!tags.includes(tag)) return
           // Spread the budget across tags instead of taking the first N in document
           // order, so the end of a long page keeps its coverage.
@@ -136,10 +140,10 @@ async function snapshot() {
           if (perTag[tag] > perTagCap) { skipped += 1; return }
           list.push(['t:' + pathOf(el), tag, read(el)])
         })
-        const tagRows = list.filter(([k]) => typeof k === 'string')
+        const tagRows = list.filter(([k, sel]) => sel === sel.split('.')[0] && !sel.includes('#'))
         const kept = tagRows.length > cap ? tagRows.slice(0, cap) : tagRows
         const keptKeys = new Set(kept.map(([k]) => k))
-        return { rows: list.filter(([k]) => typeof k !== 'string' || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
+        return { rows: list.filter(([k, sel]) => !tagRows.includes([k, sel]) || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
       }, { props: PROPS, tags: TAG_ONLY, cap: TAG_CAP, perTagCap: TAG_PER_CAP })
       out[path + '@' + width] = rows.rows
       stats.push({ key: path + '@' + width, tagRows: rows.tagRows, kept: rows.keptTagRows })
@@ -176,16 +180,26 @@ if (SAVE) {
     const b = new Map(current[key].map(([i, sel, v]) => [i, [sel, v]]))
     for (const [i, [sel, va]] of a) {
       const other = b.get(i)
-      if (!other) continue
+      if (!other) {
+        diffs += 1
+        console.log(`${key} ${sel}: gone, the element list changed here`)
+        continue
+      }
       const [sel2, vb] = other
+      if (sel !== sel2) {
+        diffs += 1
+        console.log(`${key} ${sel} -> ${sel2}: a different element sits here now`)
+        continue
+      }
       if (va === vb) continue
       const pa = va.split('|'), pb = vb.split('|')
       const changed = pa.map((x, k) => (x === pb[k] ? null : [x, pb[k]])).filter(Boolean)
       if (!changed.length) continue
       diffs += changed.length
-      console.log(`${key} ${typeof i === 'number' ? '#' + i : i} ${sel}`)
+      console.log(`${key} ${i} ${sel}`)
       for (const [x, y] of changed) console.log(`    ${x}  ->  ${y}`)
     }
+    for (const i of b.keys()) if (!a.has(i)) { diffs += 1; console.log(`${key} ${b.get(i)[0]}: new element`) }
   }
   console.log(diffs === 0 ? 'identical: every element computes the same values' : `DIFFERENT: ${diffs} declaration(s) changed`)
   process.exit(diffs === 0 ? 0 : 1)
