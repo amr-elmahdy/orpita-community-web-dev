@@ -28,7 +28,6 @@ $c-indigo-9: #3c2f8294;
 $c-indigo-11: #040316a6;
 $c-indigo-12: #5b3df5cc;
 $c-indigo-14: #0b0725;
-$c-indigo-17: #2a1a8c;
 $c-indigo-18: #3a3268;
 $c-indigo-19: #41358a;
 $c-indigo-21: #4752c4;
@@ -47,9 +46,7 @@ $c-ink-13: #2f3136;
 $c-ink-14: #40444b;
 $c-ink-15: #8e9297;
 $c-ink-16: #b9bbbe;
-$c-ink-17: #d2d3da;
 $c-ink-18: #dcddde;
-$c-ink-19: #f5f0f8;
 
 // magenta
 $c-magenta: #ff5cc8;
@@ -145,7 +142,6 @@ $c-violet-56: #090615f7;
 $c-violet-57: #120c2e;
 $c-violet-58: #1b1145;
 $c-violet-60: #4c2fb0;
-$c-violet-61: #6a46b8;
 $c-violet-62: #6d4ae0;
 $c-violet-63: #6f5fa0;
 $c-violet-64: #805bc9;
@@ -190,14 +186,9 @@ $c-white-40: #ffffff40;
 $c-white-09: #ffffff09;
 
 // Theme stops the custom properties in :root read, so no colour is written outside this file.
-$c-indigo-25: #040316;
-$c-indigo-26: #4a2fe0;
-$c-violet-83: #b9a4ff;
-$c-violet-84: #ede8ff;
 
 // Accent and ink, named by the job they do. Now aliases onto the palette above.
 $c-black: #000000;
-$c-accent: #c9b8ff;
 $c-accent-text: #d9c2f3;
 $c-accent-mid: #9b7be6;
 $c-ink-pale: #e6e0f5;

@@ -86,7 +86,7 @@
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 * (1 - var(--game-progress)));
   opacity: 0;
-  stroke: $c-accent;
+  stroke: var(--accent);
 
   @include desktop-up {
     rx: 9px;

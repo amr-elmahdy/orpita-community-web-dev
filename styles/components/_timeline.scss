@@ -109,13 +109,13 @@
 .timeline-node:hover .timeline-orb:after {
   background: var(--v3);
   box-shadow: 0 0 18px $c-violet-44;
-  border-color: $c-accent;
+  border-color: var(--accent);
 }
 
 .timeline-node[aria-expanded="true"] .timeline-orb:after {
   background: var(--v3);
   box-shadow: 0 0 18px $c-violet-44;
-  border-color: $c-accent;
+  border-color: var(--accent);
 }
 
 .timeline-node:focus-visible {

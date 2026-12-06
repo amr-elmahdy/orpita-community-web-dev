@@ -157,7 +157,7 @@
   display: grid;
   place-items: center;
   border-radius: $radius-md;
-  color: var(--v4-hi);
+  color: var(--accent);
   border: 1px solid var(--line);
   background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);

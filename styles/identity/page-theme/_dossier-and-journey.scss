@@ -19,7 +19,7 @@ body[data-ui="identity"] .journey-next h3 {
   height: 13px;
   background: $c-ink-deep;
   box-shadow: 0 0 0 7px $c-ink-deep;
-  border-color: $c-accent;
+  border-color: var(--accent);
 }
 .journey-next:before {
   content: "";

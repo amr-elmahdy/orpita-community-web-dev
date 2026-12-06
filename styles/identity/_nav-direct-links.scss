@@ -46,7 +46,7 @@
   transition: background-color 0.2s ease;
 }
 .orp-sh-join:active {
-  background: $c-violet-61;
+  background: var(--v3);
 }
 .orp-sh-join svg {
   width: 20px;

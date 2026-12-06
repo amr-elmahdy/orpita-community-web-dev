@@ -155,7 +155,7 @@
 .gm-itch > svg:last-child {
   width: 20px;
   height: 20px;
-  color: var(--v4-hi);
+  color: var(--accent);
   transition: transform 0.3s ease;
 }
 @include hover-pointer {

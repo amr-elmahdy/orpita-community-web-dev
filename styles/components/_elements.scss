@@ -237,7 +237,7 @@ h2.section-title {
 .roles-heading h3 {
   font-size: clamp($fs-2xl, 3vw, $fs-3xl);
   line-height: 1.2;
-  color: $c-accent;
+  color: var(--accent);
   letter-spacing: -0.04em;
   @include below-tablet {
     font-size: $fs-2xl;
