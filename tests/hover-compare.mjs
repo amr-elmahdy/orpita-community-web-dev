@@ -189,7 +189,7 @@ async function readStyles(page, { hover, read }, index) {
 // Waits out the transition the hovered element declares, with a hard cap so a
 // stuck or infinite transition cannot hang the run. Reading the end state is the
 // difference between a real change and a mid-transition number.
-async function settleTransition(page, { hover, read }, cap = 1500) {
+async function settleTransition(page, { hover, read }, cap = 2500) {
   const ms = await page.evaluate(
     ({ hover, read, cap }) => {
       const host = document.querySelector(hover)
@@ -199,11 +199,16 @@ async function settleTransition(page, { hover, read }, cap = 1500) {
       const durations = cs.transitionDuration.split(',').map((d) => parseFloat(d) * 1000 || 0)
       const delays = cs.transitionDelay.split(',').map((d) => parseFloat(d) * 1000 || 0)
       const longest = Math.max(...durations.map((d, i) => d + (delays[i] || 0)))
-      return Math.min(Math.max(longest + 100, 120), cap)
+      // Floor of 1.5s whenever the element declares any transition: a read taken
+      // 450ms into a 300ms background transition returns the at-rest colour,
+      // which is neither state and reads as a difference between two builds.
+      const floor = longest > 0 ? 1500 : 120
+      return Math.min(Math.max(longest + 100, floor), cap)
     },
     { hover, read, cap },
   )
   if (ms > 0) await new Promise((r) => setTimeout(r, ms))
+  return ms
 }
 
 async function settle(page, cap = 900) {
@@ -265,7 +270,7 @@ async function snapshot() {
           // catches the previous element's transition mid-flight and two builds
           // disagree on a number that is only a frame time.
           await page.mouse.move(0, 0)
-          await settleTransition(page, sel)
+          const settleBefore = await settleTransition(page, sel)
           const before = await readStyles(page, sel, index)
           if (before.invalid) {
             rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector' })
@@ -282,7 +287,7 @@ async function snapshot() {
             rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-failed' })
             continue
           }
-          await settleTransition(page, sel)
+          const settleAfter = await settleTransition(page, sel)
           const after = await readStyles(page, sel, index)
           const changed = {}
           for (const p of PROPS) {
@@ -296,6 +301,7 @@ async function snapshot() {
             state: 'hovered',
             tag: before.tag,
             box: before.box,
+            settleMs: { before: settleBefore, after: settleAfter },
             changed,
           })
           }
@@ -366,6 +372,9 @@ if (SAVE) {
   else {
     for (const d of diffs.slice(0, 200)) console.log('  ' + d)
     console.log(`DIFFERENT: ${diffs.length} hover difference(s)`)
+    console.log('Before calling any row a finding, name the winning rule for it with the cascade read:')
+    console.log('  node tests/hover-winner.mjs <base-url>   (edit its TARGETS to the differing rows)')
+    console.log('A finding without a named winning rule, its file, its line and its specificity is not a finding.')
     process.exitCode = 1
   }
 }
