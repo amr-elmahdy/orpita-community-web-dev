@@ -88,7 +88,13 @@ const MODE_A = !process.argv.includes('--no-mode-a')
 // script-aborted page never sets it and the row then reports a state the element
 // never has in a browser.
 const HYDRATED = process.argv.includes('--hydrated')
-const MODE_A_CSS = '*, *::before, *::after { transition: none !important; animation: none !important; }'
+const MODE_A_CSS = '#mode-a *, #mode-a *::before, #mode-a *::after { transition: none !important; animation: none !important; }'
+// The injected rule has to outrank the sheet, not just the element. `*` is
+// specificity (0,0,0) with !important, and an !important declaration on a
+// specific selector still wins over it: `.btn .link-arrow{transition:transform
+// .25s!important}` kept its transition through mode A, so the arrow was read at
+// the first frame of a 4px move and reported as 0px against 4px. An id on the
+// root puts the injected rule at (1,0,0), which no class chain can beat.
 
 const EXCLUDED = new Map([
   ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
@@ -187,12 +193,16 @@ function splitSelector(part) {
   }
   const hover = (cut === -1 ? head : head.slice(0, cut)).trim() || '*'
   const rest = (cut === -1 ? '' : head.slice(cut).trim() + ' ') + tail.replace(/^[>+~]\s*/, '')
-  return { hover, read: rest.trim() }
+  // `rest` keeps its leading combinator/space, which is what says whether the
+  // subject is a descendant of the host (`.btn:hover .arrow`) or the host itself
+  // (`.btn:hover:not(.s)`, `body[data-ui] .role:hover`). Trimming it away first is
+  // how a host subject came to be read as a missing descendant.
+  return { hover, read: rest.trim(), descendant: /^(\s|[>+~])/.test(rest) }
 }
 
-async function readStyles(page, { hover, read }, index) {
+async function readStyles(page, { hover, read, descendant }, index) {
   return page.evaluate(
-    ({ hover, read, index, props }) => {
+    ({ hover, read, descendant, index, props }) => {
       let hosts
       try {
         hosts = document.querySelectorAll(hover)
@@ -207,11 +217,24 @@ async function readStyles(page, { hover, read }, index) {
         // and a leading combinator is not a valid querySelector argument: :scope
         // anchors it to the host. Without this the whole run dies on the first
         // such rule once hover emulation makes it reachable.
-        const scoped = /^[>+~]/.test(read.trim()) ? ':scope ' + read.trim() : read
-        try {
-          el = host.querySelector(scoped)
-        } catch {
-          return { found: true, readFound: false }
+        //
+        // A `read` with no leading combinator is not a descendant at all: it is
+        // either the tail of the hover compound itself (`.btn:hover:not(.s)`
+        // leaves `:not(.s)`, which describes the host) or an ancestor guard that
+        // the host sits inside (`body[data-ui="identity"] .role:hover` leaves
+        // `body[data-ui="identity"]`). Both style the host, so reading a
+        // descendant there invented a target and reported it as
+        // target-not-found. Read the host instead.
+        const trimmed = read.trim()
+        if (!descendant) {
+          el = host
+        } else {
+          const scoped = /^[>+~]/.test(trimmed) ? ':scope ' + trimmed : trimmed
+          try {
+            el = host.querySelector(scoped)
+          } catch {
+            return { found: true, readFound: false }
+          }
         }
       }
       if (!el) return { found: true, readFound: false }
@@ -227,7 +250,7 @@ async function readStyles(page, { hover, read }, index) {
         values,
       }
     },
-    { hover, read, index, props: PROPS },
+    { hover, read, descendant, index, props: PROPS },
   )
 }
 
@@ -338,7 +361,10 @@ async function snapshot() {
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
       if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
-      if (MODE_A) await page.addStyleTag({ content: MODE_A_CSS })
+      if (MODE_A) {
+        await page.evaluate(() => { document.documentElement.id = 'mode-a' })
+        await page.addStyleTag({ content: MODE_A_CSS })
+      }
       // Fonts gate. A webfont that swaps in after load reflows the page and moves
       // every box under the pointer, so a read taken before it lands is a read of a
       // different layout: two harnesses can report the same build tens of pixels
