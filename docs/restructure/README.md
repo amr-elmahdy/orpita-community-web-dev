@@ -117,3 +117,25 @@ So a green comparison on this branch means "unchanged since the baseline was sav
 Until the baseline is re-saved from a main build, quote a green guard as a no-regression check since
 that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
 first, or the new baseline records whatever that missing element is.
+
+## What a computed snapshot cannot prove
+
+A per-element computed read is blind to any change that leaves the computed style of the elements
+it weighs identical. It compares values on elements that still exist; it cannot see an element or a
+selector that stopped applying something invisible to those values.
+
+c623689 is the clean example. It deleted the `section-primary` class from two buttons and deleted
+its four rule blocks, and its message says "the computed snapshot is identical". The snapshot was
+green and the box was 3px shorter: the class was still setting `min-height`, and `min-height: 46px`
+against `auto` does not move a button whose content already fills it. The message is wrong and should
+not be quoted as evidence; the fix is 2771fbc.
+
+Two consequences.
+
+- A fold that deletes a selector must prove that selector's declarations were losing, not that the
+  page looked the same. "Nothing changed" is only a proof when the check could have failed.
+- Box geometry has to be weighed separately from computed style. That is the leaf-rect check: border
+  box rects for every tracked element, failing on a delta over 0.5px with no style delta.
+
+The same blindness ran the other way on the arrow sizes: the baseline recorded the drifted values,
+so a green comparison certified a tree that differed from main on 208 rows.
