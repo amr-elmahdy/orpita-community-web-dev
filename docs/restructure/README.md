@@ -194,6 +194,20 @@ Neither is wrong. What is wrong is leaving the next reader to work out which one
 committer date. A lane that re-commits another lane's change says so in the commit body, and names
 the commit it came from.
 
+## The follow-up worth building: a same-file dead-rule check
+
+Three rules in this restructure existed and could not win, and each was beaten by another
+rule in the same file. One of them was visible: the archive card artwork above. The other
+two were found by reading, not by a check.
+
+A computed snapshot finds that class of fault only when the losing rule was doing visible
+work, and a screenshot finds it only when someone happens to look at that card. The check
+itself is static and cheap: for each stylesheet, for each rule, ask whether every
+declaration in it is outmatched by another rule in the same file - later in the file at
+equal specificity, or more specific anywhere in the file - and report those rules as dead.
+It needs no browser, no build and no baseline, so it belongs in the lint step beside
+stylelint, and it would have caught all three before any of them reached a screenshot.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
@@ -247,3 +261,14 @@ Seven states that were pinned dead on main now work, and two values were restore
 main during this stage. The seven are the closed work tab's border, inset shadow and
 gradient, and four more recorded in `duplicates.md`. The two restores are the timeline
 card CTA's 8px 12px padding, and the story paragraph's authored leading and measure.
+
+A third row belongs on that list, and it is a behaviour rather than a value: the archive
+card artwork on the home page. `.archive-art` renders an inline svg as its pre-identity
+artwork, and the identity UI hides every child and paints `/images/orpita.webp` instead.
+When that hiding rule moved into `components/_archive-art.scss` it lost the
+`body[data-ui="identity"]` scope and the `!important` it had on main, and the svg rule two
+rules above it still carried `display: block`. At 0,1,1 against 0,1,0 the hiding rule could
+never win, so every archive card painted a placeholder document icon over the planet.
+Restored in 37908a6 by taking the dead `display: block` off both svg rules, after
+establishing that no route, state or variant ever shows the inline svg; verified at 390 and
+1280 on all twelve routes against main.
