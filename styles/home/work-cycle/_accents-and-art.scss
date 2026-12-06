@@ -25,11 +25,7 @@
   position: relative;
   z-index: $z-raised;
 }
-@keyframes work-mascot-float {
-  50% {
-    transform: translateY(-3px);
-  }
-}
+
 
 .join-roles {
   position: relative;

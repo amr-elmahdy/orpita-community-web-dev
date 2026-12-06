@@ -143,6 +143,20 @@ separate, and `.jn-sec` keeps its original padding.
 What no snapshot sees: page scripts that may alter surrounding content; this fold only moves padding
 and position declarations and changes no state or motion.
 
+| this mascot-deletion commit | losing `work-mascot-float` 50% -3px definition | deleted, surviving definition stays in `_mascot.scss` | `home/work-cycle/_accents-and-art.scss` |
+
+The earlier mascot keyframes are deleted before moving the unit. Their 50% transform -3px never
+reached the built sheet: it keeps one whole later definition, endpoints 0px and 50% -9px. The proof
+is one compiled definition before and after, the live join mascot offsets 0/.5/1 with transforms
+0/-9/0 at 5.5 seconds unchanged, and the deleted -3px definition absent from the built sheet.
+At this deletion against `8643159`, the repo guard is identical (48 snapshots, 17392 elements,
+including 768 and 899). Parsed compiled rule/keyframe multisets match: 1990 entries before and
+after. The one retained definition shifts from traversal position 201 to 231 as the optimizer
+reorders output, but its body and the live animation are unchanged. Compiled forced declarations
+remain 19, all 97 hover entries match, and imports are unchanged at 45 matched component names.
+The source audit changes from 48 names/50 definitions/two duplicates to 48/49/one duplicate,
+`orpBreath`, still left with the hero lane. Reduced motion makes this invisible to the static guard.
+
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
 the built sheet, never by count alone: a count can agree while a name is wrong.
