@@ -66,6 +66,7 @@ into, and the files that no longer write it.
 | `#who-can-join .roles-heading` | `styles/components/_roles-grid.scss` | `home/story/_archive-previews.scss` |
 | `h2.section-title + p` | `styles/components/_typography.scss` | `home/story/_archive-previews.scss` |
 | `#story` | `styles/components/_story-section.scss` | `base/_accessibility.scss`, `home/story/_journey.scss` |
+| `.work-heading`, `.games-heading`, `.how-heading` | `styles/components/_work-heading.scss` | `home/work-cycle/_phase-tabs.scss`, `home/games/_details.scss`, `home/story/_archive-previews.scss`, `identity/page-theme/_type.scss` |
 
 ## Exceptions, with the reason each one is left alone
 
@@ -90,14 +91,16 @@ into, and the files that no longer write it.
   was held, the pair went back under `below-tablet`, and the merged result measures 680/720/819 at
   760/800/899 with 40px gutters, the same as before the fold. That is why the guard now covers the
   band.
-- **`.work-heading`** is held, reverted rather than patched. Tried again after the guard was widened: folding
-  its four rules into a component file changed 44 declarations. The element carries `.work-heading`
-  together with `section-title` or `roles-heading` on the pages that use it, and those headings have
-  rules written after it that set `max-width` and padding. Moving `.work-heading` to a file imported
-  last made its own `max-width: 570px` beat them: the roles heading on `/en/join` at 1280 went from
-  1160px to 570px wide, and its neighbouring paragraph from 590px to 570px. It also shares one colour
-  list with `h1`, `h2` and `h4` in `identity/page-theme/_type.scss`, so it needs to move as a unit with
-  those neighbours, not alone.
+- **`.work-heading`** needed a bigger unit than one selector, and took three attempts. Three classes land
+  on the same element: `.work-heading`, `.games-heading` and `.how-heading`, in
+  `home/work-cycle/_phase-tabs.scss`, `home/games/_details.scss`, `home/story/_archive-previews.scss`
+  and `identity/page-theme/_type.scss`. Which `max-width` and `margin-bottom` wins depends on the order
+  those rules sit in, so folding `.work-heading` alone moved 44 declarations: the join page's heading
+  container went to 570px and dragged the `h2.section-title` inside it with it, and the home page's
+  heading lost its 760px cap. Folding the three classes as one unit, in the order read out of the
+  compiled sheet, changes nothing: the home page keeps 760px at 1280 and 899, the join page keeps
+  1160px, and the mini mascot stays at left 1010px. Its `position` moved with its `max-width` in a
+  second commit so the selector has one owner rather than two.
 
 ## A note on rule counts
 
@@ -108,6 +111,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 56 at the time of writing. Files 169, rules 2319,
+Duplicate selectors: 100 at the start of the queue, 55 at the time of writing. Files 169, rules 2319,
 `!important` 21. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
