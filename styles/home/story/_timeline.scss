@@ -3,16 +3,6 @@
 // --- timeline ---
 /* v35: horizontal timeline with anchored transient preview cards */
 
-.journey {
-  display: flex;
-  width: max-content;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-  position: relative;
-  align-items: stretch;
-}
 .journey:before {
   display: none;
 }
@@ -33,10 +23,6 @@
   background: $c-purple-23;
 }
 
-.journey-next {
-  padding: 49px 0 0;
-}
-
 .journey-next > .mono {
   font-size: $fs-2xs;
 }
@@ -44,11 +30,7 @@
   font-size: $fs-xl;
   margin: $space-3 0 $space-2;
 }
-.journey-next p {
-  font-size: $fs-2xs;
-  line-height: 1.8;
-  max-width: 165px;
-}
+
 .journey-next .upcoming-tag {
   font-size: $fs-2xs;
   margin-top: $space-2;
@@ -80,10 +62,7 @@
   .journey-next h3 {
     font-size: $fs-xl;
   }
-  .journey-next p {
-    font-size: $fs-2xs;
-    max-width: 135px;
-  }
+  
   .journey-news {
     margin-top: $space-9;
   }
@@ -100,30 +79,19 @@
   padding-bottom: 0;
   scroll-snap-type: none;
 }
-  .journey-news .nc {
-    min-width: 0;
-  }
+  
   .journey-news .nc-copy {
     padding: $space-3 $space-2;
   }
-  /* The artwork is full-bleed to the card's top and sides: the image fills the whole top area at
-     every width, cropped to the card, never padded inside it. */
-  .journey-news .im {
+  every width, cropped to the card {
     padding: 0;
   }
   .journey-news .nc-copy > .mono {
     font-size: 6px;
     letter-spacing: 0.08em;
   }
-  .journey-news .nc-copy h3 {
-    font-size: $fs-2xs;
-    margin: $space-2 0;
-    line-height: 1.55;
-  }
-  .journey-news .nc-copy p {
-    font-size: $fs-2xs;
-    line-height: 1.7;
-  }
+  
+  
   .journey-all {
     margin-top: $space-6;
   }
@@ -144,6 +112,3 @@
   border-radius: 50%;
 }
 
-.journey-next p {
-  unicode-bidi: plaintext;
-}

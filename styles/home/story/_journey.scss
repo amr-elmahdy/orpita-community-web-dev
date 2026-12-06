@@ -40,17 +40,6 @@
   letter-spacing: -0.04em;
   color: $c-purple-42;
 }
-.chapter-card {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: $space-6;
-  align-items: center;
-  padding: $space-5;
-  margin: $space-2 0 $space-5 $space-4;
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
-  background: linear-gradient(140deg, $c-violet-7, $c-purple-2);
-}
 .chapter-card > img {
   width: 180px;
   height: 132px;
@@ -64,20 +53,13 @@
   margin-bottom: $space-5;
 }
 
-.journey-next {
-  padding: 62px $space-4 $space-5;
-}
-
 .journey-next h3 {
   font-size: $fs-2xl;
   letter-spacing: -0.04em;
   color: $c-purple-37;
   margin: $space-2 0;
 }
-.journey-next p {
-  font-size: $fs-sm;
-  color: $c-violet-73;
-}
+
 .upcoming-tag {
   display: inline-block;
   font-size: $fs-2xs;
@@ -89,27 +71,11 @@
   margin-top: $space-3;
   color: $c-violet-73;
 }
-.journey-news .nc {
-  display: block;
-  text-decoration: none;
-}
+
 .journey-news .nc-copy {
   padding: $space-5;
 }
-.journey-news .nc-copy h3 {
-  font-size: $fs-lg;
-  line-height: 1.45;
-  letter-spacing: -0.03em;
-  margin: $space-3 0;
-}
-.journey-news .nc-copy p {
-  font-size: $fs-xs;
-  line-height: 1.85;
-  color: $c-violet-73;
-}
-.journey-news .im {
-  height: 190px;
-}
+
 .journey-news .im img {
   height: 100%;
   width: 100%;
@@ -137,13 +103,6 @@
   .journey-title {
     font-size: $fs-lg;
   }
-  .chapter-card {
-    grid-template-columns: 86px 1fr;
-    gap: $space-3;
-    padding: $space-3;
-    margin: $space-2 0 $space-4;
-    border-radius: $radius-md;
-  }
   .chapter-card > img {
     width: 86px;
     height: 120px;
@@ -156,29 +115,18 @@
   }
   
   
-  .journey-next {
-    padding: $space-9 $space-2 $space-4;
-  }
+  
   
 
   
-  .journey-news .nc {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
+  
   .journey-news .nc-copy {
     padding: $space-4;
   }
-  .journey-news .im {
-    height: 160px;
-  }
+  
   
 }
 
-.journey-news .im {
-  width: 100%;
-  display: block;
-}
 .journey-news .im > img {
   display: block;
   min-width: 100%;

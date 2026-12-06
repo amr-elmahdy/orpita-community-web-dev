@@ -16,13 +16,6 @@
   box-shadow: inset 0 0 0 1px $c-white-14;
 }
 
-.sn-next-card h2 {
-  margin: 0;
-  font-size: clamp($fs-lg, 4.6vw, $fs-xl);
-  letter-spacing: -0.02em;
-  color: var(--v5);
-}
-
 .sn-next-card p {
   margin: 0;
   font-size: $fs-sm;

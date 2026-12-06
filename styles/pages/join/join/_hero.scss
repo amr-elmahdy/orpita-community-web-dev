@@ -61,11 +61,7 @@
   justify-items: start;
   gap: $space-3;
 }
-.jn-hero h1 {
-  font: 650 $fs-page-h1/1.15 $font-display;
-  letter-spacing: -0.03em;
-  max-width: 15ch;
-}
+
 .jn-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -144,10 +140,7 @@
   background: var(--bg);
   box-shadow: inset 0 0 0 1px $c-white-14;
 }
-.jn-alt-card h3 {
-  font-size: $fs-md;
-  line-height: 1.25;
-}
+
 .jn-alt-card p {
   margin: 0;
   font-size: $fs-base;

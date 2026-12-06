@@ -80,14 +80,7 @@
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px $c-black-88;
 }
-.gm-slide-id h3 {
-  margin: 0 0 $space-2;
-  font-size: clamp($fs-xl, 6vw, $fs-3xl);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--v5);
-}
+
 .gm-slide-meta {
   display: flex;
   flex-wrap: wrap;

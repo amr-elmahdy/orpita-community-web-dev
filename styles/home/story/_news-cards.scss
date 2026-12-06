@@ -42,12 +42,7 @@
 #story .journey-news .archive-caption strong {
   font-size: $fs-xl;
 }
-#story .journey-news .nc-copy {
-  padding: $space-6;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
+
 #story .journey-news .nc-copy p {
   margin: 0 0 $space-5;
 }
@@ -58,9 +53,7 @@
   }
 }
 @include below-tablet {
-  #story .journey-news .nc-copy {
-    padding: $space-5;
-  }
+  
   #story .journey-news .nc-copy h3 {
     font-size: $fs-lg;
     line-height: 1.45;

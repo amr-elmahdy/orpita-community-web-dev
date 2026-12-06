@@ -17,15 +17,6 @@
   .orp-word {
     display: block;
   }
-  nav > img {
-    margin-inline-end: 0;
-  }
-}
-@include tablet-up {
-  nav .nl {
-    gap: $space-1;
-    display: flex;
-  }
 }
 nav .nl a:is(:hover, :focus-visible) {
   color: $c-white;

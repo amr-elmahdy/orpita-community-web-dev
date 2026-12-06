@@ -31,13 +31,7 @@
     );
   pointer-events: none;
 }
-.hero9 h1 {
-  margin: 0;
-  font-size: clamp(45px, 6.6vw, 86px);
-  font-weight: 600;
-  line-height: 1.17;
-  letter-spacing: -0.045em;
-}
+
 .h9-line {
   display: block;
 }
@@ -68,16 +62,6 @@
 }
 .h9-middle {
   animation: rise9 0.8s 0.2s both;
-}
-.h9-desc {
-  margin: $space-7 auto $space-6;
-  font-size: $fs-md;
-  line-height: 1.9;
-}
-.h9-acts {
-  justify-content: center;
-  gap: $space-3;
-  animation: rise9 0.8s 1.3s both;
 }
 
 @keyframes rise9 {
@@ -119,10 +103,7 @@
     opacity: 1;
   }
 }
-.hero9.type-variant h1 {
-  font-size: clamp(43px, 6vw, 76px);
-  line-height: 1.2;
-}
+
 .hero9.type-variant .h9-top {
   font-size: 0.66em;
   line-height: 1.45;
@@ -136,10 +117,7 @@
   order: 0;
   min-height: 1.25em;
 }
-.hero9.type-variant h1 {
-  display: flex;
-  flex-direction: column;
-}
+
 .hero9.type-variant .h9-final > span {
   animation: none;
 }
@@ -147,31 +125,18 @@
   display: none;
 }
 @include below-desktop {
-  .hero9 h1 {
-    font-size: 45px;
-    line-height: 1.22;
-    letter-spacing: -0.055em;
-  }
+  
   .h9-final {
     font-size: 0.77em;
     line-height: 1.5;
   }
-  .h9-desc {
-  font-size: $fs-base;
-  margin: $space-6 auto $space-6;
-}
+  
   
 
   .hero9.type-variant .h9-final {
     font-size: 0.96em;
     min-height: 1.35em;
   }
-}
-@include small-screen {
-  .hero9 h1 {
-    font-size: $fs-3xl;
-  }
-
 }
 @include reduced-motion {
   .hero9 * {
@@ -182,25 +147,8 @@
   }
 }
 
-.hero9,
-.hero9 h1,
-.hero9 h1 *,
-.hero9 p,
-.hero9 a,
-.hero9 button {
+.hero9, .hero9 h1 *, .hero9 a, .hero9 button {
   font-family: Sora, Inter, sans-serif;
-}
-.hero9 .h9-final {
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  min-height: 1.3em;
-  padding: 0.05em 0 0.14em;
-  line-height: 1.12;
-  font-size: 1.05em;
-  white-space: nowrap;
-}
-.hero9.type-variant h1 {
-  font-size: clamp(42px, 6.8vw, 85px);
 }
 
 #hero10-wave canvas {
@@ -221,20 +169,10 @@
   );
 }
 @include below-desktop {
-  .hero9.type-variant h1 {
-    font-size: 41px;
-  }
+  
   .hero9.type-variant .h9-final {
     font-size: 1em;
     letter-spacing: -0.055em;
   }
-  .h9-desc {
-  font-size: $fs-sm;
-  line-height: 1.9;
-}
-}
-@include small-screen {
-  .hero9.type-variant h1 {
-    font-size: $fs-3xl;
-  }
+  
 }

@@ -59,14 +59,7 @@
   background: linear-gradient(180deg, var(--v4), var(--v2));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 67%, transparent);
 }
-.ar-callout h2 {
-  margin: 0 0 $space-3;
-  font-size: $fs-h2;
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  line-height: 1.15;
-  color: var(--ink);
-}
+
 .ar-callout p {
   margin: 0 0 $space-4;
   font-size: $fs-md;

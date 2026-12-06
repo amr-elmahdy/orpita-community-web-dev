@@ -6,9 +6,6 @@
   display: none;
 }
 @include tablet-up {
-  nav:has(.orp-nm) .nl {
-    display: none;
-  }
   nav .orp-nm {
     display: flex;
     align-items: center;
@@ -140,9 +137,6 @@
     min-height: 58px;
     cursor: pointer;
     text-align: left;
-  }
-  html.orp-sh-lock {
-    overflow: hidden;
   }
 }
 @include reduced-motion {

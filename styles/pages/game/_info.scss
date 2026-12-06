@@ -79,10 +79,7 @@
   padding: $space-4 $space-5 $space-3;
   border-bottom: 1px solid var(--line);
 }
-.gp-dialog-head h2 {
-  margin: 0;
-  font-size: $fs-xl;
-}
+
 .gp-close {
   width: 38px;
   height: 38px;
@@ -162,13 +159,7 @@
   gap: $space-5;
   padding: $space-4 $space-5 $space-6;
 }
-.gp-dialog-body h3 {
-  margin: 0 0 $space-2;
-  font: 500 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
+
 .gp-dialog-body p {
   margin: 0 0 $space-2;
   color: var(--ink);
@@ -213,12 +204,7 @@
 .gp-info td {
   color: var(--ink);
 }
-.gp-dialog-body > section,
-.gp-dialog-body section {
-  padding: 0;
-  margin: 0;
-  min-height: 0;
-}
+
 .gp-dialog-body > * {
   flex: none;
 }

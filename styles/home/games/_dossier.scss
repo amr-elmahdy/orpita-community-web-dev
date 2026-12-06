@@ -1,20 +1,6 @@
 @use "../../base/tokens" as *;
 /* v32 product dossier, contained scroll surface, unified actions */
 
-.game-dossier h3 {
-  line-height: 1.18;
-  letter-spacing: -0.045em;
-  color: $c-purple-38;
-  margin: $space-3 0 $space-3;
-  display: flex;
-  align-items: center;
-  margin: $space-1 0 $space-2;
-  min-height: 0;
-  margin: $space-2 0 $space-3;
-  font-size: $fs-2xl;
-  line-height: 1.2;
-  display: block;
-}
 .gd-lead {
   min-height: 0;
   font-size: $fs-xs;
@@ -38,10 +24,6 @@
   line-height: 1.7;
 }
 
-@include reduced-motion {
-  
-}
-
 // moved here so this component has a single owner
 .gd-lead {
   color: $c-purple-39;
@@ -54,10 +36,6 @@
   margin: 0;
   text-align: right;
   color: $c-purple-39;
-}
-.game-dossier:focus-visible {
-  outline: 1px solid $c-accent;
-  outline-offset: 3px;
 }
 .game-dossier dt {
   flex-shrink: 0;
