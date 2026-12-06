@@ -104,9 +104,6 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   gap: $space-3;
-  transition: background 0.25s,
-    border-color 0.25s,
-    transform 0.3s;
 
   @include below-desktop {
     font-size: $fs-2xs;
