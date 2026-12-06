@@ -13,12 +13,7 @@ body[data-ui="identity"] .join-roles .section-action .btn {
   color: $c-white;
   border: 0;
 }
-body[data-ui="identity"] .archive-art {
-  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
-}
-body[data-ui="identity"] .archive-art > * {
-  display: none;
-}
+
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,

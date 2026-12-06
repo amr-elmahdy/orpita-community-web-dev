@@ -1,0 +1,48 @@
+@use "../base/tokens" as *;
+
+// The archive artwork tile in the story previews. One owner for every
+// .archive-art rule, in cascade order.
+
+.archive-art {
+  height: 145px;
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
+
+  @include below-tablet {
+    height: 128px;
+  }
+}
+
+.archive-art > svg {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#story .journey-news .archive-art {
+  @include below-tablet {
+    height: 160px;
+  }
+}
+
+#story .journey-news .im .archive-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+#story .journey-news .archive-art > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.archive-art > * {
+  display: none;
+}
