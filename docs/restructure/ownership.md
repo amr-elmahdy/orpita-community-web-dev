@@ -553,3 +553,27 @@ The join baseline in the glass-fold record (5180/4119/4141/4368) and the lantern
 (4838/4879) are single reads. Under the median-of-three rule above they are quarantined: the join
 baseline is not settled evidence and the glass-fold before-state needs a three-read re-measure before
 that line is relied on.
+
+## The earlier reflow rows, withdrawn
+
+The page-height deltas reported earlier for the three routes did not survive the median-of-three
+protocol. Both sets are kept here, because the correction is the record and a quietly replaced number
+is worse than a wrong one.
+
+What was claimed: lantern -41/-30/-30/-30, join -31/-30/-33/-30, home +2/+3/+4 with -34/-35 on tablet.
+What the protocol produced, tip minus main, medians of three reads per build per width: lantern
+-118/-107/-107/-35 with zero spread at every width; join -108, -30 (quarantined, main spread 76),
+-33, -30 (quarantined, main spread 5); home -81, -113, -113, +1 (quarantined, main spread 5). The old
+numbers cannot be reproduced on this pair with this harness, and the pair they were taken on is not
+recorded.
+
+Even where a row is tight, a page height is a whole-page delta and carries every lane's changes, so it
+cannot attribute a fold. Where a fold needs proving, the proof is the keyed structural diff and the
+per-element ancestor boxes, which were stable.
+
+## Harness dependence is open
+
+The same build measured 77px apart under two harnesses at `/en/` 390: 5276 under one and 5353 under
+another, three reads each, zero spread each. That is harness dependence, not load noise, and it is
+larger than anything our folds changed. No page-height number counts as evidence here until its
+harness is named in the row, and even then only as a whole-page delta.
