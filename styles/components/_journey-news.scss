@@ -66,3 +66,23 @@
       padding: $space-5;
     }
   }
+
+
+// The paragraph inside the journey news card copy.
+
+  .journey-news .nc-copy p {
+    font-size: $fs-xs;
+    line-height: 1.85;
+    color: $c-violet-73;
+  }
+
+  @include below-tablet {
+    .journey-news .nc-copy p {
+      font-size: $fs-2xs;
+      line-height: 1.7;
+    }
+  }
+
+  .journey-news .nc-copy p {
+    color: var(--ink);
+  }
