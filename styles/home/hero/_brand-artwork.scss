@@ -224,16 +224,7 @@
 }
 
 
-#hero10-wave {
-  position: absolute;
-  inset: auto 0 0;
-  height: 33%;
-  width: 100%;
-  z-index: $z-base;
-  pointer-events: none;
-  opacity: 0.6;
-  mask-image: linear-gradient(transparent, $c-black 32%);
-}
+
 #hero10-wave canvas {
   display: block;
   width: 100%;

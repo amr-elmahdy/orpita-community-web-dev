@@ -2,18 +2,7 @@
 
 // --- wave-volume ---
 /* v11: full-hero wave volume, no boxed viewport edge. */
-#hero10-wave {
-  inset: 0 -24% -1px;
-  width: 148%;
-  height: 100%;
-  opacity: 0.54;
-  mask-image: linear-gradient(transparent 0%, transparent 43%, $c-black 74%);
-  -webkit-mask-image: linear-gradient(
-    transparent 0%,
-    transparent 43%,
-    $c-black 74%
-  );
-}
+
 .hero9-content {
   width: 100%;
   max-width: 1050px;
@@ -21,16 +10,5 @@
   z-index: $z-3;
 }
 @include below-desktop {
-  #hero10-wave {
-    inset: 0 -70% -1px;
-    width: 240%;
-    height: 100%;
-    opacity: 0.5;
-    mask-image: linear-gradient(transparent 0%, transparent 45%, $c-black 80%);
-    -webkit-mask-image: linear-gradient(
-      transparent 0%,
-      transparent 45%,
-      $c-black 80%
-    );
-  }
+  
 }

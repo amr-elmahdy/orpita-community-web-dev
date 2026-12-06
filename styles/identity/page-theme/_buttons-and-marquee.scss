@@ -31,6 +31,13 @@ body[data-ui="identity"] .mq .mqt span:nth-child(n + 6) {
   color: var(--mute);
 }
 .mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--v3);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--v3);
+  display: none;
   background: $c-accent-mid;
   box-shadow: 0 0 14px $c-accent-mid;
 }

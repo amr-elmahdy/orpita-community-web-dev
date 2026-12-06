@@ -84,6 +84,12 @@
   scroll-margin-top: 100px;
 }
 .mq .mqt {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: start;
+  width: max-content;
+  animation: mq 38s linear infinite;
+  gap: 0;
   animation-duration: 60s;
 }
 @include below-desktop {

@@ -88,8 +88,9 @@
 }
 @include reduced-motion {
   .mq .mqt {
-    animation: none !important;
-  }
+  animation: none;
+  animation: none !important;
+}
   html {
     scroll-behavior: auto !important;
   }
