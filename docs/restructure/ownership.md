@@ -765,3 +765,49 @@ The mobile gradient at line 258 shadowed by line 279 of the same file. Not measu
 row is recorded as reported by AI 3's lane, with the line pair as it was given to us and no file name
 supplied, marked as noted with no action. It carries no computed values from us, and it should not be
 read as verified here.
+
+## A rule that keeps its media text can still change its winner
+
+Three of our methods compare declarations rather than outcomes: the hover comparison, the dead-rule
+list, and the deletion table. All three are blind in the same way. A rule can keep identical media text
+and identical declarations while a different copy of it wins, and none of the three sees it. AI 1's
+breakpoint sweep found six visible look changes of exactly that shape on this repo.
+
+The correction this forces is about how a result is worded, not about running a wider sweep. A clean
+list is evidence at the widths and states that were measured, in the state that was measured. It is not
+proof that nothing changed, and it is not written here as proof. The row says what was measured, at
+which width, in which state, and that is the whole claim. A reader who needs more than that needs a
+measurement, not a stronger sentence.
+
+## Verification of five items against the deployed build
+
+Build measured: `6099857`, chunk `26q1_dh29fif-.css`, md5 `812a7fe501df9b90bad908b996551f3b`, 182058
+bytes. Our local build of that commit produced the same filename, md5 and byte count as the deployed
+artifact, which is why the rows below are about the deployed build rather than a stand-in. Main side:
+`2d322c6`. Read at 1280, real pointer (`primaryHoverType=2`, `primaryPointerType=4`, `(hover:hover)`
+and `(pointer:fine)` both true), Discord blocked, fonts settled, transitions and animations cancelled.
+
+The claim each row carries is limited to its own state and width: the properties named, at 1280, on
+rest and on the state named, reached by a real click or a real pointer hover. Items 1 and 3 were
+reached by real click on `.work-tab` and `.timeline-node`, with `aria-expanded` going to `true` on both
+sides; nothing forced appears in the list.
+
+- Work-cycle tab, open, `/en/join/`: background-image none, box-shadow none, badge background
+  rgb(255, 255, 255), bottom border-colour rgb(255, 255, 255) on both builds. Unchanged from main.
+- Timeline orb, hover, `/en/`: rest none; hover box-shadow `rgba(128, 91, 201, 0.69) 0px 0px 18px 0px`
+  on both. Unchanged from main.
+- Timeline orb, expanded, `/en/`: same shadow as hover on both builds, so the expanded state adds
+  nothing over hover in either. Unchanged from main.
+- Hero pause, hover, `/en/`: rest rgb(210, 211, 218) on both; hover rgb(210, 211, 218) on main and
+  rgb(230, 220, 255) on deployed, colour and border-colour together. Works now.
+- Role icon, hover, `/en/` at 1280 and 390: main rest and hover none/none; deployed rest none/none and
+  hover `rgba(255,255,255,0.133) 0px 1px 0px 0px inset, rgba(160,137,214,0.533) 0px 13px 35px -20px`
+  with `translateY(-4px)`, background unchanged. Works now.
+
+This agrees with AI 3's read of the role icon. The mechanism visible in the computed rules: on deployed
+the `!important` block is gone and what remains is `body[data-ui="identity"] .role-icon
+{ box-shadow: none }` without `!important`, which `.role:hover .role-icon` outranks.
+
+What these rows do not say: that nothing else changed between `2d322c6` and `6099857` at other widths
+or in other states. Three of the methods behind them cannot see a rule whose winner changed while its
+media text stayed the same.

@@ -33,7 +33,10 @@
   line-height: 1.8;
   margin-top: $space-4;
   margin-left: 0;
-  max-width: 100%;
+  // The reading measure main carried: 590px, restored here as a plain
+  // declaration so the .sh p default cannot beat it. Id-scoped to #story, so
+  // the roles and cta paragraphs keep their own measures.
+  max-width: 590px;
   text-align: left;
   position: static;
   transform: none;
