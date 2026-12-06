@@ -2,18 +2,7 @@
 
 // --- archive-previews ---
 /* v37: consistent typography, one decorative silhouette, glass archive previews */
-h2.section-title {
-  font-family: $font-display;
-  font-size: clamp($fs-2xl, 4.1vw, $fs-4xl);
-  line-height: 1.16;
-  letter-spacing: -0.055em;
-  font-weight: 650;
-  color: $c-accent-text;
-  margin: 0;
-  text-align: left;
-  background: none;
-  -webkit-text-fill-color: initial;
-}
+
 h2.section-title + p {
   font-family: $font-display;
   font-size: $fs-base;
@@ -89,10 +78,7 @@ h2.section-title + p {
   }
 }
 @include below-tablet {
-  h2.section-title {
-    font-size: $fs-2xl;
-    line-height: 1.2;
-  }
+  
   h2.section-title + p {
     font-size: $fs-xs;
     margin-top: $space-4;
