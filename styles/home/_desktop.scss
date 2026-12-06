@@ -26,11 +26,6 @@
     justify-self: end;
   }
 
-  .gside {
-    display: grid;
-    gap: $space-3;
-    align-content: start;
-  }
   .news {
     grid-template-columns: repeat(3, 1fr);
     gap: $space-5;

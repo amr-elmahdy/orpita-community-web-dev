@@ -36,9 +36,7 @@
   min-height: 36px;
   align-items: center;
 }
-.gside {
-  padding-bottom: 0;
-}
+
 @include desktop-up {
   .game-dossier {
     height: var(--game-panel-height, 620px);
@@ -49,9 +47,6 @@
     scrollbar-color: $c-purple-20 transparent;
   }
 
-  .gside {
-    align-self: start;
-  }
   .game-actions {
     gap: $space-2;
   }

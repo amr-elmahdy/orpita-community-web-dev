@@ -73,3 +73,4 @@
 // styles its own selectors. A component rewritten here has had its rules taken
 // out of the layers above, so what is left above is history, not cascade.
 @use "components/games-stage";
+@use "components/games-side";

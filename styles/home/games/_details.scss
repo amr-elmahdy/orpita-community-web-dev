@@ -89,11 +89,6 @@
   gap: $space-6;
   align-items: start;
 }
-  .gside {
-    align-self: stretch;
-    display: block;
-    padding-bottom: 48px;
-  }
 
   .gthumbs {
   grid-template-columns: repeat(5, 1fr);
@@ -129,8 +124,7 @@
     line-height: 1.85;
     max-width: 310px;
   }
-  .gside {
-  }
+
 }
 @include below-tablet {
   .how-heading h2 {
