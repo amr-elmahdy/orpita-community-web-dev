@@ -46,18 +46,6 @@
   margin: $space-2 0;
 }
 
-.upcoming-tag {
-  display: inline-block;
-  font-size: $fs-2xs;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border: 1px dashed var(--line);
-  border-radius: $radius-lg;
-  padding: $space-2 $space-3;
-  margin-top: $space-3;
-  color: $c-violet-73;
-}
-
 .journey-news .im img {
   height: 100%;
   width: 100%;
