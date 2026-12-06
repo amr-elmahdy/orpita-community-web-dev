@@ -19,6 +19,42 @@ const check = (name, ok, extra = '') => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// The export runs a second full navigation shortly after the first load, so a read can land on a
+// document that is being replaced. Count main-frame navigations and wait until the document has
+// stopped being replaced before reading anything out of it.
+// The export replaces the document shortly after load (locale routing and hydration), and reading
+// into a document that is being replaced throws "detached Frame". performance.timeOrigin is fixed
+// per document, so waiting for it to stop changing waits for the navigation to settle without
+// treating a hash change as a navigation.
+async function settleNavigation(page, { quiet = 700, deadline = 45000 } = {}) {
+  const started = Date.now();
+  while (Date.now() - started < deadline) {
+    let before = null;
+    try { before = await page.evaluate(() => performance.timeOrigin); } catch {}
+    await page.waitForFunction(() => document.readyState === 'complete', { timeout: 15000 }).catch(() => {});
+    await page.waitForNetworkIdle({ idleTime: 400, timeout: 8000 }).catch(() => {});
+    await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 15000 }).catch(() => {});
+    await sleep(quiet);
+    let after = null;
+    try { after = await page.evaluate(() => performance.timeOrigin); } catch {}
+    if (before !== null && after === before) return;
+  }
+  throw new Error('the document kept being replaced and never settled');
+}
+
+// Read once the frame is stable. A detached frame means the document was replaced mid-read; wait
+// for the replacement to settle and read from the new document. A frame that never settles still
+// fails the run instead of being retried forever.
+async function read(page, fn, { attempts = 5 } = {}) {
+  for (let i = 0; ; i++) {
+    try { return await page.evaluate(fn); }
+    catch (e) {
+      if (i >= attempts - 1 || !/detached|destroyed|Target closed/i.test(String(e))) throw e;
+      await settleNavigation(page, { deadline: 20000 });
+    }
+  }
+}
+
 async function open(w, h, { reduced = false } = {}) {
   const page = await browser.newPage();
   const errors = [];
@@ -28,7 +64,9 @@ async function open(w, h, { reduced = false } = {}) {
   await page.setViewport({ width: w, height: h });
   if (reduced) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.goto(base, { waitUntil: 'networkidle0' });
-  await page.evaluate(() => document.fonts.ready);
+  // The frame is replaced right after load (locale routing and hydration), and reading into it
+  // while that happens throws "detached Frame". Wait for the document to settle, then read.
+  await settleNavigation(page);
   return { page, errors };
 }
 const active = (page) => page.evaluate(() => { const a = document.activeElement; return a ? (a.id || a.className || a.tagName) + '|' + (a.textContent || '').trim().slice(0, 40) : ''; });
@@ -161,19 +199,23 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
 }
 {
   const { page } = await open(1360, 900);
-  await page.evaluate(() => document.querySelector('#games').scrollIntoView());
+  await read(page, () => document.querySelector('#games').scrollIntoView());
   await page.mouse.move(5, 5);
   // Poll instead of a fixed wait: hydration plus the rAF clock can take well over 14 s on slow machines.
   let idx = -1;
   for (let waited = 0; waited < 30000 && idx < 1; waited += 1000) {
     await sleep(1000);
-    idx = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
+    idx = await read(page, () => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
   }
+  const carouselIndex = () => read(page, () => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
   check('normal motion: carousel advances', idx >= 1, `index ${idx}`);
+  await settleNavigation(page);
   await page.focus('.gt');
-  const before = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
+  await settleNavigation(page);
+  const before = await carouselIndex();
   await sleep(7500);
-  const after = await page.evaluate(() => [...document.querySelectorAll('.gt')].findIndex((b) => b.classList.contains('on')));
+  await settleNavigation(page);
+  const after = await carouselIndex();
   check('focus pauses the carousel', before === after, `${before} -> ${after}`);
   check('pause button reflects the paused state', await page.evaluate(() => document.querySelector('#games .pause-chip').getAttribute('aria-pressed') === 'true'));
   await page.close();
