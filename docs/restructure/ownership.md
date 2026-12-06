@@ -577,3 +577,79 @@ The same build measured 77px apart under two harnesses at `/en/` 390: 5276 under
 another, three reads each, zero spread each. That is harness dependence, not load noise, and it is
 larger than anything our folds changed. No page-height number counts as evidence here until its
 harness is named in the row, and even then only as a whole-page delta.
+
+## The deletion table, 21 rows
+
+Measured on tip `2cece57` against main `2d322c6`, 1280 unless a row says otherwise, mode A stylesheet
+injected, fonts settled by awaiting `document.fonts.ready` on every row (status `loaded`), launch flags
+on, hover rows confirmed `:hover` true in-page. No page-height number appears in this table.
+
+Definition: 21 rows under the occurrence definition, which counts how many times a declaration appears
+for a subject, so a duplicate removal is visible. Stage-1's figure of 20 is superseded: the audit
+output that produced it no longer exists, and the set definition cannot see a duplicate removal at all.
+The two rows that separate the two definitions lead the table because a count going from 2 to 1 is
+exactly the case where the surviving copy has to be shown to win.
+
+The two separating rows.
+- `742f833`, `body[data-ui="identity"] .game-dossier`, `border: 0`, count 2 -> 1. Surviving copy
+  `styles/identity/page-theme/_surfaces.scss:10` at the parent. Computed `border-top-width` 0px on
+  main and 0px on the tip. Inert duplicate: the surviving copy already carried the value.
+- `9095678`, `footer`, `color: var(--mute)`, count 2 -> 1. Surviving copies
+  `styles/components/_site-footer.scss:6` and `styles/home/sections/_footer.scss:7` at the parent.
+  Computed `color` rgb(210,211,218) on both. Inert duplicate.
+
+The remaining rows, each with the rule that beat it at the parent commit.
+- `58e312e`, `.workflow:before`, `background: $c-violet-10`, beater `_glass-surface.scss:6`; computed
+  `background-image` identical. `filter: blur(85px)`, beater `_glass-surface.scss:7` (blur(55px));
+  computed `filter` blur(55px) on both.
+- `9139195`, `@keyframes work-mascot-float` 50%, `transform: translateY(-3px)`, surviving definition
+  `_mascot.scss:17` (translateY(-9px)). Keyframe row, not an element read: the compiled sheet carries
+  exactly one `@keyframes work-mascot-float` on each side, so the duplicate name was replaced wholesale
+  and the surviving definition is what animates.
+- `146ae7d`, `.work-phase.is-active`, `border-color: $c-purple-19` and `$c-purple-21` inside
+  `@include below-tablet`, beaters `_glass-surface.scss:46` and `_phase-tabs.scss:82`. Measured at 390
+  where the context applies: computed `border-top-color` rgb(245,240,248) on main and on the tip,
+  `border-top-width` 0px both.
+- `0fb3904`, `.game-dossier dt` `color: $c-violet-66` and `dd` `color: $c-purple-39`, beaters
+  `_dossier.scss:33` and `:38`; computed rgb(210,211,218) and rgb(245,240,248) respectively, equal.
+- `6e07d1f`, `body[data-ui="identity"] .game-dossier`, `background`, `border: 0`, `box-shadow: none`,
+  `backdrop-filter` and `-webkit-backdrop-filter`, beaters `identity/glass-tabs/_surfaces.scss:7, :14,
+  :15, :12-13`. Computed with `data-ui="identity"` set on both builds: background-image identical,
+  border-top-width 0px, box-shadow none, backdrop-filter blur(22px) saturate(1.15). The `-webkit-` pair
+  is not an independent read: it is the same declaration block as `backdrop-filter`, which read equal.
+- `755f3fd`, `.hero9 .hero10-pause:hover`, `border-color: $c-violet-31`, beater `_hero-pause.scss:27`
+  ($c-violet-80); real pointer hover, `:hover` true; computed border-top-color rgb(210,211,218) on both
+  after `200f4ce`. Restored, verified equal.
+- `ceaae35`, `.chapter-card` `background: linear-gradient(140deg, ...)` and `border: 1px solid
+  var(--line)`, beaters `_story-cards.scss:7` and `:10`; computed background-image identical,
+  border-top-width 0px both.
+- `032a627`, `nav` `-webkit-backdrop-filter`/`backdrop-filter`, `background`, `border`, beaters
+  `_site-nav.scss:6-9`; computed backdrop-filter blur(26px) saturate(1.2), background-image none,
+  border-top-width 0px, all equal.
+
+Result: no row is a suspect. Nine deletions, ten replacements, two duplicate removals. Every measured
+row computes identically on main and the tip, the duplicate rows removed a copy rather than a winner,
+and the one row that cannot be read on an element is a keyframe whose surviving definition is unique in
+the compiled sheet on both sides.
+
+## Cross-check against the other lane's dead-rule list
+
+Eight real subjects are dead on main and alive on the branch: the `.work-tab[aria-expanded=true]`
+family, `.timeline-orb:after`, `.journey-title`, `.role:hover .role-icon`, `.gt.on`.
+
+The intersection with the deletion table is empty, and that empty intersection is a result rather than
+an absence: duplicate deletion and prefix-stripping were two independent risk classes that were
+predicted to collide, and they did not overlap. A negative finding that is not written down gets lost
+and re-litigated six months later, so it is written down here.
+
+Per subject: no writer of `.work-tab`, `.timeline-orb`, `.journey-title` or `.gt.on` was deleted by
+this lane, and zero removed lines mention any of them in our styles diffs. `.work-tabs.scss`,
+`_timeline.scss` and `styles/home/games/_details.scss` are the other lane's and untouched here.
+
+The one subject overlap is `.role-icon`, and it is not a deletion. `6e07d1f` and `742f833` split a
+shared selector list, `body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .role-icon`,
+into two rules; the `.role-icon` half stays in the identity block with the same declarations,
+`box-shadow: none` and `border: 0`. A split, not a removal, and it produces no row.
+
+`.game-dossier` and `footer`, the two separating rows, are not on the other lane's list, so the two
+lanes are not describing the same event.
