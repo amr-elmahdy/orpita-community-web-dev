@@ -502,3 +502,12 @@ nav .btn.sm {
 //   home/games/_dossier.scss       glass secondary, arrow sizing
 //   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
 //   pages/*/                       per-page action rows
+
+// Main put the font chain on everything inside the hero with one !important rule. That rule did not
+// survive the restructure, so the hero's CTA and its arrow were left on Sora alone and would drop to
+// the browser default the moment Sora fails to load. Restore the chain on the two that lost it.
+// It lives here, not in the hero partials, because those belong to another lane.
+.hero9 .btn,
+.hero9 .btn .link-arrow {
+  font-family: Sora, Inter, sans-serif;
+}
