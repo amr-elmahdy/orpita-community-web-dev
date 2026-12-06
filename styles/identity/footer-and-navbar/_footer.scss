@@ -24,11 +24,7 @@ body[data-ui="identity"] .orp-foot {
   position: relative;
   
 }
-.orp-foot .of-top {
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 1.25fr;
-  gap: $space-8;
-}
+
 .orp-foot .of-brand img {
   height: 34px;
   display: block;
