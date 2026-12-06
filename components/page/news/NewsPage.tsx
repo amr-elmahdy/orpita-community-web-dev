@@ -1,5 +1,6 @@
-import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
+import OverviewHero from "../../shared/OverviewHero";
+import OverviewSection from "../../shared/OverviewSection";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
@@ -8,55 +9,47 @@ import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
 import { FEATURED_NEWS, newsRows, shortDate } from "./data";
 
-/** News index: header with numbers, featured articles, then (next batch) all news with filters. English text on both language routes for now. */
+/** News index: header with numbers, featured articles, then all news with filters. English text on both language routes for now. */
 export default function NewsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = newsRows(locale);
-  const featured = FEATURED_NEWS.map((s) => all.find((a) => a.slug === s)!).filter(Boolean);
-  const events = all.filter((a) => a.kind === "event").length;
-  const latest = shortDate(Math.max(...all.map((a) => a.time)));
+  const featured = FEATURED_NEWS.map((slug) => all.find((article) => article.slug === slug)!).filter(Boolean);
+  const events = all.filter((article) => article.kind === "event").length;
+  const latest = shortDate(Math.max(...all.map((article) => article.time)));
   return (
-    <>
-      <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">
-        <PageHero locale={locale} homeLabel={messages.pages.home} title="News">
-            <p className="gm-intro">Events, game news and devlogs from Orpita.</p>
-            <ul className="gm-hero-stats">
-              <li>
-                <span>Articles</span>
-                <b dir="ltr">{all.length}</b>
-              </li>
-              <li>
-                <span>Events</span>
-                <b dir="ltr">{events}</b>
-              </li>
-              <li>
-                <span>Latest</span>
-                <b className="nw-stat-date" dir="ltr">{latest}</b>
-              </li>
-            </ul>
-          </PageHero>
+    <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">
+      <OverviewHero
+        locale={locale}
+        homeLabel={messages.pages.home}
+        title="News"
+        intro="Events, game news and devlogs from Orpita."
+        stats={[
+          { label: "Articles", value: all.length },
+          { label: "Events", value: events },
+          { label: "Latest", value: latest, valueClassName: "nw-stat-date" },
+        ]}
+      />
 
-        <section className="gm-sec gm-sec-feat" aria-label="Featured articles">
-          <div className="wrap">
-            <NewsFeatured items={featured} labels={{ read: "Read the article", published: "Published", type: "Type", season: "Season", dots: "Featured articles", prev: "Previous article", next: "Next article" }} />
-          </div>
-        </section>
-        <section className="gm-sec" aria-labelledby="nw-all-title">
-          <div className="wrap">
-            <aside className="nw-seasons" aria-label="Seasons">
-              <p>
-                News tells you what happened. Seasons show what each one added up to: the games, the
-                jams, the partnerships and the articles that came out of it.
-              </p>
-              <a className="btn sm" href={`/${locale}/seasons/`}>
-                Browse the seasons <Arrow />
-              </a>
-            </aside>
-            <h2 id="nw-all-title">All news</h2>
-            <NewsGrid items={all} />
-          </div>
-        </section>
-        <RevealMotion variant="games" />
-      </PageShell>
-    </>
+      <OverviewSection className="gm-sec-feat" label="Featured articles">
+        <NewsFeatured
+          items={featured}
+          labels={{ read: "Read the article", published: "Published", type: "Type", season: "Season", dots: "Featured articles", prev: "Previous article", next: "Next article" }}
+        />
+      </OverviewSection>
+
+      <OverviewSection labelledBy="nw-all-title">
+        <aside className="nw-seasons" aria-label="Seasons">
+          <p>
+            News tells you what happened. Seasons show what each one added up to: the games, the
+            jams, the partnerships and the articles that came out of it.
+          </p>
+          <a className="btn sm" href={`/${locale}/seasons/`}>
+            Browse the seasons <Arrow />
+          </a>
+        </aside>
+        <h2 id="nw-all-title">All news</h2>
+        <NewsGrid items={all} />
+      </OverviewSection>
+      <RevealMotion variant="games" />
+    </PageShell>
   );
 }

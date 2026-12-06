@@ -1,5 +1,6 @@
-import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
+import OverviewHero from "../../shared/OverviewHero";
+import OverviewSection from "../../shared/OverviewSection";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { ExternalIcon, ItchIcon } from "../Icons";
@@ -11,81 +12,74 @@ import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";
 
-/** Games overview: hero, two featured games, all games with filter and sort, timeline, jam placings, closing banner. */
+/** Games overview: header, two featured games, all games with filter and sort, and the itch banner. */
 export default function GamesPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = overviewGames(locale);
-  const featured = FEATURED.map((s) => all.find((g) => g.slug === s)!).filter(Boolean);
-  const jams = new Set(all.map((g) => g.jam)).size;
-  const plays = all.reduce((s, g) => s + g.plays, 0);
+  const featured = FEATURED.map((slug) => all.find((game) => game.slug === slug)!).filter(Boolean);
+  const jams = new Set(all.map((game) => game.jam)).size;
+  const plays = all.reduce((sum, game) => sum + game.plays, 0);
   const platforms = messages.games.platforms as Record<string, string>;
-  const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
+  const year = new Date(Math.min(...all.map((game) => game.time))).getFullYear();
   return (
-    <>
-      <PageShell locale={locale} messages={messages} path="games/" mainClassName="cp gm">
-        <PageHero locale={locale} homeLabel={messages.pages.home} title="Games">
-            <p className="gm-intro">Games our community made in game jams since {year}.</p>
-            <ul className="gm-hero-stats">
-              <li>
-                <span>Games</span>
-                <b dir="ltr">{all.length}</b>
-              </li>
-              <li>
-                <span>Game jams</span>
-                <b dir="ltr">{jams}</b>
-              </li>
-              <li>
-                <span>Plays</span>
-                <b dir="ltr">{formatNumber(plays)}</b>
-              </li>
-            </ul>
-          </PageHero>
+    <PageShell locale={locale} messages={messages} path="games/" mainClassName="cp gm">
+      <OverviewHero
+        locale={locale}
+        homeLabel={messages.pages.home}
+        title="Games"
+        intro={
+          <>
+            Games our community made in game jams since {year}.
+          </>
+        }
+        stats={[
+          { label: "Games", value: all.length },
+          { label: "Game jams", value: jams },
+          { label: "Plays", value: formatNumber(plays) },
+        ]}
+      />
 
-        <section className="gm-sec gm-sec-feat" aria-label="Featured games">
-          <div className="wrap">
-            <GamesFeatured items={featured} labels={{ platforms, plays: "Plays", rating: "Rating", jam: "Game jam", primary: "Explore the game", secondary: "How we made it", dots: "Featured games", prev: "Previous game", next: "Next game" }} />
-          </div>
-        </section>
+      <OverviewSection className="gm-sec-feat" label="Featured games">
+        <GamesFeatured
+          items={featured}
+          labels={{ platforms, plays: "Plays", rating: "Rating", jam: "Game jam", primary: "Explore the game", secondary: "How we made it", dots: "Featured games", prev: "Previous game", next: "Next game" }}
+        />
+      </OverviewSection>
 
-        <section className="gm-sec" aria-labelledby="gm-all-title">
-          <div className="wrap">
-            <h2 id="gm-all-title">All games</h2>
-            <GamesGrid
-              items={all}
-              labels={{
-                platforms,
-                sort: "Sort",
-                sortOptions: { new: "Newest", rating: "Top rated", plays: "Most played", az: "A to Z" },
-                filter: "Filter",
-                kinds: { all: "All games", jam: "Game jam games", original: "Original games" },
-                show: "Per page",
-                counts: ["3", "6", "9", "12"],
-                plays: "plays",
-                rating: "rating",
-                view: "See this game",
-                play: "Play",
-                empty: "No games here yet.",
-                pages: "Pages",
-                page: "Page",
-                prev: "Previous page",
-                next: "Next page",
-              }}
-            />
-          </div>
-        </section>
+      <OverviewSection labelledBy="gm-all-title">
+        <h2 id="gm-all-title">All games</h2>
+        <GamesGrid
+          items={all}
+          labels={{
+            platforms,
+            sort: "Sort",
+            sortOptions: { new: "Newest", rating: "Top rated", plays: "Most played", az: "A to Z" },
+            filter: "Filter",
+            kinds: { all: "All games", jam: "Game jam games", original: "Original games" },
+            show: "Per page",
+            counts: ["3", "6", "9", "12"],
+            plays: "plays",
+            rating: "rating",
+            view: "See this game",
+            play: "Play",
+            empty: "No games here yet.",
+            pages: "Pages",
+            page: "Page",
+            prev: "Previous page",
+            next: "Next page",
+          }}
+        />
+      </OverviewSection>
 
-        <section className="gm-sec gm-sec-cta">
-          <div className="wrap">
-            <a className="gm-itch" href={ITCH_PROFILE} target="_blank" rel="noopener noreferrer">
-              <span className="gm-itch-ico">
-                <ItchIcon />
-              </span>
-              <span className="gm-itch-text">Visit our page on itch.io</span>
-              <ExternalIcon />
-            </a>
-          </div>
-        </section>
-        <RevealMotion variant="games" />
-      </PageShell>
-    </>
+      <OverviewSection className="gm-sec-cta">
+        <a className="gm-itch" href={ITCH_PROFILE} target="_blank" rel="noopener noreferrer">
+          <span className="gm-itch-ico">
+            <ItchIcon />
+          </span>
+          <span className="gm-itch-text">Visit our page on itch.io</span>
+          <ExternalIcon />
+        </a>
+      </OverviewSection>
+      <RevealMotion variant="games" />
+    </PageShell>
   );
 }
