@@ -133,7 +133,9 @@ a.btn:not(.s) {
 }
 
 .btn.s:not(.sm, .nc-btn) {
-  min-height: 50px;
+  // 49, not 50: the primary beside it is 49 tall, and a pair that differs by 1px reads
+  // as a mistake. 49 clears the 48px tap floor.
+  min-height: 49px;
 }
 
 .section-primary {
