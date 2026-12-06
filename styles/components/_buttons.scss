@@ -77,14 +77,12 @@
   background: $c-violet-20;
 }
 
-/* Main's own hero rule (_hero.scss:936) declares the translucent pair: $c-violet-20
-   background with a $c-violet-40 border. The fold kept the opaque $c-violet-64 from the
-   shared rule, which is a look change. Restated on the hero rule so it wins on
-   specificity, from the tokens rather than from a computed colour: a computed value on a
-   translucent rule is a composite and cannot be copied as a literal. */
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
 .hero9 .h9-acts .btn:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-20;
+  border-color: transparent;
+  background-color: $c-violet-64;
 }
 
 .hero9 .h9-acts .btn.s:hover {
