@@ -159,13 +159,7 @@
   gap: $space-5;
   padding: $space-4 $space-5 $space-6;
 }
-.gp-dialog-body h3 {
-  margin: 0 0 $space-2;
-  font: 500 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
+
 .gp-dialog-body p {
   margin: 0 0 $space-2;
   color: var(--ink);

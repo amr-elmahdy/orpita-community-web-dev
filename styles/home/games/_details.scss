@@ -40,12 +40,7 @@
   display: grid;
   gap: $space-2;
 }
-.info h3 {
-  font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  text-shadow: 0 2px 20px $c-black-88;
-}
+
 .info p {
   font-size: $fs-xs;
   line-height: 1.6;
@@ -89,9 +84,7 @@
   padding: $space-6;
   gap: $space-2;
 }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+  
   .info p {
     font-size: $fs-2xs;
     max-width: 270px;
@@ -143,9 +136,7 @@
   .info {
 
 }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+  
   .info p {
     max-width: 260px;
   }

@@ -44,7 +44,6 @@
   align-items: flex-start;
   gap: $space-2;
 }
-.gp-news .nc-copy h3,
 .gp-news .nc-copy p {
   margin: 0;
 }
@@ -63,9 +62,7 @@
 .gp-news .nc-copy > .mono {
   font-size: $fs-2xs;
 }
-.gp-news .nc-copy h3 {
-  font-size: $fs-lg;
-}
+
 .gp-news .nc-copy p {
   font-size: $fs-sm;
 }

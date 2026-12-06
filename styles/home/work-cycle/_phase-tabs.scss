@@ -36,12 +36,7 @@
 .work-panel[hidden] {
   display: none;
 }
-.work-panel h3 {
-  font-size: clamp($fs-xl, 2.65vw, $fs-3xl);
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  margin-bottom: $space-5;
-}
+
 .work-panel p {
   font-size: $fs-base;
   line-height: 1.9;
@@ -110,11 +105,7 @@
   
   
   
-  .work-panel h3 {
-    font-size: $fs-xl;
-    line-height: 1.24;
-    margin-bottom: $space-4;
-  }
+  
   .work-panel p {
     font-size: $fs-xs;
     line-height: 1.95;
