@@ -2,10 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] footer,
-body[data-ui="identity"] footer a {
-  color: var(--mute);
-}
 .hero9 .grad,
 .hero9 .h9-final,
 .h9-middle span {
