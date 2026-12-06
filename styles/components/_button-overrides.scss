@@ -1,18 +1,13 @@
 @use "../base/tokens" as *;
 @use "../base/tokens";
+// The button's contextual overrides: its states, and the places that restyle it (hero actions,
+// game actions, journey cards, nav, closing paths, page action rows). The base shape and its two
+// variants live in base/_button.scss and load at the top of the sheet; these rules load with the
+// components block at the end, so they beat the base the way they did on main, where their owning
+// files sat after it.
 
-// The button: base shape, its two variants, the states, and the places that
-// restyle it (hero actions, game actions, journey cards, nav, closing paths).
+
 // One selector each, in the order the sheet resolves them.
-
-.btn:hover:before {
-  left: 140%;
-}
-
-.btn.sm {
-  padding: $space-2 $space-4;
-  font-size: $fs-sm;
-}
 
 :is(main, header, nav) .btn {
   transition: transform 0.25s ease,
@@ -77,9 +72,17 @@
   background: $c-violet-20;
 }
 
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
 .hero9 .h9-acts .btn:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-20;
+  border-color: transparent;
+  background-color: $c-violet-64;
+}
+
+.hero9 .h9-acts .btn.s:hover {
+  background: $c-violet-30;
+  border-color: transparent;
 }
 
 .hero9 .h9-acts .btn:before {
@@ -96,9 +99,6 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   gap: $space-3;
-  transition: background 0.25s,
-    border-color 0.25s,
-    transform 0.3s;
 
   @include below-desktop {
     font-size: $fs-2xs;
@@ -109,8 +109,6 @@
 }
 
 .hero9 .h9-acts .btn svg {
-  width: 20px;
-  height: 20px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -118,58 +116,11 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: translate 0.25s;
-
-  @include below-desktop {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-.btn {
-  --x: 0px;
-  --y: 0px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-2;
-  font: 600 14px Sora;
-  padding: $space-4 $space-6;
-  border-radius: $radius-pill;
-  color: $c-white;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
-  box-shadow: 0 16px 40px -14px $c-indigo-12,
-    inset 0 1px $c-white-55;
-  transform: translate(var(--x), var(--y));
-  transition: transform 0.3s var(--ease),
-    box-shadow 0.4s;
-
-  @include below-desktop {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
 }
 
 a.btn:not(.s) {
   backdrop-filter: blur(16px);
   gap: $space-3;
-}
-
-.btn:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, $c-white-66, transparent);
-  transform: skewX(-22deg);
-  transition: left 0.8s var(--ease);
-  display: none;
 }
 
 .btn:hover:not(.s) {
@@ -183,6 +134,14 @@ a.btn:not(.s) {
 
 .btn.s:not(.sm, .nc-btn) {
   min-height: 50px;
+}
+
+.section-primary {
+  min-height: 49px;
+
+  @include below-desktop {
+    min-height: 46px;
+  }
 }
 
 .nav .btn .link-arrow {
@@ -214,16 +173,6 @@ a.btn:not(.s) {
   }
 }
 
-.game-actions .link-arrow {
-  width: 16px;
-  height: 16px;
-
-  @include below-desktop {
-    width: 12px;
-    height: 12px;
-  }
-}
-
 .btn .link-arrow {
   display: block;
   width: 16px;
@@ -242,6 +191,16 @@ a.btn:not(.s) {
   }
 }
 
+.game-actions .link-arrow {
+  width: 16px;
+  height: 16px;
+
+  @include below-desktop {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 .chapter-card .btn {
   font-size: $fs-2xs;
 
@@ -249,13 +208,6 @@ a.btn:not(.s) {
     font-size: $fs-2xs;
     padding: $space-2 $space-3;
     gap: $space-1;
-  }
-}
-
-.chapter-card .link-arrow {
-  @include below-tablet {
-    width: 16px;
-    height: 16px;
   }
 }
 
@@ -300,15 +252,6 @@ a.btn:not(.s) {
 .gp-actions .btn:nth-child(2) {
   @media (hover: hover) and (min-width: 1024px) {
     animation-delay: 0.34s;
-  }
-}
-
-// .wrap.gp-actions carries one extra class so this hover shadow outranks the
-// shared button hover rule without !important.
-.wrap.gp-actions .btn:hover {
-  @media (hover: hover) and (min-width: 1024px) {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent);
   }
 }
 
@@ -451,11 +394,6 @@ a.btn:not(.s) {
   font-size: $fs-2xs;
   display: inline-flex;
   text-decoration: none;
-}
-
-#story .journey-news .nc-btn svg {
-  width: 16px;
-  height: 16px;
 }
 
 .gp-news .nc-copy .nc-btn {

@@ -5,6 +5,14 @@ the ones where the file import order silently decides which declaration wins, so
 you think owns the rule can have no effect at all. The same selector written in different media
 contexts is not a duplicate, it is a responsive override, and those stay as they are.
 
+## How to read a value
+
+A claim that something is unchanged is made against the computed value in the built sheet, not against the
+Sass token that feeds it. On 6 Dec those two disagreed: `$c-accent` read `#c9b8ff` on both `main` and this
+branch, while the rendered `--accent` was `#7c5cff` on `main`, because `main` set the custom property to a
+literal that the token never fed. Reading the token made a deliberate palette change look like nothing at
+all. Read the compiled sheet, or the browser, and record the commit hash beside the value.
+
 ## How the number is counted
 
 The audit script in `scripts/css-audit.mjs` used to count any line that ended in a brace, so it counted
@@ -115,10 +123,12 @@ into, and the files that no longer write it.
   and `identity/footer-and-navbar/_footer.scss`. Folding them together into one component file failed the
   guard with 420 declarations changed and the footer columns shrinking from 192.5px to 129.25px. That is
   the shape of a declaration disappearing at a width, not of an order flip, so it was not forced. A
-  per-occurrence comparison of the two compiled sheets afterwards was inconclusive: the parser that reads
-  them skips rules whose prelude starts with a comment, and the footer rules carry comments. The open
-  question is whether an occurrence inside a mixin include can be re-emitted from the compiled sheet
-  rather than the source text. Until that is answered the group stays as it is, with those numbers.
+  per-occurrence comparison of the two compiled sheets afterwards did not settle it either, because the
+  comparison tool is not reliable on this sheet: it reported three occurrences of `.orp-foot .of-col a`
+  where the sheet has at least four, missing a plain root rule at line 8551 that declares `width: auto`.
+  So the cause is still unexplained and the tool needs fixing before a retry. What is certain is the
+  guard's own numbers: folding the four selectors together changes 420 declarations and shrinks the
+  footer columns from 192.5px to 129.25px. The group stays as it is until someone can explain that.
 - **`.hero9`** carries `.hero` and `.type-variant` on the same element, so it is not a selector that can
   move on its own. The home hero block sets `padding: 145px 20px 100px`, and the desktop layer's
   `.hero { padding: 120px 0 56px }` takes the horizontal padding to 0 from 900px up purely by being
