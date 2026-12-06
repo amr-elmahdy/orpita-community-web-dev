@@ -5,6 +5,14 @@ the ones where the file import order silently decides which declaration wins, so
 you think owns the rule can have no effect at all. The same selector written in different media
 contexts is not a duplicate, it is a responsive override, and those stay as they are.
 
+## How to read a value
+
+A claim that something is unchanged is made against the computed value in the built sheet, not against the
+Sass token that feeds it. On 6 Dec those two disagreed: `$c-accent` read `#c9b8ff` on both `main` and this
+branch, while the rendered `--accent` was `#7c5cff` on `main`, because `main` set the custom property to a
+literal that the token never fed. Reading the token made a deliberate palette change look like nothing at
+all. Read the compiled sheet, or the browser, and record the commit hash beside the value.
+
 ## How the number is counted
 
 The audit script in `scripts/css-audit.mjs` used to count any line that ended in a brace, so it counted
