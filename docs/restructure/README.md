@@ -160,6 +160,18 @@ Guard note: selectors with a leading combinator (for example `> svg:last-child`)
 
 Winning a cascade without `!important` by raising specificity is a look change waiting to happen. The fold added `.wrap.gp-actions .btn:hover` to beat the shared button hover rule without `!important`; it declared its own transform and box-shadow and so changed the game-page buttons from main's -2px and rgba(124, 89, 210, 0.85) shadow to -3px and a color-mix shadow. The generic rule already computes main's values, so the override was removed rather than reshaped (checked on /en/games/final-notice/ and /en/games/the-last-lantern/ at 1280). It is the same hazard as stripping the identity prefix, one step earlier: a rule that used to lose, or that was never needed, starts to win.
 
+## Known dead states, with the reason
+
+Recorded so nobody rediscovers them. None of these changed between main and the restructure; Amr's rule is that a state meant to work should work, so each is either listed here as a deliberate or ambiguous case or fixed in its own commit.
+
+- `.gt.on` border-color (`_gallery-tile-on.scss`). The winner is `body[data-ui="identity"] :is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) { border: 0 }` (0,3,3), with an unprefixed copy at 0,2,2. The tile has no border in any state on main and on the tip. Ending the pin would also give every resting tile a 1px border, a look change, so it stays. A design question for Amr, not a restore.
+- `.work-tab[aria-expanded="true"]` below tablet (`_work-tabs.scss:258`). The block declares a mobile gradient and inset shadow. `.work-phase:nth-last-child(n) .work-tab[aria-expanded="true"]` at `:279` declares `background: none` and `box-shadow: none` at higher specificity in the same file, so the gradient never shows on either build. Two rules in one file disagree; left as is.
+- `.work-tab:not([aria-expanded="true"])::after` at 1280 (`_work-tabs.scss:167`). A tablet-up rule gives it a 1px border and its own gradient at 1280, so the `:167` block (border 0, 145deg gradient) shows only below tablet. An intended width split.
+- `.timeline-node:hover .journey-title`. The component sets `aria-expanded="true"` on the node as soon as it is hovered, and the `[aria-expanded="true"]` rule (later, same specificity) holds `var(--v5)`. A hydrated hover read on node 5 gives rgb(237,232,255) at rest and on hover at both widths, with aria-expanded true when hovered. The authored hover arm (`$c-violet-80`) is never what a user sees, whatever its value; changing it is invisible. The `.journey-step:nth-last-child(2)` rule at `_timeline.scss:164` is a per-step pin to `var(--v5)`.
+- `.role:hover .role-icon` (`_accents-and-art.scss:70`). Beaten by `#who-can-join .role .role-icon { box-shadow: none; transform: none }` (`_roles-grid.scss:36-37`, 1,2,0). A state-blind pin; the two declarations come out (AI 3's file).
+
+A deploy must name the commit it was built from, and the tree must be clean at build time. A local edit in `out/` is invisible in a deploy log, so build, check `git status`, and then deploy the same commit.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
