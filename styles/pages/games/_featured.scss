@@ -255,7 +255,7 @@
 }
 .gm-arrow {
   position: absolute;
-  z-index: 3;
+  z-index: $z-3;
   top: 28%;
   display: grid;
   place-items: center;

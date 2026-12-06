@@ -76,7 +76,7 @@
   position: absolute;
   right: 20px;
   bottom: 7px;
-  z-index: 2;
+  z-index: $z-2;
   background: $c-violet-57;
   border: 1px solid var(--line);
   border-radius: $radius-pill;

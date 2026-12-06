@@ -14,7 +14,7 @@ $pad-bottom-desktop: $space-5 $space-6;
   border-radius: $radius-xl;
   @include desktop-up {
     padding: $pad-outer-desktop;
-    border-radius: 32px;
+    border-radius: $radius-2xl;
   }
 }
 

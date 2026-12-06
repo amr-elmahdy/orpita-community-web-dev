@@ -2,7 +2,7 @@
 @use "../../base/tokens";
 /* News on the game page: the home page card, one or a few in a row */
 .gp-news {
-  margin: 48px 0 40px;
+  margin: 48px 0 $space-8;
 }
 /* On the game page the news block follows the credits block, so it takes the normal section gap
    instead of the 105px the home page story section uses. */

@@ -8,7 +8,7 @@
   scrollbar-width: thin;
   scrollbar-color: $c-purple-21 transparent;
   padding: $space-5 $space-1 $space-6;
-  margin: 32px -6px 0;
+  margin: $space-7 -6px 0;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
 }

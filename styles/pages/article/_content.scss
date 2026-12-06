@@ -13,7 +13,7 @@
   align-items: center;
   gap: $space-1;
   padding: $space-1 $space-2 $space-1 $space-2;
-  border-radius: 999px;
+  border-radius: $radius-full;
   border: 1px solid var(--line);
   background: $c-white-12;
   backdrop-filter: blur(10px);

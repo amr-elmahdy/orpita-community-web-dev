@@ -40,13 +40,13 @@
   max-width: 800px;
   padding-bottom: 80px;
 }
-.privacy-content section { margin: 0 0 32px; }
-.privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 12px; }
-.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 12px; color: $c-ink-17; }
+.privacy-content section { margin: 0 0 $space-7; }
+.privacy-content h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 $space-3; }
+.privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 $space-3; color: $c-ink-17; }
 .privacy-content a { color: $c-accent; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .gp-comment:has(.gp-comment-form) { height: 690px; }
-.gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-.gp-comment-manage button { border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent); border-radius: 12px; padding: 4px 12px; background: color-mix(in srgb, var(--v4) 10%, transparent); color: var(--ink); cursor: pointer; }
+.gp-comment-manage { display: flex; align-items: center; flex-wrap: wrap; gap: $space-2; font-size: 12px; }
+.gp-comment-manage button { border: 1px solid color-mix(in srgb, var(--v4) 33%, transparent); border-radius: 12px; padding: $space-1 $space-3; background: color-mix(in srgb, var(--v4) 10%, transparent); color: var(--ink); cursor: pointer; }
 .gp-comment-error { color: $c-red; font-size: 12px; margin: 0; }
-.gp-comment .gp-comment-form { padding: 8px; border: 0; background: none; }
+.gp-comment .gp-comment-form { padding: $space-2; border: 0; background: none; }

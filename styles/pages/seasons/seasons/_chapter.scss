@@ -60,7 +60,7 @@
 
 .sn-badge {
   padding: $space-1 $space-2;
-  border-radius: 999px;
+  border-radius: $radius-full;
   background: $c-white-0f;
   box-shadow: inset 0 0 0 1px $c-white-1a;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
@@ -104,7 +104,7 @@
 
 .sn-chips li {
   padding: $space-2 $space-3;
-  border-radius: 999px;
+  border-radius: $radius-full;
   background: $c-violet-12;
   box-shadow: inset 0 0 0 1px $c-violet-24;
   font-size: $fs-xs;

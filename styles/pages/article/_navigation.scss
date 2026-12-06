@@ -8,7 +8,7 @@
   .ar-rail {
       display: block;
       position: fixed;
-      z-index: 5;
+      z-index: $z-5;
       top: 120px;
       left: calc(50% + 360px + 36px);
       width: min(230px, calc(50vw - 360px - 36px - 20px));

@@ -10,7 +10,7 @@ body[data-ui="identity"] #join.closing-connect {
   background: $c-white-09;
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
-  border-radius: 32px;
+  border-radius: $radius-2xl;
   padding: $pad-outer-desktop;
 }
 body[data-ui="identity"] #join.closing-connect:before {
