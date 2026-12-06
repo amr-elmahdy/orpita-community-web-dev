@@ -55,6 +55,8 @@ const WIDTHS = (arg('widths') || '390,1280').split(',').map(Number)
 // on it: proven by a same-build double capture, where these rows differed between
 // two runs of one build and no other row did. They are recorded in the output with
 // `state: 'excluded-continuous-animation'` so the count stays visible.
+const MAX_PER_SELECTOR = Number(arg('per-selector', '3'))
+
 const EXCLUDED = new Map([
   ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
   ['.gp-records li:hover .gp-spark', 'spark: rotate and opacity are driven by a running animation, so the value is a frame time'],
@@ -239,11 +241,11 @@ async function snapshot() {
         for (const part of parts) {
           const sel = splitSelector(part)
           if (EXCLUDED.has(part)) {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
             continue
           }
           if (!sel) {
-            rows.push({ selector: part, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
             continue
           }
           const mediaMatched = rule.media
@@ -252,26 +254,29 @@ async function snapshot() {
           if (!mediaMatched) {
             // The rule's own media query excludes this width, so the browser will
             // not apply it here however the pointer moves. Recorded, not hovered.
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'media-not-matched' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'media-not-matched' })
             continue
           }
-          const index = 0
+          // Up to three elements per selector: a rule can behave differently on
+          // its second or later match, and stopping at the first hid that.
+          const count = await page.evaluate((h) => document.querySelectorAll(h).length, sel.hover)
+          for (let index = 0; index < Math.min(MAX_PER_SELECTOR, count); index++) {
           await page.mouse.move(0, 0)
           await settle(page, 90)
           const before = await readStyles(page, sel, index)
           if (before.invalid) {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'invalid-selector' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector' })
             continue
           }
           if (!before.found || before.readFound === false) {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
             continue
           }
           const handle = await page.$(sel.hover)
           try {
             await handle.hover()
           } catch {
-            rows.push({ selector: part, media: rule.media, mediaMatched, state: 'hover-failed' })
+            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-failed' })
             continue
           }
           await settleTransition(page, sel)
@@ -282,6 +287,7 @@ async function snapshot() {
           }
           rows.push({
             selector: part,
+            index,
             media: rule.media,
             mediaMatched,
             state: 'hovered',
@@ -289,6 +295,7 @@ async function snapshot() {
             box: before.box,
             changed,
           })
+          }
         }
       }
       out[`${path}@${width}`] = rows
@@ -327,7 +334,7 @@ if (SAVE) {
   for (const key of Object.keys(out)) {
     const b = base[key] || []
     const a = out[key]
-    const bySel = (rows) => new Map(rows.map((r) => [r.selector, r]))
+    const bySel = (rows) => new Map(rows.map((r) => [`${r.selector}#${r.index || 0}`, r]))
     const bm = bySel(b)
     const am = bySel(a)
     for (const [sel, row] of am) {
