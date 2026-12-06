@@ -1,24 +1,5 @@
 /* v16 footer: flush, edge to edge, grouped */
 @use "../base/tokens" as *;
-body[data-ui="identity"] footer.orp-footed {
-  margin-top: $space-10;
-  padding: 0;
-}
-body[data-ui="identity"] .orp-foot {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-  padding: 60px max(24px, calc((100% - 1160px) / 2)) 26px;
-  background: linear-gradient(
-    180deg,
-    $c-indigo-8,
-    $c-indigo-14
-  );
-  -webkit-backdrop-filter: blur(26px);
-  backdrop-filter: blur(26px);
-  overflow: visible;
-}
 .orp-foot .of-col a {
   width: auto;
 }
@@ -40,11 +21,6 @@ body[data-ui="identity"] .orp-foot {
   }
 }
 @include below-tablet {
-  body[data-ui="identity"] .orp-foot {
-    width: 100%;
-    border-radius: 0;
-    padding: $space-7 $space-5 $space-5;
-  }
   .orp-foot .of-top {
     grid-template-columns: 1fr 1fr;
     gap: $space-6 $space-4;
