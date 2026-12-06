@@ -62,6 +62,15 @@ const MAX_PER_SELECTOR = Number(arg('per-selector', '3'))
 // separately from the full pass; the two are never subtracted from each other.
 const PIN_CSS = arg('pin-css', '')
 
+// Mode A, the default for every state read: transitions and animations are
+// switched off before the pointer moves, so a read is the end state and not a
+// frame time. A read taken with transitions live is not a measurement:
+// `.journey-title` carries `transition: color 0.2s`, and a read taken inside that
+// window returns the at-rest colour for both builds. `--no-mode-a` exists to
+// diagnose a read, never to report one.
+const MODE_A = !process.argv.includes('--no-mode-a')
+const MODE_A_CSS = '*, *::before, *::after { transition: none !important; animation: none !important; }'
+
 const EXCLUDED = new Map([
   ['.mq:hover .mqt', 'marquee: the track translate is driven by a running animation, so the value is a frame time'],
   ['.gp-records li:hover .gp-spark', 'spark: rotate and opacity are driven by a running animation, so the value is a frame time'],
@@ -191,6 +200,34 @@ async function readStyles(page, { hover, read }, index) {
   )
 }
 
+// What the elements actually were at the moment of the read. Recorded on every
+// row that reaches an element, so no row needs a separate DOM read later to say
+// which state it measured.
+async function readHostState(page, { hover, read }, index) {
+  return page.evaluate(
+    ({ hover, read, index }) => {
+      let hosts
+      try {
+        hosts = document.querySelectorAll(hover)
+      } catch {
+        return { invalid: true }
+      }
+      const host = hosts[index]
+      if (!host) return { found: false }
+      const target = read ? host.querySelector(read) : host
+      return {
+        found: true,
+        ariaExpanded: host.getAttribute('aria-expanded'),
+        hostHover: host.matches(':hover'),
+        hostFocusVisible: host.matches(':focus-visible'),
+        targetHover: target ? target.matches(':hover') : null,
+        targetFocusVisible: target ? target.matches(':focus-visible') : null,
+      }
+    },
+    { hover, read, index },
+  )
+}
+
 // Waits out the transition the hovered element declares, with a hard cap so a
 // stuck or infinite transition cannot hang the run. Reading the end state is the
 // difference between a real change and a mid-transition number.
@@ -244,6 +281,7 @@ async function snapshot() {
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
       if (PIN_CSS) await page.addStyleTag({ content: PIN_CSS })
+      if (MODE_A) await page.addStyleTag({ content: MODE_A_CSS })
       await settle(page)
       const rules = await page.evaluate(collectHoverRules)
       const rows = []
@@ -252,20 +290,20 @@ async function snapshot() {
         for (const part of parts) {
           const sel = splitSelector(part)
           if (!sel) {
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched: false, state: 'hover-inside-functional-pseudo', modeA: MODE_A, readMode: 'none' })
             continue
           }
           const mediaMatched = rule.media
             ? await page.evaluate((m) => matchMedia(m).matches, rule.media)
             : true
           if (EXCLUDED.has(part)) {
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part) })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'excluded-continuous-animation', reason: EXCLUDED.get(part), modeA: MODE_A, readMode: 'none' })
             continue
           }
           if (!mediaMatched) {
             // The rule's own media query excludes this width, so the browser will
             // not apply it here however the pointer moves. Recorded, not hovered.
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'media-not-matched' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'media-not-matched', modeA: MODE_A, readMode: 'none' })
             continue
           }
           // Up to three elements per selector: a rule can behave differently on
@@ -279,11 +317,20 @@ async function snapshot() {
           const settleBefore = await settleTransition(page, sel)
           const before = await readStyles(page, sel, index)
           if (before.invalid) {
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector' })
+            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: 'invalid-selector', modeA: MODE_A, readMode: 'none' })
             continue
           }
           if (!before.found || before.readFound === false) {
-            rows.push({ selector: part, index: 0, media: rule.media, mediaMatched, state: before.found ? 'target-not-found' : 'no-match' })
+            rows.push({
+              selector: part,
+              index: 0,
+              media: rule.media,
+              mediaMatched,
+              state: before.found ? 'target-not-found' : 'no-match',
+              modeA: MODE_A,
+              readMode: 'none',
+              hostState: await readHostState(page, sel, 0),
+            })
             continue
           }
           // Hover the element at THIS index, not the first match: hovering index 0
@@ -294,7 +341,16 @@ async function snapshot() {
             if (!handle) throw new Error('no handle')
             await handle.hover()
           } catch {
-            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-failed' })
+            rows.push({
+              selector: part,
+              index,
+              media: rule.media,
+              mediaMatched,
+              state: 'hover-failed',
+              modeA: MODE_A,
+              readMode: 'real-pointer',
+              hostState: await readHostState(page, sel, index),
+            })
             continue
           }
           const landed = await page.evaluate(({ hover, index }) => {
@@ -302,7 +358,16 @@ async function snapshot() {
             return host ? host.matches(':hover') : false
           }, { hover: sel.hover, index })
           if (!landed) {
-            rows.push({ selector: part, index, media: rule.media, mediaMatched, state: 'hover-not-landed' })
+            rows.push({
+              selector: part,
+              index,
+              media: rule.media,
+              mediaMatched,
+              state: 'hover-not-landed',
+              modeA: MODE_A,
+              readMode: 'real-pointer',
+              hostState: await readHostState(page, sel, index),
+            })
             continue
           }
           const settleAfter = await settleTransition(page, sel)
@@ -320,6 +385,11 @@ async function snapshot() {
             tag: before.tag,
             box: before.box,
             settleMs: { before: settleBefore, after: settleAfter },
+            // real-pointer: the state came from the pointer, not from an injected
+            // class or a CDP override. modeA: transitions were off for both reads.
+            readMode: 'real-pointer',
+            modeA: MODE_A,
+            hostState: await readHostState(page, sel, index),
             changed,
           })
           }
