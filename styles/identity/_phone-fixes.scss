@@ -48,15 +48,6 @@
     inset: -6px;
     border-radius: 50%;
   }
-  body[data-ui="identity"] main .orp-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  body[data-ui="identity"] #join .orp-roles .orp-role:nth-child(n + 5),
-  body[data-ui="identity"] main .orp-roles .orp-role:nth-child(n + 5) {
-    display: none;
-  }
   /* The stage image covers the frame: it is taller than the box and cropped, so no letterbox
      band is left empty under it. */
   body[data-ui="identity"] main #games .slide img {

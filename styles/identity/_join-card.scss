@@ -1,54 +1,6 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
 
-/* v12 join card: balanced, substantial */
-
-body[data-ui="identity"] #join .orp-roles {
-  
-  flex-wrap: wrap;
-  gap: $space-2;
-  margin: 0 0 $space-6;
-}
-body[data-ui="identity"] #join .orp-role {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-2 $space-3 $space-2 $space-2;
-  border-radius: $radius-full;
-  background: $c-white-12;
-  color: $c-ink-pale;
-}
-body[data-ui="identity"] #join .orp-role svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  color: $c-accent;
-}
-body[data-ui="identity"] #join .orp-role b {
-  font-weight: 500;
-  font-size: $fs-xs;
-  letter-spacing: 0.01em;
-}
-@include below-desktop {
-  body[data-ui="identity"] #join .orp-roles {
-    gap: $space-1;
-    margin-bottom: $space-5;
-  }
-  body[data-ui="identity"] #join .orp-role {
-    padding: $space-1 $space-2 $space-1 $space-2;
-  }
-  body[data-ui="identity"] #join .orp-role b {
-    font-size: $fs-2xs;
-  }
-  
-}
 body[data-ui="identity"] .work-panel.orp-ghost {
   animation: orpPanelOut 0.16s ease-in both;
-}
-
-@include below-desktop {
-  
-  
-  
-  
 }
