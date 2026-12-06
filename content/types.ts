@@ -35,8 +35,6 @@ export interface JamResult {
   entries: number;
   /** Overall rank in the jam (from the jam's published results). Score is not published, so none is shown. */
   overall?: { rank: number };
-  /** Ratings the game received in the jam. */
-  ratings?: number;
   /** Keys of m.games.categories. Score is the jam's raw score out of 5. */
   categories: { key: string; rank: number; score: number }[];
 }
@@ -151,7 +149,9 @@ export interface GameFacts {
   /** Slug of the article that tells this game's story, or null. */
   story: string | null;
   platforms: Platform[];
-  /** [category, rank, total entries] for each jam category the game was ranked in. */
+  /** The jam numbers, the one copy: entry.ts reads this and results is derived from it. */
+  jamResult?: JamResult;
+  /** [category, rank, total entries] for the top categories, derived from jam. */
   results: [category: string, rank: number, total: number][];
   gameId: number;
   playCount: number;

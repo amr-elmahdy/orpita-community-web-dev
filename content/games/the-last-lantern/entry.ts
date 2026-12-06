@@ -1,6 +1,7 @@
 import type { GameEntry, GameText } from "../../types";
 import type { Locale } from "@/i18n/config";
 import textJson from "./text.json";
+import { facts } from "./facts";
 import { ceo } from "../helpers";
 
 /** One game page entry: its words come from ./text.json, its numbers from ./facts.ts. */
@@ -13,20 +14,7 @@ export const entry: GameEntry = {
     // The video Amr sent on 5 Dec 2026 (unlisted on the channel). It shows first in the gallery.
     youtube: { id: "uX4JHDtfD9s", title: "The Last Lantern", thumb: "/images/games/the-last-lantern/video-thumb.webp" },
     articleSlug: "gmtk-game-jam-2026",
-    jam: {
-      name: "GMTK Game Jam 2026",
-      url: "https://itch.io/jam/gmtk-jam-2026/rate/4821363",
-      entries: 10514,
-      overall: { rank: 569 }, // 569 of 10,514 = 5.4%, shown as Top 5% (Amr, from the jam ratings spreadsheet)
-      ratings: 94,
-      categories: [
-        { key: "Narrative", rank: 312, score: 3.957 },
-        { key: "Audio", rank: 656, score: 3.702 },
-        { key: "Artwork", rank: 832, score: 4.117 },
-        { key: "Enjoyment", rank: 2257, score: 3.436 },
-        { key: "Creativity", rank: 2304, score: 3.734 },
-      ],
-    },
+    jam: facts.jamResult,
     gallery: [1, 2, 3, 4].map((n) => ({
       src: `/images/games/the-last-lantern/the-last-lantern-screen${n}.webp`,
       width: 1280,

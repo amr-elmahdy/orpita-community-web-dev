@@ -10,7 +10,8 @@ import {
 import type { Game } from "@/content/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { prefersReducedMotion } from "@/lib/motion";
+import {} from "@/lib/motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import PauseChip from "../shared/PauseChip";
 import Arrow from "../shared/Arrow";
 import GameDetails from "./GameDetails";
@@ -38,6 +39,7 @@ export default function GamesShowcase({
 }) {
   const [list, setList] = useState<Game[]>(initialGames);
   const [cur, setCur] = useState(0);
+  const reducedMotion = useReducedMotion();
   const [userPaused, setUserPaused] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -73,12 +75,8 @@ export default function GamesShowcase({
 
   // Reduced motion starts paused and follows the preference.
   useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    if (prefersReducedMotion()) setPaused(true);
-    const onChange = () => setPaused(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [setPaused]);
+    setPaused(reducedMotion);
+  }, [reducedMotion, setPaused]);
 
   // Refresh aggregate metrics when the verified file is available. Embedded values remain the fallback.
   useEffect(() => {

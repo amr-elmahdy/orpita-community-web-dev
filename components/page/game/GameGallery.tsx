@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { prefersReducedMotion } from "@/lib/motion";
+import {} from "@/lib/motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { AUTO_ADVANCE_MS } from "@/lib/motion";
 
 
@@ -31,6 +32,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
      is not 16:9 shows whole instead of losing its edges to a cover crop. */
   const stageRatio = !video && images[0]?.width && images[0]?.height ? `${images[0].width} / ${images[0].height}` : undefined;
   const [cur, setCur] = useState(0);
+  const reducedMotion = useReducedMotion();
   const [paused, setPausedState] = useState(false);
   const [playing, setPlaying] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -54,12 +56,8 @@ export default function GameGallery({ video, images, messages, credit }: { video
   }, []);
 
   useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    if (prefersReducedMotion()) setPaused(true);
-    const onChange = () => setPaused(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [setPaused]);
+    setPaused(reducedMotion);
+  }, [reducedMotion, setPaused]);
 
   useEffect(() => {
     const root = rootRef.current;

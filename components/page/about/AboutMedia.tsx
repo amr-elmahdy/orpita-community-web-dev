@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import PauseChip from "../../shared/PauseChip";
 
 /**
@@ -35,9 +35,10 @@ export default function AboutMedia({ pauseLabel, resumeLabel }: { pauseLabel: st
   const [cur, setCur] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
-    if (prefersReducedMotion()) setPaused(true);
-  }, []);
+    if (reducedMotion) setPaused(true);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (paused) return;

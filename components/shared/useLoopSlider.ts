@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * Looping slider state: slides move right to left, with a clone at each end so the loop never jumps.
@@ -11,7 +12,7 @@ export function useLoopSlider(count: number, everyMs: number) {
   const [idx, setIdx] = useState(1);
   const [instant, setInstant] = useState(false);
   const paused = useRef(false);
-  const reduced = useRef(false);
+  const reduced = useReducedMotion();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const busy = useRef(false);
   const busyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -32,12 +33,9 @@ export function useLoopSlider(count: number, everyMs: number) {
   // Auto-advance timer: re-armed after every slide change, off for reduced motion or while paused.
   const arm = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
-    if (reduced.current || paused.current || count < 2) return;
+    if (reduced || paused.current || count < 2) return;
     timer.current = setTimeout(next, everyMs);
-  }, [count, next, everyMs]);
-  useEffect(() => {
-    reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }, []);
+  }, [count, next, everyMs, reduced]);
   useEffect(() => {
     arm();
     return () => {
