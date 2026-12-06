@@ -2,14 +2,6 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .timeline-scroll {
-  background: none;
-  border: 0;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
 body[data-ui="identity"] .join-roles .section-action {
   margin-top: $space-7;
 }
@@ -18,32 +10,12 @@ body[data-ui="identity"] .join-roles .section-action .btn {
   color: $c-white;
   border: 0;
 }
-body[data-ui="identity"] .archive-art {
-  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
-}
-body[data-ui="identity"] .archive-art > * {
-  display: none;
-}
+
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
     $c-violet-4,
     transparent 68%
   );
-}
-body[data-ui="identity"] .timeline-scroll {
-  scroll-snap-type: x proximity;
-  scroll-padding-left: 6px;
-}
-body[data-ui="identity"] .timeline-scroll .journey-step {
-  scroll-snap-align: start;
-}
-body[data-ui="identity"] .mq {
-  padding-bottom: $space-5;
-}
-@include below-tablet {
-  body[data-ui="identity"] .mq {
-    padding-bottom: $space-4;
-  }
 }
 

@@ -1,0 +1,72 @@
+@use "../base/tokens" as *;
+
+// The closing call-to-action band used at the bottom of the home sections and
+// the archive previews. One owner for every .cta rule, in cascade order.
+
+.cta:before {
+  opacity: 0.3;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient($c-white-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+  mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
+}
+
+.cta {
+  margin-top: 100px;
+  padding: $space-9 $space-5 46px;
+  border-radius: $radius-2xl;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-color: $c-purple-21;
+  background: radial-gradient(
+    70% 110% at 20% 0,
+    $c-violet-28,
+    $c-indigo-4 55%,
+    $c-indigo-7
+  );
+  border: 0;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: none;
+
+  @include desktop-up {
+    padding: 90px $space-8 80px;
+  }
+}
+
+.cta > * {
+  position: relative;
+}
+
+.cta h2 {
+  margin: $space-3 0 $space-3;
+}
+
+.cta p {
+  max-width: 420px;
+  margin: 0 auto $space-6;
+  color: var(--ink);
+}
+
+.cta .btn {
+  background: $c-white;
+  box-shadow: 0 16px 40px -12px $c-black-88;
+  color: $c-white;
+}
+
+.cta h2.section-title {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta h2.section-title + p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}

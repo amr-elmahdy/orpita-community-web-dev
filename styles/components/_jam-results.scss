@@ -1,0 +1,25 @@
+@use "../base/tokens" as *;
+
+// The jam results list on the story page. One owner for every .jam-results
+// rule, in cascade order.
+
+.jam-results {
+  display: grid;
+  gap: 0;
+}
+
+.jam-results > div {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-2 0;
+  border-bottom: 1px solid var(--line);
+  font-size: $fs-2xs;
+  color: var(--mute);
+  border-color: $c-violet-15;
+}
+
+.jam-results strong {
+  font-weight: 500;
+  color: $c-white;
+}

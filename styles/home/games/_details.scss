@@ -181,10 +181,6 @@
   animation: none;
 }
 
-.gt.on .thumb-progress rect {
-  opacity: 1;
-}
-
 .dossier-scroll {
   height: 100%;
   overflow-y: auto;
@@ -253,23 +249,7 @@
   font-weight: 500;
   margin: $space-2 0 $space-3;
 }
-.jam-results {
-  display: grid;
-  gap: 0;
-}
-.jam-results > div {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-3;
-  padding: $space-2 0;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-2xs;
-  color: $c-violet-73;
-}
-.jam-results strong {
-  font-weight: 500;
-  color: $c-accent-text;
-}
+
 .jam-empty {
   font-size: $fs-2xs;
   line-height: 1.8;
@@ -322,9 +302,7 @@ a.btn:not(.s) {
   width: 16px;
   height: 16px;
 }
-.cta .btn {
-  color: $c-white;
-}
+
 .rating-value {
   display: flex;
   align-items: center;

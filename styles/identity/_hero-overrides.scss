@@ -1,9 +1,5 @@
 /* v9: remove top scroll progress bar; scroll cue = breathing bloom + next section peek */
 @use "../base/tokens" as *;
-body[data-ui="identity"] #prog,
-body[data-ui="identity"] .prog {
-  display: none;
-}
 body[data-ui="identity"] .hero9 .h21-stats {
   margin-bottom: 0;
   position: relative;

@@ -31,36 +31,7 @@ h1 {
   gap: $space-2;
   flex-wrap: wrap;
 }
-/* ===== marquee ===== */
-.mq {
-  padding: $space-5 0;
-}
-.mqw {
-  will-change: transform;
-  transform: skewX(var(--sk, 0deg));
-  filter: blur(var(--bl, 0px));
-}
-.mqt {
-  display: flex;
-  width: max-content;
-  animation: mq 34s linear infinite;
-}
-.mqt span {
-  display: flex;
-  align-items: center;
-  gap: $space-8;
-  padding-right: $space-8;
-  font: 700 clamp(22px, 5vw, 34px) Sora;
-  letter-spacing: -0.03em;
-  color: transparent;
-  -webkit-text-stroke: 1px $c-white-40;
-  white-space: nowrap;
-}
 
-.mqt span:nth-child(even) {
-  color: $c-white-2e;
-  -webkit-text-stroke: 0;
-}
 @keyframes mq {
   to {
     transform: translateX(-50%);

@@ -20,6 +20,13 @@
   cursor: pointer;
 }
 
+// The hover rule in the identity layer lifts and tints the button; the border
+// stays the colour the rest state computes to, which is what the old cascade
+// produced before the border reset lost its extra specificity.
+.hero9 .hero10-pause:hover {
+  border-color: $c-violet-80;
+}
+
 @include below-desktop {
   .hero10-pause {
     right: 15px;

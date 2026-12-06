@@ -23,31 +23,11 @@ h2.section-title + p {
   max-width: 590px;
   text-align: left;
 }
-.work-heading,
-.roles-heading,
-#story > .wrap > .sh {
+.work-heading, .roles-heading {
   padding-left: 0;
   text-align: left;
 }
-.cta h2.section-title,
-.cta h2.section-title + p {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-.archive-art {
-  height: 145px;
-  position: relative;
-  border-radius: $radius-md;
-  overflow: hidden;
-  background: $c-ink-deep;
-}
-.archive-art > svg {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  display: block;
-}
+
 .archive-caption {
   position: absolute;
   inset: 18px;
@@ -125,9 +105,7 @@ h2.section-title + p {
   width: 180px;
   flex-basis: 180px;
 }
-  .archive-art {
-    height: 128px;
-  }
+  
   .archive-caption strong {
     font-size: $fs-lg;
   }
@@ -139,8 +117,6 @@ h2.section-title + p {
   scrollbar-width: thin;
   scrollbar-color: $c-purple-21 transparent;
   margin-top: 0;
-}
-@include below-desktop {
 }
 @include below-tablet {
   #story .journey-news .news {
@@ -158,9 +134,7 @@ h2.section-title + p {
     padding: $space-4;
   }
 
-  #story .journey-news .archive-art {
-    height: 160px;
-  }
+  
 }
 
 #who-can-join .roles-heading {
