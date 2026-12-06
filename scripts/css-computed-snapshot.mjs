@@ -24,7 +24,7 @@ if (!SAVE && !COMPARE) {
 }
 
 const PAGES = [
-  '/en/', '/en/games/', '/en/games/final-notice/', '/en/games/minesetter/', '/en/news/',
+  '/en/', '/en/games/', '/en/games/final-notice/', '/en/games/the-last-lantern/', '/en/news/',
   '/en/seasons/', '/en/join/', '/en/about/', '/en/contact/', '/en/privacy/',
   '/en/game-research/', '/en/under-construction/',
 ]
