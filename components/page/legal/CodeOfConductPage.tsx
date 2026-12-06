@@ -1,8 +1,7 @@
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
-import Arrow from "../../shared/Arrow";
 import { SITE } from "@/lib/site";
 
 /**
@@ -11,19 +10,11 @@ import { SITE } from "@/lib/site";
  */
 export default function CodeOfConductPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
-    <>
-      <div className="quiet-bg" aria-hidden="true"><i /><i /><i /><i /></div>
-      <SubNav locale={locale} messages={messages} path="code-of-conduct/" />
-      <main id="main-content" className="cp gm privacy-page" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}><Arrow /> {messages.pages.home}</a>
-            <h1>Code of Conduct</h1>
-            <p>How we treat each other here, on the Discord server and at our events.</p>
-          </div>
-        </header>
-        <div className="wrap privacy-content">
+    <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
+      <PageHero locale={locale} homeLabel={messages.pages.home} title="Code of Conduct">
+        <p>How we treat each other here, on the Discord server and at our events.</p>
+      </PageHero>
+      <div className="wrap privacy-content">
           <section><h2>Where this applies</h2>
             <p>This code covers comments on this site, the Orpita Discord server, community game jams and any event we run. It applies to everyone taking part, including organisers and volunteers.</p>
           </section>
@@ -65,9 +56,7 @@ export default function CodeOfConductPage({ locale, messages }: { locale: Locale
               <li>Whether the code is adopted as-is by jam participants through the jam sign-up form.</li>
             </ul>
           </section>
-        </div>
-      </main>
-      <Footer messages={messages} />
-    </>
+      </div>
+    </PageShell>
   );
 }

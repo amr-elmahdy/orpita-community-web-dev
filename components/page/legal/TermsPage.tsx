@@ -1,8 +1,7 @@
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../shared/Footer";
-import SubNav from "../SubNav";
-import Arrow from "../../shared/Arrow";
 import { SITE } from "@/lib/site";
 
 /**
@@ -11,19 +10,11 @@ import { SITE } from "@/lib/site";
  */
 export default function TermsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
-    <>
-      <div className="quiet-bg" aria-hidden="true"><i /><i /><i /><i /></div>
-      <SubNav locale={locale} messages={messages} path="terms/" />
-      <main id="main-content" className="cp gm privacy-page" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}><Arrow /> {messages.pages.home}</a>
-            <h1>Terms of Use</h1>
-            <p>What you agree to when you browse, rate or comment on this site.</p>
-          </div>
-        </header>
-        <div className="wrap privacy-content">
+    <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
+      <PageHero locale={locale} homeLabel={messages.pages.home} title="Terms of Use">
+        <p>What you agree to when you browse, rate or comment on this site.</p>
+      </PageHero>
+      <div className="wrap privacy-content">
           <section><h2>Using the site</h2>
             <p>This site is run by Orpita Community, a volunteer game-making community. You can read every page without an account. Using the site means you accept these terms and the Code of Conduct.</p>
             <p>The site is offered as it is. Pages, games and features can change, and something can be unavailable while we work on it.</p>
@@ -58,9 +49,7 @@ export default function TermsPage({ locale, messages }: { locale: Locale; messag
               <li>Whether game downloads need their own terms, licences or a licence statement per game.</li>
             </ul>
           </section>
-        </div>
-      </main>
-      <Footer messages={messages} />
-    </>
+      </div>
+    </PageShell>
   );
 }

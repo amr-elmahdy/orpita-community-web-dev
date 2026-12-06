@@ -89,6 +89,8 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       pageLink('game-research/'),
       { label: 'Presskit', href: SITE.pressKit, external: true },
       pageLink('contact/'),
+      pageLink('terms/'),
+      pageLink('code-of-conduct/'),
       pageLink('privacy/'),
     ],
   },
