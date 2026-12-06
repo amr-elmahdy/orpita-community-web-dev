@@ -7,7 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import type { Game } from "@/data/games";
+import type { Game } from "@/content/games";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { prefersReducedMotion } from "@/lib/motion";

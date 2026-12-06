@@ -90,14 +90,15 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
  * read from the content registries. Forgetting this is how every game link once
  * went to the placeholder, so scripts/check-routes.mjs checks it on every build.
  */
-const BUILT_SLUGS: string[] = [...games.map((g) => `games/${g.slug}/`), ...articles.map((a) => `news/${a.slug}/`)];
+const BUILT_SLUGS = (): string[] => [...games.map((g) => `games/${g.slug}/`), ...articles.map((a) => `news/${a.slug}/`)];
 
-/** Every path this app builds, folder-based and slug-based. */
-const BUILT = new Set<string>([...BUILT_PATHS, ...BUILT_SLUGS]);
+/** Every path this app builds, folder-based and slug-based. Lazy: content/games calls pageUrl, so resolving at module scope would be a cycle. */
+let BUILT: Set<string> | undefined;
+const builtPaths = (): Set<string> => (BUILT ??= new Set<string>([...BUILT_PATHS, ...BUILT_SLUGS()]));
 
 /** Link to a site page in one language: the new page when it exists, otherwise the placeholder. */
 export const pageUrl = (locale: Locale, path: string): string =>
-  BUILT.has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
+  builtPaths().has(path) ? `/${locale}/${path}` : `/${locale}/under-construction/`;
 
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
