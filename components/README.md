@@ -39,12 +39,27 @@ Components are server components by default and are rendered to HTML at build ti
 
 `ArticleBlocks` renders the block list of an article, `ArticleRail` is the "On this page" rail and reading progress, `ArticleMotion` runs the scroll reveal, `CtaBanner`, `MoreArticles`, `ArticleComments`, `FactIcon`.
 
-## Games overview page (`page/games/`)
+## The two overview pages, and what they share
 
-`GamesPage` assembles the page. `GamesFeatured` is the slider (clones at both ends for a seamless loop, arrow buttons, dots, auto-advance that pauses on hover, focus and touch). `panorama.ts` reads colours from the banner for the glow behind it. `GamesGrid` has sorting, filtering, page size and pagination. `shared/Select` is the custom dropdown and `shared/Pager` the page buttons (both also used by News). `GamesMotion` adds the scroll-in motion. `data.ts` turns game entries into the rows this page shows.
+The Games and News pages are one shape: a header with numbers, a featured slider, then a filtered
+list of cards. That machinery lives once in `shared/`, and each page keeps only its own content.
 
-`shared/useFlip` moves cards to their new place when a list changes (Games and News grids).
-`page/news/`: `NewsPage` (header, featured slider, all news), `NewsFeatured` (slider, reuses the Games slider classes and `shared/useLoopSlider` + `SliderControls`), `NewsGrid` (sort, type and season filters, page size, pagination), `data.ts` (article rows). Styles in `styles/pages/news/`.
+| Shared | What it owns |
+| --- | --- |
+| `shared/OverviewHero` | the page hero, the intro line and the numbers row |
+| `shared/OverviewSection` | one band: the `section`, its accessible name and the page-width `wrap` |
+| `shared/FeaturedSlider` | the slider: clones at both ends, the panorama glow, dots and arrows, auto-advance that pauses on hover, focus and touch |
+| `shared/FilterGrid` | the tool row, the filters, the page size, the cards' move animation and the pager |
+
+A page supplies data and the inside of a slide or a card, and nothing else:
+
+- `page/games/`: `GamesPage` (data and order), `GamesFeatured` (the game slide), `GamesGrid` (the game card, its sort comparators and its kind filter).
+- `page/news/`: `NewsPage` (data and order), `NewsFeatured` (the article slide), `NewsGrid` (the article card, its sort comparators, its type and season filters), `data.ts` (article rows).
+
+`shared/panorama.ts` reads the banner colours for the glow, `shared/useLoopSlider` runs the slide
+state, `shared/useFlip` moves cards to their new place, `shared/Select` is the dropdown and
+`shared/Pager` the page buttons. `RevealMotion` adds the scroll-in motion to both pages. Styles:
+`styles/pages/games/` and `styles/pages/news/` (the news additions sit on the shared `gm-` classes).
 
 `page/notfound/NotFoundPage` is the 404 ("Signal scanner": 4 [radar] 4, terminal card with real routes, no game references), rendered by `app/global-not-found.tsx` and exported as `404.html`. Glitch runs in bursts only; reduced motion shows it static.
 
