@@ -24,15 +24,18 @@ A fold is green when both of these hold.
    element by element, in the browser, not in the source. The baseline is 48 page snapshots: 12 routes
    at 390, 768, 899 and 1280 pixels wide. Elements with a class or an id are keyed by their path, and
    so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is 17,392 elements a run
-   and about 75 seconds including the build. Colour, type, spacing, size, position and shadow are all
+   and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
    compared, plus `width`, `max-width`, `min-width` and the side margins.
 2. **No moved rule changed its media context.** A declaration that moves from a `below-tablet` block
    into a `below-desktop` block wins the same declaration and applies in a different band, which is a
    change the element comparison can only see if that band is snapshotted. The 768 and 899 widths exist
    for exactly that, and every fold also records its before and after media context.
 
-Animations are allowed to finish before a snapshot is taken, and two snapshots of one build must agree,
-because a reveal caught mid-flight reports differences that are not styling changes.
+Each page is read twice, after the fonts have loaded and the page has stopped changing size, and the two
+reads must agree before either one is used. If they never agree the run fails loudly, naming the page,
+the width and the declaration, and keeps both reads instead of picking one. A capture taken mid-settle
+can disagree with itself in either direction, which is worse than a slow guard: it can hide a real
+change as easily as invent one.
 
 ## The files here
 

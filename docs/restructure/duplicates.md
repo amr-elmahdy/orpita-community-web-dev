@@ -26,7 +26,9 @@ are held as a third queue rather than shared between two agents.
    1280, computes the same values afterwards. The baseline was captured from the browser, not from the
    source. Elements with a class or an id are keyed by document index; a bare tag such as a `dt` or a
    `p` is keyed by its path, so a tag-level rule that moves later in the sheet cannot pass unseen.
-   Widths, side margins and padding are compared too, not only colour and type.
+   Widths, side margins and padding are compared too, not only colour and type. Each page is read
+   twice and the two reads must agree before either is compared, so a capture caught mid-settle cannot
+   pass for a change.
 2. **Same media context.** The selector's rules must sit in the same media contexts before and after.
    The element comparison runs without hover and without reduced motion, so a rule that escapes its
    `@media (hover: hover)` block passes the first check and still breaks hover.
