@@ -24,6 +24,14 @@ snapshots at 390 and 1280, 4,458 elements, identical before a push.
 - `section > .wrap > p`: prefix dropped; `#roles p` on the same line stayed prefixed by ruling and
   is listed below.
 - `.mono`: one owner now, in `_typography.scss`. The base core rule was deleted.
+- `.role-label`: `_accents-and-art.scss` had it twice (a top-level block and a `font-size` inside
+  `below-tablet`); both went to `_typography.scss`, the file that already carried the shared colour
+  group and that wins on order anyway. The moved declarations are `font` and `max-width` as a
+  standalone rule placed before that group, and the `below-tablet` `font-size` inside its own
+  `below-tablet` block, so the band is unchanged. Two declarations in the old block were already
+  dead and were not carried over: `color: $c-purple-39`, overridden by the group's `var(--ink)` in
+  the later file, and `font-size: $fs-2xs` inside `below-tablet`, which resolves to 12px, the same
+  as the moved `font` shorthand. Both selectors were bare `.role-label`, so nothing prefixed moved.
   - Removed dead declaration: `color: var(--v4)` from `styles/base/foundation/_core.scss`, reason:
     typography sets `var(--mute)` later, so the base value never reached the page.
 - `.jam-results > div`: the duplicate in `_typography.scss` was deleted; `_jam-results.scss` already
@@ -81,7 +89,6 @@ A selector whose other writer sits outside this lane's files stays untouched.
 
 - `#who-can-join .role .role-icon`, `#who-can-join .roles-grid .role-icon .role-new`: the other
   writer is `styles/identity/glass-tabs/_tab-shapes.scss`.
-- `.role-label`: the other writer is `styles/home/work-cycle/_accents-and-art.scss`.
 - `.work-glass`, `.workflow:before`: the other writers are `glass-tabs/_tab-shapes.scss` and
   `glass-tabs/_timeline-and-join.scss`.
 - `.gp-bar`, `.gp-bar i`, `.gp-cats li`: the summary rules sit inside `@include tokens.tablet-up`,
@@ -96,7 +103,7 @@ A selector whose other writer sits outside this lane's files stays untouched.
 
 ## What no snapshot can see, per fold
 
-The guard renders at 390 and 1280 only, and forces reduced motion. For each fold, what a moved rule
+The guard renders at 390, 768, 899 and 1280, and forces reduced motion. For each fold, what a moved rule
 could still change:
 
 - `.mono`: nothing outside the guard: both rules were top-level and no hover or media rule sets a
@@ -117,6 +124,11 @@ could still change:
   checked at 760, 800 and 899.
 - `#who-can-join .role[data-new="true"]` padding: same, `below-tablet` only.
 - `.join-roles .section-action`: top-level margin, class-scoped, no hover rule involved.
+- `.role-label`: the rule that moved is plain typography on a class, with no state, hover or
+  animation, and the `below-tablet` `font-size` moved inside a `below-tablet` block. The only thing
+  the snapshots cannot see is that the dropped `color: $c-purple-39` was already losing to
+  `var(--ink)`; that is proven by the compiled sheet (`.role-label` colour sits in the later
+  `components/_typography.scss` group), not by a rendered page.
 
 ## Moves as a unit, and same-element competitors
 
