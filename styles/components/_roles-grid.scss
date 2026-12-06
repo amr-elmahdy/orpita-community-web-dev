@@ -98,3 +98,28 @@
     color: $c-white;
   }
 }
+
+
+// The new badge on a role icon.
+
+  .roles-grid .role-icon .role-new {
+    position: absolute;
+    right: -8px;
+    bottom: -5px;
+    margin: 0;
+    padding: $space-1 $space-1;
+    border: 1px solid var(--line);
+    border-radius: $radius-xs;
+    background: $c-violet-58;
+    color: $c-accent-text;
+    font-size: $fs-2xs;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    box-shadow: 0 3px 10px $c-ink-7;
+  }
+
+  .roles-grid .role-icon .role-new {
+    background: $c-purple-18;
+    color: $c-white;
+    border: 1px solid var(--line);
+  }

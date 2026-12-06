@@ -51,9 +51,7 @@ h2.section-title + p {
   margin-top: $space-7;
   margin-top: $space-6;
 }
-.journey-step:nth-last-child(2):before {
-  background: $c-purple-23;
-}
+
 .journey-step:last-child:before {
   display: none;
 }
@@ -102,9 +100,7 @@ h2.section-title + p {
     min-width: 82%;
     scroll-snap-align: start;
   }
-  #story .journey-news .nc-copy {
-    padding: $space-4;
-  }
+  
 
   
 }

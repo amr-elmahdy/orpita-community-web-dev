@@ -3,26 +3,10 @@
 // --- timeline ---
 /* v35: horizontal timeline with anchored transient preview cards */
 
-.journey {
-  display: flex;
-  width: max-content;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-  position: relative;
-  align-items: stretch;
-}
 .journey:before {
   display: none;
 }
-.journey-step {
-  width: 190px;
-  flex: 0 0 190px;
-  padding: 0;
-  position: relative;
-  scroll-snap-align: start;
-}
+
 .journey-step:before {
   content: "";
   position: absolute;
@@ -51,10 +35,7 @@
 
 @include below-tablet {
   
-  .journey-step {
-    width: 157px;
-    flex-basis: 157px;
-  }
+  
   
   
   
@@ -89,15 +70,9 @@
   padding-bottom: 0;
   scroll-snap-type: none;
 }
-  .journey-news .nc {
-    min-width: 0;
-  }
-  .journey-news .nc-copy {
-    padding: $space-3 $space-2;
-  }
-  /* The artwork is full-bleed to the card's top and sides: the image fills the whole top area at
-     every width, cropped to the card, never padded inside it. */
-  .journey-news .im {
+  
+  
+  every width, cropped to the card {
     padding: 0;
   }
   .journey-news .nc-copy > .mono {
@@ -105,17 +80,10 @@
     letter-spacing: 0.08em;
   }
   
-  .journey-news .nc-copy p {
-    font-size: $fs-2xs;
-    line-height: 1.7;
-  }
+  
   .journey-all {
     margin-top: $space-6;
   }
-}
-
-.journey-step:nth-last-child(2):before {
-  background: none;
 }
 
 .journey-next:after {

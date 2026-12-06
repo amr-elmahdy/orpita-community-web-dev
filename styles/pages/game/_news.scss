@@ -37,13 +37,7 @@
   object-fit: cover;
   display: block;
 }
-.gp-news .nc-copy {
-  padding: $space-4 $space-5 $space-6;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-2;
-}
+
 .gp-news .nc-copy p {
   margin: 0;
 }
