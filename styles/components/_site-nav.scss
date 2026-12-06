@@ -94,4 +94,9 @@ nav .nl a {
     cursor: pointer;
     flex: none;
   }
+
+  /* Scroll lock while the phone nav sheet is open: the page behind it must not move. */
+  html.orp-sh-lock {
+    overflow: hidden;
+  }
 }

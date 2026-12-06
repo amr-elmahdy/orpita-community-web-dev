@@ -138,9 +138,6 @@
     cursor: pointer;
     text-align: left;
   }
-  html.orp-sh-lock {
-    overflow: hidden;
-  }
 }
 @include reduced-motion {
   .orp-tr,
