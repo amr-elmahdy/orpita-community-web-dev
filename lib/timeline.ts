@@ -108,7 +108,7 @@ export function bindTimeline(rail: HTMLElement): () => void {
         e.preventDefault();
         close();
         if (buttons[index + 1]) buttons[index + 1].focus();
-        else document.querySelector<HTMLElement>('.news-primary,.journey-all a')?.focus();
+        else document.querySelector<HTMLElement>('.nc-btn,.journey-all a')?.focus();
       }
     }, opts);
     target.addEventListener('pointerenter', () => clearTimeout(closeTimer), opts);
