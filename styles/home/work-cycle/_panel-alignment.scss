@@ -2,18 +2,6 @@
 
 // --- panel-alignment ---
 /* v25: top alignment and equal-height desktop panels. */
-@include tablet-up {
-  
-  
-  
-  .work-panel .phase-art {
-    position: absolute;
-    bottom: 26px;
-    left: 44px;
-    width: calc(100% - 88px);
-    margin: 0;
-  }
-}
 .h21-stats strong {
   font-variant-numeric: tabular-nums;
 }

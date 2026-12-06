@@ -28,3 +28,22 @@
 .phase-art {
   filter: drop-shadow(0 0 12px $c-purple-9);
 }
+
+@include tablet-up {
+
+
+
+  .work-panel .phase-art {
+    position: absolute;
+    bottom: 26px;
+    left: 44px;
+    width: calc(100% - 88px);
+    margin: 0;
+  }
+}
+
+@include tablet-up {
+  .work-panel .phase-art {
+    bottom: 23px;
+  }
+}

@@ -3,11 +3,7 @@
 // --- phase-tabs ---
 // How we work: connected phase tabs, glass outline, the work art and roles.
 /* v24: connected phase tabs, stacked accordions on small screens. */
-.season-cycle {
-  position: relative;
-  padding-top: 100px;
-  padding-bottom: 100px;
-}
+
 
 .work-heading p {
   max-width: 445px;
@@ -47,10 +43,7 @@
   }
 }
 @include below-tablet {
-  .season-cycle {
-    padding-top: $space-10;
-    padding-bottom: $space-10;
-  }
+
   
   
   .work-heading p {

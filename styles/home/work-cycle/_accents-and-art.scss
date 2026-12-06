@@ -3,35 +3,15 @@
 // --- accents-and-art ---
 /* v27: shared purple accents, the work art and committee roles. */
 
-.season-cycle {
-  padding-bottom: 45px;
-}
-.work-mini-mascot {
-  position: absolute;
-  width: 115px;
-  height: 77px;
-  top: -57px;
-  right: 35px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: $z-3;
-  animation: work-mascot-float 6s ease-in-out infinite;
-}
-.work-mini-mascot canvas {
-  width: 115px;
-  height: 115px;
-  display: block;
-}
+
+
+
 
 .work-panel p {
   position: relative;
   z-index: $z-raised;
 }
-@keyframes work-mascot-float {
-  50% {
-    transform: translateY(-3px);
-  }
-}
+
 
 .join-roles {
   position: relative;
@@ -107,11 +87,7 @@
   border-radius: $radius-xs;
   margin-top: -7px;
 }
-@include tablet-up {
-  .work-panel .phase-art {
-    bottom: 23px;
-  }
-}
+
 @media (max-width: 1099px) {
   .roles-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -162,14 +138,10 @@
     font-size: $fs-2xs;
     margin-top: -4px;
   }
-  .season-cycle {
-    padding-bottom: $space-8;
-  }
+
 }
 @include reduced-motion {
-  .work-mini-mascot {
-    animation: none;
-  }
+
   .role-icon {
     transition: none;
   }

@@ -4,10 +4,7 @@
 .how-heading p {
   max-width: 445px;
 }
-.how-heading .work-mini-mascot {
-  top: calc(100% + 55px - 102px);
-  right: 35px;
-}
+
 
 
 .games-heading p {
@@ -81,16 +78,8 @@
 }
 @include below-tablet {
   
-  .how-heading .work-mini-mascot {
-    width: 70px;
-    height: 70px;
-    top: -14px;
-    right: -1px;
-  }
-  .how-heading .work-mini-mascot canvas {
-    width: 70px;
-    height: 70px;
-  }
+
+
   .how-heading p {
     max-width: 310px;
   }

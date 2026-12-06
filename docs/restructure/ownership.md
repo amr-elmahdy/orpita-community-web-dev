@@ -118,6 +118,60 @@ Supplementary art/SVG computed values agree at 390/759/760/768/899/1280.
 What the guard cannot see: animated art paint
 and JS state changes; no art animation definition is changed by this fold.
 
+| this panel-art commit | `.work-panel .phase-art`, two tablet-up writers | `components/_phase-art.scss` | `home/work-cycle/_panel-alignment.scss`, `_accents-and-art.scss` |
+
+Panel-art compound: two source writers become one file. Both blocks stay min-width 760 and keep
+their order: absolute positioning, width and margin precede the bottom override from 26px to 23px.
+The compiler combines them into one min-width 760 block whose bottom is 23px. Against `325f5b4`,
+the repo guard is identical (48 snapshots, 17392 elements); art/SVG computed properties match at
+390/759/760/768/899/1280; forced declarations remain 19, all 97 hover entries match including context
+and declarations, and the unchanged 44 import names still match 44 partials.
+No hover, forced declaration or identity copy. The `.h21-stats` pair in panel-alignment stays byte
+for byte unchanged. What no snapshot sees: live SVG motion; no animation rule is moved here.
+
+| this season commit | `.season-cycle` plus `.jn .season-cycle` | `components/_season-cycle.scss` | `_phase-tabs.scss`, `_accents-and-art.scss`, join `_hero.scss`, join `_desktop.scss` |
+
+Season-cycle: four source files become one owner. Preserve the root/below-tablet/root/below-tablet
+sequence and the qualified join root/desktop-up overrides; each retains its own media condition.
+No hover, forced declaration or identity copy. Join `_hero.scss` and `_desktop.scss` are used only
+for their season-cycle rules under one-use grants. No other selector in either file is changed. At this commit against `733c341`, the repo guard is
+identical across 48 snapshots and 17392 elements; season computed properties agree at
+390/759/760/768/899/1280. Compiled forced declarations remain 19; all 97 hover entries match with
+contexts and declarations; 45 component import names match 45 partials. The optimizer formerly
+combined the desktop join override with `.jn-sec`; after moving it the equivalent season rule is
+separate, and `.jn-sec` keeps its original padding.
+What no snapshot sees: page scripts that may alter surrounding content; this fold only moves padding
+and position declarations and changes no state or motion.
+
+| this mascot-deletion commit | losing `work-mascot-float` 50% -3px definition | deleted, surviving definition stays in `_mascot.scss` | `home/work-cycle/_accents-and-art.scss` |
+
+The earlier mascot keyframes are deleted before moving the unit. Their 50% transform -3px never
+reached the built sheet: it keeps one whole later definition, endpoints 0px and 50% -9px. The proof
+is one compiled definition before and after, the live join mascot offsets 0/.5/1 with transforms
+0/-9/0 at 5.5 seconds unchanged, and the deleted -3px definition absent from the built sheet.
+At this deletion against `8643159`, the repo guard is identical (48 snapshots, 17392 elements,
+including 768 and 899). Parsed compiled rule/keyframe multisets match: 1990 entries before and
+after. The one retained definition shifts from traversal position 201 to 231 as the optimizer
+reorders output, but its body and the live animation are unchanged. Compiled forced declarations
+remain 19, all 97 hover entries match, and imports are unchanged at 45 matched component names.
+The source audit changes from 48 names/50 definitions/two duplicates to 48/49/one duplicate,
+`orpBreath`, still left with the hero lane. Reduced motion makes this invisible to the static guard.
+
+| this mascot move | `.work-mini-mascot`, canvas descendants, qualified heading copies and surviving keyframes | `components/_work-mini-mascot.scss` | `_accents-and-art.scss`, `_mascot.scss`, games `_details.scss` |
+
+Mascot unit: three source writers become one owner, preserving root animation, reduced-motion reset,
+later duration override, mobile sizing and qualified heading overrides in compiled source order.
+Only mascot lines in games `_details.scss` are touched. No hover, forced declaration or identity
+copy. The surviving whole keyframe definition moves with the unit; no losing definition can follow
+and replace it. What no snapshot sees: the live float, proved separately through compiled definition
+position/body and the live 0/.5/1 offsets, 0/-9/0 transform values and 5.5-second duration.
+Against `9139195`, the repo guard is identical (48 snapshots, 17392 elements). The one compiled
+definition moves from traversal position 231 to 1795, with the same full body and no later definition.
+Live timing and keyframes match. Supplemental all-computed checks agree at
+390/759/760/768/899/1280 after pausing each float at the same 1000ms timeline position; unfrozen
+reads differ in animation progress and are not evidence of a style difference. Forced declarations
+remain 19; all 97 hover entries match; 46 component import names match 46 partials.
+
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
 the built sheet, never by count alone: a count can agree while a name is wrong.
@@ -169,6 +223,16 @@ evidence that covered it instead.
   0,2,0. The evidence is the resolved order read out of the compiled sheet at 390 and 759, where both
   rules appear only as beaten candidates, plus the element comparison, identical with the deletion
   stashed and restored.
+
+## Named limits of the mascot proof
+
+- **Animation-time comparison.** The supplemental mascot comparison pauses every animation at a
+  fixed 1000ms. Unfrozen reads differ by which animation time they catch and were discarded as
+  evidence, not used to establish equivalence. The fixed-time comparison establishes matching
+  computed values at that sampled time, not a visual comparison of every frame.
+- **Canvas graphic.** The canvas graphic is not visually claimed: scripts and images are blocked in
+  the static capture. The float proof rests on the compiled definition plus the live keyframe and
+  timing read. The static phase-section image establishes layout and readability, not canvas paint.
 
 ## Exceptions, and why they are exceptions
 
@@ -323,8 +387,8 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 - The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
   `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
   half of that group while it works.
-- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `home/work-cycle/_phase-tabs.scss`
-  and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
+- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `.work-panel p` remains
+  deferred; phase art and the panel-art compound now share `components/_phase-art.scss`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
 - `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
@@ -339,10 +403,9 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 - `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
   `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
   lane must not touch.
-- `home/work-cycle/_accents-and-art.scss`, `home/work-cycle/_phase-tabs.scss` and
-  `home/games/_details.scss` are AI 1's, together in one commit, for the `.work-heading` fold and the
-  `.how-heading` competitor that has to move with it. Stay out of all three until the lead says it
-  landed. The `_details.scss` change in the `397f14a` commit is already in and is fine.
+- After this mascot move, this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss`
+  are released, and `_game-dossier.scss` goes to the integration lane. No further unit starts in
+  these files without a new lane ruling.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
