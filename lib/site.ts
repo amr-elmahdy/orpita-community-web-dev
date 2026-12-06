@@ -10,7 +10,7 @@ export type SocialChannel = { name: string; url: string };
 /** Public identifiers shared by every language. Page text lives in i18n/. */
 export const SITE = {
   origin: 'https://orpita-community.web.app',
-  email: 'orpitastudios@gmail.com',
+  email: 'hello.orpita@gmail.com',
   /** The Discord server: the public invite, and the id the footer widget reads. */
   discord: {
     invite: 'https://discord.gg/9afUNNWVM6',
@@ -23,7 +23,7 @@ export const SITE = {
    * Discord. The footer draws one mark per entry; nothing else lists them.
    */
   socials: [
-    { name: 'Email', url: 'mailto:orpitastudios@gmail.com' },
+    { name: 'Email', url: 'mailto:hello.orpita@gmail.com' },
     { name: 'Facebook', url: 'https://www.facebook.com/OrpitaCommunity' },
     { name: 'Instagram', url: 'https://www.instagram.com/orpita_community/' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/orpita-community/' },
