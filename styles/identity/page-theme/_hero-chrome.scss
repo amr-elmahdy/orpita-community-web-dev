@@ -1,0 +1,7 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+.hero9 .grad, .h9-middle span {
+  color: $c-violet-80;
+}

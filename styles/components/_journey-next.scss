@@ -1,0 +1,41 @@
+@use "../base/tokens" as *;
+
+// The journey next panel. One file, one owner: the writes that used to sit in
+// home/story/_journey.scss, home/story/_timeline.scss and
+// identity/page-theme/_dossier-and-journey.scss are folded here, each rule in
+// the position the sheet resolved it in. The heading and paragraph inside it are
+// separate selectors and are not moved here.
+
+  .journey-next {
+    padding: 62px $space-4 $space-5;
+  }
+
+  @include below-tablet {
+    .journey-next {
+      padding: $space-9 $space-2 $space-4;
+    }
+  }
+
+  .journey-next {
+    padding: 49px 0 0;
+  }
+
+  .journey-next {
+    margin-top: $space-2;
+    width: 190px;
+    flex: 0 0 190px;
+    margin: 0;
+    position: relative;
+    width: 220px;
+    flex-basis: 220px;
+  }
+
+  @include below-tablet {
+    .journey-next {
+      width: 155px;
+      flex-basis: 155px;
+      padding-top: 46px;
+      width: 180px;
+      flex-basis: 180px;
+    }
+  }

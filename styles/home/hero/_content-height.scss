@@ -1,0 +1,22 @@
+@use "../../base/tokens" as *;
+
+// --- content-height ---
+/* v22: the hero follows its content, never the screen height. */
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+#how,
+#games,
+#join {
+  scroll-margin-top: 100px;
+}
+

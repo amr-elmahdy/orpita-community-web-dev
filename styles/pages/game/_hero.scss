@@ -16,7 +16,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  z-index: -2;
+  z-index: $z-below-2;
   /* Fade the banner into the page background instead of painting a colour over it. */
   -webkit-mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
   mask-image: linear-gradient(180deg, $c-black 45%, transparent 100%);
@@ -32,15 +32,11 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: $space-4;
   padding-bottom: $space-5;
 }
 .gp-icon {
-  width: 88px;
-  height: 88px;
   flex: none;
   object-fit: cover;
-  border-radius: $radius-xl;
   border: 1px solid var(--line);
   box-shadow: 0 16px 40px -12px $c-black;
 }
@@ -51,7 +47,6 @@
 }
 .gp-id h1 {
   margin: 0;
-  font-size: clamp($fs-2xl, 8vw, $fs-4xl);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -66,15 +61,12 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
   gap: $space-1;
 }
 .gp-badges li {
-  padding: $space-1 $space-3;
   border-radius: $radius-pill;
   border: 1px solid var(--line);
-  background: $c-white-12;
-  font-size: $fs-xs;
+  background: $c-white-14;
   color: var(--ink);
 }
 .gp-platforms {
@@ -95,9 +87,7 @@
   gap: $space-3;
   margin-top: $space-4;
 }
-.gp-actions .btn:not(.s) {
-  gap: $space-2;
-}
+
 .gp-itch {
   width: 20px;
   height: 20px;
@@ -139,7 +129,6 @@
 }
 .gp-star-line {
   fill: none;
-  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
@@ -150,11 +139,6 @@
   .gp-id {
       padding-bottom: $space-7;
       gap: $space-6;
-    }
-  .gp-icon {
-      width: 128px;
-      height: 128px;
-      border-radius: 30px;
     }
   .gp-stats li {
       padding: $space-5 $space-4;
@@ -178,7 +162,7 @@
   cursor: pointer;
   display: grid;
   place-items: center;
-  z-index: 3;
+  z-index: $z-3;
 }
 .gp-play svg {
   width: 24px;
@@ -189,23 +173,13 @@
 .gp-id h1 {
   font-size: clamp($fs-xl, 6.2vw, $fs-4xl);
 }
-.gp-badges li {
-  padding: $space-1 $space-2;
-  font-size: $fs-2xs;
-}
 .gp-icon {
-  width: 72px;
-  height: 72px;
   border-radius: $radius-md;
 }
 .gp-id {
   gap: $space-3;
 }
-.gp-actions .btn {
-  flex: 1 1 0;
-  justify-content: center;
-  white-space: nowrap;
-}
+
 .gp-stats {
   background: none;
   border: 0;
@@ -228,9 +202,7 @@
       font-size: $fs-4xl;
     }
 
-  .gp-actions .btn {
-      flex: 0 0 auto;
-    }
+  
 }
 /* Round 3: smoother star, compact rating rows, desktop motion (English preview only) */
 .gp-star-fill,
@@ -244,7 +216,6 @@
 }
 .gp-star-line {
   stroke-width: 0.9;
-  stroke-opacity: 0.55;
 }
 .gp-ext {
   width: 16px;
@@ -252,18 +223,9 @@
   flex: none;
   overflow: visible;
 }
-.gp-ext-arrow {
-  transition: transform 0.28s var(--ease);
-}
-.btn:hover .gp-ext-arrow,
-.btn:focus-visible .gp-ext-arrow {
-  transform: translate(2px, -2px);
-}
+
 @media (hover: hover) and (min-width: 1024px) {
-  .gp-id h1,
-    .gp-icon,
-    .gp-meta,
-    .gp-actions .btn {
+  .gp-id h1, .gp-icon, .gp-meta {
       animation: gp-rise 0.8s var(--ease) both;
     }
   .gp-icon {
@@ -275,12 +237,8 @@
   .gp-meta {
       animation-delay: 0.2s;
     }
-  .gp-actions .btn:nth-child(1) {
-      animation-delay: 0.28s;
-    }
-  .gp-actions .btn:nth-child(2) {
-      animation-delay: 0.34s;
-    }
+  
+  
   .gp-banner {
       animation: gp-drift 14s ease-out both;
     }
@@ -305,13 +263,8 @@
   .gp-platform:hover svg {
       transform: scale(1.18);
     }
-  .gp-actions .btn {
-      transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
-    }
-  .gp-actions .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--v4) 67%, transparent) !important;
-    }
+  
+  
   .gp-stats li {
       transition: background 0.3s, transform 0.3s var(--ease);
       border-radius: $radius-md;

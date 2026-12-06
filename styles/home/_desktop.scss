@@ -5,102 +5,16 @@
   .wrap {
     padding: 0 $space-8;
   }
-  .nl {
-    display: flex;
-  }
-  nav {
-    top: 16px;
-    padding: $space-2 $space-2 $space-2 $space-5;
-  }
-  nav img {
-    height: 32px;
-  }
-  .hero {
-    padding: 120px 0 56px;
-  }
-  .stage {
-    order: 0;
-    height: 640px;
-  }
-  .mascot {
-    width: 290px;
-  }
-  .r2 {
-    width: 560px;
-    height: 560px;
-  }
-  .scroll {
-    display: block;
-  }
-  section {
-    padding-top: 110px;
-  }
-  .sh {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-  }
-  .sh p {
-    justify-self: end;
-  }
-  .gs {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: $space-7;
-  }
-  .gstage {
-    aspect-ratio: 16/11;
-  }
-  .gthumbs {
-    grid-template-columns: repeat(5, 1fr);
-    margin-top: $space-4;
-  }
-  .gside {
-    display: grid;
-    gap: $space-3;
-    align-content: start;
-  }
-  .c1 {
-    grid-column: span 5;
-  }
-  .c2 {
-    grid-column: span 7;
-  }
-  .c3 {
-    grid-column: span 7;
-  }
-  .c4 {
-    grid-column: span 5;
-  }
-  .tl {
-    grid-template-columns: repeat(4, 1fr);
-    padding: $space-7 0 0;
-    gap: $space-6;
-  }
-  .tl:before {
-    left: 0;
-    right: 0;
-    top: 6px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--v3), $c-white-10);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-  }
-  .ti {
-    padding: $space-5 0 0;
-  }
-  .ti:before {
-    left: 0;
-    top: -34px;
-  }
+  
+  
+  
+  
+
   .news {
     grid-template-columns: repeat(3, 1fr);
     gap: $space-5;
   }
-  .cta {
-    padding: 90px 40px 80px;
-  }
+  
 }
 @include reduced-motion {
   * {
@@ -110,61 +24,10 @@
 }
 
 @include below-desktop {
-  .hero {
-    padding-top: 82px;
-  }
-  .stage {
-    height: 230px;
-  }
-  .mascot {
-    width: 135px;
-  }
-  .r2 {
-    width: 264px;
-    height: 264px;
-  }
-  .ring i {
-    font-size: $fs-2xs;
-    padding: $space-1 $space-2;
-  }
+  
   h1 {
     font-size: 46px;
     margin: $space-4 0;
-  }
-  .sub {
-    font-size: $fs-md;
-    margin-bottom: $space-5;
-  }
-  .meta {
-    gap: $space-6;
-  }
-  .meta b {
-    font-size: $fs-xl;
-  }
-  .meta > div > span {
-    font-size: $fs-2xs;
-  }
-  .step {
-    grid-template-columns: 38px 1fr;
-    padding: $space-5;
-    gap: $space-2 $space-4;
-  }
-  .step .n {
-    font-size: $fs-2xl;
-    grid-row: span 2;
-  }
-  .step h3 {
-    font-size: $fs-lg;
-  }
-  .step p {
-    grid-column: 2;
-    font-size: $fs-sm;
-  }
-  .step .bar {
-    grid-column: 2;
-  }
-  .big {
-    font-size: 60px;
   }
   .news {
     gap: 0;
@@ -188,57 +51,21 @@
     aspect-ratio: 1;
     border-radius: $radius-md;
   }
-  .nc .tx {
-    padding: $space-1 0;
-  }
-  .nc h3 {
-    font-size: $fs-md;
-  }
-  .nc p {
-    font-size: $fs-sm;
-  }
+  
+  
   .nc .mono {
     font-size: $fs-2xs;
   }
-  .kick {
-    display: none;
-  }
-  .gstage {
-    aspect-ratio: 1;
-  }
-  .info {
-    padding: $space-4;
-  }
-  .info p {
-    font-size: $fs-sm;
-  }
 
-  .btn {
-    padding: $space-3 $space-5;
-    font-size: $fs-sm;
-  }
-  .gt {
-    min-height: 44px;
-  }
-  .rank small {
-    font-size: $fs-2xs;
-  }
+  
+
 }
 @include small-screen {
   h1 {
     font-size: $fs-3xl;
   }
-  .meta {
-    gap: $space-4;
-  }
   .wrap {
     padding: 0 $space-4;
   }
-}
-.static .hero {
-  min-height: 0;
-}
-.static .rank .fl {
-  width: 5.5%;
 }
 

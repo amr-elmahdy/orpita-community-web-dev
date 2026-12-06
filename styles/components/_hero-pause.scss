@@ -1,0 +1,56 @@
+@use "../base/tokens" as *;
+
+// The round pause button in the hero. It sits over the artwork, so it is a
+// 34px glass circle with no fill of its own.
+.hero10-pause {
+  position: absolute;
+  right: 22px;
+  bottom: 17px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mute);
+  font-size: 0;
+  cursor: pointer;
+}
+
+// Hover and keyboard focus tint the button the identity violet, and hover lifts it.
+// On main the identity pass's forced pin (color: var(--mute) !important) outranked
+// this rule, so main's hover rendered the rest grey; that pin is gone on this
+// branch and the authored violet is what applies. Measured on main under mode A:
+// color and border-color rgb(210, 211, 218). The commit that pinned the grey back
+// was reverted, so the authored value is the intended one.
+.hero9 .hero10-pause:focus-visible,
+.hero9 .hero10-pause:hover {
+  color: $c-violet-80;
+  border-color: $c-violet-80;
+}
+
+@include hover {
+  .hero9 .hero10-pause:hover {
+    transform: scale(1.07);
+    background: $c-white-1a;
+  }
+
+  .hero10-pause {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
+
+@include below-desktop {
+  .hero10-pause {
+    right: 15px;
+    bottom: 15px;
+  }
+}

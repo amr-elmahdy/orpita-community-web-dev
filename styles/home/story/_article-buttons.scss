@@ -1,0 +1,12 @@
+@use "../../base/tokens" as *;
+
+// --- article-buttons ---
+/* v41: deliberate article buttons and icon-corner role badges */
+#story .journey-news article.nc {
+  cursor: default;
+}
+.roles-grid .role-icon {
+  position: relative;
+  overflow: visible;
+}
+

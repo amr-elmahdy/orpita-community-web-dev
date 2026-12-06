@@ -6,10 +6,7 @@
   display: none;
 }
 @include tablet-up {
-  nav:has(.orp-nm) .nl {
-    display: none !important;
-  }
-  body[data-ui="identity"] nav .orp-nm {
+  nav .orp-nm {
     display: flex;
     align-items: center;
     gap: $space-1;
@@ -46,49 +43,11 @@
   background: $c-violet-21;
 }
 .orp-tr:focus-visible,
-.orp-di:focus-visible,
 .orp-mb:focus-visible,
 .orp-sat:focus-visible,
-.orp-si:focus-visible,
 .orp-sh-x:focus-visible {
-  outline: 2px solid $c-accent;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.orp-ch {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.2s ease;
-  flex: none;
-}
-.orp-g[data-open] .orp-ch {
-  transform: rotate(180deg);
-}
-
-.orp-dd {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  min-width: 220px;
-  padding: $space-2;
-  border-radius: $radius-lg;
-  background: $c-violet-57;
-  box-shadow:
-    0 26px 60px -20px $c-ink-9,
-    inset 0 1px 0 $c-ink-2;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 6px);
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease,
-    visibility 0s linear 0.18s;
-  z-index: 5;
-}
-.orp-g[data-open] .orp-dd {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition-delay: 0s;
 }
 .orp-g[data-open]::before {
   content: "";
@@ -98,42 +57,7 @@
   top: 100%;
   height: 18px;
 }
-.orp-di {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-3 $space-3;
-  border-radius: $radius-md;
-  color: var(--mute);
-  font-size: $fs-base;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-decoration: none;
-  transition:
-    background-color 0.18s ease,
-    color 0.18s ease;
-}
-.orp-di:hover,
-.orp-di:focus-visible {
-  background: $c-violet-21;
-  color: $c-white;
-}
 @include below-tablet {
-  body[data-ui="identity"] nav .orp-mb {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: $c-ink-2;
-    color: $c-white;
-    margin-inline-start: auto;
-    cursor: pointer;
-    flex: none;
-  }
   .orp-mb svg {
     width: 24px;
     height: 24px;
@@ -141,10 +65,12 @@
   .orp-sheet {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    // One above $z-modal (1000), so the sheet stays over the skip link the way the
+    // old 99999 did, and over the nav (50) and the grain overlay (60).
+    z-index: $z-modal + 1;
     display: flex;
     flex-direction: column;
-    background: $c-indigo-13;
+    background: $c-ink-deep;
     -webkit-backdrop-filter: blur(28px);
     backdrop-filter: blur(28px);
     opacity: 0;
@@ -177,7 +103,7 @@
     height: 44px;
     border: 0;
     border-radius: 50%;
-    background: $c-ink-2;
+    background: $c-white-14;
     color: $c-white;
     display: inline-flex;
     align-items: center;
@@ -193,13 +119,6 @@
     overflow: auto;
     padding: $space-2 $space-3 $space-6;
     -webkit-overflow-scrolling: touch;
-  }
-  .orp-sa {
-    background: $c-white-0d;
-    border-radius: $radius-lg;
-    margin: 0 0 $space-2;
-    overflow: hidden;
-    box-shadow: inset 0 1px 0 $c-white-0f;
   }
   .orp-sat {
     width: 100%;
@@ -219,60 +138,11 @@
     cursor: pointer;
     text-align: left;
   }
-  .orp-sat .orp-ch {
-    width: 16px;
-    height: 16px;
-  }
-  .orp-sa[data-open] .orp-sat .orp-ch {
-    transform: rotate(180deg);
-  }
-  .orp-sap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.26s ease;
-  }
-  .orp-sa[data-open] .orp-sap {
-    grid-template-rows: 1fr;
-  }
-  .orp-sapi {
-    overflow: hidden;
-    min-height: 0;
-    padding: 0 $space-2;
-  }
-  .orp-sa[data-open] .orp-sapi {
-    padding-bottom: $space-2;
-  }
-  .orp-si {
-    display: flex;
-    align-items: center;
-    gap: $space-3;
-    padding: $space-3 $space-3;
-    min-height: 48px;
-    border-radius: $radius-md;
-    color: var(--mute);
-    font-size: $fs-md;
-    text-decoration: none;
-    transition:
-      background-color 0.18s ease,
-      color 0.18s ease;
-  }
-  .orp-si:active {
-    background: $c-violet-27;
-    color: $c-white;
-  }
-  html.orp-sh-lock {
-    overflow: hidden;
-  }
 }
 @include reduced-motion {
   .orp-tr,
-  .orp-dd,
-  .orp-di,
-  .orp-ch,
-  .orp-sheet,
-  .orp-sap,
-  .orp-si {
-    transition: none !important;
+  .orp-sheet {
+    transition: none;
   }
 }
 

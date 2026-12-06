@@ -1,0 +1,75 @@
+@use "../../../base/tokens" as *;
+/* Rate this game */
+.gp-rate,
+.gp-rate-thanks {
+  margin-top: $space-4;
+  padding: $space-5;
+  border-radius: $radius-xl;
+}
+.gp-rate-thanks {
+  text-align: center;
+  color: var(--ink);
+}
+
+.gp-rate ul {
+  list-style: none;
+  margin: 0 0 $space-4;
+  padding: 0;
+  display: grid;
+  gap: $space-2;
+}
+.gp-rate li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+.gp-rate-name small {
+  opacity: 0.6;
+}
+.gp-rate-stars {
+  display: inline-flex;
+  gap: $space-1;
+}
+.gp-rate-stars button {
+  padding: $space-1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.gp-rate-stars svg path {
+  fill: $c-white-0f;
+  stroke: var(--v4);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill 0.2s, transform 0.2s;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.gp-rate-stars button.on svg path {
+  fill: var(--v4);
+}
+.gp-rate-stars button:hover svg path {
+  transform: scale(1.15);
+}
+
+.gp-rate-err {
+  margin: $space-2 0 0;
+  color: $c-red;
+}
+/* Same small purple tag as the role badges elsewhere on the site, a little larger for reading. */
+.gp-rank {
+  font-style: normal;
+  padding: $space-1 $space-2;
+  border: 1px solid var(--line);
+  border-radius: $radius-xs;
+  background: $c-violet-58;
+  color: $c-accent-text;
+  font-size: $fs-2xs;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

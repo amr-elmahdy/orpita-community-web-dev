@@ -1,0 +1,60 @@
+@use "../../base/tokens" as *;
+
+// --- phase-tabs ---
+// How we work: connected phase tabs, glass outline, the work art and roles.
+/* v24: connected phase tabs, stacked accordions on small screens. */
+
+
+.work-heading p {
+  max-width: 445px;
+  font-size: $fs-base;
+  line-height: 1.85;
+  color: $c-violet-73;
+}
+
+.work-panel p {
+  font-size: $fs-base;
+  line-height: 1.9;
+  color: $c-purple-39;
+  max-width: 550px;
+}
+.work-panel p + p {
+  margin-top: $space-3;
+}
+@keyframes work-reveal {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@include below-tablet {
+
+  
+  
+  .work-heading p {
+    font-size: $fs-sm;
+    line-height: 1.85;
+    max-width: 310px;
+  }
+  
+  /* .work-phase.is-active used to set border-color and box-shadow here. The same
+     element's border and shadow are set again by components/_work-panels.scss, later
+     in the sheet at the same 0,2,0, so this copy never won a single declaration.
+     Dropped as dead; the compiled sheet before this commit shows both properties
+     resolved from _work-panels.scss at 390 and 759, and neither rule exists above 759. */
+  
+
+  
+  
+  
+  
+  
+  .work-panel p {
+    font-size: $fs-xs;
+    line-height: 1.95;
+  }
+
+}
+

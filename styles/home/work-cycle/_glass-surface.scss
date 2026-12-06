@@ -1,0 +1,100 @@
+@use "../../base/tokens" as *;
+
+// --- glass-surface ---
+/* v26: a single sculpted glass surface, quiet materials and clear phase markers. */
+// The .workflow:before glow and the .work-glass surface have one owner: this file.
+// The geometry below moved here from _phase-tabs.scss, in the order the sheet
+// resolved it: base, then the phone band, then the paint.
+.workflow:before {
+  content: "";
+  position: absolute;
+  width: 55%;
+  height: 75%;
+  right: 4%;
+  top: 5%;
+  z-index: $z-below;
+  pointer-events: none;
+}
+@include below-tablet {
+  .workflow:before {
+    width: 90%;
+    height: 60%;
+    right: -10%;
+    top: 12%;
+  }
+}
+.workflow:before {
+  background: radial-gradient(ellipse, $c-purple-12, transparent 68%);
+  filter: blur(55px);
+}
+
+.work-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: $z-below;
+  filter: drop-shadow(0 22px 35px $c-black-22);
+}
+@include tablet-up {
+  
+  
+  
+  
+  
+  
+  .work-glass-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: $z-below-2;
+    backdrop-filter: blur(30px) saturate(0.7);
+    -webkit-backdrop-filter: blur(30px) saturate(0.7);
+    clip-path: var(--glass-clip);
+  }
+}
+@include below-tablet {
+  .work-glass,
+  .work-glass-backdrop {
+    display: none;
+  }
+  
+  
+  
+  
+  /* The second dead copy of .work-phase.is-active's border-color and box-shadow (the
+     first was in _phase-tabs.scss). components/_work-panels.scss sets both again later
+     in the sheet at the same 0,2,0, so this one never won either. Dropped as dead. */
+  
+  
+}
+@include tablet-up {
+  
+}
+
+@include below-tablet {
+  
+}
+
+/* The identity page's own glow, moved here from identity/glass-tabs/_timeline-and-join.scss.
+   It is the paint that actually wins today at every width, on its specificity.
+   An identity-layer rule, parked in the home-layer owner file so this unit has one owner;
+   the lead accepted that placement. */
+body[data-ui="identity"] .workflow:before {
+  background: radial-gradient(
+    ellipse,
+    $c-violet-4,
+    transparent 68%
+  );
+}
+
+/* The glass surface is switched off on every page. Moved here from
+   identity/glass-tabs/_tab-shapes.scss, where it was the last writer in the sheet;
+   it stays last here so nothing below it can turn the surface back on.
+   An identity-layer rule, parked in the home-layer owner file so this unit has one owner;
+   the lead accepted that placement. */
+.work-glass,
+.work-glass-backdrop {
+  display: none;
+}

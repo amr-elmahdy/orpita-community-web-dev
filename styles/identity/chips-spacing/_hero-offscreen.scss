@@ -1,0 +1,13 @@
+// Split out of styles/identity/_chips-spacing.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+
+/* v17 perf: hero background layers do no work while the hero is off screen */
+html.orp-hero-off #hero10-wave,
+html.orp-hero-off #hero12-mascots {
+  display: none;
+}
+html.orp-hero-off .hero9 *,
+html.orp-hero-off .hero9 *:before,
+html.orp-hero-off .hero9 *:after {
+  animation-play-state: paused;
+}

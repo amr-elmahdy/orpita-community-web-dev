@@ -30,15 +30,6 @@
   box-shadow: inset 0 1px $c-white-14;
 }
 
-.ct-card h2 {
-  margin: 0;
-  font-family: $font-display;
-  font-size: $fs-lg;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-}
-
 .ct-card p {
   margin: 0;
   max-width: 42ch;
@@ -52,62 +43,6 @@
   flex-wrap: wrap;
   gap: $space-2;
   margin-top: $space-2;
-}
-
-/* The address, once, as a line with the copy control beside it. */
-.ct-foot {
-  padding-bottom: $space-8;
-}
-
-.ct-mail-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $space-3;
-  margin: 0 0 $space-5;
-  padding-bottom: $space-4;
-  border-bottom: 1px solid var(--line);
-}
-
-.ct-mail-label {
-  font: 500 11px/1 $font-mono;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: $c-purple-35;
-}
-
-.ct-mail {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-3;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: $c-purple-42;
-  font: inherit;
-  cursor: pointer;
-}
-
-.ct-mail-text {
-  font-size: $fs-md;
-  letter-spacing: -0.01em;
-}
-
-.ct-mail-state {
-  padding: 4px 10px;
-  border-radius: $radius-pill;
-  box-shadow: inset 0 0 0 1px $c-white-1f;
-  font: 500 $fs-xs/1 $font-mono;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--mute);
-  transition: color 0.24s var(--ease), box-shadow 0.24s var(--ease);
-}
-
-.ct-mail:hover .ct-mail-state,
-.ct-mail:focus-visible .ct-mail-state {
-  color: $c-white;
-  box-shadow: inset 0 0 0 1px $c-violet-22;
 }
 
 @include tablet-up {

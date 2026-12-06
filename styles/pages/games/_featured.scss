@@ -80,14 +80,7 @@
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px $c-black-88;
 }
-.gm-slide-id h3 {
-  margin: 0 0 $space-2;
-  font-size: clamp($fs-xl, 6vw, $fs-3xl);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--v5);
-}
+
 .gm-slide-meta {
   display: flex;
   flex-wrap: wrap;
@@ -131,11 +124,7 @@
   gap: $space-2;
   padding: $space-3 $space-4 $space-5;
 }
-.gm-slide-actions .btn {
-  flex: 1 1 180px;
-  justify-content: center;
-  white-space: nowrap;
-}
+
 .gm-dots {
   display: flex;
   justify-content: center;
@@ -220,9 +209,7 @@
   .gm-slide-actions {
       padding: $space-4 $space-6 $space-6;
     }
-  .gm-slide-actions .btn {
-      flex: 0 0 auto;
-    }
+  
 }
 .gm-feat {
   position: relative;
@@ -255,7 +242,7 @@
 }
 .gm-arrow {
   position: absolute;
-  z-index: 3;
+  z-index: $z-3;
   top: 28%;
   display: grid;
   place-items: center;
@@ -302,13 +289,12 @@
     }
 }
 
-
 /* Below the desktop breakpoint the track is as tall as its tallest slide, and a shorter slide
    used to leave the bottom of its artwork showing under the panel. The media band now takes
-   whatever is left above the panel, so the panel always sits on the card's bottom edge. Scoped
-   away from .nw-feat so the news featured card keeps its own layout. */
+   whatever is left above the panel, so the panel always sits on the card's bottom edge. News gets
+   the same rule: its card is one surface now, so its media flexes the same way games does. */
 @include tokens.below-desktop {
-  .gm-feat:not(.nw-feat) .gm-slide-media {
+  .gm-slide-media {
     flex: 1 1 auto;
     min-height: 0;
   }

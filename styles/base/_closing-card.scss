@@ -14,28 +14,10 @@ $pad-bottom-desktop: $space-5 $space-6;
   border-radius: $radius-xl;
   @include desktop-up {
     padding: $pad-outer-desktop;
-    border-radius: 32px;
+    border-radius: $radius-2xl;
   }
 }
 
-#join.closing-connect {
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  max-width: 1160px;
-  width: calc(100% - 80px);
-  margin: 105px auto 65px;
-  @include outer;
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
-  box-shadow:
-    inset 0 1px $c-purple-11,
-    0 20px 60px $c-black-22;
-  backdrop-filter: blur(20px);
-  overflow: hidden;
-  text-align: left;
-}
-#join.closing-connect:before,
 #join.closing-connect:after {
   display: none;
   content: none;
@@ -44,97 +26,25 @@ $pad-bottom-desktop: $space-5 $space-6;
   max-width: 700px;
   margin: 0 0 $space-7;
 }
-#join .closing-intro > .mono {
-  display: block;
-  color: $c-purple-35;
-  font-size: $fs-2xs;
-  letter-spacing: 0.13em;
-  margin-bottom: $space-4;
-}
-#join.closing-connect h2.section-title {
-  text-align: left !important;
-  font-size: clamp(30px, 3.6vw, 44px) !important;
-  margin: 0 !important;
-  max-width: 680px;
-}
+
 #join.closing-connect h2.section-title + p {
-  text-align: left !important;
-  margin: $space-4 0 0 !important;
-  font-size: $fs-sm !important;
-  max-width: 600px !important;
+  text-align: left;
+  margin: $space-4 0 0;
+  font-size: $fs-sm;
+  max-width: 600px;
 }
-#join .closing-paths {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-5;
-}
-#join .closing-path {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: $pad-right;
-  border-radius: $radius-lg;
-  background: linear-gradient(135deg, $c-purple-6, $c-violet-9);
-  border: 1px solid var(--line);
-  box-shadow: inset 0 1px $c-purple-4;
-}
-#join .closing-path > .mono {
-  font-size: $fs-2xs;
-  line-height: 1.7;
-  letter-spacing: 0.12em;
-  color: $c-purple-35;
-}
-#join .closing-path h3 {
-  font-family: $font-display;
-  font-size: $fs-xl;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
-  color: $c-purple-42;
-  margin: $space-4 0 $space-3;
-}
-#join .closing-path p {
-  font-size: $fs-xs;
-  line-height: 1.85;
-  color: $c-violet-73;
-  margin: 0 0 $space-6;
-  max-width: 360px;
-}
-#join .closing-path .btn {
-  margin-top: auto;
-  padding: $space-3 $space-4;
-  font-size: $fs-2xs;
-}
+
 @include below-tablet {
-  #join.closing-connect {
-    width: calc(100% - 40px);
-    margin: $space-10 auto $space-8;
-  }
   #join .closing-intro {
     margin-bottom: $space-6;
   }
-  #join.closing-connect h2.section-title {
-    font-size: $fs-2xl !important;
-    line-height: 1.2 !important;
-  }
+  
   #join.closing-connect h2.section-title + p {
-    font-size: $fs-xs !important;
-    line-height: 1.85 !important;
-  }
-  #join .closing-paths {
-    grid-template-columns: 1fr;
-    gap: $space-3;
-  }
-  #join .closing-path {
-    padding: $pad-right-phone;
-    border-radius: $radius-lg;
-  }
-  #join .closing-path h3 {
-    font-size: $fs-xl;
-    margin-top: $space-3;
-  }
-  #join .closing-path p {
     font-size: $fs-xs;
-    margin-bottom: $space-5;
+    line-height: 1.85;
   }
+  
+  
+  
+  
 }

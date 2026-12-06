@@ -1,0 +1,349 @@
+@use "../base/tokens" as *;
+
+// The work tabs that switch the work panels on the home page and the about
+// page. One owner: every rule for .work-tab and its parts lives here, in
+// cascade order, with the values the site renders today. Each selector keeps
+// its breakpoint and motion rules nested inside its own block.
+
+.work-tab .num {
+  font: 600 16px/1 Sora,
+    sans-serif;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  align-self: center;
+  border-radius: 50%;
+  letter-spacing: -0.04em;
+  color: $c-white;
+  border: 0;
+  box-shadow: none;
+  background: $c-white-14;
+
+  @include below-tablet {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+    font-size: $fs-base;
+  }
+
+  @include motion-ok {
+    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      background-color 260ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      opacity 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+.work-tab .tab-name {
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+  font-size: $fs-base;
+
+  @include tablet-up {
+    flex: 1;
+  }
+
+  @include below-tablet {
+    font-size: $fs-base;
+  }
+
+  @include motion-ok {
+    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+.work-tab .tab-note {
+  display: block;
+  font: 400 12px/1.5 Inter,
+    sans-serif;
+  margin-top: $space-1;
+  letter-spacing: 0.025em;
+  font-size: $fs-2xs;
+  color: var(--mute);
+
+  @include motion-ok {
+    transition: opacity 260ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      color 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+.work-tab .tab-icon {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  transition: transform 0.3s;
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--mute);
+
+  @include below-tablet {
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    transform: rotate(90deg);
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include tablet-up {
+    margin-left: $space-6;
+  }
+
+  @include motion-ok {
+    transition: transform 480ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      opacity 480ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+.work-tab[aria-expanded="true"]:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 28%;
+  bottom: 28%;
+  width: 2px;
+  border-radius: $radius-xs;
+  background: $c-white;
+  box-shadow: none;
+  display: none;
+}
+
+.work-tab:hover {
+  color: $c-violet-82;
+  background-color: $c-violet-3;
+}
+
+.work-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.work-phase:nth-child(1) .work-tab {
+  @include tablet-up {
+    margin-top: $space-6;
+  }
+}
+
+.work-phase:nth-child(2) .work-tab {
+  @include tablet-up {
+    margin-top: -1px;
+  }
+}
+
+.work-phase:nth-child(3) .work-tab {
+  @include tablet-up {
+    margin-top: -1px;
+  }
+}
+
+.work-tab[aria-expanded="true"] .tab-icon {
+  @include below-tablet {
+    transform: rotate(-90deg);
+  }
+}
+
+.work-phase .work-tab {
+  @include tablet-up {
+    margin-top: 0;
+  }
+}
+
+.work-tab[aria-expanded="true"] .num {
+  // The shadow the base rule gives the number is cleared by the identity
+  // surface, which is the value the tab renders with today.
+  box-shadow: none;
+  color: $c-indigo-18;
+  border-color: $c-white;
+  background: $c-white;
+}
+
+.work-tab:not([aria-expanded="true"]):after {
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  );
+  opacity: 0.4;
+
+  @include tablet-up {
+    content: "";
+    position: absolute;
+    inset: 6px 16px 6px 0;
+    z-index: $z-below;
+    border: 1px solid var(--line);
+    border-radius: $radius-lg;
+    background: linear-gradient(125deg, $c-violet-3, $c-violet-2);
+    box-shadow: inset 0 1px $c-white-05;
+  }
+
+  @include motion-ok {
+    transition: opacity 480ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+.work-phase.is-active .work-tab {
+  @include below-tablet {
+    border-radius: $radius-md $radius-md 0 0;
+  }
+}
+
+.work-tab {
+  grid-column: 1;
+  grid-row: var(--phase);
+  display: flex;
+  align-items: center;
+  text-align: left;
+  align-self: start;
+  min-height: 112px;
+  width: 100%;
+  padding: $space-6 $space-6 $space-6 $space-5;
+  border: 1px solid transparent;
+  border-radius: $radius-lg 0 0 $radius-lg;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  font-family: $font-display;
+  transition: color 0.3s, background 0.3s, box-shadow 0.3s;
+  z-index: $z-2;
+  gap: $space-4;
+  padding-left: $space-5;
+  padding-right: $space-6;
+  box-shadow: none;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include tablet-up {
+    border: 0;
+    border-radius: $radius-lg;
+    isolation: isolate;
+    backdrop-filter: none;
+    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  @include below-tablet {
+    border: 0;
+    border-radius: $radius-md;
+    min-height: 86px;
+    padding: $space-4 $space-5;
+    gap: $space-3;
+  }
+
+  @include motion-ok {
+    transition: color 260ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      background-color 260ms cubic-bezier(0.645, 0.045, 0.355, 1),
+      opacity 260ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  @include hover {
+    transition: transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
+
+.work-tab[aria-expanded="true"] {
+  border-color: $c-violet-17;
+  border-right-color: transparent;
+  color: $c-white;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+  border: 0;
+  -webkit-backdrop-filter: none;
+
+  @include below-tablet {
+    background: linear-gradient(105deg, $c-purple-11, $c-purple-4);
+    box-shadow: inset 0 1px $c-white-0f;
+  }
+}
+
+.work-tab[aria-expanded="true"] .tab-note {
+  color: $c-white;
+}
+
+.work-phase:nth-last-child(n) .work-tab[aria-expanded="true"] {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+
+  @include below-tablet {
+    border-radius: 0;
+  }
+}
+
+.work-tab[aria-expanded="true"]:after {
+  display: none;
+}
+
+.work-tab:not([aria-expanded="true"]) {
+  @include below-tablet {
+    border-radius: $radius-xl;
+  }
+}
+
+.work-tab:before {
+  box-shadow: none;
+}
+
+.work-tab:after {
+  box-shadow: none;
+}
+
+.work-tab[aria-expanded="false"] {
+  color: $c-indigo-24;
+}
+
+.work-tab[aria-expanded="false"] .num {
+  background: $c-white-14;
+  color: $c-violet-55;
+  opacity: 1;
+}
+
+.work-tab[aria-expanded="false"] .tab-note {
+  opacity: 0.5;
+}
+
+.work-tab[aria-expanded="true"] .tab-name {
+  color: $c-white;
+}
+
+.work-tab[aria-expanded="false"]:hover {
+  @include tablet-up {
+    color: $c-ink-10;
+  }
+
+  @include hover {
+    transform: translateY(-1px);
+  }
+}
+
+.work-tab[aria-expanded="false"]:hover .tab-name {
+  @include hover {
+    color: $c-ink-pale;
+  }
+}
+
+.work-tab[aria-expanded="false"]:hover .num {
+  @include hover {
+    color: $c-ink-pale;
+    background-color: $c-white-1a;
+  }
+}

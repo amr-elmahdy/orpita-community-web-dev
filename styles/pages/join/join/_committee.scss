@@ -1,0 +1,142 @@
+@use "../../../base/tokens" as *;
+/* ===== committees: icon tabs over one shared panel ===== */
+.jn-roles .section-title,
+.jn-faq .section-title {
+  margin-bottom: $space-6;
+}
+.cb {
+  display: grid;
+  gap: 0;
+}
+.cb-tabs {
+  position: relative;
+  z-index: $z-raised;
+  display: flex;
+  align-items: flex-end;
+  gap: $space-1;
+  margin: 0 0 -1px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.cb-tab {
+  position: relative;
+  font-weight: 600;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 $space-3;
+  border: 0;
+  border-radius: $radius-md $radius-md 0 0;
+  background: $c-white-05;
+  color: $c-accent-text;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.cb-tab:hover {
+  background: $c-white-0f;
+  color: $c-white;
+}
+.cb-tab:focus-visible {
+  outline: 2px solid $c-accent-mid;
+  outline-offset: -2px;
+}
+.cb-ico {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.cb-ico svg {
+  width: 24px;
+  height: 24px;
+}
+.cb-name {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 14px/1 Sora, sans-serif;
+  opacity: 0;
+  transition:
+    max-width 0.4s var(--ease),
+    margin-left 0.4s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.cb-tab[data-active="true"] {
+  background: $c-violet-57;
+  color: $c-white;
+}
+.cb-tab[data-active="true"] .cb-name {
+  max-width: 200px;
+  margin-left: $space-2;
+  opacity: 1;
+}
+/* The open tab curls into the panel's top edge: concave cuts either side of it. */
+.cb-tab[data-active="true"]::before,
+.cb-tab[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  pointer-events: none;
+}
+.cb-tab[data-active="true"]::before {
+  left: -14px;
+  border-bottom-right-radius: 12px;
+}
+.cb-tab[data-active="true"]::after {
+  right: -14px;
+  border-bottom-left-radius: 12px;
+}
+.cb-panel {
+  position: relative;
+  padding: $space-5 $space-4;
+  border-radius: $radius-lg;
+  background: $c-violet-57;
+}
+.cb-panel-inner {
+  display: grid;
+  gap: $space-4;
+}
+.cb-panel-art {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-lg;
+  color: $c-violet-75;
+  background: linear-gradient(150deg, $c-white-0f, $c-white-03);
+  box-shadow: inset 0 0 0 1px $c-white-1a;
+}
+.cb-panel-art svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cb-panel p {
+  margin: 0;
+  font-size: $fs-base;
+  line-height: 1.7;
+  color: $c-ink-mute;
+}
+.cb-min {
+  margin: $space-3 0 0;
+  padding-top: $space-3;
+  border-top: 1px solid var(--line);
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $c-violet-74;
+}
+.cb-min strong {
+  display: block;
+  margin-bottom: $space-1;
+  font-weight: 600;
+  color: $c-accent-text;
+}

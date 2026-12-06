@@ -1,0 +1,131 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+.gp-star {
+  flex: none;
+}
+html.gp-locked {
+  overflow: hidden;
+}
+/* Ratings */
+.gp-ratings {
+  margin-top: $space-7;
+  max-width: 980px;
+}
+
+.gp-overall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  color: var(--mute);
+}
+
+.gp-big-star {
+  position: relative;
+  place-items: center;
+}
+.gp-cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+}
+.gp-cats li:last-child {
+  border-bottom: 0;
+}
+.gp-cat-name {
+  flex: 1;
+}
+.gp-cats .gp-star {
+  align-self: center;
+}
+.gp-cats .gp-star-fill {
+  fill: var(--v4);
+}
+.gp-cats small {
+  color: var(--mute);
+  opacity: 0.8;
+}
+.gp-records {
+  margin-top: $space-6;
+}
+.gp-records-title {
+  margin: 0 0 $space-3;
+  font: 500 12px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+.gp-wreath {
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+
+.gp-records p {
+  margin: $space-4 0 0;
+  color: var(--mute);
+  font-size: $fs-sm;
+}
+.gp-records p a {
+  color: var(--v4);
+}
+@include tokens.tablet-up {
+  
+  .gp-overall {
+      order: 0;
+    }
+}
+
+.gp-big-star {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.gp-big-star .gp-star-base {
+  opacity: 0.12;
+}
+
+.gp-overall {
+  order: 0;
+  flex: 0 0 auto;
+  width: 112px;
+  text-align: center;
+  font-size: $fs-xs;
+}
+.gp-cats {
+  min-width: 0;
+  gap: $space-1;
+}
+.gp-cat-name {
+  display: block;
+  font-size: $fs-2xs;
+  color: var(--mute);
+  margin-bottom: $space-1;
+}
+.gp-cats b {
+  font-size: $fs-base;
+}
+.gp-cats small {
+  min-width: 0;
+  font-size: $fs-2xs;
+  white-space: nowrap;
+}
+@include tokens.tablet-up {
+  
+  .gp-overall {
+      width: 240px;
+      flex: 0 0 240px;
+      font-size: $fs-base;
+    }
+  .gp-cat-name {
+      font-size: $fs-sm;
+    }
+  .gp-cats b {
+      font-size: $fs-lg;
+    }
+}

@@ -1,0 +1,158 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Round 4: tabs, overall rank, richer record cards */
+.gp-ratings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+.gp-ratings-head .cp-h2 {
+  margin: 0;
+}
+.gp-tabs {
+  display: inline-flex;
+  padding: $space-1;
+  gap: $space-1;
+  border-radius: $radius-pill;
+  border: 1px solid var(--line);
+  background: $c-white-0a;
+}
+.gp-tabs button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  background: none;
+  color: var(--mute);
+  font: 600 13px/1 inherit;
+  transition: color 0.2s, background 0.3s, box-shadow 0.3s;
+}
+.gp-tabs button:hover {
+  color: var(--ink);
+}
+.gp-tabs button.on {
+  color: $c-white;
+  background: linear-gradient(135deg, $c-violet-64, $c-indigo-19);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
+}
+
+.gp-ratings-grid[data-empty] .gp-bar i {
+  width: 0 !important;
+}
+.gp-ratings-grid[data-empty] .gp-cat-head b {
+  color: var(--mute);
+}
+.gp-overall-rank {
+  display: inline-block;
+  margin-top: $space-2;
+  padding: $space-1 $space-3;
+  border-radius: $radius-pill;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--v4) 12%, transparent);
+  box-shadow: 0 0 18px -4px color-mix(in srgb, var(--v4) 53%, transparent);
+  color: var(--ink);
+  font-size: $fs-xs;
+  line-height: 1.35;
+}
+.gp-overall-rank.is-quiet {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--mute);
+  padding: 0;
+}
+.gp-records ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-3;
+}
+
+.gp-records li:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--v4) 33%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.gp-records li:after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  z-index: $z-below;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, $c-white-26, transparent);
+  opacity: 0;
+}
+.gp-wreath svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--v4) 53%, transparent));
+}
+.gp-wreath-inner {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  text-align: center;
+  flex-direction: column;
+  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+}
+.gp-wreath-inner b {
+  color: var(--ink);
+  line-height: 1.15;
+  max-width: none;
+  font-size: clamp($fs-lg, 5.4vw, $fs-2xl);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--v4) 60%, transparent);
+}
+.gp-wreath-inner em {
+  font: 500 clamp(8.5px, 2.5vw, 10.5px) / 1 "JetBrains Mono", monospace;
+  font-style: normal;
+  color: var(--mute);
+}
+.gp-record-name {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: $fs-base;
+}
+@include tokens.tablet-up {
+  .gp-records ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+}
+@include hover {
+  .gp-records li {
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+  
+  .gp-records li:hover:before {
+      opacity: 1;
+    }
+  .gp-records li:hover:after {
+      opacity: 1;
+      animation: gp-shine 0.9s var(--ease);
+    }
+  .gp-records li:hover .gp-wreath svg {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 20px color-mix(in srgb, var(--v4) 90%, transparent));
+      animation: gp-breathe 2.2s ease-in-out infinite;
+    }
+}
+@include tokens.reduced-motion {
+  .gp-records li:hover:after,
+    .gp-records li:hover .gp-wreath svg {
+      animation: none;
+    }
+}

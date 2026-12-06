@@ -1,0 +1,14 @@
+@use "../../base/tokens" as *;
+
+// --- quiet-light ---
+// Hero refinements, wave volume, mascots and the stats row.
+/* v6: quiet, page-anchored light. No pointer tracking, particles or scan wave. */
+
+@include reduced-motion {
+  .rv {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

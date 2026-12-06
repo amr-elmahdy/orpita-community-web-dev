@@ -1,0 +1,9 @@
+@use "../../base/tokens" as *;
+
+h2 {
+  font-size: $fs-h2;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  margin-top: $space-3;
+}

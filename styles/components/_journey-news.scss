@@ -1,0 +1,88 @@
+@use "../base/tokens" as *;
+
+// The journey news card image.
+// One file, one owner.
+
+  .journey-news .im {
+    height: 190px;
+  }
+
+  @include below-tablet {
+    .journey-news .im {
+      height: 160px;
+    }
+  }
+
+  .journey-news .im {
+    width: 100%;
+    display: block;
+  }
+
+  @include below-tablet {
+    .journey-news .im {
+      padding: 0;
+    }
+  }
+
+
+// The journey news card.
+
+  .journey-news .nc {
+    display: block;
+    text-decoration: none;
+  }
+
+  @include below-tablet {
+    .journey-news .nc {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+
+  @include below-tablet {
+    .journey-news .nc {
+      min-width: 0;
+    }
+  }
+
+
+// The journey news card copy inside the story section.
+
+  @include below-tablet {
+    #story .journey-news .nc-copy {
+      padding: $space-4;
+    }
+  }
+
+  #story .journey-news .nc-copy {
+    padding: $space-6;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  @include below-tablet {
+    #story .journey-news .nc-copy {
+      padding: $space-5;
+    }
+  }
+
+
+// The paragraph inside the journey news card copy.
+
+  .journey-news .nc-copy p {
+    font-size: $fs-xs;
+    line-height: 1.85;
+    color: $c-violet-73;
+  }
+
+  @include below-tablet {
+    .journey-news .nc-copy p {
+      font-size: $fs-2xs;
+      line-height: 1.7;
+    }
+  }
+
+  .journey-news .nc-copy p {
+    color: var(--ink);
+  }

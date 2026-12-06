@@ -1,0 +1,65 @@
+{
+  "en": {
+    "jam": "GMTK Game Jam 2025",
+    "card": {
+      "jam": "GMTK Game Jam 2025",
+      "brief": "A hospital shift becomes a race against time.",
+      "lead": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
+      "published": "2 Aug 2025",
+      "emptyJamNote": "A visual novel jam entry."
+    },
+    "tagline": "One more patient. One more decision. One more day.",
+    "badges": [
+      "Visual novel",
+      "Narrative"
+    ],
+    "description": "One More Day is a narrative-driven game built in under 96 hours for GMTK Game Jam 2025 (theme: Loop). Play Dr. Zain, a young doctor whose ordinary hospital shift turns into a race against time.",
+    "summary": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "One More Day",
+        "quote": "One more patient. One more decision. One more day.",
+        "paragraphs": [
+          "A narrative-driven experience built in under 96 hours for GMTK Game Jam 2025."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "The story",
+        "paragraphs": [
+          "You are Dr. Zain, a young doctor whose ordinary hospital shift suddenly turns into a race against time.",
+          "Explore the hospital, meet its staff, and uncover a story where routine gives way to urgency. Every decision carries weight, and every moment counts."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "What you'll do",
+        "paragraphs": [],
+        "list": [
+          "Explore a living hospital full of patients, nurses and visitors",
+          "Step into the operation room and treat patients in hands-on surgery moments",
+          "Face time-critical choices where every second matters",
+          "Original soundtrack and sound effects"
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Our first game jam",
+        "paragraphs": [
+          "Created around the theme Loop, our first game jam as a team."
+        ]
+      }
+    ],
+    "alts": [
+      "One More Day title screen with Play, Credits and Quit buttons",
+      "The operation room: a patient on the table with tools and a timer",
+      "The hospital ward seen from above, with an objective at the top left",
+      "The hospital waiting area with patients, nurses and visitors"
+    ],
+    "info": {
+      "published": "August 2, 2025",
+      "developers": "Orpita Team"
+    }
+  }
+}

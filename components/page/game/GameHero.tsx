@@ -1,5 +1,5 @@
 import type { GameEntry } from "@/content/types";
-import type { Platform } from "@/data/games";
+import type { Platform } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";

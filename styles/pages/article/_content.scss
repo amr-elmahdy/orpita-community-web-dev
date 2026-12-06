@@ -1,6 +1,7 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
 .ar-chips {
+  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -13,9 +14,9 @@
   align-items: center;
   gap: $space-1;
   padding: $space-1 $space-2 $space-1 $space-2;
-  border-radius: 999px;
+  border-radius: $radius-full;
   border: 1px solid var(--line);
-  background: $c-white-12;
+  background: $c-white-14;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font: 500 12px/1 "JetBrains Mono", monospace;
@@ -41,16 +42,7 @@
   flex-direction: column;
   gap: $space-6;
 }
-.ar-text h2 {
-  position: relative;
-  margin: 0 0 $space-4;
-  padding-top: $space-4;
-  font-size: $fs-h2;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.055em;
-  color: var(--ink);
-}
+
 /* purple accent bar above every section title */
 .ar-text h2:before {
   content: "";
@@ -154,10 +146,7 @@
   gap: $space-3;
   margin: 0 0 $space-4;
 }
-.ar-sec-head h2 {
-  margin: 0;
-  padding-top: 0;
-}
+
 .ar-text .ar-sec-head h2:before {
   display: none;
 }
@@ -168,7 +157,7 @@
   display: grid;
   place-items: center;
   border-radius: $radius-md;
-  color: var(--v4-hi);
+  color: var(--accent);
   border: 1px solid var(--line);
   background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);
@@ -284,3 +273,8 @@
   filter: none;
 }
 
+@include reduced-motion {
+  .ar-chips {
+    animation: none;
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../base/tokens" as *;
+
+.news {
+  display: grid;
+  gap: $space-3;
+}
+.nc {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+}
+.nc .im {
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  position: relative;
+}
+.nc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.nc:hover img {
+  transform: scale(1.08);
+}
+

@@ -1,0 +1,34 @@
+@use "../../../base/tokens" as *;
+/* Loading state: shimmering placeholder cards while comments load. */
+.gp-skel {
+  flex: 0 0 min(340px, 82vw);
+  scroll-snap-align: start;
+  padding: $space-4;
+  border-radius: $radius-xl;
+  height: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+.gp-skel-line {
+  display: block;
+  height: 14px;
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, $c-white-0a 25%, $c-white-1f 50%, $c-white-0a 75%);
+  background-size: 200% 100%;
+  animation: gp-skel 1.6s linear infinite;
+}
+.gp-skel-line:first-child {
+  width: 45%;
+  height: 18px;
+}
+.gp-skel-line.short {
+  width: 70%;
+}
+@keyframes gp-skel {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@include reduced-motion {
+  .gp-skel-line { animation: none; }
+}

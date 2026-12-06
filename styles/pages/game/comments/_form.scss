@@ -1,0 +1,83 @@
+@use "../../../base/tokens" as *;
+@use "../../../base/tokens";
+/* Comment form after rating */
+.gp-comment-ask,
+.gp-comment-form {
+  margin-top: $space-3;
+  padding: $space-5;
+  border-radius: $radius-xl;
+}
+.gp-comment-ask p {
+  margin: 0 0 $space-3;
+  color: var(--ink);
+}
+.gp-comment-ask div,
+.gp-comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.gp-avatar-pick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-2;
+  justify-items: center;
+  margin-bottom: $space-3;
+}
+@include tokens.tablet-up {
+  .gp-avatar-pick {
+      grid-template-columns: repeat(8, 1fr);
+    }
+}
+.gp-avatar-pick button {
+  padding: $space-1;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gp-avatar-pick button:hover {
+  transform: scale(1.08);
+}
+.gp-avatar-pick button.on {
+  border-color: var(--v5);
+  box-shadow: 0 0 18px -2px var(--v4);
+}
+.gp-comment-form label {
+  display: block;
+  margin-bottom: $space-3;
+}
+.gp-comment-form label span {
+  display: block;
+  margin-bottom: $space-1;
+  font-size: $fs-sm;
+  color: var(--v4);
+}
+.gp-comment-form input,
+.gp-comment-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: $space-3 $space-3;
+  border-radius: $radius-md;
+  border: 1px solid var(--line);
+  background: $c-white-0f;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.gp-comment-form input:focus,
+.gp-comment-form textarea:focus {
+  outline: none;
+  border-color: var(--v4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--v4) 20%, transparent);
+}
+.gp-comment-form small {
+  display: block;
+  text-align: end;
+  margin-top: $space-1;
+  color: var(--v4);
+}
+

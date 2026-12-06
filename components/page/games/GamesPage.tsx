@@ -1,13 +1,12 @@
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Footer from "../../shared/Footer";
-import Arrow from "../../shared/Arrow";
 import { ExternalIcon, ItchIcon } from "../Icons";
-import Nav from "@/components/shared/Nav";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
 import RevealMotion from "../../shared/RevealMotion";
-import { FEATURED, overviewGames } from "./data";
+import { FEATURED, overviewGames } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
 const ITCH_PROFILE = "https://orpita-community.itch.io/";
@@ -22,21 +21,8 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
   const year = new Date(Math.min(...all.map((g) => g.time))).getFullYear();
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>Games</h1>
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm">
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="Games">
             <p className="gm-intro">Games our community made in game jams since {year}.</p>
             <ul className="gm-hero-stats">
               <li>
@@ -52,8 +38,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
                 <b dir="ltr">{formatNumber(plays)}</b>
               </li>
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <section className="gm-sec gm-sec-feat" aria-label="Featured games">
           <div className="wrap">
@@ -100,8 +85,7 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
           </div>
         </section>
         <RevealMotion variant="games" />
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
     </>
   );
 }

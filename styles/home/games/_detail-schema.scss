@@ -5,24 +5,6 @@
   justify-content: center;
   margin-top: $space-7;
 }
-.section-primary {
-  min-height: 49px;
-  background: linear-gradient(135deg, $c-violet-44, $c-indigo-9);
-  border: 1px solid var(--line);
-  box-shadow:
-    inset 0 1px $c-white-25,
-    0 12px 30px -20px $c-violet-27;
-  font-size: $fs-xs;
-  gap: $space-6;
-  backdrop-filter: blur(16px);
-}
-.section-primary:hover {
-  border-color: $c-violet-40;
-  background-color: $c-violet-18;
-}
-.section-primary:before {
-  display: none;
-}
 .games-all {
   margin-top: $space-7;
 }
@@ -32,66 +14,8 @@
   gap: $space-2;
   margin-top: $space-1;
 }
-.info .game-actions .btn {
-  margin: 0;
-  gap: $space-3;
-  min-height: 33px;
-  padding: $space-2 $space-3;
-  font-size: $fs-2xs;
-  background: $c-violet-17;
-  border: 1px solid var(--line);
-}
-.info .game-actions .btn.s {
-  background: $c-indigo-5;
-  border-color: $c-purple-17;
-}
-.game-dossier {
-  min-height: 650px;
-  padding-top: $space-6;
-}
-.game-dossier h3 {
-  min-height: 66px;
-  display: flex;
-  align-items: center;
-  margin: $space-1 0 $space-2;
-}
-.gd-lead {
-  min-height: 68px;
-}
-.game-dossier:focus-visible {
-  outline: 1px solid $c-violet-78;
-  outline-offset: 3px;
-}
-.game-dossier dl {
-  margin: $space-4 0;
-}
-.game-dossier dl > div {
-  padding: $space-2 0;
-  min-height: 36px;
-  align-items: center;
-}
-.game-dossier dt {
-  flex-shrink: 0;
-}
-.game-dossier dd {
-  max-width: 59%;
-}
-.gside {
-  padding-bottom: 0;
-}
-@include desktop-up {
-  .game-dossier {
-    height: var(--game-panel-height, 620px);
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: $c-purple-20 transparent;
-  }
 
-  .gside {
-    align-self: start;
-  }
+@include desktop-up {
   .game-actions {
     gap: $space-2;
   }
@@ -100,78 +24,14 @@
   .section-action {
     margin-top: $space-7;
   }
-  .section-primary {
-    min-height: 46px;
-    font-size: $fs-2xs;
-    padding: $space-3 $space-5;
-    gap: $space-5;
-  }
   .game-actions {
     gap: $space-2;
   }
-  .info .game-actions .btn {
-    font-size: $fs-2xs;
-    padding: $space-2 $space-3;
-  }
+  
 
-  .info h3 {
-    margin-bottom: 0;
-  }
+  
   .games-all {
     margin-top: $space-6;
-  }
-}
-
-.gt i {
-  display: none;
-}
-.gt.on i {
-  animation: none;
-}
-.gt {
-  --game-progress: 0;
-}
-.thumb-progress {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 3;
-}
-.thumb-progress rect {
-  width: calc(100% - 3px);
-  height: calc(100% - 3px);
-  x: 1.5px;
-  y: 1.5px;
-  rx: 11px;
-  ry: 11px;
-  fill: none;
-  stroke: $c-purple-29;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 * (1 - var(--game-progress)));
-  opacity: 0;
-}
-.gt.on .thumb-progress rect {
-  opacity: 1;
-}
-.gt.on {
-  border-color: $c-purple-18;
-  box-shadow: 0 10px 28px -16px $c-violet-31;
-}
-
-@include desktop-up {
-  .thumb-progress rect {
-    rx: 9px;
-    ry: 9px;
-  }
-}
-@include reduced-motion {
-  .thumb-progress {
-    display: none;
   }
 }
 

@@ -1,0 +1,16 @@
+@use "../base/tokens" as *;
+
+// the mono label inside the join closing card intro
+// One file, one owner.
+
+  #join .closing-intro > .mono {
+    display: block;
+    color: $c-purple-35;
+    font-size: $fs-2xs;
+    letter-spacing: 0.13em;
+    margin-bottom: $space-4;
+  }
+
+  #join .closing-intro > .mono {
+    color: var(--mute);
+  }

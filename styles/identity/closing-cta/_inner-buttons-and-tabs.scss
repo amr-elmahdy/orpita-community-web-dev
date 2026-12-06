@@ -1,0 +1,10 @@
+// Split out of styles/identity/_closing-cta.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+@use "../../base/closing-card" as *;
+
+body[data-ui="identity"]
+  :is(main, header, nav)
+  :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
+  border: 0;
+}

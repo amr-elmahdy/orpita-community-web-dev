@@ -44,6 +44,8 @@ export interface JamResult {
 export interface GameText {
   /** Jam or event the game was made for, shown above the title in the popup. */
   jam: string;
+  /** Short forms for the home page slideshow and dossier; the full jam name is `jam`. */
+  card: { jam: string; brief: string; lead: string; published: string; emptyJamNote: string };
   tagline: string;
   /** Genre badges under the title. */
   badges: string[];
@@ -137,4 +139,21 @@ export interface ArticleEntry {
   /** Orpita season the article belongs to. Leave out for work outside any season (for example work by individual team members). */
   season?: 1 | 2 | 3;
   text: Record<Locale, ArticleText>;
+}
+
+/** Where a game runs. */
+export type Platform = "Browser" | "Windows" | "Android" | "iOS";
+
+/** Language-independent facts about one game: images, platforms, plays, rating, jam ranks. */
+export interface GameFacts {
+  slug: string;
+  image: string;
+  /** Slug of the article that tells this game's story, or null. */
+  story: string | null;
+  platforms: Platform[];
+  /** [category, rank, total entries] for each jam category the game was ranked in. */
+  results: [category: string, rank: number, total: number][];
+  gameId: number;
+  playCount: number;
+  rating: { value: number; count: number } | null;
 }

@@ -1,0 +1,206 @@
+@use "../base/tokens" as *;
+
+// The work panels of the home page's cycle, and the same panel on the about page.
+// The identity UI drops the panel frame: the panel is a bare column inside the
+// phase, and on a phone the open phase is the one glass sheet on the page.
+.work-panel {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: relative;
+  min-width: 0;
+  min-height: 442px;
+  padding: $space-8 $space-8 $space-6;
+  border: 1px solid var(--line);
+  border-radius: $radius-xl;
+  background: $c-white-0f;
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px $c-white-14, 0 18px 65px -35px $c-black-88;
+  overflow: visible;
+  animation: work-reveal 0.45s ease both;
+  border-color: $c-purple-18;
+}
+@include reduced-motion {
+  .work-panel {
+    animation: none;
+    transition: none;
+  }
+}
+@include tablet-up {
+  .work-panel {
+    height: var(--work-panel-height, 480px);
+    min-height: 480px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    border-radius: $radius-xl;
+    padding-top: $space-8;
+  }
+}
+@include below-tablet {
+  .work-panel {
+    padding: $space-6 $space-5 $space-4;
+    min-height: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 $radius-md $radius-md;
+    background: transparent;
+    backdrop-filter: none;
+    border-top-color: $c-purple-13;
+    box-shadow: none;
+    overflow: visible;
+  }
+}
+
+.work-panel[hidden] {
+  display: none;
+}
+
+.work-panel.upcoming {
+  background:
+    radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
+    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
+}
+
+@include tablet-up {
+  .work-panel.upcoming {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    border-radius: $radius-xl;
+  }
+
+  .work-panel:not([hidden]) {
+    animation: orpPanelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+  }
+}
+
+body[data-ui="identity"] .work-panel.orp-ghost {
+  animation: orpPanelOut 0.16s ease-in both;
+}
+
+@include hover-motion {
+  .work-panel {
+    transition: box-shadow 0.3s ease;
+  }
+
+  main .work-panel:hover {
+    box-shadow:
+      0 30px 60px -28px $c-violet-38,
+      inset 0 1px 0 $c-white-1a;
+  }
+}
+
+.work-panel,
+.work-panel.upcoming,
+.work-phase:nth-last-child(n) .work-panel {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* .work-phase leads this file on purpose: its root rule has to sit ahead of the 759 band
+   below, because a root declaration that landed after the band's own .work-phase would take
+   the idle phase's background and border-color at 759 and change the sheet. */
+.work-phase {
+  display: contents;
+  background: $c-white-0f;
+  border-color: $c-purple-18;
+}
+
+@include below-tablet {
+  /* `border: 1px solid var(--line)` stays a shorthand on purpose. The var makes it a
+     pending-substitution value, so the CSSOM reports empty longhands for it; splitting it
+     into longhands would change what it means. */
+  .work-phase {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: $radius-md;
+    margin-bottom: $space-3;
+    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    backdrop-filter: blur(26px) saturate(0.8);
+    overflow: visible;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    border-color: $c-purple-16;
+    box-shadow: inset 0 1px $c-white-09, 0 12px 24px -20px $c-black-88;
+  }
+
+  .work-phase {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .work-phase:not(.is-active) {
+    background: $c-white-06;
+  }
+
+  /* The identity page's own copy of the rule above: same declaration, higher specificity
+     (0,3,1 against 0,2,0), moved here from identity/closing-cta/_inner-buttons-and-tabs.scss. */
+  body[data-ui="identity"] .work-phase:not(.is-active) {
+    background: $c-white-06;
+  }
+
+  .work-phase.is-active {
+    background: linear-gradient(145deg, $c-violet-21, $c-indigo-6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    border: 0;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    box-shadow: none;
+  }
+}
+
+/* The panel-in animation, moved here from identity/glass-tabs/_tab-shapes.scss so it sits
+   with the rule that uses it. */
+@keyframes orpPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The panel-out animation, moved here from identity/closing-cta/_inner-buttons-and-tabs.scss
+   so it sits with the rule that uses it. Top level, no media context. */
+@keyframes orpPanelOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* The workflow backdrop, moved here from identity/glass-tabs/_work-panels.scss. The base rule
+   is top level, the blur and the shape are tablet-up, and the backdrop is off below tablet. */
+.workflow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    $c-violet-21,
+    $c-indigo-6
+  );
+}
+@include tablet-up {
+  .workflow::after {
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    clip-path: var(--shape, inset(0 0 0 309px round 23px));
+  }
+}
+@include below-tablet {
+  .workflow::after {
+    display: none;
+  }
+}

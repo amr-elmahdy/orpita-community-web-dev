@@ -4,7 +4,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 5;
+  z-index: $z-5;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -48,7 +48,6 @@
 }
 .gp-dialog {
   /* Phones: a sheet pinned to the bottom. */
-  margin: auto 0 0;
   inset-inline: 0;
   width: 100%;
   max-width: none;
@@ -56,7 +55,7 @@
   padding: 0;
   border-radius: $radius-xl $radius-xl 0 0;
   border: 1px solid var(--line);
-  background: #0d0720;
+  background: $c-indigo-14;
   color: var(--ink);
   overflow: hidden;
   flex-direction: column;
@@ -80,10 +79,7 @@
   padding: $space-4 $space-5 $space-3;
   border-bottom: 1px solid var(--line);
 }
-.gp-dialog-head h2 {
-  margin: 0;
-  font-size: $fs-xl;
-}
+
 .gp-close {
   width: 38px;
   height: 38px;
@@ -108,21 +104,15 @@
 .gp-dialog-body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: $space-4 $space-4 $space-6;
   display: flex;
   flex-direction: column;
-  gap: $space-4;
 }
 .gp-dialog-body .cp-block {
   padding: $space-4;
 }
 .gp-info {
   margin: 0;
-  display: grid;
   gap: $space-3;
-  padding: $space-4;
-  border-radius: $radius-lg;
-  border: 1px solid var(--line);
 }
 .gp-info dt {
   font: 500 12px/1 "JetBrains Mono", monospace;
@@ -137,7 +127,6 @@
 }
 @include tokens.tablet-up {
   .gp-dialog {
-      margin: auto;
       width: min(720px, calc(100% - 48px));
       max-height: 84dvh;
       border-radius: $radius-xl;
@@ -170,13 +159,7 @@
   gap: $space-5;
   padding: $space-4 $space-5 $space-6;
 }
-.gp-dialog-body h3 {
-  margin: 0 0 $space-2;
-  font: 500 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
+
 .gp-dialog-body p {
   margin: 0 0 $space-2;
   color: var(--ink);
@@ -221,12 +204,7 @@
 .gp-info td {
   color: var(--ink);
 }
-.gp-dialog-body > section,
-.gp-dialog-body section {
-  padding: 0;
-  margin: 0;
-  min-height: 0;
-}
+
 .gp-dialog-body > * {
   flex: none;
 }

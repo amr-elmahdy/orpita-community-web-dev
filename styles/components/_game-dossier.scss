@@ -1,0 +1,149 @@
+@use "../base/tokens" as *;
+
+// The game dossier on the game page: one framed panel of facts and metrics.
+// Rules are unchanged and stay in their original order: the panel sizing from
+// home/games, then the identity surface, then the shared border colour.
+
+// The facts list and the metric rows, moved here from home/games/_dossier.scss.
+.game-dossier .product-facts {
+  margin: $space-5 0 $space-5;
+}
+.game-dossier .product-facts > div {
+  padding: $space-3 0;
+  align-items: flex-start;
+}
+
+// The colour this rule used to set here never won: styles/components/_typography.scss sets
+// .game-dossier dt later in the source order, so it is dropped rather than carried over.
+
+// The facts list frame, moved here from home/games/_details.scss, in its original order:
+// before the row padding below, which is what wins for padding today.
+.game-dossier dl {
+  margin: $space-5 0 $space-5;
+  border-top: 1px solid var(--line);
+}
+.game-dossier dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-3 0;
+  border-bottom: 1px solid var(--line);
+  font-size: $fs-2xs;
+  line-height: 1.6;
+}
+
+.game-dossier {
+  min-height: 100%;
+}
+
+.game-dossier {
+  min-height: 650px;
+}
+
+.game-dossier dl > div {
+  padding: $space-2 0;
+  min-height: 36px;
+  align-items: center;
+}
+
+@include desktop-up {
+  .game-dossier {
+    height: var(--game-panel-height, 620px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: $c-purple-20 transparent;
+  }
+
+}
+
+.game-dossier:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.game-dossier {
+  padding: $space-7 $space-7 $space-6;
+  border: 1px solid var(--line);
+  border-radius: $radius-xl;
+  background: linear-gradient(140deg, $c-purple-8, $c-purple-1);
+  box-shadow: inset 0 1px $c-purple-7;
+  backdrop-filter: blur(24px);
+  padding-top: $space-6;
+  padding: $space-2;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  background: linear-gradient( 140deg, $c-indigo-9, var(--v1) );
+}
+
+.game-dossier dl, .game-dossier dl > div {
+  border-color: $c-violet-15;
+}
+
+/* The identity page zeroes the dossier's border. That writer lives here now, keeping the
+   place it had in the identity block; the .role-icon half of the same list stays in
+   styles/identity/page-theme/_surfaces.scss. */
+body[data-ui="identity"] .game-dossier {
+  border: 0;
+}
+
+/* The identity page's deeper glass on the dossier. Same two-subject list as the border rule
+   above, split the same way; the .role-icon half stays in
+   styles/identity/glass-tabs/_surfaces.scss. */
+body[data-ui="identity"] .game-dossier {
+  background: linear-gradient(
+    145deg,
+    $c-violet-20,
+    $c-indigo-4
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border: 0;
+  box-shadow: none;
+}
+
+
+// the dossier key and value pair, and its metrics row
+
+  .product-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+    border-top: 1px solid var(--line);
+    margin-top: $space-5;
+    padding-top: $space-4;
+  }
+
+  .game-dossier dt {
+    color: var(--mute);
+  }
+
+  .game-dossier dd {
+    color: var(--ink);
+  }
+
+  .game-dossier dt {
+    font-size: $fs-2xs;
+    line-height: 1.7;
+  }
+
+  .game-dossier dd {
+    font-size: $fs-2xs;
+    max-width: 70%;
+    line-height: 1.7;
+  }
+
+  .game-dossier dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .game-dossier dt {
+    flex-shrink: 0;
+  }
+
+  .product-metrics {
+    border-color: $c-violet-15;
+  }

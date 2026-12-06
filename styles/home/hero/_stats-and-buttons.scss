@@ -1,0 +1,47 @@
+@use "../../base/tokens" as *;
+
+// --- stats-and-buttons ---
+/* v22: a quiet stats row and one shared glass-button system. */
+
+.h21-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: $space-5 $space-2 0;
+  gap: $space-3;
+}
+.h21-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+.h21-stats strong {
+  font:
+    600 25px/1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: $c-accent-text;
+}
+.h21-stats span {
+  font:
+    400 12px/1.4 Sora,
+    sans-serif;
+  color: $c-violet-73;
+}
+@include below-desktop {
+  
+  
+  
+  
+  
+  
+  .h21-stats {
+    gap: $space-2;
+    padding: $space-4 0 0;
+  }
+  .h21-stats strong {
+    font-size: $fs-xl;
+  }
+  .h21-stats span {
+    font-size: $fs-2xs;
+  }
+}

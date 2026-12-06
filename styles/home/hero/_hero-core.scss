@@ -1,0 +1,34 @@
+@use "../../base/tokens" as *;
+
+// --- hero ---
+// Original hero and marquee styles.
+/* ===== hero ===== */
+
+@keyframes rot {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pl {
+  50% {
+    opacity: 0.25;
+  }
+}
+h1 {
+  font-size: $fs-page-h1;
+  font-weight: 650;
+  line-height: 1.15;
+  margin: $space-5 0 $space-5;
+  letter-spacing: -0.045em;
+}
+.acts {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}

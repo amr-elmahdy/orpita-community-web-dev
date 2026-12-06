@@ -1,0 +1,35 @@
+@use "../../base/tokens" as *;
+
+// --- community-first ---
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hero-photo {
+  from {
+    transform: scale(1.08);
+    filter: blur(8px) saturate(0.5);
+  }
+  to {
+    transform: scale(1);
+    filter: blur(0) saturate(0.5);
+  }
+}
+@keyframes collab-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  25% {
+    opacity: 0.9;
+  }
+}
+
+@include reduced-motion {
+  
+}

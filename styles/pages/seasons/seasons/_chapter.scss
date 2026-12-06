@@ -1,0 +1,166 @@
+@use "../../../base/tokens" as *;
+/* --- Chapter --- */
+.sn-chapter {
+  position: relative;
+  overflow: hidden;
+  padding: $space-5 $space-4 $space-5;
+  border-radius: $radius-xl;
+  background: linear-gradient(165deg, $c-violet-58, $c-ink-deep 72%);
+  box-shadow: inset 0 0 0 1px $c-white-1a;
+}
+
+.sn-chapter:before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: -38%;
+  width: 80%;
+  height: 60%;
+  background: $c-violet-19;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.sn-chapter > * {
+  position: relative;
+}
+
+.sn-chapter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sn-chapter.anim {
+  animation: sn-in 0.5s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+}
+
+@keyframes sn-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sn-chapter-head {
+  display: grid;
+  gap: $space-4;
+}
+
+.sn-chapter-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.sn-badge {
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+  background: $c-white-0f;
+  box-shadow: inset 0 0 0 1px $c-white-1a;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.sn-badge.next {
+  background: $c-violet-21;
+  box-shadow: inset 0 0 0 1px $c-violet-38;
+  color: var(--v5);
+}
+
+.sn-chapter-head p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: $fs-base;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.sn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin: $space-3 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-chips li {
+  padding: $space-2 $space-3;
+  border-radius: $radius-full;
+  background: $c-violet-12;
+  box-shadow: inset 0 0 0 1px $c-violet-24;
+  font-size: $fs-xs;
+  line-height: 1.45;
+  color: $c-violet-50;
+}
+
+.sn-poster {
+  margin: 0;
+  display: grid;
+  gap: $space-2;
+  align-content: start;
+}
+
+.sn-poster img {
+  width: 100%;
+  height: auto;
+  border-radius: $radius-lg;
+  box-shadow: 0 18px 44px $c-black-88, inset 0 0 0 1px $c-white-1f;
+  transition: transform 0.3s ease;
+}
+
+.sn-poster:hover img {
+  transform: rotate(-1.2deg) scale(1.015);
+}
+
+.sn-poster figcaption {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+}
+
+/* --- Numbers of the season --- */
+.sn-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: $space-2;
+  margin: $space-5 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-stats li {
+  display: grid;
+  gap: $space-1;
+  justify-items: center;
+  padding: $space-3 $space-2;
+  border-radius: $radius-md;
+  background: $c-white-0a;
+  box-shadow: inset 0 0 0 1px $c-white-14;
+  text-align: center;
+}
+
+.sn-stats b {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-xl;
+  font-weight: 700;
+  color: var(--v5);
+}
+
+.sn-stats span {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mute);
+}

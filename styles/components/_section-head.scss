@@ -1,0 +1,71 @@
+@use "../base/tokens" as *;
+
+// The section heading block used above the home sections: the grid, the
+// paragraph column and the story overrides. One owner, in cascade order.
+
+.sh {
+  position: relative;
+  margin-bottom: $space-8;
+  display: grid;
+  gap: $space-3;
+
+  @include below-desktop {
+    padding-right: $space-7;
+  }
+
+  @include desktop-up {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.sh p {
+  max-width: 460px;
+  color: var(--mute);
+
+  @include desktop-up {
+    justify-self: end;
+  }
+}
+
+#story > .wrap > .sh p {
+  font-size: $fs-base;
+  line-height: 1.85;
+  margin-top: $space-4;
+  margin-left: 0;
+  // The reading measure main carried: 590px, restored here as a plain
+  // declaration so the .sh p default cannot beat it. Id-scoped to #story, so
+  // the roles and cta paragraphs keep their own measures.
+  max-width: 590px;
+  text-align: left;
+  position: static;
+  transform: none;
+  margin: $space-4 0 0;
+  width: auto;
+  justify-self: start;
+  color: var(--mute);
+
+  @include below-tablet {
+    font-size: $fs-xs;
+    margin-top: $space-4;
+  }
+}
+
+#story > .wrap > .sh > div {
+  display: block;
+  width: 100%;
+  grid-column: 1/-1;
+}
+
+#story > .wrap > .sh {
+  padding-left: 0;
+  text-align: left;
+}
+
+.journey-news .sh p {
+  color: var(--mute);
+}
+
+.sh > p {
+  color: var(--mute);
+}

@@ -1,0 +1,140 @@
+@use "../base/tokens" as *;
+
+// The role cards under the join section: the grid, one card, its icon, the label
+// and the new badge. One owner for every #who-can-join rule; the values are the
+// ones the site renders today.
+
+#who-can-join .roles-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-3;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+#who-can-join .role {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: $space-3;
+  text-align: left;
+  padding: $space-2 $space-4 $space-2 $space-2;
+  border-radius: $radius-lg;
+  background: $c-white-0f;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+#who-can-join .role .role-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-md;
+  background: $c-violet-13;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  flex: none;
+}
+
+#who-can-join .role .role-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#who-can-join .role-label {
+  font-size: $fs-xs;
+  max-width: none;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+#who-can-join .roles-grid .role-icon .role-new {
+  right: 10px;
+  bottom: auto;
+  border: 0;
+  box-shadow: none;
+}
+
+@include below-tablet {
+  #who-can-join .role[data-new="true"] {
+    padding-right: $space-2;
+  }
+
+  #who-can-join .roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+    max-width: none;
+  }
+
+  #who-can-join .role {
+    padding: $space-2 $space-2 $space-2 $space-2;
+    gap: $space-2;
+    border-radius: $radius-lg;
+  }
+
+  #who-can-join .role-label {
+    font-size: $fs-2xs;
+  }
+
+  #who-can-join .role .role-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+#who-can-join .roles-heading {
+  margin-bottom: $space-5;
+}
+
+#who-can-join .section-action {
+  margin-top: $space-6;
+}
+
+@include hover {
+  .role:hover {
+    transform: translateY(-2px);
+  }
+
+  .role:hover svg {
+    color: $c-white;
+  }
+}
+
+
+// The new badge on a role icon.
+
+  .roles-grid .role-icon .role-new {
+    position: absolute;
+    right: -8px;
+    bottom: -5px;
+    margin: 0;
+    padding: $space-1 $space-1;
+    border: 1px solid var(--line);
+    border-radius: $radius-xs;
+    background: $c-violet-58;
+    color: $c-accent-text;
+    font-size: $fs-2xs;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    box-shadow: 0 3px 10px $c-ink-7;
+  }
+
+  .roles-grid .role-icon .role-new {
+    background: $c-purple-18;
+    color: $c-white;
+    border: 1px solid var(--line);
+  }
+
+
+// #who-can-join .roles-heading
+
+  #who-can-join .roles-heading {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #who-can-join .roles-heading {
+    margin-bottom: $space-5;
+  }

@@ -5,13 +5,13 @@
  * with and who led it. The three-phase explanation of a season stays on the Join page; this page
  * links there instead of repeating it.
  */
+import PageHero from "../../shared/PageHero";
+import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import Footer from "../../shared/Footer";
-import Nav from "@/components/shared/Nav";
 import { getGame } from "@/content";
-import { getGameFacts } from "@/data/games";
+import { getGameFacts } from "@/content/games";
 import { seasons } from "@/data/seasons";
 import { team } from "@/data/team";
 import { newsRows, type NewsRow } from "../news/data";
@@ -69,21 +69,8 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
   const views = buildViews(locale);
   return (
     <>
-      <div className="quiet-bg">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} />
-      <main id="main-content" className="cp gm sn" lang="en" dir="ltr">
-        <header className="gm-hero">
-          <span className="gm-hero-glow" aria-hidden="true" />
-          <div className="gm-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
-            <h1>Seasons of Orpita</h1>
+      <PageShell locale={locale} messages={messages} mainClassName="cp gm sn">
+        <PageHero locale={locale} homeLabel={messages.pages.home} title="Seasons of Orpita">
             <p className="sn-lead">
               Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves
               games behind. Here is what every season did.
@@ -102,8 +89,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
                 <b dir="ltr">{jamCount}</b>
               </li>
             </ul>
-          </div>
-        </header>
+          </PageHero>
 
         <section className="sn-sec" aria-label="The seasons">
           <div className="wrap">
@@ -126,15 +112,14 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
               <div className="sn-next-card">
                 <h2>How a season works</h2>
                 <p>Learn and train, take it into jams, then build original games. The full cycle.</p>
-                <a className="btn sm s" href={`/${locale}/join/#how`}>
+                <a className="btn sm s" href={`/${locale}/join/#how-season`}>
                   Read the cycle <Arrow />
                 </a>
               </div>
             </div>
           </div>
         </section>
-      </main>
-      <Footer messages={messages} />
+      </PageShell>
       <SeasonsMotion />
     </>
   );

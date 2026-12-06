@@ -1,0 +1,131 @@
+@use "../base/tokens" as *;
+@use "../base/closing-card" as *;
+
+// The closing card on /join and the home page: the big card itself and the
+// intro column inside it. One owner for every #join.closing-connect and
+// #join .closing-intro rule; the values are the ones the site renders today.
+
+#join.closing-connect {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 1160px;
+  width: calc(100% - 80px);
+  margin: 105px auto 65px;
+  @include outer;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
+  box-shadow:
+    inset 0 1px $c-purple-11,
+    0 20px 60px $c-black-22;
+  backdrop-filter: blur(20px);
+  text-align: left;
+  overflow: hidden;
+  background: $c-white-09;
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border-radius: $radius-2xl;
+  border-color: $c-purple-21;
+  border: 0;
+  box-shadow: none;
+}
+
+/* The section spacing reset in the identity layer zeroes padding on a section
+   that sits directly under main, so the card states its own padding at the same
+   structural depth and wins on order. */
+body main > #join.closing-connect {
+  padding: $pad-outer-desktop;
+}
+
+#join.closing-connect > * {
+  position: relative;
+  z-index: $z-raised;
+}
+
+@include desktop-up {
+  #join.closing-connect {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    column-gap: 48px;
+    align-items: stretch;
+    grid-template-rows: auto 1fr;
+  }
+
+  #join .closing-intro {
+    margin: 0;
+  }
+
+  #join .closing-intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin: 0 0 $space-7;
+  }
+
+  
+
+  #join.closing-connect h2.section-title + p {
+    font-size: $fs-base;
+    line-height: 1.7;
+    margin: $space-5 0 0;
+    max-width: 440px;
+    color: var(--mute);
+  }
+
+  #join .closing-intro {
+    margin: 0 0 $space-8;
+  }
+}
+
+@include below-desktop {
+  body main > #join.closing-connect {
+    padding: $pad-outer-phone;
+  }
+
+  #join.closing-connect {
+    border-radius: $radius-xl;
+  }
+
+  
+
+  #join .closing-intro {
+    margin-bottom: $space-6;
+  }
+}
+
+/* The tablet band (760-899) keeps the desktop width; only below the tablet
+   breakpoint does the card go narrow. Same values the base rule had. */
+@include below-tablet {
+  #join.closing-connect {
+    width: calc(100% - 40px);
+    margin: $space-10 auto $space-8;
+  }
+}
+
+
+// the closing card edge, folded here on the owner file
+
+  #join.closing-connect:before {
+    display: none;
+    content: none;
+  }
+
+  #join.closing-connect:before {
+    display: block;
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -120px;
+    width: 620px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+    circle,
+    $c-violet-30,
+    $c-violet-12 50%,
+    transparent 70%
+  );
+    filter: blur(36px);
+    pointer-events: none;
+    z-index: $z-base;
+  }

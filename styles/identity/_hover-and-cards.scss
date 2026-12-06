@@ -1,11 +1,7 @@
 /* v15 hover: only on clickable elements; cards that are not links do not react */
 @use "../base/tokens" as *;
 @include hover {
-  body[data-ui="identity"] .work-tab,
-  body[data-ui="identity"] .role,
-  body[data-ui="identity"] .gt,
-  body[data-ui="identity"] .hero10-pause,
-  body[data-ui="identity"] .chapter-card {
+  body[data-ui="identity"] .role {
     transition:
       transform 0.25s ease,
       background-color 0.25s ease,
@@ -13,82 +9,46 @@
       filter 0.25s ease,
       box-shadow 0.25s ease;
   }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .tab-name {
-    color: $c-ink-pale !important;
-  }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover .num {
-    color: $c-ink-pale !important;
-    background-color: $c-white-1a !important;
-  }
-  body[data-ui="identity"] .work-tab[aria-expanded="false"]:hover {
-    transform: translateY(-1px);
-  }
-  body[data-ui="identity"] .role:hover {
-    transform: translateY(-2px);
-  }
-  body[data-ui="identity"] .role:hover svg {
-    color: $c-white;
-  }
-  body[data-ui="identity"] .gt:not(.on):hover {
-    transform: translateY(-2px);
-  }
-  body[data-ui="identity"] .gt:not(.on):hover img {
-    transform: scale(1.04);
-  }
-  body[data-ui="identity"] .gt img {
-    transition:
-      transform 0.35s ease,
-      opacity 0.25s ease,
-      filter 0.25s ease;
-  }
-  body[data-ui="identity"] .timeline-node:hover .timeline-orb {
-    transform: scale(1.12);
-  }
-  body[data-ui="identity"] .timeline-orb {
+  .chapter-card {
     transition:
       transform 0.25s ease,
-      border-color 0.2s;
+      background-color 0.25s ease,
+      color 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease;
   }
-  body[data-ui="identity"] .chapter-card:hover,
-  body[data-ui="identity"] .timeline-live:hover {
-    transform: translateY(-2px) !important;
+  
+  
+  
+  
+  
+  body[data-ui="identity"] .chapter-card:hover {
+    transform: translateY(-2px);
   }
-  body[data-ui="identity"] .mqt span {
-    transition:
-      -webkit-text-stroke-color 0.25s ease,
-      color 0.25s ease;
-  }
-  body[data-ui="identity"] .mqt span:hover {
-    -webkit-text-stroke-color: $c-ink-10 !important;
-  }
-  body[data-ui="identity"] .hero9 .hero10-pause:hover {
-    transform: scale(1.07) !important;
-    background: $c-white-1a !important;
-  }
+  
+  
 }
 @include reduced-motion {
   body[data-ui="identity"]
     :is(.work-tab, .role, .gt, .chapter-card, .hero10-pause):hover {
-    transform: none !important;
+    transform: none;
   }
 }
 /* v24 cards react on hover; links/buttons inside stay in place (individual translate property counters the lift) */
 @include hover-motion {
-  body[data-ui="identity"] :is(.nc, .closing-path, .game-dossier) {
+  :is(.nc, .closing-path, .game-dossier) {
     transition:
       translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
       box-shadow 0.28s ease;
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier):hover {
     translate: 0 -4px;
     box-shadow:
       0 26px 50px -22px $c-violet-38,
-      inset 0 1px 0 $c-ink-3 !important;
+      inset 0 1px 0 $c-white-1f;
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier)
     :is(a, button) {
     translate: 0 0;
@@ -97,20 +57,11 @@
       background-color 0.25s ease,
       box-shadow 0.25s ease,
       color 0.25s ease,
-      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  body[data-ui="identity"]
-    main
+  main
     :is(.nc, .closing-path, .game-dossier):hover
     :is(a, button) {
     translate: 0 4px;
-  }
-  body[data-ui="identity"] .work-panel {
-    transition: box-shadow 0.3s ease;
-  }
-  body[data-ui="identity"] main .work-panel:hover {
-    box-shadow:
-      0 30px 60px -28px $c-violet-38,
-      inset 0 1px 0 $c-white-1a !important;
   }
 }

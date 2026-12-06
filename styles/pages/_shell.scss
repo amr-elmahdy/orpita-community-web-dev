@@ -41,10 +41,7 @@
 .cp-cards li {
   padding: $space-4;
 }
-.cp-cards h3 {
-  margin: 0 0 $space-1;
-  font-size: $fs-md;
-}
+
 .cp-cards p {
   margin: 0;
   color: var(--mute);
@@ -70,13 +67,7 @@
   display: grid;
   gap: $space-4;
 }
-.cp-team h3 {
-  margin: 0 0 $space-2;
-  font: 500 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v4);
-}
+
 .cp-team li {
   display: flex;
   flex-wrap: wrap;

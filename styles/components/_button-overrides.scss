@@ -1,0 +1,513 @@
+@use "../base/tokens" as *;
+@use "../base/tokens";
+// The button's contextual overrides: its states, and the places that restyle it (hero actions,
+// game actions, journey cards, nav, closing paths, page action rows). The base shape and its two
+// variants live in base/_button.scss and load at the top of the sheet; these rules load with the
+// components block at the end, so they beat the base the way they did on main, where their owning
+// files sat after it.
+
+
+// One selector each, in the order the sheet resolves them.
+
+:is(main, header, nav) .btn {
+  transition: transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+:is(main, header, nav) .btn .link-arrow {
+  transition: transform 0.25s ease;
+}
+
+:is(main, header, nav) .btn:is(:hover, :focus-visible) .link-arrow {
+  transform: translateX(4px);
+}
+
+:is(main, header, nav) .btn:not(.s):is(:hover, :focus-visible) {
+  background: $c-violet-64;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -14px $c-violet-52,
+    inset 0 1px 0 $c-ink-6;
+}
+
+:is(main, header, nav) .btn:not(.s):active {
+  transform: translateY(0);
+}
+
+:is(main, header, nav) .btn.s:is(:hover, :focus-visible) {
+  background: $c-violet-30;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px $c-violet-44;
+}
+
+:is(main, header, nav) #join .closing-path:first-child .btn:is(:hover, :focus-visible) {
+  background: $c-violet-82;
+  color: $c-violet-deep;
+  box-shadow: 0 18px 38px -14px $c-black-88;
+}
+
+:is(main, header, nav) .btn:before {
+  background: linear-gradient(
+    100deg,
+    transparent,
+    $c-ink-6,
+    transparent
+  );
+}
+
+.hero9 .btn {
+  font-size: $fs-sm;
+  padding: $space-4 $space-6;
+
+  @include below-desktop {
+    padding: $space-3 $space-4;
+    font-size: $fs-xs;
+  }
+}
+
+.hero9 .h9-acts .btn.s {
+  background: $c-violet-20;
+}
+
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
+.hero9 .h9-acts .btn:hover {
+  border-color: transparent;
+  background-color: $c-violet-64;
+}
+
+.hero9 .h9-acts .btn.s:hover {
+  background: $c-violet-30;
+  border-color: transparent;
+}
+
+.hero9 .h9-acts .btn:before {
+  display: none;
+}
+
+.hero9 .h9-acts .btn:hover svg {
+  translate: 3px 0;
+}
+
+.hero9 .h9-acts .btn {
+  min-height: 50px;
+  border-radius: $radius-pill;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  gap: $space-3;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+    padding: $space-3 $space-4;
+    gap: $space-2;
+    min-height: 46px;
+  }
+}
+
+.hero9 .h9-acts .btn svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s;
+}
+
+a.btn:not(.s) {
+  backdrop-filter: blur(16px);
+  gap: $space-3;
+}
+
+.btn:hover:not(.s) {
+  border-color: $c-violet-40;
+  background-color: $c-violet-18;
+}
+
+.btn:focus-visible .link-arrow {
+  transform: translateX(4px);
+}
+
+.btn.s:not(.sm, .nc-btn) {
+  // 49, not 50: the primary beside it is 49 tall, and a pair that differs by 1px reads
+  // as a mistake. 49 clears the 48px tap floor.
+  min-height: 49px;
+}
+
+.section-primary {
+  min-height: 49px;
+
+  @include below-desktop {
+    min-height: 46px;
+  }
+}
+
+.nav .btn .link-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.btn:hover .link-arrow {
+  gap: $space-2;
+
+  @include reduced-motion {
+    transform: none;
+  }
+}
+
+.info .game-actions .btn {
+  margin: 0;
+  min-height: 33px;
+  padding: $space-2 $space-3;
+  font-size: $fs-2xs;
+  background: $c-violet-17;
+  gap: $space-2;
+
+  @include below-desktop {
+    // phones keep the 44px touch target the nav and hero use
+    min-height: 44px;
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+  }
+}
+
+.btn .link-arrow {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.25s ease;
+  translate: none;
+
+  @include below-desktop {
+    width: 14px;
+    height: 14px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.game-actions .link-arrow {
+  width: 16px;
+  height: 16px;
+
+  @include below-desktop {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.chapter-card .btn {
+  font-size: $fs-2xs;
+
+  @include below-tablet {
+    font-size: $fs-2xs;
+    padding: $space-2 $space-3;
+    gap: $space-1;
+  }
+}
+
+.jn-hero-actions .btn {
+  padding: $space-4 $space-6;
+}
+
+.as-card .btn {
+  min-height: 44px;
+
+  @include desktop-up {
+    min-height: 0;
+  }
+}
+
+.jn-close-box .btn {
+  margin-top: $space-1;
+}
+
+.gp-actions .btn:not(.s) {
+  gap: $space-2;
+}
+
+.gp-ext-arrow {
+  transition: transform 0.28s var(--ease);
+}
+
+.btn:hover .gp-ext-arrow {
+  transform: translate(2px, -2px);
+}
+
+.btn:focus-visible .gp-ext-arrow {
+  transform: translate(2px, -2px);
+}
+
+.gp-actions .btn:nth-child(1) {
+  @media (hover: hover) and (min-width: 1024px) {
+    animation-delay: 0.28s;
+  }
+}
+
+.gp-actions .btn:nth-child(2) {
+  @media (hover: hover) and (min-width: 1024px) {
+    animation-delay: 0.34s;
+  }
+}
+
+.gp-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+
+  @include tokens.tablet-up {
+    flex: 0 0 auto;
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    animation: gp-rise 0.8s var(--ease) both;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
+  }
+
+  @include tokens.reduced-motion {
+    animation: none;
+  }
+}
+
+.gp-rate .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gp-comment-form .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ar-back .link-arrow {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+
+.ar-banner .btn {
+  background: $c-white;
+  color: var(--deep);
+  box-shadow: 0 16px 40px -12px $c-black-88;
+}
+
+.ar-comments .gp-ratecta-card .btn {
+  flex: 0 0 auto;
+
+  @media (max-width: 520px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.gm-slide-actions .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+  white-space: nowrap;
+
+  @include desktop-up {
+    flex: 0 0 auto;
+  }
+}
+
+.sn-next-card .btn {
+  justify-self: start;
+  margin-top: $space-1;
+}
+
+.nw-seasons .btn {
+  justify-self: start;
+
+  @include tablet-up {
+    justify-self: end;
+  }
+}
+
+.btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px $c-white-40;
+}
+
+.journey-news .btn {
+  background: $c-violet-18;
+  color: $c-white;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.info .game-actions .btn:not(.s) {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+}
+
+.info .btn {
+  font-size: $fs-2xs;
+  padding: $space-2 $space-3;
+  min-height: 0;
+  justify-self: start;
+  margin-top: $space-1;
+  gap: $space-3;
+  border-color: $c-purple-19;
+  background: $c-violet-18;
+  color: $c-white;
+  box-shadow: none;
+  border: 0;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+  }
+}
+
+.journey-next .btn {
+  border: 0;
+  box-shadow: none;
+}
+
+.btn.s {
+  backdrop-filter: blur(10px);
+  font: 600 $fs-sm Sora;
+  gap: $space-3;
+  color: $c-white;
+  box-shadow: none;
+  border: 0;
+  background: $c-violet-20;
+}
+
+.gp-news .nc-btn {
+  font-size: $fs-xs;
+}
+
+// the news-card button: a card's own action row, not the page's
+#story .journey-news .nc-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: $space-3 $space-4;
+  font-size: $fs-2xs;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.gp-news .nc-copy .nc-btn {
+  margin-top: $space-2;
+}
+
+.section-action .btn {
+  color: $c-white;
+  border: 0;
+  box-shadow: none;
+  background: $c-violet-20;
+}
+
+#story .btn:not(.s) {
+  color: $c-white;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  background: $c-violet-20;
+}
+
+.info .btn:not(:first-child) {
+  background: $c-violet-20;
+}
+
+.join-roles .section-action .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+}
+
+.games-all .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+#who-can-join .section-action .btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+.journey-news .nc .btn {
+  border: 0;
+}
+
+main .games-all a.btn {
+  background: var(--v3);
+  color: $c-white;
+  border: 0;
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+  box-shadow: 0 14px 34px -14px $c-violet-48,
+    inset 0 1px 0 $c-white-40;
+}
+
+main .nc .btn {
+  border: 0;
+}
+
+:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm) {
+  border: 0;
+}
+
+main .btn.sm {
+  @include below-tablet {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+main .slide .btn.sm {
+  @include below-tablet {
+    font-size: $fs-xs;
+    padding: $space-2 $space-4;
+  }
+}
+
+nav .btn.sm {
+  @include below-tablet {
+    padding: $space-2 $space-3;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+}
+
+// Moved here from styles/base/_button.scss, which held the same eight rules a second time.
+// Override sites that restate the button's geometry, for the next pass to fold in one at a time:
+//   identity/_01-base-identity.scss, _02-glass-tabs, _03-closing-cta, _06, _07, _16
+//   home/_desktop.scss             tighter padding at the desktop breakpoint
+//   home/games/_dossier.scss       glass secondary, arrow sizing
+//   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
+//   pages/*/                       per-page action rows
+
+// Main put the font chain on everything inside the hero with one !important rule. That rule did not
+// survive the restructure, so the hero's CTA and its arrow were left on Sora alone and would drop to
+// the browser default the moment Sora fails to load. Restore the chain on the two that lost it.
+// It lives here, not in the hero partials, because those belong to another lane.
+.hero9 .btn,
+.hero9 .btn .link-arrow {
+  font-family: Sora, Inter, sans-serif;
+}

@@ -5,16 +5,18 @@
   "description": "Orpita Community website, Next.js + TypeScript + SCSS static export",
   "scripts": {
     "dev": "node scripts/build-identity.mjs && next dev",
-    "build": "node scripts/build-identity.mjs && next build",
+    "build": "node scripts/build-identity.mjs && next build && node scripts/check-routes.mjs && node scripts/check-links.mjs",
     "start": "npx serve out",
-    "lint": "eslint .",
+    "lint": "eslint . && stylelint \"styles/**/*.scss\" --max-warnings 70",
     "typecheck": "tsc --noEmit && tsc -p identity-src && node scripts/build-identity.mjs",
     "identity": "node scripts/build-identity.mjs",
     "test": "node tests/run.mjs && node tests/pages.mjs && node tests/seasons.mjs && node tests/about.mjs && node tests/gallery.mjs && node tests/info.mjs",
     "test:visual": "V43_DIR=../orpita-studio-web/preview-site node tests/compare-with-v43.mjs",
     "serve": "node tests/static-server.mjs out 4100",
     "audit:css": "node scripts/css-audit.mjs",
-    "visual:regression": "node tests/visual-regression.mjs"
+    "visual:regression": "node tests/visual-regression.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
@@ -33,9 +35,11 @@
     "eslint-config-next": "^16.4.6",
     "pixelmatch": "^5.3.0",
     "pngjs": "^7.0.0",
+    "postcss-scss": "^4.0.9",
     "puppeteer-core": "^25.18.1",
     "sass": "^1.108.2",
     "serve": "^14.2.8",
+    "stylelint": "^16.26.1",
     "typescript": "^6.0.3"
   }
 }

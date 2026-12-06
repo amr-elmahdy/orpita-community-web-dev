@@ -1,35 +1,31 @@
 # Theme audit
 
-> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
-> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
-> that change.
-
 The goal: every page should look like the home page. This audit says what each page uses today, so
 the gaps are concrete before anything is changed.
 
 **Method.** Static analysis of the SCSS that applies to each route: `styles/base/`, `styles/pages/_shell.scss`
-and `styles/identity/` (shared by every page) plus that page's own files. The Arabic pages share the
-same files and add `styles/base/_rtl.scss`. This is not a rendering comparison; it counts what the
+and `styles/identity/` (shared by every page) plus that page's own files. This is not a rendering comparison; it counts what the
 CSS declares, which is what a fix has to change.
 
 ## The pages
 
-Eleven routes, plus the 404 page:
+The page list itself lives in `lib/routes.ts` (`PAGES`); it is not maintained here. The table below is
+the set this audit measured at the time, kept as the record behind the numbers.
 
-| Page | English | Arabic |
-| --- | --- | --- |
-| Home | `/en/` | `/ar/` |
-| About | `/en/about/` | `/ar/about/` |
-| Join | `/en/join/` | `/ar/join/` |
-| Games | `/en/games/` | `/ar/games/` |
-| Game detail | `/en/games/<slug>/` (5 games) | `/ar/games/<slug>/` |
-| News | `/en/news/` | `/ar/news/` |
-| Article | `/en/news/<slug>/` | `/ar/news/<slug>/` |
-| Seasons | `/en/seasons/` | `/ar/seasons/` |
-| Contact | `/en/contact/` | `/ar/contact/` |
-| Privacy | `/en/privacy/` | `/ar/privacy/` |
-| Under construction | `/en/under-construction/` | English only |
-| 404 | `/404.html` | shared |
+| Page | Route |
+| --- | --- |
+| Home | `/en/` |
+| About | `/en/about/` |
+| Join | `/en/join/` |
+| Games | `/en/games/` |
+| Game detail | `/en/games/<slug>/` (5 games) |
+| News | `/en/news/` |
+| Article | `/en/news/<slug>/` |
+| Seasons | `/en/seasons/` |
+| Contact | `/en/contact/` |
+| Privacy | `/en/privacy/` |
+| Under construction | `/en/under-construction/` |
+| 404 | `/404.html` |
 
 ## What each page declares
 

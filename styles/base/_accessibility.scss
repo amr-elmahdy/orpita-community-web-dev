@@ -8,7 +8,7 @@
   z-index: $z-modal;
   padding: $space-3 $space-4;
   border-radius: $radius-md;
-  background: $c-purple-41;
+  background: $c-accent-text;
   color: $c-violet-57;
   font: 600 14px Inter;
   text-decoration: none;
@@ -17,7 +17,7 @@
   top: 16px;
 }
 :focus-visible {
-  outline: 2px solid $c-purple-41;
+  outline: 2px solid $c-accent-text;
   outline-offset: 4px;
 }
 #main-content {
@@ -26,78 +26,13 @@
 #main-content:focus:not(:focus-visible) {
   outline: 0;
 }
-.timeline-live {
-  position: fixed !important;
-  z-index: $z-overlay;
-  display: grid !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transform: none !important;
-  grid-template-columns: 100px 1fr;
-  gap: $space-4;
-  padding: $space-4;
-  margin: 0 !important;
-  background: $c-indigo-13;
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
-  box-shadow: 0 22px 60px $c-black-99;
-  backdrop-filter: blur(20px);
-  text-decoration: none;
-  color: inherit;
-  overflow: auto;
-}
-.timeline-live[hidden] {
-  display: none !important;
-}
-.timeline-live > img {
-  width: 100px;
-  height: 135px;
-  object-fit: cover;
-  border-radius: $radius-sm;
-}
-.timeline-live h4 {
-  font: 600 16px/1.35 Sora;
-  margin-bottom: $space-2;
-}
-.timeline-live p {
-  font-size: $fs-2xs;
-  line-height: 1.65;
-}
-.timeline-live .btn {
-  font-size: $fs-2xs;
-  padding: $space-2 $space-3;
-}
-.mq {
-  position: relative;
-  padding-bottom: $space-8;
-}
-.ticker-toggle {
-  position: absolute;
-  right: 20px;
-  bottom: 7px;
-  z-index: 2;
-  background: $c-violet-57;
-  border: 1px solid var(--line);
-  border-radius: $radius-pill;
-  color: $c-violet-77;
-  padding: $space-1 $space-3;
-  font: 500 12px Inter;
-  cursor: pointer;
-}
-.ticker-paused .mqt,
-.hero-motion-paused .mqt {
-  animation-play-state: paused !important;
-}
+
 @include reduced-motion {
-  .mq .mqt {
-    animation: none !important;
-  }
+  
   html {
     scroll-behavior: auto !important;
   }
 }
-#story,
 #who-can-join {
   scroll-margin-top: 100px;
 }

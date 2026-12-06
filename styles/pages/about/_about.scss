@@ -21,7 +21,7 @@
   gap: $space-2;
   justify-items: end;
 }
-.ab-stage {
+.gstage.ab-stage {
   width: 100%;
   justify-self: stretch;
   aspect-ratio: 4 / 3;
@@ -74,9 +74,6 @@
 }
 .ab-copy p + p {
   margin-top: $space-3;
-}
-.ab-copy h2.section-title {
-  margin-bottom: $space-4 !important;
 }
 
 /* Header numbers, same treatment as the Games and News headers. */
@@ -142,7 +139,7 @@
   border-radius: $radius-lg;
   overflow: hidden;
   background: $c-indigo-14;
-  box-shadow: inset 0 0 0 1px $c-white-12;
+  box-shadow: inset 0 0 0 1px $c-white-14;
   text-decoration: none;
   transition:
     transform 0.45s var(--ease),
@@ -164,7 +161,7 @@
   width: 100%;
   background:
     radial-gradient(120% 90% at 50% 0%, $c-violet-29, transparent 60%),
-    linear-gradient(160deg, $c-violet-59, var(--bg) 75%);
+    linear-gradient(160deg, $c-violet-deep, var(--bg) 75%);
 }
 
 .sn-frame .sn-mono {
@@ -216,7 +213,7 @@
   height: 30px;
   margin: $space-2 $space-3 0;
   border-radius: $radius-sm;
-  color: $c-violet-78;
+  color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
   transition: color 0.3s var(--ease), background 0.3s var(--ease);

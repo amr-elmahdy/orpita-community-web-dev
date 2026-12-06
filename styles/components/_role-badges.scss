@@ -1,0 +1,14 @@
+@use "../base/tokens" as *;
+
+// The new-role badge and the upcoming tag: flat, no border, no shadow.
+
+.role-icon .role-new {
+  border: 0;
+  box-shadow: none;
+}
+
+@include below-tablet {
+  main .role-new {
+    font-size: $fs-2xs;
+  }
+}

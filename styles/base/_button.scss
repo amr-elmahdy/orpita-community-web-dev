@@ -1,7 +1,10 @@
 @use "tokens" as *;
-// The button. One definition and its two variants; every contextual override (hero actions,
-// game actions, join cards, nav) lives with the component that owns it and is listed at the
-// bottom of this file so phase 4 can fold them in one at a time.
+// The button: one definition and its two variants. This partial loads with the base layer, at the
+// top of the sheet, which is where main had it: every contextual override that restyles the
+// button (hero actions, game actions, join cards, nav, page action rows) has to beat it, and it
+// can only do that if it comes later. Those overrides load at the end of the components block, in
+// components/_button-overrides.scss.
+
 .btn {
   --x: 0px;
   --y: 0px;
@@ -19,14 +22,18 @@
   cursor: pointer;
   overflow: hidden;
   background: linear-gradient(135deg, var(--v3), var(--v2) 55%, var(--v1));
-  box-shadow:
-    0 16px 40px -14px $c-indigo-12,
+  box-shadow: 0 16px 40px -14px $c-indigo-12,
     inset 0 1px $c-white-55;
   transform: translate(var(--x), var(--y));
-  transition:
-    transform 0.3s var(--ease),
+  transition: transform 0.3s var(--ease),
     box-shadow 0.4s;
+
+  @include below-desktop {
+    padding: $space-3 $space-5;
+    font-size: $fs-sm;
+  }
 }
+
 .btn:before {
   content: "";
   position: absolute;
@@ -37,24 +44,13 @@
   background: linear-gradient(100deg, transparent, $c-white-66, transparent);
   transform: skewX(-22deg);
   transition: left 0.8s var(--ease);
+  display: none;
 }
+
 .btn:hover:before {
   left: 140%;
-}
-.btn.s {
-  background: linear-gradient(135deg, $c-white-14, $c-white-05);
-  box-shadow: inset 0 0 0 1px $c-white-26;
-  backdrop-filter: blur(10px);
 }
 .btn.sm {
   padding: $space-2 $space-4;
   font-size: $fs-sm;
 }
-
-// Override sites that restate the button's geometry, for phase 4 to fold in:
-//   identity/_04-buttons.scss      hover, focus-visible, secondary, transitions
-//   identity/_01-base-identity.scss, _02-glass-tabs, _03-closing-cta, _06, _07, _16
-//   home/_desktop.scss             tighter padding at the desktop breakpoint
-//   home/games/_dossier.scss       glass secondary, arrow sizing
-//   home/hero/_stats-and-buttons.scss, home/hero/_brand-artwork.scss
-//   pages/*/                       per-page action rows

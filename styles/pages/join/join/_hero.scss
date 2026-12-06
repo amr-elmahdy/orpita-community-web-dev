@@ -1,0 +1,158 @@
+@use "../../../base/tokens" as *;
+/* ===== Join page: hero, countdown, committees, FAQ. Mobile first. ===== */
+.jn-lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp($fs-base, 3.6vw, $fs-md);
+  line-height: 1.6;
+  color: $c-violet-50;
+}
+.jn-sec {
+  padding: $space-8 0 $space-6;
+}
+/* The season outline keeps its own padding on the home page; here it follows the page rhythm. */
+
+/* In-page links (#roles, #season and the section ids) clear the fixed nav. */
+.jn [id] {
+  scroll-margin-top: 96px;
+}
+.jn .section-title {
+  font-size: $fs-h2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+/* One muted line under a section heading: same gap under every H2 on the page.
+   The site's global heading rules are !important, so these match them in kind. */
+.jn .section-title:not(.jn-count-title) {
+  margin: 0 0 $space-6;
+}
+.jn-sec-lead {
+  max-width: 60ch;
+}
+.jn .section-title + p.jn-sec-lead,
+.jn .section-title + p.jn-apply-lead {
+  margin: $space-3 0 $space-6;
+  font-size: $fs-md;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+/* ===== hero ===== */
+.jn-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 116px 0 $space-6;
+  overflow: hidden;
+}
+.jn-hero-glow {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 460px;
+  background: radial-gradient(60% 60% at 50% 40%, $c-violet-22 0%, transparent 70%);
+  filter: blur(30px);
+  z-index: $z-below;
+  pointer-events: none;
+}
+.jn-hero-body {
+  display: grid;
+  justify-items: start;
+  gap: $space-3;
+}
+
+.jn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  margin-top: $space-1;
+}
+
+/* ===== countdown: numbers on the page, no box around them ===== */
+.jn-count-card {
+  display: grid;
+  gap: $space-4;
+}
+.jn-count-title {
+  margin: 0;
+}
+.jn-clock {
+  display: flex;
+  align-items: flex-end;
+  gap: $space-4;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.jn-unit {
+  display: grid;
+  gap: $space-2;
+  justify-items: start;
+}
+.jn-unit + .jn-unit {
+  padding-left: $space-4;
+  border-left: 1px solid var(--line);
+}
+.jn-unit b {
+  font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: $c-white;
+}
+.jn-unit span {
+  font: 500 12px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.jn-count-date {
+  margin: 0;
+  font: 500 12px/1.4 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $c-violet-74;
+}
+
+/* ===== the two jams ===== */
+.jn-alt {
+  margin-top: $space-5;
+}
+.jn-alt-head {
+  margin: 0 0 $space-3;
+  font-size: $fs-base;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.jn-alt-grid {
+  display: grid;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-alt-card {
+  display: grid;
+  gap: $space-2;
+  align-content: start;
+  padding: $space-4;
+  border-radius: $radius-lg;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px $c-white-14;
+}
+
+.jn-alt-card p {
+  margin: 0;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.jn-soon {
+  justify-self: flex-start;
+  margin-top: $space-1;
+  padding: $space-2 $space-3;
+  border-radius: $radius-pill;
+  box-shadow: inset 0 0 0 1px $c-white-1f;
+  font: 500 12px/1 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v4);
+}

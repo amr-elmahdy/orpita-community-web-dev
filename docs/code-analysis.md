@@ -1,9 +1,5 @@
 # Code analysis
 
-> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
-> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
-> that change.
-
 State: `main` at `296169cc` (after the phase 5 merges). Numbers come from the repo's own audit
 (`node scripts/css-audit.mjs`) and from reading the source at that commit.
 
@@ -73,10 +69,9 @@ overriding the identity layer itself (a sign that file order, not intent, decide
 
 ### The `:has()` gate
 
-446 `:has()` selectors across 18 files, and only **two** distinct gates:
+446 `:has()` selectors across 18 files, with a single gate:
 
 - `body:has(.hero9, nav)` - "this is the home page"
-- `body:has(.ar)` - "this is an Arabic page"
 
 That is the identity layer's whole page-scoping mechanism: instead of a page class or a data
 attribute on `<body>`, every rule is written as a descendant of a `:has()` test on the document
@@ -155,8 +150,8 @@ hover with a width.
   `components/page/game/AvatarGlyphs.tsx` 281, `data/phases.tsx` 268.
 - No `any` in the codebase, no `TODO` or `FIXME` markers, four `console` calls (three in hero
   animation components, one in `lib/app-check.ts`).
-- Text never lives in components. `i18n/` holds 241 lines of English and 242 of Arabic; `content/`
-  holds the game and article bodies in both languages.
+- Text never lives in components. `i18n/` holds the English strings; `content/`
+  holds the game and article bodies.
 
 ### Naming
 
@@ -179,26 +174,19 @@ went with the WebGL work-tab art, which is one plain SVG in `components/home/Wor
 
 ## Route layer
 
-The app has twelve routes, each built once per language unless noted:
+The page list lives in `lib/routes.ts`: `PAGES` holds every page with a folder under `app/[locale]/`
+(path, sitemap flag, component, nav label), and `BUILT_PATHS` and `SITEMAP_PATHS` are derived from it.
+`scripts/check-routes.mjs` fails the build when the folders and that list disagree. The list is not
+repeated here; a copy in prose drifts, and this section used to be one.
 
-| Route | Page file | Component |
-| --- | --- | --- |
-| `/` | `app/(entry)/page.tsx` | language redirect |
-| `/en/`, `/ar/` | `app/[locale]/page.tsx` | `Hero`, `Games`, `HowWeWork`, `Join`, `Nav`, `Footer` |
-| `/…/about/` | `about/page.tsx` | `page/about/AboutPage` |
-| `/…/contact/` | `contact/page.tsx` | `page/contact/ContactPage` |
-| `/…/games/` | `games/page.tsx` | `page/games/GamesPage` |
-| `/…/games/[slug]/` | `games/[slug]/page.tsx` | `page/GamePage` |
-| `/…/join/` | `join/page.tsx` | `page/join/JoinPage` |
-| `/…/news/` | `news/page.tsx` | `page/news/NewsPage` |
-| `/…/news/[slug]/` | `news/[slug]/page.tsx` | `page/ArticlePage` |
-| `/…/privacy/` | `privacy/page.tsx` | `page/privacy/PrivacyPage` |
-| `/…/seasons/` | `seasons/page.tsx` | `page/seasons/SeasonsPage` |
-| `/…/under-construction/` | `under-construction/page.tsx` | `page/underconstruction/UnderConstructionPage` (English only) |
+The routing notes that do not fit in a list:
 
-Route files are thin and consistent in shape, with one exception: seven routes use the shared
-`staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `under-construction`
-hardcodes English.
+- `/` sends visitors to `/en/` (`app/(entry)/page.tsx`); `/404.html` comes from `app/global-not-found.tsx`.
+- The per-game and per-article pages get their slugs from `content/`, so they are not in `PAGES`;
+  `lib/site.ts` adds them to the built set.
+- Route files are thin and consistent in shape, with one exception: seven routes use the shared
+  `staticLocaleParams` helper, `join` builds its own list from `locales.map`, and `under-construction`
+  filters to English.
 
 ## Documentation drift
 

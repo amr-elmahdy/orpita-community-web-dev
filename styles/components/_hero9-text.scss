@@ -1,0 +1,145 @@
+@use "../base/tokens" as *;
+
+// The hero 9 copy under the word. One file, one owner: the writes that used to
+// sit in home/hero/_content-height.scss, home/hero/_brand-artwork.scss,
+// home/hero/_stats-and-buttons.scss and identity/page-theme/_type.scss are
+// folded here, each rule in the position the sheet resolved it in.
+
+  .h9-desc {
+    margin: $space-7 auto $space-6;
+    font-size: $fs-md;
+    line-height: 1.9;
+  }
+
+  @include below-desktop {
+    .h9-desc {
+      font-size: $fs-base;
+      margin: $space-6 auto $space-6;
+    }
+  }
+
+  @include below-desktop {
+    .h9-desc {
+      font-size: $fs-sm;
+      line-height: 1.9;
+    }
+  }
+
+  .h9-desc {
+    color: $c-violet-73;
+    animation: rise9 0.8s 1.15s both;
+    margin-top: $space-6;
+    max-width: 570px;
+    margin: $space-5 auto $space-6;
+    font-size: $fs-base;
+    line-height: 1.8;
+  }
+
+  @include below-desktop {
+    .h9-desc {
+      font-size: $fs-xs;
+      margin: $space-6 auto;
+    }
+  }
+
+  @include below-desktop {
+    .h9-desc {
+      max-width: 340px;
+      margin-top: $space-6;
+      max-width: 335px;
+      max-width: 345px;
+    }
+  }
+
+// The hero 9 paragraph under the copy.
+
+  .hero9 p {
+    font-family: Sora, Inter, sans-serif;
+  }
+
+  .hero9 p {
+    color: var(--ink);
+  }
+
+
+// The hero 9 action buttons.
+
+  .h9-acts {
+    justify-content: center;
+    gap: $space-3;
+    animation: rise9 0.8s 1.3s both;
+  }
+
+  .h9-acts {
+    margin-bottom: $space-7;
+  }
+
+  @include below-desktop {
+    .h9-acts {
+      gap: $space-2;
+      margin-bottom: $space-6;
+    }
+  }
+
+
+// The final hero 9 line.
+
+  .hero9 .h9-final {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    min-height: 1.3em;
+    padding: 0.05em 0 0.14em;
+    line-height: 1.12;
+    font-size: 1.05em;
+    white-space: nowrap;
+  }
+
+  .hero9 .h9-final {
+    color: $c-violet-80;
+  }
+
+
+// The middle line in the hero 9 type variant.
+
+  .hero9.type-variant .h9-middle {
+    font-size: 0.42em;
+    max-width: 760px;
+    line-height: 1.45;
+    letter-spacing: -0.035em;
+    order: 1;
+    margin: auto;
+    text-wrap: balance;
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-middle {
+      font-size: 0.59em;
+      max-width: 345px;
+    }
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-middle {
+      font-size: 0.58em;
+    }
+  }
+
+
+// The top line in the hero 9 type variant.
+
+  .hero9.type-variant .h9-top {
+    font-size: 0.66em;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  .hero9.type-variant .h9-top {
+    font-size: 0.64em;
+    line-height: 1.4;
+  }
+
+  @include below-desktop {
+    .hero9.type-variant .h9-top {
+      font-size: 0.75em;
+    }
+  }

@@ -1,5 +1,4 @@
 @use "../../base/tokens" as *;
-@use "../../base/tokens";
 /* Gallery: reuses the home showcase classes (.gs, .gstage, .slide, .gthumbs, .gt). Wider screens and no side panel. */
 .gs.gp-gallery {
   display: block;
@@ -13,9 +12,7 @@
 .gp-gallery .slide:after {
   display: none;
 }
-.gp-gallery .slide img {
-  object-fit: cover;
-}
+
 .gp-gallery .slide iframe {
   position: absolute;
   inset: 0;
@@ -39,7 +36,7 @@
   height: 22px;
   fill: $c-white;
   filter: drop-shadow(0 1px 4px $c-black);
-  z-index: 2;
+  z-index: $z-2;
 }
 .gp-prev {
   inset-inline-start: 10px;
@@ -54,42 +51,5 @@
   .gp-gallery .gt:hover {
       transform: translateY(-3px);
     }
-}
-/* Carousel pause button: a light round chip in the image's top-right corner, only on hover, focus, or a recent tap */
-.gstage {
-  position: relative;
-}
-.pause-chip {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-  z-index: 6;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: $c-white-e0;
-  color: $c-violet-57;
-  box-shadow: 0 4px 14px $c-ink-7;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.92);
-  transition: opacity 0.2s, transform 0.2s;
-}
-.pause-chip svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-.gstage:hover .pause-chip,
-.gstage.chip-show .pause-chip,
-.pause-chip:focus-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
 }
 

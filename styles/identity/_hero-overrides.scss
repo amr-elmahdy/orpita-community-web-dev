@@ -1,33 +1,8 @@
 /* v9: remove top scroll progress bar; scroll cue = breathing bloom + next section peek */
 @use "../base/tokens" as *;
-body[data-ui="identity"] #prog,
-body[data-ui="identity"] .prog {
-  display: none !important;
-}
 body[data-ui="identity"] .hero9 .h21-stats {
-  margin-bottom: 0 !important;
-}
-body[data-ui="identity"] .hero9 .h9-foot {
-  display: block !important;
-  position: absolute !important;
-  
-  right: 0;
-  bottom: 0;
-  
-  pointer-events: none;
-  font-size: 0;
-  line-height: 0;
-  background: linear-gradient(
-    to top,
-    $c-violet-25,
-    $c-clear
-  );
-  animation: orpBreath 3.6s ease-in-out infinite;
-  border: 0 !important;
-}
-body[data-ui="identity"] .hero9 .h9-foot svg,
-body[data-ui="identity"] .hero9 .h9-foot * {
-  display: none !important;
+  margin-bottom: 0;
+  position: relative;
 }
 @keyframes orpBreath {
   0%,
@@ -38,47 +13,24 @@ body[data-ui="identity"] .hero9 .h9-foot * {
     opacity: 1;
   }
 }
-@include reduced-motion {
-  body[data-ui="identity"] .hero9 .h9-foot {
-    animation: none;
-    opacity: 0.6;
-  }
-}
-body[data-ui="identity"] .hero9 {
-  padding-top: 124px !important;
-  padding-bottom: $space-7 !important;
-}
-@include below-tablet {
-  body[data-ui="identity"] .hero9 {
-    padding-top: 112px !important;
-    padding-bottom: $space-9 !important;
-  }
-}
-body[data-ui="identity"] .hero9 .h9-foot {
-  width: 100% !important;
-  height: 64px !important;
-  left: 0 !important;
-  translate: none !important;
-  border-radius: 0 !important;
-  background-color: transparent !important;
-}
+
 /* hero word: animated violet gradient */
 body[data-ui="identity"] #hero9-word {
   background-image: linear-gradient(
     100deg,
-    $c-accent-deep 0%,
+    var(--accent-deep) 0%,
     $c-violet-65 22%,
     var(--v4) 45%,
     $c-blue-2 68%,
     $c-violet-68 85%,
-    $c-accent-deep 100%
-  ) !important;
+    var(--accent-deep) 100%
+  );
   background-size: 200% 100%;
   background-repeat: repeat-x;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent !important;
+  color: transparent;
   animation: orpFlow 5.5s linear infinite;
   filter: drop-shadow(0 0 22px $c-violet-26);
 }
@@ -91,11 +43,11 @@ body[data-ui="identity"] #hero9-word {
   }
 }
 html.hero-motion-paused body[data-ui="identity"] #hero9-word {
-  animation-play-state: paused !important;
+  animation-play-state: paused;
 }
 @include reduced-motion {
   body[data-ui="identity"] #hero9-word {
-    animation: none !important;
+    animation: none;
     background-position-x: 30%;
   }
 }

@@ -1,0 +1,66 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+body[data-ui="identity"] #roles p {
+  color: var(--mute);
+}
+section > .wrap > p {
+  color: var(--mute);
+}
+
+/* The game dossier half of this pair now lives in styles/components/_game-dossier.scss,
+   which owns the dossier. The role icon stays here. */
+.role-icon {
+  border: 0;
+}
+
+/* The body's surface: this block is the declared owner of the properties it sets here
+   (background-color, the corner glow, color, font, overflow-x, font smoothing, and the flex
+   column that keeps the footer on the bottom edge). styles/base/foundation/_core.scss keeps
+   only min-height: 100vh, the same two-writer exception html has. */
+body {
+  background-color: var(--bg);
+  /* The home screen's corner glow, shared by every page. */ background-image: radial-gradient( 75% 40% at 100% 100%, $c-violet-12, transparent 72% );
+  color: var(--ink);
+  font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Sticky footer: the page is a flex column at least one viewport tall, so a page shorter than the screen puts the footer on the bottom edge instead of ending mid-screen. Flex, not position: fixed, so it still follows the content on long pages and never covers anything. */ display: flex;
+  flex-direction: column;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  /* Grid plus the fade that keeps it off the hero. The fade is a background layer, not a mask:
+     mask-image rasterised the whole document-tall layer at once, which dropped and re-drew tiles
+     while scrolling on phones. */
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--bg) 0,
+      var(--bg) calc(var(--orp-hh, 700px) - 20px),
+      transparent calc(var(--orp-hh, 700px) + 200px)
+    ),
+    linear-gradient($c-violet-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-violet-14 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  background-position: 0 0, -28px 0, -28px 0;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    $c-clear 0,
+    $c-indigo-11 45%,
+    var(--bg) 90%
+  );
+}

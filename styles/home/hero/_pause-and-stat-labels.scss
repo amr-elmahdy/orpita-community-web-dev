@@ -1,0 +1,20 @@
+@use "../../base/tokens" as *;
+
+// --- pause-and-stat-labels ---
+/* Hero pause button as a round icon button, and larger stat labels. Loaded after the older hero rules. */
+
+.hero9 .hero10-pause svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.hero9 .hero10-pause .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hero10-wave.wave-loaded canvas { opacity: 1; }

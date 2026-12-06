@@ -1,0 +1,73 @@
+@use "../tokens" as *;
+
+/* ===== nav ===== */
+@keyframes navin {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30px);
+    filter: blur(10px);
+  }
+}
+.nl a {
+  color: var(--mute);
+  text-decoration: none;
+  transition: 0.3s;
+}
+.nl a:hover {
+  color: $c-white;
+}
+.nr {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+}
+/* Buttons live in base/_button.scss: one definition plus its variants. */
+@keyframes hit {
+  0% {
+    filter: blur(0);
+  }
+  25% {
+    filter: blur(5px);
+    letter-spacing: 0.06em;
+    transform: translate(calc(var(--x) + 6px), var(--y)) skewX(-8deg);
+  }
+  60% {
+    filter: blur(1px);
+    transform: translate(calc(var(--x) - 2px), var(--y));
+  }
+  100% {
+    filter: blur(0);
+  }
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.sw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.05em 0.12em;
+  margin: 0 -0.05em;
+}
+.in .sw i {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.static .rv,
+.static .sw i,
+.static .rv * {
+  transition: none !important;
+}
+.static .rv {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.static .sw i {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

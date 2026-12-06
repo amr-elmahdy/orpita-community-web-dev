@@ -1,0 +1,88 @@
+@use "../../../base/tokens" as *;
+/* ===== FAQ ===== */
+.jn-faq-list {
+  display: grid;
+  gap: $space-2;
+}
+.jn-faq-item {
+  border-radius: $radius-lg;
+  background: $c-white-05;
+  box-shadow: inset 0 0 0 1px $c-white-14;
+  overflow: hidden;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.jn-faq-q {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+  padding: $space-4;
+  border: 0;
+  background: none;
+  color: $c-purple-42;
+  text-align: left;
+  font: 500 15px/1.4 $font-display;
+  cursor: pointer;
+}
+.jn-faq-q .num {
+  font: 500 12px/1 $font-mono;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+}
+.jn-faq-q .q {
+  flex: 1 1 auto;
+}
+.jn-faq-q .chev {
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  transition: transform 0.35s var(--ease), color 0.3s;
+}
+.jn-faq-q .chev,
+.jn-faq-q .chev svg {
+  width: 20px;
+  height: 20px;
+}
+.jn-faq-item.open {
+  background: linear-gradient(135deg, $c-violet-58, $c-indigo-14 80%);
+  box-shadow: inset 0 0 0 1px $c-violet-22;
+}
+.jn-faq-item.open .jn-faq-q {
+  color: $c-white;
+}
+.jn-faq-item.open .chev {
+  transform: rotate(180deg);
+  color: var(--v4);
+}
+.jn-faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--ease),
+    opacity 0.32s ease;
+}
+.jn-faq-a[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.jn-faq-a-inner {
+  overflow: hidden;
+}
+.jn-faq-a p {
+  margin: 0;
+  padding: 0 $space-4 $space-4 $space-8;
+  font-size: $fs-md;
+  line-height: 1.7;
+  color: var(--mute);
+}
+@include reduced-motion {
+  .jn-faq-a, .cb-panel {
+    transition: none;
+  }
+.cb-panel-inner {
+  transition: none;
+}
+}

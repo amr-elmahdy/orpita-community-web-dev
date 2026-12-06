@@ -1,0 +1,25 @@
+@use "../base/tokens" as *;
+
+// The reading progress bar at the top of the page. Hidden in the current
+// design, but kept as the single owner of its rules.
+
+.prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: $z-nav;
+  background: linear-gradient(
+    90deg,
+    var(--v2),
+    var(--v3)
+  );
+  display: none;
+}
+
+#prog {
+  display: none;
+}

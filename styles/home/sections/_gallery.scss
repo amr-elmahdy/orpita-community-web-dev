@@ -1,0 +1,66 @@
+@use "../../base/tokens" as *;
+
+.gs {
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease);
+  z-index: $z-raised;
+}
+.slide.on {
+  clip-path: inset(0);
+  z-index: $z-2;
+}
+
+.slide.on img {
+  transform: scale(1);
+  filter: none;
+}
+
+.info > * {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition: 0.8s var(--ease);
+}
+.info > *:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.info > *:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.info > *:nth-child(4) {
+  transition-delay: 0.3s;
+}
+.slide.on .info > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.gthumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $space-2;
+  margin-top: $space-3;
+}
+
+.gt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transition: 0.5s;
+  filter: saturate(0.7);
+}
+.gt.on img,
+.gt:hover img {
+  opacity: 1;
+  filter: none;
+}
+

@@ -1,0 +1,109 @@
+@use "../../base/tokens" as *;
+
+// --- journey ---
+// Horizontal timeline, anchored preview cards, news cards and role badges.
+/* v34: one chronological journey, native click-to-open chapters */
+
+.journey:before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 17px;
+  bottom: 167px;
+  width: 1px;
+  background: linear-gradient($c-violet-71, $c-purple-31);
+}
+
+.journey-dot {
+  position: absolute;
+  left: -37px;
+  top: 25px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--line);
+  background: $c-ink-deep;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px $c-ink-deep;
+}
+
+.chapter-card > img {
+  width: 180px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: $radius-md;
+}
+.chapter-card p {
+  font-size: $fs-sm;
+  line-height: 1.85;
+  color: $c-violet-73;
+  margin-bottom: $space-5;
+}
+
+.journey-next h3 {
+  font-size: $fs-2xl;
+  letter-spacing: -0.04em;
+  color: $c-purple-37;
+  margin: $space-2 0;
+}
+
+.journey-news .im img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+@include below-tablet {
+  
+  .journey:before {
+    left: 6px;
+    bottom: 170px;
+  }
+  .journey-dot {
+    left: -27px;
+    width: 11px;
+    height: 11px;
+    top: 24px;
+  }
+  
+  .chapter-card > img {
+    width: 86px;
+    height: 120px;
+    object-fit: cover;
+  }
+  .chapter-card p {
+    font-size: $fs-2xs;
+    margin-bottom: $space-3;
+    line-height: 1.7;
+  }
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+}
+
+.journey-news .im > img {
+  display: block;
+  min-width: 100%;
+  max-width: none;
+  object-position: center;
+}
+
+.journey-news .nc .im {
+  border-radius: $radius-lg $radius-lg 0 0;
+  overflow: hidden;
+}
+
+.journey-news .news::-webkit-scrollbar {
+  height: 3px;
+}
+.journey-news .news::-webkit-scrollbar-thumb {
+  border-radius: $radius-xs;
+  background: $c-purple-21;
+}
+

@@ -1,0 +1,146 @@
+@use "../../../base/tokens" as *;
+/* --- One section inside a chapter --- */
+.sn-part {
+  margin-top: $space-6;
+}
+
+.sn-part-title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin: 0 0 $space-3;
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-md;
+  font-weight: 650;
+  color: var(--v5);
+}
+
+.sn-count {
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+  background: $c-violet-20;
+  box-shadow: inset 0 0 0 1px $c-violet-30;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  font-weight: 400;
+  color: var(--v5);
+}
+
+/* Best members: the posters Amr sent, shown as-is (never stretched or recropped). */
+.sn-best-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-best-card {
+  margin: 0;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $c-indigo-14;
+  box-shadow: inset 0 0 0 1px $c-white-14;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.sn-best-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.sn-best-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-2 $space-3 $space-3;
+}
+
+.sn-best-name {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-base;
+  font-weight: 650;
+  color: color-mix(in srgb, var(--ink) 100%, transparent);
+}
+
+.sn-best-track {
+  font-size: $fs-xs;
+  color: var(--mute);
+}
+
+@include hover {
+  .sn-best-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent),
+      0 20px 44px -26px $c-black;
+  }
+}
+
+@media (max-width: 700px) {
+  .sn-best-grid {
+    gap: $space-2;
+  }
+}
+
+/* Jams: logo left, facts right. */
+.sn-jams {
+  display: grid;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sn-jam {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-3;
+  border-radius: $radius-lg;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sn-jam:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px $c-violet-27, 0 10px 26px $c-violet-35;
+}
+
+.sn-jam img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: $radius-sm;
+  background: $c-white-0f;
+  padding: $space-1;
+}
+
+.sn-jam-body {
+  display: grid;
+  gap: $space-1;
+  min-width: 0;
+}
+
+.sn-jam-body b {
+  font-size: $fs-base;
+  font-weight: 600;
+  color: var(--v5);
+}
+
+.sn-jam-entry {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  letter-spacing: 0.03em;
+  color: $c-purple-29;
+}
+
+.sn-jam-result {
+  font-size: $fs-xs;
+  line-height: 1.5;
+  color: $c-violet-40;
+}

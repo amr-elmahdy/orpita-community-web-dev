@@ -14,9 +14,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-.ar-comments .gp-comment-form > h3 {
-  display: none;
-}
+
 /* CTA banner v2: wide glass panel over a purple radial glow, gradient border, faint grid like the home call to action */
 .ar-banner {
   position: relative;
@@ -43,22 +41,13 @@
   inset: 0;
   z-index: $z-below;
   background-image:
-    linear-gradient($c-white-12 1px, transparent 1px),
-    linear-gradient(90deg, $c-white-12 1px, transparent 1px);
+    linear-gradient($c-white-14 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-14 1px, transparent 1px);
   background-size: 40px 40px;
   -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
   mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
 }
-.ar-banner h2 {
-  margin: 0;
-  max-width: 18ch;
-  font-size: $fs-h2;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.055em;
-  color: var(--v5);
-  text-wrap: balance;
-}
+
 .ar-banner-text {
   margin: 0;
   max-width: 460px;
@@ -66,11 +55,7 @@
   line-height: 1.6;
   color: $c-violet-80;
 }
-.ar-banner .btn {
-  background: $c-white;
-  color: var(--deep);
-  box-shadow: 0 16px 40px -12px $c-black-99;
-}
+
 .ar-banner .link-ext {
   width: 20px;
   height: 20px;
@@ -82,10 +67,7 @@
       padding: $space-9 $space-8 $space-8;
       gap: $space-5;
     }
-  .ar-banner h2 {
-      max-width: 22ch;
-      font-size: $fs-h2;
-    }
+  
 }
 /* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
 .ar-comments .gp-ratecta-card {
@@ -103,21 +85,11 @@
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-.ar-comments .gp-ratecta-card h2 {
-  color: var(--v5);
-}
+
 .ar-comments .gp-ratecta-card p {
   color: var(--v5);
 }
-.ar-comments .gp-ratecta-card .btn {
-  flex: 0 0 auto;
-}
-@media (max-width: 520px) {
-  .ar-comments .gp-ratecta-card .btn {
-      width: 100%;
-      justify-content: center;
-    }
-}
+
 .ar-more .nc {
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }

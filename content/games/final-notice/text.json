@@ -1,0 +1,48 @@
+{
+  "en": {
+    "jam": "Spooktober Visual Novel Jam 2026",
+    "card": {
+      "jam": "Spooktober VN Jam 2026",
+      "brief": "A quiet story, told one conversation at a time.",
+      "lead": "A quiet visual novel about people and kindness.",
+      "published": "Sep 2026",
+      "emptyJamNote": "A visual novel jam entry."
+    },
+    "tagline": "A story-driven visual novel.",
+    "badges": [
+      "Visual novel"
+    ],
+    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam (September 2026), where every entry is built around spooky and Halloween themes. Play it in your browser.",
+    "summary": "A quiet visual novel about people and kindness.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "About",
+        "paragraphs": [
+          "Final Notice is a visual novel created by Orpita Community for the Spooktober Visual Novel Jam, where every entry is built around spooky and Halloween themes. Playable in the browser."
+        ]
+      },
+      {
+        "type": "quotes",
+        "heading": "What players said",
+        "items": [
+          {
+            "text": "It's such a quiet, heartfelt game about people who are kind. There's some really beautiful art here, and gorgeous colour work in the backgrounds and items.",
+            "who": "breadinc, from the game's jam page comments"
+          }
+        ]
+      }
+    ],
+    "alts": [
+      "The Boo-tique shopfront at night, its sign lit and a CLOSED board on the door, with the caption And somehow, Adam stayed too.",
+      "A large red Final Notice envelope standing on the shop counter.",
+      "Adam and the man in the beret in the shop, the dialogue choices on screen and Adam's line That's not what I asked.",
+      "Young Adam handing the scissors to the man in the apron.",
+      "The purple obsidian mask in its wooden box, with Adam asking Did you wear it?"
+    ],
+    "info": {
+      "published": "September 2026",
+      "developers": "Orpita Community, Tantawii"
+    }
+  }
+}

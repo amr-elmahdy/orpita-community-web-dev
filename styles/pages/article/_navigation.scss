@@ -8,7 +8,7 @@
   .ar-rail {
       display: block;
       position: fixed;
-      z-index: 5;
+      z-index: $z-5;
       top: 120px;
       left: calc(50% + 360px + 36px);
       width: min(230px, calc(50vw - 360px - 36px - 20px));
@@ -53,7 +53,7 @@
       color: var(--v5);
     }
   .ar-rail li a.on {
-      color: var(--v4-hi);
+      color: var(--accent);
       font-weight: 600;
     }
   .ar-rail li a.on:before {

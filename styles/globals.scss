@@ -1,7 +1,18 @@
+// The site's stylesheet, in layer order. Next.js loads this one file for every
+// page, so the order below is the cascade: tokens first, then the base layer,
+// then the home page, then the inner pages, and the identity layer last, where
+// it restates the nav, footer, cards and tabs on top of the pages.
+//
+// Splitting a partial is safe; reordering these lines is not. If a rule has to
+// move between layers, move the rule, not the @use.
+
+// Tokens and the base layer: fonts, palette, elements, the shared button.
 @use "base/tokens";
 @use "base/fonts";
 @use "base/foundation";
 @use "base/button";
+
+// The home page: hero, sections, the desktop pass, work cycle, game cards, story.
 @use "home/hero";
 @use "home/sections";
 @use "home/desktop";
@@ -10,9 +21,13 @@
 @use "home/games/detail-schema";
 @use "home/games/dossier";
 @use "home/story";
+
+// Shared pieces that sit between the home page and the inner pages.
 @use "base/closing-card";
 @use "base/accessibility";
 @use "pages/shell";
+
+// Inner pages, one block per page.
 @use "pages/join/join";
 @use "pages/contact/contact";
 @use "pages/game/hero" as game-hero;
@@ -38,6 +53,8 @@
 @use "pages/seasons/seasons" as seasons;
 @use "pages/news/seasons-link" as news-seasons;
 @use "pages/notfound/notfound" as notfound;
+
+// The identity layer, last: it overrides what the pages above set.
 @use "identity/page-theme" as page-theme;
 @use "identity/glass-tabs" as glass-tabs;
 @use "identity/closing-cta" as closing-cta;
@@ -51,3 +68,70 @@
 @use "identity/nav-groups" as nav-groups;
 @use "identity/nav-direct-links" as nav-direct-links;
 @use "identity/phone-fixes" as phone-fixes;
+
+// The component layer, last of all: one file per component, the only place that
+// styles its own selectors. A component rewritten here has had its rules taken
+// out of the layers above, so what is left above is history, not cascade.
+@use "components/games-stage";
+@use "components/games-side";
+@use "components/games-thumbs";
+@use "components/games-ambient";
+@use "components/games-pause-chip";
+@use "components/game-ratings-grid";
+@use "components/closing-paths";
+@use "components/work-tabs";
+@use "components/ticker-toggle";
+@use "components/hero-pause";
+@use "components/hero-scroll-cue";
+@use "components/story-cards";
+@use "components/work-panels";
+@use "components/phase-art";
+@use "components/season-cycle";
+@use "components/work-mini-mascot";
+@use "components/site-nav";
+@use "components/site-footer";
+@use "components/marquee";
+@use "components/timeline";
+@use "components/section-head";
+@use "components/scroll-progress";
+@use "components/join-closing-card";
+@use "components/join-roles";
+@use "components/typography";
+@use "components/roles-grid";
+@use "components/role-badges";
+@use "components/button-overrides" as btn-ui;
+@use "components/archive-art";
+@use "components/jam-results";
+@use "components/quiet-bg";
+@use "components/elements";
+@use "components/cta-band";
+@use "components/gallery-slides";
+@use "components/hero9-text";
+@use "components/journey-next";
+@use "components/journey-next-text";
+@use "components/game-dossier";
+
+@use "components/journey";
+
+@use "components/journey-news";
+
+@use "components/journey-step";
+
+@use "components/hero-wave";
+@use "components/news-card-copy";
+
+@use "components/upcoming-tag";
+
+@use "components/story-section";
+
+@use "components/work-heading";
+
+@use "components/hero-shell";
+
+@use "components/mono-labels";
+
+@use "components/gallery-tile-on";
+
+@use "components/news-card-text";
+
+@use "components/stat-label";

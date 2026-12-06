@@ -1,0 +1,78 @@
+{
+  "en": {
+    "jam": "Orpita Mini Game Jam 2026",
+    "card": {
+      "jam": "Orpita Mini Game Jam",
+      "brief": "A retro adventure inside a corrupted computer.",
+      "lead": "Jump through a corrupted computer, battle viruses and find your way back to the real world.",
+      "published": "16 Jul 2026",
+      "emptyJamNote": "A community training jam."
+    },
+    "tagline": "A retro platforming adventure.",
+    "badges": [
+      "Platformer",
+      "Action"
+    ],
+    "description": "Rewind is a retro-inspired platformer made in 96 hours during the Orpita Mini Game Jam 2026. A virus drags you into a corrupted digital world and you have to restore the system.",
+    "summary": "Jump through a corrupted computer, battle viruses and find your way back to the real world.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "About the game",
+        "paragraphs": [
+          "Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious Virus drags them into a corrupted digital world where escaping is the only way back.",
+          "Jump across dangerous platforms, defeat enemy viruses, collect nostalgic icons, and survive an epic final encounter to restore the system."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Features",
+        "paragraphs": [],
+        "list": [
+          "Retro computer-inspired world",
+          "Physics-based platforming",
+          "Collect Data Discs and nostalgic icons",
+          "Trade collectibles for useful upgrades",
+          "Multi-phase final boss battle",
+          "Original retro soundtrack and sound effects"
+        ]
+      },
+      {
+        "type": "keys",
+        "heading": "Controls",
+        "items": [
+          {
+            "key": "A / D or Arrow Keys",
+            "action": "Move"
+          },
+          {
+            "key": "Space",
+            "action": "Jump"
+          },
+          {
+            "key": "Left Mouse Button or J",
+            "action": "Throw Data Disc"
+          },
+          {
+            "key": "Esc",
+            "action": "Pause"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "The jam",
+        "paragraphs": [
+          "Created during the Orpita Mini Game Jam, a 96-hour collaborative game development challenge."
+        ]
+      }
+    ],
+    "alts": [
+      "Rewind title screen: a pixel-art hero on a window that says Rewind and Play, with mountains and pine trees behind"
+    ],
+    "info": {
+      "published": "July 16, 2026",
+      "developers": "Orpita Community, Kerollos Makar"
+    }
+  }
+}

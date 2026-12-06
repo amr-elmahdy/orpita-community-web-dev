@@ -1,0 +1,50 @@
+@use "../base/tokens" as *;
+
+// The archive artwork tile in the story previews. One owner for every
+// .archive-art rule, in cascade order.
+
+.archive-art {
+  height: 145px;
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: var(--bg) url(/images/orpita.webp) center/auto 82% no-repeat;
+
+  @include below-tablet {
+    height: 128px;
+  }
+}
+
+// The tile carries an inline svg as its pre-identity artwork, and the identity UI paints the
+// artwork from the background image instead, so the svg is hidden by the rule at the foot of this
+// file. It used to carry `display: block` here, which outranked that hiding rule and painted the
+// placeholder document over the real artwork on every archive card.
+.archive-art > svg {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+#story .journey-news .archive-art {
+  @include below-tablet {
+    height: 160px;
+  }
+}
+
+#story .journey-news .im .archive-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+#story .journey-news .archive-art > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-art > * {
+  display: none;
+}

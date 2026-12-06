@@ -1,0 +1,19 @@
+// Split out of styles/identity/_page-theme.scss, one file per subject.
+// Rules are unchanged and stay in their original order.
+@use "../../base/tokens" as *;
+
+.role-icon {
+  color: $c-white;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    135deg,
+    $c-indigo-9,
+    var(--v1)
+  );
+}
+body[data-ui="identity"] .role-new {
+  background: $c-purple-18;
+  color: $c-white;
+  border: 1px solid var(--line);
+}
+

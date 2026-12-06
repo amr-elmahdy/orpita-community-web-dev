@@ -1,28 +1,17 @@
 @use "../../base/tokens" as *;
 // Games showcase and the selected-game dossier.
 /* v30: one persistent decoration; selected-game editorial details */
-.how-heading {
-  position: relative;
-  max-width: none;
-}
 .how-heading p {
   max-width: 445px;
 }
-.how-heading .work-mini-mascot {
-  top: calc(100% + 55px - 102px);
-  right: 35px;
-}
-.games-heading {
-  max-width: 760px;
-  margin-bottom: $space-8;
-}
-.games-heading h2 {
-  color: $c-violet-74;
-}
+
 .games-heading p {
   max-width: 490px;
 }
 .slide:after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     0deg,
     $c-violet-56 0%,
@@ -33,168 +22,67 @@
   );
 }
 .info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   padding: $space-6 $space-6;
+  z-index: $z-3;
+  display: grid;
   gap: $space-2;
 }
-.info h3 {
-  font-size: clamp($fs-2xl, 2.8vw, $fs-3xl);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  text-shadow: 0 2px 20px $c-black-99;
-}
+
 .info p {
   font-size: $fs-xs;
   line-height: 1.6;
-  color: $c-violet-81;
+  color: $c-ink-pale;
   max-width: 340px;
 }
-.info .chip {
-  font-size: $fs-2xs;
-  padding: $space-1 $space-2;
-  letter-spacing: 0.07em;
-}
-.info .btn {
-  font-size: $fs-2xs;
-  padding: $space-2 $space-3;
-  min-height: 0;
-  justify-self: start;
-  margin-top: $space-1;
-  gap: $space-3;
-  background: $c-purple-13;
-  border-color: $c-purple-19;
-  box-shadow: none;
-}
-.info .chip.a {
-  background: $c-purple-28;
-  border: 1px solid var(--line);
-}
-.game-dossier {
-  min-height: 100%;
-  padding: $space-7 $space-7 $space-6;
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  background: linear-gradient(140deg, $c-purple-8, $c-purple-1);
-  box-shadow: inset 0 1px $c-purple-7;
-  backdrop-filter: blur(24px);
-}
-.game-dossier h3 {
-  line-height: 1.18;
-  letter-spacing: -0.045em;
-  color: $c-purple-38;
-  margin: $space-3 0 $space-3;
-}
-.gd-lead {
-  color: $c-purple-39 !important;
-  max-width: 330px;
-}
-.game-dossier dl {
-  margin: $space-5 0 $space-5;
-  border-top: 1px solid var(--line);
-}
-.game-dossier dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-4;
-  padding: $space-3 0;
-  border-bottom: 1px solid var(--line);
-  font-size: $fs-2xs;
-  line-height: 1.6;
-}
-.game-dossier dt {
-  color: $c-violet-66;
-}
-.game-dossier dd {
-  margin: 0;
-  text-align: right;
-  color: $c-purple-39;
-}
+
 @include desktop-up {
   .gs {
-    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
-    gap: $space-6;
-    align-items: start;
-  }
-  .gside {
-    align-self: stretch;
-    display: block;
-    padding-bottom: 48px;
-  }
-  .gstage {
-    aspect-ratio: 1.4;
-  }
-  .game-dossier {
-    height: 100%;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.75fr);
+  gap: $space-6;
+  align-items: start;
+}
+
   .gthumbs {
-    gap: $space-2;
-  }
-  .gt {
-    aspect-ratio: 1.7;
-    border-radius: $radius-md;
-  }
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: $space-4;
+}
+
 }
 @include below-desktop {
   .info {
-    padding: $space-6;
-    gap: $space-2;
-  }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+  padding: $space-6;
+  gap: $space-2;
+}
+  
   .info p {
     font-size: $fs-2xs;
     max-width: 270px;
   }
-  .info .btn {
-    font-size: $fs-2xs;
-  }
-  .games-heading {
-    margin-bottom: $space-7;
-  }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-  }
+  
+
+  
   .games-heading p {
     font-size: $fs-sm;
     line-height: 1.85;
     max-width: 310px;
   }
-  .gside {
-    display: none;
-  }
+
 }
 @include below-tablet {
-  .how-heading h2 {
-    padding-right: $space-10;
-  }
-  .how-heading .work-mini-mascot {
-    width: 70px;
-    height: 70px;
-    top: -14px;
-    right: -1px;
-  }
-  .how-heading .work-mini-mascot canvas {
-    width: 70px !important;
-    height: 70px !important;
-  }
+  
+
   .how-heading p {
     max-width: 310px;
   }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-    max-width: 335px;
-  }
-  .games-heading {
-    margin-bottom: $space-7;
-  }
+  
+
   #games {
     padding-top: $space-10;
-  }
-  .info .tag {
-    gap: $space-1;
-  }
-  .info .chip {
-    font-size: $fs-2xs;
   }
   .slide:after {
     background: linear-gradient(
@@ -207,16 +95,94 @@
     );
   }
   .info {
-    padding: $space-5;
-  }
-  .info h3 {
-    font-size: $fs-2xl;
-  }
+
+}
+  
   .info p {
     max-width: 260px;
   }
-  .gstage {
-    border-radius: $radius-xl;
-  }
+
+}
+
+// moved here so this component has a single owner
+.gt i {
+  display: none;
+}
+.gt.on i {
+  animation: none;
+}
+
+.dossier-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: $space-4 $space-4 $space-4;
+  scrollbar-width: thin;
+  scrollbar-color: $c-purple-21 transparent;
+  scrollbar-gutter: stable;
+}
+.dossier-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.dossier-scroll::-webkit-scrollbar-thumb {
+  background: $c-purple-21;
+  border-radius: $radius-sm;
+}
+.dossier-scroll:focus-visible {
+  outline: 1px solid $c-purple-25;
+  outline-offset: -1px;
+  border-radius: $radius-md;
+}
+
+.platforms {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: $space-2 $space-3;
+}
+.platforms span {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+}
+.platforms img {
+  width: 16px;
+  height: 15px;
+  display: block;
+}
+.jam-details {
+  padding-top: $space-1;
+}
+.jam-details h4 {
+  font-size: $fs-xs;
+  color: $c-violet-74;
+  line-height: 1.8;
+  font-weight: 500;
+  margin: $space-2 0 $space-3;
+}
+
+.jam-empty {
+  font-size: $fs-2xs;
+  line-height: 1.8;
+  color: $c-purple-32;
+  margin-top: $space-2;
+}
+
+.rating-value {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  white-space: nowrap;
+}
+.rating-value svg {
+  width: 20px;
+  height: 20px;
+  fill: $c-purple-40;
+  flex-shrink: 0;
+}
+.rating-value small {
+  font-size: $fs-2xs;
+  letter-spacing: 0;
+  color: $c-violet-73;
 }
 

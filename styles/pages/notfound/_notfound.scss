@@ -3,19 +3,17 @@
 /* ===== 404 "Lost signal": 4 [planet] 4 with glitch bursts. Bursts only (class .glitch is toggled by script), no continuous loop. ===== */
 .nf {
   --px: 0;
-  --pink: #ff5cc8;
-  --cyan: #62d6ff;
   position: relative;
   min-height: calc(100svh - 220px);
   display: grid;
   place-items: center;
-  padding: 72px 20px 48px;
+  padding: $space-10 $space-5 48px;
   overflow: clip;
   text-align: center;
 }
 .nf-body {
   position: relative;
-  z-index: 2;
+  z-index: $z-2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -54,11 +52,11 @@
   transition: opacity 0.25s ease;
 }
 .nf-d:before {
-  color: var(--pink);
+  color: $c-magenta;
   transform: translateX(calc(var(--px) * -10px));
 }
 .nf-d:after {
-  color: var(--cyan);
+  color: $c-blue-3;
   transform: translateX(calc(var(--px) * 10px));
 }
 .nf.split .nf-d:before,

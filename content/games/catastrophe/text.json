@@ -1,0 +1,85 @@
+{
+  "en": {
+    "jam": "Brackeys Game Jam 2026.2",
+    "card": {
+      "jam": "Brackeys Game Jam 2026.2",
+      "brief": "A cursed casino. Nine lives on the table.",
+      "lead": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
+      "published": "30 Aug 2026",
+      "emptyJamNote": "A visual novel jam entry."
+    },
+    "tagline": "You trusted the wrong cat once. Now you can't even trust yourself.",
+    "badges": [
+      "Card game"
+    ],
+    "description": "Catastrophe is a cursed casino card game made for Brackeys Game Jam 2026.2. Keep your total at or below 21, survive the curses and outwit the Grim Reaper before your nine lives run out.",
+    "summary": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "The story",
+        "paragraphs": [
+          "It all started when you trusted the wrong cat. The casino promised fortune, miracles, and a chance to make your wish come true. But behind the table sits the Grim Reaper in disguise.",
+          "Now you're trapped in a cursed game where the rules keep changing, your senses cannot always be trusted, and even your own body may turn against you. With nine lives on the line, you'll have to play your cards, survive the curses, and discover what, and who, you can actually trust."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "How to play",
+        "items": [
+          {
+            "title": "The goal",
+            "text": "Empty your hand without letting the running total exceed 21."
+          },
+          {
+            "title": "Special cards",
+            "text": "Use RESET, UNKNOWN, SWAP, STOP, and LIGHT SOURCE to bend the rules."
+          },
+          {
+            "title": "Nine lives",
+            "text": "Your nine hearts represent your lives. Lose them all, and the Reaper claims your soul."
+          },
+          {
+            "title": "Curses",
+            "text": "The casino doesn't just change the rules, it changes you. Distorted vision (Eyes), QTE challenges and cursor mazes (Paw), and whispers that may lie (Mouth)."
+          },
+          {
+            "title": "Milk gamble",
+            "text": "When a curse begins, you may be offered a glass of milk. It might save you, or it might betray you."
+          }
+        ]
+      },
+      {
+        "type": "keys",
+        "heading": "Controls",
+        "items": [
+          {
+            "key": "Mouse",
+            "action": "Interact / Play cards"
+          },
+          {
+            "key": "Spacebar",
+            "action": "Proceed during cutscenes"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "Best experience",
+        "paragraphs": [
+          "For the best experience, download the Windows build or press the blue Fullscreen button on the web version."
+        ]
+      }
+    ],
+    "alts": [
+      "Catastrophe title screen with a neon cat logo and Start, Credits and Quit buttons",
+      "The Reaper's turn at the casino table",
+      "The milk gamble: the cat dealer asks if you would like a glass of milk",
+      "A curse mini game where the player must repeat a sequence of arrow keys"
+    ],
+    "info": {
+      "published": "August 30, 2026",
+      "developers": "Orpita Community, Jana_is_having_fun, Kerollos Makar, Maya <3, Tantawii"
+    }
+  }
+}
