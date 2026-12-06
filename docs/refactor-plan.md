@@ -1,9 +1,5 @@
 # Refactor and simplification plan
 
-> Historical snapshot, kept as written. Arabic was removed from the site on 5 Dec 2026; anything
-> below that mentions `/ar/`, `i18n/ar.ts`, `dir="rtl"` or two languages describes the state before
-> that change.
-
 Companion to `docs/code-analysis.md`. That document says what the code looks like now; this one is
 the work, in order, with the check that proves each step did what it claims.
 
@@ -36,7 +32,7 @@ come before the rest of phase 4. The order below reflects that.
 
 ## Phase 6. Replace the `:has()` gate with a page attribute
 
-**Why.** 446 selectors depend on `body:has(.hero9, nav)` or `body:has(.ar)`. That is the single
+**Why.** 446 selectors depend on `body:has(.hero9, nav)`. That is the single
 largest source of unreadable specificity in the project, and it is a per-recalculation cost on every
 page.
 
@@ -45,8 +41,7 @@ page.
 1. In `app/[locale]/layout.tsx`, render `<body data-page={pageKey} data-locale={locale} dir={dir}>`.
    `pageKey` comes from the route: `home`, `games`, `game`, `news`, `article`, `join`, `about`,
    `contact`, `components`, `privacy`, `seasons`, `under-construction`.
-2. Replace `body:has(.hero9, nav)` with `body[data-page="home"]` and `body:has(.ar)` with
-   `[dir="rtl"]` (already set on `<html>`), one identity file per PR.
+2. Replace `body:has(.hero9, nav)` with `body[data-page="home"]`, one identity file per PR.
 3. Then drop the `#zz` / `#zy` ids and rewrite the selectors that needed them to the plain
    descendant form, since the gate no longer supplies specificity through `:has()`.
 4. After each file, confirm the audit's `has selectors` count dropped by exactly the number of
