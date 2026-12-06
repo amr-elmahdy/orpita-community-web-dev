@@ -2,9 +2,7 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] #roles p,
-body[data-ui="identity"] .sh > p,
-body[data-ui="identity"] section > .wrap > p {
+body[data-ui="identity"] #roles p, body[data-ui="identity"] section > .wrap > p {
   color: var(--mute);
 }
 

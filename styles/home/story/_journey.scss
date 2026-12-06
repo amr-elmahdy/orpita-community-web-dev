@@ -70,7 +70,6 @@
   padding: 62px $space-4 $space-5;
 }
 
-
 .journey-next h3 {
   font-size: $fs-2xl;
   letter-spacing: -0.04em;
@@ -119,13 +118,6 @@
   object-fit: cover;
 }
 
-#story > .wrap > .sh p {
-  font-size: $fs-base;
-  color: var(--mute);
-  line-height: 1.8;
-  margin-top: $space-4;
-  max-width: 530px;
-}
 #story {
   padding-bottom: 0;
 }
@@ -189,20 +181,9 @@
   .journey-news .im {
     height: 160px;
   }
-  #story > .wrap > .sh p {
-    font-size: $fs-xs;
-    margin-top: $space-3;
-  }
+  
 }
 
-#story > .wrap > .sh > div {
-  display: block;
-  width: 100%;
-}
-#story > .wrap > .sh p {
-  margin-left: 0;
-  text-align: left;
-}
 .journey-news .im {
   width: 100%;
   display: block;
@@ -214,14 +195,6 @@
   object-position: center;
 }
 
-#story > .wrap > .sh p {
-  position: static;
-  transform: none;
-  max-width: 100%;
-  margin: $space-4 0 0;
-  text-align: left;
-  width: auto;
-}
 .journey-news .nc .im {
   border-radius: $radius-lg $radius-lg 0 0;
   overflow: hidden;
@@ -235,9 +208,3 @@
   background: $c-purple-21;
 }
 
-#story > .wrap > .sh > div {
-  grid-column: 1/-1;
-}
-#story > .wrap > .sh p {
-  justify-self: start;
-}

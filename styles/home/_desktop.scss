@@ -18,13 +18,8 @@
   section {
     padding-top: 110px;
   }
-  .sh {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-  }
-  .sh p {
-    justify-self: end;
-  }
+  
+  
 
   .news {
     grid-template-columns: repeat(3, 1fr);
