@@ -58,6 +58,10 @@
 }
 
 @include below-tablet {
+  #who-can-join .role[data-new="true"] {
+    padding-right: $space-2;
+  }
+
   #who-can-join .roles-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

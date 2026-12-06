@@ -18,23 +18,6 @@ $pad-bottom-desktop: $space-5 $space-6;
   }
 }
 
-#join.closing-connect {
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  max-width: 1160px;
-  width: calc(100% - 80px);
-  margin: 105px auto 65px;
-  @include outer;
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-indigo-6, $c-violet-42 70%);
-  box-shadow:
-    inset 0 1px $c-purple-11,
-    0 20px 60px $c-black-22;
-  backdrop-filter: blur(20px);
-  overflow: hidden;
-  text-align: left;
-}
 #join.closing-connect:before,
 #join.closing-connect:after {
   display: none;
@@ -60,10 +43,6 @@ $pad-bottom-desktop: $space-5 $space-6;
 }
 
 @include below-tablet {
-  #join.closing-connect {
-    width: calc(100% - 40px);
-    margin: $space-10 auto $space-8;
-  }
   #join .closing-intro {
     margin-bottom: $space-6;
   }

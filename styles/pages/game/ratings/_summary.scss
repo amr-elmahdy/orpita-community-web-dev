@@ -72,13 +72,6 @@ html.gp-locked {
   text-transform: uppercase;
   color: var(--v4);
 }
-.gp-records ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-}
-
 .gp-wreath {
   position: relative;
   width: 100%;
@@ -86,9 +79,6 @@ html.gp-locked {
   aspect-ratio: 1;
 }
 
-.gp-record-rank {
-  color: var(--mute);
-}
 .gp-records p {
   margin: $space-4 0 0;
   color: var(--mute);
