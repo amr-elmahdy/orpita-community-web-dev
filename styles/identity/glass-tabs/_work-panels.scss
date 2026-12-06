@@ -2,15 +2,15 @@
 // Rules are unchanged and stay in their original order.
 @use "../../base/tokens" as *;
 
-body[data-ui="identity"] .mq {
+.mq {
   border-block: 0;
 }
 
-body[data-ui="identity"] .workflow {
+.workflow {
   position: relative;
   isolation: isolate;
 }
-body[data-ui="identity"] .workflow::after {
+.workflow::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -43,8 +43,8 @@ body[data-ui="identity"]
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-body[data-ui="identity"] .work-tab[aria-expanded="true"]:before,
-body[data-ui="identity"] .work-tab[aria-expanded="true"]:after {
+.work-tab[aria-expanded="true"]:before,
+.work-tab[aria-expanded="true"]:after {
   display: none;
 }
 body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
@@ -59,14 +59,14 @@ body[data-ui="identity"] .work-tab:not([aria-expanded="true"]):after {
   
 }
 @include tablet-up {
-  body[data-ui="identity"] .workflow::after {
+  .workflow::after {
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
     backdrop-filter: blur(22px) saturate(1.15);
     clip-path: var(--shape, inset(0 0 0 309px round 23px));
   }
 }
 @include below-tablet {
-  body[data-ui="identity"] .workflow::after {
+  .workflow::after {
     display: none;
   }
   body[data-ui="identity"] .work-phase.is-active {

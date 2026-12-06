@@ -9,7 +9,7 @@
   nav:has(.orp-nm) .nl {
     display: none;
   }
-  body[data-ui="identity"] nav .orp-nm {
+  nav .orp-nm {
     display: flex;
     align-items: center;
     gap: $space-1;
