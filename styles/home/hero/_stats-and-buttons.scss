@@ -7,6 +7,10 @@
   line-height: 1.4;
 }
 .h9-desc {
+  color: $c-violet-73;
+  animation: rise9 0.8s 1.15s both;
+  margin-top: $space-6;
+  max-width: 570px;
   margin: $space-5 auto $space-6;
   font-size: $fs-base;
   line-height: 1.8;
@@ -90,10 +94,9 @@
     max-width: 345px;
   }
   .h9-desc {
-    font-size: $fs-xs;
-    max-width: 335px;
-    margin: $space-6 auto;
-  }
+  font-size: $fs-xs;
+  margin: $space-6 auto;
+}
   .h9-acts {
     gap: $space-2;
     margin-bottom: $space-6;
