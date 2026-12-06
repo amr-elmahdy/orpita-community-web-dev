@@ -683,3 +683,68 @@ identity-prefixed forced rule outranking an authored state rule. It is not a fif
 
 Scope check from our own audit, for the standard's third clause: across the 37 non-merge commits walked,
 zero media-context changes were found, so no rule of ours moved into or out of a breakpoint.
+
+## Height is retired as a channel
+
+Page height is not evidence here. It survives only as a smoke alarm with a generous threshold, and any
+real question is answered at element level.
+
+The evidence, not just the verdict: the same commit `bb199b9`, clean tree, Discord request blocked and
+fonts settled, read `/en/games/the-last-lantern/` at 4879 on both main and tip at 12:37, and read the
+tip at 4838 at 12:42. Nothing in the tree changed between those reads. Every height number earlier in
+this file is withdrawn, including the reflow rows, the attribution numbers and the join and home
+deltas.
+
+The summary to carry: every real finding came from an element read or a source-level list pointing at
+an element, and every height number dissolved into the environment or could not be reproduced. Measure
+the thing that has an identity.
+
+Two environment dependencies are worth naming because they caused false rows today. The footer's
+Discord card is filled by a network fetch that lands on some loads and not others, which moves the
+footer by about 77px at mobile and about 5px at desktop; page height is unmeasurable until that request
+is blocked or stubbed. And a section can vary between sessions with nothing blocked or dirty, which is
+what the lantern read above shows.
+
+## A bisect leaves the tree on someone else's commit
+
+`git bisect` checks out commits and builds them. A read taken afterwards, with `out/` untouched, serves
+the last bisected commit rather than the branch, and nothing about the pass looks wrong: it is blocked,
+fonts settled, and the tree is clean at `HEAD` because `bisect reset` restored it after the build.
+
+That is how one pass here looked clean while serving `77c3edc` instead of our tip, and produced zeros
+that contradicted a read twenty minutes earlier. The guard is mechanical: run `bisect reset` before any
+read meant to be about this branch, and check the build's timestamp against the commit being measured.
+This is a property of the tool, not a mistake by one person; it will catch the next reader too.
+
+## Stability across loads is not a guard
+
+A number that repeats across three loads in one session says only that the environment behaved the same
+way in those reads. Two claims today were made on exactly that basis and both were the environment:
+`gp-news` at -40.86, and the `82fe4dd` footer read at -4.86. What makes a number safe is that the
+dependency able to move it has been blocked, not that the reads agreed with each other.
+
+A correction is kept here rather than tidied away: the -40.86 on the lantern route was first attributed
+to the footer's Discord card because the two numbers were close in magnitude. It was not the card; the
+delta sits in `section.gp-news`, and it appears and disappears between sessions on one build. Attributing
+by near-equal magnitude is the same error as the footer closure, and the record is more useful with it
+visible.
+
+## Record the build's own commit, not the shell's HEAD
+
+A build should carry the commit it was made from, stamped by the build itself, and a read should quote
+that stamp. `git rev-parse HEAD` in the shell is not the same thing: during a bisect the shell reports
+the branch while `out/` still holds the last bisected commit, and the pass looks clean because the
+tree at HEAD is clean. The stamp is the only value that cannot drift from the artifact.
+
+## A declaration comparison cannot see the subject set
+
+Comparing declarations as counted property-value pairs proves that no value changed for a given
+selector. It cannot see a change in which elements the selector matches, and a split is exactly that
+operation: one rule becomes two, and if one half keeps an identity prefix while the other drops it,
+every declaration is identical while the rule covers a different set.
+
+So a split has to be checked at the computed level, on the rest state and on the state the selector is
+about. Ours was safe for a reason the diff could not show: `#who-can-join .role .role-icon` carries an
+id, so it outranks `.role:hover .role-icon` whether or not either side is `!important`, and dropping the
+`!important` in the split changed nothing at rest or on hover on either build. That was known only
+after reading the computed values, which is the guard, not the reassurance.
