@@ -21,6 +21,14 @@ h2.section-title + p {
   color: var(--ink);
 }
 
+.mono {
+  font:
+    500 12px/1 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .mono, #join .closing-intro > .mono, .hero9 .h21-stats span {
   color: var(--mute);
 }
