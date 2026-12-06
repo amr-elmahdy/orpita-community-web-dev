@@ -4,6 +4,7 @@ import Nav from '@/components/shared/Nav';
 import Footer from '@/components/shared/Footer';
 import SkipLink from '@/components/shared/SkipLink';
 import { getMessages } from '@/i18n';
+import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
 
 // Served by the host for any address that does not exist (404.html). English for now; links follow the language in the address.
@@ -17,14 +18,12 @@ export default function GlobalNotFound() {
   const messages = getMessages('en');
   /* The same order PageShell gives every other page: skip link, nav, main, footer. */
   return (
-    <html lang="en" dir="ltr">
-      <body id="top" data-ui="identity">
-        <SkipLink label={messages.skip} />
-        <Nav messages={messages} joinHref="/en/join/" homeHref="/en/" />
-        <NotFoundPage />
-        <Footer messages={messages} />
-      </body>
-    </html>
+    <RootDocument lang="en" dir="ltr">
+      <SkipLink label={messages.skip} />
+      <Nav messages={messages} joinHref="/en/join/" homeHref="/en/" />
+      <NotFoundPage />
+      <Footer messages={messages} />
+    </RootDocument>
   );
 }
 
