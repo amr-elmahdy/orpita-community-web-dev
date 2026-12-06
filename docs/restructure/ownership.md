@@ -49,7 +49,9 @@ and without the site's scripts. Those folds carry a separate hover pass.
 
 ## Forced-declaration measurement
 
-At `a1119e5`, the built CSS contains **19 forced declarations**. Count declarations, not selectors:
+At `a1119e5`, the built CSS contains **19 forced declarations**. Written the way every count in this
+file is written from now on, with its denominator: forced declarations in the built sheet, main 551,
+tip 19. A bare 19 is a defect, not a shorthand. Count declarations, not selectors:
 parse every built CSS chunk with PostCSS and count `walkDecls` entries whose `important` flag is true.
 This includes nested media and keyframe contexts, ignores comments and counts a selector list once.
 Expanded Sass and minified Next output both give 19. `node scripts/css-audit.mjs` instead reports 21
@@ -461,3 +463,93 @@ scripts, so no snapshot ever puts the page in either state. A green guard is sil
 their rules can change and every snapshot will still agree with itself. How the guard handles them, a
 script-driven state check or a written exception in `docs/restructure/README.md`, is the guard owner's
 item. This note is the record of the gap, not a second check.
+
+## A removed key is a question, and the markup read answers it
+
+A key that disappears from the compiled sheet is not by itself a regression. Two rules paint nothing
+at all, and deleting them is a cleanup: `.pill b:before` and `.scroll:after`. No built page carries
+either class token; the scroll classes that do exist are `dossier-scroll` and `timeline-scroll`. Those
+rules were already painting nothing, so a vanished key was a vanished rule, not a vanished box.
+
+A key-set diff cannot tell those two apart on its own: a key that stops existing and a key that stops
+painting look identical in a set difference. The classification is the markup read. When a key
+vanishes, the first question is which built pages carry the selector's subject, and the answer decides
+whether there is a regression to report or a cleanup to record.
+
+## A duplicate is only dead if the surviving rule wins over it
+
+Two rules with the same specificity carrying the same declarations are not interchangeable. The later
+one wins. Deleting the later rule and keeping the earlier one changes the computed value, even though
+the declarations matched and the diff looks like a no-op.
+
+So an already-losing-copy claim has to name the rule that beat it. Same declarations at the same
+specificity is not the same as losing; a claim that does not name a beater, with an equal or better
+computed result on the element in the state the rule applies to, is a suspect, not a settled deletion.
+
+## Writing a forced-declaration count
+
+Give the pair with its denominator: forced declarations in the built sheet, main 551, tip 19. Never
+quote 19 alone, and never present it as the fold bar. The fold bar is per selector: did this fold remove
+a forced declaration that was winning, and which selector was it.
+
+The 19/31/21 labelling above still stands underneath: 19 is the tip's compiled count, 21 and 31 are
+source-side attribution aids, and none of them is the fold bar. The `19 to 19` comparisons earlier in
+this file are single-tree counts at the commits named, not main-to-tip pairs, and they are not a bar
+either.
+
+## Harness: a hover read needs a hover-capable pointer
+
+In a plain headless browser `matchMedia('(hover: hover)')` is false, so every rule inside
+`@media (hover: hover)` is inert and a pointer moved over the element produces no hover value at all.
+The reads here use Chrome's launch flags (`--blink-settings=primaryHoverType=2,availableHoverTypes=2,
+primaryPointerType=4,availablePointerTypes=4`), and every row logs `(hover: hover)` and
+`(pointer: fine)`, plus a min-width sanity check: at 390 every `min-width` query must read false and at
+1280 every one must read true. A row whose checks fail is unmeasured, not a value.
+
+We never used CDP media emulation. One earlier pass on the hero pause ran before the flags, on a plain
+headless launch: 8 rows, one selector, two builds, two widths, two states (hover and focus-visible),
+reading color, border-color, box-shadow, transform, background-color, outline and opacity in each.
+Those rows were taken without a hover-capable pointer. They are withdrawn as hover values and are not
+reopened as defects, because they are like-for-like comparisons between two builds. Nothing in this
+record implies a hover-capable pointer was present in them, and no row from that pass is relied on in
+any table, doc or report here.
+
+The stage-1 hover-set comparisons parsed `@media (hover: hover)` blocks out of the source. Those are
+structural facts about the stylesheet, not measurements.
+
+## Page height: the median of three
+
+A page height is the median of at least three reads on the same build, with the spread next to it. A
+row whose spread is over about 2px is quarantined: it is not reported as a difference and not used as
+evidence. The same page can differ by more than 70px between two loads of one build.
+
+Open and unattributed: `/en/` has an intermittent page-height band. At 390 one build read 5272 and
+5349 on consecutive loads, and the same band appeared at 768 and 899 across builds. It is not
+attributable to any section: the section stack and the hero's own boxes were identical in every load.
+Treat single reads of `/en/` height as unmeasured.
+
+## The hero pause, and why the pin did not reach it
+
+Main's hover and focus-visible on `.hero10-pause` compute the rest colour, `rgb(210, 211, 218)`. The
+identity pass pinned `color: var(--mute) !important` over the authored violet, so the button's hover
+never showed its own colour; that inert state is main's behaviour and deliberate. The pin is gone from
+the tip, so the same computed result is written as a real rule in `styles/components/_hero-pause.scss`,
+both arms, with no forced declaration.
+
+The same pin does reach `.ticker-toggle`: that element's rest state computes border-color
+`rgba(255, 255, 255, 0.25)`, the pin's literal. One pin selector, two subjects, and it wins on one and
+not the other. That is why reading main's sheet suggested a suppression on the hero pause that the
+element itself never showed. `.ticker-toggle` is `display: none` in the built sheet with no media block
+giving it another display, so it never renders at any width and its hover rules paint nothing on either
+build.
+
+`.game-dossier` is a `div` with no tabindex, so it cannot receive keyboard focus and its
+`:focus-visible` rule cannot be reached without forcing the state. It closes as a written exception,
+not as a measured delta.
+
+## Still single reads, therefore quarantined
+
+The join baseline in the glass-fold record (5180/4119/4141/4368) and the lantern interval pair
+(4838/4879) are single reads. Under the median-of-three rule above they are quarantined: the join
+baseline is not settled evidence and the glass-fold before-state needs a three-read re-measure before
+that line is relied on.
