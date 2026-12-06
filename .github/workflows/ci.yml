@@ -24,6 +24,10 @@ jobs:
 
   # Publishes the preview site, and only after every check above passed on the same commit.
   # needs: check means this job never starts when check fails or is cancelled.
+  #
+  # This publishes the preview site (firebase.json pins it to the orpita-community-preview site,
+  # which serves noindex). It does not publish the live site: orpita-community.web.app stays out
+  # of CI until Amr turns it on.
   deploy:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
