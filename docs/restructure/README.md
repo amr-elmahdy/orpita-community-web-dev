@@ -271,6 +271,26 @@ come from pairs inside one alpha band - alpha within 0.05, both at or above 5% -
 linkage at 2.0 gives 30 clusters. Over every pair with no alpha band the same rule gives 46
 non-singleton clusters. A count quoted without its pool is not reproducible.
 
+Two independent lanes have since derived the unconditional figure from the same 207 tokens at
+28eabbb and both got 107 clusters, 46 of them non-singleton. So 46 is the number for the whole
+palette and 30 is the number for the alpha-banded pool; neither is a correction of the other.
+
+**Four of the ten merges that landed sit outside the complete-linkage clusters, and that is the
+right way round.** `$c-white-12` to `$c-white-14` (0.85 dE_ok), `$c-white-0d` to `$c-white-0f`
+(0.87), `$c-violet-10` to `$c-violet-12` (1.63) and `$c-white-2e` to `$c-white-33` (1.92) are
+each under the threshold on their own, but complete linkage excludes them because another
+would-be member of their cluster is over 2.0 from one of them. The diameter rule was always a
+proxy for the real question - are these the same colour - and tier 3 replaced the proxy with the
+actual test: identical base RGB, alpha as the only variable. A stricter condition supersedes the
+proxy, so those four merges are more defensible than the clustering around them, not less. They
+are not a deviation from the rule and must not be read as one.
+
+**Every count carries its unit.** The tier 3 verification reports 761 declarations moved; the
+independent painted-instance count over the same change is 1021 instances, the extra rows being
+200 `fill` and 64 `background-image` instances on elements the declaration count treats once.
+Both are producible from the same change and neither is wrong. A number without its unit is the
+same fault as a count without its pool.
+
 ## Conventions for anyone working here
 
 - The audit counts code, not comments. `css-audit` used to count `!important`, `rgb(` and `var(--` inside comment prose, which made a commit comment look like a forbidden declaration and led to a comment being reworded to please the counter (c250afe). A comment is the record of why a commit exists. The counter now strips comments first; do not edit a comment to move a number.
