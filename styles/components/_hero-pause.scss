@@ -1,0 +1,28 @@
+@use "../base/tokens" as *;
+
+// The round pause button in the hero. It sits over the artwork, so it is a
+// 34px glass circle with no fill of its own.
+.hero10-pause {
+  position: absolute;
+  right: 22px;
+  bottom: 17px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mute);
+  font-size: 0;
+  cursor: pointer;
+}
+
+@include below-desktop {
+  .hero10-pause {
+    right: 15px;
+    bottom: 15px;
+  }
+}
