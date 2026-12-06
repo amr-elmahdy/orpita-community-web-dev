@@ -36,7 +36,11 @@ for (const w of [390, 1360]) {
   check(`@${w} pause stops advance`, (await cur()) === pb);
   if (hasVideo) {
     await page.click('.gp-gallery .gt:nth-child(1)'); await sleep(300);
-    check(`@${w} no youtube request before play`, await page.evaluate(() => !document.querySelector('iframe')));
+    // Scoped to the gallery on purpose. The comments form on this page mounts reCAPTCHA, which
+    // injects its own iframe (parent class grecaptcha-logo) a moment after load. A document-wide
+    // iframe check then passes or fails on that widget's timing and stops testing the gallery.
+    // Keep the scope: widening it back to document-wide re-breaks this on the comments form.
+    check(`@${w} no video embed before play`, await page.evaluate(() => !document.querySelector('.gp-gallery iframe')));
     await page.screenshot({ path: `/tmp/shots/gallery-video-${w}.png` });
     await page.click('.gp-play'); await sleep(500);
     const src = await page.evaluate(() => document.querySelector('.gp-gallery iframe')?.src || '');
