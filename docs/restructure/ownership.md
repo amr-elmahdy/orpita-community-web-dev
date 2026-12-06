@@ -653,3 +653,33 @@ into two rules; the `.role-icon` half stays in the identity block with the same 
 
 `.game-dossier` and `footer`, the two separating rows, are not on the other lane's list, so the two
 lanes are not describing the same event.
+
+## The hero pause: mechanism, candidate, and the standard that decides it
+
+The section above describes the restore as settled. It is not, under the standard now in force: intended
+behaviour works, and working behaviour is preserved. A rule that was dead on main and works on the tip
+is reported as now working with its computed value, not pinned back. So the restore in `200f4ce`
+(cherry-picked onto `s19-rewrite` as `645c617`) is a candidate for reversion and the decision is with the
+lead. Nothing in the tree changes until that answer lands.
+
+The mechanism, recorded as a candidate until confirmed against a read, names both winning rules.
+- Colour: `body[data-ui="identity"] .hero10-pause, body[data-ui="identity"] .ticker-toggle`,
+  `styles/identity/_page-theme.scss:87-90`, identity-prefixed, `color: var(--mute) !important` and
+  `border-color: $c-white-40 !important`. It beats the authored
+  `.hero9 .hero10-pause:hover { color: #e6dcff; border-color: #c9b2ff66 }` on importance alone: same
+  specificity (0,2,1), and the pin is `!important`.
+- Border colour: not the pin. `body[data-ui="identity"] :is(main, header, nav) :is(.gt, .h21-stats,
+  .hero10-pause, span.btn.sm)`, `styles/identity/_closing-cta.scss:154-158`, `border: 0 !important`,
+  specificity (0,2,2) against the pin's (0,2,1), both important. A border shorthand resets border-color
+  to currentColor, and currentColor is the pinned grey, which is why the button computes
+  rgb(210,211,218) rather than the pin's own rgba(255,255,255,0.25).
+
+That is also why the pin behaves differently on two of its own subjects: `.ticker-toggle` sits in `div.mq`
+immediately after the header, outside `main`, `header` and `nav`, so the `:is(main, header, nav)` border
+reset never matches it and its border-colour keeps the pin's literal.
+
+On the evidence this is the same class as `.role-icon`, `.journey-title`, `.work-tab` and `.gt.on`: an
+identity-prefixed forced rule outranking an authored state rule. It is not a fifth class.
+
+Scope check from our own audit, for the standard's third clause: across the 37 non-merge commits walked,
+zero media-context changes were found, so no rule of ours moved into or out of a breakpoint.
