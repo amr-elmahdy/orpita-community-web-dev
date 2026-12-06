@@ -33,11 +33,6 @@ body[data-ui="identity"] .quiet-bg {
   }
 }
 
-@include below-tablet {
-  body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: $c-white-06;
-  }
-}
 @include desktop-up {
   
   body[data-ui="identity"] #join .closing-intro {

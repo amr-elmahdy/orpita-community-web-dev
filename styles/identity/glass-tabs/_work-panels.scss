@@ -24,17 +24,6 @@
     $c-indigo-6
   );
 }
-body[data-ui="identity"] .work-panel,
-body[data-ui="identity"] .work-panel.upcoming,
-body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
 @include tablet-up {
   .workflow::after {
     -webkit-backdrop-filter: blur(22px) saturate(1.15);
@@ -46,22 +35,5 @@ body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
   .workflow::after {
     display: none;
   }
-  body[data-ui="identity"] .work-phase.is-active {
-    background: linear-gradient(
-      145deg,
-      $c-violet-21,
-      $c-indigo-6
-    );
-    -webkit-backdrop-filter: blur(22px) saturate(1.15);
-    backdrop-filter: blur(22px) saturate(1.15);
-    border-radius: $radius-xl;
-    overflow: hidden;
-    border: 0;
-    box-shadow: none;
-  }
-  body[data-ui="identity"] .work-phase:nth-last-child(n) .work-panel {
-    border-radius: 0;
-  }
-  
   
 }
