@@ -29,22 +29,11 @@ body[data-ui="identity"] .jam-results strong {
   border-color: var(--v3);
   box-shadow: 0 10px 28px -14px $c-violet-48;
 }
-.thumb-progress rect {
-  stroke: $c-accent;
-}
+
 body[data-ui="identity"] .journey:before {
   background: linear-gradient(var(--v3), $c-violet-23);
 }
-.timeline-orb:after {
-  border-color: $c-accent-mid;
-  background: var(--bg);
-}
-body[data-ui="identity"] .timeline-node:hover .timeline-orb:after,
-body[data-ui="identity"] .timeline-node[aria-expanded="true"] .timeline-orb:after {
-  background: var(--v3);
-  border-color: $c-accent;
-  box-shadow: 0 0 18px $c-violet-44;
-}
+
 body[data-ui="identity"] .journey-next h3 {
   color: var(--v5);
 }

@@ -23,9 +23,7 @@ h2.section-title + p {
   max-width: 590px;
   text-align: left;
 }
-.work-heading,
-.roles-heading,
-#story > .wrap > .sh {
+.work-heading, .roles-heading {
   padding-left: 0;
   text-align: left;
 }
@@ -139,8 +137,6 @@ h2.section-title + p {
   scrollbar-width: thin;
   scrollbar-color: $c-purple-21 transparent;
   margin-top: 0;
-}
-@include below-desktop {
 }
 @include below-tablet {
   #story .journey-news .news {

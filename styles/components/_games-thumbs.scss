@@ -53,3 +53,43 @@
     transform: scale(1.04);
   }
 }
+
+// The progress ring the thumbnail draws while a game is being opened.
+.gt.on .thumb-progress rect {
+  opacity: 1;
+}
+
+.thumb-progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: $z-3;
+
+  @include reduced-motion {
+    display: none;
+  }
+}
+
+.thumb-progress rect {
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  x: 1.5px;
+  y: 1.5px;
+  rx: 11px;
+  ry: 11px;
+  fill: none;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 * (1 - var(--game-progress)));
+  opacity: 0;
+  stroke: $c-accent;
+
+  @include desktop-up {
+    rx: 9px;
+    ry: 9px;
+  }
+}

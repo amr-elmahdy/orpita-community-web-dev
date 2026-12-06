@@ -1,0 +1,236 @@
+@use "../base/tokens" as *;
+
+// The story timeline: the scrolling rail, its nodes and orbs, the titles and
+// the live overlay. One owner for every .timeline rule, in cascade order.
+
+.timeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: $c-purple-21 transparent;
+  padding: $space-5 $space-1 $space-6;
+  margin: $space-7 -6px 0;
+  overscroll-behavior-x: contain;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-top: $space-7;
+  border-radius: $radius-lg;
+  scroll-padding-inline: 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 6px;
+
+  @include below-tablet {
+    margin-top: $space-6;
+    padding-bottom: $space-6;
+  }
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: $c-purple-21;
+  border-radius: $radius-xs;
+}
+
+.timeline-scroll:focus-visible {
+  outline: 1px solid $c-purple-23;
+  outline-offset: 4px;
+  border-radius: $radius-sm;
+}
+
+.timeline-node {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0 $space-6 $space-3 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: inherit;
+  position: relative;
+  font: inherit;
+}
+
+.timeline-orb {
+  width: 27px;
+  height: 27px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 0 $space-6;
+  background: $c-ink-deep;
+  transition: border-color 0.2s;
+
+  @include below-tablet {
+    margin-bottom: $space-5;
+  }
+
+  @include hover {
+    transition: transform 0.25s ease,
+      border-color 0.2s;
+  }
+}
+
+.timeline-orb:after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background 0.2s,
+    box-shadow 0.2s;
+  background: var(--bg);
+  border-color: $c-accent-mid;
+}
+
+.timeline-node:hover .timeline-orb {
+  border-color: $c-plum;
+
+  @include hover {
+    transform: scale(1.12);
+  }
+}
+
+.timeline-node[aria-expanded="true"] .timeline-orb {
+  border-color: $c-plum;
+}
+
+.timeline-node:hover .timeline-orb:after {
+  background: var(--v3);
+  box-shadow: 0 0 18px $c-violet-44;
+  border-color: $c-accent;
+}
+
+.timeline-node[aria-expanded="true"] .timeline-orb:after {
+  background: var(--v3);
+  box-shadow: 0 0 18px $c-violet-44;
+  border-color: $c-accent;
+}
+
+.timeline-node:focus-visible {
+  outline: 1px solid $c-purple-23;
+  outline-offset: 4px;
+  border-radius: $radius-sm;
+}
+
+.timeline-node > .mono {
+  font-size: $fs-2xs;
+  min-height: 20px;
+  margin-bottom: $space-2;
+  color: var(--mute);
+
+  @include below-tablet {
+    font-size: $fs-2xs;
+  }
+}
+
+.timeline-node .journey-title {
+  font-size: $fs-md;
+  line-height: 1.5;
+  max-width: 165px;
+  letter-spacing: -0.035em;
+  transition: color 0.2s;
+  unicode-bidi: plaintext;
+
+  @include below-tablet {
+    font-size: $fs-base;
+    max-width: 135px;
+  }
+}
+
+.journey-step > .timeline-popover {
+  display: none;
+}
+
+.timeline-node:hover .journey-title {
+  color: $c-violet-80;
+}
+
+.timeline-node[aria-expanded="true"] .journey-title {
+  color: $c-violet-80;
+}
+
+.journey-step:nth-last-child(2) .timeline-node .journey-title {
+  color: var(--v5);
+}
+
+.timeline-scroll .journey-step {
+  scroll-snap-stop: always;
+  scroll-snap-align: start;
+}
+
+.timeline-scroll .journey-next {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.timeline-live {
+  position: fixed !important;
+  z-index: $z-overlay;
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  grid-template-columns: 100px 1fr;
+  gap: $space-4;
+  padding: $space-4;
+  margin: 0 !important;
+  background: $c-ink-deep;
+  border: 1px solid var(--line);
+  border-radius: $radius-lg;
+  box-shadow: 0 22px 60px $c-black-88;
+  backdrop-filter: blur(20px);
+  text-decoration: none;
+  color: inherit;
+  overflow: auto;
+}
+
+.timeline-live[hidden] {
+  display: none !important;
+}
+
+.timeline-live > img {
+  width: 100px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: $radius-sm;
+}
+
+.timeline-live h4 {
+  font: 600 16px/1.35 Sora;
+  margin-bottom: $space-2;
+}
+
+.timeline-live p {
+  font-size: $fs-2xs;
+  line-height: 1.65;
+}
+
+.timeline-live .btn {
+  font-size: $fs-2xs;
+  padding: $space-2 $space-3;
+}
+
+.timeline-live:hover {
+  @include hover {
+    transform: translateY(-2px);
+  }
+}
+
+main :is( .tab-note, .timeline-node .mono, .journey-next p, .upcoming-tag, .nc-copy .mono ) {
+  @include below-tablet {
+    font-size: $fs-2xs;
+  }
+}

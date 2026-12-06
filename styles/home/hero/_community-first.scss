@@ -30,26 +30,6 @@
   }
 }
 
-.mq .mqt span,
-.mq .mqt span:nth-child(n + 6) {
-  display: flex;
-  flex-shrink: 0;
-  padding-right: $space-10;
-  gap: 0;
-  font: 500 13px Inter;
-  letter-spacing: 0.01em;
-  color: $c-violet-66;
-  -webkit-text-stroke: 0;
-}
-.mq:hover .mqt {
-  animation-play-state: paused;
-}
-@include below-desktop {
-  .mq .mqt span {
-    font-size: $fs-2xs;
-    padding-right: $space-8;
-  }
-}
 @include reduced-motion {
   
 }

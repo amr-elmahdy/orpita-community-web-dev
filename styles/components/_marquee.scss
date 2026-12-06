@@ -1,0 +1,129 @@
+@use "../base/tokens" as *;
+
+// The marquee band under the hero: the wrapper, the track and its items,
+// including the pause states. One owner for every .mq rule, in cascade order.
+
+.mq {
+  padding: $space-5 0;
+  border-block: 0;
+  overflow: hidden;
+  background: linear-gradient( 90deg, var(--bg), $c-violet-8 50%, var(--bg) );
+  position: relative;
+  padding-bottom: $space-5;
+
+  @include below-desktop {
+    padding: $space-4 0;
+  }
+
+  @include below-tablet {
+    padding-bottom: $space-4;
+  }
+}
+
+.mqw {
+  will-change: transform;
+  transform: skewX(var(--sk, 0deg));
+  filter: blur(var(--bl, 0px));
+}
+
+.mqt {
+  display: flex;
+  animation: none;
+  width: 100%;
+  justify-content: space-around;
+  gap: $space-6;
+  flex-wrap: wrap;
+}
+
+.mqt span {
+  display: flex;
+  align-items: center;
+  padding-right: $space-8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  gap: 0;
+  font: 500 12px Inter;
+  color: $c-violet-66;
+  -webkit-text-stroke: 0;
+  padding: 0;
+
+  @include hover {
+    transition: -webkit-text-stroke-color 0.25s ease,
+      color 0.25s ease;
+  }
+}
+
+.mqt span:nth-child(even) {
+  color: $c-white-2e;
+  -webkit-text-stroke: 0;
+}
+
+.mqt span:nth-child(n + 6) {
+  display: none;
+}
+
+.mq .mqt span {
+  display: flex;
+  flex-shrink: 0;
+  padding-right: $space-10;
+  gap: 0;
+  font: 500 13px Inter;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0;
+  color: var(--mute);
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+    padding-right: $space-8;
+  }
+}
+
+.mq .mqt span:nth-child(n + 6) {
+  display: flex;
+  flex-shrink: 0;
+  padding-right: $space-10;
+  gap: 0;
+  font: 500 13px Inter;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0;
+  color: var(--mute);
+}
+
+.mq:hover .mqt {
+  animation-play-state: paused;
+}
+
+.mq .mqt {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: start;
+  width: max-content;
+  animation: mq 38s linear infinite;
+  gap: 0;
+  animation-duration: 60s;
+
+  @include reduced-motion {
+    animation: none !important;
+  }
+}
+
+.ticker-paused .mqt,
+.hero-motion-paused .mqt {
+  animation-play-state: paused !important;
+}
+
+.mqt span:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: $c-accent-mid;
+  transform: rotate(45deg);
+  box-shadow: 0 0 14px $c-accent-mid;
+  display: none;
+}
+
+.mqt span:hover {
+  @include hover {
+    -webkit-text-stroke-color: $c-ink-10;
+  }
+}
