@@ -25,8 +25,7 @@ body[data-ui="identity"] .nc .im:after {
 body[data-ui="identity"] #story .journey-news .nc .mono {
   color: var(--mute);
 }
-body[data-ui="identity"] .cta,
-body[data-ui="identity"] #join.closing-connect {
+body[data-ui="identity"] .cta {
   background: radial-gradient(
     70% 110% at 20% 0,
     $c-indigo-19,

@@ -18,8 +18,7 @@ body[data-ui="identity"] #join .closing-path {
   border: 0;
   box-shadow: none;
 }
-body[data-ui="identity"] .cta,
-body[data-ui="identity"] #join.closing-connect {
+body[data-ui="identity"] .cta {
   background: radial-gradient(
     70% 110% at 20% 0,
     $c-violet-28,
