@@ -1,43 +1,6 @@
 /* CTA hierarchy v3: headline dominant, cards secondary */
 @use "../base/tokens" as *;
 
-@include desktop-up {
-  body[data-ui="identity"] #join.closing-connect h2.section-title {
-    font-size: clamp(46px, 5.2vw, 72px);
-    line-height: 1.02;
-    max-width: 560px;
-    letter-spacing: -0.045em;
-  }
-  body[data-ui="identity"] #join.closing-connect h2.section-title + p {
-    font-size: $fs-base;
-    line-height: 1.7;
-    margin: $space-5 0 0;
-    max-width: 440px;
-    color: var(--mute);
-  }
-  body[data-ui="identity"] #join .closing-intro {
-    margin: 0 0 $space-8;
-  }
-  
-  
-  
-  
-  
-  
-}
-@include below-desktop {
-  body[data-ui="identity"] #join.closing-connect h2.section-title {
-    font-size: $fs-3xl;
-    line-height: 1.08;
-  }
-  body[data-ui="identity"] #join .closing-intro {
-    margin-bottom: $space-6;
-  }
-  
-  
-  
-  
-}
 /* v12 join card: balanced, substantial */
 
 body[data-ui="identity"] #join .orp-roles {

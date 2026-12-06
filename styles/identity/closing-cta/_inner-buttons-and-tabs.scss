@@ -38,14 +38,3 @@ body[data-ui="identity"] .quiet-bg {
     background: $c-white-06;
   }
 }
-@include desktop-up {
-  
-  body[data-ui="identity"] #join .closing-intro {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    margin: 0 0 $space-7;
-  }
-  
-  
-}
