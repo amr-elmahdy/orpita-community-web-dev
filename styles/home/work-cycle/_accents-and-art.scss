@@ -4,22 +4,8 @@
 /* v27: shared purple accents, the work art and committee roles. */
 
 
-.work-mini-mascot {
-  position: absolute;
-  width: 115px;
-  height: 77px;
-  top: -57px;
-  right: 35px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: $z-3;
-  animation: work-mascot-float 6s ease-in-out infinite;
-}
-.work-mini-mascot canvas {
-  width: 115px;
-  height: 115px;
-  display: block;
-}
+
+
 
 .work-panel p {
   position: relative;
@@ -155,9 +141,7 @@
 
 }
 @include reduced-motion {
-  .work-mini-mascot {
-    animation: none;
-  }
+
   .role-icon {
     transition: none;
   }

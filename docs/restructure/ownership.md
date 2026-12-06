@@ -157,6 +157,21 @@ remain 19, all 97 hover entries match, and imports are unchanged at 45 matched c
 The source audit changes from 48 names/50 definitions/two duplicates to 48/49/one duplicate,
 `orpBreath`, still left with the hero lane. Reduced motion makes this invisible to the static guard.
 
+| this mascot move | `.work-mini-mascot`, canvas descendants, qualified heading copies and surviving keyframes | `components/_work-mini-mascot.scss` | `_accents-and-art.scss`, `_mascot.scss`, games `_details.scss` |
+
+Mascot unit: three source writers become one owner, preserving root animation, reduced-motion reset,
+later duration override, mobile sizing and qualified heading overrides in compiled source order.
+Only mascot lines in games `_details.scss` are touched. No hover, forced declaration or identity
+copy. The surviving whole keyframe definition moves with the unit; no losing definition can follow
+and replace it. What no snapshot sees: the live float, proved separately through compiled definition
+position/body and the live 0/.5/1 offsets, 0/-9/0 transform values and 5.5-second duration.
+Against `9139195`, the repo guard is identical (48 snapshots, 17392 elements). The one compiled
+definition moves from traversal position 231 to 1795, with the same full body and no later definition.
+Live timing and keyframes match. Supplemental all-computed checks agree at
+390/759/760/768/899/1280 after pausing each float at the same 1000ms timeline position; unfrozen
+reads differ in animation progress and are not evidence of a style difference. Forced declarations
+remain 19; all 97 hover entries match; 46 component import names match 46 partials.
+
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
 the built sheet, never by count alone: a count can agree while a name is wrong.
@@ -362,8 +377,8 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 - The story and journey group is not available to this lane yet: `home/story/_journey.scss`,
   `_timeline.scss`, `_archive-previews.scss` and `_news-cards.scss` belong to the frontend agent's
   half of that group while it works.
-- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `home/work-cycle/_phase-tabs.scss`
-  and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
+- `pages/join/join/_season-panel.scss` is AI 3's file and stays untouched. `.work-panel p` remains
+  deferred; phase art and the panel-art compound now share `components/_phase-art.scss`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
 - `.work-phase`, `.work-phase.is-active` and the idle identity copy now share
@@ -378,10 +393,9 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
 - `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
   `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
   lane must not touch.
-- `home/work-cycle/_accents-and-art.scss`, `home/work-cycle/_phase-tabs.scss` and
-  `home/games/_details.scss` are AI 1's, together in one commit, for the `.work-heading` fold and the
-  `.how-heading` competitor that has to move with it. Stay out of all three until the lead says it
-  landed. The `_details.scss` change in the `397f14a` commit is already in and is fine.
+- After this mascot move, this group is finished. `_accents-and-art.scss` and `_phase-tabs.scss`
+  are released, and `_game-dossier.scss` goes to the integration lane. No further unit starts in
+  these files without a new lane ruling.
 
 Writer counts are re-measured at the tip each group starts from. They are not carried forward from an
 older tip, because a merge can move a writer without telling anyone.
