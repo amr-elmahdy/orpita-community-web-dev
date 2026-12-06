@@ -24,6 +24,13 @@ snapshots at 390 and 1280, 4,458 elements, identical before a push.
 - `section > .wrap > p`: prefix dropped; `#roles p` on the same line stayed prefixed by ruling and
   is listed below.
 - `.mono`: one owner now, in `_typography.scss`. The base core rule was deleted.
+- `.gp-big-star .gp-star`, `.gp-big-star .gp-star-line`, `.gp-big-star b`, `.gp-cats li`: each had
+  a writer in `ratings/_summary.scss` and one in `ratings/_records.scss`. The pair set different
+  declarations (summary: layout and colour; records: type, shadow, stroke), so the summary halves
+  were deleted and their declarations joined into the records rule, which already won on order
+  inside the `ratings` index (`summary` then `records`). All four were top-level in both files, so
+  no media context changed. The hover `transition` on `.gp-big-star .gp-star` and on `.gp-cats li`
+  stays inside `@media (hover: hover) and (min-width: 1024px)` in `_records.scss`.
 - `.role-label`: `_accents-and-art.scss` had it twice (a top-level block and a `font-size` inside
   `below-tablet`); both went to `_typography.scss`, the file that already carried the shared colour
   group and that wins on order anyway. The moved declarations are `font` and `max-width` as a
@@ -91,7 +98,7 @@ A selector whose other writer sits outside this lane's files stays untouched.
   writer is `styles/identity/glass-tabs/_tab-shapes.scss`.
 - `.work-glass`, `.workflow:before`: the other writers are `glass-tabs/_tab-shapes.scss` and
   `glass-tabs/_timeline-and-join.scss`.
-- `.gp-bar`, `.gp-bar i`, `.gp-cats li`: the summary rules sit inside `@include tokens.tablet-up`,
+- `.gp-bar`, `.gp-bar i`: the summary rules sit inside `@include tokens.tablet-up`,
   so folding them would hoist media-scoped declarations to the top level. They stay until that can be
   done with the media context preserved.
 - `.orp-foot .of-brand`, `.of-dc`, `.of-top`: the writers sit in different media blocks
@@ -124,6 +131,10 @@ could still change:
   checked at 760, 800 and 899.
 - `#who-can-join .role[data-new="true"]` padding: same, `below-tablet` only.
 - `.join-roles .section-action`: top-level margin, class-scoped, no hover rule involved.
+- `.gp-big-star .gp-star` / `.gp-big-star b` / `.gp-cats li` / `.gp-big-star .gp-star-line`: all
+  four folds are top-level declarations, and the only state involved is the hover `transition`, which
+  did not move. The guard forces reduced motion, so the `gp-grow` animation and the hover grow are
+  not exercised in either build; the declarations that drive them are unchanged.
 - `.role-label`: the rule that moved is plain typography on a class, with no state, hover or
   animation, and the `below-tablet` `font-size` moved inside a `below-tablet` block. The only thing
   the snapshots cannot see is that the dropped `color: $c-purple-39` was already losing to

@@ -50,9 +50,13 @@
   stroke-linejoin: round;
 }
 .gp-big-star .gp-star {
+  grid-area: 1 / 1;
   filter: drop-shadow(0 6px 22px color-mix(in srgb, var(--v4) 33%, transparent));
 }
 .gp-big-star b {
+  grid-area: 1 / 1;
+  color: var(--ink);
+  padding-top: 0;
   font-size: $fs-3xl;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -64,6 +68,11 @@
   letter-spacing: 0;
 }
 .gp-cats li {
+  display: block;
+  align-items: baseline;
+  gap: $space-2;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   padding: $space-2 0;
 }
 .gp-cat-head {
@@ -136,5 +145,7 @@
   fill: var(--v4);
 }
 .gp-big-star .gp-star-line {
+  stroke: var(--v4);
+  stroke-width: 0.8;
   stroke-opacity: 0.3;
 }

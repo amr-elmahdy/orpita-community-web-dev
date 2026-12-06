@@ -24,13 +24,6 @@ html.gp-locked {
   position: relative;
   place-items: center;
 }
-.gp-big-star .gp-star {
-  grid-area: 1 / 1;
-}
-.gp-big-star b {
-  grid-area: 1 / 1;
-  color: var(--ink);
-}
 .gp-cats {
   list-style: none;
   margin: 0;
@@ -39,12 +32,6 @@ html.gp-locked {
   flex-direction: column;
   flex: 1;
   justify-content: center;
-}
-.gp-cats li {
-  align-items: baseline;
-  gap: $space-2;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
 }
 .gp-cats li:last-child {
   border-bottom: 0;
@@ -99,15 +86,8 @@ html.gp-locked {
   flex-direction: column;
   gap: $space-1;
 }
-.gp-big-star b {
-  padding-top: 0;
-}
 .gp-big-star .gp-star-base {
   opacity: 0.12;
-}
-.gp-big-star .gp-star-line {
-  stroke: var(--v4);
-  stroke-width: 0.8;
 }
 
 .gp-overall {
@@ -120,9 +100,6 @@ html.gp-locked {
 .gp-cats {
   min-width: 0;
   gap: $space-1;
-}
-.gp-cats li {
-  display: block;
 }
 .gp-cat-name {
   display: block;
