@@ -16,9 +16,7 @@
   max-width: 760px;
   margin-bottom: $space-8;
 }
-.games-heading h2 {
-  color: $c-violet-74;
-}
+
 .games-heading p {
   max-width: 490px;
 }
@@ -102,9 +100,7 @@
   .games-heading {
     margin-bottom: $space-7;
   }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-  }
+  
   .games-heading p {
     font-size: $fs-sm;
     line-height: 1.85;
@@ -113,9 +109,7 @@
 
 }
 @include below-tablet {
-  .how-heading h2 {
-    padding-right: $space-10;
-  }
+  
   .how-heading .work-mini-mascot {
     width: 70px;
     height: 70px;
@@ -129,10 +123,7 @@
   .how-heading p {
     max-width: 310px;
   }
-  .games-heading h2 {
-    font-size: $fs-3xl;
-    max-width: 335px;
-  }
+  
   .games-heading {
     margin-bottom: $space-7;
   }

@@ -49,16 +49,7 @@
   -webkit-mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
   mask: radial-gradient(circle at 50% 0, $c-black, transparent 70%);
 }
-.ar-banner h2 {
-  margin: 0;
-  max-width: 18ch;
-  font-size: $fs-h2;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.055em;
-  color: var(--v5);
-  text-wrap: balance;
-}
+
 .ar-banner-text {
   margin: 0;
   max-width: 460px;
@@ -78,10 +69,7 @@
       padding: $space-9 $space-8 $space-8;
       gap: $space-5;
     }
-  .ar-banner h2 {
-      max-width: 22ch;
-      font-size: $fs-h2;
-    }
+  
 }
 /* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
 .ar-comments .gp-ratecta-card {
@@ -99,9 +87,7 @@
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-.ar-comments .gp-ratecta-card h2 {
-  color: var(--v5);
-}
+
 .ar-comments .gp-ratecta-card p {
   color: var(--v5);
 }

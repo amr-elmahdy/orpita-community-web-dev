@@ -2,9 +2,7 @@
 
 // --- accents-and-art ---
 /* v27: shared purple accents, the work art and committee roles. */
-.work-heading h2 {
-  color: $c-violet-74;
-}
+
 .work-panel h3 {
   color: $c-violet-74;
 }
@@ -202,10 +200,6 @@
   }
 }
 
-@include below-tablet {
-  
-}
-
 .workflow {
   display: grid;
   grid-template-columns: fit-content(32%) minmax(0, 1fr);
@@ -271,10 +265,6 @@
     box-shadow: none;
     overflow: visible;
   }
-}
-
-@include tablet-up {
-  
 }
 
 .work-phase {

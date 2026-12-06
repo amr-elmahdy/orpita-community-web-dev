@@ -2,7 +2,7 @@
 // Rules are unchanged and stay in their original order.
 
 /* The palette lives once in base/_foundation.scss :root; no overrides here. */
-h1, h2, body[data-ui="identity"] h3, h4, .games-heading h2, .work-panel h3, .work-heading {
+h1, h2, body[data-ui="identity"] h3, h4, .work-panel h3, .work-heading {
   color: var(--v5);
 }
 .hero9 .h9-desc, .hero9 p, .work-panel p, .step p, .nc p, .nc-copy p, .journey-news .nc-copy p, .chapter-card p, .journey-next p {
