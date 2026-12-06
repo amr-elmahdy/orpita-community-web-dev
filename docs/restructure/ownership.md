@@ -25,6 +25,13 @@ writes `duplicates.md`, and nobody edits another lane's file.
    panel on the join page animates in, and the frozen-animation state flips between runs of a single
    build. It is called out rather than smoothed over; anything else at a band is a stop.
 
+The guard behind all four checks is `scripts/css-computed-snapshot.mjs`, and its reference figures are
+48 page snapshots - 12 routes at 390, 768, 899 and 1280 - covering 17392 styled elements. Elements with
+a class or an id are keyed by document index, a bare tag by its path, and bare tags are capped at 80
+per tag per page and width. Run time is machine-dependent, about 75 seconds on the machine it was
+written for; it is not a property of the guard, and a faster run on another box measures the same
+things.
+
 What these checks cannot see is reported as unproven, never as unchanged: hover states, JS-driven
 states, and rules inside `@media (hover: hover)`, because the element comparison runs without hover
 and without the site's scripts. Those folds carry a separate hover pass.
@@ -56,6 +63,7 @@ ownership moved, "into" is the owner file, and "from" is where the declarations 
 | the commit that carries this document | `.game-dossier dl` and `.game-dossier dl > div` | `components/_game-dossier.scss` | `home/games/_details.scss` |
 | `f82f3a1` | `body[data-ui="identity"] .work-phase:not(.is-active)` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
 | this commit | `@keyframes orpPanelOut` | `components/_work-panels.scss` | `identity/closing-cta/_inner-buttons-and-tabs.scss` |
+| this commit | the two dead `.work-phase.is-active` copies, `border-color` and `box-shadow` | nothing moves; both are deleted | `home/work-cycle/_phase-tabs.scss`, `home/work-cycle/_glass-surface.scss` |
 
 The lane also takes fast-forward merges of the lead's integration branch. After every merge the
 `@use` block in `styles/globals.scss` is checked **by name** against the directory listing and against
@@ -102,6 +110,12 @@ evidence that covered it instead.
 - this commit, the panel-out keyframes: nothing the comparison can see. Top level with no media
   context, text unchanged, proved by a sheet diff that shows the block gone from one index and present
   at another, byte-identical.
+- this commit, the two dead `.work-phase.is-active` copies: nothing at all, because they never won a
+  declaration. Both sat in the 759 band only, and every property they set - `border-color` and
+  `box-shadow` - is set again by `components/_work-panels.scss` later in the same band at the same
+  0,2,0. The evidence is the resolved order read out of the compiled sheet at 390 and 759, where both
+  rules appear only as beaten candidates, plus the element comparison, identical with the deletion
+  stashed and restored.
 
 ## Exceptions, and why they are exceptions
 
@@ -245,9 +259,10 @@ owns its surfaces. Both are recorded as intentional, not as unfinished folds.
   and `home/work-cycle/_panel-alignment.scss` still write `.work-panel p` and `.work-panel .phase-art`.
 - `identity/glass-tabs/_tab-shapes.scss` is AI 3's for the role-icon badge rules; this lane took only
   the keyframes and the empty media block out of it.
-- `.work-phase:not(.is-active)` now has one owner. `.work-phase.is-active` is still written outside its
-  owner by `home/work-cycle/_glass-surface.scss`, `home/work-cycle/_phase-tabs.scss` and
-  `home/work-cycle/_accents-and-art.scss` - the last two are AI 1's right now.
+- `.work-phase.is-active` now has one owner: `components/_work-panels.scss`. The copies in
+  `home/work-cycle/_glass-surface.scss` and `home/work-cycle/_phase-tabs.scss` were dead and are gone.
+  Bare `.work-phase` is still written outside its owner by `home/work-cycle/_accents-and-art.scss`, both
+  top level and in the 759 band, and that is the move the next commit makes.
 - `identity/closing-cta/_inner-buttons-and-tabs.scss` is down to AI 3's shared
   `:is(main, header, nav) :is(.gt, .h21-stats, .hero10-pause, span.btn.sm)` border list, which this
   lane must not touch.
