@@ -1,8 +1,8 @@
 // Index only: the partials are forwarded in their original source order,
 // so the compiled cascade is unchanged and globals.scss keeps using this file.
 
-@forward 'story/journey';
-@forward 'story/timeline';
-@forward 'story/archive-previews';
-@forward 'story/news-cards';
-@forward 'story/article-buttons';
+@forward 'base';
+@forward 'gallery';
+@forward 'news-cards';
+@forward 'cta';
+@forward 'footer';
