@@ -22,6 +22,7 @@
 // Same element as .work-heading: the join page's heading carries this class, and its
 // max-width: none is the declaration that wins there.
 .how-heading {
+  position: relative;
   max-width: none;
 }
 
