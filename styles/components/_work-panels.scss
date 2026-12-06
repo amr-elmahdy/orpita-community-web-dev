@@ -137,3 +137,30 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     transform: none;
   }
 }
+
+/* The workflow backdrop, moved here from identity/glass-tabs/_work-panels.scss. The base rule
+   is top level, the blur and the shape are tablet-up, and the backdrop is off below tablet. */
+.workflow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    $c-violet-21,
+    $c-indigo-6
+  );
+}
+@include tablet-up {
+  .workflow::after {
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    clip-path: var(--shape, inset(0 0 0 309px round 23px));
+  }
+}
+@include below-tablet {
+  .workflow::after {
+    display: none;
+  }
+}

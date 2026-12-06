@@ -7,36 +7,9 @@
   line-height: 1.85;
   margin: 0;
 }
-.game-dossier .product-facts {
-  margin: $space-5 0 $space-5;
-}
-.game-dossier .product-facts > div {
-  padding: $space-3 0;
-  align-items: flex-start;
-}
-.game-dossier dt {
-  font-size: $fs-2xs;
-  line-height: 1.7;
-}
-.game-dossier dd {
-  font-size: $fs-2xs;
-  max-width: 70%;
-  line-height: 1.7;
-}
 
 // moved here so this component has a single owner
 .gd-lead {
   color: $c-purple-39;
   max-width: 330px;
-}
-.game-dossier dt {
-  color: $c-violet-66;
-}
-.game-dossier dd {
-  margin: 0;
-  text-align: right;
-  color: $c-purple-39;
-}
-.game-dossier dt {
-  flex-shrink: 0;
 }
