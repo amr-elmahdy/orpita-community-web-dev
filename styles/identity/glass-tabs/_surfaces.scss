@@ -14,15 +14,4 @@ body[data-ui="identity"] .game-dossier, body[data-ui="identity"] .chapter-card, 
   border: 0;
   box-shadow: none;
 }
-body[data-ui="identity"] .cta {
-  background: radial-gradient(
-    70% 110% at 20% 0,
-    $c-violet-28,
-    $c-indigo-4 55%,
-    $c-indigo-7
-  );
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
-  border: 0;
-  box-shadow: none;
-}
+
