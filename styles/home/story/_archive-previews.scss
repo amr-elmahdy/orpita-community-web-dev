@@ -45,15 +45,7 @@ h2.section-title + p {
   font-size: $fs-2xs;
   color: $c-purple-35;
 }
-.journey-next {
-  margin-top: $space-2;
-  width: 190px;
-  flex: 0 0 190px;
-  margin: 0;
-  position: relative;
-  width: 220px;
-  flex-basis: 220px;
-}
+
 .journey-all {
   text-align: center;
   margin-top: $space-7;
@@ -84,13 +76,7 @@ h2.section-title + p {
     margin-top: $space-4;
     line-height: 1.85;
   }
-  .journey-next {
-  width: 155px;
-  flex-basis: 155px;
-  padding-top: 46px;
-  width: 180px;
-  flex-basis: 180px;
-}
+  
   
   .archive-caption strong {
     font-size: $fs-lg;
