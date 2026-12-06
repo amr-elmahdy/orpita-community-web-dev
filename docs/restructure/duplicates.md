@@ -26,7 +26,9 @@ are held as a third queue rather than shared between two agents.
    1280, computes the same values afterwards. The baseline was captured from the browser, not from the
    source. Elements with a class or an id are keyed by document index; a bare tag such as a `dt` or a
    `p` is keyed by its path, so a tag-level rule that moves later in the sheet cannot pass unseen.
-   Widths, side margins and padding are compared too, not only colour and type.
+   Widths, side margins and padding are compared too, not only colour and type. Each page is read
+   twice and the two reads must agree before either is compared, so a capture caught mid-settle cannot
+   pass for a change.
 2. **Same media context.** The selector's rules must sit in the same media contexts before and after.
    The element comparison runs without hover and without reduced motion, so a rule that escapes its
    `@media (hover: hover)` block passes the first check and still breaks hover.
@@ -66,6 +68,7 @@ into, and the files that no longer write it.
 | `#who-can-join .roles-heading` | `styles/components/_roles-grid.scss` | `home/story/_archive-previews.scss` |
 | `h2.section-title + p` | `styles/components/_typography.scss` | `home/story/_archive-previews.scss` |
 | `#story` | `styles/components/_story-section.scss` | `base/_accessibility.scss`, `home/story/_journey.scss` |
+| the eight `:is(main, header, nav) .btn` state rules | `styles/components/_buttons.scss` | `base/_button.scss` (file deleted) |
 | `.work-heading`, `.games-heading`, `.how-heading` | `styles/components/_work-heading.scss` | `home/work-cycle/_phase-tabs.scss`, `home/games/_details.scss`, `home/story/_archive-previews.scss`, `identity/page-theme/_type.scss` |
 
 ## Exceptions, with the reason each one is left alone
@@ -102,6 +105,13 @@ into, and the files that no longer write it.
   1160px, and the mini mascot stays at left 1010px. Its `position` moved with its `max-width` in a
   second commit so the selector has one owner rather than two.
 
+## Deliberately deferred
+
+The bare element rules, `h1`, `h2`, `h3` and `body`, are not folded here even though they read as
+duplicates. They belong to the element-selector stage, which decides the type scale and the page
+defaults as one pass; folding them under a duplicate queue would settle a type decision by accident.
+They stay as they are until that stage runs.
+
 ## A note on rule counts
 
 Some folds make the rule count rise while the duplicate count falls. Splitting a shared selector list
@@ -111,6 +121,6 @@ is watched so it never rises without a reason written down.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 55 at the time of writing. Files 169, rules 2319,
+Duplicate selectors: 100 at the start of the queue, 39 at the time of writing. Files 169, rules 2316,
 `!important` 21. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
 media-context result.
