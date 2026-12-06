@@ -40,11 +40,7 @@
   font-size: $fs-xl;
   margin: $space-3 0 $space-2;
 }
-.journey-next p {
-  font-size: $fs-2xs;
-  line-height: 1.8;
-  max-width: 165px;
-}
+
 .journey-next .upcoming-tag {
   font-size: $fs-2xs;
   margin-top: $space-2;
@@ -76,10 +72,7 @@
   .journey-next h3 {
     font-size: $fs-xl;
   }
-  .journey-next p {
-    font-size: $fs-2xs;
-    max-width: 135px;
-  }
+  
   .journey-news {
     margin-top: $space-9;
   }
@@ -136,6 +129,3 @@
   border-radius: 50%;
 }
 
-.journey-next p {
-  unicode-bidi: plaintext;
-}
