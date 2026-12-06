@@ -95,7 +95,7 @@
     :is(a, button) {
     translate: 0 4px;
   }
-  body[data-ui="identity"] .work-panel {
+  .work-panel {
     transition: box-shadow 0.3s ease;
   }
   main .work-panel:hover {
