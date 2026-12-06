@@ -1,5 +1,12 @@
-/* v15 hover: only on clickable elements; cards that are not links do not react */
 @use "../base/tokens" as *;
+
+// The hover lift, and the reduced-motion override that switches it off.
+// Moved verbatim from identity/_hover-and-cards.scss, which held it as the last
+// hover writer in the identity layer. This file is its single owner now; the
+// selectors are unchanged, so every specificity is what it was on main.
+// The two lists stay whole on purpose: :is(.nc, .closing-path, .game-dossier)
+// and the reduced-motion list name subjects owned by different component files,
+// and splitting either one changes the cascade each subject sees.
 @include hover {
   body[data-ui="identity"] .role {
     transition:
