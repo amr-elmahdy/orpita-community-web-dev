@@ -56,19 +56,9 @@ $c-plum: #b89ac53d;
 
 // purple
 $c-purple-1: #a580d006;
-$c-purple-3: #9474bd08;
-$c-purple-4: #d3b4e807;
-$c-purple-6: #9976b90c;
-$c-purple-7: #ead9ff0d;
-$c-purple-8: #c9a5f00f;
 $c-purple-9: #a276c912;
-$c-purple-11: #ead5ff12;
-$c-purple-12: #a38cb917;
-$c-purple-13: #cbb6e31c;
-$c-purple-16: #cbb8dc28;
 $c-purple-18: #b994dc42;
 $c-purple-19: #d0bcdf49;
-$c-purple-20: #9a7bb34d;
 $c-purple-21: #b79bd54d;
 $c-purple-23: #b89acb66;
 $c-purple-25: #c3a0df70;
@@ -87,15 +77,9 @@ $c-purple-42: #d5c5eb;
 $c-red: #fca5a5;
 
 // violet
-$c-violet-1: #8a68be03;
-$c-violet-2: #dfd4f903;
-$c-violet-3: #ded0f507;
-$c-violet-4: #a89bc80a;
-$c-violet-5: #3a258a0d;
 $c-violet-6: #09061512;
 $c-violet-7: #b9a4ff17;
 $c-violet-8: #8c60d51a;
-$c-violet-11: #09061524;
 $c-violet-12: #7146e824;
 $c-violet-13: #b9a4ff24;
 $c-violet-14: #c9b8ff24;
@@ -116,7 +100,6 @@ $c-violet-29: #7146e866;
 $c-violet-30: #a56aff66;
 $c-violet-31: #c9b2ff66;
 $c-violet-32: #c9b8ff73;
-$c-violet-33: #09061575;
 $c-violet-34: #100c2177;
 $c-violet-35: #06031480;
 $c-violet-36: #7146e880;
@@ -162,23 +145,18 @@ $c-white-05: #ffffff05;
 $c-white-14: #ffffff14;
 $c-white-1f: #ffffff1f;
 $c-white-0a: #ffffff0a;
-$c-white-08: #ffffff08;
 $c-white-0f: #ffffff0f;
 $c-white-26: #ffffff26;
 $c-white-1a: #ffffff1a;
 $c-white-33: #ffffff33;
-$c-white-06: #ffffff06;
 $c-white-e0: #ffffffe0;
-$c-white-03: #ffffff03;
 $c-white-55: #ffffff55;
 $c-white-66: #ffffff66;
 $c-white-40: #ffffff40;
-$c-white-09: #ffffff09;
 
 // Theme stops the custom properties in :root read, so no colour is written outside this file.
 
 // Accent and ink, named by the job they do. Now aliases onto the palette above.
-$c-black: #000000;
 $c-accent-text: #d9c2f3;
 $c-accent-mid: #9b7be6;
 $c-ink-pale: #e6e0f5;

@@ -46,7 +46,7 @@
     border-radius: 0 0 $radius-md $radius-md;
     background: transparent;
     backdrop-filter: none;
-    border-top-color: $c-purple-13;
+    border-top-color: $c-white-14;
     box-shadow: none;
     overflow: visible;
   }
@@ -59,7 +59,7 @@
 .work-panel.upcoming {
   background:
     radial-gradient(ellipse at 100% 0, $c-purple-9, transparent 65%),
-    linear-gradient(140deg, $c-purple-6, $c-violet-1 70%);
+    linear-gradient(140deg, $c-white-05, $c-clear 70%);
 }
 
 @include tablet-up {
@@ -121,12 +121,12 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     border: 1px solid var(--line);
     border-radius: $radius-md;
     margin-bottom: $space-3;
-    background: linear-gradient(125deg, $c-purple-11, $c-violet-3);
+    background: linear-gradient(125deg, $c-white-0f, $c-white-05);
     backdrop-filter: blur(26px) saturate(0.8);
     overflow: visible;
     transition: box-shadow 0.3s, border-color 0.3s;
-    border-color: $c-purple-16;
-    box-shadow: inset 0 1px $c-white-09, 0 12px 24px -20px $c-black-88;
+    border-color: $c-white-1f;
+    box-shadow: inset 0 1px $c-white-0a, 0 12px 24px -20px $c-black-88;
   }
 
   .work-phase {
@@ -136,13 +136,13 @@ body[data-ui="identity"] .work-panel.orp-ghost {
   }
 
   .work-phase:not(.is-active) {
-    background: $c-white-06;
+    background: $c-white-05;
   }
 
   /* The identity page's own copy of the rule above: same declaration, higher specificity
      (0,3,1 against 0,2,0), moved here from identity/closing-cta/_inner-buttons-and-tabs.scss. */
   body[data-ui="identity"] .work-phase:not(.is-active) {
-    background: $c-white-06;
+    background: $c-white-05;
   }
 
   .work-phase.is-active {

@@ -24,7 +24,7 @@
   }
 }
 .workflow:before {
-  background: radial-gradient(ellipse, $c-purple-12, transparent 68%);
+  background: radial-gradient(ellipse, $c-white-0f, transparent 68%);
   filter: blur(55px);
 }
 
@@ -84,7 +84,7 @@
 body[data-ui="identity"] .workflow:before {
   background: radial-gradient(
     ellipse,
-    $c-violet-4,
+    $c-white-05,
     transparent 68%
   );
 }
