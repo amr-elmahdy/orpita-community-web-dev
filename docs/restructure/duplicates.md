@@ -90,9 +90,14 @@ into, and the files that no longer write it.
   was held, the pair went back under `below-tablet`, and the merged result measures 680/720/819 at
   760/800/899 with 40px gutters, the same as before the fold. That is why the guard now covers the
   band.
-- **`.work-heading`** failed its fold with one declaration moving, and is reverted rather than patched.
-  It has three writers and one of them is a shared colour list in `identity/page-theme/_type.scss`, so it
-  needs the same treatment as `.gp-id h1`, as a unit with its neighbours.
+- **`.work-heading`** is held, reverted rather than patched. Tried again after the guard was widened: folding
+  its four rules into a component file changed 44 declarations. The element carries `.work-heading`
+  together with `section-title` or `roles-heading` on the pages that use it, and those headings have
+  rules written after it that set `max-width` and padding. Moving `.work-heading` to a file imported
+  last made its own `max-width: 570px` beat them: the roles heading on `/en/join` at 1280 went from
+  1160px to 570px wide, and its neighbouring paragraph from 590px to 570px. It also shares one colour
+  list with `h1`, `h2` and `h4` in `identity/page-theme/_type.scss`, so it needs to move as a unit with
+  those neighbours, not alone.
 
 ## A note on rule counts
 
