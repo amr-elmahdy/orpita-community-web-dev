@@ -88,3 +88,13 @@
 #who-can-join .section-action {
   margin-top: $space-6;
 }
+
+@include hover {
+  .role:hover {
+    transform: translateY(-2px);
+  }
+
+  .role:hover svg {
+    color: $c-white;
+  }
+}
