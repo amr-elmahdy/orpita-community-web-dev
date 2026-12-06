@@ -9,6 +9,7 @@
 // difference is noise and not a styling change.
 import puppeteer from 'puppeteer-core'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { gzipSync, gunzipSync } from 'node:zlib'
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`)
@@ -28,7 +29,11 @@ const PAGES = [
   '/en/seasons/', '/en/join/', '/en/about/', '/en/contact/', '/en/privacy/',
   '/en/game-research/', '/en/under-construction/',
 ]
-const WIDTHS = [390, 1280]
+// 768 and 899 sit inside the tablet band. A fold that moves a declaration from
+// below-tablet (max-width 759px) to below-desktop (max-width 899px) changes what
+// the site computes across that band and nowhere else, so a guard that only
+// looked at 390 and 1280 could not see it.
+const WIDTHS = [390, 768, 899, 1280]
 const PROPS = [
   'color', 'background-color', 'background-image', 'background-clip', 'border-top-width',
   'border-top-style', 'border-top-color', 'border-right-color', 'border-bottom-color',
@@ -36,10 +41,26 @@ const PROPS = [
   'text-shadow', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
   'letter-spacing', 'text-transform', 'text-decoration-line', 'display', 'position', 'top',
   'right', 'bottom', 'left', 'z-index', 'opacity', 'visibility', 'transform', 'overflow-x',
-  'overflow-y', 'gap', 'padding-top', 'padding-left', 'margin-top', 'flex-direction',
+  'overflow-y', 'gap', 'padding-top', 'padding-left', 'padding-right', 'margin-top',
+  'margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width', 'min-width',
+  'flex-direction',
   'justify-content', 'align-items', 'grid-template-columns', 'backdrop-filter', 'filter',
   '-webkit-text-fill-color', 'pointer-events', 'cursor',
 ]
+
+// Tags the sheet styles at tag level. An element with no class and no id is still
+// compared when it is one of these, so a tag rule that moves later in the sheet
+// cannot win silently. The list is the tags a page here actually uses bare.
+const TAG_ONLY = [
+  'dt', 'dd', 'dl', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'ul', 'ol',
+  'a', 'span', 'small', 'strong', 'b', 'i', 'em', 'canvas', 'table', 'thead',
+  'tbody', 'tr', 'th', 'td', 'blockquote', 'figure', 'figcaption', 'label',
+  'code', 'pre', 'svg', 'path', 'img', 'hr', 'main', 'section', 'article',
+  'nav', 'header', 'footer', 'form', 'input', 'button',
+]
+const TAG_CAP = 400
+const TAG_PER_CAP = 40
+const stats = []
 
 async function snapshot() {
   const browser = await puppeteer.launch({
@@ -63,23 +84,68 @@ async function snapshot() {
     await page.setViewport({ width, height: 900 })
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 })
+      // Let finite animations finish before reading. A reveal that is mid-flight when
+      // the snapshot runs flips opacity and transform between two runs of one build.
+      await page.evaluate(() => new Promise((resolve) => {
+        const t = setTimeout(resolve, 900)
+        const anims = document.getAnimations ? document.getAnimations() : []
+        Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { clearTimeout(t); resolve() })
+      }))
       await page.evaluate(() => new Promise((r) => setTimeout(r, 120)))
-      const rows = await page.evaluate((props) => {
+      const rows = await page.evaluate(({ props, tags, cap, perTagCap }) => {
         const els = Array.from(document.querySelectorAll('body *'))
         const list = []
-        els.forEach((el, i) => {
-          const cls = el.getAttribute('class') || ''
-          if (!cls && !el.id) return
-          // the Discord widget runs its own scripted cycle; its state is time, not CSS
-          if (el.closest('.of-dc')) return
+        let skipped = 0
+        const read = (el) => {
           const cs = getComputedStyle(el)
           const parts = []
           for (const p of props) parts.push(p + ':' + cs.getPropertyValue(p))
-          list.push([i, el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), parts.join('|')])
+          return parts.join('|')
+        }
+        // A stable path for an element with no class and no id, so a bare-tag rule
+        // (dt, p, li, h2 ...) has something to compare instead of being invisible.
+        const pathOf = (el) => {
+          const parts = []
+          let e = el
+          while (e && e !== document.body) {
+            let seg = e.tagName.toLowerCase()
+            const parent = e.parentElement
+            if (parent) {
+              const same = Array.from(parent.children).filter((c) => c.tagName === e.tagName)
+              if (same.length > 1) seg += ':nth-of-type(' + (same.indexOf(e) + 1) + ')'
+            }
+            parts.unshift(seg)
+            e = parent
+          }
+          return parts.join('>')
+        }
+        const perTag = {}
+        els.forEach((el, i) => {
+          const cls = el.getAttribute('class') || ''
+          // the Discord widget runs its own scripted cycle; its state is time, not CSS
+          if (el.closest('.of-dc')) return
+          if (cls || el.id) {
+            list.push([i, el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (cls ? '.' + cls.split(/\s+/).join('.') : ''), read(el)])
+            return
+          }
+          const tag = el.tagName.toLowerCase()
+          if (!tags.includes(tag)) return
+          // Spread the budget across tags instead of taking the first N in document
+          // order, so the end of a long page keeps its coverage.
+          perTag[tag] = (perTag[tag] || 0) + 1
+          if (perTag[tag] > perTagCap) { skipped += 1; return }
+          list.push(['t:' + pathOf(el), tag, read(el)])
         })
-        return list
-      }, PROPS)
-      out[path + '@' + width] = rows
+        const tagRows = list.filter(([k]) => typeof k === 'string')
+        const kept = tagRows.length > cap ? tagRows.slice(0, cap) : tagRows
+        const keptKeys = new Set(kept.map(([k]) => k))
+        return { rows: list.filter(([k]) => typeof k !== 'string' || keptKeys.has(k)), tagRows: tagRows.length + skipped, keptTagRows: kept.length }
+      }, { props: PROPS, tags: TAG_ONLY, cap: TAG_CAP, perTagCap: TAG_PER_CAP })
+      out[path + '@' + width] = rows.rows
+      stats.push({ key: path + '@' + width, tagRows: rows.tagRows, kept: rows.keptTagRows })
+      if (SAVE && rows.tagRows > rows.keptTagRows) {
+        console.log(`  ${path}@${width}: kept ${rows.keptTagRows} of ${rows.tagRows} bare-tag elements (per-tag cap ${TAG_PER_CAP})`)
+      }
     }
   }
   await browser.close()
@@ -87,12 +153,18 @@ async function snapshot() {
 }
 
 const current = await snapshot()
+const read = (p) => JSON.parse(p.endsWith('.gz') ? gunzipSync(readFileSync(p)).toString('utf8') : readFileSync(p, 'utf8'))
+
 if (SAVE) {
-  writeFileSync(SAVE, JSON.stringify(current))
+  const body = JSON.stringify(current)
+  writeFileSync(SAVE, SAVE.endsWith('.gz') ? gzipSync(body) : body)
   const n = Object.values(current).reduce((a, r) => a + r.length, 0)
+  const maxTag = stats.reduce((a, s) => (s.kept > a ? s.kept : a), 0)
+  const over = stats.filter((s) => s.tagRows > s.kept)
   console.log(`saved ${Object.keys(current).length} page snapshots, ${n} styled elements, to ${SAVE}`)
+  console.log(`bare-tag rows: max ${maxTag} kept per page/width${over.length ? `, ${over.length} page/width pairs trimmed by the per-tag cap (worst ${Math.max(...over.map((s) => s.tagRows))} bare-tag elements on one page)` : ''}`)
 } else {
-  const before = JSON.parse(readFileSync(COMPARE, 'utf8'))
+  const before = read(COMPARE)
   let diffs = 0
   for (const key of Object.keys(before)) {
     if ((current[key] || []).length !== before[key].length) {
@@ -111,7 +183,7 @@ if (SAVE) {
       const changed = pa.map((x, k) => (x === pb[k] ? null : [x, pb[k]])).filter(Boolean)
       if (!changed.length) continue
       diffs += changed.length
-      console.log(`${key} #${i} ${sel}`)
+      console.log(`${key} ${typeof i === 'number' ? '#' + i : i} ${sel}`)
       for (const [x, y] of changed) console.log(`    ${x}  ->  ${y}`)
     }
   }
