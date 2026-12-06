@@ -82,8 +82,6 @@ A selector whose other writer sits outside this lane's files stays untouched.
 - `#who-can-join .role .role-icon`, `#who-can-join .roles-grid .role-icon .role-new`: the other
   writer is `styles/identity/glass-tabs/_tab-shapes.scss`.
 - `.role-label`: the other writer is `styles/home/work-cycle/_accents-and-art.scss`.
-- `.work-phase:not(.is-active)`: the other writers are `styles/identity/closing-cta/_inner-buttons-and-tabs.scss`
-  and `styles/components/_work-panels.scss`.
 - `.work-glass`, `.workflow:before`: the other writers are `glass-tabs/_tab-shapes.scss` and
   `glass-tabs/_timeline-and-join.scss`.
 - `.gp-bar`, `.gp-bar i`, `.gp-cats li`: the summary rules sit inside `@include tokens.tablet-up`,
@@ -92,6 +90,9 @@ A selector whose other writer sits outside this lane's files stays untouched.
 - `.orp-foot .of-brand`, `.of-dc`, `.of-top`: the writers sit in different media blocks
   (`max-width: 1000px`, `min-width: 760px and max-width: 1000px`, `max-width: 560px`). Same reason.
 - `.game-dossier`, every rule: owned by AI 2.
+- `.work-phase`, `.work-phase.is-active`, `.work-phase:not(.is-active)`: AI 2's, together with the
+  work-panel component. Not ours, not held for us.
+
 
 ## What no snapshot can see, per fold
 
