@@ -6,13 +6,7 @@
 .journey:before {
   display: none;
 }
-.journey-step {
-  width: 190px;
-  flex: 0 0 190px;
-  padding: 0;
-  position: relative;
-  scroll-snap-align: start;
-}
+
 .journey-step:before {
   content: "";
   position: absolute;
@@ -41,10 +35,7 @@
 
 @include below-tablet {
   
-  .journey-step {
-    width: 157px;
-    flex-basis: 157px;
-  }
+  
   
   
   
