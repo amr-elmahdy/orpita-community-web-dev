@@ -1,5 +1,402 @@
 @use "../base/tokens" as *;
 
+// The site footer, one owner. The parts below keep the order the five files had in the
+// cascade (footer, discord widget, footer flush, footer icons, the phone fix, then the
+// flush band itself); do not reorder them without checking the pages.
+
+// ===== Brand block, link columns, bottom bar (from identity/footer-and-navbar/_footer) =====
+/* v14 footer + navbar */
+footer.orp-footed > .wrap {
+  display: none;
+}
+
+.orp-foot .of-brand img {
+  height: 34px;
+  display: block;
+  margin-bottom: $space-3;
+}
+.orp-foot .of-brand b {
+  display: block;
+  font-size: $fs-lg;
+  font-weight: 600;
+  color: $c-white-50;
+  letter-spacing: -0.01em;
+}
+.orp-foot .of-brand p {
+  margin: $space-2 0 0;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: var(--mute);
+  max-width: 280px;
+}
+.orp-foot h4 {
+  margin: 0 0 $space-3;
+  font: 500 12px/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $c-violet-250;
+}
+.orp-foot .of-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-1;
+}
+.orp-foot .of-col a,
+.orp-foot .of-up {
+  color: $c-violet-125;
+  font-size: $fs-base;
+  padding: $space-2 $space-3;
+  margin: 0 0 0 -12px;
+  width: auto;
+  border-radius: $radius-pill;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+  text-decoration: none;
+}
+.orp-foot .of-col a:is(:hover, :focus-visible),
+.orp-foot .of-up:is(:hover, :focus-visible) {
+  background: $c-violet-500-a32;
+  color: $c-white-50;
+  transform: translateX(2px);
+}
+.orp-foot .of-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+  margin-top: $space-7;
+  padding-top: $space-5;
+  color: $c-violet-250;
+  font-size: $fs-sm;
+  position: relative;
+}
+.orp-foot .of-bot:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    $c-violet-200-a00,
+    $c-violet-200-a14,
+    $c-violet-200-a00
+  );
+}
+.orp-foot .of-up {
+  margin: 0 -12px 0 0;
+}
+@include below-tablet {
+  .orp-foot .of-dc {
+  grid-column: 1/-1;
+}
+
+
+  .orp-foot .of-col a {
+    padding: $space-3 $space-3;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .orp-foot .of-bot {
+    margin-top: $space-6;
+  }
+}
+
+// ===== Discord server widget, far right of the footer (from identity/footer-and-navbar/_discord-widget) =====
+// ===== Discord server widget, far right of the footer: Discord's own layout =====
+
+.orp-foot .of-dc-head {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3;
+  background: $c-black-750;
+}
+.orp-foot .of-dc-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: $radius-sm;
+  color: $c-white-50;
+  background: $c-indigo-500;
+}
+.orp-foot .of-dc-logo svg {
+  width: 24px;
+  height: 24px;
+}
+.orp-foot .of-dc-txt {
+  display: grid;
+  gap: $space-1;
+  min-width: 0;
+}
+.orp-foot .of-dc-txt b {
+  font: 600 13.5px/1.25 Sora, sans-serif;
+  color: $c-white-50;
+}
+.orp-foot .of-dc-status {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $fs-2xs;
+  line-height: 1.2;
+  color: $c-white-250;
+}
+.orp-foot .of-dc-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: $c-blue-450;
+}
+.orp-foot .of-dc-dot[data-live="true"] {
+  background: $role-success;
+}
+.orp-foot .of-dc-body {
+  display: grid;
+  gap: $space-1;
+  padding: $space-2 $space-3 $space-1;
+}
+.orp-foot .of-dc-label {
+  margin: 0;
+  font: 600 12px/1.4 Sora, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.orp-foot .of-dc-members,
+.orp-foot .of-dc-chan-list {
+  display: grid;
+  gap: $space-1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.orp-foot .of-dc-member,
+.orp-foot .of-dc-chan {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 0;
+}
+.orp-foot .of-dc-member img,
+.orp-foot .of-dc-av {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: $c-black-700;
+}
+.orp-foot .of-dc-mname,
+.orp-foot .of-dc-chan span {
+  font-size: $fs-xs;
+  line-height: 1.2;
+  color: $c-white-150;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.orp-foot .of-dc-chan svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: $c-white-400;
+}
+.orp-foot .of-dc-btn {
+  margin: $space-2 $space-3 $space-3;
+  padding: $space-2 $space-3;
+  border-radius: $radius-pill;
+  text-align: center;
+  font: 600 14px/1 Sora, sans-serif;
+  color: $c-white-50;
+  text-decoration: none;
+  background: $c-indigo-500;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.orp-foot .of-dc-btn:is(:hover, :focus-visible) {
+  background: $c-indigo-550;
+  transform: translateY(-1px);
+}
+
+// ===== Flush, edge to edge, grouped (from identity/_footer-flush) =====
+/* v16 footer: flush, edge to edge, grouped */
+@media (max-width: 1000px) {
+  /* The grid columns, the brand row and the Discord row at this width are owned by
+     chips-spacing/_footer-icons.scss, which writes them later. Only the column rule that is
+     unique to this file stays. */
+  .orp-foot .of-col:last-child {
+    grid-column: auto;
+  }
+}
+@include below-tablet {
+  .orp-foot .of-top {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-6 $space-4;
+  }
+  .orp-foot .of-brand {
+    grid-column: 1/-1;
+  }
+  .orp-foot .of-col:nth-child(4) {
+    grid-column: auto;
+  }
+  .orp-foot .of-col:last-child {
+    grid-column: 1/-1;
+  }
+}
+
+// ===== Footer icon row and the 1000px breakpoints (from identity/chips-spacing/_footer-icons) =====
+/* v17 footer icon row */
+.orp-foot .of-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr 1.25fr;
+  gap: $space-8;
+  grid-template-columns: 1.2fr 0.78fr 0.78fr 0.9fr 1.15fr;
+  gap: $space-7;
+}
+.orp-foot .of-dc {
+  display: grid;
+  align-self: start;
+  overflow: hidden;
+  border-radius: $radius-md;
+  background: $c-black-750;
+  box-shadow: inset 0 0 0 1px $c-white-50-a08, 0 14px 34px -22px $c-black-950;
+  grid-column: auto;
+}
+.orp-foot .of-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  
+  margin-top: $space-4;
+}
+.orp-foot a.of-ic {
+  
+  
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $c-violet-550-a14;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 $c-white-50-a08,
+    0 6px 16px $c-indigo-950-a40;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+}
+.orp-foot a.of-ic svg {
+  color: $c-violet-125;
+}
+.orp-foot a.of-ic:is(:hover, :focus-visible) {
+  background: $c-violet-400-a35;
+  transform: translateY(-2px);
+}
+/* Three columns from 1000px down, so the Discord block always gets the full row instead of
+   sitting in one narrow column with empty columns beside it. */
+@media (max-width: 1000px) {
+  .orp-foot .of-top {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: $space-6 $space-4;
+  }
+  .orp-foot .of-brand {
+    grid-column: 1/-1;
+  }
+  .orp-foot .of-dc {
+    grid-column: 1/-1;
+  }
+}
+/* Full-width Discord block: lay it out as one bar, name and channels on the left, the join
+   button on the right, instead of a card with a full-width button and empty space under it. */
+@media (min-width: 760px) and (max-width: 1000px) {
+  .orp-foot .of-dc {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head btn"
+      "body btn";
+    align-items: start;
+    column-gap: $space-5;
+  }
+  .orp-foot .of-dc-head {
+    grid-area: head;
+  }
+  .orp-foot .of-dc-body {
+    grid-area: body;
+    padding-top: 0;
+  }
+  .orp-foot .of-dc-btn {
+    grid-area: btn;
+    align-self: start;
+    margin: $space-3 $space-4 0 0;
+    padding: $space-3 $space-5;
+    white-space: nowrap;
+  }
+}
+
+/* Tablet: the brand sits in its own column with the link columns beside it, instead of taking
+   a full row of its own above them. */
+@media (min-width: 760px) and (max-width: 1000px) {
+  .orp-foot .of-top {
+    grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+  }
+  .orp-foot .of-brand {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .orp-foot .of-top {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-6 $space-4;
+  }
+  .orp-foot .of-col:last-child {
+    grid-column: 1/-1;
+  }
+  .orp-foot .of-col:nth-child(4) {
+    grid-column: auto;
+  }
+}
+
+.orp-foot .of-col h4 {
+  font-family: inherit;
+  font-size: $fs-lg;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--v5);
+  margin: 0 0 $space-2;
+  line-height: 1.25;
+}
+@media (max-width: 560px) {
+  .orp-foot .of-col h4 {
+    font-size: $fs-lg;
+  }
+}
+.orp-foot .of-icons {
+  gap: $space-2;
+}
+.orp-foot a.of-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+}
+.orp-foot a.of-ic svg {
+  width: 20px;
+  height: 20px;
+}
+
+// ===== The flush band itself (from components/_site-footer) =====
 // The site footer: one flush band across the page, on its own indigo wash, with
 // the brand block, the link columns and the Discord card inside it.
 footer {

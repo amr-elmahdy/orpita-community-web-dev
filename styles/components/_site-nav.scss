@@ -1,5 +1,229 @@
 @use "../base/tokens" as *;
 
+// The navigation, one owner. The four parts below keep the order the four files had in the
+// cascade (navbar, nav-groups, nav-direct-links, then the bar itself); do not reorder them
+// without checking the pages.
+
+// ===== The brand word and the link hover (from identity/footer-and-navbar/_navbar) =====
+/* navbar */
+.orp-word {
+  display: none;
+  font-size: $fs-base;
+  font-weight: 600;
+  color: $c-white-50;
+  letter-spacing: -0.01em;
+  margin-inline-start: -4px;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+@include desktop-up {
+  .orp-word {
+    display: block;
+  }
+}
+
+// ===== Grouped dropdowns on desktop and the full sheet on phones (from identity/_nav-groups) =====
+.orp-nm,
+.orp-mb,
+.orp-sheet {
+  display: none;
+}
+@include tablet-up {
+  nav .orp-nm {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+  }
+}
+.orp-g {
+  position: relative;
+}
+.orp-tr {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--mute);
+  padding: $space-2 $space-3;
+  border-radius: $radius-pill;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.orp-tr:hover,
+.orp-g[data-open] .orp-tr {
+  color: $c-white-50;
+}
+.orp-tr:hover,
+.orp-g[data-open] .orp-tr {
+  background: $c-violet-500-a26;
+}
+.orp-tr:focus-visible,
+.orp-mb:focus-visible,
+.orp-sat:focus-visible,
+.orp-sh-x:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.orp-g[data-open]::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 100%;
+  height: 18px;
+}
+@include below-tablet {
+  .orp-mb svg {
+    width: 24px;
+    height: 24px;
+  }
+  .orp-sheet {
+    position: fixed;
+    inset: 0;
+    // One above $z-modal (1000), so the sheet stays over the skip link the way the
+    // old 99999 did, and over the nav (50) and the grain overlay (60).
+    z-index: $z-modal + 1;
+    display: flex;
+    flex-direction: column;
+    background: $c-indigo-950-a95;
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.22s ease,
+      visibility 0s linear 0.22s;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .orp-sheet.on {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .orp-sh-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-3 $space-4 $space-1 $space-5;
+    flex: none;
+  }
+  .orp-sh-name {
+    font-size: $fs-md;
+    font-weight: 600;
+    color: $c-white-50;
+    letter-spacing: -0.01em;
+  }
+  .orp-sh-x {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: $c-white-50-a08;
+    color: $c-white-50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .orp-sh-x svg {
+    width: 24px;
+    height: 24px;
+  }
+  .orp-sh-body {
+    flex: 1;
+    overflow: auto;
+    padding: $space-2 $space-3 $space-6;
+    -webkit-overflow-scrolling: touch;
+  }
+  .orp-sat {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: $fs-lg;
+    font-weight: 600;
+    color: $c-white-50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-4 $space-5;
+    min-height: 58px;
+    cursor: pointer;
+    text-align: left;
+  }
+}
+@include reduced-motion {
+  .orp-tr,
+  .orp-sheet {
+    transition: none;
+  }
+}
+
+// ===== Direct links and the sheet footer (from identity/_nav-direct-links) =====
+.orp-ln {
+  text-decoration: none;
+}
+.orp-sln {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+}
+.orp-sln {
+  background: $c-white-50-a06;
+  border-radius: $radius-lg;
+  margin: 0 0 $space-2;
+  box-shadow: inset 0 1px 0 $c-white-50-a06;
+  box-sizing: border-box;
+}
+.orp-sln:active {
+  background: $c-violet-400-a35;
+}
+.orp-sh-foot {
+  flex: none;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+  background: linear-gradient(
+    180deg,
+    $c-violet-200-a00,
+    $c-indigo-950-a95 40%
+  );
+}
+.orp-sh-join {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 54px;
+  border-radius: $radius-pill;
+  background: var(--v3);
+  color: $c-white-50;
+  font-size: $fs-md;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 14px 34px -14px $c-violet-600-a80,
+    inset 0 1px 0 $c-white-50-a22;
+  transition: background-color 0.2s ease;
+}
+.orp-sh-join:active {
+  background: var(--v3);
+}
+.orp-sh-join svg {
+  width: 20px;
+  height: 20px;
+}
+
+// ===== The floating bar and its flat link list (from components/_site-nav) =====
 // The floating navigation bar: one dark glass pill, with its links as quiet
 // pills of their own.
 nav {

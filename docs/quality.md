@@ -10,8 +10,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 161 | 161 |
-| Lines | 13,918 | 13,918 |
+| Files | 153 | 153 |
+| Lines | 13,903 | 13,903 |
 | Rules | 2,293 | 2,293 |
 | `!important` | 18 | 18 |
 | Hex colours | 141 | 141 |
@@ -35,11 +35,11 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 721 | 1 |
-| `components/` | 59 | 5,177 | 11 |
-| `entry/` | 1 | 135 | 0 |
+| `components/` | 59 | 5,798 | 11 |
+| `entry/` | 1 | 131 | 0 |
 | `home/` | 21 | 1,052 | 2 |
-| `identity/` | 19 | 932 | 0 |
-| `pages/` | 51 | 5,901 | 4 |
+| `identity/` | 11 | 269 | 0 |
+| `pages/` | 51 | 5,932 | 4 |
 
 <!-- /generated:quality -->
 
