@@ -23,7 +23,7 @@ what they need from `content/games`; nothing game-related lives in `data/` or `i
 
 ## How a page is built
 
-`app/[locale]/games/[slug]/page.tsx` and `app/[locale]/news/[slug]/page.tsx` call `generateStaticParams` over `games` and `articles`, so every entry becomes one static page. The page template (`components/page/GamePage.tsx` or `ArticlePage.tsx`) renders the entry's blocks.
+`app/[locale]/games/[slug]/page.tsx` and `app/[locale]/news/[slug]/page.tsx` call `generateStaticParams` over `games` and `articles`, so every entry becomes one static page. The page template (`components/page/game/GamePage.tsx` or `components/page/article/ArticlePage.tsx`) renders the entry's blocks.
 
 ## Add a game
 
@@ -40,7 +40,7 @@ The slug page, the sitemap and `pageUrl` all pick the game up from the registry;
 
 ## Add a block type
 
-Add the type to `Block` in `types.ts`, then render it in `components/page/Blocks.tsx` (or `ArticleBlocks.tsx` for article-only blocks) and style it in `styles/pages/...`.
+Add the type to `Block` in `types.ts`, then render it in `components/page/blocks/Blocks.tsx` (or `ArticleBlocks.tsx` for article-only blocks) and style it in `styles/pages/...`.
 
 ## Rules
 

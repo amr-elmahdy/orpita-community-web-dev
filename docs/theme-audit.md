@@ -103,7 +103,7 @@ glow family repeats the same shape at different alphas (`rgba(106,70,184,0.8)`, 
 
 ### 7. Icon sizes
 
-Icons come from `components/page/Icons.tsx`, `components/shared/` and `components/page/game/AvatarGlyphs.tsx`,
+Icons come from `components/page/icons/Icons.tsx`, `components/shared/` and `components/page/game/AvatarGlyphs.tsx`,
 sized through CSS in raw px with no size token: 13, 14, 15, 16, 18, 20, 22 and 24px all appear as
 `width` and `height` on icon-sized elements, so the same kind of icon can be three different sizes
 depending on the page.
