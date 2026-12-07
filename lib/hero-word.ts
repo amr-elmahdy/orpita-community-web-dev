@@ -1,14 +1,36 @@
-/** The hero word ("GAME MAKERS") and the hero stats count-up. */
+/** Rotating hero word ("GAME MAKERS" cycles through roles) with an entrance sequence. */
 export interface HeroWords {
-  /** Kept for the i18n shape; the word no longer cycles through roles. */
   entrance: readonly string[];
-  /** Kept for the i18n shape; the word no longer cycles through roles. */
   steady: readonly string[];
   home: string;
 }
 
+interface Segment {
+  txt: string;
+  from: string;
+  at: number;
+  exit: number;
+  enter: number;
+  hold: number;
+}
+
+function curve(x: number, x1: number, y1: number, x2: number, y2: number): number {
+  let lo = 0;
+  let hi = 1;
+  let t = 0.5;
+  for (let i = 0; i < 12; i++) {
+    t = (lo + hi) / 2;
+    const u = 1 - t;
+    const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+    if (bx < x) lo = t;
+    else hi = t;
+  }
+  const u = 1 - t;
+  return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+}
+
 export interface WordAnimator {
-  /** Settle the word at rest. */
+  /** Start animating. `entrance` plays the opening sequence, otherwise the steady loop. */
   start(entrance: boolean): void;
   /** Stop and show the current word at rest. */
   stop(): void;
@@ -17,34 +39,110 @@ export interface WordAnimator {
   destroy(): void;
 }
 
-/**
- * The hero word does not move on its own: the opening fade-up is the sheet's `heroWordRise`, and
- * nothing loops after it. The rise lives in CSS rather than here because the word is painted before
- * this code runs, so a JS rise would show the word at rest for a moment first and then jump back
- * down to start. The pause control and the reduced-motion rule already reach that animation.
- *
- * What is left is the resting state, which is also the state the animator used to write inline:
- * the glow rides in `--word-glow` because a filter declaration here would have to be repeated by
- * every frame the word was animated.
- */
 export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAnimator {
-  const rest = () => {
-    word.textContent = words.home;
+  const { entrance: ENTRANCE, steady: STEADY, home: HOME } = words;
+  const segments: Segment[] = [];
+  let end = 1600;
+  ENTRANCE.forEach((txt, j) => {
+    const d = Math.max(50, 310 * Math.pow(0.83, j));
+    const hold = Math.max(45, 240 * Math.pow(0.8, j));
+    segments.push({ txt, from: (j ? ENTRANCE[j - 1] : HOME) ?? HOME, at: end, exit: d, enter: d * 1.3, hold });
+    end += d * 2.3 + hold;
+  });
+
+  let running = false;
+  let phase: 'entrance' | 'steady' = 'entrance';
+  let start = performance.now();
+  let raf = 0;
+
+  // The word's resting glow (saturation + drop shadow) is a CSS custom property, so the blur this
+  // animator writes inline can sit alongside it instead of replacing it.
+  const glow = 'var(--word-glow, none)';
+  const rest = (txt: string) => {
+    word.textContent = txt;
     word.style.opacity = '1';
-    word.style.filter = 'var(--word-glow, none)';
+    word.style.filter = glow;
     word.style.transform = 'none';
   };
+  const paint = (txt: string, p: number, enter: boolean) => {
+    word.textContent = txt;
+    const eased = enter ? curve(p, 0.16, 1, 0.3, 1) : curve(p, 0.55, 0, 0.9, 0.45);
+    const visible = enter ? eased : 1 - eased;
+    word.style.opacity = String(0.18 + 0.82 * visible);
+    word.style.filter = `blur(${16 * (1 - visible)}px) ${glow}`;
+    word.style.transform = `translateY(${(enter ? 18 : -18) * (1 - visible)}px) scale(${0.94 + 0.06 * visible})`;
+  };
+
+  function frame(now: number) {
+    raf = 0;
+    if (!running || document.hidden) return;
+    raf = requestAnimationFrame(frame);
+    const t = now - start;
+    if (phase === 'entrance') {
+      if (t >= end) {
+        phase = 'steady';
+        start = now;
+        rest(HOME);
+        return;
+      }
+      const seg = [...segments].reverse().find((x) => t >= x.at);
+      if (!seg) {
+        rest(HOME);
+        return;
+      }
+      const q = t - seg.at;
+      if (q < seg.exit) paint(seg.from, q / seg.exit, false);
+      else if (q < seg.exit + seg.enter) paint(seg.txt, (q - seg.exit) / seg.enter, true);
+      else rest(seg.txt);
+    } else {
+      const span = 4200;
+      const idx = Math.floor(t / span);
+      const q = t % span;
+      const prev = (idx ? STEADY[(idx - 1) % STEADY.length] : HOME) ?? HOME;
+      const next = STEADY[idx % STEADY.length] ?? prev;
+      if (q < 3000) rest(prev);
+      else if (q < 3650) paint(prev, (q - 3000) / 650, false);
+      else paint(next, (q - 3650) / 550, true);
+    }
+  }
+
+  const kick = () => {
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  const onVisibility = () => {
+    if (!document.hidden && running) {
+      phase = 'steady';
+      start = performance.now();
+      kick();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+
   return {
-    start() {
-      rest();
+    start(entrance) {
+      running = true;
+      phase = 'steady'; // the entrance sequence is not replayed on the identity design
+      void entrance;
+      start = performance.now();
+      kick();
     },
     stop() {
-      rest();
+      running = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      rest(word.textContent || HOME);
     },
     reset() {
-      rest();
+      running = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      rest(HOME);
     },
-    destroy() {},
+    destroy() {
+      running = false;
+      cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', onVisibility);
+    },
   };
 }
 
