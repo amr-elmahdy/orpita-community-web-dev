@@ -65,6 +65,13 @@ export const shortMonthYear = (published: string): string =>
 export const longMonthYear = (published: string): string =>
   new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
+/** The file for a slug, or a build failure: ORDER and FILES must name the same articles. */
+const fileFor = (slug: string): ArticleFile => {
+  const f = FILES[slug];
+  if (!f) throw new Error(`No article file for "${slug}"`);
+  return f;
+};
+
 const entry = (slug: string, f: ArticleFile): ArticleEntry => ({
   slug,
   kind: f.kind,
@@ -75,7 +82,7 @@ const entry = (slug: string, f: ArticleFile): ArticleEntry => ({
 });
 
 /** Every article, in the order the news index lists them. */
-export const articles: ArticleEntry[] = ORDER.map((slug) => entry(slug, FILES[slug]));
+export const articles: ArticleEntry[] = ORDER.map((slug) => entry(slug, fileFor(slug)));
 
 /** The date, image and alt each article shows when it appears as a card in a list. */
 export interface ArticleCardMeta {
@@ -86,7 +93,7 @@ export interface ArticleCardMeta {
 
 /** One article's card. A missing card image or alt fails the build instead of sharing a picture. */
 const cardMeta = (slug: string): ArticleCardMeta => {
-  const f = FILES[slug];
+  const f = fileFor(slug);
   if (!f.card || !f.card.image || !f.card.alt)
     throw new Error(`Article "${slug}" needs a card image and an alt in its JSON`);
   return { date: shortMonthYear(f.published), image: f.card.image, alt: f.card.alt };
@@ -97,8 +104,8 @@ export const articleCardMeta: Record<string, ArticleCardMeta> = Object.fromEntri
 );
 
 /** The articles in the featured slider, in their featured order. */
-export const featuredArticles: ArticleEntry[] = ORDER.filter((slug) => FILES[slug].featured > 0)
-  .sort((a, b) => FILES[a].featured - FILES[b].featured)
-  .map((slug) => entry(slug, FILES[slug]));
+export const featuredArticles: ArticleEntry[] = ORDER.filter((slug) => fileFor(slug).featured > 0)
+  .sort((a, b) => fileFor(a).featured - fileFor(b).featured)
+  .map((slug) => entry(slug, fileFor(slug)));
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);

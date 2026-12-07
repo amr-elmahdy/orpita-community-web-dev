@@ -94,9 +94,11 @@ export function bindTimeline(rail: HTMLElement): () => void {
       } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
         e.preventDefault();
         const n = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length;
-        buttons[n].focus();
-        buttons[n].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-        open(buttons[n]);
+        const step = buttons[n];
+        if (!step) return;
+        step.focus();
+        step.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+        open(step);
       }
     }, opts);
     target.addEventListener('keydown', (e) => {
@@ -107,7 +109,8 @@ export function bindTimeline(rail: HTMLElement): () => void {
         const index = active ? buttons.indexOf(active) : -1;
         e.preventDefault();
         close();
-        if (buttons[index + 1]) buttons[index + 1].focus();
+        const after = buttons[index + 1];
+        if (after) after.focus();
         else document.querySelector<HTMLElement>('.nc-btn,.journey-all a')?.focus();
       }
     }, opts);
