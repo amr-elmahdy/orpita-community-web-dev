@@ -36,7 +36,7 @@ export default function Join({
           <p>{t.memberText}</p>
           <div className="orp-roles" aria-hidden="true">
             {roles.map((role, i) => {
-              const label = roleLabels[i] ?? ""
+              const label = roleLabels[i] ?? `role-${i + 1}`
               return (
                 <span className="orp-role" key={label}>
                   {role.icon}
