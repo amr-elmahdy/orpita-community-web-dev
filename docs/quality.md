@@ -50,7 +50,7 @@ above, not a grep count.
 
 ## What is left, and why it is left
 
-Four things in the refactor plan are open, plus two follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
+Four things in the refactor plan are open, plus three follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
 continuing changes something a person has to sign off on, or where the cost is not worth the risk.
 
 **The palette.** 141 hex literals, all 141 distinct, plus 3 `rgba()`. Turning them into a small palette
@@ -88,6 +88,14 @@ class, id and attribute the HTML and the scripts can emit, and report the select
 that cannot match any of them, with an allowlist for the ones that exist for a state the markup only
 reaches at runtime.
 
+**The two stale rules suites.** `tests/firestore-rules.mjs` and `tests/firestore-audit.mjs` could not run
+until the emulator dependencies landed, so nobody knew what they said. They run now and they are out of
+date: firestore-rules 54 pass and 10 fail, firestore-audit 20 pass and 5 fail, every failure about
+comments and likes, which `tests/comment-lifecycle-rules.mjs` covers and passes 138 of 138.
+`tests/comment-lifecycle-ui.mjs` loads and then dies on a page selector. They are kept and left
+failing rather than quietly deleted. Bringing their expectations up to date, or retiring them, is
+Amr's call and not a lane's, so they stay out of CI until he makes it.
+
 Phase 12, removing classes the markup no longer uses, stays closed: the scripted attempt broke the
 cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class pass with the guard
 behind it.
@@ -100,6 +108,8 @@ line; the fix lands in 1.13.6. `firebase` 13.4.0 pins it at `~1.9.0` through `@f
 `overrides` entry would put Firestore outside its declared range, so it stays. What clears it is Firestore shipping
 a newer `@grpc/grpc-js` range. It reaches the build as bundled code only: the `node` export condition puts it in the
 SSR prerender chunk, it never executes during `next build`, and it is absent from the client bundle.
+
+Installing the emulator suites adds 16 dev-only advisories from firebase-tools' own dependency tree, none of which reaches the site build or anything a visitor loads; the runtime split above is the figure that matters.
 
 The ten advisories `npm audit` reported on the default branch at `ea6b56b`, and what was done about each. Ten
 advisories, three packages: `firebase`, `@firebase/firestore` and `@firebase/firestore-compat` carry none of their
