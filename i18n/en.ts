@@ -153,7 +153,7 @@ const en = {
     memberCta: 'Explore team roles',
     businessEyebrow: 'FOR BUSINESS & PARTNERSHIPS',
     businessTitle: 'Start a conversation.',
-    businessText: 'Have a partnership or business inquiry? Get in touch with Orpita Community.',
+    businessText: 'Looking to connect with our team or explore partnership opportunities? We\'re always open to hearing from you.',
     businessCta: 'Email the team',
   },
   pages: {
