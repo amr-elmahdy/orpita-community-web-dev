@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SEASON_START } from "@/data/seasons";
+import { SEASON_START } from "@/content/seasons";
 
 function remaining() {
   const total = Math.floor(Math.max(0, SEASON_START - Date.now()) / 1000);
