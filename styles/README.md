@@ -18,6 +18,7 @@ styles/
     article/          news article page: hero, facts, people, navigation (rail, steps), content, CTA
     notfound/         404 page ("Signal scanner": continuous glitch with periodic intense bursts, radar sweep, pointer lean)
     games/            Games overview page: featured slider, grid and controls, overview and hero
+  components/         one owner per component, last in the cascade (see below)
 ```
 
 ## How to work here
@@ -29,6 +30,17 @@ styles/
 - **Images are never stretched.** Use `object-fit: cover` with `object-position: center`.
 - **Colours** are CSS custom properties defined in `base/_foundation.scss` (royal purple family). Use them instead of hard-coded values.
 
+## The components layer
+
+`styles/components/` is loaded **last**, after the base, home, pages and identity layers, and it
+holds 51 partials, one owner per component. That is the layer a component's final rules belong in:
+when a rule for a component would otherwise sit in a page folder or be restated by the identity
+layer, it moves here instead. Order inside the layer matters as much as order between layers, so a
+partial that has to win over another one in this folder has to come after it in `globals.scss`.
+
+The identity layer above it is a restatement layer, not an owner: it carries the v-numbered design
+rounds that re-skin the nav, footer, cards and tabs on top of whatever the page folders built.
+
 ## Notes on the layered files
 
 The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep the history of the design: each file is one design round that refines or overrides the earlier ones. They are split by topic but still depend on their order. Merging them into one rule per component is possible but needs a visual check after every merge.
@@ -38,6 +50,7 @@ The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep t
 The script served from `public/identity/identity.js` is built from readable parts in `identity-src/`:
 9 TypeScript parts, listed in order in `identity-src/identity/manifest.json` (8 in `home/`, one
 shared part in `shared/`). Edit them, then run `npm run identity` to rebuild the served file.
-Types are checked with `tsc -p identity-src`, and `node scripts/build-identity.mjs --check` fails
-when a served file is out of date; `npm run typecheck` runs both. `identity-src/README.md` explains
-how the bundles are put together.
+Types are checked with `tsc -p identity-src`. `node scripts/build-identity.mjs --check` fails when a
+served file is out of date, but no npm script passes `--check` today: `npm run typecheck` and
+`npm run build` run the build, which regenerates the served file instead of failing on it.
+`identity-src/README.md` explains how the bundles are put together.

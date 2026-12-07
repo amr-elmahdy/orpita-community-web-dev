@@ -1,7 +1,7 @@
 // The site's stylesheet, in layer order. Next.js loads this one file for every
-// page, so the order below is the cascade: tokens first, then the base layer,
-// then the home page, then the inner pages, and the identity layer last, where
-// it restates the nav, footer, cards and tabs on top of the pages.
+// page, so the order below is the cascade: tokens, then the base layer, the home
+// page and the inner pages, then the identity layer that restates the nav, footer,
+// cards and tabs on top of them, and last the components layer, one owner each.
 //
 // Splitting a partial is safe; reordering these lines is not. If a rule has to
 // move between layers, move the rule, not the @use.
