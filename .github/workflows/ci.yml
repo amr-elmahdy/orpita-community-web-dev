@@ -56,6 +56,17 @@ jobs:
           key: firebase-emulators-${{ runner.os }}-${{ steps.firebase_tools.outputs.version }}
       - run: npm ci
       - run: npm run test:rules
+      # One of four emulator suites runs here, and no coverage is added by this comment: the job
+      # still runs the single suite above. comment-lifecycle-rules.mjs is green, 138 pass and 0
+      # fail at 905f2b3. The other three are a tracked gap rather than a settled state, and each
+      # joins this job in the commit that makes it green:
+      #   firestore-rules.mjs        54 pass, 10 fail   npm run test:firestore-rules
+      #   firestore-audit.mjs        20 pass,  5 fail   npm run test:firestore-audit
+      #   comment-lifecycle-ui.mjs   no counts, it loads and dies on the selector
+      #                              .ar-comments .gp-ratecta button   npm run test:comment-lifecycle-ui
+      # The counts are the item 4 lane's run at 905f2b3; the four suite files and
+      # firebase.emulators.json are blob-identical at 08624a2, so they describe what this job
+      # would run. This finding closes when all four suites run here.
 
   # Publishes the preview site. needs: check, and the rules job is deliberately not in its path:
   # the rules are published separately by hand, so a rules failure must be visible on the push
