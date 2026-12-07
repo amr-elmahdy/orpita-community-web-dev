@@ -14,7 +14,7 @@ import { getGame } from "@/content";
 import { getGameFacts } from "@/content/games";
 import { seasons } from "@/data/seasons";
 import { team } from "@/data/team";
-import { newsRows, type NewsRow } from "../news/data";
+import { newsRows, type NewsRow } from "@/content/news/rows";
 import SeasonTabs, { type SeasonView } from "./SeasonTabs";
 import RevealMotion from "../../shared/RevealMotion";
 

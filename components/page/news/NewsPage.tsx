@@ -7,7 +7,7 @@ import Arrow from "../../shared/Arrow";
 import RevealMotion from "../../shared/RevealMotion";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
-import { FEATURED_NEWS, newsRows, shortDate } from "./data";
+import { FEATURED_NEWS, newsRows, shortDate } from "@/content/news/rows";
 
 /** News index: header with numbers, featured articles, then all news with filters. English text on both language routes for now. */
 export default function NewsPage({ locale, messages }: { locale: Locale; messages: Messages }) {

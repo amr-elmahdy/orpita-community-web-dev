@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
-import { KIND_LABELS, seasonLabel } from "../news/data";
-import type { NewsRow } from "../news/data";
+import { KIND_LABELS, seasonLabel } from "@/content/news/rows";
+import type { NewsRow } from "@/content/news/rows";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
