@@ -89,7 +89,7 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   const gameHtml = await (await fetch(`${base}games/final-notice/`)).text();
   check('HTML has the genre badge on the game page', gameHtml.includes('>Visual novel<'));
   check('HTML has 12 timeline cards', (html.match(/id="chapter-pop-\d+"/g) || []).length === 12);
-  check('HTML has 3 news cards', (html.match(/class="glass nc sp"/g) || []).length === 3);
+  check('HTML has 3 news cards', (html.match(/class="gm-card glass"/g) || []).length === 3);
   // robots follows the build mode: a preview build is noindex, an indexable one is index.
   const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
   check(`HTML robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /<meta name="robots" content="index, ?follow"/.test(html) : /<meta name="robots" content="noindex, ?nofollow"/.test(html));

@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 153
+      "value": 152
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 153
+      "value": 152
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 13971
+      "value": 13919
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2274
+      "value": 2266
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2274
+      "value": 2266
     },
     {
       "id": "important",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 522
+      "value": 521
     },
     {
       "id": "duplicateSelectors",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 51
+      "value": 50
     },
     {
       "id": "identityPrefixSelectors",
@@ -228,7 +228,7 @@
         "kind": "fileLines",
         "file": "styles/globals.scss"
       },
-      "value": 130
+      "value": 129
     },
     {
       "id": "globalsUse",
@@ -238,7 +238,7 @@
         "file": "styles/globals.scss",
         "pattern": "^@use"
       },
-      "value": 96
+      "value": 95
     },
     {
       "id": "identityPartials",
@@ -258,7 +258,7 @@
         "dir": "identity-src",
         "ext": ".ts"
       },
-      "value": 9
+      "value": 8
     },
     {
       "id": "identitySrcLines",
@@ -268,7 +268,7 @@
         "dir": "identity-src",
         "ext": ".ts"
       },
-      "value": 522
+      "value": 511
     },
     {
       "id": "identityPartials",
@@ -288,7 +288,7 @@
         "dir": "identity-src",
         "ext": ".ts"
       },
-      "value": 9
+      "value": 8
     },
     {
       "id": "identitySrcLines",
@@ -298,7 +298,7 @@
         "dir": "identity-src",
         "ext": ".ts"
       },
-      "value": 522
+      "value": 511
     }
   ],
   "exempt": [

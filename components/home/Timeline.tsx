@@ -5,7 +5,6 @@ import type { Milestone } from "@/content/story";
 import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
 import Arrow from "../shared/Arrow";
-import ArchiveArt from "./ArchiveArt";
 
 /** Horizontal milestone rail. Cards are in the server HTML and become floating previews on the client. */
 export default function Timeline({ milestones, t }: { milestones: Milestone[]; t: Messages["story"] }) {
@@ -44,11 +43,7 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                 : "chapter-card timeline-popover";
               const body = (
                 <>
-                  {m.art ? (
-                    <ArchiveArt label={m.alt} id={`archive-grad-${i}`} />
-                  ) : (
-                    <img alt={m.alt} loading="lazy" src={m.image} />
-                  )}
+                  <img alt={m.alt} loading="lazy" src={m.image} />
                   <div>
                     <p>{m.text}</p>
                     {m.href && (

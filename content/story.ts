@@ -60,7 +60,8 @@ const milestoneFacts: (StoryTarget & {
   { article: "fcai-gd-club-jam-3", kind: "article", poster: false, image: "/images/story/a-community-partnership.webp" },
   { article: "brackeys-game-jam-2026-2", kind: "article", poster: false, image: "/images/games/catastrophe.webp" },
   { href: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice/final-notice-cover.webp" },
-  { href: "seasons/?season=2", cta: "See the season", kind: "article", poster: false, art: true },
+  // Temporary art: the Season 2 card reuses the season 1 poster until a real Season 2 image exists.
+  { href: "seasons/?season=2", cta: "See the season", kind: "article", poster: false, image: "/images/story/season-1-training-certificates-poster.webp" },
 ];
 
 const newsFacts: (StoryTarget & { cta?: string; image?: string; art?: boolean })[] = [

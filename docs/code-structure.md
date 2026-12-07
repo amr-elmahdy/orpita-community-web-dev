@@ -22,8 +22,8 @@ out/                         static HTML, CSS, JS, images
 **1. The React layer.** Routes in `app/`, components in `components/`, helpers in `lib/`, text in
 `i18n/` and `content/`, numbers in `content/`. It renders the page markup at build time.
 
-**2. The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) plus `identity-src/` (<!--n:identitySrcFiles-->9<!--/n:identitySrcFiles--> TypeScript
-files, <!--n:identitySrcLines-->522<!--/n:identitySrcLines--> lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
+**2. The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) plus `identity-src/` (<!--n:identitySrcFiles-->8<!--/n:identitySrcFiles--> TypeScript
+files, <!--n:identitySrcLines-->511<!--/n:identitySrcLines--> lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
 types stripped and joins them into `public/identity/{boot,home,site,uc}.js`. `app/[locale]/layout.tsx`
 loads `boot.js`, which loads `home.js` on the home page and `site.js` on the inner pages.
 
@@ -35,7 +35,7 @@ stylesheet also measures 18.
 
 ## Cascade order
 
-`styles/globals.scss` is <!--n:globalsLines-->130<!--/n:globalsLines--> lines and <!--n:globalsUse-->96<!--/n:globalsUse--> `@use` statements, counted as
+`styles/globals.scss` is <!--n:globalsLines-->129<!--/n:globalsLines--> lines and <!--n:globalsUse-->95<!--/n:globalsUse--> `@use` statements, counted as
 lines matching an anchored `@use` with comment lines excluded; a looser search also matches the one
 comment that mentions `@use`, which is where 97 comes from. **The order of those statements is the
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file
