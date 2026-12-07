@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
+import type { ArticleSlug } from "@/content/news";
 import { pageUrl } from "@/lib/site";
 
 export interface Milestone {
@@ -26,46 +27,52 @@ export interface NewsItem {
   art?: boolean;
 }
 
-/** Language-independent parts of each timeline milestone, in the same order as i18n story.milestones.
- *  `href` overrides the default page lookup; `noLink` keeps the card but drops its link and button. */
-const milestoneFacts: {
-  path: string;
-  href?: string;
-  noLink?: boolean;
+/**
+ * What a story card opens: a real article in content/news, another page on this site, or no page
+ * at all. An article is named by its slug and that slug is checked against the news manifest, so a
+ * card can no longer point at a news page that does not exist. Nothing here can carry both.
+ */
+type StoryTarget =
+  | { article: ArticleSlug; href?: never; noLink?: never }
+  | { href: string; article?: never; noLink?: never }
+  | { noLink: true; article?: never; href?: never };
+
+/** The link a card opens, or undefined for a card with no page. */
+const hrefOf = (locale: Locale, f: StoryTarget): string | undefined =>
+  "article" in f ? pageUrl(locale, `news/${f.article}/`) : "href" in f ? `/${locale}/${f.href}` : undefined;
+
+/** Language-independent parts of each timeline milestone, in the same order as i18n story.milestones. */
+const milestoneFacts: (StoryTarget & {
   cta?: string;
   kind: "article" | "game";
   poster: boolean;
   image?: string;
   art?: boolean;
-}[] = [
-  { path: "news/one-year-in-orbit/", noLink: true, kind: "article", poster: true, image: "/images/story/original-orpita-introduction-poster.webp" },
-  { path: "news/gmtk-game-jam-2025/", kind: "article", poster: false, image: "/images/games/one-more-day/one-more-day-cover.webp" },
-  { path: "news/end-of-season-1/", href: "seasons/?season=1", cta: "See the season", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
-  { path: "news/season-2-new-members/", href: "join/", cta: "Join the team", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
-  { path: "news/one-year-in-orbit/", noLink: true, kind: "article", poster: false, image: "/images/story/one-year-in-orbit.webp" },
-  { path: "news/orpita-x-paradox/", noLink: true, kind: "article", poster: false, image: "/images/story/orpita-x-paradox.webp" },
-  { path: "news/orpita-mini-game-jam-2026/", kind: "article", poster: false, image: "/images/games/rewind/rewind-cover.webp" },
-  { path: "games/the-last-lantern/", kind: "game", poster: false, image: "/images/games/the-last-lantern.webp" },
-  { path: "news/fcai-gd-club-jam-3/", kind: "article", poster: false, image: "/images/story/a-community-partnership.webp" },
-  { path: "news/brackeys-game-jam-2026-2/", kind: "article", poster: false, image: "/images/games/catastrophe.webp" },
-  { path: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice/final-notice-cover.webp" },
-  { path: "news/season-2-best-members/", href: "seasons/?season=2", cta: "See the season", kind: "article", poster: false, art: true },
+})[] = [
+  { noLink: true, kind: "article", poster: true, image: "/images/story/original-orpita-introduction-poster.webp" },
+  { article: "gmtk-game-jam-2025", kind: "article", poster: false, image: "/images/games/one-more-day/one-more-day-cover.webp" },
+  { href: "seasons/?season=1", cta: "See the season", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
+  { href: "join/", cta: "Join the team", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
+  { noLink: true, kind: "article", poster: false, image: "/images/story/one-year-in-orbit.webp" },
+  { noLink: true, kind: "article", poster: false, image: "/images/story/orpita-x-paradox.webp" },
+  { article: "orpita-mini-game-jam-2026", kind: "article", poster: false, image: "/images/games/rewind/rewind-cover.webp" },
+  { href: "games/the-last-lantern/", kind: "game", poster: false, image: "/images/games/the-last-lantern.webp" },
+  { article: "fcai-gd-club-jam-3", kind: "article", poster: false, image: "/images/story/a-community-partnership.webp" },
+  { article: "brackeys-game-jam-2026-2", kind: "article", poster: false, image: "/images/games/catastrophe.webp" },
+  { href: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice/final-notice-cover.webp" },
+  { href: "seasons/?season=2", cta: "See the season", kind: "article", poster: false, art: true },
 ];
 
-const newsFacts: { path: string; href?: string; cta?: string; image?: string; art?: boolean }[] = [
-  { path: "news/season-2-best-members/", href: "seasons/?season=2", cta: "See the season", art: true },
-  { path: "news/brackeys-game-jam-2026-2/", image: "/images/games/catastrophe.webp" },
-  { path: "news/fcai-gd-club-jam-3/", image: "/images/story/a-community-partnership.webp" },
+const newsFacts: (StoryTarget & { cta?: string; image?: string; art?: boolean })[] = [
+  { href: "seasons/?season=2", cta: "See the season", art: true },
+  { article: "brackeys-game-jam-2026-2", image: "/images/games/catastrophe.webp" },
+  { article: "fcai-gd-club-jam-3", image: "/images/story/a-community-partnership.webp" },
 ];
-
-/** A local page, or the English page when the entry asks for another route. */
-const localHref = (locale: Locale, f: { path: string; href?: string }): string =>
-  f.href ? `/${locale}/${f.href}` : pageUrl(locale, f.path);
 
 export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
   return milestoneFacts.map((f, i) => ({
     ...messages.story.milestones[i],
-    href: f.noLink ? undefined : localHref(locale, f),
+    href: hrefOf(locale, f),
     cta: f.cta ?? (f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle),
     poster: f.poster,
     image: f.image,
@@ -76,7 +83,7 @@ export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
 export function getNews(locale: Locale, messages: Messages): NewsItem[] {
   return newsFacts.map((f, i) => ({
     ...messages.story.news[i],
-    href: localHref(locale, f),
+    href: hrefOf(locale, f),
     cta: f.cta ?? messages.story.readArticle,
     image: f.image,
     art: f.art,
