@@ -8,15 +8,10 @@ import TeamCard from "../../shared/TeamCard";
 import HowWeWork from "../../shared/HowWeWork";
 import Join from "../../shared/Join";
 
-const STATS = [
-  { value: "52+", label: "Participants" },
-  { value: "5+", label: "Games made" },
-  { value: "5+", label: "Game jams" },
-  { value: "35+", label: "Learning sessions" },
-];
-
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
 export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
+  const stats = messages.hero.stats;
+
   return (
     <>
       <PageShell locale={locale} messages={messages} path="about/" mainClassName="cp gm ab">
@@ -25,10 +20,10 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
               A game development community in Egypt. We learn together, make games together, and
               help each other get better at both.
             </p>
-            <ul className="ab-stats" aria-label="Community in numbers">
-              {STATS.map((stat) => (
+            <ul className="ab-stats" aria-label={messages.hero.statsLabel}>
+              {stats.map((stat) => (
                 <li key={stat.label}>
-                  <b dir="ltr">{stat.value}</b>
+                  <b dir="ltr">{`${stat.value}${stat.suffix}`}</b>
                   <span>{stat.label}</span>
                 </li>
               ))}

@@ -220,6 +220,85 @@
       },
       "value": 17392,
       "format": "comma"
+    },
+    {
+      "id": "globalsLines",
+      "doc": "docs/code-structure.md",
+      "derive": {
+        "kind": "fileLines",
+        "file": "styles/globals.scss"
+      },
+      "value": 130
+    },
+    {
+      "id": "globalsUse",
+      "doc": "docs/code-structure.md",
+      "derive": {
+        "kind": "fileGrepLines",
+        "file": "styles/globals.scss",
+        "pattern": "^@use"
+      },
+      "value": 96
+    },
+    {
+      "id": "identityPartials",
+      "doc": "docs/code-structure.md",
+      "derive": {
+        "kind": "dirFiles",
+        "dir": "styles/identity",
+        "ext": ".scss"
+      },
+      "value": 11
+    },
+    {
+      "id": "identitySrcFiles",
+      "doc": "docs/code-structure.md",
+      "derive": {
+        "kind": "dirFiles",
+        "dir": "identity-src",
+        "ext": ".ts"
+      },
+      "value": 9
+    },
+    {
+      "id": "identitySrcLines",
+      "doc": "docs/code-structure.md",
+      "derive": {
+        "kind": "dirLines",
+        "dir": "identity-src",
+        "ext": ".ts"
+      },
+      "value": 522
+    },
+    {
+      "id": "identityPartials",
+      "doc": "docs/code-analysis.md",
+      "derive": {
+        "kind": "dirFiles",
+        "dir": "styles/identity",
+        "ext": ".scss"
+      },
+      "value": 11
+    },
+    {
+      "id": "identitySrcFiles",
+      "doc": "docs/code-analysis.md",
+      "derive": {
+        "kind": "dirFiles",
+        "dir": "identity-src",
+        "ext": ".ts"
+      },
+      "value": 9
+    },
+    {
+      "id": "identitySrcLines",
+      "doc": "docs/code-analysis.md",
+      "derive": {
+        "kind": "dirLines",
+        "dir": "identity-src",
+        "ext": ".ts"
+      },
+      "value": 522
     }
   ],
   "exempt": [
