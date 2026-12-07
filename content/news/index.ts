@@ -80,11 +80,16 @@ export interface ArticleCardMeta {
   alt: string;
 }
 
+/** One article's card. A missing card image or alt fails the build instead of sharing a picture. */
+const cardMeta = (slug: string): ArticleCardMeta => {
+  const f = FILES[slug];
+  if (!f.card || !f.card.image || !f.card.alt)
+    throw new Error(`Article "${slug}" needs a card image and an alt in its JSON`);
+  return { date: shortMonthYear(f.published), image: f.card.image, alt: f.card.alt };
+};
+
 export const articleCardMeta: Record<string, ArticleCardMeta> = Object.fromEntries(
-  ORDER.map((slug) => {
-    const f = FILES[slug];
-    return [slug, { date: shortMonthYear(f.published), image: f.card.image, alt: f.card.alt }];
-  }),
+  ORDER.map((slug) => [slug, cardMeta(slug)]),
 );
 
 /** The articles in the featured slider, in their featured order. */
