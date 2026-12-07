@@ -172,6 +172,25 @@ Until the baseline is re-saved from a main build, quote a green guard as a no-re
 that save, never as proof of parity with main. Re-saving needs the element-count gap at 1280 explained
 first, or the new baseline records whatever that missing element is.
 
+### Neither guard script is wired to anything
+
+Neither script runs in CI or in `npm test`. No script in `package.json:6-33` names either of them, and
+no workflow file does: `.github/workflows/` holds `ci.yml`, `audit-rules.yml` and `rollout-comments.yml`,
+and the only test step in them is `.github/workflows/ci.yml:66`, which runs `npm test`. Every mention of
+the two scripts outside their own usage text is prose in this folder.
+
+Their route lists disagree with each other's baseline in five paths. The tools carry `/en/`,
+`/en/games/final-notice/` and `/en/games/the-last-lantern/`, which `lib/routes.ts:21-33` does not, and
+`lib/routes.ts` carries `/en/code-of-conduct/` and `/en/terms/`, which the tools do not
+(`scripts/css-computed-snapshot.mjs:27-31`, `tests/hover-compare.mjs:63-67`).
+
+A grown route set goes green silently. The compare loop walks the baseline's own keys
+(`scripts/css-computed-snapshot.mjs:224`), so a route added to a tool's list is never read and prints
+nothing, and a route dropped from it takes the element-count branch, which prints its unpaired elements
+without counting them as a diff. The run exits 0 either way (`scripts/css-computed-snapshot.mjs:289`).
+The baseline file is live only through the three numbers `scripts/docs-quality.mjs` derives from it
+(`scripts/docs-quality.mjs:98-121`), not through the guard.
+
 ### What the wrong baseline cost, measured at the merge
 
 Re-measured on `main` at `5cbc3d9`, after the restructure merged: comparing main's own build against

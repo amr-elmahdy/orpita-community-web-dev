@@ -120,10 +120,31 @@ const baseline = () => {
   };
 };
 
+const newlines = (text) => (text.match(/\n/g) || []).length;
+const listFiles = (dir, ext) => {
+  const found = [];
+  const walkDir = (current) => {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const full = join(current, entry.name);
+      if (entry.isDirectory()) walkDir(full);
+      else if (entry.name.endsWith(ext)) found.push(full);
+    }
+  };
+  walkDir(join(ROOT, dir));
+  return found;
+};
+
 const DERIVE = {
   audit: (spec) => audit.metrics[spec.metric],
   layer: (spec) => layers[spec.layer][spec.field],
   listing: () => readdirSync(join(ROOT, 'styles/components')).filter((name) => name.endsWith('.scss')).length,
+  fileLines: (spec) => newlines(readFileSync(join(ROOT, spec.file), 'utf8')),
+  fileGrepLines: (spec) =>
+    readFileSync(join(ROOT, spec.file), 'utf8')
+      .split('\n')
+      .filter((line) => new RegExp(spec.pattern).test(line) && !/^\s*(\/\/|\*|\/\*)/.test(line)).length,
+  dirFiles: (spec) => listFiles(spec.dir, spec.ext).length,
+  dirLines: (spec) => listFiles(spec.dir, spec.ext).reduce((total, file) => total + newlines(readFileSync(file, 'utf8')), 0),
   grep: (spec) => {
     const pattern = new RegExp(spec.pattern, 'g');
     let matches = 0;
@@ -153,8 +174,10 @@ for (const entry of manifest.checked) {
   byDoc.get(entry.doc).push({ ...entry, text: format(value, entry) });
 }
 
+const docPath = (name) => (name.includes('/') ? join(ROOT, name) : join(DIR, name));
+
 for (const [name, entries] of byDoc) {
-  const path = join(DIR, name);
+  const path = docPath(name);
   const original = readFileSync(path, 'utf8');
   let updated = original;
   const changes = [];

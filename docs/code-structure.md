@@ -22,19 +22,22 @@ out/                         static HTML, CSS, JS, images
 **1. The React layer.** Routes in `app/`, components in `components/`, helpers in `lib/`, text in
 `i18n/` and `content/`, numbers in `data/`. It renders the page markup at build time.
 
-**2. The identity layer.** `styles/identity/` (31 SCSS partials) plus `identity-src/` (9 TypeScript
-files, 518 lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
+**2. The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) plus `identity-src/` (<!--n:identitySrcFiles-->9<!--/n:identitySrcFiles--> TypeScript
+files, <!--n:identitySrcLines-->522<!--/n:identitySrcLines--> lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
 types stripped and joins them into `public/identity/{boot,home,site,uc}.js`. `app/[locale]/layout.tsx`
 loads `boot.js`, which loads `home.js` on the home page and `site.js` on the inner pages.
 
 The identity layer was written to override the React layer from outside: the navigation, the footer,
 the theme, the hover rules and the work-tab SVG all live there. That is why the
-CSS still carries the base/override layering; the audit counts 0 `:has()` gate selectors and 19 forced
-declarations in the built stylesheet.
+CSS still carries the base/override layering; the audit counts 0 `:has()` gate selectors and 18 forced
+declarations outside comments in the styles source, with 3 more inside comment prose; the built
+stylesheet also measures 18.
 
 ## Cascade order
 
-`styles/globals.scss` is 136 lines and 103 `@use` statements. **The order of those statements is the
+`styles/globals.scss` is <!--n:globalsLines-->130<!--/n:globalsLines--> lines and <!--n:globalsUse-->96<!--/n:globalsUse--> `@use` statements, counted as
+lines matching an anchored `@use` with comment lines excluded; a looser search also matches the one
+comment that mentions `@use`, which is where 97 comes from. **The order of those statements is the
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file
 up or down in that list changes the page. Current order:
 
