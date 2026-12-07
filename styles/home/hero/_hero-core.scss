@@ -4,16 +4,6 @@
 // Original hero and marquee styles.
 /* ===== hero ===== */
 
-@keyframes rot {
-  to {
-    rotate: 360deg;
-  }
-}
-@keyframes pl {
-  50% {
-    opacity: 0.25;
-  }
-}
 h1 {
   font-family: $font-display;
   font-size: $fs-page-h1;

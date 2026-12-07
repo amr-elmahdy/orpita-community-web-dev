@@ -6,8 +6,9 @@ Typed data the site renders at build time. Words live in `i18n/`; this folder ho
 - `seasons.ts`: the seasons, as the Seasons page lists them.
 - `team.ts`: team cards on the About page.
 - `join.ts`: committee and FAQ copy for the Join page.
+- `apply-steps.ts`: the application stages on the Join page (words, links, order).
 
-Anything that draws an icon or a diagram lives next to the component that shows it: `components/shared/work-phases.tsx` for the "How we work" phases, `components/shared/roles.tsx` for the community role icons, `components/page/join/apply-steps.tsx` for the application stages.
+Anything that draws an icon or a diagram lives next to the component that shows it: `components/shared/work-phases.tsx` for the "How we work" phases, `components/shared/roles.tsx` for the community role icons, `components/page/join/StageIcons.tsx` for the application stage icons.
 
 Public itch.io comments are Firestore seed data, not site data: `scripts/seed/itch-comments*.json`, written into Firestore by `scripts/import-itch-comments.mjs`.
 

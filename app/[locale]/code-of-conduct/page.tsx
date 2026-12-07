@@ -8,7 +8,7 @@ import CodeOfConductPage from "@/components/page/legal/CodeOfConductPage";
 export const generateStaticParams = staticLocaleParams;
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return localeMetadata(params, { path: "code-of-conduct/", title: "Code of Conduct", description: "How Orpita Community treats each other on the site, the Discord server and at events.", image: "/images/orpita.webp", type: "website" });
+  return localeMetadata(params, { path: "code-of-conduct/", title: "Code of Conduct", description: "How Orpita Community treats each other on the site, the Discord server and at events.", image: { src: '/images/orpita.webp', width: 686, height: 669 }, type: "website" });
 }
 export default async function Page({ params }: Props) {
   const { locale } = await params;

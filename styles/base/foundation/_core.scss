@@ -94,52 +94,6 @@ body[data-ui="identity"] h3 {
     background-position: 100% 0;
   }
 }
-.mesh i {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-  opacity: 0.6;
-}
-.mesh i:nth-child(1) {
-  width: 60vmax;
-  height: 60vmax;
-  background: radial-gradient(circle, var(--accent-deep), transparent 65%);
-  top: -25vmax;
-  left: -20vmax;
-  animation: dr1 22s ease-in-out infinite alternate;
-}
-.mesh i:nth-child(2) {
-  width: 50vmax;
-  height: 50vmax;
-  background: radial-gradient(circle, var(--deep), transparent 65%);
-  bottom: -20vmax;
-  right: -15vmax;
-  animation: dr2 26s ease-in-out infinite alternate;
-}
-.mesh i:nth-child(3) {
-  width: 34vmax;
-  height: 34vmax;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 53%, transparent), transparent 65%);
-  top: 30vh;
-  left: 35vw;
-  animation: dr3 30s ease-in-out infinite alternate;
-  opacity: 0.35;
-}
-@keyframes dr1 {
-  to {
-    transform: translate(18vmax, 12vmax) scale(1.2);
-  }
-}
-@keyframes dr2 {
-  to {
-    transform: translate(-16vmax, -10vmax) scale(1.15);
-  }
-}
-@keyframes dr3 {
-  to {
-    transform: translate(-22vw, 18vh) scale(0.8);
-  }
-}
 .grid {
   position: absolute;
   inset: 0;
@@ -168,20 +122,6 @@ body[data-ui="identity"] h3 {
     $c-black-950,
     transparent 70%
   );
-}
-@keyframes bm {
-  from {
-    top: -260px;
-  }
-  to {
-    top: 100%;
-  }
-}
-#net {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 .grain {
   position: fixed;

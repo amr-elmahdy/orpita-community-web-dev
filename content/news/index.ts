@@ -47,7 +47,11 @@ const ORDER = [
   "brackeys-game-jam-2026-2",
   "orpita-mini-game-jam-2026",
   "gmtk-game-jam-2025",
-];
+] as const;
+
+/** Every article slug. Anything that links to an article types its link with this, so a slug that
+ *  names no article fails to compile instead of pointing at a page that does not exist. */
+export type ArticleSlug = (typeof ORDER)[number];
 
 /** Publish date as a timestamp. A month-only date counts from its first day. */
 export const publishedTime = (published: string): number =>

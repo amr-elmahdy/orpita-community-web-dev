@@ -99,22 +99,7 @@
 .journey-step:last-child:before {
   display: none;
 }
-@keyframes previewRise {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(0.975);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
 @include below-tablet {
-  
-  
-  
   
   .archive-caption strong {
     font-size: $fs-lg;
@@ -140,8 +125,6 @@
     min-width: 82%;
     scroll-snap-align: start;
   }
-  
-
   
 }
 

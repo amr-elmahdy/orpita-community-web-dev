@@ -53,6 +53,15 @@ Every route file stays thin: it validates the locale, loads data from `content/`
 | `/404.html` | `app/global-not-found.tsx` | The host serves it for an address that does not exist. |
 | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` | Generated from `lib/site.ts` and `lib/routes.ts`. |
 
+## Known thin pages
+
+`under-construction/` is thin on purpose, and it is the only page in this state. It carries its own
+title and its own robots meta, it is not in `sitemap.xml`, and it inherits the layout's social card, so
+its `og:title` is the site title rather than the page's own. It has no description of its own and none
+is written for it: the page is a placeholder that a link to an unbuilt path lands on, and wording a
+share card for it would mean inventing page text. That is a decision, not an unfinished page. It gets
+its own card and description only if the placeholder is meant to be shared.
+
 ## Languages
 
 One language: `/en/`. `app/[locale]/` keeps the locale segment so routes and links stay as they are,

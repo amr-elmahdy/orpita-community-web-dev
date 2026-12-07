@@ -58,8 +58,24 @@ A page supplies data and the inside of a slide or a card, and nothing else:
 
 `shared/panorama.ts` reads the banner colours for the glow, `shared/useLoopSlider` runs the slide
 state, `shared/useFlip` moves cards to their new place, `shared/Select` is the dropdown and
-`shared/Pager` the page buttons. `RevealMotion` adds the scroll-in motion to both pages. Styles:
+`shared/Pager` the page buttons. `RevealMotion` adds the scroll-in motion to both pages, and to
+the seasons page through its `seasons` variant. Styles:
 `styles/pages/games/` and `styles/pages/news/` (the news additions sit on the shared `gm-` classes).
+
+### The Join page's apply steps
+
+`page/join/ApplySteps` draws the sideways track of application stages. The words, the links and the
+order live in `data/apply-steps.ts`, with no JSX; the icons live in `page/join/StageIcons.tsx`, keyed
+by stage. Moving the words out of the component left one difference in the built page: React's
+`<!-- -->` text separators around the Discord and Instagram links are gone, because the paragraph is
+now a list of parts rather than adjacent JSX children. That is a rendering artefact with no visible
+effect; the rendered text, links and attributes are the same.
+
+### Sliders: two share a clock, one keeps its own
+
+`shared/useStageClock` is the auto-advance clock for the home game stage (`home/GamesShowcase`) and the game page gallery (`page/game/GameGallery`): it advances only while the stage is on screen, the pointer is elsewhere, nothing inside has focus and the tab is visible; focus pauses it until the pause chip is pressed; reduced motion starts it paused. The gallery holds the clock while a video plays and drops the player when the slide changes. Only the gallery embeds video, so the "video keeps playing after you leave the slide" bug cannot occur in the home stage, and in the gallery changing slide always unmounts the player. `FeaturedSlider` (Games and News pages) has no video and cannot show that bug.
+
+`FeaturedSlider` and `useLoopSlider` stay separate on purpose. They run a looping track with clones at both ends on a re-armed timer, resume on mouse leave and blur, and do not watch scroll visibility. Moving them onto the stage clock would change when they advance: they would stop off screen and stay paused after a click. That is a behaviour decision, not a cleanup.
 
 `page/notfound/NotFoundPage` is the 404 ("Signal scanner": 4 [radar] 4, terminal card with real routes, no game references), rendered by `app/global-not-found.tsx` and exported as `404.html`. Glitch runs in bursts only; reduced motion shows it static.
 

@@ -8,7 +8,7 @@ import TermsPage from "@/components/page/legal/TermsPage";
 export const generateStaticParams = staticLocaleParams;
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return localeMetadata(params, { path: "terms/", title: "Terms of Use", description: "What you agree to when you browse, rate or comment on the Orpita Community site.", image: "/images/orpita.webp", type: "website" });
+  return localeMetadata(params, { path: "terms/", title: "Terms of Use", description: "What you agree to when you browse, rate or comment on the Orpita Community site.", image: { src: '/images/orpita.webp', width: 686, height: 669 }, type: "website" });
 }
 export default async function Page({ params }: Props) {
   const { locale } = await params;

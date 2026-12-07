@@ -7,7 +7,26 @@
  * arrow buttons the sliders use, and the mouse wheel scrolls it sideways.
  */
 import { useEffect, useRef } from "react";
-import { applySteps } from "./apply-steps";
+import { applySteps, type StepText } from "@/data/apply-steps";
+import { stageIcons } from "./StageIcons";
+
+/** Words with links in them, or plain words. */
+function StepWords({ text }: { text: string | StepText[] }) {
+  if (typeof text === "string") return <>{text}</>;
+  return (
+    <>
+      {text.map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">
+            {part.label}
+          </a>
+        ),
+      )}
+    </>
+  );
+}
 
 const GAP = 20;
 
@@ -83,13 +102,15 @@ export default function ApplySteps() {
             <li className="as-card" key={step.key}>
               <div className="as-head">
                 <span className="as-ico" aria-hidden="true">
-                  {step.icon}
+                  {stageIcons[step.key]}
                   <span className="as-step">{String(i + 1).padStart(2, "0")}</span>
                 </span>
                 <h3>{step.title}</h3>
               </div>
               <div className="as-body">
-                <p>{step.text}</p>
+                <p>
+                  <StepWords text={step.text} />
+                </p>
                 {step.href && (
                   <a
                     className="btn sm as-cta"
