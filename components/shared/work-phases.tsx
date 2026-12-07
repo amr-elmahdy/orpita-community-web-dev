@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import WorkArt from "@/components/home/WorkArt";
+import WorkArt from "@/components/shared/WorkArt";
 
 /** Numbers, icons and the shared illustration for each phase. The words live in i18n/. */
 export interface Phase {

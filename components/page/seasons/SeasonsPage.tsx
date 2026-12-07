@@ -69,7 +69,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
   const views = buildViews(locale);
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gm sn">
+      <PageShell locale={locale} messages={messages} path="seasons/" mainClassName="cp gm sn">
         <PageHero locale={locale} homeLabel={messages.pages.home} title="Seasons of Orpita">
             <p className="sn-lead">
               Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves

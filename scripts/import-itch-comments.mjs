@@ -7,7 +7,7 @@ const write = process.argv.includes("--write");
 const arg = process.argv.find((a) => a.startsWith("--game="));
 const SLUG = arg ? arg.slice(7) : "the-last-lantern";
 const file = SLUG === "the-last-lantern" ? "itch-comments.json" : `itch-comments-${SLUG}.json`;
-const rows = JSON.parse(fs.readFileSync(new URL(`../data/${file}`, import.meta.url), "utf8"));
+const rows = JSON.parse(fs.readFileSync(new URL(`./seed/${file}`, import.meta.url), "utf8"));
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 const docs = rows.map((c) => ({
   id: "itch-" + c.id.replace(/^post-/, ""),

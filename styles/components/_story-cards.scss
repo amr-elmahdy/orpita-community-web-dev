@@ -1,4 +1,160 @@
 @use "../base/tokens" as *;
+/* Folded in from styles/home/story/_news-cards.scss (s30-story): this page-layer file sat before the component
+   layer, so its rules keep their original order above the rules already in this
+   file. Cascade position is the reason for the placement. */
+// --- news-cards ---
+/* v40: one consistent news-card frame, full-bleed artwork, firmer timeline stations */
+#story .journey-news .im:after {
+  display: none;
+}
+#story .journey-news .im > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#story .journey-news .archive-caption {
+  inset: 22px;
+  max-width: 66%;
+  gap: $space-2;
+}
+#story .journey-news .archive-caption strong {
+  font-size: $fs-xl;
+}
+
+#story .journey-news .nc-copy p {
+  margin: 0 0 $space-5;
+}
+
+@include below-desktop {
+  #hero12-mascots {
+    display: none;
+  }
+}
+@include below-tablet {
+  
+  #story .journey-news .nc-copy h3 {
+    font-size: $fs-lg;
+    line-height: 1.45;
+    margin: $space-3 0;
+  }
+  #story .journey-news .nc-copy p {
+    font-size: $fs-xs;
+  }
+  #story .journey-news .archive-caption {
+    inset: 20px;
+  }
+  #story .journey-news .archive-caption strong {
+    font-size: $fs-xl;
+  }
+}
+
+/* Folded in from styles/home/story/_archive-previews.scss (s30-story): this page-layer file sat before the component
+   layer, so its rules keep their original order above the rules already in this
+   file. Cascade position is the reason for the placement. */
+// --- archive-previews ---
+/* v37: consistent typography, one decorative silhouette, glass archive previews */
+
+.roles-heading {
+  padding-left: 0;
+  text-align: left;
+}
+
+.archive-caption {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 65%;
+  gap: $space-2;
+}
+.archive-caption > span {
+  font:
+    6px/1.6 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.15em;
+  color: $c-purple-350;
+}
+.archive-caption strong {
+  font:
+    600 22px/1.2 Sora,
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: $c-purple-225;
+}
+.archive-caption small {
+  font-size: $fs-2xs;
+  color: $c-purple-350;
+}
+
+.journey-all {
+  text-align: center;
+  margin-top: $space-7;
+  margin-top: $space-6;
+}
+
+.journey-step:last-child:before {
+  display: none;
+}
+@keyframes previewRise {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+@include below-tablet {
+  
+  
+  
+  
+  .archive-caption strong {
+    font-size: $fs-lg;
+  }
+}
+.journey-news {
+  margin-top: $space-8;
+}
+.journey-news .news {
+  scrollbar-width: thin;
+  scrollbar-color: $c-purple-300-a30 transparent;
+  margin-top: 0;
+}
+@include below-tablet {
+  #story .journey-news .news {
+    display: flex;
+    overflow-x: auto;
+    gap: $space-3;
+    scroll-snap-type: x mandatory;
+  }
+  #story .journey-news .nc {
+    flex: 0 0 82%;
+    min-width: 82%;
+    scroll-snap-align: start;
+  }
+  
+
+  
+}
+
+#who-can-join .roles-heading h3.section-title {
+  text-align: center;
+  font-size: clamp($fs-xl, 3vw, $fs-3xl);
+}
+#who-can-join .roles-heading h3.section-title + p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 590px;
+}
 
 // The story page's chapter card and its journey news cards. Both are one glass
 // shape: a soft violet-to-indigo wash over a blurred backdrop, no border and no

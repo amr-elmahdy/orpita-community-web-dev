@@ -1,7 +1,7 @@
 /** How we work section: the work-cycle intro and its phases. */
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../shared/Arrow";
+import Arrow from "./Arrow";
 import RolesGrid from "./RolesGrid";
 import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";

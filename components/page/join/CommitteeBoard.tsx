@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { committees } from "@/data/join";
-import { roles } from "@/data/roles";
+import { roles } from "@/components/shared/roles";
 
 export default function CommitteeBoard() {
   const [open, setOpen] = useState(0);

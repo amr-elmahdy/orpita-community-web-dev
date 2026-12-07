@@ -7,7 +7,7 @@
  * arrow buttons the sliders use, and the mouse wheel scrolls it sideways.
  */
 import { useEffect, useRef } from "react";
-import { applySteps } from "@/data/apply-steps";
+import { applySteps } from "./apply-steps";
 
 const GAP = 20;
 

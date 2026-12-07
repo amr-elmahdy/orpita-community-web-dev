@@ -3,7 +3,7 @@
  * All of it is markup on the server; NavBehaviour only opens and closes the sheet.
  */
 import Link from "next/link";
-import { NAV_LINKS } from "@/lib/site";
+import { NAV_LINKS, navSectionFor } from "@/lib/site";
 import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
 import NavBehaviour from "./NavBehaviour";
@@ -24,15 +24,22 @@ export default function Nav({
   messages,
   joinHref = "#join",
   homeHref,
+  currentPath,
 }: {
   messages: Messages;
   /** Where the Join button goes: the home page's join section, or the join page elsewhere. */
   joinHref?: string;
   /** Where the logo goes. Omitted on the home page, where the logo is not a link. */
   homeHref?: string;
+  /** The page's path under the locale prefix, as lib/routes.ts writes it, so the bar marks the section it sits in. */
+  currentPath?: string;
 }) {
   /* The site base: the home link when the page has one, the English root otherwise. */
   const base = homeHref ?? "/en/";
+  /* The nav link that owns this page, marked aria-current="page" in the bar and in the sheet. */
+  const current = currentPath ? navSectionFor(currentPath) : undefined;
+  /* Join is the CTA, not a nav link, so it marks itself from the path. */
+  const onJoin = !!currentPath && currentPath.replace(/^\/+/, "").startsWith("join");
   return (
     <>
       <nav>
@@ -50,7 +57,7 @@ export default function Nav({
         <div className="orp-nm">
           {NAV_LINKS.map((link) => (
             <div className="orp-g" key={link.label}>
-              <a className="orp-tr orp-ln" href={link.href}>
+              <a className="orp-tr orp-ln" href={link.href} aria-current={link.href === current ? "page" : undefined}>
                 {link.label}
               </a>
             </div>
@@ -62,7 +69,7 @@ export default function Nav({
         </button>
 
         <div className="nr">
-          <a className="btn sm" href={joinHref}>
+          <a className="btn sm" href={joinHref} aria-current={onJoin ? "page" : undefined}>
             {messages.nav.join}
             <Arrow />
           </a>
@@ -78,13 +85,13 @@ export default function Nav({
         </div>
         <div className="orp-sh-body">
           {NAV_LINKS.map((link) => (
-            <a className="orp-sat orp-sln" href={link.href} key={link.label}>
+            <a className="orp-sat orp-sln" href={link.href} key={link.label} aria-current={link.href === current ? "page" : undefined}>
               {link.label}
             </a>
           ))}
         </div>
         <div className="orp-sh-foot">
-          <Link className="orp-sh-join" href={`${base}join/`}>
+          <Link className="orp-sh-join" href={`${base}join/`} aria-current={onJoin ? "page" : undefined}>
             Join Orpita
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 12h16m-6-6 6 6-6 6" />

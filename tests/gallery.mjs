@@ -47,7 +47,10 @@ for (const w of [390, 1360]) {
     check(`@${w} iframe loads youtube-nocookie after play`, src.startsWith('https://www.youtube-nocookie.com/embed/'), src);
   }
   await page.screenshot({ path: `/tmp/shots/gallery-${w}.png`, clip: await page.evaluate(() => { const r = document.querySelector('.gp-gallery').getBoundingClientRect(); return { x: 0, y: Math.max(0, r.top + scrollY - 10), width: innerWidth, height: r.height + 20 }; }) });
-  check(`@${w} no console errors`, errors.filter((e) => !/youtube|ERR_|Failed to load resource/.test(e)).length === 0, errors.join(' | ').slice(0, 200));
+  // Report-only CSP notices are the embedded frame describing its own policy; the
+  // browser logs them and takes no action, and they arrive or not depending on how
+  // fast the embed loads, so they are not a failure of this page.
+  check(`@${w} no console errors`, errors.filter((e) => !/youtube|ERR_|Failed to load resource|report-only Content Security Policy/.test(e)).length === 0, errors.join(' | ').slice(0, 200));
   await page.close();
 }
 await browser.close(); server.close?.();

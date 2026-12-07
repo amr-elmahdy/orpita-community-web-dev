@@ -1,5 +1,5 @@
 /** Grid of community roles with an optional "new" tag. */
-import { roles } from "@/data/roles";
+import { roles } from "./roles";
 
 export default function RolesGrid({ labels, newTag }: { labels: string[]; newTag: string }) {
   return (

@@ -1,4 +1,8 @@
-@use "../base/tokens" as *;
+// The hero's the scroll cue and its breathing animation.
+// Split out of components/_hero9.scss; the order of the @use lines there is the
+// order these rules compile in, so keep it when you add a concern.
+
+@use "../../base/tokens" as *;
 
 // The hero's scroll cue. The identity UI replaces the arrow with a breathing
 // bloom across the bottom of the hero: the link keeps its place in the markup,
@@ -44,6 +48,14 @@
   display: none;
 }
 
+@include reduced-motion {
+  .hero9 .h9-foot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+// The cue's breathing animation, used only by the rule above.
 @keyframes orpBreath {
   0%,
   100% {
@@ -51,12 +63,5 @@
   }
   50% {
     opacity: 1;
-  }
-}
-
-@include reduced-motion {
-  .hero9 .h9-foot {
-    animation: none;
-    opacity: 0.6;
   }
 }

@@ -1,10 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Arrow from "../../shared/Arrow";
-import Select, { FilterIcon, GridIcon, SortIcon } from "../../shared/Select";
-import Pager from "../../shared/Pager";
-import { useFlip } from "../../shared/useFlip";
+import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
+import { FilterIcon } from "../../shared/Select";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
@@ -13,7 +11,7 @@ type SortKey = "new" | "rating" | "plays" | "az";
 type Kind = "all" | "jam" | "original";
 type Labels = { platforms: Record<string, string>; sort: string; sortOptions: Record<SortKey, string>; filter: string; kinds: Record<Kind, string>; show: string; counts: string[]; plays: string; rating: string; view: string; play: string; empty: string; pages: string; page: string; prev: string; next: string };
 
-const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
+const BY: Record<string, (a: OverviewGame, b: OverviewGame) => number> = {
   new: (a, b) => b.time - a.time,
   // Games without enough ratings come after the rated ones, newest first.
   rating: (a, b) => (b.rating?.value ?? -1) - (a.rating?.value ?? -1) || b.time - a.time,
@@ -21,81 +19,75 @@ const cmp: Record<SortKey, (a: OverviewGame, b: OverviewGame) => number> = {
   az: (a, b) => a.title.localeCompare(b.title),
 };
 
-/** All games, with a genre filter and four sort orders. Cards glide to their new place (transform only). */
+/**
+ * All games, with a kind filter and four sort orders. The list, the tool row and the paging come
+ * from the shared FilterGrid; this file is the game card.
+ */
 export default function GamesGrid({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
-  const [sort, setSort] = useState<SortKey>("new");
-  const [kind, setKind] = useState<Kind>("all");
-  const [count, setCount] = useState("6");
-  const [page, setPage] = useState(0);
-  const sorted = useMemo(() => items.filter((g) => kind === "all" || g.kind === kind).sort(cmp[sort]), [items, sort, kind]);
-  const per = +count;
-  const pages = Math.max(1, Math.ceil(sorted.length / per));
-  const at = Math.min(page, pages - 1);
-  const go = (p: number) => {
-    snapshot();
-    setPage(p);
-  };
-  const list = useMemo(() => sorted.slice(at * per, at * per + per), [sorted, at, per]);
-  const { snapshot, track } = useFlip(list);
-
+  const filters: GridFilter<OverviewGame>[] = [
+    {
+      key: "kind",
+      label: labels.filter,
+      icon: <FilterIcon />,
+      options: (Object.keys(labels.kinds) as Kind[]).map((kind) => ({ value: kind, label: labels.kinds[kind] })),
+      initial: "all",
+      match: (game, kind) => kind === "all" || game.kind === kind,
+    },
+  ];
   return (
-    <div className="gm-all">
-      <div className="gm-tools">
-        <Select label={labels.sort} icon={<SortIcon />} value={sort} options={(Object.keys(labels.sortOptions) as SortKey[]).map((k) => ({ value: k, label: labels.sortOptions[k] }))} onChange={(v) => { snapshot(); setSort(v); setPage(0); }} />
-        <Select label={labels.filter} icon={<FilterIcon />} value={kind} options={(Object.keys(labels.kinds) as Kind[]).map((k) => ({ value: k, label: labels.kinds[k] }))} onChange={(v) => { snapshot(); setKind(v); setPage(0); }} />
-        <Select label={labels.show} icon={<GridIcon />} value={count} options={labels.counts.map((c) => ({ value: c, label: c }))} onChange={(v) => { snapshot(); setCount(v); setPage(0); }} />
-      </div>
-      {list.length === 0 && <p className="gm-empty">{labels.empty}</p>}
-      <ul className="gm-grid">
-        {list.map((g) => (
-          <li key={g.slug} ref={track(g.slug)}>
-            <article className="gm-card glass">
-              <div className="gm-card-media">
-                <img src={g.banner.src} width={g.banner.width} height={g.banner.height} alt="" loading="lazy" decoding="async" />
-                <img className="gm-card-icon" src={g.icon} width={56} height={56} alt="" />
-              </div>
-              <div className="gm-card-body">
-                <h3>
-                  <a href={g.gameHref}>{g.title}</a>
-                </h3>
-                <p className="gm-card-sum">{g.summary}</p>
-                <div className="gm-slide-meta">
-                  <ul className="gp-badges">
-                    {g.badges.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                  <span className="gp-platforms">
-                    {g.platforms.map((p) => (
-                      <PlatformIcon key={p} platform={p} label={labels.platforms[p]} />
-                    ))}
-                  </span>
-                </div>
-                <p className="gm-card-stats">
-                  <span>
-                    <b>{formatNumber(g.plays)}</b> {labels.plays}
-                  </span>
-                  {g.rating && (
-                    <span>
-                      <b>{g.rating.value.toFixed(1)}</b> {labels.rating}
-                    </span>
-                  )}
-                  <span className="gm-card-jam">{g.jam}</span>
-                </p>
-                <div className="gm-card-actions">
-                  <span className="gm-card-view">
-                    {labels.view} <Arrow />
-                  </span>
-                  <a className="gm-card-play" href={g.playUrl} target="_blank" rel="noopener noreferrer">
-                    <ItchIcon /> {labels.play} <ExternalIcon />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-      <Pager page={at} pages={pages} onGo={go} labels={{ nav: labels.pages, page: labels.page, prev: labels.prev, next: labels.next }} />
-    </div>
+    <FilterGrid
+      items={items}
+      keyOf={(game) => game.slug}
+      sort={{ label: labels.sort, options: (Object.keys(labels.sortOptions) as SortKey[]).map((key) => ({ value: key, label: labels.sortOptions[key] })), initial: "new", by: BY }}
+      filters={filters}
+      pageSize={{ label: labels.show, options: labels.counts, initial: "6" }}
+      empty={labels.empty}
+      pager={{ nav: labels.pages, page: labels.page, prev: labels.prev, next: labels.next }}
+      renderCard={(game) => (
+        <article className="gm-card glass">
+          <div className="gm-card-media">
+            <img src={game.banner.src} width={game.banner.width} height={game.banner.height} alt="" loading="lazy" decoding="async" />
+            <img className="gm-card-icon" src={game.icon} width={56} height={56} alt="" />
+          </div>
+          <div className="gm-card-body">
+            <h3>
+              <a href={game.gameHref}>{game.title}</a>
+            </h3>
+            <p className="gm-card-sum">{game.summary}</p>
+            <div className="gm-slide-meta">
+              <ul className="gp-badges">
+                {game.badges.map((badge) => (
+                  <li key={badge}>{badge}</li>
+                ))}
+              </ul>
+              <span className="gp-platforms">
+                {game.platforms.map((platform) => (
+                  <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform]} />
+                ))}
+              </span>
+            </div>
+            <p className="gm-card-stats">
+              <span>
+                <b>{formatNumber(game.plays)}</b> {labels.plays}
+              </span>
+              {game.rating && (
+                <span>
+                  <b>{game.rating.value.toFixed(1)}</b> {labels.rating}
+                </span>
+              )}
+              <span className="gm-card-jam">{game.jam}</span>
+            </p>
+            <div className="gm-card-actions">
+              <span className="gm-card-view">
+                {labels.view} <Arrow />
+              </span>
+              <a className="gm-card-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+                <ItchIcon /> {labels.play} <ExternalIcon />
+              </a>
+            </div>
+          </div>
+        </article>
+      )}
+    />
   );
 }

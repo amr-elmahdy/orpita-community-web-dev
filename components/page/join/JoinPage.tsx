@@ -2,8 +2,8 @@ import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
-import WorkCycle from "../../home/WorkCycle";
-import WorkMascot from "../../home/WorkMascot";
+import WorkCycle from "../../shared/WorkCycle";
+import WorkMascot from "../../shared/WorkMascot";
 import ApplySteps from "./ApplySteps";
 import CommitteeBoard from "./CommitteeBoard";
 import Countdown from "./Countdown";
@@ -28,7 +28,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
   const t = messages.how;
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp jn">
+      <PageShell locale={locale} messages={messages} path="join/" mainClassName="cp jn">
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">

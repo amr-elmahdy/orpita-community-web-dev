@@ -3,14 +3,17 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
 import type { Game } from "@/content/games";
+import metricsFile from "@/public/game-metrics.json";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { prefersReducedMotion } from "@/lib/motion";
+import {} from "@/lib/motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import PauseChip from "../shared/PauseChip";
 import Arrow from "../shared/Arrow";
 import GameDetails from "./GameDetails";
@@ -22,8 +25,39 @@ interface MetricsFile {
   games: {
     id: number;
     playCount?: number;
-    rating?: { value: number; count: number };
+    rating?: { value: number; count: number } | null;
   }[];
+}
+
+/**
+ * Aggregate play counts and ratings, read at build time so the numbers are in the
+ * server HTML instead of arriving after load. A schema this build does not know
+ * leaves the embedded values alone.
+ */
+const METRICS = metricsFile as MetricsFile;
+
+/** Apply the aggregate metrics to the games. Anything missing keeps the embedded value. */
+function withMetrics(games: Game[]): Game[] {
+  if (METRICS.schema !== 1 || !Array.isArray(METRICS.games)) return games;
+  return games.map((g) => {
+    const m = METRICS.games.find((x) => x.id === g.gameId);
+    if (!m) return g;
+    const next = { ...g };
+    if (Number.isInteger(m.playCount) && (m.playCount as number) >= 0)
+      next.playCount = m.playCount as number;
+    const rt = m.rating;
+    if (
+      rt &&
+      Number.isFinite(rt.value) &&
+      rt.value >= 1 &&
+      rt.value <= 5 &&
+      Number.isInteger(rt.count) &&
+      rt.count > 0
+    ) {
+      next.rating = rt;
+    }
+    return next;
+  });
 }
 
 /** Auto-advancing games showcase. Every card and the first dossier are in the server HTML. */
@@ -36,8 +70,9 @@ export default function GamesShowcase({
   t: Messages["games"];
   allGamesHref: string;
 }) {
-  const [list, setList] = useState<Game[]>(initialGames);
+  const list = useMemo(() => withMetrics(initialGames), [initialGames]);
   const [cur, setCur] = useState(0);
+  const reducedMotion = useReducedMotion();
   const [userPaused, setUserPaused] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -73,52 +108,8 @@ export default function GamesShowcase({
 
   // Reduced motion starts paused and follows the preference.
   useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    if (prefersReducedMotion()) setPaused(true);
-    const onChange = () => setPaused(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [setPaused]);
-
-  // Refresh aggregate metrics when the verified file is available. Embedded values remain the fallback.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const r = await fetch("/game-metrics.json", { cache: "no-cache" });
-        if (!r.ok) return;
-        const data = (await r.json()) as MetricsFile;
-        if (data.schema !== 1 || !Array.isArray(data.games)) return;
-        if (cancelled) return;
-        setList((prev) =>
-          prev.map((g) => {
-            const m = data.games.find((x) => x.id === g.gameId);
-            if (!m) return g;
-            const next = { ...g };
-            if (Number.isInteger(m.playCount) && (m.playCount as number) >= 0)
-              next.playCount = m.playCount as number;
-            const rt = m.rating;
-            if (
-              rt &&
-              Number.isFinite(rt.value) &&
-              rt.value >= 1 &&
-              rt.value <= 5 &&
-              Number.isInteger(rt.count) &&
-              rt.count > 0
-            ) {
-              next.rating = rt;
-            }
-            return next;
-          }),
-        );
-      } catch {
-        /* Embedded last-good values remain available. */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    setPaused(reducedMotion);
+  }, [reducedMotion, setPaused]);
 
   // Size the dossier to the stage + thumbnails on desktop.
   useEffect(() => {
