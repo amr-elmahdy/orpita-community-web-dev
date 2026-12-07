@@ -1,14 +1,14 @@
-import PageShell from "../shared/PageShell";
+import PageShell from "../../shared/PageShell";
 import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../shared/Arrow";
-import ArticleBlocks, { readingMinutes } from "./article/ArticleBlocks";
-import ArticleComments from "./article/ArticleComments";
-import MoreArticles from "./article/MoreArticles";
-import RevealMotion from "../shared/RevealMotion";
-import ArticleRail from "./article/ArticleRail";
-import ScrollProgress from "../shared/ScrollProgress";
+import Arrow from "../../shared/Arrow";
+import ArticleBlocks, { readingMinutes } from "./ArticleBlocks";
+import ArticleComments from "./ArticleComments";
+import MoreArticles from "./MoreArticles";
+import RevealMotion from "../../shared/RevealMotion";
+import ArticleRail from "./ArticleRail";
+import ScrollProgress from "../../shared/ScrollProgress";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
@@ -16,7 +16,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
   // Dek: the first sentence of the article's own opening paragraph (nothing is written for it).
   const first = t.blocks.find((b) => b.type === "text" && b.paragraphs.length > 0);
-  const para = first && first.type === "text" ? first.paragraphs[0] : "";
+  const para = first && first.type === "text" ? (first.paragraphs[0] ?? "") : "";
   const dek = para.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? para;
   const firstFacts = blocks.find((b) => b.type === "facts");
   const railFacts = firstFacts && firstFacts.type === "facts" ? firstFacts.facts.map((x) => ({ label: x.label, value: x.value })) : [];

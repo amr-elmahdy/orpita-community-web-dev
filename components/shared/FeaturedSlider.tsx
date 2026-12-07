@@ -33,7 +33,9 @@ export default function FeaturedSlider<T extends SlideItem>({ items, imageOf, re
   const tints = useBannerTints(items.map((item) => imageOf(item).src));
 
   // Render data: slides with a clone at each end (see useLoopSlider).
-  const slides = [items[n - 1], ...items, items[0]];
+  const first = items[0];
+  const last = items[n - 1];
+  const slides: T[] = [...(last ? [last] : []), ...items, ...(first ? [first] : [])];
   return (
     <div
       className={className ? `gm-feat ${className}` : "gm-feat"}

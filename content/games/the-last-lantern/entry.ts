@@ -15,11 +15,12 @@ export const entry: GameEntry = {
     youtube: { id: "uX4JHDtfD9s", title: "The Last Lantern", thumb: "/images/games/the-last-lantern/video-thumb.webp" },
     articleSlug: "gmtk-game-jam-2026",
     jam: facts.jamResult,
-    gallery: [1, 2, 3, 4].map((n) => ({
-      src: `/images/games/the-last-lantern/the-last-lantern-screen${n}.webp`,
-      width: 1280,
-      height: [720, 715, 723, 711][n - 1],
-    })),
+    gallery: [
+      { src: "/images/games/the-last-lantern/the-last-lantern-screen1.webp", width: 1280, height: 720 },
+      { src: "/images/games/the-last-lantern/the-last-lantern-screen2.webp", width: 1280, height: 715 },
+      { src: "/images/games/the-last-lantern/the-last-lantern-screen3.webp", width: 1280, height: 723 },
+      { src: "/images/games/the-last-lantern/the-last-lantern-screen4.webp", width: 1280, height: 711 },
+    ],
     // Names and roles as listed on the game's itch.io page ("Created by Orpita Game Community"), Nov 26, 2026.
     credits: {
       ceo: { name: "Amr Elmahdy", title: "CEO", note: "Community Founder" },

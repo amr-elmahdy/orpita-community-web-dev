@@ -59,7 +59,9 @@ const body = (fill: string, hi: string) => (
   </g>
 );
 
-export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode }[] = [
+// A tuple, not an array: the first glyph is the fallback for an unknown pick, so the type says
+// element 0 exists instead of every read having to handle its absence.
+export const GLYPHS = [
   {
     // Gamer girl: long pink hair, cat-ear headset with mic, hoodie
     name: "Gamer girl",
@@ -275,7 +277,7 @@ export const GLYPHS: { name: string; a: string; b: string; art: React.ReactNode 
       </g>
     ),
   },
-];
+] as const;
 
 export const AVATAR_NAMES = GLYPHS.map((g) => g.name);
 

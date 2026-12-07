@@ -35,12 +35,15 @@ export default function Join({
           <h3>{t.memberTitle}</h3>
           <p>{t.memberText}</p>
           <div className="orp-roles" aria-hidden="true">
-            {roles.map((role, i) => (
-              <span className="orp-role" key={roleLabels[i]}>
-                {role.icon}
-                <b>{roleLabels[i].replace(/\s*\(.*\)\s*$/, "")}</b>
-              </span>
-            ))}
+            {roles.map((role, i) => {
+              const label = roleLabels[i] ?? `role-${i + 1}`
+              return (
+                <span className="orp-role" key={label}>
+                  {role.icon}
+                  <b>{label.replace(/\s*\(.*\)\s*$/, "")}</b>
+                </span>
+              )
+            })}
           </div>
           <a className="btn" href={memberHref ?? `/${locale}/join/`}>
             {memberCta ?? t.memberCta}

@@ -33,7 +33,7 @@ function readBannerTints(src: string, done: (tints: string[]) => void) {
       if (!ctx) return;
       ctx.drawImage(img, 0, 0, 3, 1);
       const px = ctx.getImageData(0, 0, 3, 1).data;
-      done([0, 1, 2].map((k) => tint(px[k * 4], px[k * 4 + 1], px[k * 4 + 2])));
+      done([0, 1, 2].map((k) => tint(px[k * 4] ?? 0, px[k * 4 + 1] ?? 0, px[k * 4 + 2] ?? 0)));
     } catch {
       // Cross-origin or blocked canvas: the CSS keeps its purple fallback.
     }

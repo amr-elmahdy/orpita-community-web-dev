@@ -1,17 +1,17 @@
-import PageShell from "../shared/PageShell";
+import PageShell from "../../shared/PageShell";
 import type { GameEntry } from "@/content/types";
 import { getGameFacts } from "@/content/games";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import GameInfo from "./game/GameInfo";
-import GameHero from "./game/GameHero";
-import GameGallery from "./game/GameGallery";
-import QuickStats from "./game/QuickStats";
-import Ratings from "./game/Ratings";
-import Comments from "./game/Comments";
-import RateComment from "./game/RateComment";
-import Credits from "./game/Credits";
-import GameNews from "./game/GameNews";
+import GameInfo from "./GameInfo";
+import GameHero from "./GameHero";
+import GameGallery from "./GameGallery";
+import QuickStats from "./QuickStats";
+import Ratings from "./Ratings";
+import Comments from "./Comments";
+import RateComment from "./RateComment";
+import Credits from "./Credits";
+import GameNews from "./GameNews";
 
 /** Game page template. Sections, top to bottom: hero, quick stats, gallery, summary with Game info, ratings. */
 export default function GamePage({ game, locale, messages }: { game: GameEntry; locale: Locale; messages: Messages }) {

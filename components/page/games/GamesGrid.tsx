@@ -3,7 +3,7 @@
 import Arrow from "../../shared/Arrow";
 import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { FilterIcon } from "../../shared/Select";
-import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
+import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
@@ -62,7 +62,7 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
               </ul>
               <span className="gp-platforms">
                 {game.platforms.map((platform) => (
-                  <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform]} />
+                  <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform] ?? platform} />
                 ))}
               </span>
             </div>

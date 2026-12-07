@@ -3,7 +3,7 @@
 import Arrow from "../../shared/Arrow";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import Wreath from "../game/Wreath";
-import { PlatformIcon } from "../Icons";
+import { PlatformIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
@@ -34,7 +34,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
                   </ul>
                   <span className="gp-platforms">
                     {game.platforms.map((platform) => (
-                      <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform]} />
+                      <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform] ?? platform} />
                     ))}
                   </span>
                 </div>

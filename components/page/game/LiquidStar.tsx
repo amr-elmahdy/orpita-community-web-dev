@@ -13,7 +13,13 @@ export default function LiquidStar({ value, size = 104 }: { value: number; size?
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return setOn(true);
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setOn(true), io.disconnect()), { threshold: 0.4 });
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry?.isIntersecting) {
+        setOn(true);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
     io.observe(el);
     return () => io.disconnect();
   }, []);

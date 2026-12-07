@@ -21,10 +21,9 @@ This folder is the record. Each lane keeps its own file and edits nobody else's.
 A fold is green when both of these hold.
 
 1. **The built site computes the same values.** A Next build is compared against a saved baseline
-   element by element, in the browser, not in the source. The baseline is 48 page snapshots: 12 routes
+   element by element, in the browser, not in the source. The baseline is <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page snapshots: <!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes
    at 390, 768, 899 and 1280 pixels wide. Elements with a class or an id are keyed by their path, and
-   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is 17,392 elements a run
-   and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
+   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is <!--n:baselineElements-->17,392<!--/n:baselineElements--> element rows in the saved baseline, and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
    compared, plus `width`, `max-width`, `min-width` and the side margins.
 2. **No moved rule changed its media context.** A declaration that moves from a `below-tablet` block
    into a `below-desktop` block wins the same declaration and applies in a different band, which is a
@@ -45,13 +44,16 @@ change as easily as invent one.
 | `ownership.md` | The component ownership map: which file owns which selector, the unit moves, and the rules that have to move with a neighbour. | The ownership lane |
 | `components.md` | The component files created, the shared lists that were split, and the hover and reduced-motion checks. | The components lane |
 | `what-changed.md` | What a visitor can see that differs from the old site, and the two differences that are not drift. | The components lane |
+| `scan-items.md` | The scan findings and what became of each: status, the reason it changed, and the owner. | Main |
 
 ## Where the numbers stand
 
-Measured on `main` at `2616981`, the tip these notes are stamped against: duplicate selectors **0**,
-files 153 of which 51 are component owner files, rules 2293, lines 13903, forced declarations 18 in the
-built stylesheet and none added by this stage, class selectors that only a page uses 520, and 27 selectors
-that still carry the `body[data-ui="identity"]` prefix across 11 files. The duplicate queue is empty:
+Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
+duplicate selectors **<!--n:duplicateSelectors-->0<!--/n:duplicateSelectors-->**,
+files <!--n:files-->153<!--/n:files--> of which <!--n:componentOwnerFiles-->51<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2293<!--/n:rules-->, lines <!--n:lines-->13903<!--/n:lines-->, forced declarations <!--n:important-->18<!--/n:important--> as
+`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->520<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->27<!--/n:identityPrefixSelectors--> selectors
+that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->11<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
+at `2616981`. The duplicate queue is empty:
 `duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
 each one went.
 
@@ -89,8 +91,9 @@ commit that says what it did.
   while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
   it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
   page, where the mix percentages are identical on both sides.
-- **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
-  explanation is in `duplicates.md` so nobody re-opens it.
+- **Forced declarations**: <!--n:important-->18<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
+  against 21 source-side before the dead sweep removed the `.static` forced declaration, which
+  `styles/css-budget.json` records. The explanation of the two measurement methods is in `duplicates.md`.
 
 ## The done test: now works, and back to main
 
@@ -447,3 +450,22 @@ never win, so every archive card painted a placeholder document icon over the pl
 Restored in 37908a6 by taking the dead `display: block` off both svg rules, after
 establishing that no route, state or variant ever shows the inline svg; verified at 390 and
 1280 on all twelve routes against main.
+
+## The data move, and what it costs returning visitors
+
+`content/`, `data/` and `i18n/` became one home on 2026-12-07: six moves, nothing deleted, and
+`data/README.md` kept with a note at its top until Amr decides what happens to it. The moves change
+no behaviour, and the proof is the built output rather than the source diff.
+
+Two builds of the same commit are identical across all 330 files. Across the move, 326 of the 330
+files are identical once the build id, the hashed chunk names and the module ids are normalised. The
+four that differ are one JavaScript chunk that holds the same 13 modules in a different order, plus
+the three `en/seasons/` files that name it: turbopack numbers modules by path, so a file that moves
+gets a new id, and a chunk whose module ids change is written in a different order. Nothing in it is
+new or missing. Measured at `dce1ab5` against `9252944`, the same pair the move was built from.
+
+The cost a person pays: returning visitors refetch the JavaScript once, because the chunk name
+changes and the browser cannot reuse what it cached. It is a one-time refetch, not a slower page
+after that. The same move leaves the stylesheet chunk byte-identical (179,894 bytes), so nothing
+about the visual layer is re-downloaded. Both figures come from those same two builds, `9252944` and
+`dce1ab5`.

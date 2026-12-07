@@ -31,8 +31,8 @@ active rules 3 to 1, all walked rules 1854 to 1852, with both removed copies abs
 unchanged. Counts alone do not prove a deletion safe.
 
 The guard behind all four checks is `scripts/css-computed-snapshot.mjs`. As documented in
-`README.md`, its reference coverage is 48 page snapshots: 12 routes at 390, 768, 899 and 1280,
-covering 17392 elements. Class/id elements use `tag@path` keys, and bare tags use path keys too,
+`README.md`, its reference coverage is <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page snapshots: <!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes at 390, 768, 899 and 1280,
+covering <!--n:baselineElements-->17,392<!--/n:baselineElements--> element rows in the saved baseline `tests/css-computed-baseline.json.gz`. Class/id elements use `tag@path` keys, and bare tags use path keys too,
 with up to 80 of each tag per route and width. Run time is machine-dependent; the README's estimate
 is about 90 seconds including the build, not a fixed property of the guard.
 

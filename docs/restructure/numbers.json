@@ -1,0 +1,272 @@
+{
+  "$comment": "The numbers in docs/restructure that can be derived from the tree. Each one is wrapped in the prose by <!--n:id-->value<!--/n:id--> and rewritten by node scripts/docs-quality.mjs. --check fails when a doc disagrees with the tree. Numbers that are history, measured once at a past commit, go under exempt with the reason and the paragraph they belong to.",
+  "checked": [
+    {
+      "id": "files",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "files"
+      },
+      "value": 153
+    },
+    {
+      "id": "files",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "files"
+      },
+      "value": 153
+    },
+    {
+      "id": "lines",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "lines"
+      },
+      "value": 13903
+    },
+    {
+      "id": "rules",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "rules"
+      },
+      "value": 2293
+    },
+    {
+      "id": "rules",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "rules"
+      },
+      "value": 2293
+    },
+    {
+      "id": "important",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "important"
+      },
+      "value": 18
+    },
+    {
+      "id": "important",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "important"
+      },
+      "value": 18
+    },
+    {
+      "id": "globalClasses",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "globalClasses"
+      },
+      "value": 520
+    },
+    {
+      "id": "duplicateSelectors",
+      "doc": "README.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "duplicateSelectors"
+      },
+      "value": 0
+    },
+    {
+      "id": "duplicateSelectors",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "audit",
+        "metric": "duplicateSelectors"
+      },
+      "value": 0
+    },
+    {
+      "id": "componentOwnerFiles",
+      "doc": "README.md",
+      "derive": {
+        "kind": "listing"
+      },
+      "value": 51
+    },
+    {
+      "id": "identityPrefixSelectors",
+      "doc": "README.md",
+      "derive": {
+        "kind": "grep",
+        "pattern": "body\\[data-ui=\"identity\"\\]",
+        "count": "matches"
+      },
+      "value": 27
+    },
+    {
+      "id": "identityPrefixFiles",
+      "doc": "README.md",
+      "derive": {
+        "kind": "grep",
+        "pattern": "body\\[data-ui=\"identity\"\\]",
+        "count": "files"
+      },
+      "value": 11
+    },
+    {
+      "id": "baselineSnapshots",
+      "doc": "README.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "snapshots"
+      },
+      "value": 48
+    },
+    {
+      "id": "baselineSnapshots",
+      "doc": "components.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "snapshots"
+      },
+      "value": 48
+    },
+    {
+      "id": "baselineSnapshots",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "snapshots"
+      },
+      "value": 48
+    },
+    {
+      "id": "baselineSnapshots",
+      "doc": "ownership.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "snapshots"
+      },
+      "value": 48
+    },
+    {
+      "id": "baselineRoutes",
+      "doc": "README.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "routes"
+      },
+      "value": 12
+    },
+    {
+      "id": "baselineRoutes",
+      "doc": "components.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "routes"
+      },
+      "value": 12
+    },
+    {
+      "id": "baselineRoutes",
+      "doc": "duplicates.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "routes"
+      },
+      "value": 12
+    },
+    {
+      "id": "baselineRoutes",
+      "doc": "ownership.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "routes"
+      },
+      "value": 12
+    },
+    {
+      "id": "baselineElements",
+      "doc": "README.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "elements"
+      },
+      "value": 17392,
+      "format": "comma"
+    },
+    {
+      "id": "baselineElements",
+      "doc": "components.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "elements"
+      },
+      "value": 17392,
+      "format": "comma"
+    },
+    {
+      "id": "baselineElements",
+      "doc": "ownership.md",
+      "derive": {
+        "kind": "baseline",
+        "field": "elements"
+      },
+      "value": 17392,
+      "format": "comma"
+    }
+  ],
+  "exempt": [
+    {
+      "doc": "README.md",
+      "hash": "df249479e97d334cee3b107ff674bb8d67098bf7",
+      "why": "history: the hover-emulation pass recorded 24 snapshots taken at that time. Re-measured by hand, not by this check."
+    },
+    {
+      "doc": "README.md",
+      "hash": "46734fece8526321918e4de7e595c18293e194ce",
+      "why": "history: 761 declarations moved and 1,021 painted instances were counted over the tier 3 colour change, at that commit."
+    },
+    {
+      "doc": "components.md",
+      "hash": "18d96ef12286880c72b48d31a7ef2064dfb060e2",
+      "why": "history: 285 computed declarations was the measured cost of dropping the h3 prefix at the time of the fold."
+    },
+    {
+      "doc": "components.md",
+      "hash": "cc08f381de2203541cc68724199a3f8a87377435",
+      "why": "occurrence counts measured by hand when that fold landed (16 rules for .mono, 5 for .product-metrics); re-measure by hand if the sheet changes."
+    },
+    {
+      "doc": "duplicates.md",
+      "hash": "d45da7c5cae1400d9fa79db00f21a09b027ddf9b",
+      "why": "history: 44 and 420 declarations were what the guard reported for those folds."
+    },
+    {
+      "doc": "duplicates.md",
+      "hash": "1b6f79093f674e64e33ba2e928129722eabb3d93",
+      "why": "history: the 420-declaration guard result for the footer fold, recorded in the duplicate queue table."
+    },
+    {
+      "doc": "ownership.md",
+      "hash": "ceeb931937e4ad83da01f0c0b0a33d937d85aea0",
+      "why": "history: 1,969 rules was the sheet's rule count at the time of that fold, before the dead sweeps."
+    },
+    {
+      "doc": "ownership.md",
+      "hash": "69bfb4aa3ae3604809d317bcc060fe0d24335208",
+      "why": "history: one guard run on the merged tip, which printed 17,488 rows for that build. The baseline's own row count is checked as baselineElements."
+    },
+    {
+      "doc": "ownership.md",
+      "hash": "4ad9b9677f19b71998133dd345068f82f526649c",
+      "why": "history: 37 non-merge commits were walked in that scope check."
+    }
+  ]
+}

@@ -24,7 +24,9 @@ export default function Select<T extends string>({ label, icon, value, options, 
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
   const pick = (i: number) => {
-    onChange(options[i].value);
+    const option = options[i];
+    if (!option) return;
+    onChange(option.value);
     setOpen(false);
     root.current?.querySelector("button")?.focus();
   };

@@ -1,5 +1,10 @@
 # Code analysis
 
+> **A snapshot, not a live figure.** Every number on this page was measured on the tree at
+> `4a89f04` and belongs to that commit. None of it is maintained as the tree moves; the live
+> figures are the generated ones in `docs/quality.md`, which `npm run docs-quality --check`
+> keeps honest.
+
 State: `main` at `4a89f04`. CSS numbers come from `node scripts/css-audit.mjs --json`, file and line
 counts from the tree at that commit. The quality baseline in `docs/quality.md` is generated from the
 same audit.

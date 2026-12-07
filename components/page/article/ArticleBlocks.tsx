@@ -1,6 +1,6 @@
 import type { Block } from "@/content/types";
 import type { Messages } from "@/i18n";
-import Blocks from "../Blocks";
+import Blocks from "../blocks/Blocks";
 import CtaBanner from "./CtaBanner";
 import FactIcon from "./FactIcon";
 import GameGallery from "../game/GameGallery";

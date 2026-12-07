@@ -2,7 +2,7 @@
 
 import Arrow from "../../shared/Arrow";
 import FeaturedSlider from "../../shared/FeaturedSlider";
-import { KIND_LABELS, seasonLabel, type NewsRow } from "./data";
+import { KIND_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
 
 type Labels = { read: string; published: string; type: string; season: string; dots: string; prev: string; next: string };
 

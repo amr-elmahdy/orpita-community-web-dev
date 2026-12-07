@@ -120,9 +120,10 @@ export function overviewGames(locale: Locale, messages: Messages): OverviewGame[
     const t = g.text.en;
     let placing: OverviewGame["placing"] = null;
     if (g.jam?.overall) placing = { text: `#${formatNumber(g.jam.overall.rank)} overall`, entries: g.jam.entries };
-    else if (g.jam?.categories.length) {
-      const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
-      placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: g.jam.entries };
+    else {
+      const jam = g.jam;
+      const best = [...(jam?.categories ?? [])].sort((a, b) => a.rank - b.rank)[0];
+      if (best && jam) placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: jam.entries };
     }
     const entry = g.jam ? bestRecord(g.jam.overall, g.jam.categories, g.jam.entries) : null;
     const record = entry && {

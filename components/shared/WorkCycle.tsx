@@ -95,13 +95,20 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
             [0, Y],
             [T, Y],
           ];
-    const entries = points.map((p, i) => {
+    const entries: {
+      p: [number, number];
+      a: [number, number];
+      b: [number, number];
+    }[] = [];
+    for (let i = 0; i < points.length; i += 1) {
+      const p = points[i];
       const prev = points[(i + points.length - 1) % points.length];
       const next = points[(i + 1) % points.length];
+      if (!p || !prev || !next) continue;
       const l1 = Math.hypot(prev[0] - p[0], prev[1] - p[1]);
       const l2 = Math.hypot(next[0] - p[0], next[1] - p[1]);
       const r = Math.min(22, l1 / 2, l2 / 2);
-      return {
+      entries.push({
         p,
         a: [
           p[0] + ((prev[0] - p[0]) * r) / l1,
@@ -111,9 +118,11 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
           p[0] + ((next[0] - p[0]) * r) / l2,
           p[1] + ((next[1] - p[1]) * r) / l2,
         ],
-      };
-    });
-    let d = "M" + entries[0].a.join(" ");
+      });
+    }
+    const first = entries[0];
+    if (!first) return;
+    let d = "M" + first.a.join(" ");
     entries.forEach((e) => {
       d += " L" + e.a.join(" ") + " Q" + e.p.join(" ") + " " + e.b.join(" ");
     });
@@ -179,6 +188,8 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
       </svg>
       {phases.map((phase, i) => {
         const active = open === i;
+        const copy = text[i];
+        if (!copy) return null;
         return (
           <div
             className={active ? "work-phase is-active" : "work-phase"}
@@ -200,8 +211,8 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
             >
               <span className="num">{phase.num}</span>
               <span className="tab-name">
-                {text[i].name}
-                {text[i].note && <small className="tab-note">{text[i].note}</small>}
+                {copy.name}
+                {copy.note && <small className="tab-note">{copy.note}</small>}
               </span>
               {phase.icon}
             </button>
@@ -212,8 +223,8 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
               id={`phase-panel-${i}`}
               role="region"
             >
-              <h3>{text[i].title}</h3>
-              {text[i].paragraphs.map((text) => (
+              <h3>{copy.title}</h3>
+              {copy.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
               {phase.extra}
