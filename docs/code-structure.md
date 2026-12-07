@@ -20,7 +20,7 @@ out/                         static HTML, CSS, JS, images
 ## The two layers
 
 **1. The React layer.** Routes in `app/`, components in `components/`, helpers in `lib/`, text in
-`i18n/` and `content/`, numbers in `data/`. It renders the page markup at build time.
+`i18n/` and `content/`, numbers in `content/`. It renders the page markup at build time.
 
 **2. The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) plus `identity-src/` (<!--n:identitySrcFiles-->9<!--/n:identitySrcFiles--> TypeScript
 files, <!--n:identitySrcLines-->522<!--/n:identitySrcLines--> lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
@@ -62,7 +62,7 @@ app/[locale]/<route>/page.tsx
   render components/page/<Area>/<Area>Page.tsx
 ```
 
-`content/` holds game and article bodies (JSON per slug). `data/` holds the home page's numbers,
+`content/` holds game and article bodies (JSON per slug) and the home page's numbers,
 icons and structure. `i18n/` holds every other visible string, typed by `en.ts`, so a missing key
 fails typecheck.
 
@@ -83,7 +83,6 @@ fails typecheck.
 | `app/` | routes, layout, metadata, sitemap, robots | `app/README.md` |
 | `components/` | home sections, page templates, shared chrome | `components/README.md` |
 | `content/` | game and article bodies, one JSON per slug | `content/README.md` |
-| `data/` | home page numbers, phases, roles, story | `data/README.md` |
 | `i18n/` | English strings, typed | `i18n/README.md` |
 | `lib/` | Three.js scenes, formatting, Firebase, site constants | `lib/README.md` |
 | `styles/` | SCSS, ordered by `globals.scss` | `styles/README.md`, `styles/BASELINE.md` |

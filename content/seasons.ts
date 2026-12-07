@@ -14,7 +14,7 @@
  *
  * People:
  * - Season 1's board is as Amr listed it (30 Nov 2026). Season 2 and 3 use the current team board
- *   from data/team.ts (resolved in SeasonsPage).
+ *   from content/team.ts (resolved in SeasonsPage).
  * - Season 2's best members: the 4 Nov 2026 post names 9 members, but the names live in poster
  *   images we could not verify. PENDING AMR: he sends the 9 names, they go into `best` below and
  *   the section appears. Never photos, names only (his standing rule).
@@ -76,7 +76,7 @@ export interface SeasonEntry {
   /** Members that season, as Amr stated it ("22", "48+"). Undefined when not known. */
   members?: string;
   poster?: SeasonPoster;
-  /** Historical board. Undefined means the current team board (data/team.ts). */
+  /** Historical board. Undefined means the current team board (content/team.ts). */
   board?: SeasonBoardMember[];
   /** Extra board members on top of the current team board (e.g. heads who left before S3). */
   boardExtra?: SeasonBoardMember[];

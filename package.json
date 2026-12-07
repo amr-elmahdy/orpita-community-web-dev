@@ -15,7 +15,6 @@
     "test:firestore-rules": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/firestore-rules.mjs\"",
     "test:firestore-audit": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/firestore-audit.mjs\"",
     "test:comment-lifecycle-ui": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/comment-lifecycle-ui.mjs\"",
-    "test:visual": "V43_DIR=../orpita-studio-web/preview-site node tests/compare-with-v43.mjs",
     "serve": "node tests/static-server.mjs out 4100",
     "audit:css": "node scripts/css-audit.mjs",
     "visual:regression": "node tests/visual-regression.mjs",
