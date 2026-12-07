@@ -43,9 +43,10 @@ By layer:
 
 <!-- /generated:quality -->
 
-`!important` reads 19 because the budget counts forced declarations in the built stylesheet. The source
-carries 22 `!important` tokens across 12 files; two of those hits are inside comments, and mixins are not
-expanded in that count. 19 is the figure to quote.
+The `!important` figure counts forced declarations in the built stylesheet, which is what ships. A grep
+over `styles/` is a different measurement: it also reads comments and the notes in `styles/BASELINE.md`,
+and the build expands mixins, so the two counts differ and neither is wrong. Quote the figure in the block
+above, not a grep count.
 
 ## What is left, and why it is left
 
