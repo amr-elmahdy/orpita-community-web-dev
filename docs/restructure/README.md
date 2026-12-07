@@ -21,10 +21,9 @@ This folder is the record. Each lane keeps its own file and edits nobody else's.
 A fold is green when both of these hold.
 
 1. **The built site computes the same values.** A Next build is compared against a saved baseline
-   element by element, in the browser, not in the source. The baseline is 48 page snapshots: 12 routes
+   element by element, in the browser, not in the source. The baseline is <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page snapshots: <!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes
    at 390, 768, 899 and 1280 pixels wide. Elements with a class or an id are keyed by their path, and
-   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is 17,392 elements a run
-   and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
+   so are bare tags such as `dt` or `p`, up to 80 of each tag per route. That is <!--n:baselineElements-->17,392<!--/n:baselineElements--> element rows in the saved baseline, and about 90 seconds including the build. Colour, type, spacing, size, position and shadow are all
    compared, plus `width`, `max-width`, `min-width` and the side margins.
 2. **No moved rule changed its media context.** A declaration that moves from a `below-tablet` block
    into a `below-desktop` block wins the same declaration and applies in a different band, which is a
@@ -49,10 +48,12 @@ change as easily as invent one.
 
 ## Where the numbers stand
 
-Measured on `main` at `2616981`, the tip these notes are stamped against: duplicate selectors **0**,
-files 153 of which 51 are component owner files, rules 2293, lines 13903, forced declarations 18 in the
-built stylesheet and none added by this stage, class selectors that only a page uses 520, and 27 selectors
-that still carry the `body[data-ui="identity"]` prefix across 11 files. The duplicate queue is empty:
+Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
+duplicate selectors **<!--n:duplicateSelectors-->0<!--/n:duplicateSelectors-->**,
+files <!--n:files-->153<!--/n:files--> of which <!--n:componentOwnerFiles-->51<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2293<!--/n:rules-->, lines <!--n:lines-->13903<!--/n:lines-->, forced declarations <!--n:important-->18<!--/n:important--> as
+`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->520<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->27<!--/n:identityPrefixSelectors--> selectors
+that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->11<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
+at `2616981`. The duplicate queue is empty:
 `duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
 each one went.
 
@@ -90,8 +91,9 @@ commit that says what it did.
   while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
   it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
   page, where the mix percentages are identical on both sides.
-- **Forced declarations**: 19 in the built stylesheet against 21 in the audit's source scan. The
-  explanation is in `duplicates.md` so nobody re-opens it.
+- **Forced declarations**: <!--n:important-->18<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
+  against 21 source-side before the dead sweep removed the `.static` forced declaration, which
+  `styles/css-budget.json` records. The explanation of the two measurement methods is in `duplicates.md`.
 
 ## The done test: now works, and back to main
 
