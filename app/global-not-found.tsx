@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import NotFoundPage from '@/components/page/notfound/NotFoundPage';
-import Nav from '@/components/shared/Nav';
-import Footer from '@/components/shared/Footer';
+import PageShell from '@/components/shared/PageShell';
 import { getMessages } from '@/i18n';
+import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
 
 // Served by the host for any address that does not exist (404.html). English for now; links follow the language in the address.
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function GlobalNotFound() {
+  const messages = getMessages('en');
+  /* The same shell every other page wears. The 404 only names its own main class; the background,
+     the skip link, the nav, the landmark and the footer all come from PageShell. */
   return (
-    <html lang="en" dir="ltr">
-      <body id="top" data-ui="identity">
-        <Nav messages={getMessages("en")} joinHref="/en/join/" homeHref="/en/" />
+    <RootDocument lang="en" dir="ltr">
+      <PageShell locale="en" messages={messages} mainClassName="nf">
         <NotFoundPage />
-        <Footer messages={getMessages('en')} />
-      </body>
-    </html>
+      </PageShell>
+    </RootDocument>
   );
 }
-

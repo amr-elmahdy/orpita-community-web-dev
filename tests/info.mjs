@@ -29,6 +29,10 @@ for (const w of [390, 1360]) {
   await page.keyboard.press('Escape'); await sleep(300);
   check(`@${w} Escape closes`, !(await isOpen()));
   check(`@${w} focus returns to the button`, await page.evaluate(() => document.activeElement.classList.contains('btn')));
+  // The scroll lock lifts in the dialog's close event, which the browser can queue behind the paint of
+  // the shot above; a single 300ms sample caught it still locked about one run in four at 1360. Wait for
+  // the event to land, then assert as before: a lock that never lifts still fails.
+  await page.waitForFunction(() => !document.documentElement.classList.contains('gp-locked'), { timeout: 2000 }).catch(() => {});
   check(`@${w} page scroll unlocked`, await page.evaluate(() => !document.documentElement.classList.contains('gp-locked')));
   await page.click('.gp-summary .btn'); await sleep(300);
   await page.click('.gp-close'); await sleep(300);

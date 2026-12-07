@@ -1,7 +1,8 @@
 import type { GameEntry, GameText } from "../../types";
 import type { Locale } from "@/i18n/config";
 import textJson from "./text.json";
-import { ceo } from "../helpers";
+import { facts } from "./facts";
+import { ceo, newsCard } from "../helpers";
 
 /** One game page entry: its words come from ./text.json, its numbers from ./facts.ts. */
 export const entry: GameEntry = {
@@ -13,20 +14,7 @@ export const entry: GameEntry = {
     // The video Amr sent on 5 Dec 2026 (unlisted on the channel). It shows first in the gallery.
     youtube: { id: "uX4JHDtfD9s", title: "The Last Lantern", thumb: "/images/games/the-last-lantern/video-thumb.webp" },
     articleSlug: "gmtk-game-jam-2026",
-    jam: {
-      name: "GMTK Game Jam 2026",
-      url: "https://itch.io/jam/gmtk-jam-2026/rate/4821363",
-      entries: 10514,
-      overall: { rank: 569 }, // 569 of 10,514 = 5.4%, shown as Top 5% (Amr, from the jam ratings spreadsheet)
-      ratings: 94,
-      categories: [
-        { key: "Narrative", rank: 312, score: 3.957 },
-        { key: "Audio", rank: 656, score: 3.702 },
-        { key: "Artwork", rank: 832, score: 4.117 },
-        { key: "Enjoyment", rank: 2257, score: 3.436 },
-        { key: "Creativity", rank: 2304, score: 3.734 },
-      ],
-    },
+    jam: facts.jamResult,
     gallery: [1, 2, 3, 4].map((n) => ({
       src: `/images/games/the-last-lantern/the-last-lantern-screen${n}.webp`,
       width: 1280,
@@ -43,15 +31,6 @@ export const entry: GameEntry = {
       ],
     },
     // Articles tagged with this game on the site (game: 'the-last-lantern' in the article list). Card text from that article.
-    news: [
-      {
-        slug: "gmtk-game-jam-2026",
-        date: "Aug 2026",
-        title: "GMTK Game Jam 2026: The Last Lantern",
-        text: "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%, and was played by more than 200 people.",
-        image: "/images/games/the-last-lantern/the-last-lantern-cover.webp",
-        alt: "The Last Lantern",
-      },
-    ],
+    news: [newsCard("gmtk-game-jam-2026", { text: "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%, and was played by more than 200 people.", image: "/images/games/the-last-lantern/the-last-lantern-cover.webp", alt: "The Last Lantern" })],
     text: textJson as unknown as Record<Locale, GameText>,
 };

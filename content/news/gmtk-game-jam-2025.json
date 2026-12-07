@@ -1,6 +1,18 @@
 {
  "hero": "/images/news/gmtk-game-jam-2025/gmtk-game-jam-2025.webp",
+ "heroSize": [
+  1080,
+  1080
+ ],
+ "heroAlt": "",
  "published": "2025-08",
+ "kind": "event",
+ "season": 1,
+ "featured": 0,
+ "card": {
+  "image": "/images/games/one-more-day/one-more-day-cover.webp",
+  "alt": "Cover art for One More Day, the game Orpita made for GMTK Game Jam 2025"
+ },
  "text": {
   "en": {
    "title": "Orpita joined GMTK 2025",
@@ -72,7 +84,7 @@
     {
      "type": "image",
      "image": {
-      "src": "/images/news/gmtk-game-jam-2025/gake-assets.webp",
+      "src": "/images/news/gmtk-game-jam-2025/game-assets.jpg",
       "width": 1920,
       "height": 724,
       "alt": "Game Development Phase"

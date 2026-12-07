@@ -1,29 +1,54 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useMemo, useRef, type KeyboardEvent } from "react";
 import type { Game } from "@/content/games";
+import metricsFile from "@/public/game-metrics.json";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useStageClock } from "../shared/useStageClock";
 import PauseChip from "../shared/PauseChip";
 import Arrow from "../shared/Arrow";
 import GameDetails from "./GameDetails";
-
-const GAME_DURATION = 6500;
 
 interface MetricsFile {
   schema: number;
   games: {
     id: number;
     playCount?: number;
-    rating?: { value: number; count: number };
+    rating?: { value: number; count: number } | null;
   }[];
+}
+
+/**
+ * Aggregate play counts and ratings, read at build time so the numbers are in the
+ * server HTML instead of arriving after load. A schema this build does not know
+ * leaves the embedded values alone.
+ */
+const METRICS = metricsFile as MetricsFile;
+
+/** Apply the aggregate metrics to the games. Anything missing keeps the embedded value. */
+function withMetrics(games: Game[]): Game[] {
+  if (METRICS.schema !== 1 || !Array.isArray(METRICS.games)) return games;
+  return games.map((g) => {
+    const m = METRICS.games.find((x) => x.id === g.gameId);
+    if (!m) return g;
+    const next = { ...g };
+    if (Number.isInteger(m.playCount) && (m.playCount as number) >= 0)
+      next.playCount = m.playCount as number;
+    const rt = m.rating;
+    if (
+      rt &&
+      Number.isFinite(rt.value) &&
+      rt.value >= 1 &&
+      rt.value <= 5 &&
+      Number.isInteger(rt.count) &&
+      rt.count > 0
+    ) {
+      next.rating = rt;
+    }
+    return next;
+  });
 }
 
 /** Auto-advancing games showcase. Every card and the first dossier are in the server HTML. */
@@ -36,9 +61,8 @@ export default function GamesShowcase({
   t: Messages["games"];
   allGamesHref: string;
 }) {
-  const [list, setList] = useState<Game[]>(initialGames);
-  const [cur, setCur] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
+  const list = useMemo(() => withMetrics(initialGames), [initialGames]);
+  const reducedMotion = useReducedMotion();
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -46,79 +70,13 @@ export default function GamesShowcase({
   const detailsRef = useRef<HTMLElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Clock state lives in refs so the animation loop never re-renders the page.
-  const clock = useRef({
-    cur: 0,
-    remaining: GAME_DURATION,
-    lastTick: 0,
-    visible: false,
-    hovered: false,
-    focused: false,
-    paused: false,
+  const { cur, paused, show, setPaused } = useStageClock({
+    length: list.length,
+    rootRef: sectionRef,
+    stageRef,
+    thumbRefs,
+    reducedMotion,
   });
-
-  const show = useCallback((i: number) => {
-    const c = clock.current;
-    c.cur = i;
-    c.remaining = GAME_DURATION;
-    c.lastTick = 0;
-    setCur(i);
-  }, []);
-
-  const setPaused = useCallback((value: boolean) => {
-    clock.current.paused = value;
-    clock.current.lastTick = 0;
-    setUserPaused(value);
-  }, []);
-
-  // Reduced motion starts paused and follows the preference.
-  useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    if (prefersReducedMotion()) setPaused(true);
-    const onChange = () => setPaused(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [setPaused]);
-
-  // Refresh aggregate metrics when the verified file is available. Embedded values remain the fallback.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const r = await fetch("/game-metrics.json", { cache: "no-cache" });
-        if (!r.ok) return;
-        const data = (await r.json()) as MetricsFile;
-        if (data.schema !== 1 || !Array.isArray(data.games)) return;
-        if (cancelled) return;
-        setList((prev) =>
-          prev.map((g) => {
-            const m = data.games.find((x) => x.id === g.gameId);
-            if (!m) return g;
-            const next = { ...g };
-            if (Number.isInteger(m.playCount) && (m.playCount as number) >= 0)
-              next.playCount = m.playCount as number;
-            const rt = m.rating;
-            if (
-              rt &&
-              Number.isFinite(rt.value) &&
-              rt.value >= 1 &&
-              rt.value <= 5 &&
-              Number.isInteger(rt.count) &&
-              rt.count > 0
-            ) {
-              next.rating = rt;
-            }
-            return next;
-          }),
-        );
-      } catch {
-        /* Embedded last-good values remain available. */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Size the dossier to the stage + thumbnails on desktop.
   useEffect(() => {
@@ -143,78 +101,6 @@ export default function GamesShowcase({
       removeEventListener("resize", size);
     };
   }, []);
-
-  // Auto-advance clock with per-thumbnail progress.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
-    const c = clock.current;
-    let raf = 0;
-    const progress = () => {
-      const elapsed = 1 - c.remaining / GAME_DURATION;
-      thumbRefs.current.forEach((t, k) =>
-        t?.style.setProperty(
-          "--game-progress",
-          String(k === c.cur ? elapsed : 0),
-        ),
-      );
-    };
-    const tick = (t: number) => {
-      const running =
-        !c.paused && c.visible && !c.hovered && !c.focused && !document.hidden;
-      if (running && c.lastTick) {
-        c.remaining = Math.max(0, c.remaining - (t - c.lastTick));
-        if (c.remaining === 0) show((c.cur + 1) % initialGames.length);
-      }
-      c.lastTick = running ? t : 0;
-      progress();
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
-    const io = new IntersectionObserver(
-      ([e]) => {
-        c.visible = e.isIntersecting;
-        c.lastTick = 0;
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(stage);
-
-    const reset = () => (c.lastTick = 0);
-    const onEnter = () => {
-      c.hovered = true;
-      reset();
-    };
-    const onLeave = () => {
-      c.hovered = false;
-      reset();
-    };
-    const onFocusIn = () => {
-      c.focused = true;
-      setPaused(true);
-    };
-    const onFocusOut = () =>
-      queueMicrotask(() => {
-        c.focused = section.contains(document.activeElement);
-        reset();
-      });
-    section.addEventListener("pointerenter", onEnter);
-    section.addEventListener("pointerleave", onLeave);
-    section.addEventListener("focusin", onFocusIn);
-    section.addEventListener("focusout", onFocusOut);
-    document.addEventListener("visibilitychange", reset);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      section.removeEventListener("pointerenter", onEnter);
-      section.removeEventListener("pointerleave", onLeave);
-      section.removeEventListener("focusin", onFocusIn);
-      section.removeEventListener("focusout", onFocusOut);
-      document.removeEventListener("visibilitychange", reset);
-    };
-  }, [show, setPaused, initialGames.length]);
 
   const onThumbKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = list.length;
@@ -267,7 +153,7 @@ export default function GamesShowcase({
                   </div>
                 </div>
               ))}
-              <PauseChip paused={userPaused} onToggle={() => setPaused(!userPaused)} pauseLabel={t.pause} resumeLabel={t.resume} />
+              <PauseChip paused={paused} onToggle={() => setPaused(!paused)} pauseLabel={t.pause} resumeLabel={t.resume} />
             </div>
             <div className="gthumbs" id="gth" ref={thumbsRef}>
               {list.map((g, i) => (

@@ -11,11 +11,6 @@
 .glass:after {
   display: none;
 }
-@keyframes spin {
-  to {
-    --a: 360deg;
-  }
-}
 .sp:before {
   content: "";
   position: absolute;

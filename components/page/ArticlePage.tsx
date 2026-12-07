@@ -22,7 +22,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const railFacts = firstFacts && firstFacts.type === "facts" ? firstFacts.facts.map((x) => ({ label: x.label, value: x.value })) : [];
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp cp-article ar" bgClassName="ar-bg" beforeNav={<ScrollProgress />}>
+      <PageShell locale={locale} messages={messages} path={`news/${article.slug}/`} mainClassName="cp cp-article ar" bgClassName="ar-bg" beforeNav={<ScrollProgress />}>
         <header className={blocks[0]?.type === "facts" ? "ar-hero has-lead" : "ar-hero"}>
           <div className="ar-hero-media" aria-hidden="true">
             <img className="ar-hero-img" src={article.hero.src} width={article.hero.width} height={article.hero.height} alt="" />

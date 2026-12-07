@@ -1,183 +1,122 @@
 # Code analysis
 
-State: `main` at `296169cc` (after the phase 5 merges). Numbers come from the repo's own audit
-(`node scripts/css-audit.mjs`) and from reading the source at that commit.
+State: `main` at `4a89f04`. CSS numbers come from `node scripts/css-audit.mjs --json`, file and line
+counts from the tree at that commit. The quality baseline in `docs/quality.md` is generated from the
+same audit.
 
 ## What the project is
 
-A Next.js 16 App Router site in TypeScript with SCSS, exported as static HTML (`output: 'export'`)
-and served from Firebase Hosting. Two code layers live side by side:
+A Next.js 16 App Router site in TypeScript with SCSS, exported as static HTML (`output: 'export'`) and
+served from Firebase Hosting. Two code layers live side by side:
 
-1. **The React layer.** `app/`, `components/`, `lib/`, `data/`, `content/`, `i18n/`. Pages are
-   server components rendered at build time; client components are opted in one file at a time.
-2. **The identity layer.** `styles/identity/` (13 SCSS partials) and `identity-src/`
-   (26 TypeScript files, 5,498 lines) which `scripts/build-identity.mjs` joins and transpiles into
-   `public/identity/{boot,home,site,uc}.js`. It carries the navigation, the footer, the theme
-   overrides, the hover rules and the work-tab SVG.
-
-The second layer is why the CSS is hard to read. It was written to override the first layer from
-outside, so almost every rule in it exists to beat a rule in the React layer.
+1. **The React layer.** `app/`, `components/`, `lib/`, `data/`, `content/`, `i18n/`. Pages are server
+   components rendered at build time; client components opt in one file at a time.
+2. **The identity layer.** `styles/identity/` (31 SCSS partials) and `identity-src/` (9 TypeScript
+   files, 518 lines) which `scripts/build-identity.mjs` joins and transpiles into
+   `public/identity/{boot,home,site,uc}.js`. It carries the navigation, the footer, the theme overrides,
+   the hover rules and the work-tab SVG.
 
 ## Size
 
 | Area | Files | Lines |
 | --- | --- | --- |
-| `styles/` SCSS | 57 | 15,126 |
-| `identity-src/` TS | 26 | 5,498 |
-| `components/` TSX | 85 | 7,975 |
-| `data/` | 11 | 2,826 |
-| `content/` | 15 | 2,479 |
-| `lib/` | 22 | 1,730 |
-| `tests/` | 19 | 1,237 |
-| `i18n/` | 5 | 519 |
-| `scripts/` | 8 | 452 |
-| `.github/workflows/` | 8 | 278 |
+| `styles/` SCSS | 177 | 14,246 |
+| `identity-src/` TS | 9 | 518 |
+| `components/` TSX | 94 | 7,310 |
+| `data/` | 5 | 534 |
+| `content/` | 29 | 2,046 |
+| `lib/` | 22 | 1,838 |
+| `tests/` | 32 | 15,093 |
+| `i18n/` | 4 | 243 |
+| `scripts/` | 17 | 2,967 |
+| `.github/workflows/` | 3 | 113 |
 
-57 style files hold 2,825 rules over 624 global class names. 148 TypeScript files hold 13,155 lines,
-of which 39 files are client components.
+177 style files hold 2,352 rules over 525 global class names. 175 TypeScript files hold 11,889 lines,
+of which 42 are client components.
 
 ## The CSS layer, by layer
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
-| `base/` | 6 | 810 | 21 |
-| `home/` | 9 | 4,576 | 118 |
-| `identity/` | 16 | 3,030 | 474 |
-| `pages/` | 26 | 6,710 | 44 |
-
-The identity layer is 20% of the CSS and 72% of the `!important`.
+| `base/` | 10 | 843 | 2 |
+| `components/` | 58 | 5,125 | 11 |
+| `entry/` | 1 | 137 | 0 |
+| `home/` | 26 | 1,163 | 2 |
+| `identity/` | 31 | 1,001 | 0 |
+| `pages/` | 51 | 5,977 | 4 |
 
 ### The five biggest files
 
 | File | Lines |
 | --- | --- |
-| `styles/home/_hero.scss` | 1,173 |
-| `styles/home/_work-cycle.scss` | 999 |
-| `styles/home/_story.scss` | 953 |
-| `styles/pages/game/_ratings.scss` | 815 |
-| `styles/pages/join/_join.scss` | 728 |
+| `styles/components/_button-overrides.scss` | 435 |
+| `styles/components/_elements.scss` | 424 |
+| `styles/components/_work-tabs.scss` | 349 |
+| `styles/pages/game/_hero.scss` | 332 |
+| `styles/pages/notfound/_notfound.scss` | 321 |
 
 ### `!important`
 
-657 uses across 31 files. The identity layer holds most of them:
+22 tokens across 12 files, and 19 forced declarations in the built stylesheet, which is the figure the
+budget holds. Two of the 22 are inside comments, and the source count does not expand mixins. The
+identity layer holds none of them now; `components/` holds 11.
 
-`_glass-tabs` 128, `_page-theme` 109, `_closing-cta` 58, `_join-card` 40,
-`_footer-and-navbar` 27, `_hero-overrides` 21, `_chips-spacing` 21, `_static-art` 18.
+### `:has()`
 
-`!important` is doing two different jobs there: overriding the React layer (fixable by scoping) and
-overriding the identity layer itself (a sign that file order, not intent, decides the winner).
+The audit counts 0 `:has()` gate selectors: the `body:has(.hero9, nav)` page gate became
+`body[data-ui="identity"]`, set once on `<body>` in the locale layout, with the same specificity.
 
-### The `:has()` gate
-
-446 `:has()` selectors across 18 files, with a single gate:
-
-- `body:has(.hero9, nav)` - "this is the home page"
-
-That is the identity layer's whole page-scoping mechanism: instead of a page class or a data
-attribute on `<body>`, every rule is written as a descendant of a `:has()` test on the document
-body. It costs selector matching on every style recalculation, it makes specificity unpredictable,
-and it means a rule cannot be read without knowing what the page markup contains.
-
-`_page-theme` alone has 129 of them, `_glass-tabs` 97, `_closing-cta` 52,
-`_06-cta-and-join-card` 35, `_08-hover-and-cards` 27.
-
-### Specificity hacks
-
-The audit counts 0 id hacks. It counted 29 at the start: `#zz` and `#zy` are ids that exist nowhere in the
-markup, written into a selector only to raise its specificity above a competing rule. The worst of them was
-
-```scss
-body:has(.hero9, nav) main > :is(.hero9, #zz) + :is(.mq, #zy)
-```
-
-Eight compound levels deep, and nothing in it says what it styles. All 29 are gone. The `body:has(...)`
-gate became `body[data-ui="identity"]` with the same specificity, so the rules that only needed `#zz` to
-outrank that gate lost the id without losing a winner. The two that were genuinely outranking a
-sibling rule were resolved by fixing the sibling rather than keeping the boost: the `.mq` ticker was
-dropped from the two spacing lists that would otherwise have applied their padding reset to it once the
-boost was gone, and it keeps the margin it had from the one sibling rule that already covered it.
-
-Every removal was checked with the pixel guard at 320 / 390 / 1280 on home and join. The
-hover-only rules cannot show up in a static capture, so those were checked against the compiled CSS
-instead: no rule declaring `translate` or `box-shadow` on `.nc`, `.closing-path`, `.game-dossier` or
-`.work-panel` can outrank them now.
+Seven ordinary `:has()` selectors remain, each tied to markup it sits next to: `nav > a:has(> img)` in
+`identity/_phone-fixes`, `nav:has(.orp-nm) .nl` in `components/_site-nav`, three `.gp-stats:has(.gp-stat-jam)`
+rules in `pages/game/_hero`, `.gp-comment:has(.gp-comment-form)` in `pages/game/comments/_entry`, and
+`.cp-figures:has(figure:nth-child(2))` in `pages/_shell`. They are not a page-scoping mechanism.
 
 ### Duplicate selectors
 
-- The audit counts 152 selectors defined in more than one file. Part of that count is keyframe steps
-  (`to`, `100%`, `50%`) which are not duplicates at all; the real class collisions are 130.
-- The worst collisions: `.info`, `.gt`, `.gs`, `.gside`, `.gstage`, `.gthumbs` (four files each,
-  across `_desktop`, `_sections`, `games/_details`, `games/_detail-schema`), and `.sh` (three files).
-  `body:has(.hero9` itself is repeated across 14 files.
-- **46 files define the same selector more than once internally.** `_work-cycle` repeats 48
-  distinct selectors in 146 blocks, `_story` 42 in 120, `_hero` 35 in 111, `game/_ratings` 28 in 86.
+The audit reports 0: a selector written in the same media context in two or more files. It counted 171
+before the 2026-12-06 parser fix, most of which were `@include` lines, keyframe steps and fragments of
+multi-line selector lists rather than selectors.
 
-A selector repeated inside different media queries is legitimate. At this density, though, the file
-no longer tells you the final value; you have to resolve the cascade in your head or in DevTools.
+What is left in the cascade is the override architecture: `base/` sets a rule and `home/` or `identity/`
+overrides part of it later. That is documented in `docs/quality.md` rather than restructured.
 
-### Tokens are only half used
+### Tokens
 
-`styles/base/_tokens.scss` is 108 lines and defines 11 font sizes, 10 spaces, 7 z-indexes,
-6 radii, 3 breakpoints and 2 font families, 647 token references in all.
+`styles/base/_tokens.scss` owns the scale. The tree holds 687 token references, 141 hex literals (all
+141 distinct) and 3 `rgba()`. Font sizes: 54 distinct, 285 written in `px`. Radii: 16 distinct. z-index:
+18 distinct. Breakpoints: 10 distinct, reached through 309 mixin media calls and 32 raw `@media` blocks.
 
-What the tokens do not cover:
-
-- **Colour.** 766 hex literals, 397 distinct, plus 202 `rgba()`. `#fff` 93 times, `#000` 44, then a
-  family of twelve white-alpha variants (`#ffffff14` 20, `#ffffff1f` 19, `#ffffff12` 16,
-  `#ffffff05` 11 and so on). There is no colour token set.
-- **Font size.** 76 distinct values, 354 of them written in `px` rather than through a token.
-- **Radius.** 22 distinct values, most of them tokens, plus `50%` 38 times and `999px` 7 times.
-- **z-index.** 21 distinct values, mostly tokens, plus raw `2`, `3`, `5`, `60`, `-2`.
-
-### Breakpoints
-
-30 raw `@media` blocks and 162 mixin media, over 12 distinct breakpoints. It was 98 raw and 33 mixin
-over 15: the boundary used to be written both ways (`max-width: 759px` 20 times and `min-width: 760px`
-8 times, `max-width: 899px` 3 times and `min-width: 900px` 10 times), and every one of those is now a
-mixin call. `styles/base/_tokens.scss` owns the scale: `below-tablet` (759), `tablet-up` (760),
-`below-desktop` (899), `desktop-up` (900), `small-screen` (350), `reduced-motion`, and the pointer
-capability set `hover`, `hover-pointer`, `motion-ok`, `hover-motion`.
-
-What is left is deliberate: one-off widths at 520, 560, 640, 700, 860, 1000, 1024, 1100 and 1600,
-which are single-use and would only hide their number behind a name, and three queries that combine
-hover with a width.
+The raw blocks are single-use widths and a few queries that combine hover with a width; folding them
+into the scale moves layout at exactly those widths.
 
 ## The component layer
 
-- 39 of 148 TypeScript files are client components. The split is deliberate and documented.
-- Largest files: `components/home/GamesShowcase.tsx` 316, `components/page/seasons/SeasonTabs.tsx` 316,
-  `identity-src/shared/workflow-outline.ts` 286,
-  `components/page/game/AvatarGlyphs.tsx` 281, `data/phases.tsx` 268.
-- No `any` in the codebase, no `TODO` or `FIXME` markers, four `console` calls (three in hero
-  animation components, one in `lib/app-check.ts`).
-- Text never lives in components. `i18n/` holds the English strings; `content/`
-  holds the game and article bodies.
+- 42 of 175 TypeScript files are client components.
+- Largest files: `components/page/seasons/SeasonTabs.tsx` 336, `identity-src/shared/workflow-outline.ts`
+  306, `components/home/GamesShowcase.tsx` 304, `components/page/game/AvatarGlyphs.tsx` 281,
+  `components/page/game/Comments.tsx` 247.
+- Four `console` calls in `components/`, `lib/` and `app/` together.
+- Text lives in `i18n/` and `content/`, never inside a component.
 
 ### Naming
 
 `components/` follows its own rules well: one component per file, file name equals component name,
-class prefixes per area (`gp-` game page, `ar-` article, `gm-` games overview).
+class prefixes per area (`gp-` game page, `ar-` article, `gm-` games overview). The home components do
+not: their classes are two or three letters (`.gt`, `.gs`, `.gside`, `.gthumbs`, `.mq`, `.h9-*`), which
+is where cross-file collisions come from. Renaming them is a component change, so it is left open in
+`docs/quality.md`.
 
-The home components do not. Their classes are two or three letters: `.gt`, `.gs`, `.gside`,
-`.gthumbs`, `.sh`, `.fl`, `.ti`, `.tl`, `.r2`, `.c1` to `.c4`, `.mq`, `.h9-*`. That is where the
-cross-file collisions come from, and three of them (`.fl`, `.ti`, `.tl`) do not appear in any TSX
-file at all.
-
-16 identity style files used to carry a sequence number (`_01-base-identity` to `_16-phone-fixes`)
-and two carried a version suffix (`_07-footer-and-navbar-v14`, `_11-tab-art-css-v21`). The number said when
-a file arrived, not what it does. Phase 11 of `docs/refactor-plan.md` renamed all sixteen to their purpose
-(`_page-theme`, `_glass-tabs`, `_closing-cta`, `_buttons`, `_hero-overrides`, `_join-card`, `_footer-and-navbar`,
-`_hover-and-cards`, `_footer-flush`, `_chips-spacing`, `_tab-art`, `_webgl-canvas`, `_nav-groups`, `_static-art`,
-`_nav-direct-links`, `_phone-fixes`), and `styles/globals.scss` imports them in the same order as before, so the
-cascade is unchanged. Three of those partials are gone now: `_tab-art`, `_webgl-canvas` and `_static-art`
-went with the WebGL work-tab art, which is one plain SVG in `components/home/WorkArt.tsx`.
+The identity partials are named for what they do (`_page-theme`, `_glass-tabs`, `_closing-cta`,
+`_buttons`, `_hero-overrides`, `_join-card`, `_footer-and-navbar`, `_footer-flush`, `_chips-spacing`,
+`_nav-groups`, `_nav-direct-links`, `_phone-fixes`), and `styles/globals.scss` imports them in a fixed
+order, which is the cascade.
 
 ## Route layer
 
 The page list lives in `lib/routes.ts`: `PAGES` holds every page with a folder under `app/[locale]/`
 (path, sitemap flag, component, nav label), and `BUILT_PATHS` and `SITEMAP_PATHS` are derived from it.
 `scripts/check-routes.mjs` fails the build when the folders and that list disagree. The list is not
-repeated here; a copy in prose drifts, and this section used to be one.
+repeated here; a copy in prose drifts.
 
 The routing notes that do not fit in a list:
 
@@ -190,27 +129,16 @@ The routing notes that do not fit in a list:
 
 ## Documentation drift
 
-The folder READMEs are unusually good: `app`, `components`, `content`, `data`, `i18n`, `lib`,
-`scripts`, `styles`, `tests` and `identity-src` each explain their structure and how to add a game,
-an article, a style or a block type. Two are out of date:
-
-- The root `README.md` describes `app/` as "routes: layout (metadata, JSON-LD, noindex), home,
-  games, news". There are twelve.
-- `app/README.md` lists only home, games and news, and does not mention `about`,
-  `contact`, `join`, `privacy`, `seasons` or `under-construction`.
-
-There is no document that describes the site as a whole: no site map, no architecture overview, and
-no quality baseline to hold the numbers above from creeping back up.
+The folder READMEs explain their own structure and how to add a game, an article, a style or a block
+type. The numbers that used to drift were the ones in prose: `docs/quality.md` now generates its tables
+from `styles/css-budget.json` through `scripts/docs-quality.mjs`, so the baseline cannot disagree with
+the budget the audit enforces.
 
 ## What this costs
 
-- **Reading cost.** To know what a page looks like you resolve 130 cross-file collisions, 46 files
-  of internal repeats and 446 `:has()` gates in your head.
-- **Change cost.** Every new rule in the identity layer has to out-specify an existing one, which is
-  how `!important` and `#zz` accumulate.
-- **Browser cost.** 446 `:has()` selectors are matched on every style recalculation. On a mid-range
-  phone that is measurable.
-- **Regression risk.** The audit script does gate CI (`npm run audit:css -- --check` is the first
-  step of `.github/workflows/ci.yml`), but its budget file is loose: it allows 74 files, 15,159
-  lines, 671 `!important` and 463 `:has()` against actuals of 57, 15,126, 657 and 446. The budget
-  was written above the real numbers, so nothing currently pushes them down.
+- **Reading cost.** To know what a page looks like you resolve the base/override layering and the file
+  order in `styles/globals.scss` in your head or in DevTools.
+- **Change cost.** A new rule that has to beat an existing one either lands later in the cascade or
+  pays for it with specificity.
+- **Regression risk.** The audit gates CI (`npm run audit:css -- --check`), and the budget is pinned to
+  the real numbers, so a new rule, colour, selector or media query has to be paid for by removing one.

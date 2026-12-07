@@ -21,7 +21,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
   const images = game.gallery.map((img, i) => ({ ...img, alt: t.alts[i] ?? "" }));
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gp">
+      <PageShell locale={locale} messages={messages} path={`games/${game.slug}/`} mainClassName="cp gp">
         <GameHero game={game} platforms={facts.platforms} locale={locale} messages={messages} />
         <QuickStats game={game} facts={facts} messages={messages} />
         <GameGallery video={game.youtube} images={images} messages={messages} />

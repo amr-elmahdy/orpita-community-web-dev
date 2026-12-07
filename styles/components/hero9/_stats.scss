@@ -1,0 +1,14 @@
+// The hero's the stat labels under the buttons.
+// Split out of components/_hero9.scss; the order of the @use lines there is the
+// order these rules compile in, so keep it when you add a concern.
+
+@use "../../base/tokens" as *;
+
+.hero9 .h21-stats span {
+  font-size: $fs-xs;
+  line-height: 1.35;
+}
+
+.hero9 .h21-stats span {
+  color: var(--mute);
+}

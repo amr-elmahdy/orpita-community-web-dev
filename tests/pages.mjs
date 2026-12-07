@@ -37,7 +37,12 @@ for (const locale of ['en']) for (const [path, name] of pages) for (const w of [
   check(`${t} robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /index/.test(info.robots || '') : /noindex/.test(info.robots || ''));
   check(`${t} no horizontal overflow`, info.sw <= info.cw, `${info.sw}/${info.cw}`);
   check(`${t} no broken images`, info.broken === 0);
-  check(`${t} no console errors`, errors.length === 0, errors.join(' | '));
+  // A report-only CSP notice is the embedded frame (the reCAPTCHA anchor on the article page) describing
+  // its own policy: the browser logs it and takes no action, and it arrives or not depending on how fast
+  // the frame loads. Only that notice is filtered; any other console error, page error or failed response
+  // still fails the check.
+  const real = errors.filter((e) => !/\[Report Only\]|report-only Content Security Policy/i.test(e));
+  check(`${t} no console errors`, real.length === 0, real.join(' | '));
   await page.screenshot({ path: `${shots}/${locale}-${name}-${w}.png`, fullPage: true });
   await page.screenshot({ path: `${shots}/${locale}-${name}-${w}-top.png` });
   await page.close();

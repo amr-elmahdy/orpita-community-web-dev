@@ -1,7 +1,0 @@
-// Barrel for the identity glass tabs, split from one 396-line file.
-// The @use order is the original rule order. tab-shapes was folded into
-// styles/components/_roles-grid.scss, the owner of every #who-can-join rule.
-@use "surfaces";
-@use "pills";
-@use "work-panels";
-@use "timeline-and-join";

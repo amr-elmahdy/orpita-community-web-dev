@@ -2,7 +2,7 @@ import type { GameEntry, GameFacts, Platform } from "../types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
-import { RECORD_LIMIT, topPercent } from "@/lib/game-stats";
+import { bestRecord } from "@/lib/game-stats";
 import { formatNumber } from "@/lib/format";
 import { entry as theLastLantern } from "./the-last-lantern/entry";
 import { entry as oneMoreDay } from "./one-more-day/entry";
@@ -14,6 +14,12 @@ import { facts as catastropheFacts } from "./catastrophe/facts";
 import { facts as theLastLanternFacts } from "./the-last-lantern/facts";
 import { facts as rewindFacts } from "./rewind/facts";
 import { facts as oneMoreDayFacts } from "./one-more-day/facts";
+import { jamBadge as finalNoticeBadge } from "./final-notice/facts";
+import { jamBadge as catastropheBadge } from "./catastrophe/facts";
+import { jamBadge as theLastLanternBadge } from "./the-last-lantern/facts";
+import { jamBadge as rewindBadge } from "./rewind/facts";
+import { jamBadge as oneMoreDayBadge } from "./one-more-day/facts";
+import type { JamBadge } from "@/lib/jams";
 import featuredJson from "./featured.json";
 
 /**
@@ -27,6 +33,21 @@ export const gameFacts: GameFacts[] = [finalNoticeFacts, catastropheFacts, theLa
 
 /** Verified facts for one game (platforms, plays, rating, jam ranks), or undefined when the game is unknown. */
 export const getGameFacts = (slug: string): GameFacts | undefined => gameFacts.find((f) => f.slug === slug);
+
+/** The jam each game was made for, with its logo, read by the QuickStats row as the logo's alt and title.
+ * The badge lives in each game's own facts.ts; this only pairs it with that game's slug, the same way
+ * getGameFacts pairs the facts, so there is no second list of jams to keep in step. */
+const JAM_BADGES: Record<string, JamBadge> = Object.fromEntries(
+  [
+    [finalNoticeFacts.slug, finalNoticeBadge],
+    [catastropheFacts.slug, catastropheBadge],
+    [theLastLanternFacts.slug, theLastLanternBadge],
+    [rewindFacts.slug, rewindBadge],
+    [oneMoreDayFacts.slug, oneMoreDayBadge],
+  ] as [string, JamBadge][],
+);
+
+export const jamBadgeOf = (slug: string): JamBadge | null => JAM_BADGES[slug] ?? null;
 
 /** One game on the home page: the verified numbers plus the short card text. */
 export interface Game extends GameFacts {
@@ -92,7 +113,7 @@ export interface OverviewGame {
 export const FEATURED: string[] = featuredJson;
 
 /** Everything the overview page shows, built from the same verified data as the game pages. */
-export function overviewGames(locale: Locale): OverviewGame[] {
+export function overviewGames(locale: Locale, messages: Messages): OverviewGame[] {
   return games.map((g) => {
     const f = getGameFacts(g.slug);
     if (!f) throw new Error(`No verified facts for "${g.slug}"`);
@@ -103,13 +124,12 @@ export function overviewGames(locale: Locale): OverviewGame[] {
       const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
       placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: g.jam.entries };
     }
-    let record: OverviewGame["record"] = null;
-    if (g.jam?.overall && topPercent(g.jam.overall.rank, g.jam.entries) <= RECORD_LIMIT) {
-      record = { top: topPercent(g.jam.overall.rank, g.jam.entries), rank: g.jam.overall.rank, label: "Overall" };
-    } else if (g.jam?.categories.length) {
-      const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
-      if (topPercent(best.rank, g.jam.entries) <= RECORD_LIMIT) record = { top: topPercent(best.rank, g.jam.entries), rank: best.rank, label: best.key };
-    }
+    const entry = g.jam ? bestRecord(g.jam.overall, g.jam.categories, g.jam.entries) : null;
+    const record = entry && {
+      top: entry.top,
+      rank: entry.rank,
+      label: entry.key === null ? messages.games.overall : messages.games.categories[entry.key as keyof Messages["games"]["categories"]] ?? entry.key,
+    };
     return {
       slug: g.slug,
       title: g.title,

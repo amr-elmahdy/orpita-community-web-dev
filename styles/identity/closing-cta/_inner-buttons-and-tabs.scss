@@ -1,6 +1,0 @@
-// Split out of styles/identity/_closing-cta.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
-@use "../../base/closing-card" as *;
-
-// The shared border reset lives in components/_button-overrides.scss, which owns the list.

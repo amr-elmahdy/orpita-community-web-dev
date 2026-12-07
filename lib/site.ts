@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
 import { articles, games } from '@/content';
 import { BUILT_PATHS, PAGES, type PageRoute } from '@/lib/routes';
-import type { Messages } from '@/i18n';
+import { headMetadata } from '@/lib/head';
+import { getMessages } from '@/i18n';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
 export type SocialChannel = { name: string; url: string };
@@ -63,6 +64,17 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   pageLink('about/'),
 ];
 
+/**
+ * The nav link a page belongs to, so the bar can mark it current: the page's own
+ * link, or the section it sits in (a game page marks Games, an article marks
+ * News). Undefined for a page in no section, such as the legal pages, Join and
+ * the 404, where the bar marks nothing.
+ */
+export const navSectionFor = (path: string): string | undefined => {
+  const url = `/en/${path}`;
+  return NAV_LINKS.find((link) => url === link.href || url.startsWith(link.href))?.href;
+};
+
 /** The footer columns, in order. */
 export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
@@ -118,67 +130,37 @@ export const pageUrl = (locale: Locale, path: string): string =>
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
 
-export function jsonLdFor(locale: Locale, messages: Messages) {
-  const url = canonicalFor(locale);
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE.origin}/#organization`,
-        name: 'Orpita Community',
-        url,
-        description: messages.meta.organizationDescription,
-        email: SITE.email,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE.origin}/#website`,
-        url,
-        name: 'Orpita Community',
-        publisher: { '@id': `${SITE.origin}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: messages.meta.title,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE.origin}/#website` },
-        about: { '@id': `${SITE.origin}/#organization` },
-      },
-    ],
-  };
-}
-
 /** One static params list for every [locale] route. */
 export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
 
 /** generateMetadata for the simple [locale] routes: validates the locale, then pageMetadata. */
 export async function localeMetadata(
   params: Promise<{ locale: string }>,
-  opts: { path: string; title: string; description: string; image: string; type: 'article' | 'website' },
+  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' },
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   return pageMetadata({ locale, ...opts });
 }
 
-/** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */
-export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: string; type: 'article' | 'website' }) {
+/** The share card image: the file the page already shows, with its real size so a scraper can lay the card out. */
+export type CardImage = { src: string; width: number; height: number; alt?: string };
+
+/** Metadata shared by every inner page: one title rule, canonical, both languages, the full social card, noindex on previews. */
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' }) {
   const { locale, path, title, description, image, type } = opts;
-  const url = `${SITE.origin}/${locale}/${path}`;
-  const img = `${SITE.assetOrigin}${image}`;
-  return {
-    title: `${title} | Orpita Community`,
+  const { meta } = getMessages(locale);
+  /* Append the site name unless the page's own title already carries the brand, so /about does not read it twice. */
+  const branded = title.includes(meta.siteName) ? title : `${title} | ${meta.siteName}`;
+  return headMetadata({
+    title: branded,
     description,
-    robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
-    alternates: {
-      /* The site is English-only: the canonical is the English page. */
-      canonical: `${SITE.origin}/en/${path}`,
-      languages: { en: `${SITE.origin}/en/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
-    },
-    openGraph: { type, siteName: 'Orpita Community', title, description, url, images: [{ url: img }] },
-    twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
-  };
+    canonical: `${SITE.origin}/en/${path}`,
+    ogUrl: `${SITE.origin}/${locale}/${path}`,
+    image: { url: `${SITE.assetOrigin}${image.src}`, width: image.width, height: image.height, alt: image.alt ?? title },
+    type,
+    ogLocale: meta.ogLocale,
+    siteName: meta.siteName,
+    indexable: INDEXABLE,
+  });
 }

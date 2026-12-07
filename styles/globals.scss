@@ -56,16 +56,9 @@
 
 // The identity layer, last: it overrides what the pages above set.
 @use "identity/page-theme" as page-theme;
-@use "identity/glass-tabs" as glass-tabs;
-@use "identity/closing-cta" as closing-cta;
 @use "identity/buttons" as buttons;
 @use "identity/hero-overrides" as hero-overrides;
-@use "identity/join-card" as join-card;
-@use "identity/footer-and-navbar" as footer-and-navbar;
-@use "identity/footer-flush" as footer-flush;
 @use "identity/chips-spacing" as chips-spacing;
-@use "identity/nav-groups" as nav-groups;
-@use "identity/nav-direct-links" as nav-direct-links;
 @use "identity/phone-fixes" as phone-fixes;
 
 // The component layer, last of all: one file per component, the only place that
@@ -81,11 +74,11 @@
 @use "components/work-tabs";
 @use "components/ticker-toggle";
 @use "components/hero-pause";
-@use "components/hero-scroll-cue";
 @use "components/story-cards";
 @use "components/work-panels";
 @use "components/phase-art";
 @use "components/season-cycle";
+@use "components/page-hero";
 @use "components/work-mini-mascot";
 @use "components/site-nav";
 @use "components/site-footer";
@@ -125,7 +118,6 @@
 
 @use "components/work-heading";
 
-@use "components/hero-shell";
 
 @use "components/mono-labels";
 
@@ -133,6 +125,6 @@
 
 @use "components/news-card-text";
 
-@use "components/stat-label";
 
+@use "components/hero9";
 @use "components/hover-lift";

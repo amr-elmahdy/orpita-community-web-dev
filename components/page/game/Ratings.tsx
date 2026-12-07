@@ -73,7 +73,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
   const genAvg = genVals.length ? genVals.reduce((a, b) => a + b, 0) / genVals.length : null;
   const overallTop = jam?.overall ? topPercent(jam.overall.rank, jam.entries) : null;
   const catAvg = jam && jam.categories.length ? jam.categories.reduce((a, c) => a + c.score, 0) / jam.categories.length : 0;
-  const bigValue = rating && jam?.ratings != null ? rating.value : catAvg;
+  const bigValue = rating && jam?.overall ? rating.value : catAvg;
   const records = jam
     ? [
         ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
@@ -117,7 +117,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                 </li>
               ))}
             </ul>
-            {(rating && jam.ratings != null) || jam.categories.length > 0 ? (
+            {rating || jam.categories.length > 0 ? (
               <div className="gp-overall" role="group" aria-label={messages.pages.overallRating}>
                 <div className="gp-big-star">
                   <LiquidStar value={bigValue} size={104} />
@@ -126,7 +126,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                     <span> / 5</span>
                   </b>
                 </div>
-                <small>{rating && jam.ratings != null ? fill(messages.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
+                <small>{rating && jam.overall ? fill(messages.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
               </div>
             ) : null}
             {overallTop !== null && overallTop <= RECORD_LIMIT && jam.overall && (

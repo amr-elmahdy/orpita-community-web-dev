@@ -1,6 +1,18 @@
 {
  "hero": "/images/story/a-community-partnership.webp",
+ "heroSize": [
+  720,
+  540
+ ],
+ "heroAlt": "",
  "published": "2026-08-24",
+ "kind": "event",
+ "season": 2,
+ "featured": 2,
+ "card": {
+  "image": "/images/story/a-community-partnership.webp",
+  "alt": "Participants and organizers at the FCAI GD Club Jam 3 closing event, with the Orpita logo among the partners"
+ },
  "text": {
   "en": {
    "title": "FCAI GD Club Jam 3: Orpita as Community Partner",
