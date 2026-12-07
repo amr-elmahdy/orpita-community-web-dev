@@ -51,6 +51,16 @@
   border-color: transparent;
 }
 
+// The hero's own hover rules outrank the shared press rules, so the press step has to be stated
+// here as well, or both hero buttons hold their hover fill while held down.
+.hero9 .h9-acts .btn:not(.s, .t):active {
+  background: $c-violet-600;
+}
+
+.hero9 .h9-acts .btn.s:active {
+  background: $c-violet-500-a85;
+}
+
 .hero9 .h9-acts .btn:before {
   display: none;
 }

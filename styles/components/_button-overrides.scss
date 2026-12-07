@@ -376,7 +376,7 @@ a.btn:not(.s) {
   background: $c-violet-500-a25;
 }
 
-.join-roles .section-action .btn {
+.join-roles .section-action .btn:not(:hover, :active, :focus-visible) {
   background: var(--v3);
   color: $c-white-50;
   border: 0;
@@ -393,7 +393,9 @@ a.btn:not(.s) {
     inset 0 1px 0 $c-white-50-a25;
 }
 
-#who-can-join .section-action .btn {
+// Rest only: this rule carries an id, so without the :not() it beats every hover and press rule
+// in the sheet and the button keeps its rest fill while it is hovered or held down.
+#who-can-join .section-action .btn:not(:hover, :active, :focus-visible) {
   background: var(--v3);
   color: $c-white-50;
   border: 0;
@@ -479,6 +481,6 @@ nav .btn.sm {
 }
 
 :is(main, header, nav) .btn.t:active {
-  background: $c-violet-600-a22;
+  background: $c-violet-950-a87;
   border-color: $c-violet-200-a56;
 }
