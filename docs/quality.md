@@ -50,7 +50,7 @@ above, not a grep count.
 
 ## What is left, and why it is left
 
-Four things in the refactor plan are open, plus one follow-up from the structure pass. None of them is half-finished work; each stops where
+Four things in the refactor plan are open, plus two follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
 continuing changes something a person has to sign off on, or where the cost is not worth the risk.
 
 **The palette.** 141 hex literals, all 141 distinct, plus 3 `rgba()`. Turning them into a small palette
@@ -78,6 +78,15 @@ touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`,
 boundary crossings and a deletion for a change with no behaviour in it. It matters because English is
 the only language until Amr says otherwise: the day Arabic arrives, this file needs work nobody has
 scoped.
+
+**A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
+whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
+counts files, lines, rules and tokens but never asks whether a rule can match, and
+`scripts/keyframes-audit.mjs` only covers keyframes. So the next sweep starts from scratch, and a rule
+brought back by a later refactor would not be caught. A check would need to build the site, collect every
+class, id and attribute the HTML and the scripts can emit, and report the selectors in the built stylesheet
+that cannot match any of them, with an allowlist for the ones that exist for a state the markup only
+reaches at runtime.
 
 Phase 12, removing classes the markup no longer uses, stays closed: the scripted attempt broke the
 cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class pass with the guard
