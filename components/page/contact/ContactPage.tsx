@@ -56,16 +56,13 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
-            <p className="ct-kicker">Contact</p>
-            <h1>Contact Orpita</h1>
-            <p className="jn-lead">Four doors, one community. Pick the one that fits.</p>
+            <p className="ct-kicker">{messages.copy.contactKicker}</p>
+            <h1>{messages.copy.contactTitle}</h1>
+            <p className="jn-lead">{messages.copy.contactLead}</p>
             <div className="jn-hero-actions">
-              <a className="btn" href={`mailto:${EMAIL}`}>
-                Email the team <Arrow />
+              <a className="btn" href={`mailto:${EMAIL}`}>{`${messages.copy.contactEmail} `}<Arrow />
               </a>
-              <a className="btn s" href={`/${locale}/join/`}>
-                Join the team
-              </a>
+              <a className="btn s" href={`/${locale}/join/`}>{messages.copy.contactJoin}</a>
             </div>
           </div>
         </header>

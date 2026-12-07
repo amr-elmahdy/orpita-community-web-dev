@@ -266,7 +266,7 @@
   opacity: 1 !important;
   pointer-events: auto !important;
   transform: none !important;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 86px 1fr;
   gap: $space-4;
   padding: $space-4;
   margin: 0 !important;
@@ -284,9 +284,9 @@
   display: none !important;
 }
 
-.timeline-live > img {
-  width: 100px;
-  height: 135px;
+.chapter-card.timeline-live > img {
+  width: 86px;
+  height: 120px;
   object-fit: cover;
   border-radius: $radius-sm;
 }

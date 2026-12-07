@@ -25,7 +25,7 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   // Profiles are parked: the team section shows the full curated board from
-  // data/team again. The core-member cards from the profiles project stay in
+  // content/team again. The core-member cards from the profiles project stay in
   // AboutPage behind a non-empty coreMembers prop for when profiles launch.
   return <AboutPage locale={locale} messages={getMessages(locale)} />;
 }

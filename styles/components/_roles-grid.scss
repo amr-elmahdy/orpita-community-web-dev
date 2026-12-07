@@ -140,7 +140,8 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
 
 @include hover {
   .role:hover {
-    transform: translateY(-2px);
+    outline: 1px solid var(--line);
+    outline-offset: 2px;
   }
 
   .role:hover svg {

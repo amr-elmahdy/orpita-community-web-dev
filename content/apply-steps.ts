@@ -1,4 +1,4 @@
-import { SITE, socialUrl } from "@/lib/site";
+import { SITE, socialUrl } from "@/lib/origin";
 
 /**
  * The application stages on the Join page: the words, the links and the order. The icon for each

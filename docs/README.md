@@ -12,6 +12,7 @@ CSS audit and `npm run docs-quality --check` fails when it drifts.
 | `quality.md` | The CSS shape, generated from `styles/css-budget.json` and the audit. The only live numbers in this folder. |
 | `site-map.md` | The routes the site serves, with the page table `scripts/gen-site-map.mjs` checks. |
 | `launch.md` | What has to be true before a deploy, and how the deploy is run. |
+| `identity-layer.md` | The second TypeScript project and the SCSS layer that restyles the built pages: what they may touch, and how to check a change did not break them. |
 | `theme-audit.md` | The colour and theme decisions, and what each token now means. |
 | `comment-lifecycle-rollout.md` | The owner-approved, one-time rollout of the comment lifecycle rules. |
 | `firestore-audit-2026-11-30.md` | The Firestore rules and index audit of 30 November 2026, as measured that day. |

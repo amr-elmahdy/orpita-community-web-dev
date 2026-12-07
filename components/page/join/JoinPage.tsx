@@ -32,18 +32,12 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
-            <h1>Join the Orpita team</h1>
-            <p className="jn-lead">
-              A community of game makers who build and ship together. Applications for Season
-              3 are open now.
-            </p>
+            <h1>{messages.copy.joinTitle}</h1>
+            <p className="jn-lead">{messages.copy.joinLead}</p>
             <div className="jn-hero-actions">
-              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Join the team <Arrow />
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">{`${messages.copy.joinCta} `}<Arrow />
               </a>
-              <a className="btn s" href="#roles">
-                See the committees
-              </a>
+              <a className="btn s" href="#roles">{messages.copy.joinCommittees}</a>
             </div>
           </div>
         </header>
@@ -51,20 +45,18 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <section className="jn-sec jn-count" id="season" aria-labelledby="jn-count-title">
           <div className="wrap">
             <div className="jn-count-card">
-              <h2 className="section-title jn-count-title" id="jn-count-title">
-                Season 3 starts in
-              </h2>
+              <h2 className="section-title jn-count-title" id="jn-count-title">{messages.copy.joinCountLead}</h2>
               <Countdown />
-              <p className="jn-count-date">15 January 2027 · Cairo time</p>
+              <p className="jn-count-date">{messages.copy.joinCountDate}</p>
             </div>
             <div className="jn-alt">
-              <p className="jn-alt-head">Want to join a jam instead?</p>
+              <p className="jn-alt-head">{messages.copy.joinJamAlt}</p>
               <ul className="jn-alt-grid">
                 {ALTERNATIVES.map((a) => (
                   <li className="jn-alt-card" key={a.title}>
                     <h3>{a.title}</h3>
                     <p>{a.text}</p>
-                    <span className="jn-soon">Portal opens soon</span>
+                    <span className="jn-soon">{messages.copy.joinPortalSoon}</span>
                   </li>
                 ))}
               </ul>
@@ -76,7 +68,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           <div className="wrap">
             <div className="work-heading how-heading">
               <WorkMascot />
-              <h2 className="section-title">How the season works</h2>
+              <h2 className="section-title">{messages.copy.joinHowSeason}</h2>
               <p>{t.text}</p>
             </div>
             <WorkCycle label={t.cycleLabel} phases={t.phases} />
@@ -85,13 +77,8 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
 
         <section className="jn-sec jn-roles" id="roles" aria-labelledby="jn-roles-title">
           <div className="wrap">
-            <h2 className="section-title" id="jn-roles-title">
-              Find your committee
-            </h2>
-            <p className="jn-sec-lead">
-              Eight committees, each with its own work. Pick the one that fits what you
-              already do.
-            </p>
+            <h2 className="section-title" id="jn-roles-title">{messages.copy.joinCommitteesTitle}</h2>
+            <p className="jn-sec-lead">{messages.copy.joinCommitteesLead}</p>
             <CommitteeBoard />
           </div>
         </section>
@@ -100,12 +87,8 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
 
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
-            <h2 className="section-title" id="jn-faq-title">
-              FAQ
-            </h2>
-            <p className="jn-sec-lead">
-              The questions people ask us most before they apply.
-            </p>
+            <h2 className="section-title" id="jn-faq-title">{messages.copy.joinFaq}</h2>
+            <p className="jn-sec-lead">{messages.copy.joinFaqLead}</p>
             <Faq />
           </div>
         </section>
@@ -113,15 +96,9 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <section className="jn-sec jn-close" aria-labelledby="jn-close-title">
           <div className="wrap">
             <div className="jn-close-box">
-              <h2 className="section-title" id="jn-close-title">
-                Ready to apply?
-              </h2>
-              <p className="jn-close-line">
-                The form asks about your track, your work, and the part of the team you want
-                to join.
-              </p>
-              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Open the form <Arrow />
+              <h2 className="section-title" id="jn-close-title">{messages.copy.joinApplyTitle}</h2>
+              <p className="jn-close-line">{messages.copy.joinApplyLead}</p>
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">{`${messages.copy.joinApplyCta} `}<Arrow />
               </a>
             </div>
           </div>
