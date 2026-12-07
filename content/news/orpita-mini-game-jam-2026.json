@@ -4,7 +4,15 @@
   960,
   540
  ],
+ "heroAlt": "",
  "published": "2026-07-12",
+ "kind": "event",
+ "season": 2,
+ "featured": 0,
+ "card": {
+  "image": "/images/story/a-community-partnership.webp",
+  "alt": "A community partnership"
+ },
  "text": {
   "en": {
    "title": "Orpita Mini Game Jam 2026",

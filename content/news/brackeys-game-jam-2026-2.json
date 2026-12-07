@@ -4,7 +4,15 @@
   960,
   480
  ],
+ "heroAlt": "",
  "published": "2026-10-02",
+ "kind": "game-update",
+ "season": 2,
+ "featured": 1,
+ "card": {
+  "image": "/images/story/a-community-partnership.webp",
+  "alt": "A community partnership"
+ },
  "text": {
   "en": {
    "title": "Catastrophe at Brackeys Game Jam 2026.2",

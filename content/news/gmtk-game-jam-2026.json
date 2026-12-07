@@ -4,7 +4,15 @@
   960,
   540
  ],
+ "heroAlt": "",
  "published": "2026-08-10",
+ "kind": "devlog",
+ "season": 2,
+ "featured": 3,
+ "card": {
+  "image": "/images/story/a-community-partnership.webp",
+  "alt": "A community partnership"
+ },
  "text": {
   "en": {
    "title": "GMTK Game Jam 2026: The Last Lantern",

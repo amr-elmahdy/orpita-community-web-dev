@@ -1,6 +1,18 @@
 {
  "hero": "/images/news/gmtk-game-jam-2025/gmtk-game-jam-2025.webp",
+ "heroSize": [
+  1080,
+  1080
+ ],
+ "heroAlt": "",
  "published": "2025-08",
+ "kind": "event",
+ "season": 1,
+ "featured": 0,
+ "card": {
+  "image": "/images/story/a-community-partnership.webp",
+  "alt": "A community partnership"
+ },
  "text": {
   "en": {
    "title": "Orpita joined GMTK 2025",

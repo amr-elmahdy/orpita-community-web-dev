@@ -1,0 +1,91 @@
+import type { Locale } from "@/i18n/config";
+import type { ArticleEntry, ArticleKind, ArticleText } from "../types";
+import brackeysJson from "./brackeys-game-jam-2026-2.json";
+import fcaiJson from "./fcai-gd-club-jam-3.json";
+import gmtk2025Json from "./gmtk-game-jam-2025.json";
+import gmtk2026Json from "./gmtk-game-jam-2026.json";
+import miniJson from "./orpita-mini-game-jam-2026.json";
+
+/** Per-language text map. One language today, so this is a single-entry record. */
+type LocalizedText<T> = Record<Locale, T>;
+
+/**
+ * One article's data file. Everything an article page needs that is not prose lives
+ * here, so a new article is a JSON file plus one line in FILES below: nothing in the
+ * code names a date, an image, an alt or a season by hand.
+ */
+export interface ArticleFile {
+  hero: string;
+  /** Width and height of the hero image, so the page can reserve its space. */
+  heroSize: [number, number];
+  /** Alt text for the hero image. Empty means decorative. */
+  heroAlt: string;
+  /** Publish date, `YYYY-MM-DD` or `YYYY-MM`. */
+  published: string;
+  kind: ArticleKind;
+  season?: 1 | 2 | 3;
+  /** Rank in the news featured slider, 1 first. 0 means not featured. */
+  featured: number;
+  /** The card the article shows in a list: its image and that image's alt. */
+  card: { image: string; alt: string };
+  text: LocalizedText<ArticleText>;
+}
+
+/** The article files, keyed by slug. The slug is the URL: /en/news/<slug>/. */
+const FILES: Record<string, ArticleFile> = {
+  "fcai-gd-club-jam-3": fcaiJson as ArticleFile,
+  "gmtk-game-jam-2026": gmtk2026Json as ArticleFile,
+  "brackeys-game-jam-2026-2": brackeysJson as ArticleFile,
+  "orpita-mini-game-jam-2026": miniJson as ArticleFile,
+  "gmtk-game-jam-2025": gmtk2025Json as ArticleFile,
+};
+
+/** The order the news index lists the articles in. */
+const ORDER = [
+  "fcai-gd-club-jam-3",
+  "gmtk-game-jam-2026",
+  "brackeys-game-jam-2026-2",
+  "orpita-mini-game-jam-2026",
+  "gmtk-game-jam-2025",
+];
+
+/** Publish date as a timestamp. A month-only date counts from its first day. */
+export const publishedTime = (published: string): number =>
+  Date.parse(published.length === 7 ? `${published}-01T00:00:00Z` : `${published}T00:00:00Z`);
+
+/** Month and year as a short label: a publish date of 2026-10-02 reads "Oct 2026". */
+export const shortMonthYear = (published: string): string =>
+  new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+const entry = (slug: string, f: ArticleFile): ArticleEntry => ({
+  slug,
+  kind: f.kind,
+  season: f.season,
+  hero: { src: f.hero, width: f.heroSize[0], height: f.heroSize[1], alt: f.heroAlt },
+  published: f.published,
+  text: f.text,
+});
+
+/** Every article, in the order the news index lists them. */
+export const articles: ArticleEntry[] = ORDER.map((slug) => entry(slug, FILES[slug]));
+
+/** The date, image and alt each article shows when it appears as a card in a list. */
+export interface ArticleCardMeta {
+  date: string;
+  image: string;
+  alt: string;
+}
+
+export const articleCardMeta: Record<string, ArticleCardMeta> = Object.fromEntries(
+  ORDER.map((slug) => {
+    const f = FILES[slug];
+    return [slug, { date: shortMonthYear(f.published), image: f.card.image, alt: f.card.alt }];
+  }),
+);
+
+/** The articles in the featured slider, in their featured order. */
+export const featuredArticles: ArticleEntry[] = ORDER.filter((slug) => FILES[slug].featured > 0)
+  .sort((a, b) => FILES[a].featured - FILES[b].featured)
+  .map((slug) => entry(slug, FILES[slug]));
+
+export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
