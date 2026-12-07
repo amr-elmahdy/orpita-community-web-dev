@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 
-/** Building blocks shared by game pages and article pages. Add a block type here, then render it in components/page/Blocks.tsx. */
+/** Building blocks shared by game pages and article pages. Add a block type here, then render it in components/page/blocks/Blocks.tsx. */
 export type Block =
   | { type: "text"; kicker?: string; heading: string; quote?: string; paragraphs: string[]; list?: string[] }
   | { type: "cards"; heading: string; items: { title: string; text: string }[] }

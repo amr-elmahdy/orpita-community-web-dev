@@ -1,14 +1,14 @@
-import PageShell from "../shared/PageShell";
+import PageShell from "../../shared/PageShell";
 import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../shared/Arrow";
-import ArticleBlocks, { readingMinutes } from "./article/ArticleBlocks";
-import ArticleComments from "./article/ArticleComments";
-import MoreArticles from "./article/MoreArticles";
-import RevealMotion from "../shared/RevealMotion";
-import ArticleRail from "./article/ArticleRail";
-import ScrollProgress from "../shared/ScrollProgress";
+import Arrow from "../../shared/Arrow";
+import ArticleBlocks, { readingMinutes } from "./ArticleBlocks";
+import ArticleComments from "./ArticleComments";
+import MoreArticles from "./MoreArticles";
+import RevealMotion from "../../shared/RevealMotion";
+import ArticleRail from "./ArticleRail";
+import ScrollProgress from "../../shared/ScrollProgress";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];

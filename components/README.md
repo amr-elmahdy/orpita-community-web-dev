@@ -11,8 +11,9 @@ components/
             TeamCard, ModalDialog), the hooks, and the sections two pages share
             (HowWeWork, Join, WorkCycle, WorkMascot, RolesGrid, WorkArt)
   page/     inner pages
-    GamePage.tsx, ArticlePage.tsx   page templates (they pick and order the blocks)
-    Blocks.tsx, Icons.tsx   building blocks shared by both templates
+    game/GamePage.tsx, article/ArticlePage.tsx   page templates (they pick and order the blocks)
+    blocks/     Blocks.tsx, the content blocks both templates render
+    icons/      Icons.tsx, the brand and platform marks both templates use
     game/       game page parts (see below)
     article/    article page parts
     games/      the Games overview page

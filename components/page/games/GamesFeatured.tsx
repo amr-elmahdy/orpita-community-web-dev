@@ -3,7 +3,7 @@
 import Arrow from "../../shared/Arrow";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import Wreath from "../game/Wreath";
-import { PlatformIcon } from "../Icons";
+import { PlatformIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
 
