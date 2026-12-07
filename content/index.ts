@@ -7,7 +7,7 @@ export { games } from "./games";
  * content/news/index.ts, which is the only place that knows the slugs, the order, the
  * dates, the images and which articles are featured.
  */
-export { articles, articleCardMeta, featuredArticles, getArticle, publishedTime, shortMonthYear } from "./news";
+export { articles, articleCardMeta, featuredArticles, getArticle, longMonthYear, publishedTime, shortMonthYear } from "./news";
 export type { ArticleCardMeta, ArticleFile } from "./news";
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);

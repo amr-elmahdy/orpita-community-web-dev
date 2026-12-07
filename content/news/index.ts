@@ -57,6 +57,10 @@ export const publishedTime = (published: string): number =>
 export const shortMonthYear = (published: string): string =>
   new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
+/** Month and year in full: a publish date of 2026-10-02 reads "October 2026". */
+export const longMonthYear = (published: string): string =>
+  new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+
 const entry = (slug: string, f: ArticleFile): ArticleEntry => ({
   slug,
   kind: f.kind,

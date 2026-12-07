@@ -1,10 +1,10 @@
-import { articles } from "@/content";
+import { articles, featuredArticles, longMonthYear, publishedTime } from "@/content";
 import type { ArticleKind, Img } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { pageUrl } from "@/lib/site";
 
-/** The articles shown in the featured slider, in order. */
-export const FEATURED_NEWS = ["brackeys-game-jam-2026-2", "fcai-gd-club-jam-3", "gmtk-game-jam-2026"];
+/** The articles shown in the featured slider, in the order their data ranks them. */
+export const FEATURED_NEWS: string[] = featuredArticles.map((article) => article.slug);
 
 export const KIND_LABELS: Record<ArticleKind, string> = { devlog: "Devlog", event: "Event", "game-update": "Game update" };
 
@@ -15,7 +15,7 @@ export interface NewsRow {
   slug: string;
   title: string;
   description: string;
-  /** Month and year, from the article's own subtitle, e.g. "October 2026". */
+  /** Month and year, from the article's publish date, e.g. "October 2026". */
   dateLabel: string;
   /** Publish date as a timestamp, for sorting. */
   time: number;
@@ -36,8 +36,8 @@ export function newsRows(locale: Locale): NewsRow[] {
       slug: a.slug,
       title: t.title,
       description: t.description,
-      dateLabel: t.subtitle,
-      time: Date.parse(a.published.length === 7 ? `${a.published}-01` : a.published),
+      dateLabel: longMonthYear(a.published),
+      time: publishedTime(a.published),
       image: a.hero,
       kind: a.kind,
       season: a.season,
