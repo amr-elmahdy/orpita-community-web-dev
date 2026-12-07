@@ -44,7 +44,7 @@
 .gp-next {
   inset-inline-end: 10px;
 }
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) {
   .gp-gallery .gt {
       transition: transform 0.25s var(--ease), filter 0.25s;
     }

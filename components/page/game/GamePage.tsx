@@ -30,7 +30,7 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
         <Comments slug={game.slug} loadingLabel={messages.pages.commentsLoading} loadError={messages.pages.commentsError} retry={messages.pages.retry} />
         <RateComment slug={game.slug} />
         {game.credits && <Credits credits={game.credits} />}
-        {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} messages={messages} />}
+        {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} />}
       </PageShell>
     </>
   );

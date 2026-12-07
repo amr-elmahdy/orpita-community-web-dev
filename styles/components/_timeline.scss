@@ -159,10 +159,8 @@
     margin-bottom: $space-5;
   }
 
-  @include hover {
-    transition: transform 0.25s ease,
-      border-color 0.2s;
-  }
+  transition: transform 0.25s ease,
+    border-color 0.2s;
 }
 
 .timeline-orb:after {
@@ -180,9 +178,7 @@
 .timeline-node:hover .timeline-orb {
   border-color: $c-purple-300-a24;
 
-  @include hover {
-    transform: scale(1.12);
-  }
+  transform: scale(1.12);
 }
 
 .timeline-node[aria-expanded="true"] .timeline-orb {
@@ -307,9 +303,7 @@
 }
 
 .timeline-live:hover {
-  @include hover {
-    transform: translateY(-2px);
-  }
+  transform: translateY(-2px);
 }
 
 main :is( .tab-note, .timeline-node .mono, .journey-next p, .upcoming-tag, .nc-copy .mono ) {

@@ -21,7 +21,10 @@
   filter: none;
 }
 
-.info > * {
+/* The title and the brief rise in when a slide becomes active. The action row does not: it holds
+   the only buttons on the slide, and animating it left them see-through for most of a second with
+   the image showing behind them. They are opaque from the slide's first frame. */
+.info > *:not(.game-actions) {
   opacity: 0;
   transform: translateY(16px);
   filter: blur(6px);
@@ -36,7 +39,7 @@
 .info > *:nth-child(4) {
   transition-delay: 0.3s;
 }
-.slide.on .info > * {
+.slide.on .info > *:not(.game-actions) {
   opacity: 1;
   transform: none;
   filter: none;

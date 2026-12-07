@@ -132,24 +132,22 @@
       grid-template-columns: repeat(4, 1fr);
     }
 }
-@include hover {
-  .gp-records li {
-  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+.gp-records li {
+transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
 }
-  
-  .gp-records li:hover:before {
-      opacity: 1;
-    }
-  .gp-records li:hover:after {
-      opacity: 1;
-      animation: gp-shine 0.9s var(--ease);
-    }
-  .gp-records li:hover .gp-wreath svg {
-      transform: scale(1.07);
-      filter: drop-shadow(0 0 20px color-mix(in srgb, var(--v4) 90%, transparent));
-      animation: gp-breathe 2.2s ease-in-out infinite;
-    }
-}
+
+.gp-records li:hover:before {
+    opacity: 1;
+  }
+.gp-records li:hover:after {
+    opacity: 1;
+    animation: gp-shine 0.9s var(--ease);
+  }
+.gp-records li:hover .gp-wreath svg {
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 20px color-mix(in srgb, var(--v4) 90%, transparent));
+    animation: gp-breathe 2.2s ease-in-out infinite;
+  }
 @include tokens.reduced-motion {
   .gp-records li:hover:after,
     .gp-records li:hover .gp-wreath svg {

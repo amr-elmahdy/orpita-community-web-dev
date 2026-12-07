@@ -208,13 +208,13 @@ a.btn:not(.s) {
 }
 
 .gp-actions .btn:nth-child(1) {
-  @media (hover: hover) and (min-width: 1024px) {
+  @media (min-width: 1024px) {
     animation-delay: 0.28s;
   }
 }
 
 .gp-actions .btn:nth-child(2) {
-  @media (hover: hover) and (min-width: 1024px) {
+  @media (min-width: 1024px) {
     animation-delay: 0.34s;
   }
 }
@@ -228,7 +228,7 @@ a.btn:not(.s) {
     flex: 0 0 auto;
   }
 
-  @media (hover: hover) and (min-width: 1024px) {
+  @media (min-width: 1024px) {
     animation: gp-rise 0.8s var(--ease) both;
     transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
   }
@@ -474,8 +474,11 @@ nav .btn.sm {
   min-height: 49px;
 }
 
+// Hover goes lighter than the resting wash, not darker: the tertiary is the quiet variant, and a
+// darker fill read as the button switching off as the pointer arrived. Press is the darkest step
+// of the three, so the two states stay apart.
 :is(main, header, nav) .btn.t:is(:hover, :focus-visible) {
-  background: $c-violet-900-a67;
+  background: $c-violet-800-a70;
   border-color: $c-violet-200-a56;
   box-shadow: none;
 }

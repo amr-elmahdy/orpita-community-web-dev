@@ -281,13 +281,11 @@
       inset-inline-end: 18px;
     }
 }
-@include hover-pointer {
-  .gm-arrow:hover {
-      background: color-mix(in srgb, var(--accent-deep) 80%, transparent);
-      border-color: color-mix(in srgb, var(--v4) 60%, transparent);
-      transform: scale(1.08);
-    }
-}
+.gm-arrow:hover {
+    background: color-mix(in srgb, var(--accent-deep) 80%, transparent);
+    border-color: color-mix(in srgb, var(--v4) 60%, transparent);
+    transform: scale(1.08);
+  }
 
 /* Below the desktop breakpoint the track is as tall as its tallest slide, and a shorter slide
    used to leave the bottom of its artwork showing under the panel. The media band now takes

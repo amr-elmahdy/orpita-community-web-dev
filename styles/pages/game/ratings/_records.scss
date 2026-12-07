@@ -113,7 +113,7 @@
   transform-origin: left center;
   animation: gp-grow 0.9s var(--ease) both;
 }
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) {
   .gp-cats li {
       transition: transform 0.25s var(--ease);
     }

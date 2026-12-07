@@ -91,15 +91,13 @@
       font-size: $fs-lg;
     }
 }
-@include hover-pointer {
-  .ar-people li,
-    .ar-callout {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-  .ar-people li:hover,
-    .ar-callout:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
-    }
-}
+.ar-people li,
+  .ar-callout {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+.ar-people li:hover,
+  .ar-callout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
+  }
 

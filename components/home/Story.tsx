@@ -1,14 +1,15 @@
 /** Story section: our story and the latest news cards. */
-import { getMilestones, getNews } from "@/content/story";
+import { getMilestones } from "@/content/story";
+import { newsRows } from "@/content/news/rows";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
-import ArchiveArt from "./ArchiveArt";
+import NewsCard from "../shared/NewsCard";
 import Timeline from "./Timeline";
 
 export default function Story({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.story;
-  const news = getNews(locale, messages);
+  const news = newsRows(locale).slice(0, 3);
   return (
     <section id="story">
       <div className="wrap">
@@ -21,26 +22,8 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
         <Timeline milestones={getMilestones(locale, messages)} t={t} />
         <div className="journey-news" id="news">
           <div className="news">
-            {news.map((item) => (
-              <article className="glass nc sp" key={item.title}>
-                <div className="im">
-                  {item.art ? (
-                    <ArchiveArt label={t.archiveLabel} id="archive-grad-news" />
-                  ) : (
-                    <img alt={item.alt} loading="lazy" src={item.image} />
-                  )}
-                </div>
-                <div className="nc-copy">
-                  <span className="mono">{item.date}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  {item.href && (
-                    <a className="btn s nc-btn" href={item.href}>
-                      {item.cta} <Arrow />
-                    </a>
-                  )}
-                </div>
-              </article>
+            {news.map((row) => (
+              <NewsCard key={row.slug} article={row} />
             ))}
           </div>
           <div className="journey-all">

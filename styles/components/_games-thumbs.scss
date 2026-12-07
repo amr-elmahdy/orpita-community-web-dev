@@ -28,30 +28,28 @@
   }
 }
 
-@include hover {
-  .gt {
-    transition:
-      transform 0.25s ease,
-      background-color 0.25s ease,
-      color 0.25s ease,
-      filter 0.25s ease,
-      box-shadow 0.25s ease;
-  }
+.gt {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
 
-  .gt img {
-    transition:
-      transform 0.35s ease,
-      opacity 0.25s ease,
-      filter 0.25s ease;
-  }
+.gt img {
+  transition:
+    transform 0.35s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
 
-  .gt:not(.on):hover {
-    transform: translateY(-2px);
-  }
+.gt:not(.on):hover {
+  transform: translateY(-2px);
+}
 
-  .gt:not(.on):hover img {
-    transform: scale(1.04);
-  }
+.gt:not(.on):hover img {
+  transform: scale(1.04);
 }
 
 // The progress ring the thumbnail draws while a game is being opened.

@@ -146,6 +146,7 @@ const metrics = {
     globalClasses: 0,
 };
 const layers = {};
+const importantFiles = new Map();
 const hexes = new Set();
 const fontSizes = new Set();
 const radii = new Set();
@@ -170,6 +171,7 @@ for (const file of files) {
 
     metrics.lines += lines;
     metrics.important += important;
+    if (important) importantFiles.set(relative(ROOT, file), important);
     metrics.rules += rules;
     layers[layer].files += 1;
     layers[layer].lines += lines;
@@ -257,6 +259,15 @@ if (args.has('--check')) {
     if (worse.length) {
         console.error('\nover budget:');
         for (const [key, limit] of worse) console.error(`  ${key}: ${metrics[key]} (budget ${limit})`);
+        process.exit(1);
+    }
+    /* A count alone lets one !important replace another. The allow list is per file, so a new one
+       anywhere fails even when the total does not move. */
+    const allow = JSON.parse(readFileSync(join(ROOT, 'scripts', 'important-allow.json'), 'utf8'));
+    const fresh = [...importantFiles].filter(([file, count]) => count > (allow[file] ?? 0));
+    if (fresh.length) {
+        console.error('\n!important where it was not allowed:');
+        for (const [file, count] of fresh) console.error(`  ${file}: ${count} (allowed ${allow[file] ?? 0})`);
         process.exit(1);
     }
     console.log('\nwithin budget');

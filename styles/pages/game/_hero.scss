@@ -224,7 +224,7 @@
   overflow: visible;
 }
 
-@media (hover: hover) and (min-width: 1024px) {
+@media (min-width: 1024px) {
   .gp-id h1, .gp-icon, .gp-meta {
       animation: gp-rise 0.8s var(--ease) both;
     }

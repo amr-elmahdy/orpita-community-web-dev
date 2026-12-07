@@ -140,12 +140,10 @@
 .ar-steps li:last-child:nth-child(odd) {
   grid-column: auto;
 }
-@include hover-pointer {
-  .ar-steps li:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
-    }
-}
+.ar-steps li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
+  }
 @include tokens.tablet-up {
   .ar-steps {
       grid-template-columns: repeat(2, 1fr);

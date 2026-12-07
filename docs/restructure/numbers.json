@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14031
+      "value": 13971
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2301
+      "value": 2274
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2301
+      "value": 2274
     },
     {
       "id": "important",
@@ -80,7 +80,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 0
+      "value": 2
     },
     {
       "id": "duplicateSelectors",
@@ -89,7 +89,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 0
+      "value": 2
     },
     {
       "id": "componentOwnerFiles",
