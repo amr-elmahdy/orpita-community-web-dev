@@ -45,6 +45,7 @@ change as easily as invent one.
 | `ownership.md` | The component ownership map: which file owns which selector, the unit moves, and the rules that have to move with a neighbour. | The ownership lane |
 | `components.md` | The component files created, the shared lists that were split, and the hover and reduced-motion checks. | The components lane |
 | `what-changed.md` | What a visitor can see that differs from the old site, and the two differences that are not drift. | The components lane |
+| `scan-items.md` | The scan findings and what became of each: status, the reason it changed, and the owner. | Main |
 
 ## Where the numbers stand
 
