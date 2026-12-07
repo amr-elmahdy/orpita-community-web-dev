@@ -18,7 +18,7 @@
 // throughout, and the settle floor it derives from transitionDuration reads 0
 // here for that reason.
 //
-// Why this exists: scripts/css-computed-snapshot.mjs runs with reduced motion and
+// Why this exists: the computed-style snapshot script (deleted in batch 5) ran with reduced motion and
 // never puts the pointer on anything, so it cannot see a `:hover` rule. This
 // script takes the `:hover` selectors out of the page's own stylesheets, hovers
 // the element each one names, and reads the computed style of the element the
@@ -633,7 +633,6 @@ if (SAVE) {
     for (const d of diffs.slice(0, 200)) console.log('  ' + d)
     console.log(`DIFFERENT: ${diffs.length} hover difference(s)`)
     console.log('Before calling any row a finding, name the winning rule for it with the cascade read:')
-    console.log('  node tests/hover-winner.mjs <base-url>   (edit its TARGETS to the differing rows)')
     console.log('A finding without a named winning rule, its file, its line and its specificity is not a finding.')
     process.exitCode = 1
   }

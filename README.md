@@ -25,7 +25,7 @@ npm run test:visual # pixel compare with the v43 static page (set V43_DIR to its
 | `docs/refactor-plan.md` | The refactor that was executed, step by step, and the ones still worth doing. |
 | `docs/theme-audit.md` | Theme drift across pages: the measured sizes, colours and spacings before the unification. |
 
-Folder-level notes live next to the code in each `README.md` (`styles/`, `components/`, `app/`, `lib/`, `data/`,
+Folder-level notes live next to the code in each `README.md` (`styles/`, `components/`, `app/`, `lib/`,
 `content/`, `i18n/`, `scripts/`, `tests/`, `identity-src/`).
 
 ## Structure

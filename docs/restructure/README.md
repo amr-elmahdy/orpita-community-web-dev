@@ -143,13 +143,14 @@ not on either list until someone measures them.
 ```
 npm run build
 node tests/static-server.mjs out 4100 &
-node scripts/css-computed-snapshot.mjs --compare tests/css-computed-baseline.json.gz
 node scripts/css-audit.mjs
 ```
 
-The snapshot script also takes `--save` to write a fresh baseline, which is only done when the tree is
-green and the reason for the new baseline is in the commit message. `tests/hover-compare.mjs` covers
-the hover and focus states, which the element comparison deliberately leaves out.
+The snapshot script that produced the baseline was deleted in batch 5, after the section below
+established that nothing runs it. `tests/css-computed-baseline.json.gz` stays because
+`scripts/docs-quality.mjs` reads its numbers from it, and re-saving the baseline would now mean
+restoring the script from git history. `tests/hover-compare.mjs` covers the hover and focus states,
+which the element comparison deliberately leaves out.
 
 ## The baseline is not a main snapshot
 
@@ -174,22 +175,27 @@ first, or the new baseline records whatever that missing element is.
 
 ### Neither guard script is wired to anything
 
-Neither script runs in CI or in `npm test`. No script in `package.json:6-33` names either of them, and
-no workflow file does: `.github/workflows/` holds `ci.yml`, `audit-rules.yml` and `rollout-comments.yml`,
+Neither script ran in CI or in `npm test`. No script in `package.json` named either of them, and no
+workflow file did: `.github/workflows/` holds `ci.yml`, `audit-rules.yml` and `rollout-comments.yml`,
 and the only test step in them is `.github/workflows/ci.yml:66`, which runs `npm test`. Every mention of
-the two scripts outside their own usage text is prose in this folder.
+the two scripts outside their own usage text was prose in this folder.
 
-Their route lists disagree with each other's baseline in five paths. The tools carry `/en/`,
-`/en/games/final-notice/` and `/en/games/the-last-lantern/`, which `lib/routes.ts:21-33` does not, and
-`lib/routes.ts` carries `/en/code-of-conduct/` and `/en/terms/`, which the tools do not
-(`scripts/css-computed-snapshot.mjs:27-31`, `tests/hover-compare.mjs:63-67`).
+`scripts/css-computed-snapshot.mjs` was deleted in batch 5 for exactly that reason: nothing ran it, and
+it was one of the three copies of the route list with no reader. `tests/hover-compare.mjs` stays,
+because it is the only thing that reads hover and focus states. The baseline file stays too, because
+`scripts/docs-quality.mjs` still derives numbers from it; its producer is gone, and the paragraphs below
+are the record of what it did.
 
-A grown route set goes green silently. The compare loop walks the baseline's own keys
-(`scripts/css-computed-snapshot.mjs:224`), so a route added to a tool's list is never read and prints
-nothing, and a route dropped from it takes the element-count branch, which prints its unpaired elements
-without counting them as a diff. The run exits 0 either way (`scripts/css-computed-snapshot.mjs:289`).
-The baseline file is live only through the three numbers `scripts/docs-quality.mjs` derives from it
-(`scripts/docs-quality.mjs:98-121`), not through the guard.
+Their route lists disagreed with each other's baseline in five paths. The tools carried `/en/`,
+`/en/games/final-notice/` and `/en/games/the-last-lantern/`, which `lib/routes.ts` does not, and
+`lib/routes.ts` carries `/en/code-of-conduct/` and `/en/terms/`, which the tools did not
+(`tests/hover-compare.mjs:63-67`).
+
+A grown route set went green silently. The compare loop walked the baseline's own keys, so a route
+added to a tool's list was never read and printed nothing, and a route dropped from it took the
+element-count branch, which printed its unpaired elements without counting them as a diff. The run
+exited 0 either way. The baseline file is live only through the numbers `scripts/docs-quality.mjs`
+derives from it, not through the guard.
 
 ### What the wrong baseline cost, measured at the merge
 

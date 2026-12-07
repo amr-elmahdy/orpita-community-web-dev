@@ -77,12 +77,12 @@ outside `i18n/en.ts`, so copy edits land where the translation path never sees t
 touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`, which is four
 boundary crossings and a deletion for a change with no behaviour in it. That only mattered while a
 second language was possible, and on 7 December Amr ruled the site is English only and Arabic is not
-coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred.
+coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred. The five files moved to `content/` on 7 December, and the empty `data/` folder was deleted in batch 5.
 
 **A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
 whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
 counts files, lines, rules and tokens but never asks whether a rule can match, and
-`scripts/keyframes-audit.mjs` only covers keyframes. So the next sweep starts from scratch, and a rule
+`scripts/keyframes-audit.mjs`, deleted in batch 5, only covered keyframes. So the next sweep starts from scratch, and a rule
 brought back by a later refactor would not be caught. A check would need to build the site, collect every
 class, id and attribute the HTML and the scripts can emit, and report the selectors in the built stylesheet
 that cannot match any of them, with an allowlist for the ones that exist for a state the markup only

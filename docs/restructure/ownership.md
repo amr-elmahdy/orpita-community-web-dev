@@ -30,7 +30,7 @@ compare identical against that first-parent build. `146ae7d` is the worked examp
 active rules 3 to 1, all walked rules 1854 to 1852, with both removed copies absent and computed values
 unchanged. Counts alone do not prove a deletion safe.
 
-The guard behind all four checks is `scripts/css-computed-snapshot.mjs`. As documented in
+The guard behind all four checks was `scripts/css-computed-snapshot.mjs`, deleted in batch 5 as dead code (see `README.md` in this folder). As documented in
 `README.md`, its reference coverage is <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page snapshots: <!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes at 390, 768, 899 and 1280,
 covering <!--n:baselineElements-->17,392<!--/n:baselineElements--> element rows in the saved baseline `tests/css-computed-baseline.json.gz`. Class/id elements use `tag@path` keys, and bare tags use path keys too,
 with up to 80 of each tag per route and width. Run time is machine-dependent; the README's estimate
@@ -68,7 +68,7 @@ either as a sheet count is wrong.
 
 ## Duplicate-keyframe audit
 
-Run `node scripts/keyframes-audit.mjs`. At `d1d747a`: 48 names, 50 source definitions, two duplicated
+Measured with `node scripts/keyframes-audit.mjs`, deleted in batch 5. At `d1d747a`: 48 names, 50 source definitions, two duplicated
 names. A duplicated keyframe name is replaced wholesale by the later definition, invisible to the
 reduced-motion guard. The proof must include compiled definition count and a live keyframe read.
 `work-mascot-float` differs: the earlier 50% -3px loses to the later endpoints 0px and 50% -9px. Its
