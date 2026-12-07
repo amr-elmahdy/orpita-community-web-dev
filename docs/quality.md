@@ -10,9 +10,9 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 177 | 177 |
-| Lines | 14,246 | 14,246 |
-| Rules | 2,352 | 2,352 |
+| Files | 178 | 178 |
+| Lines | 14,262 | 14,262 |
+| Rules | 2,353 | 2,353 |
 | `!important` | 19 | 19 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
@@ -24,7 +24,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
 | Raw `@media` | 32 | 32 |
-| Mixin media | 309 | 309 |
+| Mixin media | 310 | 310 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 0 | 0 |
@@ -35,11 +35,11 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 843 | 2 |
-| `components/` | 58 | 5,125 | 11 |
-| `entry/` | 1 | 137 | 0 |
+| `components/` | 59 | 5,216 | 11 |
+| `entry/` | 1 | 138 | 0 |
 | `home/` | 26 | 1,163 | 2 |
 | `identity/` | 31 | 1,001 | 0 |
-| `pages/` | 51 | 5,977 | 4 |
+| `pages/` | 51 | 5,901 | 4 |
 
 <!-- /generated:quality -->
 
