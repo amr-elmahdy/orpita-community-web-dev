@@ -76,10 +76,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
           title="Seasons of Orpita"
           introClassName="sn-lead"
           intro={
-            <>
-              Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves
-              games behind. Here is what every season did.
-            </>
+            <>{messages.copy.seasonsLead}</>
           }
           stats={[
             { label: "Seasons", value: seasons.length },
@@ -98,19 +95,16 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
           <div className="wrap">
             <div className="sn-next-grid">
               <div className="sn-next-card">
-                <h2 id="sn-next-title">Join the next season</h2>
-                <p>
-                  Committees, the season countdown and the questions people ask before joining.
-                </p>
+                <h2 id="sn-next-title">{messages.copy.seasonsJoinNext}</h2>
+                <p>{messages.copy.seasonsJoinNextLead}</p>
                 <a className="btn sm" href={`/${locale}/join/`}>
                   Join page <Arrow />
                 </a>
               </div>
               <div className="sn-next-card">
-                <h2>How a season works</h2>
-                <p>Learn and train, take it into jams, then build original games. The full cycle.</p>
-                <a className="btn sm s" href={`/${locale}/join/#how-season`}>
-                  Read the cycle <Arrow />
+                <h2>{messages.copy.seasonsHowTitle}</h2>
+                <p>{messages.copy.seasonsHowLead}</p>
+                <a className="btn sm s" href={`/${locale}/join/#how-season`}>{`${messages.copy.seasonsReadCycle} `}<Arrow />
                 </a>
               </div>
             </div>
