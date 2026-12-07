@@ -1,0 +1,90 @@
+@use "../base/tokens" as *;
+/* ===== Page hero (components/shared/PageHero): the header the games, news and seasons overviews share ===== */
+.gm-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 104px 0 $space-6;
+  overflow: hidden;
+}
+
+.gm-hero-glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 420px;
+  z-index: $z-below;
+  background:
+    radial-gradient(50% 60% at 30% 30%, color-mix(in srgb, var(--accent-deep) 33%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 75% 20%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient($c-black-950 40%, transparent);
+  mask: linear-gradient($c-black-950 40%, transparent);
+}
+
+.gm-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  background-image:
+    linear-gradient($c-white-50-a06 1px, transparent 1px),
+    linear-gradient(90deg, $c-white-50-a06 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask: radial-gradient(70% 90% at 30% 0, $c-black-950, transparent 75%);
+  mask: radial-gradient(70% 90% at 30% 0, $c-black-950, transparent 75%);
+}
+
+.gm .gm-hero-body {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-3;
+}
+
+.gm-hero-stats {
+  list-style: none;
+  margin: $space-3 0 0;
+  padding: 0;
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+}
+
+.gm-hero-stats li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-2;
+  text-align: center;
+}
+
+.gm-hero-stats li + li {
+  border-inline-start: 1px solid var(--line);
+}
+
+.gm-hero-stats span {
+  font: 500 12px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v4);
+}
+
+.gm-hero-stats b {
+  font-size: clamp($fs-2xl, 8vw, $fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: $c-white-50;
+}
+
+.gm-hero .ar-back {
+  position: static;
+  margin-bottom: $space-2;
+}
+
+@include desktop-up {
+  .gm-hero {
+      padding-top: 140px;
+  }
+}
