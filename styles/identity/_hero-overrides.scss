@@ -31,17 +31,22 @@ body[data-ui="identity"] #hero9-word {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: heroWordRise 0.8s 0.35s both, orpFlow 5.5s linear infinite;
+  animation: heroWordRise 0.8s 0.35s backwards, orpFlow 5.5s linear infinite;
   --word-glow: saturate(0.75) drop-shadow(0 0 22px #{$c-violet-500-a35});
 }
 
-// 1.1.2: the word's entrance. Same rise as the other hero headings (0.8s, 18px, the sheet's ease)
-// but without rise9's blur, which would land as filter: none and take the gradient's glow with it.
-// The saturation is one filter on the whole gradient: two of its six stops are the shared
-// --accent-deep and --v4, so editing the dedicated tokens alone would have left the ends vivid.
-// It lives in --word-glow rather than in a filter declaration because the word animator writes
-// the element's inline filter every frame, and an inline filter beats this rule. Sass leaves a
-// custom property's value raw, so the token has to be interpolated with #{}.
+// 1.1.2: the word's opening rise, and the only motion it has: it fades up once on load and then
+// holds still, while orpFlow keeps moving the gradient, which is colour and not position.
+// Fill is `backwards`, never `both`: this element's transform and opacity are also written inline,
+// and a CSS animation outranks an inline style. With `both` the rise kept the property after it
+// finished and pinned the word at translateY(0) / opacity 1, so any motion underneath it was
+// invisible. `backwards` still covers the 0.35s delay, so the resting word never flashes first, and
+// it hands both properties back when the rise ends. The pause control and the reduced-motion rule
+// below both reach this animation. The saturation is one filter on the whole gradient: two of its
+// six stops are the shared --accent-deep and --v4, so editing the dedicated tokens alone would have
+// left the ends vivid. It lives in --word-glow rather than in a filter declaration because the
+// word's inline style carries the filter, and an inline filter beats this rule. Sass leaves a custom
+// property's value raw, so the token has to be interpolated with #{}.
 @keyframes heroWordRise {
   from {
     opacity: 0;

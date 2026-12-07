@@ -138,16 +138,19 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
   margin-top: $space-6;
 }
 
-@include hover {
-  // The frame is the role item's own border, on its own edge: no outline, no offset. The badge
-  // keeps its glow and the icon does not lift.
-  .role:hover {
-    box-shadow: inset 0 0 0 1px $c-violet-200-a56;
-  }
+// The frame is the role item's own edge: no outline, no offset. The badge keeps its glow and the
+// icon does not lift. Hover is not gated by pointer type: the same rules apply on every device.
+.role:hover {
+  box-shadow: inset 0 0 0 1px $c-violet-200-a56;
+}
 
-  .role:hover svg {
-    color: $c-white-50;
-  }
+.role:hover svg {
+  color: $c-white-50;
+}
+
+// A press paints the same frame, so a touch screen that never reports hover still shows it.
+.role:active {
+  box-shadow: inset 0 0 0 1px $c-violet-200-a56;
 }
 
 
