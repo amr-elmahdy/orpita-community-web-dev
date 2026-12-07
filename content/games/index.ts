@@ -1,14 +1,10 @@
 import type { GameEntry, GameFacts, Platform } from "../types";
+import { games } from "./entries";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 import { bestRecord } from "@/lib/game-stats";
 import { formatNumber } from "@/lib/format";
-import { entry as theLastLantern } from "./the-last-lantern/entry";
-import { entry as oneMoreDay } from "./one-more-day/entry";
-import { entry as catastrophe } from "./catastrophe/entry";
-import { entry as rewind } from "./rewind/entry";
-import { entry as finalNotice } from "./final-notice/entry";
 import { facts as finalNoticeFacts } from "./final-notice/facts";
 import { facts as catastropheFacts } from "./catastrophe/facts";
 import { facts as theLastLanternFacts } from "./the-last-lantern/facts";
@@ -22,11 +18,9 @@ import { jamBadge as oneMoreDayBadge } from "./one-more-day/facts";
 import type { JamBadge } from "@/lib/jams";
 import featuredJson from "./featured.json";
 
-/**
- * Every game page, in the order the site lists them. Each game owns one folder:
- * text.json holds its words, facts.ts its numbers, entry.ts joins them.
- */
-export const games: GameEntry[] = [theLastLantern, oneMoreDay, catastrophe, rewind, finalNotice];
+/* The page list, and its order, live in ./entries so lib/site.ts can read the slugs
+   without importing this module. */
+export { games } from "./entries";
 
 /** The same games as verified numbers, in the order the games list page draws them. */
 export const gameFacts: GameFacts[] = [finalNoticeFacts, catastropheFacts, theLastLanternFacts, rewindFacts, oneMoreDayFacts];

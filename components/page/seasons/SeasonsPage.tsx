@@ -11,21 +11,21 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import { getGame } from "@/content";
-import { getGameFacts } from "@/content/games";
+import { games, getGameFacts } from "@/content/games";
 import { seasons } from "@/content/seasons";
 import { team } from "@/content/team";
 import { newsRows, type NewsRow } from "@/content/news/rows";
 import SeasonTabs, { type SeasonView } from "./SeasonTabs";
 import RevealMotion from "../../shared/RevealMotion";
 
-/** Banner sizes under /images/games/, measured from the files. Keyed by slug. */
-const GAME_IMG: Record<string, { width: number; height: number }> = {
-  "one-more-day": { width: 1350, height: 675 },
-  "the-last-lantern": { width: 960, height: 534 },
-  catastrophe: { width: 960, height: 540 },
-  "final-notice": { width: 960, height: 540 },
-  rewind: { width: 960, height: 540 },
-};
+/**
+ * Banner sizes under /images/games/, read from each game's own entry rather than restated here.
+ * The entry is where the file and its measured size already live, so a cover that is replaced
+ * cannot leave this page reserving the wrong box.
+ */
+const GAME_IMG: Record<string, { width: number; height: number }> = Object.fromEntries(
+  games.map((g) => [g.slug, { width: g.banner.width, height: g.banner.height }]),
+);
 
 /** Turn the season data into view models, pulling game, article and team details from their registries. */
 const buildViews = (locale: Locale): SeasonView[] => {
