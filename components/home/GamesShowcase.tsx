@@ -141,11 +141,11 @@ export default function GamesShowcase({
                     <h3>{g.title}</h3>
                     <p>{g.brief}</p>
                     <div className="game-actions">
-                      <a className="btn sm" href={g.url}>
+                      <a className="btn sm s" href={g.url}>
                         {t.visit} <Arrow />
                       </a>
                       {g.story && (
-                        <a className="btn sm s" href={g.story}>
+                        <a className="btn sm t" href={g.story}>
                           {t.story} <Arrow />
                         </a>
                       )}
