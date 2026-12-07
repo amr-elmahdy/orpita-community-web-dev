@@ -34,6 +34,8 @@ const PAGES = [
 // the site computes across that band and nowhere else, so a guard that only
 // looked at 390 and 1280 could not see it.
 const WIDTHS = (arg('widths') || '390,768,899,1280').split(',').map(Number)
+// min-height and padding-bottom are here because a tie between two equally specific
+// rules on either of them moves the page without changing any other listed property.
 const PROPS = [
   'color', 'background-color', 'background-image', 'background-clip', 'border-top-width',
   'border-top-style', 'border-top-color', 'border-right-color', 'border-bottom-color',
@@ -41,7 +43,7 @@ const PROPS = [
   'text-shadow', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
   'letter-spacing', 'text-transform', 'text-decoration-line', 'display', 'position', 'top',
   'right', 'bottom', 'left', 'z-index', 'opacity', 'visibility', 'transform', 'overflow-x',
-  'overflow-y', 'gap', 'padding-top', 'padding-left', 'padding-right', 'margin-top',
+  'overflow-y', 'gap', 'padding-top', 'padding-left', 'padding-right', 'min-height', 'padding-bottom', 'margin-top',
   'margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width', 'min-width',
   'flex-direction',
   'justify-content', 'align-items', 'grid-template-columns', 'backdrop-filter', 'filter',

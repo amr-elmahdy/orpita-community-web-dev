@@ -1,6 +1,6 @@
 {
   "files": 169,
-  "lines": 14186,
+  "lines": 14194,
   "rules": 2352,
   "important": 19,
   "hex": 141,
@@ -18,5 +18,5 @@
   "hasSelectors": 0,
   "duplicateSelectors": 0,
   "globalClasses": 525,
-  "_note": "duplicateSelectors counts a selector written in the same media context in two or more files, after the 2026-12-06 parser fix. It fell from 171 to 100 on the same tree because @include lines, keyframe steps and fragments of multi-line selector lists were never selectors. important counts source tokens, so it reads 21: two of those hits are comments and mixins are not expanded. The built stylesheet has 19 forced declarations, and that is the figure to quote. Correcting the script is a separate change. Ratcheted 2026-12-06 on the merged main (dupes + palette2 + ownership + glitch): lines 14193, rules 2350, vars 687, hex 141, duplicateSelectors 0. Ratcheted 2026-12-07 for the s30-story fold: +4 lines, +1 rule and +1 mixin media, all of it the page-layer part of that fold (the .journey-news margin rule put back in home/story/_article-buttons.scss and four comment lines in pages/game/_news.scss); files 172. Ratcheted 2026-12-07 for the hero ownership fold: files 172 -> 169 (four partials emptied and deleted, one owner file added), lines 14197 -> 14186, rules 2351 -> 2352 and mixin media 308 -> 309 (the fold's own regrouping); every other field measured unchanged."
+  "_note": "duplicateSelectors counts a selector written in the same media context in two or more files, after the 2026-12-06 parser fix. It fell from 171 to 100 on the same tree because @include lines, keyframe steps and fragments of multi-line selector lists were never selectors. important counts source tokens, so it reads 21: two of those hits are comments and mixins are not expanded. The built stylesheet has 19 forced declarations, and that is the figure to quote. Correcting the script is a separate change. Ratcheted 2026-12-06 on the merged main (dupes + palette2 + ownership + glitch): lines 14193, rules 2350, vars 687, hex 141, duplicateSelectors 0. Ratcheted 2026-12-07 for the s30-story fold: +4 lines, +1 rule and +1 mixin media, all of it the page-layer part of that fold (the .journey-news margin rule put back in home/story/_article-buttons.scss and four comment lines in pages/game/_news.scss); files 172. Ratcheted 2026-12-07 for the hero ownership fold: files 172 -> 169 (four partials emptied and deleted, one owner file added), lines 14197 -> 14186, rules 2351 -> 2352 and mixin media 308 -> 309 (the fold's own regrouping); every other field measured unchanged. Ratcheted again for the held-rule fold: lines 14186 -> 14194 (the note at the hero button rule), every other field as measured."
 }

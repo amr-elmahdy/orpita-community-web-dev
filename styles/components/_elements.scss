@@ -380,35 +380,9 @@ h2.section-title {
 // reduced-motion rule with .gp-icon and .gp-meta, and splitting it out would
 // put a second forced declaration in the sheet for the same effect.
 
-.hero9 h1 {
-  margin: 0;
-  font-size: clamp(45px, 6.6vw, 86px);
-  font-weight: 600;
-  line-height: 1.17;
-  letter-spacing: -0.045em;
-  @include below-desktop {
-    font-size: 45px;
-    line-height: 1.22;
-    letter-spacing: -0.055em;
-  }
-  @include small-screen {
-    font-size: $fs-3xl;
-  }
-  font-family: Sora, Inter, sans-serif;
-}
 
-.hero9.type-variant h1 {
-  line-height: 1.2;
-  display: flex;
-  flex-direction: column;
-  font-size: clamp(42px, 6.8vw, 85px);
-  @include below-desktop {
-    font-size: 41px;
-  }
-  @include small-screen {
-    font-size: $fs-3xl;
-  }
-}
+
+
 
 .jn-hero h1 {
   font: 650 $fs-page-h1/1.15 $font-display;

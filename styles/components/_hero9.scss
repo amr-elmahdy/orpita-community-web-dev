@@ -184,6 +184,25 @@
     font-size: $fs-xs;
   }
 }
+
+// The pair's size belongs to the hero, not to the generic .btn.s rule: both are
+// (0,3,0), so before this file owned the rule the winner depended on which file
+// came later and the primary and secondary buttons differed by 1px on desktop and
+// 3px below it. Stated here, above the generic rule, so the pair always matches.
+.hero9 .h9-acts .btn {
+  min-height: 50px;
+  border-radius: $radius-pill;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  gap: $space-3;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+    padding: $space-3 $space-4;
+    gap: $space-2;
+    min-height: 46px;
+  }
+}
 .hero9 .h9-acts .btn.s {
   background: $c-violet-500-a25;
 }
@@ -228,6 +247,36 @@
 // needs its own.
 .hero9 .btn .link-arrow {
   font-family: Sora, Inter, sans-serif;
+}
+
+.hero9 h1 {
+  margin: 0;
+  font-size: clamp(45px, 6.6vw, 86px);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.045em;
+  @include below-desktop {
+    font-size: 45px;
+    line-height: 1.22;
+    letter-spacing: -0.055em;
+  }
+  @include small-screen {
+    font-size: $fs-3xl;
+  }
+  font-family: Sora, Inter, sans-serif;
+}
+
+.hero9.type-variant h1 {
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(42px, 6.8vw, 85px);
+  @include below-desktop {
+    font-size: 41px;
+  }
+  @include small-screen {
+    font-size: $fs-3xl;
+  }
 }
 
 // --- _hero9-text.scss ---
