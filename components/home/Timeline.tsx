@@ -52,7 +52,7 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                   <div>
                     <p>{m.text}</p>
                     {m.href && (
-                      <span className="btn sm">
+                      <span className="btn s sm">
                         {m.cta} <Arrow />
                       </span>
                     )}
