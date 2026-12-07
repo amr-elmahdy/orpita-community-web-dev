@@ -30,3 +30,20 @@ export function recordsOf(categories: CategoryResult[], entries: number, max = 3
     .sort((a, b) => a.rank - b.rank)
     .slice(0, max);
 }
+
+/** The one record a game shows in the overview: the overall rank when it made the top 20%, else its best category. `key` is null for overall. */
+export interface RecordEntry {
+  top: number;
+  rank: number;
+  /** Category key the rank belongs to, or null for the overall placing. */
+  key: string | null;
+}
+
+export function bestRecord(overall: { rank: number } | undefined, categories: CategoryResult[], entries: number): RecordEntry | null {
+  if (overall) {
+    const top = topPercent(overall.rank, entries);
+    if (top <= RECORD_LIMIT) return { top, rank: overall.rank, key: null };
+  }
+  const [best] = recordsOf(categories, entries, 1);
+  return best ? { top: best.top, rank: best.rank, key: best.key } : null;
+}

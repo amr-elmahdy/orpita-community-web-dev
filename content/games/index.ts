@@ -2,7 +2,7 @@ import type { GameEntry, GameFacts, Platform } from "../types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
-import { RECORD_LIMIT, topPercent } from "@/lib/game-stats";
+import { bestRecord } from "@/lib/game-stats";
 import { formatNumber } from "@/lib/format";
 import { entry as theLastLantern } from "./the-last-lantern/entry";
 import { entry as oneMoreDay } from "./one-more-day/entry";
@@ -92,7 +92,7 @@ export interface OverviewGame {
 export const FEATURED: string[] = featuredJson;
 
 /** Everything the overview page shows, built from the same verified data as the game pages. */
-export function overviewGames(locale: Locale): OverviewGame[] {
+export function overviewGames(locale: Locale, messages: Messages): OverviewGame[] {
   return games.map((g) => {
     const f = getGameFacts(g.slug);
     if (!f) throw new Error(`No verified facts for "${g.slug}"`);
@@ -103,13 +103,12 @@ export function overviewGames(locale: Locale): OverviewGame[] {
       const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
       placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: g.jam.entries };
     }
-    let record: OverviewGame["record"] = null;
-    if (g.jam?.overall && topPercent(g.jam.overall.rank, g.jam.entries) <= RECORD_LIMIT) {
-      record = { top: topPercent(g.jam.overall.rank, g.jam.entries), rank: g.jam.overall.rank, label: "Overall" };
-    } else if (g.jam?.categories.length) {
-      const best = [...g.jam.categories].sort((a, b) => a.rank - b.rank)[0];
-      if (topPercent(best.rank, g.jam.entries) <= RECORD_LIMIT) record = { top: topPercent(best.rank, g.jam.entries), rank: best.rank, label: best.key };
-    }
+    const entry = g.jam ? bestRecord(g.jam.overall, g.jam.categories, g.jam.entries) : null;
+    const record = entry && {
+      top: entry.top,
+      rank: entry.rank,
+      label: entry.key === null ? messages.games.overall : messages.games.categories[entry.key as keyof Messages["games"]["categories"]] ?? entry.key,
+    };
     return {
       slug: g.slug,
       title: g.title,

@@ -14,7 +14,7 @@ const ITCH_PROFILE = "https://orpita-community.itch.io/";
 
 /** Games overview: header, two featured games, all games with filter and sort, and the itch banner. */
 export default function GamesPage({ locale, messages }: { locale: Locale; messages: Messages }) {
-  const all = overviewGames(locale);
+  const all = overviewGames(locale, messages);
   const featured = FEATURED.map((slug) => all.find((game) => game.slug === slug)!).filter(Boolean);
   const jams = new Set(all.map((game) => game.jam)).size;
   const plays = all.reduce((sum, game) => sum + game.plays, 0);
