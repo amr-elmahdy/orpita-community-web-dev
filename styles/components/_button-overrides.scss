@@ -10,7 +10,9 @@
 
 :is(main, header, nav) .btn {
   transition: transform 0.25s ease,
+    translate 0.14s ease,
     background-color 0.25s ease,
+    border-color 0.25s ease,
     box-shadow 0.25s ease,
     color 0.25s ease;
 }
@@ -23,46 +25,45 @@
   transform: translateX(4px);
 }
 
-// 1.3: hover keeps the colour change, adds an outline and moves the arrow, and no longer lifts the
-// button: at -2px the pointer resting on the lower edge made it flicker, and the spec asks for no
-// rise at all. One rule for all three variants.
-:is(main, header, nav) .btn:is(:hover, :focus-visible) {
-  outline: 1px solid $c-violet-200-a56;
-  outline-offset: 2px;
-}
-
+// 1.3: hover keeps the colour change and moves the arrow, and no longer lifts the button: at -2px
+// the pointer resting on the lower edge made it flicker, and the spec asks for no rise at all.
+// The ring is the button's own 1px border, set per variant below: an outline with a 2px offset put
+// a second edge outside the button, which is what Amr saw as a ring floating off the pill.
+// The ring is an inset 1px line on the button's own edge, not an outline outside it: it cannot
+// drift from the pill, and it survives the variants that set border: 0.
 :is(main, header, nav) .btn:not(.s, .t):is(:hover, :focus-visible) {
   background: $c-violet-575;
-  border-color: transparent;
+  border-color: $c-violet-200-a56;
   box-shadow: 0 18px 38px -14px $c-violet-500-a85,
-    inset 0 1px 0 $c-white-50-a30;
+    inset 0 1px 0 $c-white-50-a30,
+    inset 0 0 0 1px $c-violet-200-a56;
 }
 
 // 1.3: the secondary keeps the lighter fill and loses the shadow, so the primary is the only
-// variant carrying a glow.
+// variant carrying a glow. Its ramp is one hue: a25 at rest, a55 on hover, a85 on press.
 :is(main, header, nav) .btn.s:is(:hover, :focus-visible) {
-  background: $c-violet-400-a40;
-  border-color: transparent;
-  box-shadow: none;
+  background: $c-violet-500-a55;
+  border-color: $c-violet-200-a56;
+  box-shadow: inset 0 0 0 1px $c-violet-200-a56;
 }
 
 // 1.3: press. 3px, the value the spec names: on a 44-49px button that is about 6% of the height,
-// so it reads as a press rather than a drop, and the lighter fill carries the signal anyway.
-// Transform, not margin, so the hit area does not move under the pointer.
-// The press moves the independent translate property and is deliberately left out of the
-// transition list, so it lands the moment the pointer goes down: these buttons carry entrance
-// animations whose fill state pins transform, and a transitioned transform read back as unmoved
-// however long the press was held.
+// so it reads as a press rather than a drop. Translate, not margin, so the hit area does not move
+// under the pointer, and it moves on the same curve as the fill rather than snapping.
 :is(main, header, nav) .btn:active {
   translate: 0 3px;
 }
 
+// press is the darkest step of each variant's ramp, so hover and press cannot be confused
 :is(main, header, nav) .btn:not(.s, .t):active {
-  background: $c-violet-500;
+  background: $c-violet-600;
+  border-color: $c-violet-200-a56;
 }
 
 :is(main, header, nav) .btn.s:active {
-  background: $c-violet-400-a55;
+  background: $c-violet-500-a85;
+  border-color: $c-violet-200-a56;
+  box-shadow: inset 0 0 0 1px $c-violet-200-a56;
 }
 
 :is(main, header, nav) #join .closing-path:first-child .btn:is(:hover, :focus-visible) {

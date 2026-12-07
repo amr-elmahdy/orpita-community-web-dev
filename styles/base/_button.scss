@@ -25,7 +25,13 @@
   box-shadow: 0 16px 40px -14px $c-indigo-550-a80,
     inset 0 1px $c-white-50-a33;
   transform: translate(var(--x), var(--y));
+  // The fill, the ring and the press all move over time: a hover that snaps in 0s reads as a
+  // glitch next to the arrow and the glow, which already animate.
   transition: transform 0.3s var(--ease),
+    translate 0.14s var(--ease),
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.2s var(--ease),
     box-shadow 0.4s;
 
   @include below-desktop {

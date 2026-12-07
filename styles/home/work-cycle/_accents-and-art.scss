@@ -46,7 +46,7 @@
   border-radius: $radius-lg;
   display: grid;
   place-items: center;
-  border: 0;
+  border: 1px solid transparent;
   background: linear-gradient(145deg, $c-violet-500-a25, $c-indigo-800-a36);
   box-shadow: none;
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
@@ -62,7 +62,7 @@
   height: 24px;
 }
 .role:hover .role-icon {
-  border-color: currentcolor;
+  border-color: $c-violet-200-a56;
   box-shadow:
     inset 0 1px $c-white-50-a12,
     0 13px 35px -20px $c-violet-350-a53;

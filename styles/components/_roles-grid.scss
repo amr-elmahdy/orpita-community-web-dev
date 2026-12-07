@@ -139,11 +139,8 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
 }
 
 @include hover {
-  .role:hover {
-    outline: 1px solid var(--line);
-    outline-offset: 2px;
-  }
-
+  // The ring lives on the badge itself (.role-icon's own border, in the work-cycle partial), not
+  // on the card: the card ring sat 2px outside the edge, so it read as a second outline with a gap.
   .role:hover svg {
     color: $c-white-50;
   }
