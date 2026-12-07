@@ -127,3 +127,10 @@
     font-size: 0.75em;
   }
 }
+
+// 1.4: the hero's own headings join the white section titles. The word between them keeps its
+// animated gradient, which the spec excludes.
+.hero9 .h9-top,
+.hero9 .h9-middle {
+  color: $c-white-50;
+}

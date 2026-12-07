@@ -51,6 +51,23 @@
 );
 }
 
+// 1.1: a wash over the hero's own background. It starts one step lighter than the page and is
+// gone by mid-hero. .hero9 isolates its stacking context, so a child at the first negative layer
+// paints above that element's own gradient and below every hero layer, and the pointer passes
+// through it. Four stops rather than two: a straight alpha ramp bands on a field this flat.
+.hero9-wash {
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    $c-violet-300-a14 0%,
+    $c-violet-300-a09 16%,
+    $c-violet-200-a00 48%
+  );
+}
+
 @include below-desktop {
   .hero9 {
     height: auto;

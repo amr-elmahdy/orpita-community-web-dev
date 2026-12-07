@@ -31,8 +31,23 @@ body[data-ui="identity"] #hero9-word {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: orpFlow 5.5s linear infinite;
-  filter: drop-shadow(0 0 22px $c-violet-500-a35);
+  animation: heroWordRise 0.8s 0.35s both, orpFlow 5.5s linear infinite;
+  filter: saturate(0.75) drop-shadow(0 0 22px $c-violet-500-a35);
+}
+
+// 1.1.2: the word's entrance. Same rise as the other hero headings (0.8s, 18px, the sheet's ease)
+// but without rise9's blur, which would land as filter: none and take the gradient's glow with it.
+// The saturation above is one filter on the whole gradient: two of its six stops are the shared
+// --accent-deep and --v4, so editing the dedicated tokens alone would have left the ends vivid.
+@keyframes heroWordRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes orpFlow {
   from {
