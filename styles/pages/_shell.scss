@@ -294,3 +294,34 @@
       }
     }
 }
+
+// ===== Under-construction page (from identity/_footer-flush) =====
+/* under construction page */
+.orp-uc {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px $space-6 $space-8;
+}
+.orp-uc .box {
+  max-width: 560px;
+}
+.orp-uc img {
+  height: 56px;
+  margin: 0 auto $space-5;
+  display: block;
+}
+
+.orp-uc p {
+  color: var(--mute);
+  line-height: 1.7;
+  margin: 0 0 $space-6;
+}
+.orp-uc .acts {
+  display: flex;
+  gap: $space-3;
+  justify-content: center;
+  flex-wrap: wrap;
+}
