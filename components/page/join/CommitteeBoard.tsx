@@ -40,6 +40,10 @@ export default function CommitteeBoard() {
   };
 
   const committee = committees[open];
+  // open is always a valid index: it is set from 0 or from a value taken modulo the list length.
+  // The guard is here so the type is honest about it, and an empty list draws nothing rather than
+  // reading past the end.
+  if (!committee) return null;
   const style: CSSProperties & Record<string, string | number> = { "--cb-count": committees.length };
 
   return (

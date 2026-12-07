@@ -34,7 +34,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
                   </ul>
                   <span className="gp-platforms">
                     {game.platforms.map((platform) => (
-                      <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform]} />
+                      <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform] ?? platform} />
                     ))}
                   </span>
                 </div>

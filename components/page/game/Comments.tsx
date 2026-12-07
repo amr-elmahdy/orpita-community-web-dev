@@ -167,7 +167,13 @@ export default function Comments({
     const el = root.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") return load();
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (load(), io.disconnect()), { rootMargin: "300px" });
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry?.isIntersecting) {
+        load();
+        io.disconnect();
+      }
+    }, { rootMargin: "300px" });
     io.observe(el);
     const again = () => load();
     window.addEventListener("orpita:comment-posted", again);

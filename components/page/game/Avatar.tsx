@@ -3,6 +3,11 @@
 import { useId, useState } from "react";
 import { GLYPHS } from "./AvatarGlyphs";
 
+// The built-in set is never empty, so the first one is the fallback for an unknown pick. Checked once
+// at module load, so every read below has a defined glyph without asserting it at each use.
+const GLYPH_FALLBACK = GLYPHS[0];
+if (!GLYPH_FALLBACK) throw new Error("AvatarGlyphs: GLYPHS must not be empty");
+
 /** A stable pick from the built-in avatars for one person, so a fallback never changes between loads. */
 const seedIndex = (seed: string, n: number) => {
   let h = 0;
@@ -18,8 +23,8 @@ const seedIndex = (seed: string, n: number) => {
 export default function Avatar({ value, size = 48, seed }: { value: number | string; size?: number; seed?: string }) {
   const id = useId();
   const [broken, setBroken] = useState(false);
-  const fallback = GLYPHS[seed ? seedIndex(seed, GLYPHS.length) : 0] ?? GLYPHS[0];
-  const g = typeof value === "number" ? (GLYPHS[value] ?? GLYPHS[0]) : fallback;
+  const fallback = seed ? GLYPHS[seedIndex(seed, GLYPHS.length)] ?? GLYPH_FALLBACK : GLYPH_FALLBACK;
+  const g = typeof value === "number" ? GLYPHS[value] ?? GLYPH_FALLBACK : fallback;
   if (typeof value === "string" && !broken) {
     return (
       <img

@@ -51,6 +51,8 @@ export default function GameGallery({ video, images, messages, credit }: { video
     heldRef: held,
     onShow: dropPlayback,
   });
+  // The slide on screen. Optional because an empty gallery has no current item.
+  const current = items[cur];
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") step(1);
@@ -67,7 +69,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
 
   return (
     <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription="carousel" aria-label={messages.pages.galleryLabel} onKeyDown={onKey}>
-      <div className="amb" style={{ backgroundImage: `url(${thumbSrc(items[cur])})` }} />
+      <div className="amb" style={current ? { backgroundImage: `url(${thumbSrc(current)})` } : undefined} />
       <div className="gstage" ref={stageRef} style={stageRatio ? { aspectRatio: stageRatio } : undefined}>
         {items.map((it, i) => (
           <div className={i === cur ? "slide on" : "slide"} inert={i !== cur} key={i} aria-label={fill(messages.pages.showSlide, { n: i + 1, total: n })}>
@@ -138,9 +140,9 @@ export default function GameGallery({ video, images, messages, credit }: { video
           </div>
         </>
       )}
-      {(credit || (items[cur].kind === "image" && items[cur].image.caption)) && (
+      {(credit || (current?.kind === "image" && current.image.caption)) && (
         <p className="gp-credit">
-          {items[cur].kind === "image" && items[cur].image.caption && <span>{items[cur].image.caption} </span>}
+          {current?.kind === "image" && current.image.caption && <span>{current.image.caption} </span>}
           {credit}
         </p>
       )}
