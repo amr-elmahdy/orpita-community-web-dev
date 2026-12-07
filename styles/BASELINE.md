@@ -1,5 +1,7 @@
 # Styles baseline (phase 0 of the refactor)
 
+> This is a snapshot of the tree at `2d322c6`, kept as a dated record. The live figures are the ones the checks enforce today: `npm run audit:css --check` against `styles/css-budget.json`, and `npm run docs-quality --check`.
+
 Two tables live here. The first is the phase-0 record, measured on `main` on 4 December 2026
 before any restructuring; it is kept as history. The second is the current shape of `styles/`,
 measured on `main` at `2d322c6` (5 December 2026) after the identity cleanup merged. Every
