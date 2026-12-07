@@ -450,3 +450,22 @@ never win, so every archive card painted a placeholder document icon over the pl
 Restored in 37908a6 by taking the dead `display: block` off both svg rules, after
 establishing that no route, state or variant ever shows the inline svg; verified at 390 and
 1280 on all twelve routes against main.
+
+## The data move, and what it costs returning visitors
+
+`content/`, `data/` and `i18n/` became one home on 2026-12-07: six moves, nothing deleted, and
+`data/README.md` kept with a note at its top until Amr decides what happens to it. The moves change
+no behaviour, and the proof is the built output rather than the source diff.
+
+Two builds of the same commit are identical across all 330 files. Across the move, 326 of the 330
+files are identical once the build id, the hashed chunk names and the module ids are normalised. The
+four that differ are one JavaScript chunk that holds the same 13 modules in a different order, plus
+the three `en/seasons/` files that name it: turbopack numbers modules by path, so a file that moves
+gets a new id, and a chunk whose module ids change is written in a different order. Nothing in it is
+new or missing. Measured at `dce1ab5` against `9252944`, the same pair the move was built from.
+
+The cost a person pays: returning visitors refetch the JavaScript once, because the chunk name
+changes and the browser cannot reuse what it cached. It is a one-time refetch, not a slower page
+after that. The same move leaves the stylesheet chunk byte-identical (179,894 bytes), so nothing
+about the visual layer is re-downloaded. Both figures come from those same two builds, `9252944` and
+`dce1ab5`.
