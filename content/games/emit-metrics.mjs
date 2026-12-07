@@ -30,7 +30,12 @@ function emit(from, to, rewrites = {}) {
   fs.writeFileSync(to, js);
 }
 
-emit(path.join(here, "helpers.ts"), path.join(tmp, "helpers.mjs"));
+// helpers.ts now also imports ../news (the article manifest, which loads five JSON files that a
+// plain Node module cannot import). This check only needs the numbers in facts.ts, so that import
+// is pointed at a stub: newsCard() would throw if it were ever called here, and nothing calls it.
+const stub = path.join(tmp, "news-stub.mjs");
+fs.writeFileSync(stub, "export const articleCardMeta = {};\nexport const getArticle = () => undefined;\n");
+emit(path.join(here, "helpers.ts"), path.join(tmp, "helpers.mjs"), { "../news": "./news-stub.mjs" });
 
 const games = [];
 for (const slug of SLUGS) {
