@@ -44,19 +44,22 @@ change as easily as invent one.
 | `duplicates.md` | The duplicate queue: what counts as a duplicate, every fold with its owner file, and every exception with its reason. | The duplicates lane |
 | `ownership.md` | The component ownership map: which file owns which selector, the unit moves, and the rules that have to move with a neighbour. | The ownership lane |
 | `components.md` | The component files created, the shared lists that were split, and the hover and reduced-motion checks. | The components lane |
+| `what-changed.md` | What a visitor can see that differs from the old site, and the two differences that are not drift. | The components lane |
 
 ## Where the numbers stand
 
-Measured on `main` at `95cfb59`: duplicate selectors 21, files 178 of which 50 are component owner files,
-rules 2320, forced declarations 19 in the built stylesheet and none added by this stage, identity
-prefixes on selectors none left, class selectors that only a page uses 525. The duplicate count is 21 and
-not the 23 this stage carried, because two went with its last branches; all 21 are named in
-`duplicates.md` under "The queue at the merge, named", 8 held with a quoted reason and 13 outstanding,
-so nothing in the queue is unaccounted for.
+Measured on `main` at `2616981`, the tip these notes are stamped against: duplicate selectors **0**,
+files 153 of which 51 are component owner files, rules 2293, lines 13903, forced declarations 18 in the
+built stylesheet and none added by this stage, class selectors that only a page uses 520, and 27 selectors
+that still carry the `body[data-ui="identity"]` prefix across 11 files. The duplicate queue is empty:
+`duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
+each one went.
 
-The audit script prints 21 forced declarations where the built sheet has 19, because it scans source text
-with a regular expression: two of those hits are comments and it does not expand mixins. 19 is the number
-to quote; correcting the script's label is a separate change.
+The identity-prefix line is a correction. When these notes were stamped at `95cfb59` it read "none left",
+and the sheet has 27; the count is what the sheet holds, not what the stage intended.
+
+Forced declarations are quoted from the built stylesheet only. `docs/quality.md` owns the rule for the
+other count a grep produces and why the two differ, so that rule is written once, there.
 
 The rule count is not a goal. Splitting a shared selector list and writing one block per source rule
 both raise the rule count for the same declarations, so the duplicate count is the number that matters

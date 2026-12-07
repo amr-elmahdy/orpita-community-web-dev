@@ -154,9 +154,18 @@ is watched so it never rises without a reason written down.
 ## The queue at the merge, named
 
 Measured on `main` at `95cfb59` with `node scripts/css-audit.mjs --json`, which prints every selector its
-scan finds in more than one file. The live count is **21**, not the 23 this file carried while the folds
+scan finds in more than one file. The count was **21**, not the 23 this file carried while the folds
 were landing: two of them went with the last branches. All 21 are below, so the number has no unaccounted
-remainder. **8 held, 13 outstanding.**
+remainder. **8 held, 13 outstanding.** That was the queue at `95cfb59`.
+
+Measured at `2616981` it is empty: **0 duplicate selectors**. The thirteen outstanding rows closed with
+the folds that followed them, the story and journey group on `s30-story` and the role-badge and hover
+groups on `s28-ownership`. Of the eight held rows, the four `.orp-foot` ones went with their files: the
+nav and footer fold deleted `identity/_footer-flush.scss`, `identity/chips-spacing/_footer-icons.scss`
+and `identity/footer-and-navbar/_footer.scss`, so those duplicates no longer exist. The four bare-element
+rows (`h1`, `h2`, `h3`, `body`) closed the same way, because the identity copies are gone and each element
+now has exactly one top-level rule file. Nothing was removed from the sheet to make the number fall
+except rules no page could match, which the dead sweep records in `docs/quality.md`.
 
 ### Held, with the reason it is left alone
 
@@ -194,7 +203,9 @@ which the merge to `main` has changed, so none of them passes the test for held.
 
 ## Where the numbers stand
 
-Duplicate selectors: 100 at the start of the queue, 23 at the time of writing, and **21 on `main` at `95cfb59`**, which is the count the table above accounts for: 8 held with a quoted reason and 13 outstanding. Nothing is in the queue without being named. Files 177, rules 2323,
-`!important` 19 in the built stylesheet. The audit prints 21 because it scans source text: two of the
-hits are comments and it does not expand mixins. Correcting the script is a separate change. Every fold above is guard-identical on the 48 snapshots, and each commit names its own
-media-context result.
+Duplicate selectors: 100 at the start of the queue, 23 at the time of writing, 21 on `main` at
+`95cfb59` which is the count the table above accounts for, and **0 on `main` at `2616981`**. Files 153,
+rules 2293, `!important` 18 in the built stylesheet. These are the audit's own figures;
+`docs/quality.md` owns the rule for quoting them, so a number here that disagrees with that file is a
+stale number here. Every fold above is guard-identical on the 48 snapshots, and each commit names its
+own media-context result.
