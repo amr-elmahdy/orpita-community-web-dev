@@ -61,8 +61,6 @@
 @use "identity/footer-and-navbar" as footer-and-navbar;
 @use "identity/footer-flush" as footer-flush;
 @use "identity/chips-spacing" as chips-spacing;
-@use "identity/nav-groups" as nav-groups;
-@use "identity/nav-direct-links" as nav-direct-links;
 @use "identity/phone-fixes" as phone-fixes;
 
 // The component layer, last of all: one file per component, the only place that
