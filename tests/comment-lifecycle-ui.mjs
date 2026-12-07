@@ -1,5 +1,5 @@
 import {createRequire} from 'node:module';
-const require=createRequire('/tmp/o/ocd/package.json');
+const require=createRequire(import.meta.url);
 const puppeteer=require('puppeteer-core');
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
