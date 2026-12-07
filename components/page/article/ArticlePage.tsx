@@ -3,6 +3,7 @@ import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Icon from "../../shared/Icon";
 import ArticleBlocks, { readingMinutes } from "./ArticleBlocks";
 import ArticleComments from "./ArticleComments";
 import MoreArticles from "./MoreArticles";
@@ -37,29 +38,29 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
             {dek && <p className="ar-dek">{dek}</p>}
             <ul className="ar-chips">
               <li>
-                <svg aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
+                <Icon strokeWidth={1.5}>
                   <path d="M8 2v4" />
                   <path d="M16 2v4" />
                   <rect width="18" height="18" x="3" y="4" rx="2" />
                   <path d="M3 10h18" />
-                </svg>
+                </Icon>
                 {t.subtitle}
               </li>
               <li>
-                <svg aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
+                <Icon strokeWidth={1.5}>
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
-                </svg>
+                </Icon>
                 {readingMinutes(t.blocks)} min read
               </li>
               <li>
-                <svg aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
+                <Icon strokeWidth={1.5}>
                   <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
                   <path d="M14 2v4a2 2 0 0 0 2 2h4" />
                   <path d="M10 9H8" />
                   <path d="M16 13H8" />
                   <path d="M16 17H8" />
-                </svg>
+                </Icon>
                 {messages.pages.articleLabel}
               </li>
             </ul>

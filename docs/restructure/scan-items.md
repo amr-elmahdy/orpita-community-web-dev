@@ -21,3 +21,4 @@ again.
 | 9 | Numbers in `docs/restructure` are hand-written | Deprioritised | Amr's call this round: code first. | AI 2 |
 | 10 | No client JS budget and no accessibility check | Parked | Both are test-phase items; the JS budget will take the WebGL chunk as one of its inputs. | Test phase |
 | 11 | The committed CSS computed baseline is stale | Parked | `tests/css-computed-baseline.json.gz` cannot gate anything: main itself differs from it. Last touched at f0d1386 on 2026-12-06. The fix is a refresh plus a way for the guard to notice it has gone stale. | Test phase |
+| 12 | 43 CSS literals sit off the token scales | Parked | 38 off-scale px values and 5 z-index values, measured at 22bfb7b. Retokenising them changes what the sheet computes, so they wait for a round where the pixel guard runs. The stylelint ceiling is 43 and the build fails at 44. | AI 2 |
