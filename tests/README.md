@@ -8,6 +8,7 @@ Browser tests that run against the static export. Build first (`npm run build`),
 - `info.mjs`: the game info dialog (open, Escape, close button, focus).
 - `seasons.mjs`, `about.mjs`: seasons and about pages.
 - `privacy.mjs`: privacy page, footer and the prefilled editable comment name.
+- `smoke.mjs`: every route the site builds, derived from `app/[locale]` and `content/`, at 390 and 1360. Like the other browser suites it needs a prior build and serves `out/` itself.
 - `static-server.mjs`: tiny server for `out/`, used by the tests (`npm run serve` for port 4100).
 - `visual-compare.mjs`, `compare-with-v43.mjs`: pixel comparison with the old v43 page (`npm run test:visual`).
 - `firestore-rules.mjs`: tests for `firestore.rules`. Run with the Firestore emulator (command in the file's first line).

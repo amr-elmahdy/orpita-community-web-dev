@@ -101,6 +101,35 @@ jobs:
       # It drives the real client, so it needs a dev app on port 4320 and a built bundle that this
       # job does not produce. A green rules job does not cover it.
 
+  # The browser smoke loop runs as its own job so 160s of page loads never sit in the path a review
+  # iterates on, and it still gates the merge because it runs on every pull_request.
+  #
+  # It builds its own export rather than reusing check's artifact: check uploads that artifact at the
+  # very end of its steps, so downloading it here would make this job wait on check finishing and
+  # couple two things that fail for different reasons. A build of its own costs about a minute.
+  #
+  # It builds with the same two flags check's deploy build carries, so it tests the build that
+  # ships. Measured by diffing two cold exports: the only content those flags move is the og:image
+  # URL, 67 files carry the preview host with it set and none without (lib/site.ts:37 ->
+  # lib/site.ts:160). Canonical is the literal origin in lib/site.ts:13 and NEXT_PUBLIC_INDEXABLE is
+  # unset, so every page stays noindex and tests/smoke.mjs asserts
+  # https://orpita-community.web.app for every page. The smoke loop reads no og:image tag.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build with the deploy flags
+        run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+      - run: npm run test:smoke
+
   # Publishes the preview site. needs: check, and the rules job is deliberately not in its path:
   # the rules are published separately by hand, so a rules failure must be visible on the push
   # without blocking a site publish.
