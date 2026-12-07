@@ -50,7 +50,7 @@ above, not a grep count.
 
 ## What is left, and why it is left
 
-Four things in `docs/refactor-plan.md` are open. None of them is half-finished work; each stops where
+Four things in the refactor plan are open, plus one follow-up from the structure pass. None of them is half-finished work; each stops where
 continuing changes something a person has to sign off on, or where the cost is not worth the risk.
 
 **The palette.** 141 hex literals, all 141 distinct, plus 3 `rgba()`. Turning them into a small palette
@@ -70,6 +70,14 @@ markup, so renaming them is a component change with the pixel guard as the only 
 a rule and `home/` or `identity/` overrides part of it later. Flattening that means moving rules between
 files while preserving which declaration wins, one guard run each. It is documented rather than
 restructured.
+
+**The Join page copy.** `data/join.ts` is the only file in `data/` that is nothing but copy: 91 lines,
+41 fields, five committees and eight FAQs. `CommitteeBoard.tsx` and `Faq.tsx` read it, and it sits
+outside `i18n/en.ts`, so copy edits land where the translation path never sees them. Moving it means
+touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`, which is four
+boundary crossings and a deletion for a change with no behaviour in it. It matters because English is
+the only language until Amr says otherwise: the day Arabic arrives, this file needs work nobody has
+scoped.
 
 Phase 12, removing classes the markup no longer uses, stays closed: the scripted attempt broke the
 cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class pass with the guard
