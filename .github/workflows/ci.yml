@@ -19,8 +19,42 @@ jobs:
       - run: npm run audit:css -- --check
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run build
+      # The deploy job publishes the artifact this job uploads, so the two flags that decide what a
+      # visitor loads have to be inlined in this job's build. Both directions are asserted: an
+      # ON-only check would pass even if a flag were ignored, because both markers exist in the
+      # source either way. The OFF build runs first, so the artifact that gets uploaded is the ON
+      # build and the one npm test sees is the ON build too.
+      - name: Build without the deploy flags
+        run: npm run build
+      - name: Assert the deploy flags are absent without them
+        run: |
+          set -euo pipefail
+          home=out/en/index.html
+          privacy=out/en/privacy/index.html
+          grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
+          ! grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
+          ! grep -qF 'edit or delete your own comment' "$privacy"
+          echo 'OFF build: default origin inlined, preview origin and lifecycle sentence absent'
+      - name: Build with the deploy flags
+        run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+      - name: Assert the deploy flags reached the build
+        run: |
+          set -euo pipefail
+          home=out/en/index.html
+          privacy=out/en/privacy/index.html
+          grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
+          ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
+          grep -qF 'edit or delete your own comment' "$privacy"
+          echo 'ON build: preview origin and lifecycle sentence inlined'
       - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          if-no-files-found: error
 
   # The Firestore rules suite, against the emulator. Deliberately a second job rather than a step
   # in `check`: check must never need Java or the emulator jar, so a rules failure cannot hide
@@ -81,17 +115,14 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
+      # The site is built once, in check, with the deploy flags inlined, and published from that
+      # artifact instead of being rebuilt here. checkout stays for firebase.json, which the hosting
+      # action reads to find the public directory and the site name.
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run identity
-      - run: npm run build
-        env:
-          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
-          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+          name: site
+          path: out
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
