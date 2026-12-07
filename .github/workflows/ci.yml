@@ -91,15 +91,15 @@ jobs:
       - run: npm ci
       - run: npm run test:rules
       - run: npm run test:firestore-rules
-      # Two of four emulator suites run here. comment-lifecycle-rules.mjs is green at 138 pass,
-      # 0 fail. firestore-rules.mjs joins in this commit at 64 pass, 0 fail: its payloads and seeds
-      # now carry the lifecycle fields the deployed rules require, so it tests the client that
-      # ships instead of the pre-lifecycle one. The other two are a tracked gap rather than a
-      # settled state:
-      #   firestore-audit.mjs        20 pass,  5 fail   npm run test:firestore-audit
-      #   comment-lifecycle-ui.mjs   no counts: it needs a dev server on port 4320
-      #                              .ar-comments .gp-ratecta button   npm run test:comment-lifecycle-ui
-      # This finding closes when all four suites run here.
+      - run: npm run test:firestore-audit
+      # Three emulator suites run here, and they are what closes the stale-suites finding:
+      # comment-lifecycle-rules.mjs at 138 pass 0 fail, firestore-rules.mjs at 64 pass 0 fail,
+      # firestore-audit.mjs at 25 pass 0 fail. The last two join in the commits that made them
+      # green. The audit file used to record three gaps as accepted behaviour and now asserts the
+      # hardened result, because the deployed rules close all three.
+      # On demand, not in this job: comment-lifecycle-ui.mjs, npm run test:comment-lifecycle-ui.
+      # It drives the real client, so it needs a dev app on port 4320 and a built bundle that this
+      # job does not produce. A green rules job does not cover it.
 
   # Publishes the preview site. needs: check, and the rules job is deliberately not in its path:
   # the rules are published separately by hand, so a rules failure must be visible on the push
