@@ -27,19 +27,6 @@ nav {
   animation: navin 1s var(--ease) both 0.2s;
 }
 
-// The flat link list: a flex row from tablet up, hidden when the grouped dropdowns take
-// over. The :has() rule has to stay after the flex rule so it wins on display.
-@include tablet-up {
-  nav .nl {
-    display: flex;
-    gap: $space-1;
-  }
-
-  nav:has(.orp-nm) .nl {
-    display: none;
-  }
-}
-
 nav img {
   height: 28px;
   display: block;
@@ -58,15 +45,6 @@ nav img {
   nav > img {
     margin-inline-end: 0;
   }
-}
-
-nav .nl a {
-  position: relative;
-  z-index: $z-raised;
-  padding: $space-2 $space-4;
-  border-radius: $radius-pill;
-  color: var(--mute);
-  transition: color 0.25s ease;
 }
 
 @include below-tablet {
