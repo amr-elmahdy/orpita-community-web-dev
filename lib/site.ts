@@ -150,9 +150,10 @@ export type CardImage = { src: string; width: number; height: number; alt?: stri
 export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' }) {
   const { locale, path, title, description, image, type } = opts;
   const { meta } = getMessages(locale);
+  /* Append the site name unless the page's own title already carries the brand, so /about does not read it twice. */
+  const branded = title.includes(meta.siteName) ? title : `${title} | ${meta.siteName}`;
   return headMetadata({
-    /* Every inner page ends with the site name; the home page carries the bare brand. */
-    title: `${title} | ${meta.siteName}`,
+    title: branded,
     description,
     canonical: `${SITE.origin}/en/${path}`,
     ogUrl: `${SITE.origin}/${locale}/${path}`,
