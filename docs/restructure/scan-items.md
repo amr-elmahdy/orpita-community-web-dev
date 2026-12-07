@@ -20,3 +20,4 @@ again.
 | 8 | Four files loose beside the page folders in `components/page` | Done | Templates and the two shared modules now live in their own folders, imports and docs follow. | AI 1a |
 | 9 | Numbers in `docs/restructure` are hand-written | Deprioritised | Amr's call this round: code first. | AI 2 |
 | 10 | No client JS budget and no accessibility check | Parked | Both are test-phase items; the JS budget will take the WebGL chunk as one of its inputs. | Test phase |
+| 11 | The committed CSS computed baseline is stale | Parked | `tests/css-computed-baseline.json.gz` cannot gate anything: main itself differs from it. Last touched at f0d1386 on 2026-12-06. The fix is a refresh plus a way for the guard to notice it has gone stale. | Test phase |
