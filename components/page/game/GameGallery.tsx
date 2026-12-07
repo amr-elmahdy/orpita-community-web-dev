@@ -1,13 +1,12 @@
 "use client";
 
 import PauseChip from "../../shared/PauseChip";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import type { Img } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
-import {} from "@/lib/motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { AUTO_ADVANCE_MS } from "@/lib/motion";
+import { useStageClock } from "../../shared/useStageClock";
 
 
 
@@ -31,86 +30,28 @@ export default function GameGallery({ video, images, messages, credit }: { video
   /* The stage takes the shape of the screenshots themselves when there is no video, so a set that
      is not 16:9 shows whole instead of losing its edges to a cover crop. */
   const stageRatio = !video && images[0]?.width && images[0]?.height ? `${images[0].width} / ${images[0].height}` : undefined;
-  const [cur, setCur] = useState(0);
   const reducedMotion = useReducedMotion();
-  const [paused, setPausedState] = useState(false);
   const [playing, setPlaying] = useState(false);
+  /** While a video is playing the clock holds. */
+  const held = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const clock = useRef({ cur: 0, remaining: AUTO_ADVANCE_MS, last: 0, visible: false, hovered: false, focused: false, paused: false, playing: false });
-
-  const show = useCallback((i: number) => {
-    const c = clock.current;
-    c.cur = i;
-    c.remaining = AUTO_ADVANCE_MS;
-    c.last = 0;
-    c.playing = false;
+  const dropPlayback = useCallback(() => {
+    held.current = false;
     setPlaying(false);
-    setCur(i);
-  }, []);
-  const setPaused = useCallback((v: boolean) => {
-    clock.current.paused = v;
-    clock.current.last = 0;
-    setPausedState(v);
   }, []);
 
-  useEffect(() => {
-    setPaused(reducedMotion);
-  }, [reducedMotion, setPaused]);
+  const { cur, paused, show, step, setPaused } = useStageClock({
+    length: n,
+    rootRef,
+    stageRef,
+    thumbRefs,
+    reducedMotion,
+    heldRef: held,
+    onShow: dropPlayback,
+  });
 
-  useEffect(() => {
-    const root = rootRef.current;
-    const stage = stageRef.current;
-    if (!root || !stage || n < 2) return;
-    const c = clock.current;
-    let raf = 0;
-    const tick = (t: number) => {
-      const running = !c.paused && !c.playing && c.visible && !c.hovered && !c.focused && !document.hidden;
-      if (running && c.last) {
-        c.remaining = Math.max(0, c.remaining - (t - c.last));
-        if (c.remaining === 0) show((c.cur + 1) % n);
-      }
-      c.last = running ? t : 0;
-      const elapsed = 1 - c.remaining / AUTO_ADVANCE_MS;
-      thumbRefs.current.forEach((el, k) => el?.style.setProperty("--game-progress", String(k === c.cur ? elapsed : 0)));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    const io = new IntersectionObserver(
-      ([e]) => {
-        c.visible = e.isIntersecting;
-        c.last = 0;
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(stage);
-    const enter = () => ((c.hovered = true), (c.last = 0));
-    const leave = () => ((c.hovered = false), (c.last = 0));
-    const focusIn = () => {
-      c.focused = true;
-      setPaused(true);
-    };
-    const focusOut = () =>
-      queueMicrotask(() => {
-        c.focused = root.contains(document.activeElement);
-        c.last = 0;
-      });
-    root.addEventListener("pointerenter", enter);
-    root.addEventListener("pointerleave", leave);
-    root.addEventListener("focusin", focusIn);
-    root.addEventListener("focusout", focusOut);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      root.removeEventListener("pointerenter", enter);
-      root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("focusin", focusIn);
-      root.removeEventListener("focusout", focusOut);
-    };
-  }, [n, show, setPaused]);
-
-  const step = (d: number) => show((cur + d + n) % n);
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") step(1);
     else if (e.key === "ArrowLeft") step(-1);
@@ -118,7 +59,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
     e.preventDefault();
   };
   const play = () => {
-    clock.current.playing = true;
+    held.current = true;
     setPlaying(true);
   };
 
