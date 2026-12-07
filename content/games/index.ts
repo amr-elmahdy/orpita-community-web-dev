@@ -1,4 +1,4 @@
-import type { GameEntry, GameFacts, Platform } from "../types";
+import type { GameFacts, Platform } from "../types";
 import { games } from "./entries";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
