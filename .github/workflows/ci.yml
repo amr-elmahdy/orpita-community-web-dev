@@ -2,10 +2,24 @@ name: CI
 on:
   push:
     branches: [main]
+    # A docs-only commit cannot change the site, the styles or the rules, so it starts nothing.
+    # This is the difference between a 5-minute run and no run at all on the commits that only
+    # move prose around.
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
 permissions:
   contents: read
+# One run per workflow and ref. A second push to the same branch cancels the run the first push
+# started, so a superseded run stops within seconds instead of spending its full minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest

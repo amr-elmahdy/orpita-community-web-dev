@@ -1,6 +1,10 @@
 name: Read deployed Firestore rules
 # Read-only audit. Never publishes rules or changes Firebase data/settings.
 on: workflow_dispatch
+# One run per workflow and ref: a second dispatch cancels the one still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

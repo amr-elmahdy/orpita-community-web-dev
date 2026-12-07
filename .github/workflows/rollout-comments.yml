@@ -7,6 +7,10 @@ on:
         required: true
         type: choice
         options: [status, prepare, rules]
+# One run per workflow and ref: a second dispatch cancels the one still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
