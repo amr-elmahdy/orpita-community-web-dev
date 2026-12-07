@@ -1,4 +1,5 @@
 import type { GameFacts, JamResult } from "../../types";
+import type { JamBadge } from "@/lib/jams";
 import { topResults } from "../helpers";
 
 /** Verified numbers for this game: platforms, plays, rating, jam ranks. The jam block is the one
@@ -15,6 +16,9 @@ const jamResult: JamResult = {
     { key: "Enjoyment", rank: 6784, score: 2.2 },
   ],
 };
+
+/** The jam this game was made for, with its logo. Read by the QuickStats row: the logo's alt and title. */
+export const jamBadge: JamBadge = { name: "GMTK Game Jam 2025", logo: "/images/jams/gmtk-2025.webp", width: 166, height: 132 };
 
 export const facts: GameFacts = {
     slug: "one-more-day",

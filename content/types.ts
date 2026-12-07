@@ -149,7 +149,8 @@ export interface GameFacts {
   /** Slug of the article that tells this game's story, or null. */
   story: string | null;
   platforms: Platform[];
-  /** The jam numbers, the one copy: entry.ts reads this and results is derived from it. */
+  /** The jam numbers, the one copy: entry.ts reads this and results is derived from it. Its `name` is
+   * read by the Ratings section: the category list's aria-label and the "overall in ..." line. */
   jamResult?: JamResult;
   /** [category, rank, total entries] for the top categories, derived from jam. */
   results: [category: string, rank: number, total: number][];

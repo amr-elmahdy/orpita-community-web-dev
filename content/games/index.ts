@@ -14,6 +14,12 @@ import { facts as catastropheFacts } from "./catastrophe/facts";
 import { facts as theLastLanternFacts } from "./the-last-lantern/facts";
 import { facts as rewindFacts } from "./rewind/facts";
 import { facts as oneMoreDayFacts } from "./one-more-day/facts";
+import { jamBadge as finalNoticeBadge } from "./final-notice/facts";
+import { jamBadge as catastropheBadge } from "./catastrophe/facts";
+import { jamBadge as theLastLanternBadge } from "./the-last-lantern/facts";
+import { jamBadge as rewindBadge } from "./rewind/facts";
+import { jamBadge as oneMoreDayBadge } from "./one-more-day/facts";
+import type { JamBadge } from "@/lib/jams";
 import featuredJson from "./featured.json";
 
 /**
@@ -27,6 +33,21 @@ export const gameFacts: GameFacts[] = [finalNoticeFacts, catastropheFacts, theLa
 
 /** Verified facts for one game (platforms, plays, rating, jam ranks), or undefined when the game is unknown. */
 export const getGameFacts = (slug: string): GameFacts | undefined => gameFacts.find((f) => f.slug === slug);
+
+/** The jam each game was made for, with its logo, read by the QuickStats row as the logo's alt and title.
+ * The badge lives in each game's own facts.ts; this only pairs it with that game's slug, the same way
+ * getGameFacts pairs the facts, so there is no second list of jams to keep in step. */
+const JAM_BADGES: Record<string, JamBadge> = Object.fromEntries(
+  [
+    [finalNoticeFacts.slug, finalNoticeBadge],
+    [catastropheFacts.slug, catastropheBadge],
+    [theLastLanternFacts.slug, theLastLanternBadge],
+    [rewindFacts.slug, rewindBadge],
+    [oneMoreDayFacts.slug, oneMoreDayBadge],
+  ] as [string, JamBadge][],
+);
+
+export const jamBadgeOf = (slug: string): JamBadge | null => JAM_BADGES[slug] ?? null;
 
 /** One game on the home page: the verified numbers plus the short card text. */
 export interface Game extends GameFacts {

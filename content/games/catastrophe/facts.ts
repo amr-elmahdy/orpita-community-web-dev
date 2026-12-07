@@ -1,4 +1,5 @@
 import type { GameFacts, JamResult } from "../../types";
+import type { JamBadge } from "@/lib/jams";
 import { topResults } from "../helpers";
 
 /** Verified numbers for this game: platforms, plays, rating, jam ranks. The jam block is the one
@@ -17,6 +18,9 @@ const jamResult: JamResult = {
     { key: "Theme", rank: 649, score: 3.385 },
   ],
 };
+
+/** The jam this game was made for, with its logo. Read by the QuickStats row: the logo's alt and title. */
+export const jamBadge: JamBadge = { name: "Brackeys Game Jam 2026.2", logo: "/images/jams/brackeys-2026-2.webp", width: 168, height: 132 };
 
 export const facts: GameFacts = {
     slug: "catastrophe",

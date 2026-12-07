@@ -3,7 +3,7 @@ import type { GameFacts } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";
-import { jamBadgeOf } from "@/lib/jams";
+import { jamBadgeOf } from "@/content/games";
 import Star from "./Star";
 import { formatNumber } from "@/lib/format";
 
