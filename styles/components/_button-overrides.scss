@@ -299,7 +299,8 @@ a.btn:not(.s) {
     inset 0 1px $c-white-50-a25;
 }
 
-.journey-news .btn {
+// the news-card button only: the section's own See all news is a page action, not a card action
+.journey-news .nc-btn {
   background: $c-violet-600-a22;
   color: $c-white-50;
   border: 1px solid var(--line);
@@ -366,13 +367,6 @@ a.btn:not(.s) {
 .section-action .btn {
   color: $c-white-50;
   border: 0;
-  box-shadow: none;
-  background: $c-violet-500-a25;
-}
-
-#story .btn:not(.s) {
-  color: $c-white-50;
-  border: 1px solid var(--line);
   box-shadow: none;
   background: $c-violet-500-a25;
 }
