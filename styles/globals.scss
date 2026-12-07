@@ -56,11 +56,8 @@
 
 // The identity layer, last: it overrides what the pages above set.
 @use "identity/page-theme" as page-theme;
-@use "identity/glass-tabs" as glass-tabs;
-@use "identity/closing-cta" as closing-cta;
 @use "identity/buttons" as buttons;
 @use "identity/hero-overrides" as hero-overrides;
-@use "identity/join-card" as join-card;
 @use "identity/footer-and-navbar" as footer-and-navbar;
 @use "identity/footer-flush" as footer-flush;
 @use "identity/chips-spacing" as chips-spacing;
