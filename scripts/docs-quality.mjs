@@ -37,7 +37,7 @@ const LABELS = [
   ['globalClasses', 'Global classes'],
 ];
 
-/** The audit measures the tree; the budget holds the limits. Both are read, never copied. */
+/** The audit measures the tree; the budget holds the limits. Value is the measurement, Budget the ceiling. */
 const audit = JSON.parse(execFileSync(process.execPath, [join(ROOT, 'scripts/css-audit.mjs'), '--json'], { encoding: 'utf8' }));
 const layers = audit.layers;
 
@@ -46,7 +46,7 @@ const table = [
   '',
   '| Metric | Value | Budget |',
   '| --- | --- | --- |',
-  ...LABELS.map(([key, label]) => `| ${label} | ${budget[key].toLocaleString('en-US')} | ${budget[key].toLocaleString('en-US')} |`),
+  ...LABELS.map(([key, label]) => `| ${label} | ${audit.metrics[key].toLocaleString('en-US')} | ${budget[key].toLocaleString('en-US')} |`),
   '',
   'By layer:',
   '',
