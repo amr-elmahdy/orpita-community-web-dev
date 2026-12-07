@@ -5,7 +5,7 @@
  * with and who led it. The three-phase explanation of a season stays on the Join page; this page
  * links there instead of repeating it.
  */
-import PageHero from "../../shared/PageHero";
+import OverviewHero from "../../shared/OverviewHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
@@ -16,7 +16,7 @@ import { seasons } from "@/data/seasons";
 import { team } from "@/data/team";
 import { newsRows, type NewsRow } from "../news/data";
 import SeasonTabs, { type SeasonView } from "./SeasonTabs";
-import SeasonsMotion from "./SeasonsMotion";
+import RevealMotion from "../../shared/RevealMotion";
 
 /** Banner sizes under /images/games/, measured from the files. Keyed by slug. */
 const GAME_IMG: Record<string, { width: number; height: number }> = {
@@ -70,26 +70,23 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
   return (
     <>
       <PageShell locale={locale} messages={messages} path="seasons/" mainClassName="cp gm sn">
-        <PageHero locale={locale} homeLabel={messages.pages.home} title="Seasons of Orpita">
-            <p className="sn-lead">
+        <OverviewHero
+          locale={locale}
+          homeLabel={messages.pages.home}
+          title="Seasons of Orpita"
+          introClassName="sn-lead"
+          intro={
+            <>
               Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves
               games behind. Here is what every season did.
-            </p>
-            <ul className="gm-hero-stats">
-              <li>
-                <span>Seasons</span>
-                <b dir="ltr">{seasons.length}</b>
-              </li>
-              <li>
-                <span>Games</span>
-                <b dir="ltr">{gameCount}</b>
-              </li>
-              <li>
-                <span>Jams</span>
-                <b dir="ltr">{jamCount}</b>
-              </li>
-            </ul>
-          </PageHero>
+            </>
+          }
+          stats={[
+            { label: "Seasons", value: seasons.length },
+            { label: "Games", value: gameCount },
+            { label: "Jams", value: jamCount },
+          ]}
+        />
 
         <section className="sn-sec" aria-label="The seasons">
           <div className="wrap">
@@ -120,7 +117,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
           </div>
         </section>
       </PageShell>
-      <SeasonsMotion />
+      <RevealMotion variant="seasons" />
     </>
   );
 }

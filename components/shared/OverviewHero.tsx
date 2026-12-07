@@ -19,14 +19,16 @@ type Props = {
   title: string;
   /** One line under the title saying what the page holds. */
   intro: ReactNode;
+  /** Class on the intro line. The two overview pages use the default; the seasons page has its own. */
+  introClassName?: string;
   stats: HeroStat[];
 };
 
-/** Header of the two overview pages (Games and News): the shared page hero, one intro line and the numbers row. */
-export default function OverviewHero({ locale, homeLabel, title, intro, stats }: Props) {
+/** Header of the overview pages (Games, News and Seasons): the shared page hero, one intro line and the numbers row. */
+export default function OverviewHero({ locale, homeLabel, title, intro, introClassName = "gm-intro", stats }: Props) {
   return (
     <PageHero locale={locale} homeLabel={homeLabel} title={title}>
-      <p className="gm-intro">{intro}</p>
+      <p className={introClassName}>{intro}</p>
       <ul className="gm-hero-stats">
         {stats.map((stat) => (
           <li key={stat.label}>

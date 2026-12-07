@@ -61,5 +61,11 @@ state, `shared/useFlip` moves cards to their new place, `shared/Select` is the d
 `shared/Pager` the page buttons. `RevealMotion` adds the scroll-in motion to both pages. Styles:
 `styles/pages/games/` and `styles/pages/news/` (the news additions sit on the shared `gm-` classes).
 
+### Sliders: two share a clock, one keeps its own
+
+`shared/useStageClock` is the auto-advance clock for the home game stage (`home/GamesShowcase`) and the game page gallery (`page/game/GameGallery`): it advances only while the stage is on screen, the pointer is elsewhere, nothing inside has focus and the tab is visible; focus pauses it until the pause chip is pressed; reduced motion starts it paused. The gallery holds the clock while a video plays and drops the player when the slide changes. Only the gallery embeds video, so the "video keeps playing after you leave the slide" bug cannot occur in the home stage, and in the gallery changing slide always unmounts the player. `FeaturedSlider` (Games and News pages) has no video and cannot show that bug.
+
+`FeaturedSlider` and `useLoopSlider` stay separate on purpose. They run a looping track with clones at both ends on a re-armed timer, resume on mouse leave and blur, and do not watch scroll visibility. Moving them onto the stage clock would change when they advance: they would stop off screen and stay paused after a click. That is a behaviour decision, not a cleanup.
+
 `page/notfound/NotFoundPage` is the 404 ("Signal scanner": 4 [radar] 4, terminal card with real routes, no game references), rendered by `app/global-not-found.tsx` and exported as `404.html`. Glitch runs in bursts only; reduced motion shows it static.
 
