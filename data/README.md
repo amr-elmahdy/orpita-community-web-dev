@@ -1,5 +1,9 @@
 # data/
 
+> **The five files this page describes have moved to `content/`, which is now the one home for site
+> data. See `content/README.md`. This file and the folder are kept until Amr says they can go, so
+> nothing here is deleted and nothing is left pointing at a path that no longer holds a file.**
+
 Typed data the site renders at build time. Words live in `i18n/`; this folder holds numbers, links and structure, and no JSX.
 
 - `story.ts`: story and news cards, and the timeline milestones.
