@@ -82,3 +82,26 @@ line; the fix lands in 1.13.6. `firebase` 13.4.0 pins it at `~1.9.0` through `@f
 `overrides` entry would put Firestore outside its declared range, so it stays. What clears it is Firestore shipping
 a newer `@grpc/grpc-js` range. It reaches the build as bundled code only: the `node` export condition puts it in the
 SSR prerender chunk, it never executes during `next build`, and it is absent from the client bundle.
+
+The ten advisories `npm audit` reported on the default branch at `ea6b56b`, and what was done about each. Ten
+advisories, three packages: `firebase`, `@firebase/firestore` and `@firebase/firestore-compat` carry none of their
+own and are flagged only because a dependency is vulnerable. The eight highs are 2 cross-spawn, 1 `@grpc/grpc-js`
+and 5 `websocket-driver`.
+
+| Advisory | Package | Severity | Vulnerable range | Where it sits | Pulled in by | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| GHSA-ghv9-86vm-4v8m | cross-spawn 7.0.6 | critical | >=7.0.0 <7.1.0 | dev-only | eslint ^7.0.6 | 7.1.2, this branch |
+| GHSA-m6qr-m48x-3xhh | cross-spawn 7.0.6 | high | >=7.0.4 <7.1.0 | dev-only | eslint ^7.0.6 | 7.1.2, this branch |
+| GHSA-w3gc-668g-rf8f | cross-spawn 7.0.6 | high | >=7.0.0 <7.1.1 | dev-only | eslint ^7.0.6 | 7.1.2, this branch |
+| GHSA-m9gg-hp2v-232j | @grpc/grpc-js 1.9.16 | high | <1.13.6 | runtime tree | firebase 13.4.0 -> @firebase/firestore 4.20.0 `~1.9.0` | refused, nothing on 1.9 |
+| GHSA-f596-whhp-79r4 | @grpc/grpc-js 1.9.16 | low | <1.13.6 | runtime tree | same chain | refused, nothing on 1.9 |
+| GHSA-7487-9gcw-9w8w | websocket-driver 0.8.0 | high | <0.8.1 | runtime tree | firebase -> @firebase/database-compat -> @firebase/database 1.1.6 -> faye-websocket 0.11.4 `>=0.5.1` | 0.8.3, this branch |
+| GHSA-v674-7268-hvqh | websocket-driver 0.8.0 | high | <0.8.1 | runtime tree | same chain | 0.8.3, this branch |
+| GHSA-j7r2-xppq-m353 | websocket-driver 0.8.0 | high | <0.8.2 | runtime tree | same chain | 0.8.3, this branch |
+| GHSA-mxfr-rg9v-vp3c | websocket-driver 0.8.0 | high | <0.8.3 | runtime tree | same chain | 0.8.3, this branch |
+| GHSA-pgmr-8h6h-x8vv | websocket-driver 0.8.0 | high | <0.8.3 | runtime tree | same chain | 0.8.3, this branch |
+
+Nothing in the app imports `firebase/database`, so the websocket-driver chain is in the tree only because the
+`firebase` umbrella declares `@firebase/database-compat`. Both bumps stay inside the declared range of the package
+that requires them, so neither needs an `overrides` entry; `npm audit` reports 4 packages and 2 advisories after
+them, both `@grpc/grpc-js`, and none critical.
