@@ -16,7 +16,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
   // Dek: the first sentence of the article's own opening paragraph (nothing is written for it).
   const first = t.blocks.find((b) => b.type === "text" && b.paragraphs.length > 0);
-  const para = first && first.type === "text" ? first.paragraphs[0] : "";
+  const para = first && first.type === "text" ? (first.paragraphs[0] ?? "") : "";
   const dek = para.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? para;
   const firstFacts = blocks.find((b) => b.type === "facts");
   const railFacts = firstFacts && firstFacts.type === "facts" ? firstFacts.facts.map((x) => ({ label: x.label, value: x.value })) : [];
