@@ -75,3 +75,10 @@ cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class 
 behind it.
 
 A refactor that lowers a counter lowers the budget in the same commit, so the gate keeps the gain.
+
+**The gRPC advisory with no fix.** `@grpc/grpc-js` 1.9.16 carries GHSA-m9gg-hp2v-232j (high, CWE-295: `getAuthContext`
+can accept unauthorized certificates) and GHSA-f596-whhp-79r4 (low, CWE-550). No patched release exists on the 1.9
+line; the fix lands in 1.13.6. `firebase` 13.4.0 pins it at `~1.9.0` through `@firebase/firestore` 4.20.0, and an
+`overrides` entry would put Firestore outside its declared range, so it stays. What clears it is Firestore shipping
+a newer `@grpc/grpc-js` range. It reaches the build as bundled code only: the `node` export condition puts it in the
+SSR prerender chunk, it never executes during `next build`, and it is absent from the client bundle.
