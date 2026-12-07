@@ -8,7 +8,9 @@
     }
     new IntersectionObserver(
       (entries) => {
-        document.documentElement.classList.toggle("orp-wf-off", !entries[0].isIntersecting);
+        const first = entries[0];
+        if (!first) return;
+        document.documentElement.classList.toggle("orp-wf-off", !first.isIntersecting);
       },
       { rootMargin: "80px" },
     ).observe(section);

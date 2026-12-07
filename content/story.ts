@@ -70,22 +70,42 @@ const newsFacts: (StoryTarget & { cta?: string; image?: string; art?: boolean })
 ];
 
 export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
-  return milestoneFacts.map((f, i) => ({
-    ...messages.story.milestones[i],
-    href: hrefOf(locale, f),
-    cta: f.cta ?? (f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle),
-    poster: f.poster,
-    image: f.image,
-    art: f.art,
-  }));
+  if (messages.story.milestones.length !== milestoneFacts.length)
+    throw new Error(
+      `Story milestones: ${milestoneFacts.length} facts but ${messages.story.milestones.length} copy entries`,
+    );
+  return milestoneFacts
+    .map((f, i): Milestone | null => {
+    const copy = messages.story.milestones[i];
+    if (!copy) return null;
+    const href = hrefOf(locale, f);
+    return {
+      ...copy,
+      ...(href === undefined ? {} : { href }),
+      cta: f.cta ?? (f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle),
+      poster: f.poster,
+      ...(f.image === undefined ? {} : { image: f.image }),
+      ...(f.art === undefined ? {} : { art: f.art }),
+    };
+    })
+    .filter((m): m is Milestone => m !== null);
 }
 
 export function getNews(locale: Locale, messages: Messages): NewsItem[] {
-  return newsFacts.map((f, i) => ({
-    ...messages.story.news[i],
-    href: hrefOf(locale, f),
-    cta: f.cta ?? messages.story.readArticle,
-    image: f.image,
-    art: f.art,
-  }));
+  if (messages.story.news.length !== newsFacts.length)
+    throw new Error(`Story news: ${newsFacts.length} facts but ${messages.story.news.length} copy entries`);
+  return newsFacts
+    .map((f, i): NewsItem | null => {
+    const copy = messages.story.news[i];
+    if (!copy) return null;
+    const href = hrefOf(locale, f);
+    return {
+      ...copy,
+      ...(href === undefined ? {} : { href }),
+      cta: f.cta ?? messages.story.readArticle,
+      ...(f.image === undefined ? {} : { image: f.image }),
+      ...(f.art === undefined ? {} : { art: f.art }),
+    };
+    })
+    .filter((n): n is NewsItem => n !== null);
 }

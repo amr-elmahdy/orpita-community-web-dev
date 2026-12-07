@@ -46,7 +46,7 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
   ENTRANCE.forEach((txt, j) => {
     const d = Math.max(50, 310 * Math.pow(0.83, j));
     const hold = Math.max(45, 240 * Math.pow(0.8, j));
-    segments.push({ txt, from: j ? ENTRANCE[j - 1] : HOME, at: end, exit: d, enter: d * 1.3, hold });
+    segments.push({ txt, from: (j ? ENTRANCE[j - 1] : HOME) ?? HOME, at: end, exit: d, enter: d * 1.3, hold });
     end += d * 2.3 + hold;
   });
 
@@ -95,8 +95,8 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
       const span = 4200;
       const idx = Math.floor(t / span);
       const q = t % span;
-      const prev = idx ? STEADY[(idx - 1) % STEADY.length] : HOME;
-      const next = STEADY[idx % STEADY.length];
+      const prev = (idx ? STEADY[(idx - 1) % STEADY.length] : HOME) ?? HOME;
+      const next = STEADY[idx % STEADY.length] ?? prev;
       if (q < 3000) rest(prev);
       else if (q < 3650) paint(prev, (q - 3000) / 650, false);
       else paint(next, (q - 3650) / 550, true);
@@ -148,7 +148,7 @@ export function animateHeroStats(stats: HTMLElement): () => void {
   let raf = 0;
   const observer = new IntersectionObserver(
     ([entry], obs) => {
-      if (!entry.isIntersecting) return;
+      if (!entry || !entry.isIntersecting) return;
       obs.disconnect();
       const numbers = [...stats.querySelectorAll<HTMLElement>('[data-hero-count]')];
       numbers.forEach((x) => x.setAttribute('aria-label', x.textContent || ''));

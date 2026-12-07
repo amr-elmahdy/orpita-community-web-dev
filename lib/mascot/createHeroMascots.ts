@@ -121,7 +121,7 @@ export function createHeroMascots(host: HTMLElement): () => void {
       } while (n === a.station);
       a.station = n;
       a.from = a.offset;
-      a.to = STATIONS[n];
+      a.to = STATIONS[n] ?? a.to;
       a.start = time;
       a.duration = rand(1.9, 2.6);
       a.next = time + a.duration + rand(6.5, 11.5);
@@ -183,7 +183,7 @@ export function createHeroMascots(host: HTMLElement): () => void {
   }
 
   const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry?.isIntersecting ?? false;
     schedule();
   });
   observer.observe(host);

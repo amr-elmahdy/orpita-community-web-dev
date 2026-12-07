@@ -89,7 +89,12 @@ export const commentsApi: CommentsApi = {
     const rest = all.slice(reach.length);
     for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [rest[i], rest[j]] = [rest[j], rest[i]];
+      const a = rest[i];
+      const b = rest[j];
+      if (a && b) {
+        rest[i] = b;
+        rest[j] = a;
+      }
     }
     const result = [...all.slice(0, reach.length), ...rest];
     if (own?.exists() && own.data().hidden !== true) {

@@ -97,7 +97,7 @@ export function useStageClock({ length, rootRef, stageRef, thumbRefs, reducedMot
 
     const io = new IntersectionObserver(
       ([e]) => {
-        c.visible = e.isIntersecting;
+        c.visible = e?.isIntersecting ?? false;
         c.lastTick = 0;
       },
       { threshold: 0.25 },

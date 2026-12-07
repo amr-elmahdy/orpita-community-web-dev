@@ -126,7 +126,7 @@ export default function GamesShowcase({
           <div
             className="amb"
             id="amb"
-            style={{ backgroundImage: `url(${list[cur].image})` }}
+            style={{ backgroundImage: `url(${list[cur]?.image ?? ""})` }}
           />
           <div>
             <div className="gstage" id="gstage" ref={stageRef}>
@@ -182,7 +182,7 @@ export default function GamesShowcase({
             id="game-details"
             ref={detailsRef}
           >
-            <GameDetails game={list[cur]} t={t} />
+            {list[cur] && <GameDetails game={list[cur]} t={t} />}
           </aside>
         </div>
         <div className="section-action games-all">
