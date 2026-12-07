@@ -32,7 +32,18 @@ await attempt('edit comment text',false,()=>updateDoc(doc(db('alice'),'games','g
 // aggregate fields, and a comment vote without the counter move are all refused now.
 await attempt('gap closed: rating guard alone is denied',false,()=>setDoc(doc(db('guard-only'),'games','g1','votes','guard-only'),{...R,createdAt:serverTimestamp()}));
 await attempt('gap closed: legacy aggregate fields are denied',false,()=>rating('legacy-editor','g1',{}, {n:999,s_fun:-123}));
-await attempt('GAP article comment has no matching rules',false,()=>setDoc(doc(db('article-user'),'articles','fcai-gd-club-jam-3','comments','article-user'),{uid:'article-user',name:'Reader',text:'Hi',avatar:0,source:'web',likes:0,dislikes:0,r:0.4,createdAt:serverTimestamp()}));
+// An article comment ships in the shape a game comment does, minus the total: validComment allows
+// the same keys and then refuses a total on an article, and the visitor's commenters marker has to
+// be stamped in the same batch. The assertion here used to be named "GAP article comment has no
+// matching rules" and wrote a comment with no marker and no hidden/version, so it was denied for
+// skipping the marker and the name claimed a gap that never existed. It now writes the shipped
+// shape and is named for what it checks: the suite fails if that shape stops being allowed.
+const articleComment=(uid,extra={})=>{const d=db(uid),b=writeBatch(d);
+b.set(doc(d,'articles','fcai-gd-club-jam-3','comments',uid),{uid,name:'Reader',text:'Hi',avatar:0,source:'web',likes:0,dislikes:0,r:0.4,hidden:false,version:0,createdAt:serverTimestamp(),...extra});
+b.set(doc(d,'articles','fcai-gd-club-jam-3','commenters',uid),{cid:uid,n:1,active:true,updatedAt:serverTimestamp()});
+return b.commit();};
+await attempt('valid article comment, no total field',true,()=>articleComment('article-user'));
+await attempt('article comment carrying a total is denied',false,()=>articleComment('article-two',{total:18}));
 const vote=(u)=>doc(db(u),'games','g1','comments','alice','votes',u);
 await attempt('gap closed: comment vote alone is denied',false,()=>setDoc(vote('vote-only'),{v:1,createdAt:serverTimestamp()}));
 const d=db('voter'),batch=writeBatch(d);batch.set(doc(d,'games','g1','comments','alice','votes','voter'),{v:1,createdAt:serverTimestamp()});batch.update(doc(d,'games','g1','comments','alice'),{likes:increment(1)});
