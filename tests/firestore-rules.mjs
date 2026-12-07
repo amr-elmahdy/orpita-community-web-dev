@@ -1,6 +1,6 @@
 // Run with the Firestore emulator: firebase emulators:exec --only firestore --project demo-orpita "node tests/firestore-rules.mjs" (needs firebase-tools and @firebase/rules-unit-testing; rules at ./firestore.rules)
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, writeBatch, increment, serverTimestamp, updateDoc, deleteDoc, collection, getDocs } from 'firebase/firestore';
+import { doc, getDoc, setDoc, writeBatch, increment, serverTimestamp, updateDoc, deleteDoc, collection, getDocs, query, where } from 'firebase/firestore';
 import fs from 'node:fs';
 const env = await initializeTestEnvironment({ projectId: 'demo-orpita', firestore: { host: '127.0.0.1', port: 8085, rules: fs.readFileSync('firestore.rules', 'utf8') } });
 let bad = 0; const ok = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) bad++; };
@@ -48,8 +48,13 @@ await T('bad slug rejected', () => submit(env.authenticatedContext('c7').firesto
 
 // ---- Comments ----
 const C = { name: 'Sam', text: 'Loved the lantern.\nSecond line.', avatar: 3 };
+// A comment is created together with its commenters marker: the rules accept a new comment only
+// when the marker says this is the visitor's current one (markerStamped + active == true), and the
+// payload carries the lifecycle fields (hidden, version) the deployed rules require.
 const comment = (db, uid, slug, over = {}, extra = {}) => { const b = writeBatch(db);
-  b.set(doc(db, 'games', slug, 'comments', uid), { uid, ...C, source: 'web', total: 18, likes: 0, dislikes: 0, r: 0.42, createdAt: serverTimestamp(), ...over }); return b.commit(); };
+  b.set(doc(db, 'games', slug, 'comments', uid), { uid, ...C, source: 'web', total: 18, likes: 0, dislikes: 0, r: 0.42, hidden: false, version: 0, createdAt: serverTimestamp(), ...over });
+  b.set(doc(db, 'games', slug, 'commenters', uid), { cid: uid, n: 1, active: true, updatedAt: serverTimestamp() });
+  return b.commit(); };
 // alice rated g1 with R (5+2+4+3+4 = 18)
 await T('comment by rater accepted (multi-line text)', () => comment(alice, 'alice', 'g1'), true);
 await T('second comment by same visitor rejected', () => comment(alice, 'alice', 'g1', { text: 'again' }), false);
@@ -63,8 +68,9 @@ await T('imported source from client rejected', () => comment(bob, 'bob', 'g1', 
 await T('r out of range rejected', () => comment(bob, 'bob', 'g1', { total: 15, r: 1.5 }), false);
 await T('comment under another uid rejected', () => comment(bob, 'alice', 'g1', { total: 15 }), false);
 await T('bob posts valid comment', () => comment(bob, 'bob', 'g1', { total: 15, name: 'Bob' }), true);
-await T('anyone reads comments', () => getDocs(collection(anon, 'games', 'g1', 'comments')), true);
-await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'games', 'g1', 'comments', 'itch-1'), { name: 'Imp', text: 'hi', avatar: 'a.webp', source: 'itch_page', likes: 2, dislikes: 0, r: 0.9, createdAt: new Date() }); });
+// The list rule reads resource.data.hidden, so the query must filter on it; an unfiltered query cannot be proven.
+await T('anyone reads comments', () => getDocs(query(collection(anon, 'games', 'g1', 'comments'), where('hidden', '==', false))), true);
+await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'games', 'g1', 'comments', 'itch-1'), { name: 'Imp', text: 'hi', avatar: 'a.webp', source: 'itch_page', likes: 2, dislikes: 0, r: 0.9, hidden: false, version: 0, createdAt: new Date() }); });
 const cv = (db, uid, cid, v, field) => { const b = writeBatch(db); b.set(doc(db, 'games', 'g1', 'comments', cid, 'votes', uid), { v, createdAt: serverTimestamp() }); b.update(doc(db, 'games', 'g1', 'comments', cid), { [field]: increment(field === 'likes' ? (v === 1 ? 1 : 9) : 1) }); return b.commit(); };
 const carol = env.authenticatedContext('carol').firestore();
 await T('like an imported comment', () => cv(carol, 'carol', 'itch-1', 1, 'likes'), true);
