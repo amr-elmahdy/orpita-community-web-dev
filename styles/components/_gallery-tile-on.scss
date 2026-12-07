@@ -1,7 +1,7 @@
 @use "../base/tokens" as *;
 
 // the gallery tile in its selected state
-// One file, one owner.
+// One file, one owner. The border-color below cannot paint: _button-overrides.scss zeroes .gt borders with border: 0.
 
   .gt.on {
     border-color: color-mix(in srgb, var(--accent) 67%, transparent);
