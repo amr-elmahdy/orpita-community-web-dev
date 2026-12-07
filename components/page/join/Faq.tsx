@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { faqs } from "@/data/join";
+import { faqs } from "@/content/join";
 
 /** FAQ accordion: one answer open at a time, opening and closing with motion. */
 export default function Faq() {

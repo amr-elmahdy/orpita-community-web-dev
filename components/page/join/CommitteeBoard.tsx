@@ -7,7 +7,7 @@
  * panel sits under it with the same join.
  */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { committees } from "@/data/join";
+import { committees } from "@/content/join";
 import { roles } from "@/components/shared/roles";
 
 export default function CommitteeBoard() {
