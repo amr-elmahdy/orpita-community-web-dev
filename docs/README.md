@@ -16,4 +16,4 @@ CSS audit and `npm run docs-quality --check` fails when it drifts.
 | `comment-lifecycle-rollout.md` | The owner-approved, one-time rollout of the comment lifecycle rules. |
 | `firestore-audit-2026-11-30.md` | The Firestore rules and index audit of 30 November 2026, as measured that day. |
 | `refactor-plan.md` | The restructure plan and the order the work was taken in. |
-| `restructure/` | The record of the restructure itself: `README.md` for the shape and the numbers, then `components.md`, `duplicates.md`, `ownership.md` and `what-changed.md`. History, kept because it explains why the tree looks the way it does. |
+| `restructure/` | The record of the restructure itself: `README.md` for the shape and the numbers, then `components.md`, `duplicates.md`, `ownership.md` and `what-changed.md`, plus `scan-items.md`, the decision log for the scan findings. History, kept because it explains why the tree looks the way it does. |
