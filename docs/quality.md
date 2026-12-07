@@ -50,7 +50,7 @@ above, not a grep count.
 
 ## What is left, and why it is left
 
-Four things in the refactor plan are open, plus three follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
+Four things in the refactor plan are open, plus two follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
 continuing changes something a person has to sign off on, or where the cost is not worth the risk.
 
 **The palette.** 141 hex literals, all 141 distinct, plus 3 `rgba()`. Turning them into a small palette
@@ -75,9 +75,9 @@ restructured.
 41 fields, five committees and eight FAQs. `CommitteeBoard.tsx` and `Faq.tsx` read it, and it sits
 outside `i18n/en.ts`, so copy edits land where the translation path never sees them. Moving it means
 touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`, which is four
-boundary crossings and a deletion for a change with no behaviour in it. It matters because English is
-the only language until Amr says otherwise: the day Arabic arrives, this file needs work nobody has
-scoped.
+boundary crossings and a deletion for a change with no behaviour in it. That only mattered while a
+second language was possible, and on 7 December Amr ruled the site is English only and Arabic is not
+coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred.
 
 **A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
 whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
