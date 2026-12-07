@@ -139,8 +139,12 @@ body[data-ui="identity"] #who-can-join .roles-grid .role-icon .role-new {
 }
 
 @include hover {
-  // The ring lives on the badge itself (.role-icon's own border, in the work-cycle partial), not
-  // on the card: the card ring sat 2px outside the edge, so it read as a second outline with a gap.
+  // The frame is the role item's own border, on its own edge: no outline, no offset. The badge
+  // keeps its glow and the icon does not lift.
+  .role:hover {
+    box-shadow: inset 0 0 0 1px $c-violet-200-a56;
+  }
+
   .role:hover svg {
     color: $c-white-50;
   }
