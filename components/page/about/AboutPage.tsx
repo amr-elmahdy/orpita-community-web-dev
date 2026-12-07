@@ -2,7 +2,7 @@ import PageHero from "../../shared/PageHero";
 import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { teamBoard } from "@/data/team";
+import { teamBoard } from "@/content/team";
 import WhoWeAre from "./WhoWeAre";
 import TeamCard from "../../shared/TeamCard";
 import HowWeWork from "../../shared/HowWeWork";

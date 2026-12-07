@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Milestone } from "@/data/story";
+import type { Milestone } from "@/content/story";
 import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
 import Arrow from "../shared/Arrow";

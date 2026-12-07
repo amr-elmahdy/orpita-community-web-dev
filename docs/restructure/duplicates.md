@@ -30,7 +30,7 @@ are held as a third queue rather than shared between two agents.
 
 ## The bar every fold has to clear
 
-1. **Identical built site.** Every element on all 48 page snapshots, 12 routes at 390, 768, 899 and
+1. **Identical built site.** Every element on all <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page snapshots, <!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes at 390, 768, 899 and
    1280, computes the same values afterwards. The baseline was captured from the browser, not from the
    source. Elements with a class or an id are keyed by document index; a bare tag such as a `dt` or a
    `p` is keyed by its path, so a tag-level rule that moves later in the sheet cannot pass unseen.
@@ -204,8 +204,8 @@ which the merge to `main` has changed, so none of them passes the test for held.
 ## Where the numbers stand
 
 Duplicate selectors: 100 at the start of the queue, 23 at the time of writing, 21 on `main` at
-`95cfb59` which is the count the table above accounts for, and **0 on `main` at `2616981`**. Files 153,
-rules 2293, `!important` 18 in the built stylesheet. These are the audit's own figures;
+`95cfb59` which is the count the table above accounts for, and **<!--n:duplicateSelectors-->0<!--/n:duplicateSelectors--> now**, the figure `main` also held at `2616981`. Files <!--n:files-->153<!--/n:files-->,
+rules <!--n:rules-->2293<!--/n:rules-->, `!important` <!--n:important-->18<!--/n:important--> in the built stylesheet. These are the audit's own figures;
 `docs/quality.md` owns the rule for quoting them, so a number here that disagrees with that file is a
 stale number here. Every fold above is guard-identical on the 48 snapshots, and each commit names its
 own media-context result.

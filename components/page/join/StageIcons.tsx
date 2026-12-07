@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ApplyStep } from "@/data/apply-steps";
+import type { ApplyStep } from "@/content/apply-steps";
 
 const stroke = {
   "aria-hidden": true,
@@ -11,7 +11,7 @@ const stroke = {
   viewBox: "0 0 24 24",
 };
 
-/** The icon Lucide draws for each application stage. The words are in `data/apply-steps.ts`. */
+/** The icon Lucide draws for each application stage. The words are in `content/apply-steps.ts`. */
 export const stageIcons: Record<ApplyStep["key"], ReactNode> = {
   committee: (
     <svg {...stroke}>
