@@ -177,8 +177,9 @@ first, or the new baseline records whatever that missing element is.
 
 Neither script ran in CI or in `npm test`. No script in `package.json` named either of them, and no
 workflow file did: `.github/workflows/` holds `ci.yml`, `audit-rules.yml` and `rollout-comments.yml`,
-and the only test step in them is `.github/workflows/ci.yml:66`, which runs `npm test`. Every mention of
-the two scripts outside their own usage text was prose in this folder.
+and the only test step in them is `npm test` in the `check` job of `.github/workflows/ci.yml`, which
+runs on `workflow_dispatch` rather than on a push. Every mention of the two scripts outside their own
+usage text was prose in this folder.
 
 `scripts/css-computed-snapshot.mjs` was deleted in batch 5 for exactly that reason: nothing ran it, and
 it was one of the three copies of the route list with no reader. `tests/hover-compare.mjs` stays,
