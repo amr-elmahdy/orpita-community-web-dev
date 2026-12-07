@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getArticle(slug);
   if (!isLocale(locale) || !a) return {};
   const t = a.text[locale];
-  return pageMetadata({ locale, path: `news/${slug}/`, title: t.title, description: t.description, image: a.hero.src, type: 'article' });
+  return pageMetadata({ locale, path: `news/${slug}/`, title: t.title, description: t.description, image: { ...a.hero, alt: t.title }, type: 'article' });
 }
 
 export default async function Page({ params }: Props) {

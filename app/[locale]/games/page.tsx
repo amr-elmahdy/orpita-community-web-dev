@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: 'games/',
     title: 'Games',
     description: 'All the games made by the Orpita community in game jams: The Last Lantern, Catastrophe, One More Day, Rewind and Final Notice.',
-    image: '/images/games/the-last-lantern/the-last-lantern-cover.webp',
+    image: { src: '/images/games/the-last-lantern/the-last-lantern-cover.webp', width: 960, height: 540 },
     type: 'website',
   });
 }

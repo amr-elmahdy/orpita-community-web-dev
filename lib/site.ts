@@ -3,6 +3,7 @@ import { isLocale, locales, type Locale } from '@/i18n/config';
 import { articles, games } from '@/content';
 import { BUILT_PATHS, PAGES, type PageRoute } from '@/lib/routes';
 import { headMetadata } from '@/lib/head';
+import { getMessages } from '@/i18n';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
 export type SocialChannel = { name: string; url: string };
@@ -135,26 +136,30 @@ export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
 /** generateMetadata for the simple [locale] routes: validates the locale, then pageMetadata. */
 export async function localeMetadata(
   params: Promise<{ locale: string }>,
-  opts: { path: string; title: string; description: string; image: string; type: 'article' | 'website' },
+  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' },
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   return pageMetadata({ locale, ...opts });
 }
 
-/** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */
-export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: string; type: 'article' | 'website' }) {
+/** The share card image: the file the page already shows, with its real size so a scraper can lay the card out. */
+export type CardImage = { src: string; width: number; height: number; alt?: string };
+
+/** Metadata shared by every inner page: one title rule, canonical, both languages, the full social card, noindex on previews. */
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' }) {
   const { locale, path, title, description, image, type } = opts;
+  const { meta } = getMessages(locale);
   return headMetadata({
-    title: `${title} | Orpita Community`,
+    /* Every inner page ends with the site name; the home page carries the bare brand. */
+    title: `${title} | ${meta.siteName}`,
     description,
-    /* The share card drops the site suffix the tab keeps. */
-    ogTitle: title,
     canonical: `${SITE.origin}/en/${path}`,
     ogUrl: `${SITE.origin}/${locale}/${path}`,
-    image: { url: `${SITE.assetOrigin}${image}` },
+    image: { url: `${SITE.assetOrigin}${image.src}`, width: image.width, height: image.height, alt: image.alt ?? title },
     type,
-    siteName: 'Orpita Community',
+    ogLocale: meta.ogLocale,
+    siteName: meta.siteName,
     indexable: INDEXABLE,
   });
 }

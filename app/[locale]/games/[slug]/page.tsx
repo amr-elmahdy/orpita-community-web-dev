@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame(slug);
   if (!isLocale(locale) || !game) return {};
   const t = game.text[locale];
-  return pageMetadata({ locale, path: `games/${slug}/`, title: game.title, description: t.description, image: game.banner.src, type: 'website' });
+  return pageMetadata({ locale, path: `games/${slug}/`, title: game.title, description: t.description, image: { ...game.banner, alt: game.title }, type: 'website' });
 }
 
 export default async function Page({ params }: Props) {

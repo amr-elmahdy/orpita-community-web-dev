@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Seasons',
     description:
       'Every season of Orpita Community: the dates, the games, the jams, the partnerships and the articles that came out of each one.',
-    image: '/images/orpita.webp',
+    image: { src: '/images/orpita.webp', width: 686, height: 669 },
     type: 'website',
   });
 }

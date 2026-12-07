@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: 'game-research/',
     title: 'Game industry research',
     description: 'Research on the game industry from the Orpita community: market studies and what players prefer.',
-    image: '/images/games/the-last-lantern/the-last-lantern-cover.webp',
+    image: { src: '/images/games/the-last-lantern/the-last-lantern-cover.webp', width: 960, height: 540 },
     type: 'website',
   });
 }

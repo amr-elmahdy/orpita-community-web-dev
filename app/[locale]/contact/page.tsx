@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Contact Orpita',
     description:
       'Contact Orpita Community: get to know the team, join the next season, partner with us, or talk about sponsorship and business.',
-    image: '/images/orpita.webp',
+    image: { src: '/images/orpita.webp', width: 686, height: 669 },
     type: 'website',
   });
 }

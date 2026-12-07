@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: 'news/',
     title: 'News',
     description: 'News from the Orpita community: game jam results, events we took part in, and updates about our games.',
-    image: '/images/games/the-last-lantern/the-last-lantern-cover.webp',
+    image: { src: '/images/games/the-last-lantern/the-last-lantern-cover.webp', width: 960, height: 540 },
     type: 'website',
   });
 }

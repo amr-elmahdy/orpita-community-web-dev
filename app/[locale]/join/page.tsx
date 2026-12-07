@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Join Orpita Team',
     description:
       'Join Orpita Community: the season countdown, our committees, how joining works, and answers to common questions.',
-    image: '/images/orpita.webp',
+    image: { src: '/images/orpita.webp', width: 686, height: 669 },
     type: 'website',
   });
 }
