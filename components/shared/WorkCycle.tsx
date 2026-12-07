@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { glassDefs, phases } from "@/data/phases";
+import { glassDefs, phases } from "./work-phases";
 import type { Messages } from "@/i18n";
 
 interface Glass {

@@ -1,10 +1,14 @@
 # data/
 
-Typed data that the home page renders at build time. Words live in `i18n/`; this folder holds the numbers, icons, links and structure.
+Typed data the site renders at build time. Words live in `i18n/`; this folder holds numbers, links and structure, and no JSX.
 
-- `story.ts`: story and news cards and the timeline milestones.
-- `phases.tsx`: numbers, icons and diagrams for each "How we work" phase.
-- `roles.tsx`: community roles and their icons.
-- `itch-comments*.json`: public itch.io comments imported for The Last Lantern and Catastrophe (loaded into Firestore by `scripts/import-itch-comments.mjs`).
+- `story.ts`: story and news cards, and the timeline milestones.
+- `seasons.ts`: the seasons, as the Seasons page lists them.
+- `team.ts`: team cards on the About page.
+- `join.ts`: committee and FAQ copy for the Join page.
+
+Anything that draws an icon or a diagram lives next to the component that shows it: `components/shared/work-phases.tsx` for the "How we work" phases, `components/shared/roles.tsx` for the community role icons, `components/page/join/apply-steps.tsx` for the application stages.
+
+Public itch.io comments are Firestore seed data, not site data: `scripts/seed/itch-comments*.json`, written into Firestore by `scripts/import-itch-comments.mjs`.
 
 Keep every number traceable to its source (jam page, itch.io page, or an Amr-confirmed figure).

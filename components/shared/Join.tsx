@@ -2,7 +2,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { SITE } from "@/lib/site";
-import { roles } from "@/data/roles";
+import { roles } from "./roles";
 import Arrow from "./Arrow";
 
 export default function Join({
