@@ -128,6 +128,12 @@ the 128 (`components/page/legal/CodeOfConductPage.tsx`, `components/page/legal/T
 `components/page/privacy/PrivacyPage.tsx`), and moving those is a structure decision - one string per
 paragraph or per section - not a string move, so they stay put for now.
 
-Nine strings are asserted verbatim in `tests/`, and a copy move must not touch them even though a move
-to `i18n/en.ts` keeps the rendered text identical: "A community for game makers", "Comments", "Edit",
-"Season 2", "Your comment", "articles", "games", "jams" and "members".
+Two strings are asserted against rendered output. "Season 2" is the season tab's label
+(`components/page/seasons/SeasonsPage.tsx:36`) and asserted at `tests/seasons.mjs:66`, which finds
+the tab by its text. "Your comment" is a literal in the comments UI
+(`components/page/game/CommentForm.tsx:84`) and is asserted at `tests/comment-lifecycle-ui.mjs:16`.
+Both render inside client components that take no `messages` prop, which is why they stay parked.
+The home h1 aria-label is asserted at `tests/run.mjs:77` and is already in `i18n/en.ts`. No test
+asserts footer copy, and "Join page" is not asserted either: `tests/about.mjs:90` asserts the link's
+href, not its words. Asserting rendered text constrains what the page renders, not where the literal
+lives.
