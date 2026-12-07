@@ -3,8 +3,6 @@
 // so the compiled cascade is unchanged and globals.scss keeps using "home/hero".
 
 @forward 'hero-core';
-@forward 'quiet-light';
-@forward 'community-first';
 @forward 'brand-artwork';
 @forward 'voxel-mascots';
 @forward 'stats-and-buttons';
