@@ -22,7 +22,44 @@ jobs:
       - run: npm run build
       - run: npm test
 
-  # Publishes the preview site, and only after every check above passed on the same commit.
+  # The Firestore rules suite, against the emulator. Deliberately a second job rather than a step
+  # in `check`: check must never need Java or the emulator jar, so a rules failure cannot hide
+  # behind a download and an everyday push stays as fast as it is today. No secrets, no service
+  # account, no deploy step: the suites run against demo-orpita on 127.0.0.1 only.
+  #
+  # deploy needs only `check` on purpose: this workflow publishes the static site and nothing
+  # else (the deploy job's action-hosting-deploy step; firebase.json declares only "hosting",
+  # firebase.json:2). The security rules are published separately, by hand, from the `mode`
+  # input's `rules` choice in .github/workflows/rollout-comments.yml. So a rules failure must
+  # not hold up a static deploy, but it must be visible on the push, and a second job in the
+  # same run gives exactly that: both jobs show in the run.
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # The emulator jar is ~60 MB and only changes when firebase-tools does, so key the cache on
+      # that one version rather than the whole lockfile: an unrelated dependency bump then keeps it.
+      - name: Read the firebase-tools version
+        id: firebase_tools
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/firebase-tools'].version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ runner.os }}-${{ steps.firebase_tools.outputs.version }}
+      - run: npm ci
+      - run: npm run test:rules
+
+  # Publishes the preview site. needs: check, and the rules job is deliberately not in its path:
+  # the rules are published separately by hand, so a rules failure must be visible on the push
+  # without blocking a site publish.
   # needs: check means this job never starts when check fails or is cancelled.
   #
   # This publishes the preview site (firebase.json pins it to the orpita-community-preview site,
