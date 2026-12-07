@@ -92,19 +92,6 @@
   contain: inline-size;
 }
 
-@include below-tablet {
-  main .orp-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  #join .orp-roles .orp-role:nth-child(n + 5),
-  main .orp-roles .orp-role:nth-child(n + 5) {
-    display: none;
-  }
-}
-
 .join-roles .section-action {
   margin-top: $space-7;
 }

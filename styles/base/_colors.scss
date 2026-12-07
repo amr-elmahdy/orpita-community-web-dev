@@ -178,3 +178,23 @@ $c-black-950-a80: #000000cc;
 $role-border: $c-violet-200-a18;
 $role-danger: $c-red-250;
 $role-success: $c-green-400;
+
+// Theme stops. The surfaces and accents the site publishes as custom properties in
+// foundation/_core.scss, recorded here so the palette has one home instead of two.
+//
+// These are not primitives: no $c- token above is within dE 1.9 of any of them (the nearest
+// differs by 1.9 to 4.0, as the role layer's note records), so pointing a stop at the closest
+// primitive would change the colour. They are named for the theme, not for a job, and they are
+// the values the theme has shipped since the palette was locked.
+$theme-bg: #040316;
+$theme-ink: #f5f0f8;
+$theme-mute: #d2d3da;
+$theme-line: rgba(201, 184, 255, 0.18);
+$theme-v1: rgba(34, 27, 78, 0.6);
+$theme-v2: rgba(46, 37, 104, 0.6);
+$theme-v3: #6a46b8;
+$theme-v4: #b9a4ff;
+$theme-v5: #ede8ff;
+$theme-accent: #c9b8ff;
+$theme-accent-deep: #4a2fe0;
+$theme-deep: #2a1a8c;

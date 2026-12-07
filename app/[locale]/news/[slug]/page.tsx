@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { articles, getArticle } from '@/content';
-import ArticlePage from '@/components/page/ArticlePage';
+import ArticlePage from '@/components/page/article/ArticlePage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';

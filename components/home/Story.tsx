@@ -1,8 +1,7 @@
 /** Story section: our story and the latest news cards. */
-import { getMilestones, getNews } from "@/data/story";
+import { getMilestones, getNews } from "@/content/story";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { SITE } from "@/lib/site";
 import Arrow from "../shared/Arrow";
 import ArchiveArt from "./ArchiveArt";
 import Timeline from "./Timeline";
@@ -45,7 +44,7 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
             ))}
           </div>
           <div className="journey-all">
-            <a className="btn s" href={`${SITE.origin}/${locale}/news/`}>
+            <a className="btn" href={`/${locale}/news/`}>
               {t.seeAllNews} <Arrow />
             </a>
           </div>

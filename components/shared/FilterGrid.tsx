@@ -47,7 +47,7 @@ export default function FilterGrid<T>({ items, keyOf, sort, filters = [], pageSi
   const [count, setCount] = useState(pageSize.initial);
   const [page, setPage] = useState(0);
 
-  const sorted = items.filter((item) => filters.every((filter) => filter.match(item, values[filter.key]))).sort(sort.by[sortKey]);
+  const sorted = items.filter((item) => filters.every((filter) => filter.match(item, values[filter.key] ?? filter.initial))).sort(sort.by[sortKey]);
   const per = +count;
   const pages = Math.max(1, Math.ceil(sorted.length / per));
   const at = Math.min(page, pages - 1);
@@ -70,7 +70,7 @@ export default function FilterGrid<T>({ items, keyOf, sort, filters = [], pageSi
             key={filter.key}
             label={filter.label}
             icon={filter.icon}
-            value={values[filter.key]}
+            value={values[filter.key] ?? filter.initial}
             options={filter.options}
             onChange={(v) => change(() => setValues((all) => ({ ...all, [filter.key]: v })))}
           />

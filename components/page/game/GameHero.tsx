@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
-import { ExternalIcon, ItchIcon, PlatformIcon } from "../Icons";
+import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
 
 /** Banner with the game's icon, title, genre badges and platforms in front, then Play and Story buttons. */
 export default function GameHero({ game, platforms, locale, messages }: { game: GameEntry; platforms: Platform[]; locale: Locale; messages: Messages }) {

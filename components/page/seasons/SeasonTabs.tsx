@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
-import { KIND_LABELS, seasonLabel } from "../news/data";
-import type { NewsRow } from "../news/data";
+import { KIND_LABELS, seasonLabel } from "@/content/news/rows";
+import type { NewsRow } from "@/content/news/rows";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
@@ -67,7 +67,9 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
 
   const move = (from: number, step: number) => {
     const next = (from + step + seasons.length) % seasons.length;
-    pick(seasons[next].number);
+    const target = seasons[next];
+    if (!target) return;
+    pick(target.number);
     tabs.current[next]?.focus();
   };
 
@@ -80,11 +82,13 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
       move(i, -1);
     } else if (e.key === "Home") {
       e.preventDefault();
-      pick(seasons[0].number);
+      const firstSeason = seasons[0];
+      if (firstSeason) pick(firstSeason.number);
       tabs.current[0]?.focus();
     } else if (e.key === "End") {
       e.preventDefault();
-      pick(seasons[seasons.length - 1].number);
+      const lastSeason = seasons[seasons.length - 1];
+      if (lastSeason) pick(lastSeason.number);
       tabs.current[seasons.length - 1]?.focus();
     }
   };

@@ -13,6 +13,7 @@ export function articleCards(): GameNewsItem[] {
     if (cards.has(a.slug)) continue;
     const t = a.text.en;
     const meta = articleCardMeta[a.slug];
+    if (!meta) throw new Error(`Article "${a.slug}" has no card meta`);
     cards.set(a.slug, {
       slug: a.slug,
       date: meta.date,

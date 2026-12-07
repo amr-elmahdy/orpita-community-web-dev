@@ -11,8 +11,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 153 | 153 |
-| Lines | 13,903 | 13,903 |
-| Rules | 2,293 | 2,293 |
+| Lines | 14,004 | 13,923 |
+| Rules | 2,301 | 2,293 |
 | `!important` | 18 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
@@ -24,21 +24,21 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
 | Raw `@media` | 32 | 32 |
-| Mixin media | 306 | 306 |
+| Mixin media | 305 | 306 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 0 | 0 |
-| Global classes | 520 | 520 |
+| Global classes | 522 | 520 |
 
 By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
-| `base/` | 10 | 721 | 1 |
-| `components/` | 59 | 5,798 | 11 |
+| `base/` | 10 | 741 | 1 |
+| `components/` | 59 | 5,864 | 11 |
 | `entry/` | 1 | 131 | 0 |
 | `home/` | 21 | 1,052 | 2 |
-| `identity/` | 11 | 269 | 0 |
+| `identity/` | 11 | 284 | 0 |
 | `pages/` | 51 | 5,932 | 4 |
 
 <!-- /generated:quality -->
@@ -77,12 +77,12 @@ outside `i18n/en.ts`, so copy edits land where the translation path never sees t
 touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`, which is four
 boundary crossings and a deletion for a change with no behaviour in it. That only mattered while a
 second language was possible, and on 7 December Amr ruled the site is English only and Arabic is not
-coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred.
+coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred. The five files moved to `content/` on 7 December, and the empty `data/` folder was deleted in batch 5.
 
 **A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
 whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
 counts files, lines, rules and tokens but never asks whether a rule can match, and
-`scripts/keyframes-audit.mjs` only covers keyframes. So the next sweep starts from scratch, and a rule
+`scripts/keyframes-audit.mjs`, deleted in batch 5, only covered keyframes. So the next sweep starts from scratch, and a rule
 brought back by a later refactor would not be caught. A check would need to build the site, collect every
 class, id and attribute the HTML and the scripts can emit, and report the selectors in the built stylesheet
 that cannot match any of them, with an allowlist for the ones that exist for a state the markup only

@@ -23,7 +23,7 @@ export default function CtaBanner({ heading, text, label, href, external, source
     el.classList.add("ar-rv");
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        if (e?.isIntersecting) {
           el.classList.add("in");
           io.disconnect();
         }

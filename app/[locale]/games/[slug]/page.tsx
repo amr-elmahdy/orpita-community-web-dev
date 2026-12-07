@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { games, getGame } from '@/content';
-import GamePage from '@/components/page/GamePage';
+import GamePage from '@/components/page/game/GamePage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';

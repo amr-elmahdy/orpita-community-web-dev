@@ -1,4 +1,4 @@
-import type { BoardMember } from "@/data/team";
+import type { BoardMember } from "@/content/team";
 
 /** Initials for a monogram card: first letters of the first two words. */
 const initials = (name: string) =>

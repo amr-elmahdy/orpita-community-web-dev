@@ -7,7 +7,7 @@
  * arrow buttons the sliders use, and the mouse wheel scrolls it sideways.
  */
 import { useEffect, useRef } from "react";
-import { applySteps, type StepText } from "@/data/apply-steps";
+import { applySteps, type StepText } from "@/content/apply-steps";
 import { stageIcons } from "./StageIcons";
 
 /** Words with links in them, or plain words. */

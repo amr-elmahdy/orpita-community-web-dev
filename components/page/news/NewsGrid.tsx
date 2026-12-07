@@ -3,8 +3,8 @@
 import Arrow from "../../shared/Arrow";
 import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { CalendarIcon, FilterIcon } from "../../shared/Select";
-import type { NewsRow } from "./data";
-import { KIND_LABELS, seasonLabel } from "./data";
+import type { NewsRow } from "@/content/news/rows";
+import { KIND_LABELS, seasonLabel } from "@/content/news/rows";
 
 type Sort = "new" | "old";
 type Kind = "all" | NewsRow["kind"];

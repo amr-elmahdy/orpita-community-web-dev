@@ -8,7 +8,13 @@ const R={fun:5,gameplay:2,creativity:4,audio:3,visuals:4};
 const A={c:increment(1),t_fun:increment(5),t_gameplay:increment(2),t_creativity:increment(4),t_audio:increment(3),t_visuals:increment(4)};
 async function attempt(name,expected,fn){let allowed;try{await fn();allowed=true;}catch{allowed=false;}console.log(allowed===expected?'PASS':'FAIL',name,allowed?'ALLOWED':'DENIED');allowed===expected?pass++:fail++;}
 async function rating(uid,slug,extra={},agg={}){const d=db(uid),b=writeBatch(d);b.set(doc(d,'games',slug,'votes',uid),{...R,createdAt:serverTimestamp(),...extra});b.set(doc(d,'games',slug),{...A,...agg},{merge:true});await b.commit();}
-const comment=(uid,extra={})=>setDoc(doc(db(uid),'games','g1','comments',uid),{uid,name:'Visitor',text:'Test',avatar:0,source:'web',total:18,likes:0,dislikes:0,r:0.4,createdAt:serverTimestamp(),...extra});
+// A comment is created with its commenters marker and the lifecycle fields the deployed rules
+// require: validComment wants hidden and version, and the create rule wants markerStamped plus an
+// active marker for this visitor.
+const comment=(uid,extra={})=>{const d=db(uid),b=writeBatch(d);
+b.set(doc(d,'games','g1','comments',uid),{uid,name:'Visitor',text:'Test',avatar:0,source:'web',total:18,likes:0,dislikes:0,r:0.4,hidden:false,version:0,createdAt:serverTimestamp(),...extra});
+b.set(doc(d,'games','g1','commenters',uid),{cid:uid,n:1,active:true,updatedAt:serverTimestamp()});
+return b.commit();};
 await attempt('valid atomic rating',true,()=>rating('alice','g1'));
 await attempt('duplicate rating',false,()=>rating('alice','g1'));
 await attempt('extra rating field',false,()=>rating('bob','g1',{evil:1}));
@@ -21,14 +27,27 @@ await attempt('comment non-rater',false,()=>comment('bob'));
 await rating('bob','g1');
 for(const [name,extra]of [['long text',{text:'x'.repeat(401)}],['long name',{name:'x'.repeat(41)}],['blank text',{text:'   '}],['blank name',{name:'   '}],['invalid avatar',{avatar:8}],['imported source',{source:'itch_page'}],['forged uid',{uid:'alice'}],['forged total',{total:25}],['extra field',{fingerprint:'forged'}]])await attempt(name,false,()=>comment('bob',extra));
 await attempt('edit comment text',false,()=>updateDoc(doc(db('alice'),'games','g1','comments','alice'),{text:'Changed'}));
-// Explicitly document admitted audit gaps, rather than expecting hardened behavior from current rules.
-await attempt('GAP rating guard alone is accepted',true,()=>setDoc(doc(db('guard-only'),'games','g1','votes','guard-only'),{...R,createdAt:serverTimestamp()}));
-await attempt('GAP rating can modify legacy aggregate fields',true,()=>rating('legacy-editor','g1',{}, {n:999,s_fun:-123}));
-await attempt('GAP article comment has no matching rules',false,()=>setDoc(doc(db('article-user'),'articles','fcai-gd-club-jam-3','comments','article-user'),{uid:'article-user',name:'Reader',text:'Hi',avatar:0,source:'web',likes:0,dislikes:0,r:0.4,createdAt:serverTimestamp()}));
+// The three gaps this file used to document are closed by the deployed rules, so each assertion is
+// flipped to DENIED and named as closed: a vote without the aggregate, a rating that moves legacy
+// aggregate fields, and a comment vote without the counter move are all refused now.
+await attempt('gap closed: rating guard alone is denied',false,()=>setDoc(doc(db('guard-only'),'games','g1','votes','guard-only'),{...R,createdAt:serverTimestamp()}));
+await attempt('gap closed: legacy aggregate fields are denied',false,()=>rating('legacy-editor','g1',{}, {n:999,s_fun:-123}));
+// An article comment ships in the shape a game comment does, minus the total: validComment allows
+// the same keys and then refuses a total on an article, and the visitor's commenters marker has to
+// be stamped in the same batch. The assertion here used to be named "GAP article comment has no
+// matching rules" and wrote a comment with no marker and no hidden/version, so it was denied for
+// skipping the marker and the name claimed a gap that never existed. It now writes the shipped
+// shape and is named for what it checks: the suite fails if that shape stops being allowed.
+const articleComment=(uid,extra={})=>{const d=db(uid),b=writeBatch(d);
+b.set(doc(d,'articles','fcai-gd-club-jam-3','comments',uid),{uid,name:'Reader',text:'Hi',avatar:0,source:'web',likes:0,dislikes:0,r:0.4,hidden:false,version:0,createdAt:serverTimestamp(),...extra});
+b.set(doc(d,'articles','fcai-gd-club-jam-3','commenters',uid),{cid:uid,n:1,active:true,updatedAt:serverTimestamp()});
+return b.commit();};
+await attempt('valid article comment, no total field',true,()=>articleComment('article-user'));
+await attempt('article comment carrying a total is denied',false,()=>articleComment('article-two',{total:18}));
 const vote=(u)=>doc(db(u),'games','g1','comments','alice','votes',u);
-await attempt('GAP comment vote alone is accepted',true,()=>setDoc(vote('vote-only'),{v:1,createdAt:serverTimestamp()}));
+await attempt('gap closed: comment vote alone is denied',false,()=>setDoc(vote('vote-only'),{v:1,createdAt:serverTimestamp()}));
 const d=db('voter'),batch=writeBatch(d);batch.set(doc(d,'games','g1','comments','alice','votes','voter'),{v:1,createdAt:serverTimestamp()});batch.update(doc(d,'games','g1','comments','alice'),{likes:increment(1)});
 await attempt('valid atomic like',true,()=>batch.commit());
 const undo=writeBatch(d);undo.delete(doc(d,'games','g1','comments','alice','votes','voter'));undo.update(doc(d,'games','g1','comments','alice'),{likes:increment(-1)});
-await attempt('GAP UI undo blocked by deployed rules',false,()=>undo.commit());
+await attempt('UI undo of a like is allowed by the current rules',true,()=>undo.commit());
 await env.cleanup();console.log({pass,fail});process.exit(fail?1:0);

@@ -1,8 +1,10 @@
 # Components lane (AI 3)
 
 What this lane folded, moved or deleted in the styles restructure, with the reason for every
-exception. One owner per selector; the guard is a Next build against a Next build, 48 page
-snapshots (12 routes at 390, 768, 899 and 1280), 17,392 styled elements, identical before a push.
+exception. One owner per selector; the guard is a Next build against a Next build, <!--n:baselineSnapshots-->48<!--/n:baselineSnapshots--> page
+snapshots (<!--n:baselineRoutes-->12<!--/n:baselineRoutes--> routes at 390, 768, 899 and 1280), <!--n:baselineElements-->17,392<!--/n:baselineElements--> element rows in the saved baseline, identical before a push.
+A snapshot of a later build prints its own row count; the baseline's number belongs to
+`tests/css-computed-baseline.json.gz`.
 Every element is keyed by `tag@path`, so a rule that moves later in the sheet cannot pass unseen,
 and bare tags are capped at 80 per tag per page and width. A run takes about 90 seconds (two runs
 measured 89 and 95 after the harness started reading twice).

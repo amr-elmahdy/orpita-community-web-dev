@@ -61,7 +61,11 @@ section {
   }
 }
 
-h2.section-title {
+// 1.4: section main headings are pure white. Scoped here, not in --v5: twenty other rules read
+// that token for body copy, card text and page chrome, and none of them is a section heading.
+// h3 is here because the roles heading under Who can join is an h3 with the same class.
+h2.section-title,
+h3.section-title {
   font-family: $font-display;
   font-size: clamp($fs-2xl, 4.1vw, $fs-4xl);
   line-height: 1.16;
@@ -75,7 +79,7 @@ h2.section-title {
     font-size: $fs-2xl;
     line-height: 1.2;
   }
-  color: var(--v5);
+  color: $c-white-50;
 }
 
 #join.closing-connect h2.section-title {

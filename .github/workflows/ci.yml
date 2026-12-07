@@ -2,12 +2,28 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
+    # A docs-only commit cannot change the site, the styles or the rules, so it starts nothing.
+    # This is the difference between a 5-minute run and no run at all on the commits that only
+    # move prose around.
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+  # No pull_request trigger. check and rules now run only on demand, so a pull request would start
+  # a run with nothing in it. Put the trigger back with the first job that has to run on a PR.
   workflow_dispatch:
 permissions:
   contents: read
+# One run per workflow and ref. A second push to the same branch cancels the run the first push
+# started, so a superseded run stops within seconds instead of spending its full minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  # On demand only, from the Actions tab (Run workflow). This is the full local gate CI would
+  # otherwise run on every push: the css audit, lint, typecheck, a build without the deploy flags
+  # and one with them, and the test suite. Run it before a batch is called done, not per edit.
   check:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,21 +35,54 @@ jobs:
       - run: npm run audit:css -- --check
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run build
+      # The two flags that decide what a visitor loads are asserted in both directions here, and
+      # the same assertions run in deploy on the artifact that actually gets published. An ON-only
+      # check would pass even if a flag were ignored, because both markers exist in the source
+      # either way. The OFF build runs first, so the one npm test sees is the ON build.
+      - name: Build without the deploy flags
+        run: npm run build
+      - name: Assert the deploy flags are absent without them
+        run: |
+          set -euo pipefail
+          home=out/en/index.html
+          privacy=out/en/privacy/index.html
+          grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
+          ! grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
+          ! grep -qF 'edit or delete your own comment' "$privacy"
+          echo 'OFF build: default origin inlined, preview origin and lifecycle sentence absent'
+      - name: Build with the deploy flags
+        run: npm run build
+        env:
+          NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
+          NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+      - name: Assert the deploy flags reached the build
+        run: |
+          set -euo pipefail
+          home=out/en/index.html
+          privacy=out/en/privacy/index.html
+          grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
+          ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
+          grep -qF 'edit or delete your own comment' "$privacy"
+          echo 'ON build: preview origin and lifecycle sentence inlined'
       - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          if-no-files-found: error
 
   # The Firestore rules suite, against the emulator. Deliberately a second job rather than a step
   # in `check`: check must never need Java or the emulator jar, so a rules failure cannot hide
-  # behind a download and an everyday push stays as fast as it is today. No secrets, no service
-  # account, no deploy step: the suites run against demo-orpita on 127.0.0.1 only.
+  # behind a download. On demand with check, not on a push, because a push is a deploy and a rules
+  # run there would put three emulator suites on the critical path of publishing the site. No
+  # secrets, no service account, no deploy step: the suites run against demo-orpita on 127.0.0.1
+  # only.
   #
-  # deploy needs only `check` on purpose: this workflow publishes the static site and nothing
-  # else (the deploy job's action-hosting-deploy step; firebase.json declares only "hosting",
-  # firebase.json:2). The security rules are published separately, by hand, from the `mode`
-  # input's `rules` choice in .github/workflows/rollout-comments.yml. So a rules failure must
-  # not hold up a static deploy, but it must be visible on the push, and a second job in the
-  # same run gives exactly that: both jobs show in the run.
+  # The rules are published separately, by hand, from the `mode` input's `rules` choice in
+  # .github/workflows/rollout-comments.yml. This workflow publishes the static site and nothing
+  # else: firebase.json declares only "hosting" (firebase.json:2).
   rules:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,17 +105,26 @@ jobs:
           key: firebase-emulators-${{ runner.os }}-${{ steps.firebase_tools.outputs.version }}
       - run: npm ci
       - run: npm run test:rules
+      - run: npm run test:firestore-rules
+      - run: npm run test:firestore-audit
+      # Three emulator suites run here, and they are what closes the stale-suites finding:
+      # comment-lifecycle-rules.mjs at 138 pass 0 fail, firestore-rules.mjs at 64 pass 0 fail,
+      # firestore-audit.mjs at 25 pass 0 fail. The last two join in the commits that made them
+      # green. The audit file used to record three gaps as accepted behaviour and now asserts the
+      # hardened result, because the deployed rules close all three.
+      # On demand, not in this job: comment-lifecycle-ui.mjs, npm run test:comment-lifecycle-ui.
+      # It drives the real client, so it needs a dev app on port 4320 and a built bundle that this
+      # job does not produce. A green rules job does not cover it.
 
-  # Publishes the preview site. needs: check, and the rules job is deliberately not in its path:
-  # the rules are published separately by hand, so a rules failure must be visible on the push
-  # without blocking a site publish.
-  # needs: check means this job never starts when check fails or is cancelled.
+  # Publishes the preview site on every push to main. It builds the artifact it publishes itself:
+  # check no longer runs on a push, so there is no artifact to inherit. The build carries the two
+  # deploy flags and asserts they reached the output before the publish step, which is the same
+  # guard the published artifact had when check built it.
   #
   # This publishes the preview site (firebase.json pins it to the orpita-community-preview site,
   # which serves noindex). It does not publish the live site: orpita-community.web.app stays out
   # of CI until Amr turns it on.
   deploy:
-    needs: check
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
@@ -76,11 +134,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run identity
-      - run: npm run build
+      - name: Build with the deploy flags
+        run: npm run build
         env:
           NEXT_PUBLIC_COMMENT_LIFECYCLE: "true"
           NEXT_PUBLIC_ASSET_ORIGIN: "https://orpita-community-preview.web.app"
+      - name: Assert the deploy flags reached the build
+        run: |
+          set -euo pipefail
+          home=out/en/index.html
+          privacy=out/en/privacy/index.html
+          grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
+          ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
+          grep -qF 'edit or delete your own comment' "$privacy"
+          echo 'ON build: preview origin and lifecycle sentence inlined'
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

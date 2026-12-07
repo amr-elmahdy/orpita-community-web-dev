@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Milestone } from "@/data/story";
+import type { Milestone } from "@/content/story";
 import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
 import Arrow from "../shared/Arrow";
@@ -52,7 +52,7 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                   <div>
                     <p>{m.text}</p>
                     {m.href && (
-                      <span className="btn sm">
+                      <span className="btn s sm">
                         {m.cta} <Arrow />
                       </span>
                     )}

@@ -116,7 +116,8 @@ export function createWave(container: HTMLElement, options: { onReady?: () => vo
     last = now;
     if (!visible) return;
     if (!paused) t += dt;
-    material.uniforms.uTime.value = t;
+    const uTime = material.uniforms.uTime;
+    if (uTime) uTime.value = t;
     renderer.render(scene, camera);
     if (!firstFrameRendered) {
       firstFrameRendered = true;
@@ -137,7 +138,7 @@ export function createWave(container: HTMLElement, options: { onReady?: () => vo
   document.addEventListener('visibilitychange', onVisibility);
   const observer = new IntersectionObserver(
     ([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry?.isIntersecting ?? false;
       schedule();
     },
     { threshold: 0 },

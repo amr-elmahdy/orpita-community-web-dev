@@ -3,7 +3,7 @@ import OverviewHero from "../../shared/OverviewHero";
 import OverviewSection from "../../shared/OverviewSection";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import { ExternalIcon, ItchIcon } from "../Icons";
+import { ExternalIcon, ItchIcon } from "../icons/Icons";
 import GamesFeatured from "./GamesFeatured";
 import GamesGrid from "./GamesGrid";
 import RevealMotion from "../../shared/RevealMotion";
