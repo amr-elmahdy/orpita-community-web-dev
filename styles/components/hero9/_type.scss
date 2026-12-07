@@ -1,0 +1,129 @@
+// The hero's the hero headline, the word and the copy.
+// Split out of components/_hero9.scss; the order of the @use lines there is the
+// order these rules compile in, so keep it when you add a concern.
+
+@use "../../base/tokens" as *;
+
+.hero9.type-variant .h9-final {
+  display: block;
+  font-size: 1.05em;
+  margin: $space-2 0;
+  line-height: 1.15;
+  order: 0;
+  min-height: 1.25em;
+}
+
+.hero9.type-variant .h9-final > span {
+  animation: none;
+}
+
+.hero9.type-variant .h9-final i {
+  display: none;
+}
+
+@include below-desktop {
+  .hero9.type-variant .h9-final {
+    font-size: 0.96em;
+    min-height: 1.35em;
+  }
+}
+
+.hero9 h1 *, .hero9 a, .hero9 button {
+  font-family: Sora, Inter, sans-serif;
+}
+
+@include below-desktop {
+  .hero9.type-variant .h9-final {
+    font-size: 1em;
+    letter-spacing: -0.055em;
+  }
+}
+
+.hero9 h1 {
+  margin: 0;
+  font-size: clamp(45px, 6.6vw, 86px);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.045em;
+  @include below-desktop {
+    font-size: 45px;
+    line-height: 1.22;
+    letter-spacing: -0.055em;
+  }
+  @include small-screen {
+    font-size: $fs-3xl;
+  }
+  font-family: Sora, Inter, sans-serif;
+}
+
+.hero9.type-variant h1 {
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(42px, 6.8vw, 85px);
+  @include below-desktop {
+    font-size: 41px;
+  }
+  @include small-screen {
+    font-size: $fs-3xl;
+  }
+}
+
+.hero9 p {
+  font-family: Sora, Inter, sans-serif;
+}
+
+.hero9 p {
+  color: var(--ink);
+}
+
+.hero9 .h9-final {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  min-height: 1.3em;
+  padding: 0.05em 0 0.14em;
+  line-height: 1.12;
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+
+.hero9 .h9-final {
+  color: $c-violet-150;
+}
+
+.hero9.type-variant .h9-middle {
+  font-size: 0.42em;
+  max-width: 760px;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  order: 1;
+  margin: auto;
+  text-wrap: balance;
+}
+
+@include below-desktop {
+  .hero9.type-variant .h9-middle {
+    font-size: 0.59em;
+    max-width: 345px;
+  }
+  .hero9.type-variant .h9-middle {
+    font-size: 0.58em;
+  }
+}
+
+.hero9.type-variant .h9-top {
+  font-size: 0.66em;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.hero9.type-variant .h9-top {
+  font-size: 0.64em;
+  line-height: 1.4;
+}
+
+@include below-desktop {
+  .hero9.type-variant .h9-top {
+    font-size: 0.75em;
+  }
+}

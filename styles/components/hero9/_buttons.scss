@@ -1,0 +1,79 @@
+// The hero's the hero call-to-action pair.
+// Split out of components/_hero9.scss; the order of the @use lines there is the
+// order these rules compile in, so keep it when you add a concern.
+
+@use "../../base/tokens" as *;
+
+.hero9 .btn {
+  font-size: $fs-sm;
+  padding: $space-4 $space-6;
+  font-family: Sora, Inter, sans-serif;
+
+  @include below-desktop {
+    padding: $space-3 $space-4;
+    font-size: $fs-xs;
+  }
+}
+
+// The pair's size belongs to the hero, not to the generic .btn.s rule: both are
+// (0,3,0), so before this file owned the rule the winner depended on which file
+// came later and the primary and secondary buttons differed by 1px on desktop and
+// 3px below it. Stated here, above the generic rule, so the pair always matches.
+.hero9 .h9-acts .btn {
+  min-height: 50px;
+  border-radius: $radius-pill;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  gap: $space-3;
+
+  @include below-desktop {
+    font-size: $fs-2xs;
+    padding: $space-3 $space-4;
+    gap: $space-2;
+    min-height: 46px;
+  }
+}
+
+.hero9 .h9-acts .btn.s {
+  background: $c-violet-500-a25;
+}
+
+/* The hero's own hover carries main's computed end state: main forced the shared hover
+   rule, so the shared values are what the site has always shown here. Stated on the hero
+   rule so it wins on specificity instead of on a forced declaration. */
+.hero9 .h9-acts .btn:hover {
+  border-color: transparent;
+  background-color: $c-violet-575;
+}
+
+.hero9 .h9-acts .btn.s:hover {
+  background: $c-violet-400-a40;
+  border-color: transparent;
+}
+
+.hero9 .h9-acts .btn:before {
+  display: none;
+}
+
+.hero9 .h9-acts .btn:hover svg {
+  translate: 3px 0;
+}
+
+.hero9 .h9-acts .btn svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s;
+}
+
+// Main put the font chain on everything inside the hero with one !important rule. That rule did not
+// survive the restructure, so the hero's CTA and its arrow were left on Sora alone and would drop to
+// the browser default the moment Sora fails to load. Restore the chain on the two that lost it.
+// The CTA carries the chain in the rule above; the arrow is a child element and
+// needs its own.
+.hero9 .btn .link-arrow {
+  font-family: Sora, Inter, sans-serif;
+}
