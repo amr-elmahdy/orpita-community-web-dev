@@ -2,7 +2,7 @@ import type { GameEntry, GameText } from "../../types";
 import type { Locale } from "@/i18n/config";
 import textJson from "./text.json";
 import { facts } from "./facts";
-import { ceo } from "../helpers";
+import { ceo, newsCard } from "../helpers";
 
 /** One game page entry: its words come from ./text.json, its numbers from ./facts.ts. */
 export const entry: GameEntry = {
@@ -31,15 +31,6 @@ export const entry: GameEntry = {
       ],
     },
     // Articles tagged with this game on the site (game: 'the-last-lantern' in the article list). Card text from that article.
-    news: [
-      {
-        slug: "gmtk-game-jam-2026",
-        date: "Aug 2026",
-        title: "GMTK Game Jam 2026: The Last Lantern",
-        text: "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%, and was played by more than 200 people.",
-        image: "/images/games/the-last-lantern/the-last-lantern-cover.webp",
-        alt: "The Last Lantern",
-      },
-    ],
+    news: [newsCard("gmtk-game-jam-2026", { text: "The Last Lantern placed #569 out of 10,000+ entries at GMTK Game Jam 2026, around the top 5.5%, and was played by more than 200 people.", image: "/images/games/the-last-lantern/the-last-lantern-cover.webp", alt: "The Last Lantern" })],
     text: textJson as unknown as Record<Locale, GameText>,
 };
