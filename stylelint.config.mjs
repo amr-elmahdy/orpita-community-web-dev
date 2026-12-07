@@ -3,17 +3,38 @@
 // One job: stop new free numbers in the properties that already have a token scale in
 // styles/base/_tokens.scss (radius, z-index, spacing). The existing literals stay where they
 // are, so every rule here reports at `warning`; the gate is the warning ceiling, not the severity.
-// `npm run lint` runs stylelint with --max-warnings 70, so the 68 known literals stay visible (the ceiling stays at 70, two above the count) and
-// the build fails at 71: a new violation cannot land, and the ceiling drops as they are tokenised.
+// `npm run lint` runs stylelint with --max-warnings 43, which is the 38 off-scale px literals and
+// the 5 z-index literals recorded in docs/restructure/scan-items.md: those change rendering if they
+// are retokenised, so they wait for a round where the pixel guard runs. The build fails at 44: a new
+// violation cannot land, and the ceiling drops as they are tokenised.
 //
-// Tokens: $radius-* (6 steps), $z-* (7 layers), $space-* (10 steps). A declaration passes when
-// it reads a token, a custom property or a length function, or when it is a structural keyword.
+// Tokens: $radius-* (8 steps), $z-* (12 layers), $space-* (10 steps). A declaration passes when it
+// reads a token, a custom property or a length function, or when it is a structural keyword.
 const tokens = String.raw`\$[a-z0-9-]+`;
 // A shorthand made only of tokens and structural keywords, e.g. `$space-4 $space-2` or `0 auto`.
 const shorthand = new RegExp(String.raw`^-?(?:${tokens}|0|auto)(?:\s+(?:${tokens}|0|auto))*$`);
 const fn = /^(clamp|calc|min|max|var)\(/;
 const keyword = /^(auto|inherit|initial|unset|revert)$/;
-const spacing = [shorthand, fn, keyword];
+
+// Exemptions, each as narrow as the values it was measured on (68 warnings at 22bfb7b, 2026-12-07):
+// - a function anywhere in the value, not only at its start, because `60px max(...) 26px` and
+//   `12px 14px calc(...)` are one computed length, not a free number (3 declarations).
+const fnAnywhere = /(clamp|calc|min|max|env|var)\(/;
+// - a negative px nudge, which is an optical correction against a neighbour, never a scale step:
+//   -1px, -3px, -3.5px, -6px, -12px, -84px and their kind (16 declarations).
+const negativePx = String.raw`-\d+(?:\.\d+)?px`;
+// - an em value, which is relative to the element's own type size by design: 0.05em, 0.14em,
+//   -0.1em (3 declarations).
+const em = String.raw`-?\d*\.?\d+em`;
+// - the single percentage, -35%, a bleed offset rather than a spacing step (1 declaration).
+const percent = String.raw`-?\d+(?:\.\d+)?%`;
+const nudged = new RegExp(String.raw`^(?:${tokens}|0|auto|${negativePx}|${em}|${percent})(?:\s+(?:${tokens}|0|auto|${negativePx}|${em}|${percent}))*$`);
+const spacing = [shorthand, nudged, fn, fnAnywhere, keyword];
+
+// A radius shorthand is a list of corner values, so 0 and a token can share one declaration:
+// `0 0 $radius-md $radius-md`. Each part has to pass on its own (1 declaration).
+const radiusPart = String.raw`(?:0|50%|\$radius-[a-z0-9-]+|var\(--[^)]*\))`;
+const radiusShorthand = new RegExp(String.raw`^${radiusPart}(?:\s+${radiusPart})*$`);
 
 const box = ['padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
 const margin = ['margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left'];
@@ -25,7 +46,7 @@ export default {
     rules: {
         'declaration-property-value-allowed-list': {
             'z-index': [/^\$z-/, /^var\(--/, keyword],
-            'border-radius': [/^-?\$radius-/, /^var\(--/, /^(0|50%)$/, keyword, fn],
+            'border-radius': [/^-?\$radius-/, /^var\(--/, /^(0|50%)$/, keyword, fn, radiusShorthand],
             ...Object.fromEntries([...box, ...margin, ...gap].map((property) => [property, spacing])),
         },
     },

@@ -91,3 +91,44 @@ fails typecheck.
 | `scripts/` | build-identity, css-audit, importers | `scripts/README.md` |
 | `tests/` | browser tests, static server, visual regression | `tests/README.md` |
 | `docs/` | this folder | `docs/README.md` |
+
+## Icon families
+
+The line icons share a frame but not one component, and that is deliberate. There are 51 `<svg>` tags
+in the files that draw them, 46 of them carrying `viewBox="0 0 24 24"`
+(`components/shared/roles.tsx:13`, `components/page/article/ArticlePage.tsx:40`,
+`components/page/game/GameGallery.tsx:90`), in 19 distinct attribute shapes. Sixteen carry the full
+common shape: 24 viewBox, `aria-hidden="true"`, `fill="none"`, `stroke="currentColor"`, round cap and
+round join, and no other attribute. `components/shared/Icon.tsx` owns exactly that frame, with
+`strokeWidth` as a prop.
+
+Adoption stopped at the eleven whose rendered attribute order already matched the component:
+`components/shared/roles.tsx:13-138` (eight, strokeWidth 1.4) and
+`components/page/article/ArticlePage.tsx:40-56` (three, strokeWidth 1.5). The other five of the
+sixteen put `viewBox` first or `strokeWidth` before the cap - `components/page/join/ApplySteps.tsx:83`,
+`components/page/join/ApplySteps.tsx:94`, `components/shared/Pager.tsx:2`,
+`components/shared/SliderControls.tsx:5`, `components/shared/Nav.tsx:96` - so a component with one
+fixed order would reorder their attributes in the built markup. They keep their own tag.
+
+The remaining 35 differ by shape, not by order, and none of them is a candidate: 7 bare svgs with no
+fill or stroke at all (`components/home/Hero.tsx:54`, `components/shared/ModalDialog.tsx:38`,
+`components/shared/PauseChip.tsx:31`), two that inject their paths with `dangerouslySetInnerHTML`
+(`components/shared/Footer.tsx:52`, `components/shared/DiscordWidget.tsx:48`), the platform-switching
+one (`components/page/icons/Icons.tsx:15`), five spreads (`components/page/join/StageIcons.tsx:17-50`),
+and the rest carry a className, a width and height, a ref or a style.
+
+The proof for any change here is the ordered attribute list of every svg tag on every built page: 22
+pages, 872 tags, compared before and after. Attribute order is part of the markup, so a reorder is a
+change even when every value is identical.
+
+## Copy
+
+New visible copy goes to `i18n/en.ts`; no new string literals in components. Measured at `22bfb7b`:
+128 visible JSX text nodes in 28 files, 125 distinct strings. The three legal documents carry 71 of
+the 128 (`components/page/legal/CodeOfConductPage.tsx`, `components/page/legal/TermsPage.tsx`,
+`components/page/privacy/PrivacyPage.tsx`), and moving those is a structure decision - one string per
+paragraph or per section - not a string move, so they stay put for now.
+
+Nine strings are asserted verbatim in `tests/`, and a copy move must not touch them even though a move
+to `i18n/en.ts` keeps the rendered text identical: "A community for game makers", "Comments", "Edit",
+"Season 2", "Your comment", "articles", "games", "jams" and "members".
