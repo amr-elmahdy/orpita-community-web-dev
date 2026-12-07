@@ -5,7 +5,8 @@ import { articles, getArticle } from '@/content';
 import ArticlePage from '@/components/page/ArticlePage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
-import { pageMetadata, SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
+import { articleJsonLd } from '@/lib/schema';
 
 export const generateStaticParams = () => locales.flatMap((locale) => articles.map((a) => ({ locale, slug: a.slug })));
 
@@ -24,17 +25,10 @@ export default async function Page({ params }: Props) {
   const a = getArticle(slug);
   if (!isLocale(locale) || !a) notFound();
   const t = a.text[locale];
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: t.title,
-    description: t.description,
-    datePublished: a.published,
-    image: `${SITE.assetOrigin}${a.hero.src}`,
-    inLanguage: locale,
-    url: `${SITE.origin}/${locale}/news/${slug}/`,
-    publisher: { '@id': `${SITE.origin}/#organization` },
-  };
+  const ld = articleJsonLd(
+    { title: t.title, description: t.description, published: a.published, slug, image: a.hero.src },
+    locale,
+  );
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

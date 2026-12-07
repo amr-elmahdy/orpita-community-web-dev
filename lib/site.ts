@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { isLocale, locales, type Locale } from '@/i18n/config';
 import { articles, games } from '@/content';
 import { BUILT_PATHS, PAGES, type PageRoute } from '@/lib/routes';
-import type { Messages } from '@/i18n';
+import { headMetadata } from '@/lib/head';
 
 /** One public channel the site links to. The URL lives here; the page supplies the mark. */
 export type SocialChannel = { name: string; url: string };
@@ -129,39 +129,6 @@ export const pageUrl = (locale: Locale, path: string): string =>
 /** Public URL of the home page in one language. */
 export const canonicalFor = (locale: Locale): string => `${SITE.origin}/${locale}/`;
 
-export function jsonLdFor(locale: Locale, messages: Messages) {
-  const url = canonicalFor(locale);
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE.origin}/#organization`,
-        name: 'Orpita Community',
-        url,
-        description: messages.meta.organizationDescription,
-        email: SITE.email,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE.origin}/#website`,
-        url,
-        name: 'Orpita Community',
-        publisher: { '@id': `${SITE.origin}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: messages.meta.title,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE.origin}/#website` },
-        about: { '@id': `${SITE.origin}/#organization` },
-      },
-    ],
-  };
-}
-
 /** One static params list for every [locale] route. */
 export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
 
@@ -178,18 +145,16 @@ export async function localeMetadata(
 /** Metadata shared by inner pages (games, news): canonical, both languages, social card, noindex on previews. */
 export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: string; type: 'article' | 'website' }) {
   const { locale, path, title, description, image, type } = opts;
-  const url = `${SITE.origin}/${locale}/${path}`;
-  const img = `${SITE.assetOrigin}${image}`;
-  return {
+  return headMetadata({
     title: `${title} | Orpita Community`,
     description,
-    robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
-    alternates: {
-      /* The site is English-only: the canonical is the English page. */
-      canonical: `${SITE.origin}/en/${path}`,
-      languages: { en: `${SITE.origin}/en/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
-    },
-    openGraph: { type, siteName: 'Orpita Community', title, description, url, images: [{ url: img }] },
-    twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
-  };
+    /* The share card drops the site suffix the tab keeps. */
+    ogTitle: title,
+    canonical: `${SITE.origin}/en/${path}`,
+    ogUrl: `${SITE.origin}/${locale}/${path}`,
+    image: { url: `${SITE.assetOrigin}${image}` },
+    type,
+    siteName: 'Orpita Community',
+    indexable: INDEXABLE,
+  });
 }
