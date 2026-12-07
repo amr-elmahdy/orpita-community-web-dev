@@ -70,6 +70,10 @@ const newsFacts: (StoryTarget & { cta?: string; image?: string; art?: boolean })
 ];
 
 export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
+  if (messages.story.milestones.length !== milestoneFacts.length)
+    throw new Error(
+      `Story milestones: ${milestoneFacts.length} facts but ${messages.story.milestones.length} copy entries`,
+    );
   return milestoneFacts
     .map((f, i): Milestone | null => {
     const copy = messages.story.milestones[i];
@@ -88,6 +92,8 @@ export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
 }
 
 export function getNews(locale: Locale, messages: Messages): NewsItem[] {
+  if (messages.story.news.length !== newsFacts.length)
+    throw new Error(`Story news: ${newsFacts.length} facts but ${messages.story.news.length} copy entries`);
   return newsFacts
     .map((f, i): NewsItem | null => {
     const copy = messages.story.news[i];
