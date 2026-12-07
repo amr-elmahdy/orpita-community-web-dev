@@ -2,7 +2,7 @@ import type { GameEntry, GameText } from "../../types";
 import type { Locale } from "@/i18n/config";
 import textJson from "./text.json";
 import { facts } from "./facts";
-import { icon, groups, ceo } from "../helpers";
+import { icon, groups, ceo, newsCard } from "../helpers";
 
 /** One game page entry: its words come from ./text.json, its numbers from ./facts.ts. */
 export const entry: GameEntry = {
@@ -17,6 +17,6 @@ export const entry: GameEntry = {
     // Verified on the game's itch.io page, "Jam Results (GMTK 2025)". The jam submission page was removed, so the link goes to the site 404 page until Amr sets one up (his decision, Nov 26). Overall rank and number of ratings are not shown there, so they are left out.
     jam: facts.jamResult,
     credits: { ceo, groups: groups([{"role":"Game design","people":[{"name":"Amr Elmahdy","rank":"Head"},{"name":"Youssef Soliman"},{"name":"Nourhan Amr"},{"name":"Mariam Motaz"},{"name":"Amira Emad"},{"name":"Fatima Nadder"}]},{"role":"Game development","people":[{"name":"Youssef Amr","rank":"Head"},{"name":"Mark Asaad"},{"name":"Mahmoud"},{"name":"Fares Khaled"},{"name":"Sherifa Sayed"}]},{"role":"Game art","people":[{"name":"Esraa Adel","rank":"Head"},{"name":"Chase (Gobstopper)"},{"name":"Kino"}]},{"role":"Music and sound effects","people":[{"name":"Amr Elkhelawy"},{"name":"Josif Ali (Jomoa)"},{"name":"Alex"}]}]) },
-    news: [{ slug: "gmtk-game-jam-2025", date: "Aug 2025", title: "Orpita joined GMTK 2025", text: "We're taking on GMTK 2025: a complete game in just 96 hours. Our first major game jam challenge.", image: "/images/games/one-more-day/one-more-day-cover.webp", alt: "One More Day" }],
+    news: [newsCard("gmtk-game-jam-2025", { text: "We're taking on GMTK 2025: a complete game in just 96 hours. Our first major game jam challenge.", image: "/images/games/one-more-day/one-more-day-cover.webp", alt: "One More Day" })],
     text: textJson as unknown as Record<Locale, GameText>,
 };

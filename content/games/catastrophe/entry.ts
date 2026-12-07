@@ -2,7 +2,7 @@ import type { GameEntry, GameText } from "../../types";
 import type { Locale } from "@/i18n/config";
 import textJson from "./text.json";
 import { facts } from "./facts";
-import { icon, groups, ceo } from "../helpers";
+import { icon, groups, ceo, newsCard } from "../helpers";
 
 /** One game page entry: its words come from ./text.json, its numbers from ./facts.ts. */
 export const entry: GameEntry = {
@@ -18,6 +18,6 @@ export const entry: GameEntry = {
     // Verified on the jam page https://itch.io/jam/brackeys-16/rate/4950365 (Nov 26, 2026): 2,237 entries, ranked from 52 ratings, raw scores.
     jam: facts.jamResult,
     credits: { ceo, groups: groups([{"role": "Game Design", "people": [{"name": "Norhan Amr", "rank": "Head"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}, {"name": "Lama Salem"}, {"name": "Rewan Mostafa"}, {"name": "Kero Nabil"}]}, {"role": "Game Art", "people": [{"name": "Esraa Adel", "rank": "Head"}, {"name": "Bassam Tello"}, {"name": "Esraa Anas"}, {"name": "Mayar Mohammed"}, {"name": "Lama Salem"}]}, {"role": "Game Development", "people": [{"name": "Kero Nabil"}, {"name": "Omar Tantawy"}]}, {"role": "Audio", "people": [{"name": "Abanob Nabil", "rank": "Lead"}, {"name": "Jana Hamdy"}, {"name": "Maya Ahmad"}]}]), source: "Credits as published on the itch.io page." },
-    news: [{ slug: "brackeys-game-jam-2026-2", date: "Oct 2026", title: "Catastrophe at Brackeys Game Jam 2026.2", text: "Catastrophe finished in the top 11% of more than 2,300 games, with an overall score of 3.571 out of 5.", image: "/images/games/catastrophe/catastrophe-cover.webp", alt: "Catastrophe" }],
+    news: [newsCard("brackeys-game-jam-2026-2", { text: "Catastrophe finished in the top 11% of more than 2,300 games, with an overall score of 3.571 out of 5.", image: "/images/games/catastrophe/catastrophe-cover.webp", alt: "Catastrophe" })],
     text: textJson as unknown as Record<Locale, GameText>,
 };
