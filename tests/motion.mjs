@@ -67,6 +67,11 @@ for (const width of widths) {
   for (const url of pages) {
     await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'load' });
     await new Promise((r) => setTimeout(r, 250));
+    // The 404 adds .glitch on a timer, so the burst animations only exist once it is forced on.
+    if (url === '/404/') {
+      await page.evaluate(() => document.querySelector('.nf')?.classList.add('glitch'));
+      await new Promise((r) => setTimeout(r, 150));
+    }
     const { checked, claimed, offenders } = await page.evaluate(probe);
     checkedTotal += checked;
     check(
@@ -93,6 +98,23 @@ check('the guard actually looked at animating elements', checkedTotal > 20, `${c
   const still = await page.evaluate(() => [...document.querySelectorAll('*')].filter((el) => { const n = getComputedStyle(el).animationName; return n && n !== 'none'; }).length);
   check('the probe sees animations when motion is allowed', moving > 3, `${moving} animating on /en/ without reduce`);
   check('the reset removes them', still < moving, `${moving} without reduce, ${still} with reduce`);
+  await page.close();
+}
+
+// The 404's glitch burst is a second state: force it on and prove the probe sees it too.
+{
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1360, height: 800 });
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+  await page.goto(`http://localhost:${PORT}/404/`, { waitUntil: 'load' });
+  await page.evaluate(() => document.querySelector('.nf')?.classList.add('glitch'));
+  await new Promise((r) => setTimeout(r, 300));
+  const glitching = await page.evaluate(() => [...document.querySelectorAll('.nf *')].filter((el) => { const n = getComputedStyle(el).animationName; return n && n !== 'none'; }).length);
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await new Promise((r) => setTimeout(r, 300));
+  const quiet = await page.evaluate(() => [...document.querySelectorAll('.nf *')].filter((el) => { const n = getComputedStyle(el).animationName; return n && n !== 'none'; }).length);
+  check('the probe sees the 404 glitch burst', glitching > 3, `${glitching} animating inside .nf with glitch forced on`);
+  check('the reset stops the glitch burst', quiet === 0, `${glitching} with glitch on, ${quiet} under reduce`);
   await page.close();
 }
 await browser.close();
