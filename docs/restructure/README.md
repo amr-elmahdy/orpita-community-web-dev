@@ -50,7 +50,7 @@ change as easily as invent one.
 
 Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
 duplicate selectors **<!--n:duplicateSelectors-->3<!--/n:duplicateSelectors-->**,
-files <!--n:files-->156<!--/n:files--> of which <!--n:componentOwnerFiles-->52<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2349<!--/n:rules-->, lines <!--n:lines-->14492<!--/n:lines-->, forced declarations <!--n:important-->5<!--/n:important--> as
+files <!--n:files-->156<!--/n:files--> of which <!--n:componentOwnerFiles-->52<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2349<!--/n:rules-->, lines <!--n:lines-->14492<!--/n:lines-->, forced declarations <!--n:important-->4<!--/n:important--> as
 `docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->552<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->28<!--/n:identityPrefixSelectors--> selectors
 that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->12<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
 at `2616981`. The duplicate queue is empty:
@@ -91,7 +91,7 @@ commit that says what it did.
   while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
   it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
   page, where the mix percentages are identical on both sides.
-- **Forced declarations**: <!--n:important-->5<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
+- **Forced declarations**: <!--n:important-->4<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
   against 21 source-side before the dead sweep removed the `.static` forced declaration, which
   `styles/css-budget.json` records. The explanation of the two measurement methods is in `duplicates.md`.
 

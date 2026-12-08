@@ -13,7 +13,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Files | 156 | 156 |
 | Lines | 14,492 | 14,492 |
 | Rules | 2,349 | 2,349 |
-| `!important` | 5 | 18 |
+| `!important` | 4 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
@@ -39,7 +39,7 @@ By layer:
 | `entry/` | 1 | 132 | 0 |
 | `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
-| `motion.scss/` | 1 | 41 | 5 |
+| `motion.scss/` | 1 | 41 | 4 |
 | `pages/` | 53 | 6,095 | 0 |
 
 <!-- /generated:quality -->

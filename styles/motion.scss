@@ -7,7 +7,7 @@
 @media (prefers-reduced-motion: reduce) {
   /* The page stops gliding between anchors. */
   html {
-    scroll-behavior: auto !important;
+    scroll-behavior: auto;
   }
 
   /* Nothing anywhere runs: every animation is over on its first frame. */
