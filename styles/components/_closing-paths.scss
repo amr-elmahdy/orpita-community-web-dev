@@ -25,6 +25,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  /* One rhythm inside the card: every block sits one gap apart and nothing carries its own
+     margins, so the two cards line up with each other whatever their copy length. */
+  gap: $space-4;
   padding: $space-7;
   border-radius: $radius-lg;
   border: 0;
@@ -35,6 +38,7 @@
   backdrop-filter: none;
 
   @include below-tablet {
+    gap: $space-3;
     padding: $space-6 $space-5;
   }
 
@@ -52,19 +56,24 @@
     line-height: 1.35;
     letter-spacing: -0.035em;
     color: var(--v5);
-    margin: $space-4 0 $space-3;
+    margin: 0;
   }
 
   p {
     font-size: $fs-xs;
     line-height: 1.85;
     color: var(--ink);
-    margin: 0 0 $space-6;
+    margin: 0;
     max-width: 360px;
   }
 
   .btn {
     margin-top: auto;
+    /* The action answers on its own; the card itself never moves. Same arrow slide the
+       shared button uses. */
+    svg {
+      transition: translate 0.25s;
+    }
     padding: $space-3 $space-4;
     font-size: $fs-2xs;
   }
@@ -72,12 +81,10 @@
   @include below-tablet {
     h3 {
       font-size: $fs-xl;
-      margin-top: $space-3;
     }
 
     p {
       font-size: $fs-xs;
-      margin-bottom: $space-5;
     }
   }
 }
@@ -227,4 +234,14 @@
       padding: $space-3 $space-4;
     }
   }
+}
+
+/* The card holds still on hover, so the arrow inside its button carries the response. */
+#join .closing-path:hover .btn svg,
+#join .closing-path .btn:is(:hover, :focus-visible) svg {
+  translate: 3px 0;
+}
+
+#join .closing-path .orp-roles {
+  margin: 0;
 }
