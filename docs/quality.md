@@ -11,19 +11,19 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 156 | 156 |
-| Lines | 14,535 | 14,535 |
-| Rules | 2,354 | 2,354 |
+| Lines | 14,565 | 14,565 |
+| Rules | 2,361 | 2,361 |
 | `!important` | 0 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
-| Token references | 695 | 695 |
+| Token references | 696 | 696 |
 | Distinct font sizes | 55 | 55 |
 | Font sizes in px | 298 | 298 |
 | Distinct radii | 16 | 16 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
-| Raw `@media` | 33 | 33 |
+| Raw `@media` | 35 | 35 |
 | Mixin media | 284 | 289 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
@@ -40,7 +40,7 @@ By layer:
 | `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 53 | 6,095 | 0 |
+| `pages/` | 53 | 6,125 | 0 |
 
 <!-- /generated:quality -->
 

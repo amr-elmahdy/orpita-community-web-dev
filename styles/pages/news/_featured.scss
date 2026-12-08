@@ -24,6 +24,14 @@
     font-size: $fs-md;
   }
 }
+
+/* On a phone the standfirst is the sentence that carries the number, so it gets a fourth line
+   rather than being cut mid-clause. */
+@media (max-width: 700px) {
+  .nw-slide-text {
+    -webkit-line-clamp: 4;
+  }
+}
 /* The surface belongs to the view, not to the wrapper. .gm-feat also holds the dots, so a fill
    on the wrapper drew a second card around them and left the news card with an empty band the
    games card does not have. The view already carries the violet wash below; the wrapper stays

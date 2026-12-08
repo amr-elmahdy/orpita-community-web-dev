@@ -95,6 +95,28 @@
   min-height: 2.2em;
 }
 
+/* On a phone four cells in one row leave 87px each, so the labels break where they like and the
+   numbers sit on different baselines. Two by two gives each pair the same width and one baseline. */
+@media (max-width: 700px) {
+  .ab-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: $space-4;
+  }
+
+  .ab-stats li {
+    flex: none;
+  }
+
+  .ab-stats li + li {
+    border-inline-start: 0;
+  }
+
+  .ab-stats li:nth-child(even) {
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
 /* The team */
 .ab-team-head {
   margin-bottom: $space-5;
