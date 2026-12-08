@@ -61,6 +61,12 @@ export default function FilterGrid<T>({ items, keyOf, sort, filters = [], pageSi
     setPage(0);
   };
 
+  // The pager moves the page itself, so it does not go through `change`, which sends the list back to page 0.
+  const go = (p: number) => {
+    snapshot();
+    setPage(p);
+  };
+
   return (
     <div className="gm-all">
       <div className="gm-tools">
@@ -85,7 +91,7 @@ export default function FilterGrid<T>({ items, keyOf, sort, filters = [], pageSi
           </li>
         ))}
       </ul>
-      <Pager page={at} pages={pages} onGo={(p) => change(() => setPage(p))} labels={pager} />
+      <Pager page={at} pages={pages} onGo={go} labels={pager} />
     </div>
   );
 }
