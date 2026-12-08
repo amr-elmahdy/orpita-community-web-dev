@@ -155,6 +155,10 @@ const en = {
     businessTitle: 'Start a conversation.',
     businessText: 'Looking to connect with our team or explore partnership opportunities? We\'re always open to hearing from you.',
     businessCta: 'Email the team',
+    contactTitle: 'Want to talk to us directly?',
+    contactText:
+      'Talk to someone from the Orpita team, volunteer or take on civil work like AIESEC, sponsor a season, or explore a partnership with us. Whichever it is, reaching us is easier from here.',
+    contactCta: 'Contact',
   },
   pages: {
     home: 'Home',

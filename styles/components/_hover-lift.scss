@@ -68,8 +68,10 @@
       color 0.25s ease,
       translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
+  /* The CTA cards' buttons answer on their own (arrow slide, press), so they are not in this
+     list: nothing inside a closing card moves with the card. */
   main
-    :is(.nc, .closing-path, .game-dossier):hover
+    :is(.nc, .game-dossier):hover
     :is(a, button) {
     translate: 0 4px;
   }

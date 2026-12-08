@@ -50,7 +50,7 @@ change as easily as invent one.
 
 Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
 duplicate selectors **<!--n:duplicateSelectors-->3<!--/n:duplicateSelectors-->**,
-files <!--n:files-->153<!--/n:files--> of which <!--n:componentOwnerFiles-->51<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2296<!--/n:rules-->, lines <!--n:lines-->14130<!--/n:lines-->, forced declarations <!--n:important-->18<!--/n:important--> as
+files <!--n:files-->153<!--/n:files--> of which <!--n:componentOwnerFiles-->51<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2298<!--/n:rules-->, lines <!--n:lines-->14140<!--/n:lines-->, forced declarations <!--n:important-->18<!--/n:important--> as
 `docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->524<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->27<!--/n:identityPrefixSelectors--> selectors
 that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->11<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
 at `2616981`. The duplicate queue is empty:

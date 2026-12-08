@@ -60,6 +60,16 @@ export default function Join({
           </a>
         </article>
         )}
+        {!memberOnly && (
+        <article className="closing-path">
+          <h3>{t.contactTitle}</h3>
+          <p>{t.contactText}</p>
+          <a className="btn s sm" href={`/${locale}/contact/`}>
+            {t.contactCta}
+            <Arrow />
+          </a>
+        </article>
+        )}
       </div>
     </section>
   );

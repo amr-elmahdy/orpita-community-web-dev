@@ -48,7 +48,8 @@ body main > #join.closing-connect {
     grid-template-columns: 1fr 1.05fr;
     column-gap: 48px;
     align-items: stretch;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
+    row-gap: $space-4;
   }
 
   #join .closing-intro {
