@@ -32,17 +32,20 @@ interface CharData {
   spinTo: number;
   /** The lift the mascot was already carrying when the spin was re-triggered, so it does not drop. */
   spinLiftFrom: number;
+  /** The clock the station-to-station route reads. It stops while the mascot spins, so it holds its
+   * spot instead of travelling; the float keeps its own live clock and is untouched. */
+  routeTime: number;
 }
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 /** The click spin: five full turns, fast off the mark and a long decelerating tail, like a small tornado. */
-const SPIN_SECONDS = 2;
+const SPIN_SECONDS = 2.1;
 const SPIN_TURNS = 5;
 const SPIN_LIFT = 38;
 /** Where the spin stops turning and starts pulling itself back: a hair past the resting angle. */
-const SPIN_SETTLE = 0.82;
-/** How far past the resting angle it overshoots before the correction, in radians (about 9 degrees). */
-const SPIN_OVERSHOOT = 0.16;
+const SPIN_SETTLE = 0.76;
+/** How far past the resting angle it overshoots before the correction, in radians (about 18 degrees). */
+const SPIN_OVERSHOOT = 0.32;
 /** Fast at the start, most of the turns in the first half, then a long tail that settles. */
 const spinEase = (x: number) => 1 - Math.pow(1 - x, 4);
 /** The correction: weight on both ends, no bounce, so it reads as pulling itself back. */
@@ -91,6 +94,7 @@ export function createHeroMascots(host: HTMLElement): () => void {
       spinFrom: 0,
       spinTo: 0,
       spinLiftFrom: 0,
+      routeTime: 0,
     };
     g.userData = data as unknown as Record<string, unknown>;
     scene.add(g);
@@ -220,7 +224,13 @@ export function createHeroMascots(host: HTMLElement): () => void {
     t += dt;
     chars.forEach((g, i) => {
       const d = dataOf(g);
-      const a = behavior(d, t);
+      const spin = spinOf(d, t);
+      /* While it spins the mascot holds its spot: only the station route's clock stops, so it does
+         not travel to the next station, and it rejoins the route from that same point afterwards.
+         The float keeps its live clock, so the bobbing carries on. */
+      if (!spin.running) d.routeTime += dt;
+      const rt = d.routeTime;
+      const a = behavior(d, rt);
       const u = t + i * 2.3;
       const floatY = (Math.sin(u * 0.9) * 0.12 + Math.sin(u * 0.37 + 1.3) * 0.05) * 75;
       const floatX = Math.sin(u * 0.5 + 0.6) * 5;
@@ -230,14 +240,12 @@ export function createHeroMascots(host: HTMLElement): () => void {
       const angle = d.x < 0 ? Math.PI - a.offset : a.offset;
       const arcX = Math.cos(angle) * radius;
       const arcY = Math.sin(angle) * radius;
-      const travel = Math.sin(Math.PI * THREE.MathUtils.clamp((t - a.start) / a.duration, 0, 1));
+      const travel = Math.sin(Math.PI * THREE.MathUtils.clamp((rt - a.start) / a.duration, 0, 1));
       const centerPitch = Math.atan2(arcY, Math.abs(arcX)) * 0.68;
       const centerYaw = d.side * 0.3 * Math.cos(a.offset);
       const centerLean = -d.side * a.offset * 0.2;
-      /* The click spin is layered on top of the idle: it adds to the rotation and to the height the
-         float already asked for, so the idle never stops and the spin's last frame is the resting
-         pose again. */
-      const spin = spinOf(d, t);
+      /* The click spin is layered on top of the idle: it adds to the rotation the idle asked for,
+         so the idle never stops and the spin's last frame is the resting pose again. */
       g.position.set(arcX + floatX, arcY + floatY + spin.lift, Math.sin(u * 0.6) * 3);
       g.rotation.set(
         centerPitch + Math.sin(u * 0.43) * 0.025,
@@ -249,7 +257,14 @@ export function createHeroMascots(host: HTMLElement): () => void {
     window.mascotsReady = true;
     window.mascotState = {
       time: t,
-      positions: chars.map((g) => ({ x: g.position.x, y: g.position.y, station: dataOf(g).life.station })),
+      positions: chars.map((g) => ({
+        x: g.position.x,
+        y: g.position.y,
+        z: g.position.z,
+        offset: dataOf(g).life.offset,
+        route: dataOf(g).routeTime,
+        station: dataOf(g).life.station,
+      })),
       silhouetteParts: assets.outlineCount,
       spins: chars.map((g) => spinOf(dataOf(g), t)),
     };
