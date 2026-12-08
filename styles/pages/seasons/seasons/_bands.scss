@@ -29,6 +29,11 @@
   .sn-band-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Partners close as one row of three, not two and a lonely third. */
+  .sn-partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* A partnership: the name, then what it was. */

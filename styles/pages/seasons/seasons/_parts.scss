@@ -29,7 +29,7 @@
 /* Best members: the posters Amr sent, shown as-is (never stretched or recropped). */
 .sn-best-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $space-3;
   margin: 0;
   padding: 0;
@@ -83,6 +83,13 @@
 @media (max-width: 700px) {
   .sn-best-grid {
     gap: $space-2;
+  }
+}
+
+/* Three across once the posters have room, so nine of them close as 3+3+3 instead of 4+4+1. */
+@media (min-width: 1000px) {
+  .sn-best-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -11,7 +11,7 @@ export default function SeasonPartners({ season }: { season: SeasonView }) {
       <h2 id={id}>
         The partners <span className="sn-count">{season.partners.length}</span>
       </h2>
-      <ul className="sn-band-list">
+      <ul className="sn-band-list sn-partners">
         {season.partners.map((p) => (
           <li key={p.name}>
             <PartnerCard name={p.name} note={p.note} />
