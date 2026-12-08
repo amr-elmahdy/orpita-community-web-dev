@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
-import GameCard, { type GameCardLabels } from "../../shared/GameCard";
-import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
 import type { OverviewGame } from "@/content/games";
 import SeasonRail from "./SeasonRail";
+import SeasonGames from "./SeasonGames";
+import SeasonJams from "./SeasonJams";
+import SeasonPartners from "./SeasonPartners";
+import SeasonNews from "./SeasonNews";
+import SeasonBoard from "./SeasonBoard";
+import SeasonBest from "./SeasonBest";
 import SeasonNow, { type SeasonNowLinks } from "./SeasonNow";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
@@ -28,8 +31,6 @@ export interface SeasonView {
   partners: { name: string; note: string }[];
   articles: NewsRow[];
 }
-
-const GAME_LABELS: GameCardLabels = { plays: "plays", rating: "rating", view: "See this game", play: "Play" };
 
 const panelId = (n: number) => `season-panel-${n}`;
 const tabId = (n: number) => `season-tab-${n}`;
@@ -73,7 +74,9 @@ export default function SeasonTabs({ locale, seasons, nowLinks }: { locale: stri
 
   return (
     <div className="sn-switch">
-      <SeasonRail seasons={seasons} open={open} onPick={pick} />
+      <div className="wrap">
+        <SeasonRail seasons={seasons} open={open} onPick={pick} />
+      </div>
 
       {seasons.map((s) => (
         <section
@@ -85,118 +88,23 @@ export default function SeasonTabs({ locale, seasons, nowLinks }: { locale: stri
           hidden={open !== s.number}
           tabIndex={0}
         >
-          <SeasonNow season={s} links={nowLinks} />
+          <div className="wrap">
+            <SeasonNow season={s} links={nowLinks} />
+          </div>
 
-          {s.games.length > 0 && (
-            <section className="sn-part" aria-label={`${s.label} games`}>
-              <h3 className="sn-part-title">
-                The games <span className="sn-count">{s.games.length}</span>
-              </h3>
-              <ul className="gm-grid">
-                {s.games.map((g) => (
-                  <li key={g.game.slug}>
-                    <GameCard game={g.game} labels={GAME_LABELS} summary={g.note} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {s.jams.length > 0 && (
-            <section className="sn-part" aria-label={`${s.label} jams`}>
-              <h3 className="sn-part-title">
-                The jams <span className="sn-count">{s.jams.length}</span>
-              </h3>
-              <ul className="sn-jams">
-                {s.jams.map((j) => (
-                  <li key={j.name} className="sn-jam glass">
-                    <img src={j.image.src} width={j.image.width} height={j.image.height} alt="" loading="lazy" decoding="async" />
-                    <div className="sn-jam-body">
-                      <b>{j.name}</b>
-                      <span className="sn-jam-entry">{j.entry}</span>
-                      <span className="sn-jam-result">{j.result}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {s.partners.length > 0 && (
-            <section className="sn-part" aria-label={`${s.label} partners`}>
-              <h3 className="sn-part-title">
-                The partners <span className="sn-count">{s.partners.length}</span>
-              </h3>
-              <ul className="sn-partners">
-                {s.partners.map((p) => (
-                  <li key={p.name} className="glass">
-                    <b>{p.name}</b>
-                    <span>{p.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {s.articles.length > 0 && (
-            <section className="sn-part" aria-label={`${s.label} articles`}>
-              <h3 className="sn-part-title">
-                The season in the news <span className="sn-count">{s.articles.length}</span>
-              </h3>
-              <ul className="gm-grid nw-grid">
-                {s.articles.map((a) => (
-                  <li key={a.slug}>
-                    <NewsCard article={a} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {s.board.length > 0 && (
-            <section className="sn-part" aria-label={`${s.label} board`}>
-              <h3 className="sn-part-title">
-                {s.number === 1 ? "The season's board" : "The team board"} <span className="sn-count">{s.board.length}</span>
-              </h3>
-              <ul className="ab-grid sn-board">
-                {s.board.map((p) => (
-                  <li key={p.name}>
-                    <TeamCard member={p} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {s.best.length > 0 && (
-            <section className="sn-part sn-best" aria-label={`${s.label} best members`}>
-              <h3 className="sn-part-title">
-                Best members <span className="sn-count">{s.best.length}</span>
-              </h3>
-              <ul className="sn-best-grid">
-                {s.best.map((p) => (
-                  <li key={p.name}>
-                    {p.poster ? (
-                      <figure className="sn-best-card">
-                        <img src={p.poster} alt={`${p.name}, ${p.track ?? "best member"} - ${s.label} best member poster`} width={900} height={900} loading="lazy" />
-                        <figcaption>
-                          <span className="sn-best-name">{p.name}</span>
-                          {p.track && <span className="sn-best-track">{p.track}</span>}
-                        </figcaption>
-                      </figure>
-                    ) : (
-                      <TeamCard member={{ name: p.name, role: p.note ?? `Best member of ${s.label}` }} />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <SeasonGames season={s} />
+          <SeasonJams season={s} />
+          <SeasonPartners season={s} />
+          <SeasonNews season={s} />
+          <SeasonBoard season={s} />
+          <SeasonBest season={s} />
 
           {s.number === 3 && (
-            <a className="btn sn-join" href={`/${locale}/join/`}>
-              Join the next season <Arrow />
-            </a>
+            <div className="wrap">
+              <a className="btn sn-join" href={`/${locale}/join/`}>
+                Join the next season <Arrow />
+              </a>
+            </div>
           )}
         </section>
       ))}

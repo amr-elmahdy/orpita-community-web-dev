@@ -74,8 +74,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
         />
 
         <section className="sn-sec" aria-label="The seasons">
-          <div className="wrap">
-            <SeasonTabs
+          <SeasonTabs
               locale={locale}
               seasons={views}
               nowLinks={{
@@ -83,7 +82,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
                 how: { href: `/${locale}/join/#how-season`, label: messages.copy.seasonsReadCycle },
               }}
             />
-          </div>
         </section>
 
         <section className="sn-sec sn-next" aria-labelledby="sn-next-title">

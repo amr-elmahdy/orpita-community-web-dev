@@ -1,27 +1,7 @@
 @use "../../../base/tokens" as *;
 /* --- Chapter --- */
+/* The chapter is a plain container now: its anchor card carries the surface, its bands run on the page. */
 .sn-chapter {
-  position: relative;
-  overflow: hidden;
-  padding: $space-5 $space-4 $space-5;
-  border-radius: $radius-xl;
-  background: linear-gradient(165deg, $c-violet-850, $c-indigo-950-a95 72%);
-  box-shadow: inset 0 0 0 1px $c-white-50-a10;
-}
-
-.sn-chapter:before {
-  content: "";
-  position: absolute;
-  left: 10%;
-  top: -38%;
-  width: 80%;
-  height: 60%;
-  background: $c-violet-550-a22;
-  filter: blur(64px);
-  pointer-events: none;
-}
-
-.sn-chapter > * {
   position: relative;
 }
 
