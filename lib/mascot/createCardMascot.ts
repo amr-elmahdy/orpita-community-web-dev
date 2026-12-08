@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { prefersReducedMotion } from '../motion';
+import { onHeroMotion, prefersReducedMotion } from '../motion';
 import { createMascotAssets, createMascotRenderer } from './material';
 
 /** Radians per second: 0.35s a turn, a third of a second, which is about 18 degrees a frame at
@@ -12,7 +12,10 @@ const SPIN = 17.953;
  * Returns a disposer. The average frame cost of the render call lands on window.cardMascotCost.
  */
 export function createCardMascot(host: HTMLElement): () => void {
-  const paused = prefersReducedMotion();
+  /* The hero's pause control owns site motion: it sets this class on <html> and fires the event
+     handled below. The card mounts lazily, usually after the toggle has been read, so it starts
+     from the class and follows the event after that. */
+  let paused = prefersReducedMotion() || document.documentElement.classList.contains("hero-motion-paused");
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 1000);
   camera.position.z = 100;
@@ -34,7 +37,7 @@ export function createCardMascot(host: HTMLElement): () => void {
     face.opacity = opacity;
     face.depthWrite = false;
     const mesh = new THREE.Mesh(assets.geometry, face);
-    mesh.rotation.set(0.14, 0, 0.06);
+    mesh.rotation.set(0.14, -lag, 0.06);
     /* A still frame should show the character, not a smear, so the trail only exists in motion. */
     mesh.visible = !paused;
     scene.add(mesh);
@@ -68,6 +71,9 @@ export function createCardMascot(host: HTMLElement): () => void {
     camera.top = half;
     camera.bottom = -half;
     camera.updateProjectionMatrix();
+    /* A resize clears the drawing buffer, and a paused scene draws nothing on its own, so it
+       would come back as an empty box. Repaint the one frame it is holding. */
+    if (paused) renderer.render(scene, camera);
   }
 
   function draw(now: number) {
@@ -97,6 +103,24 @@ export function createCardMascot(host: HTMLElement): () => void {
     schedule();
   });
   observer.observe(host);
+
+  /* One control for the whole site: the same event the wave and the hero mascot answer to. The
+     lines still advance while it is paused, because only the spin stops. */
+  const setPaused = (value: boolean) => {
+    if (disposed || paused === value) return;
+    paused = value;
+    for (const ghost of ghosts) ghost.mesh.visible = !paused;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (paused) {
+      renderer.render(scene, camera);
+    } else {
+      last = performance.now();
+      schedule();
+    }
+  };
+  const offMotion = onHeroMotion((running) => setPaused(!running || prefersReducedMotion()));
+
   const onVisibility = () => {
     last = performance.now();
     schedule();
@@ -115,6 +139,7 @@ export function createCardMascot(host: HTMLElement): () => void {
     disposed = true;
     cancelAnimationFrame(raf);
     observer.disconnect();
+    offMotion();
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("resize", resize);
     for (const ghost of ghosts) ghost.face.dispose();
