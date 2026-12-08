@@ -44,6 +44,14 @@
   margin-top: $space-5;
 }
 
+/* Below the tablet the wrap is full-bleed, so the surface would touch both screen edges. */
+@media (max-width: 759px) {
+  .sn-close > .wrap {
+    width: auto;
+    margin: 0 $space-5;
+  }
+}
+
 @include tablet-up {
   .sn-rail {
     display: grid;

@@ -24,17 +24,7 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
         {record > 0 && <p className="sn-now-range">{s.range}</p>}
         <h2>{s.tagline}</h2>
         <p>{s.summary}</p>
-        {record === 0 ? (
-          <div className="sn-now-empty">
-            {s.notes.length > 0 && (
-              <ul className="sn-chips">
-                {s.notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : (
+        {record > 0 && (
           <ul className="sn-stats" aria-label={`${s.label} in numbers`}>
             {numbers.map((n) => (
               <li key={n.label}>
@@ -45,7 +35,18 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
           </ul>
         )}
       </div>
-      {!s.poster && record === 0 && <p className="sn-now-when">{s.range}</p>}
+      {!s.poster && record === 0 && (
+        <div className="sn-now-empty">
+          <p className="sn-now-when">{s.range}</p>
+          {s.notes.length > 0 && (
+            <ul className="sn-chips sn-now-chips">
+              {s.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       {s.poster && (
         <figure className="sn-poster sn-now-media">
           <img src={s.poster.src} width={s.poster.width} height={s.poster.height} alt={s.poster.alt} loading="lazy" decoding="async" />

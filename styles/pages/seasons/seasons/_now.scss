@@ -59,6 +59,17 @@
   margin-top: $space-2;
 }
 
+/* The notes stack under the date tile so the column is filled, not one chip and air. */
+.sn-now-chips {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+}
+
+.sn-now-chips li {
+  border-radius: $radius-lg;
+}
+
 /* The next season has no poster yet: the date takes the poster's place, so the card closes. */
 .sn-now-when {
   display: grid;

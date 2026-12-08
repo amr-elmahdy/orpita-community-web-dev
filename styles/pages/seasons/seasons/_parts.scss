@@ -86,6 +86,13 @@
   }
 }
 
+/* An odd last poster would sit alone in the left column; let it close the row instead. */
+@media (max-width: 999px) {
+  .sn-best-grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Three across once the posters have room, so nine of them close as 3+3+3 instead of 4+4+1. */
 @media (min-width: 1000px) {
   .sn-best-grid {
