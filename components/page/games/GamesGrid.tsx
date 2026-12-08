@@ -1,11 +1,9 @@
 "use client";
 
-import Arrow from "../../shared/Arrow";
 import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { FilterIcon } from "../../shared/Select";
-import { ExternalIcon, ItchIcon } from "../icons/Icons";
+import GameCard from "../../shared/GameCard";
 import type { OverviewGame } from "@/content/games";
-import { formatNumber } from "@/lib/format";
 
 type SortKey = "new" | "rating" | "plays" | "az";
 type Kind = "all" | "jam" | "original";
@@ -21,7 +19,7 @@ const BY: Record<string, (a: OverviewGame, b: OverviewGame) => number> = {
 
 /**
  * All games, with a kind filter and four sort orders. The list, the tool row and the paging come
- * from the shared FilterGrid; this file is the game card.
+ * from the shared FilterGrid; the card is the shared GameCard.
  */
 export default function GamesGrid({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
   const filters: GridFilter<OverviewGame>[] = [
@@ -43,41 +41,7 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
       pageSize={{ label: labels.show, options: labels.counts, initial: "6" }}
       empty={labels.empty}
       pager={{ nav: labels.pages, page: labels.page, prev: labels.prev, next: labels.next }}
-      renderCard={(game) => (
-        <article className="gm-card glass">
-          <div className="gm-card-media">
-            <img src={game.banner.src} width={game.banner.width} height={game.banner.height} alt="" loading="lazy" decoding="async" />
-            <div className="gm-card-lockup">
-              <img className="gm-card-icon" src={game.icon} width={56} height={56} alt="" />
-              <div className="gm-card-name">
-                <h3>
-                  <a href={game.gameHref}>{game.title}</a>
-                </h3>
-                <p className="gm-card-type">{game.badges.join(" · ")}</p>
-              </div>
-            </div>
-          </div>
-          <div className="gm-card-body">
-            <p className="gm-card-meta">
-              {[
-                `${formatNumber(game.plays)} ${labels.plays}`,
-                game.rating ? `${game.rating.value.toFixed(1)} ${labels.rating}` : null,
-              ]
-                .filter(Boolean)
-                .join(" \u00b7 ")}
-            </p>
-            <p className="gm-card-sum">{game.summary}</p>
-            <div className="gm-card-actions">
-              <a className="btn s sm" href={game.gameHref}>
-                {labels.view} <Arrow />
-              </a>
-              <a className="btn t sm" href={game.playUrl} target="_blank" rel="noopener noreferrer">
-                <ItchIcon /> {labels.play} <ExternalIcon />
-              </a>
-            </div>
-          </div>
-        </article>
-      )}
+      renderCard={(game) => <GameCard game={game} labels={labels} />}
     />
   );
 }
