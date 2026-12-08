@@ -30,6 +30,9 @@
   -webkit-mask-image: linear-gradient( transparent 0%, transparent 43%, $c-black-950 74% );
   opacity: 0.84;
   filter: drop-shadow(0 0 4px $c-violet-500-a28);
+  // Down 65px so the crest never enters the description's text band (measured: crest top
+  // oscillates y479-494 over ~40s, description box bottom sits at y535).
+  transform: translateY(65px);
 }
 @include below-desktop {
   #hero10-wave {
