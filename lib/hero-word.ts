@@ -68,9 +68,9 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
     word.textContent = txt;
     const eased = enter ? curve(p, 0.16, 1, 0.3, 1) : curve(p, 0.55, 0, 0.9, 0.45);
     const visible = enter ? eased : 1 - eased;
-    word.style.opacity = String(0.18 + 0.82 * visible);
-    word.style.filter = `blur(${16 * (1 - visible)}px) ${glow}`;
-    word.style.transform = `translateY(${(enter ? 18 : -18) * (1 - visible)}px) scale(${0.94 + 0.06 * visible})`;
+    word.style.opacity = String(0.35 + 0.65 * visible);
+    word.style.filter = `blur(${10 * (1 - visible)}px) ${glow}`;
+    word.style.transform = `translateY(${(enter ? 12 : -12) * (1 - visible)}px) scale(${0.96 + 0.04 * visible})`;
   };
 
   function frame(now: number) {
@@ -101,8 +101,9 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
       const prev = (idx ? STEADY[(idx - 1) % STEADY.length] : HOME) ?? HOME;
       const next = STEADY[idx % STEADY.length] ?? prev;
       if (q < 3000) rest(prev);
-      else if (q < 3650) paint(prev, (q - 3000) / 650, false);
-      else paint(next, (q - 3650) / 550, true);
+      else if (q < 3280) paint(prev, (q - 3000) / 280, false);
+      else if (q < 3880) paint(next, (q - 3280) / 600, true);
+      else rest(next);
     }
   }
 

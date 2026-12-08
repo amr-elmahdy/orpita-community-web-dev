@@ -1,0 +1,58 @@
+@use "../../../base/tokens" as *;
+/* --- A season's bands: one section per kind of thing, on the page's own 72px rhythm --- */
+.sn-band {
+  padding-top: $space-10;
+}
+
+/* An anchor to a band lands clear of the fixed nav, the same 90px the page's own anchors use. */
+.sn-band > .wrap > h2 {
+  scroll-margin-top: 90px;
+}
+
+.gm-grid.sn-band-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sn-band-list {
+  display: grid;
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@include tablet-up {
+  .gm-grid.sn-band-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sn-band-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Partners close as one row of three, not two and a lonely third. */
+  .sn-partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A partnership: the name, then what it was. */
+.sn-partner {
+  display: grid;
+  gap: $space-1;
+  align-content: start;
+  padding: $space-4;
+  border-radius: $radius-md;
+}
+
+.sn-partner b {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-md;
+  color: var(--v5);
+}
+
+.sn-partner span {
+  font-size: $fs-sm;
+  line-height: 1.6;
+  color: var(--mute);
+}

@@ -32,6 +32,9 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
+            <a className="ar-back" href={`/${locale}/`}>
+              <Arrow /> {messages.pages.home}
+            </a>
             <h1>{messages.copy.joinTitle}</h1>
             <p className="jn-lead">{messages.copy.joinLead}</p>
             <div className="jn-hero-actions">

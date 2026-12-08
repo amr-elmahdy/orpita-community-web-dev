@@ -1,0 +1,83 @@
+// Reduced motion, in one place and last in the cascade.
+//
+// Every switch that stops the site's motion lives here instead of inside the partial that owns the
+// animation, because a reset has to beat rules it does not know about: the hero's keyframes, the
+// marquee, the game page's reveal, the 404's glitch. One unlayered sheet imported after
+// globals.scss means order decides a tie, so this file needs no selector gymnastics to win.
+@media (prefers-reduced-motion: reduce) {
+  /* The page stops gliding between anchors. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* The nav's entrance is the last animation no other rule here names. */
+  nav {
+    animation: none;
+  }
+
+  /* The join page's phase panel, whose animation only exists while the panel is shown. */
+  .work-panel:not([hidden]) {
+    animation: none;
+  }
+
+  /* The pieces that run on purpose, frame after frame, are switched off rather than shortened. */
+  .gp-bar i,
+  .gp-id h1,
+  .gp-icon,
+  .gp-meta,
+  .gp-banner,
+  .gp-summary,
+  .gp-records li {
+    animation: none;
+  }
+
+  /* The marquee's own start rule is .mq .mqt, so the reset names the same selector and wins on order. */
+  .mq .mqt {
+    animation: none;
+  }
+
+  /* The hero, named selector by selector: each of these is the rule that starts it, so the reset
+     matches its specificity and wins on order. `.hero9 .h9-foot` keeps the two classes it needs. */
+  .h9-top,
+  .h9-middle,
+  .h9-desc,
+  .h9-acts,
+  .h9-final i,
+  .h9-final > span,
+  .h21-stats,
+  .hero9 .h9-foot {
+    animation: none;
+  }
+
+  /* The 404, named: its idle loops, the stronger glitch burst the page adds on a timer, and the one
+     transition it owns. Each selector matches the rule that starts it, glitch state included. */
+  .nf-scan,
+  .nf-d,
+  .nf-d:before,
+  .nf-d:after,
+  .nf-planet,
+  .nf-planet .nf-p-a,
+  .nf-planet .nf-p-b,
+  .nf-stars i,
+  .nf.glitch .nf-code,
+  .nf.glitch .nf-scan,
+  .nf.glitch .nf-d,
+  .nf.glitch .nf-d:before,
+  .nf.glitch .nf-d:after,
+  .nf.glitch .nf-planet,
+  .nf.glitch .nf-p-a,
+  .nf.glitch .nf-p-b {
+    animation: none;
+  }
+
+  .nf-d:after {
+    transition: none;
+  }
+
+  /* The 404's buttons and their icons kept their transitions off before, so they stay off. */
+  .nf .btn,
+  .nf .btn .link-arrow,
+  .nf svg {
+    transition: none;
+  }
+}
