@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { onHeroMotion, prefersReducedMotion } from '../motion';
+import { isLowTier } from '../device-tier';
 import { createMascotAssets, createMascotRenderer } from './material';
 
 /** Radians per second: 0.35s a turn, a third of a second, which is about 18 degrees a frame at
@@ -28,10 +29,13 @@ export function createCardMascot(host: HTMLElement): () => void {
   /* The trail. Two more draws of the same geometry, each a slice of a turn behind and fainter, so
      the eye reads the turn between frames instead of the steps. Same model, same buffer: the
      only new things are two material clones, and it stays one canvas and one scene. */
-  const ghosts = [
-    { lag: 0.55, opacity: 0.34 },
-    { lag: 1.15, opacity: 0.17 },
-  ].map(({ lag, opacity }) => {
+  const ghosts = (isLowTier()
+    ? []
+    : [
+        { lag: 0.55, opacity: 0.34 },
+        { lag: 1.15, opacity: 0.17 },
+      ]
+  ).map(({ lag, opacity }) => {
     const face = assets.face.clone();
     face.transparent = true;
     face.opacity = opacity;
