@@ -10,10 +10,14 @@
     scroll-behavior: auto;
   }
 
-  /* Nothing anywhere runs: every animation is over on its first frame. */
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  /* The nav's entrance is the last animation no other rule here names. */
+  nav {
+    animation: none;
+  }
+
+  /* The join page's phase panel, whose animation only exists while the panel is shown. */
+  .work-panel:not([hidden]) {
+    animation: none;
   }
 
   /* The pieces that run on purpose, frame after frame, are switched off rather than shortened. */
