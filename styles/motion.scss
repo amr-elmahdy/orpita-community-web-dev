@@ -1,0 +1,40 @@
+// Reduced motion, in one place and last in the cascade.
+//
+// Every switch that stops the site's motion lives here instead of inside the partial that owns the
+// animation, because a reset has to beat rules it does not know about: the hero's keyframes, the
+// marquee, the game page's reveal, the 404's glitch. One unlayered sheet imported after
+// globals.scss means order decides a tie, so this file needs no selector gymnastics to win.
+@media (prefers-reduced-motion: reduce) {
+  /* The page stops gliding between anchors. */
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Nothing anywhere runs: every animation is over on its first frame. */
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  /* The pieces that run on purpose, frame after frame, are switched off rather than shortened. */
+  .hero9 *,
+  .nf *,
+  .nf *:before,
+  .nf *:after,
+  .mqt,
+  .gp-bar i,
+  .gp-id h1,
+  .gp-icon,
+  .gp-meta,
+  .gp-banner,
+  .gp-summary,
+  .gp-records li {
+    animation: none !important;
+  }
+
+  .nf *,
+  .nf *:before,
+  .nf *:after {
+    transition: none !important;
+  }
+}

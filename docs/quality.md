@@ -11,9 +11,9 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 156 | 156 |
-| Lines | 14,456 | 14,456 |
-| Rules | 2,347 | 2,347 |
-| `!important` | 17 | 18 |
+| Lines | 14,457 | 14,457 |
+| Rules | 2,342 | 2,342 |
+| `!important` | 14 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
@@ -23,8 +23,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Distinct radii | 16 | 16 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
-| Raw `@media` | 32 | 32 |
-| Mixin media | 289 | 289 |
+| Raw `@media` | 33 | 33 |
+| Mixin media | 284 | 289 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 3 | 3 |
@@ -34,12 +34,13 @@ By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
-| `base/` | 10 | 749 | 1 |
-| `components/` | 60 | 6,147 | 11 |
+| `base/` | 10 | 743 | 0 |
+| `components/` | 59 | 6,130 | 9 |
 | `entry/` | 1 | 132 | 0 |
-| `home/` | 21 | 1,058 | 2 |
+| `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
-| `pages/` | 53 | 6,078 | 3 |
+| `motion.scss/` | 1 | 41 | 5 |
+| `pages/` | 53 | 6,068 | 0 |
 
 <!-- /generated:quality -->
 

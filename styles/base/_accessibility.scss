@@ -27,12 +27,6 @@
   outline: 0;
 }
 
-@include reduced-motion {
-  
-  html {
-    scroll-behavior: auto !important;
-  }
-}
 #who-can-join {
   scroll-margin-top: 100px;
 }

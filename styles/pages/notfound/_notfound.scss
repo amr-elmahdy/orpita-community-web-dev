@@ -304,12 +304,6 @@
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
 @include tokens.reduced-motion {
-  .nf *,
-  .nf *:before,
-  .nf *:after {
-    animation: none !important;
-    transition: none !important;
-  }
   .nf-d:before,
   .nf-d:after,
   .nf-p-a,

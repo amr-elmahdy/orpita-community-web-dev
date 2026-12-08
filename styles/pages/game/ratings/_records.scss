@@ -145,11 +145,6 @@
       transform: scale(1.06);
     }
 }
-@include tokens.reduced-motion {
-  .gp-bar i, .gp-id h1, .gp-icon, .gp-meta, .gp-banner, .gp-summary, .gp-records li {
-      animation: none !important;
-    }
-}
 .gp-star-base {
   opacity: 0.3;
   fill: var(--v4);

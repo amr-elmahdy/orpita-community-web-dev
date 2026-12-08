@@ -99,10 +99,6 @@
   animation: mq 38s linear infinite;
   gap: 0;
   animation-duration: 60s;
-
-  @include reduced-motion {
-    animation: none !important;
-  }
 }
 
 .ticker-paused .mqt,
