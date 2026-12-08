@@ -72,6 +72,17 @@
   mask-image: linear-gradient(90deg, $c-black-950 calc(100% - 40px), transparent);
 }
 
+/* On a phone the rail is wider than the card, so the last column used to be sliced mid-chip.
+   The edge fades instead and the snap stops short of it, so the cut reads as a rail that
+   continues rather than a chip that broke. */
+@include below-tablet {
+  #join .orp-roles {
+    mask-image: linear-gradient(90deg, $c-black-950 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, $c-black-950 calc(100% - 28px), transparent);
+    scroll-padding-inline-end: 28px;
+  }
+}
+
 #join .orp-roles::-webkit-scrollbar {
   display: none;
 }
