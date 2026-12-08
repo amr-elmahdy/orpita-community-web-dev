@@ -28,7 +28,7 @@ const walk = (dir) => {
     if (entry.isDirectory()) walk(full);
     else if (entry.name === 'index.html') {
       const rel = path.relative('out', dir).split(path.sep).join('/');
-      if (rel === 'en' || rel.startsWith('en/')) pages.push(`/${rel}/`);
+      if (rel === 'en' || rel.startsWith('en/') || rel === '404') pages.push(`/${rel}/`);
     }
   }
 };
