@@ -308,6 +308,15 @@
     transform: scale(1.07);
   }
 }
+/* Press carries the same two moves without needing a hover state, so a finger-only device still
+   answers a tap: the cover takes the hover's scale and the panel's first stop deepens. Still no
+   ring, glow, shadow or lift, which he removed on purpose. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):active {
+  background: linear-gradient(150deg, $c-violet-500-a55, $c-indigo-800-a36);
+}
+.gm-card:not([data-card="news"]):active .gm-card-media > img:first-child {
+  transform: scale(1.07);
+}
 .gm-card:hover .gm-card-view svg {
     transform: translateX(3px);
   }
