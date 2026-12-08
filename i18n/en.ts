@@ -157,7 +157,7 @@ const en = {
     businessCta: 'Email the team',
     contactTitle: 'Want to contact us?',
     contactText:
-      'Reach someone from the Orpita team, volunteer with us, sponsor a season, or open a partnership conversation. Whatever brings you here, this is the shortest way in.',
+      'Are you a studio, a student activity, or another community? Reach someone from the Orpita team, sponsor a season, or open a partnership conversation. Whatever brings you here, this is the shortest way in.',
     contactCta: 'Contact',
   },
   pages: {
