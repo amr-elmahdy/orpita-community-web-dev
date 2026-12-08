@@ -92,7 +92,7 @@ h3.section-title {
     line-height: 1.2;
   }
   @include desktop-up {
-    font-size: clamp($fs-3xl, 3.9vw, $fs-4xl);
+    font-size: clamp($fs-4xl, 5.4vw, $fs-5xl);
     line-height: 1.06;
     max-width: 560px;
     letter-spacing: -0.045em;
