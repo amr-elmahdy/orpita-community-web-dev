@@ -45,11 +45,6 @@
   }
 }
 
-.sn-chapter-head {
-  display: grid;
-  gap: $space-4;
-}
-
 .sn-chapter-top {
   display: flex;
   flex-wrap: wrap;
@@ -74,14 +69,6 @@
   background: $c-violet-500-a26;
   box-shadow: inset 0 0 0 1px $c-violet-500-a55;
   color: var(--v5);
-}
-
-.sn-chapter-head p {
-  margin: 0;
-  max-width: 68ch;
-  font-size: $fs-base;
-  line-height: 1.7;
-  color: var(--mute);
 }
 
 .sn-chips {

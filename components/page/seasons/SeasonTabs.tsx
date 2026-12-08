@@ -8,6 +8,7 @@ import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
 import type { OverviewGame } from "@/content/games";
 import SeasonRail from "./SeasonRail";
+import SeasonNow, { type SeasonNowLinks } from "./SeasonNow";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
@@ -38,7 +39,7 @@ const tabId = (n: number) => `season-tab-${n}`;
  * Every chapter stays in the HTML (inactive ones are hidden), so crawlers read the whole record
  * and the page works with the keyboard alone.
  */
-export default function SeasonTabs({ locale, seasons }: { locale: string; seasons: SeasonView[] }) {
+export default function SeasonTabs({ locale, seasons, nowLinks }: { locale: string; seasons: SeasonView[]; nowLinks: SeasonNowLinks }) {
   // The page opens on the most recent finished season, not on the one still to come.
   const [open, setOpen] = useState((seasons.find((s) => s.badge !== "Next") ?? seasons[0])?.number ?? 1);
   // The opening switch runs the chapter animation; the first paint stays still.
@@ -84,51 +85,7 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
           hidden={open !== s.number}
           tabIndex={0}
         >
-          <header className="sn-chapter-head">
-            <div className="sn-chapter-copy">
-              <div className="sn-chapter-top">
-                <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
-              </div>
-              <h2>{s.tagline}</h2>
-              <p>{s.summary}</p>
-              {s.notes.length > 0 && (
-                <ul className="sn-chips">
-                  {s.notes.map((n) => (
-                    <li key={n}>{n}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            {s.poster && (
-              <figure className="sn-poster">
-                <img src={s.poster.src} width={s.poster.width} height={s.poster.height} alt={s.poster.alt} loading="lazy" decoding="async" />
-                <figcaption>{s.poster.caption}</figcaption>
-              </figure>
-            )}
-          </header>
-
-          {(s.members || s.games.length > 0) && (
-            <ul className="sn-stats" aria-label={`${s.label} in numbers`}>
-              {s.members && (
-                <li>
-                  <b dir="ltr">{s.members}</b>
-                  <span>members</span>
-                </li>
-              )}
-              <li>
-                <b dir="ltr">{s.games.length}</b>
-                <span>games</span>
-              </li>
-              <li>
-                <b dir="ltr">{s.jams.length}</b>
-                <span>jams</span>
-              </li>
-              <li>
-                <b dir="ltr">{s.articles.length}</b>
-                <span>articles</span>
-              </li>
-            </ul>
-          )}
+          <SeasonNow season={s} links={nowLinks} />
 
           {s.games.length > 0 && (
             <section className="sn-part" aria-label={`${s.label} games`}>
