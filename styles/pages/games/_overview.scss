@@ -82,13 +82,11 @@
   color: var(--accent);
   transition: transform 0.3s ease;
 }
-@include hover-pointer {
-  .gm-itch:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 33%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 40%, transparent);
-    }
-  .gm-itch:hover > svg:last-child {
-      transform: translate(2px, -2px);
-    }
-}
+.gm-itch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 33%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 40%, transparent);
+  }
+.gm-itch:hover > svg:last-child {
+    transform: translate(2px, -2px);
+  }
 

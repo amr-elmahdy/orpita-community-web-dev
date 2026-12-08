@@ -47,10 +47,8 @@
   -webkit-text-stroke: 0;
   padding: 0;
 
-  @include hover {
-    transition: -webkit-text-stroke-color 0.25s ease,
-      color 0.25s ease;
-  }
+  transition: -webkit-text-stroke-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .mqt span:nth-child(even) {
@@ -123,7 +121,5 @@
 }
 
 .mqt span:hover {
-  @include hover {
-    -webkit-text-stroke-color: $c-white-50-a75;
-  }
+  -webkit-text-stroke-color: $c-white-50-a75;
 }

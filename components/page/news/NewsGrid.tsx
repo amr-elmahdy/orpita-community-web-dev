@@ -1,10 +1,10 @@
 "use client";
 
-import Arrow from "../../shared/Arrow";
 import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { CalendarIcon, FilterIcon } from "../../shared/Select";
+import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
-import { KIND_LABELS, seasonLabel } from "@/content/news/rows";
+import { KIND_LABELS } from "@/content/news/rows";
 
 type Sort = "new" | "old";
 type Kind = "all" | NewsRow["kind"];
@@ -58,31 +58,7 @@ export default function NewsGrid({ items }: { items: NewsRow[] }) {
       gridClassName="nw-grid"
       empty="No articles here yet."
       pager={{ nav: "News pages", page: "Page", prev: "Previous page", next: "Next page" }}
-      renderCard={(article) => (
-        <article className="gm-card glass">
-          <div className="gm-card-media">
-            <img src={article.image.src} width={article.image.width} height={article.image.height} alt="" loading="lazy" decoding="async" />
-          </div>
-          <div className="gm-card-body">
-            <ul className="gp-badges nw-chips">
-              <li>{KIND_LABELS[article.kind]}</li>
-              <li>{seasonLabel(article.season)}</li>
-            </ul>
-            <h3>
-              <a href={article.href}>{article.title}</a>
-            </h3>
-            <p className="gm-card-sum">{article.description}</p>
-            <div className="gm-card-actions">
-              <span className="gm-card-view">
-                Read the article <Arrow />
-              </span>
-              <time className="nw-card-date" dateTime={new Date(article.time).toISOString().slice(0, 10)}>
-                {article.dateLabel}
-              </time>
-            </div>
-          </div>
-        </article>
-      )}
+      renderCard={(article) => <NewsCard article={article} />}
     />
   );
 }

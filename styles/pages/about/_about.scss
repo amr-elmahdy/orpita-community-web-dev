@@ -26,32 +26,14 @@
   justify-self: stretch;
   aspect-ratio: 4 / 3;
 }
-/* The pause chip lives inside the frame, in the games carousel's corner. These images rotate on
-   their own and there is no other hint, so on a touch screen or a phone it is always visible. On
-   a mouse at desktop size it stays out of the way until hover. A touch laptop reports hover but
-   has no pointer, so the test is hover AND a fine pointer, never width alone; keyboard focus
-   brings the chip back on every device. */
+/* The pause chip lives inside the frame, in the games carousel's corner. It is hidden until the
+   frame itself is hovered, exactly like the carousel chip, because opacity is what hides it and
+   opacity keeps a keyboard tab landing on it: :focus-visible brings it back on every device. A
+   touch screen never reports hover, so PauseChip shows it for three seconds after a tap. */
 .gstage.ab-stage .pause-chip {
   position: absolute;
   top: 10px;
   inset-inline-end: 10px;
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-@media (hover: hover) and (pointer: fine) and (min-width: $bp-desktop) {
-  .gstage.ab-stage .pause-chip {
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(0.92);
-  }
-  .gstage.ab-stage:hover .pause-chip,
-  .gstage.ab-stage:focus-within .pause-chip,
-  .gstage.ab-stage .pause-chip:focus-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
 }
 /* The site's own media frame (.gstage), with a static image instead of the slider. */
 .ab-media .gstage {

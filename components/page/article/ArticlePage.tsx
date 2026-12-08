@@ -72,7 +72,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
           <ArticleBlocks blocks={blocks} messages={messages} />
         </article>
         <ArticleComments slug={article.slug} />
-        <MoreArticles current={article.slug} locale={locale} messages={messages} />
+        <MoreArticles current={article.slug} locale={locale} />
       </PageShell>
     </>
   );

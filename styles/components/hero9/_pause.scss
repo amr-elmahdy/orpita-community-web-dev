@@ -32,9 +32,7 @@
   border-color: $c-violet-150;
 }
 
-@include hover {
-  .hero9 .hero10-pause:hover {
-    transform: scale(1.07);
-    background: $c-white-50-a10;
-  }
+.hero9 .hero10-pause:hover {
+  transform: scale(1.07);
+  background: $c-white-50-a10;
 }
