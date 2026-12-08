@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { roles } from "./roles";
 import Arrow from "./Arrow";
+import JoinMascot from "./JoinMascot";
 
 export default function Join({
   locale,
@@ -48,6 +49,7 @@ export default function Join({
             {memberCta ?? t.memberCta}
             <Arrow />
           </a>
+          <JoinMascot messages={t.mascot} />
         </article>
         {!memberOnly && (
         <article className="closing-path">
