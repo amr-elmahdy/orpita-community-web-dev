@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
-import { KIND_LABELS, seasonLabel } from "@/content/news/rows";
+import GameCard, { type GameCardLabels } from "../../shared/GameCard";
+import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
+import type { OverviewGame } from "@/content/games";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
@@ -19,11 +21,13 @@ export interface SeasonView {
   poster?: { src: string; width: number; height: number; alt: string; caption: string };
   board: { name: string; role: string; photo?: string; alt?: string; linkedin?: string }[];
   best: { name: string; note?: string; track?: string; poster?: string }[];
-  games: { slug: string; title: string; note: string; href: string; image: { src: string; width: number; height: number } }[];
+  games: { game: OverviewGame; note: string }[];
   jams: { name: string; entry: string; result: string; image: { src: string; width: number; height: number } }[];
   partners: { name: string; note: string }[];
   articles: NewsRow[];
 }
+
+const GAME_LABELS: GameCardLabels = { plays: "plays", rating: "rating", view: "See this game", play: "Play" };
 
 const panelId = (n: number) => `season-panel-${n}`;
 const tabId = (n: number) => `season-tab-${n}`;
@@ -192,23 +196,8 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
               </h3>
               <ul className="gm-grid">
                 {s.games.map((g) => (
-                  <li key={g.slug}>
-                    <article className="gm-card glass">
-                      <div className="gm-card-media">
-                        <img src={g.image.src} width={g.image.width} height={g.image.height} alt="" loading="lazy" decoding="async" />
-                      </div>
-                      <div className="gm-card-body">
-                        <h3>
-                          <a href={g.href}>{g.title}</a>
-                        </h3>
-                        <p className="gm-card-sum">{g.note}</p>
-                        <div className="gm-card-actions">
-                          <span className="gm-card-view">
-                            See the game <Arrow />
-                          </span>
-                        </div>
-                      </div>
-                    </article>
+                  <li key={g.game.slug}>
+                    <GameCard game={g.game} labels={GAME_LABELS} summary={g.note} />
                   </li>
                 ))}
               </ul>
@@ -259,29 +248,7 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
               <ul className="gm-grid nw-grid">
                 {s.articles.map((a) => (
                   <li key={a.slug}>
-                    <article className="gm-card glass">
-                      <div className="gm-card-media">
-                        <img src={a.image.src} width={a.image.width} height={a.image.height} alt="" loading="lazy" decoding="async" />
-                      </div>
-                      <div className="gm-card-body">
-                        <ul className="gp-badges nw-chips">
-                          <li>{KIND_LABELS[a.kind]}</li>
-                          <li>{seasonLabel(a.season)}</li>
-                        </ul>
-                        <h3>
-                          <a href={a.href}>{a.title}</a>
-                        </h3>
-                        <p className="gm-card-sum">{a.description}</p>
-                        <div className="gm-card-actions">
-                          <span className="gm-card-view">
-                            Read the article <Arrow />
-                          </span>
-                          <time className="nw-card-date" dateTime={new Date(a.time).toISOString().slice(0, 10)}>
-                            {a.dateLabel}
-                          </time>
-                        </div>
-                      </div>
-                    </article>
+                    <NewsCard article={a} />
                   </li>
                 ))}
               </ul>
