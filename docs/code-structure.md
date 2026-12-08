@@ -35,7 +35,7 @@ stylesheet also measures 18.
 
 ## Cascade order
 
-`styles/globals.scss` is <!--n:globalsLines-->129<!--/n:globalsLines--> lines and <!--n:globalsUse-->95<!--/n:globalsUse--> `@use` statements, counted as
+`styles/globals.scss` is <!--n:globalsLines-->130<!--/n:globalsLines--> lines and <!--n:globalsUse-->96<!--/n:globalsUse--> `@use` statements, counted as
 lines matching an anchored `@use` with comment lines excluded; a looser search also matches the one
 comment that mentions `@use`, which is where 97 comes from. **The order of those statements is the
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file

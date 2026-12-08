@@ -10,9 +10,9 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 152 | 152 |
-| Lines | 14,071 | 14,088 |
-| Rules | 2,288 | 2,290 |
+| Files | 153 | 152 |
+| Lines | 14,089 | 14,088 |
+| Rules | 2,290 | 2,290 |
 | `!important` | 18 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
@@ -35,8 +35,8 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 1 |
-| `components/` | 58 | 5,898 | 11 |
-| `entry/` | 1 | 130 | 0 |
+| `components/` | 59 | 5,915 | 11 |
+| `entry/` | 1 | 131 | 0 |
 | `home/` | 21 | 1,058 | 2 |
 | `identity/` | 11 | 292 | 0 |
 | `pages/` | 51 | 5,946 | 4 |
