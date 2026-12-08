@@ -14,7 +14,8 @@
   font-size: clamp($fs-2xs, 3.2vw, $fs-md);
   line-height: 1.5;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--v5) 80%, transparent);
+  /* One palette step below the hero title's --v5, and 10.28:1 on the hero background. */
+  color: $c-violet-250;
 }
 .gm-sec {
   padding: $space-10 0 0;

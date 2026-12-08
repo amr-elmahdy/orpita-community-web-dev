@@ -5,6 +5,7 @@ import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { FilterIcon } from "../../shared/Select";
 import { ExternalIcon, ItchIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
+import { formatNumber } from "@/lib/format";
 
 type SortKey = "new" | "rating" | "plays" | "az";
 type Kind = "all" | "jam" | "original";
@@ -57,12 +58,20 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
             </div>
           </div>
           <div className="gm-card-body">
+            <p className="gm-card-meta">
+              {[
+                `${formatNumber(game.plays)} ${labels.plays}`,
+                game.rating ? `${game.rating.value.toFixed(1)} ${labels.rating}` : null,
+              ]
+                .filter(Boolean)
+                .join(" \u00b7 ")}
+            </p>
             <p className="gm-card-sum">{game.summary}</p>
             <div className="gm-card-actions">
               <a className="btn s sm" href={game.gameHref}>
                 {labels.view} <Arrow />
               </a>
-              <a className="gm-card-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn t sm" href={game.playUrl} target="_blank" rel="noopener noreferrer">
                 <ItchIcon /> {labels.play} <ExternalIcon />
               </a>
             </div>
