@@ -28,3 +28,82 @@
     align-items: flex-start;
     gap: $space-2;
   }
+
+// The shared news card's own look, wherever NewsCard renders: the index, the home strip, the end of
+// an article and the end of a game page. The games listing uses .gm-card too and keeps its rules, so
+// everything here is scoped to data-card="news" and the listing is untouched.
+.gm-card[data-card="news"] {
+  border: 0;
+  // The home games panel's own surface: the same two stops the dossier and the story cards use,
+  // so the card reads as the panel Amr pointed at. Over the page background the light corner
+  // composites to rgb(40, 26, 70), which is what the built panel samples at its light corner.
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  // No shadow at rest and none on hover: the .glass drop shadow is gone from both states.
+  box-shadow: none;
+
+  // Hover is the image scale and nothing else: no lift, no shadow, no outline on the card.
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  // The card outline is for the keyboard only, so a mouse hover or a mouse click never draws it.
+  &:has(:focus-visible) {
+    outline: 1px solid $c-violet-200-a56;
+    outline-offset: 0;
+  }
+
+  // The cover zooms on hover only where the pointer can hover: on a touch screen a tap would leave it
+  // stuck at 1.03 until something else is tapped. Keyboard focus keeps the same zoom.
+  @include hover {
+    &:hover .gm-card-media > img:first-child {
+      transform: scale(1.03);
+
+      @include reduced-motion {
+        transform: none;
+      }
+    }
+  }
+
+  &:focus-within .gm-card-media > img:first-child {
+    transform: scale(1.03);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+
+  // The index grid clamps the summary at three lines. At the index's 329px card the longest summaries
+  // need four, so the clamp is off on the news card and the whole summary shows.
+  .gm-card-sum {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
+
+  // Kind and season ride on the image in the bottom-left corner and take no layout space.
+  .nw-chips {
+    position: absolute;
+    right: $space-3;
+    top: $space-3;
+    margin: 0;
+    z-index: $z-raised;
+
+    // One flat colour from the card's own family, no scrim and no gradient, so the badge reads the
+    // same over any photograph. $c-violet-850 is the palette step closest to the card's surface.
+    li {
+      border: 0;
+      background: $c-violet-850;
+      color: $c-violet-150-a84;
+      font-size: $fs-2xs;
+      padding: $space-1 $space-2;
+    }
+  }
+
+  // Smaller and dimmer than the old 14px --mute date, but still 7.9:1 over the lifted card:
+  // the 45% violet step measures 2.9:1 at 12px, which is under the 4.5 floor for small text.
+  .nw-card-date {
+    font-size: $fs-2xs;
+    color: $c-violet-150-a84;
+  }
+}

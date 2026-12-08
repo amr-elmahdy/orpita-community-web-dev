@@ -135,6 +135,80 @@
   background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
   border: 1px solid var(--line);
 }
+
+/* The games listing takes the news card's surface and keeps everything else it has: its own layout,
+   its own media, no button and no badge cluster. Scoped to the listing's own cards, so the news card
+   (data-card="news") and the dossier keep their rules. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) {
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  border: 0;
+  /* Flat at rest and on hover: no ring, no glow, no shadow, no lift. The cover's own zoom is the
+     only hover movement the card keeps. */
+  box-shadow: none;
+}
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* The lockup on the cover: the game icon, the name and its type line, over a soft scrim so both read
+   on any poster. Nothing here is a badge, a chip or a pill. */
+.gm-card-lockup {
+  position: absolute;
+  inset: 0;
+  z-index: $z-raised;
+  display: flex;
+  align-items: flex-end;
+  gap: $space-3;
+  padding: $space-7 $space-4 $space-4;
+  background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, color-mix(in srgb, var(--bg) 92%, transparent));
+}
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-lockup .gm-card-icon {
+  position: static;
+  inset: auto;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: $radius-sm;
+  box-shadow: none;
+}
+.gm-card-lockup .gm-card-name {
+  min-width: 0;
+}
+.gm-card-lockup h3 {
+  margin: 0;
+  font-size: $fs-xl;
+  line-height: 1.2;
+}
+.gm-card-lockup .gm-card-type {
+  margin-top: $space-1;
+}
+
+/* The type line under the name and the meta line above the description: plain small dim text, not badges. */
+.gm-card-type,
+.gm-card-meta {
+  margin: 0;
+  font-size: $fs-xs;
+  color: var(--mute);
+}
+
+/* The secondary button sits above the card-wide link overlay, like the play button does. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-actions .btn {
+  position: relative;
+  z-index: $z-2;
+}
+
+/* The surface carries no border and no shadow, so keyboard focus draws its own outline. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):has(:focus-visible) {
+  outline: 1px solid $c-violet-200-a56;
+  outline-offset: 0;
+}
+
+/* One ring only: the name link inside the lockup does not draw its own, the card outline above covers it. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-lockup h3 a:focus-visible {
+  outline: none;
+}
 .gm-card-media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -223,38 +297,28 @@
   height: 16px;
   transition: transform 0.3s ease;
 }
-.gm-card-play {
-  position: relative;
-  z-index: $z-2;
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  padding: $space-2 $space-3;
-  border-radius: $radius-pill;
-  border: 1px solid var(--line);
-  background: $c-white-50-a08;
-  color: var(--ink);
-  font-size: $fs-sm;
-  font-weight: 600;
-  text-decoration: none;
-}
-.gm-card-play svg {
-  width: 16px;
-  height: 16px;
-}
 .gm-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
   }
-.gm-card:hover .gm-card-media > img:first-child {
+/* The cover zoom belongs to the games listing only and only where the pointer can hover: ungated it
+   applied to every .gm-card, so a tap on a news card left its cover scaled. */
+@include hover {
+  .gm-card:not([data-card="news"]):hover .gm-card-media > img:first-child {
     transform: scale(1.07);
   }
+}
+/* Press carries the same two moves without needing a hover state, so a finger-only device still
+   answers a tap: the cover takes the hover's scale and the panel's first stop deepens. Still no
+   ring, glow, shadow or lift, which he removed on purpose. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):active {
+  background: linear-gradient(150deg, $c-violet-500-a55, $c-indigo-800-a36);
+}
+.gm-card:not([data-card="news"]):active .gm-card-media > img:first-child {
+  transform: scale(1.07);
+}
 .gm-card:hover .gm-card-view svg {
     transform: translateX(3px);
-  }
-.gm-card-play:hover {
-    background: $c-white-50-a12;
-    border-color: color-mix(in srgb, var(--v4) 53%, transparent);
   }
 .gm-pager {
   display: flex;

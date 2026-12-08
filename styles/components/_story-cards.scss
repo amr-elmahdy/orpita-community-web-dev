@@ -113,7 +113,9 @@
   scrollbar-color: $c-purple-300-a30 transparent;
   margin-top: 0;
 }
-@include below-tablet {
+// The strip is a rail until the grid can hold readable cards. It used to become a one-column grid
+// at 760 with no gap, which stacked the cards against each other.
+@include below-desktop {
   #story .journey-news .news {
     display: flex;
     overflow-x: auto;

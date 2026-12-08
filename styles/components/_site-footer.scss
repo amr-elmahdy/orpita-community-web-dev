@@ -11,7 +11,11 @@ footer.orp-footed > .wrap {
 }
 
 .orp-foot .of-brand img {
-  height: 34px;
+  /* The lockup carries the name, so it sets the block's scale: 72px is where the
+     "Game Community" line inside it still reads. */
+  height: 72px;
+  width: auto;
+  max-width: 100%;
   display: block;
   margin-bottom: $space-3;
 }

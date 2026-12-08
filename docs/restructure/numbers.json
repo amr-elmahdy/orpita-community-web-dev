@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 152
+      "value": 154
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 152
+      "value": 154
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 13926
+      "value": 14311
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2266
+      "value": 2324
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2266
+      "value": 2324
     },
     {
       "id": "important",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 521
+      "value": 533
     },
     {
       "id": "duplicateSelectors",
@@ -80,7 +80,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 2
+      "value": 3
     },
     {
       "id": "duplicateSelectors",
@@ -89,7 +89,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 2
+      "value": 3
     },
     {
       "id": "componentOwnerFiles",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 50
+      "value": 52
     },
     {
       "id": "identityPrefixSelectors",
@@ -228,7 +228,7 @@
         "kind": "fileLines",
         "file": "styles/globals.scss"
       },
-      "value": 129
+      "value": 131
     },
     {
       "id": "globalsUse",
@@ -238,7 +238,7 @@
         "file": "styles/globals.scss",
         "pattern": "^@use"
       },
-      "value": 95
+      "value": 97
     },
     {
       "id": "identityPartials",

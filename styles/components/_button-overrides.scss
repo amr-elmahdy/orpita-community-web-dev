@@ -393,15 +393,20 @@ a.btn:not(.s) {
     inset 0 1px 0 $c-white-50-a25;
 }
 
+// Size holds in every state. It used to sit inside the rest-only rule below, so the moment the
+// button was hovered or held the 13px font fell away and it grew to the shared .btn's 14px.
+#who-can-join .section-action .btn {
+  padding: $space-4 $space-6;
+  font-size: $fs-sm;
+  font-weight: 600;
+}
+
 // Rest only: this rule carries an id, so without the :not() it beats every hover and press rule
 // in the sheet and the button keeps its rest fill while it is hovered or held down.
 #who-can-join .section-action .btn:not(:hover, :active, :focus-visible) {
   background: var(--v3);
   color: $c-white-50;
   border: 0;
-  padding: $space-4 $space-6;
-  font-size: $fs-sm;
-  font-weight: 600;
   box-shadow: 0 14px 34px -14px $c-violet-600-a80,
     inset 0 1px 0 $c-white-50-a25;
 }

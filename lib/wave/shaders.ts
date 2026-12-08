@@ -33,15 +33,24 @@ export const vertexShader = `
         float t = (y + uMaxHeight) / (2.0 * uMaxHeight);
         t = clamp(t, 0.0, 1.0);
 
+        // Which of the three waves owns this dot. Each one pulls the colour ramp its own
+        // way, so where the waves overlap the crests read as separate colour layers instead
+        // of one violet mass. Height, size and density still come from t alone.
+        float w1 = abs(wave1 * uAmp1);
+        float w2 = abs(wave2 * uAmp2);
+        float w3 = abs(wave3 * uAmp3);
+        float wsum = max(w1 + w2 + w3, 0.0001);
+        float tColor = clamp(t + ((w3 - w1) / wsum) * 0.18, 0.0, 1.0);
+
         vec3 color;
-        if (t < 0.25) {
-            color = mix(uColorLow, uColorMid1, t / 0.25);
-        } else if (t < 0.5) {
-            color = mix(uColorMid1, uColorMid2, (t - 0.25) / 0.25);
-        } else if (t < 0.75) {
-            color = mix(uColorMid2, uColorMid3, (t - 0.5) / 0.25);
+        if (tColor < 0.25) {
+            color = mix(uColorLow, uColorMid1, tColor / 0.25);
+        } else if (tColor < 0.5) {
+            color = mix(uColorMid1, uColorMid2, (tColor - 0.25) / 0.25);
+        } else if (tColor < 0.75) {
+            color = mix(uColorMid2, uColorMid3, (tColor - 0.5) / 0.25);
         } else {
-            color = mix(uColorMid3, uColorHigh, (t - 0.75) / 0.25);
+            color = mix(uColorMid3, uColorHigh, (tColor - 0.75) / 0.25);
         }
 
         vAlpha = 0.9;
