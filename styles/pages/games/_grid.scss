@@ -135,6 +135,15 @@
   background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
   border: 1px solid var(--line);
 }
+
+/* The games listing takes the news card's surface and keeps everything else it has: its own layout,
+   its own media, no button and no badge cluster. Scoped to the listing's own cards, so the news card
+   (data-card="news") and the dossier keep their rules. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) {
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  border: 0;
+  box-shadow: none;
+}
 .gm-card-media {
   position: relative;
   aspect-ratio: 16 / 9;
