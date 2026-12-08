@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { prefersReducedMotion } from '../motion';
 import { createMascotAssets, createMascotRenderer } from './material';
 
-/** Radians per second: 0.6s a turn. Fast enough to read as a tornado, still ~36 frames a turn at
-    60Hz (10 degrees a frame), so it turns instead of strobing. */
-const SPIN = 10.472;
+/** Radians per second: 0.35s a turn, a third of a second, which is about 18 degrees a frame at
+    60Hz. That is fast enough to read as a tornado only because the ghosts below fill the gaps. */
+const SPIN = 17.953;
 
 /**
  * The mascot in the Find your place card: the same voxel character, materials and lights as the
@@ -12,6 +12,7 @@ const SPIN = 10.472;
  * Returns a disposer. The average frame cost of the render call lands on window.cardMascotCost.
  */
 export function createCardMascot(host: HTMLElement): () => void {
+  const paused = prefersReducedMotion();
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 1000);
   camera.position.z = 100;
@@ -20,6 +21,26 @@ export function createCardMascot(host: HTMLElement): () => void {
   const mascot = new THREE.Mesh(assets.geometry, assets.face);
   mascot.rotation.set(0.14, 0, 0.06);
   scene.add(mascot);
+
+  /* The trail. Two more draws of the same geometry, each a slice of a turn behind and fainter, so
+     the eye reads the turn between frames instead of the steps. Same model, same buffer: the
+     only new things are two material clones, and it stays one canvas and one scene. */
+  const ghosts = [
+    { lag: 0.55, opacity: 0.34 },
+    { lag: 1.15, opacity: 0.17 },
+  ].map(({ lag, opacity }) => {
+    const face = assets.face.clone();
+    face.transparent = true;
+    face.opacity = opacity;
+    face.depthWrite = false;
+    const mesh = new THREE.Mesh(assets.geometry, face);
+    mesh.rotation.set(0.14, 0, 0.06);
+    /* A still frame should show the character, not a smear, so the trail only exists in motion. */
+    mesh.visible = !paused;
+    scene.add(mesh);
+    return { mesh, lag, face };
+  });
+
   scene.add(new THREE.AmbientLight(0xc9b8e0, 1.65));
   const key = new THREE.DirectionalLight(0xe4d7ff, 2);
   key.position.set(0, 0, 1000);
@@ -33,7 +54,6 @@ export function createCardMascot(host: HTMLElement): () => void {
   let last = 0;
   let frames = 0;
   let cost = 0;
-  const paused = prefersReducedMotion();
 
   function resize() {
     const w = host.clientWidth || 100;
@@ -58,6 +78,7 @@ export function createCardMascot(host: HTMLElement): () => void {
     last = now;
     t += dt;
     mascot.rotation.y = t * SPIN;
+    for (const ghost of ghosts) ghost.mesh.rotation.y = mascot.rotation.y - ghost.lag;
     const started = performance.now();
     renderer.render(scene, camera);
     cost += performance.now() - started;
@@ -96,6 +117,7 @@ export function createCardMascot(host: HTMLElement): () => void {
     observer.disconnect();
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("resize", resize);
+    for (const ghost of ghosts) ghost.face.dispose();
     assets.dispose();
     renderer.dispose();
     renderer.domElement.remove();
