@@ -7,6 +7,7 @@ import WhoWeAre from "./WhoWeAre";
 import TeamCard from "../../shared/TeamCard";
 import HowWeWork from "../../shared/HowWeWork";
 import Join from "../../shared/Join";
+import HeroMotion from "../../home/HeroMotion";
 
 /** About page: who we are, what we do, the shared "How we work" section, and the team cards. */
 export default function AboutPage({ locale, messages }: { locale: Locale; messages: Messages }) {
@@ -56,6 +57,18 @@ export default function AboutPage({ locale, messages }: { locale: Locale; messag
         </section>
 
         <Join locale={locale} messages={messages} />
+        {/* The same control the home page uses, so the card mascot can be stopped here too. */}
+        <div className="about-motion">
+          <HeroMotion
+            pause={messages.hero.pause}
+            resume={messages.hero.resume}
+            words={{
+              entrance: messages.hero.entranceWords,
+              steady: messages.hero.steadyWords,
+              home: messages.hero.home,
+            }}
+          />
+        </div>
       </PageShell>
     </>
   );
