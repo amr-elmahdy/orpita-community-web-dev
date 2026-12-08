@@ -37,7 +37,6 @@ export default function Footer({ messages }: { messages: Messages }) {
         <div className="of-top">
           <div className="of-brand">
             <img src="/images/orpita-logo-full.webp" alt="Orpita Game Community" />
-            <b>{messages.copy.footerBrand}</b>
             <p>A community for game makers</p>
             <div className="of-icons">
               {SITE.socials.map((channel) => (
