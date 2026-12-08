@@ -11,7 +11,8 @@
   
 
   .news {
-    grid-template-columns: repeat(3, 1fr);
+    // As many columns as fit at 280px each, so a card never squeezes; below this width the strip is a rail.
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: $space-5;
   }
   
@@ -30,7 +31,7 @@
     margin: $space-4 0;
   }
   .news {
-    gap: 0;
+    gap: $space-3;
   }
   .nc {
     display: grid;
