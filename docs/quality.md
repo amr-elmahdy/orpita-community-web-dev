@@ -11,13 +11,13 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 152 | 152 |
-| Lines | 13,983 | 13,983 |
+| Lines | 13,988 | 13,988 |
 | Rules | 2,273 | 2,273 |
 | `!important` | 18 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
-| Token references | 681 | 681 |
+| Token references | 680 | 681 |
 | Distinct font sizes | 55 | 55 |
 | Font sizes in px | 287 | 287 |
 | Distinct radii | 16 | 16 |
@@ -35,7 +35,7 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 1 |
-| `components/` | 58 | 5,866 | 11 |
+| `components/` | 58 | 5,871 | 11 |
 | `entry/` | 1 | 130 | 0 |
 | `home/` | 21 | 1,058 | 2 |
 | `identity/` | 11 | 292 | 0 |

@@ -34,7 +34,12 @@
 // everything here is scoped to data-card="news" and the listing is untouched.
 .gm-card[data-card="news"] {
   border: 0;
-  background: linear-gradient(150deg, $c-violet-250-a40, color-mix(in srgb, var(--bg) 62%, transparent));
+  // The home games panel's own surface: the same two stops the dossier and the story cards use,
+  // so the card reads as the panel Amr pointed at. Over the page background the light corner
+  // composites to rgb(40, 26, 70), which is what the built panel samples at its light corner.
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  // No shadow at rest and none on hover: the .glass drop shadow is gone from both states.
+  box-shadow: none;
 
   // No glow and no lift: an outline that takes no layout space, and the image does the moving.
   &:hover,
