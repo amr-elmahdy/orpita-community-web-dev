@@ -45,9 +45,11 @@ $bp-small: 350px;
 }
 
 // Pointer capability. `hover: hover` is false on touch screens, so hover styling
-// never sticks after a tap.
+// never sticks after a tap. The gate is `any-hover` instead, so a tablet with a
+// mouse, trackpad or pen attached still gets the hover states, while a finger-only
+// device keeps none. Press feedback is what a touch device answers to.
 @mixin hover {
-  @media (hover: hover) {
+  @media (any-hover: hover) {
     @content;
   }
 }

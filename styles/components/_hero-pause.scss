@@ -23,16 +23,14 @@
 // Hover and keyboard focus tint the button the identity violet, and hover lifts it.
 // On main the identity pass's forced pin (color: var(--mute) !important) outranked
 
-@include hover {
 
-  .hero10-pause {
-    transition:
-      transform 0.25s ease,
-      background-color 0.25s ease,
-      color 0.25s ease,
-      filter 0.25s ease,
-      box-shadow 0.25s ease;
-  }
+.hero10-pause {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 @include below-desktop {

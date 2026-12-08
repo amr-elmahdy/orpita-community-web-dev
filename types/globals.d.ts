@@ -6,6 +6,9 @@ declare global {
     waveReady?: boolean;
     mascotsReady?: boolean;
     workMascotReady?: boolean;
+    cardMascotReady?: boolean;
+    /** Average milliseconds the card mascot's render call takes, measured over its first 120 frames. */
+    cardMascotCost?: number;
     mascotState?: unknown;
   }
 }

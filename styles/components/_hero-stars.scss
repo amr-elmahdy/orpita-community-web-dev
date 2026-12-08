@@ -1,0 +1,16 @@
+@use "../base/tokens" as *;
+
+// The star field behind the hero's upper half.
+// One file, one owner. The canvas draws crisp points only: no blur, no bloom, no glow.
+#hero10-stars {
+  position: absolute;
+  inset: 0;
+  z-index: $z-base;
+  pointer-events: none;
+}
+
+#hero10-stars canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

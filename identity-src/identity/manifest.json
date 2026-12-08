@@ -1,6 +1,5 @@
 [
   "shared/workflow-outline.ts",
-  "home/archive-art-label.ts",
   "home/timeline-snap.ts",
   "home/work-tab-motion.ts",
   "home/hero-foot-link.ts",

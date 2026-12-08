@@ -26,9 +26,33 @@ interface CharData {
   y: number;
   scale: number;
   life: Life;
+  /** Click spin: the clock time it started at (-1 when idle), and the angles it travels between. */
+  spinStart: number;
+  spinFrom: number;
+  spinTo: number;
+  /** The lift the mascot was already carrying when the spin was re-triggered, so it does not drop. */
+  spinLiftFrom: number;
+  /** The clock the station-to-station route reads. It stops while the mascot spins, so it holds its
+   * spot instead of travelling; the float keeps its own live clock and is untouched. */
+  routeTime: number;
 }
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+/** The click spin: five full turns, fast off the mark and a long decelerating tail, like a small tornado. */
+const SPIN_SECONDS = 2.1;
+const SPIN_TURNS = 5;
+const SPIN_LIFT = 38;
+/** Where the spin stops turning and starts pulling itself back: a hair past the resting angle. */
+const SPIN_SETTLE = 0.76;
+/** How far past the resting angle it overshoots before the correction, in radians (about 18 degrees). */
+const SPIN_OVERSHOOT = 0.32;
+/** Fast at the start, most of the turns in the first half, then a long tail that settles. */
+const spinEase = (x: number) => 1 - Math.pow(1 - x, 4);
+/** The correction: weight on both ends, no bounce, so it reads as pulling itself back. */
+const correctEase = (x: number) => x * x * (3 - 2 * x);
+/** The lift rises over the first third and is back on the floor before the spin settles. */
+const spinLift = (x: number) => Math.sin(Math.PI * Math.min(1, x * 1.35)) * SPIN_LIFT;
+const TAU = Math.PI * 2;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const STATIONS = [-0.22, 0.13, 0.44];
 
@@ -66,6 +90,11 @@ export function createHeroMascots(host: HTMLElement): () => void {
         nextLook: rand(3, 6) + i * 2,
         lookingAway: false,
       },
+      spinStart: -1,
+      spinFrom: 0,
+      spinTo: 0,
+      spinLiftFrom: 0,
+      routeTime: 0,
     };
     g.userData = data as unknown as Record<string, unknown>;
     scene.add(g);
@@ -142,6 +171,49 @@ export function createHeroMascots(host: HTMLElement): () => void {
     return a;
   }
 
+  /** Where the click spin has the mascot right now: an angle, and a lift off the floor. */
+  function spinOf(d: CharData, time: number) {
+    if (d.spinStart < 0) return { angle: 0, lift: 0, running: false, target: 0 };
+    const x = THREE.MathUtils.clamp((time - d.spinStart) / SPIN_SECONDS, 0, 1);
+    if (x >= 1) return { angle: d.spinTo, lift: 0, running: false, target: d.spinTo };
+    /* Two phases: the spin winds out to a hair past the resting angle, then a short weighted
+       counter-rotation brings it back onto the resting pose exactly. */
+    const angle =
+      x < SPIN_SETTLE
+        ? d.spinFrom + (d.spinTo + SPIN_OVERSHOOT - d.spinFrom) * spinEase(x / SPIN_SETTLE)
+        : d.spinTo + SPIN_OVERSHOOT * (1 - correctEase((x - SPIN_SETTLE) / (1 - SPIN_SETTLE)));
+    /* A re-triggered spin picks the lift up where it left it instead of dropping to the floor. */
+    const lift = d.spinLiftFrom * (1 - Math.min(1, x * 4)) + spinLift(x);
+    return { angle, lift, running: true, target: d.spinTo };
+  }
+
+  /* Clicking a mascot spins it. The hit test happens here in world space because the layer stays
+     pointer-events: none - it covers the whole hero, and a live layer would swallow the hero's own
+     links. Orthographic camera, so one screen pixel is one world unit. */
+  assets.geometry.computeBoundingBox();
+  const bounds = assets.geometry.boundingBox;
+  function onPointerDown(event: PointerEvent) {
+    if (paused || disposed || !bounds) return;
+    const rect = host.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = event.clientX - rect.left - rect.width / 2;
+    const py = rect.height / 2 - (event.clientY - rect.top);
+    for (const g of chars) {
+      const d = dataOf(g);
+      const halfW = ((bounds.max.x - bounds.min.x) / 2) * d.scale;
+      const halfH = ((bounds.max.y - bounds.min.y) / 2) * d.scale;
+      if (Math.abs(px - g.position.x) > halfW || Math.abs(py - g.position.y) > halfH) continue;
+      const now = spinOf(d, t);
+      d.spinStart = t;
+      d.spinFrom = now.angle;
+      d.spinLiftFrom = now.lift;
+      /* Always finish on a whole turn, so the last frame is the resting rotation and the idle
+         animation carries on from exactly where it was. */
+      d.spinTo = Math.ceil((now.angle + SPIN_TURNS * TAU) / TAU) * TAU;
+    }
+  }
+  document.addEventListener("pointerdown", onPointerDown);
+
   function draw(now: number) {
     raf = 0;
     if (disposed || paused || !visible || document.hidden) return;
@@ -152,7 +224,13 @@ export function createHeroMascots(host: HTMLElement): () => void {
     t += dt;
     chars.forEach((g, i) => {
       const d = dataOf(g);
-      const a = behavior(d, t);
+      const spin = spinOf(d, t);
+      /* While it spins the mascot holds its spot: only the station route's clock stops, so it does
+         not travel to the next station, and it rejoins the route from that same point afterwards.
+         The float keeps its live clock, so the bobbing carries on. */
+      if (!spin.running) d.routeTime += dt;
+      const rt = d.routeTime;
+      const a = behavior(d, rt);
       const u = t + i * 2.3;
       const floatY = (Math.sin(u * 0.9) * 0.12 + Math.sin(u * 0.37 + 1.3) * 0.05) * 75;
       const floatX = Math.sin(u * 0.5 + 0.6) * 5;
@@ -162,14 +240,16 @@ export function createHeroMascots(host: HTMLElement): () => void {
       const angle = d.x < 0 ? Math.PI - a.offset : a.offset;
       const arcX = Math.cos(angle) * radius;
       const arcY = Math.sin(angle) * radius;
-      const travel = Math.sin(Math.PI * THREE.MathUtils.clamp((t - a.start) / a.duration, 0, 1));
+      const travel = Math.sin(Math.PI * THREE.MathUtils.clamp((rt - a.start) / a.duration, 0, 1));
       const centerPitch = Math.atan2(arcY, Math.abs(arcX)) * 0.68;
       const centerYaw = d.side * 0.3 * Math.cos(a.offset);
       const centerLean = -d.side * a.offset * 0.2;
-      g.position.set(arcX + floatX, arcY + floatY, Math.sin(u * 0.6) * 3);
+      /* The click spin is layered on top of the idle: it adds to the rotation the idle asked for,
+         so the idle never stops and the spin's last frame is the resting pose again. */
+      g.position.set(arcX + floatX, arcY + floatY + spin.lift, Math.sin(u * 0.6) * 3);
       g.rotation.set(
         centerPitch + Math.sin(u * 0.43) * 0.025,
-        centerYaw + a.glance + floatYaw,
+        centerYaw + a.glance + floatYaw + spin.angle,
         centerLean + floatRoll + d.side * travel * 0.055,
       );
     });
@@ -177,8 +257,16 @@ export function createHeroMascots(host: HTMLElement): () => void {
     window.mascotsReady = true;
     window.mascotState = {
       time: t,
-      positions: chars.map((g) => ({ x: g.position.x, y: g.position.y, station: dataOf(g).life.station })),
+      positions: chars.map((g) => ({
+        x: g.position.x,
+        y: g.position.y,
+        z: g.position.z,
+        offset: dataOf(g).life.offset,
+        route: dataOf(g).routeTime,
+        station: dataOf(g).life.station,
+      })),
       silhouetteParts: assets.outlineCount,
+      spins: chars.map((g) => spinOf(dataOf(g), t)),
     };
   }
 
@@ -206,6 +294,7 @@ export function createHeroMascots(host: HTMLElement): () => void {
     observer.disconnect();
     offMotion();
     document.removeEventListener('visibilitychange', onVisibility);
+    document.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('resize', resize);
     assets.dispose();
     renderer.dispose();

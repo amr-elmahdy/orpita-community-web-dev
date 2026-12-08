@@ -26,7 +26,7 @@ styles/
 - **Find a style by its class prefix.** `gp-` is the game page, `ar-` the article page, `gm-` the Games overview, `cp-` the shared page shell. The partial is named after the component that uses the class.
 - **Add styles for a new component** in the folder of its page type. Create `_name.scss`, start it with `@use "../../base/tokens";` (mixins such as `tokens.tablet-up` and `tokens.reduced-motion` live there), then add one `@use "pages/<type>/<name>" as <type>-<name>;` line to `globals.scss`. The `as` alias is required because two partials can share a file name.
 - **Mobile first.** Base rules are for phones. Wider screens use `@include tokens.tablet-up { ... }` (760px) and `tokens.desktop-up` (900px).
-- **Motion.** Use transform and opacity only. Hover effects go inside `@media (hover: hover) and (pointer: fine)`. Honour `tokens.reduced-motion`. No infinite loops except the carousels and the article page background drift.
+- **Motion.** Use transform and opacity only. Hover effects are written for every device: no `@media (hover: hover)` gate, and a `:active` state carries the same treatment where a touch screen would otherwise show nothing. Honour `tokens.reduced-motion`. No infinite loops except the carousels and the article page background drift.
 - **Images are never stretched.** Use `object-fit: cover` with `object-position: center`.
 - **Colours** are CSS custom properties defined in `base/_foundation.scss` (royal purple family). Use them instead of hard-coded values.
 

@@ -3,6 +3,7 @@ import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
 import HeroMotion from "./HeroMotion";
 import HeroMascots from "./HeroMascots";
+import HeroStars from "./HeroStars";
 import HeroWave from "./HeroWave";
 
 export default function Hero({ messages }: { messages: Messages }) {
@@ -11,6 +12,7 @@ export default function Hero({ messages }: { messages: Messages }) {
     <header className="hero hero9 type-variant">
       <div aria-hidden="true" className="hero9-wash" />
       <HeroMascots />
+      <HeroStars />
       <HeroWave />
       <div className="hero9-content">
         <h1 id="hero9-heading" aria-label={t.label}>

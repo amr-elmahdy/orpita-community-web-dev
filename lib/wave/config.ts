@@ -27,12 +27,14 @@ export function createWaveConfig(viewportWidth: number) {
       maxHeight: 5.3,
     },
     point: { baseSize: 0.2, sizeVariation: 0.1, scaleFactor: 500 },
+    // Straight from the palette in styles/base/_colors.scss: indigo at the back, violet
+    // through the middle, the most saturated violet at the front.
     colors: {
-      low: new THREE.Color(0.18, 0.04, 0.38),
-      mid1: new THREE.Color(0.28, 0.08, 0.55),
-      mid2: new THREE.Color(0.4, 0.18, 0.72),
-      mid3: new THREE.Color(0.4, 0.29, 0.65),
-      high: new THREE.Color(0.54, 0.43, 0.8),
+      low: new THREE.Color(0x41 / 255, 0x35 / 255, 0x8a / 255), // $c-indigo-700 #41358a
+      mid1: new THREE.Color(0x4c / 255, 0x2f / 255, 0xb0 / 255), // $c-violet-650 #4c2fb0
+      mid2: new THREE.Color(0x6d / 255, 0x4a / 255, 0xe0 / 255), // $c-violet-600 #6d4ae0
+      mid3: new THREE.Color(0x7b / 255, 0x4d / 255, 0xff / 255), // $c-violet-550 #7b4dff
+      high: new THREE.Color(0x9b / 255, 0x6b / 255, 0xff / 255), // $c-violet-475 #9b6bff
     },
   };
 }

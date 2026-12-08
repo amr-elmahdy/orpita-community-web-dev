@@ -55,10 +55,13 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
   let start = performance.now();
   let raf = 0;
 
+  // The word's resting glow (saturation + drop shadow) is a CSS custom property, so the blur this
+  // animator writes inline can sit alongside it instead of replacing it.
+  const glow = 'var(--word-glow, none)';
   const rest = (txt: string) => {
     word.textContent = txt;
     word.style.opacity = '1';
-    word.style.filter = 'none';
+    word.style.filter = glow;
     word.style.transform = 'none';
   };
   const paint = (txt: string, p: number, enter: boolean) => {
@@ -66,7 +69,7 @@ export function createWordAnimator(word: HTMLElement, words: HeroWords): WordAni
     const eased = enter ? curve(p, 0.16, 1, 0.3, 1) : curve(p, 0.55, 0, 0.9, 0.45);
     const visible = enter ? eased : 1 - eased;
     word.style.opacity = String(0.18 + 0.82 * visible);
-    word.style.filter = `blur(${16 * (1 - visible)}px)`;
+    word.style.filter = `blur(${16 * (1 - visible)}px) ${glow}`;
     word.style.transform = `translateY(${(enter ? 18 : -18) * (1 - visible)}px) scale(${0.94 + 0.06 * visible})`;
   };
 

@@ -88,11 +88,11 @@
 @use "components/scroll-progress";
 @use "components/join-closing-card";
 @use "components/join-roles";
+@use "components/join-mascot";
 @use "components/typography";
 @use "components/roles-grid";
 @use "components/role-badges";
 @use "components/button-overrides" as btn-ui;
-@use "components/archive-art";
 @use "components/jam-results";
 @use "components/quiet-bg";
 @use "components/elements";
@@ -110,6 +110,7 @@
 @use "components/journey-step";
 
 @use "components/hero-wave";
+@use "components/hero-stars";
 @use "components/news-card-copy";
 
 @use "components/upcoming-tag";

@@ -113,14 +113,19 @@
   scrollbar-color: $c-purple-300-a30 transparent;
   margin-top: 0;
 }
-@include below-tablet {
+// The strip is a rail until the grid can hold readable cards. It used to become a one-column grid
+// at 760 with no gap, which stacked the cards against each other.
+@include below-desktop {
   #story .journey-news .news {
     display: flex;
     overflow-x: auto;
     gap: $space-3;
     scroll-snap-type: x mandatory;
   }
-  #story .journey-news .nc {
+  // The strip's cards are the shared news card now, so it needs the same phone width the old
+  // .nc cards had: without it three cards share the row in thirds and the titles break apart.
+  #story .journey-news .nc,
+  #story .journey-news .gm-card {
     flex: 0 0 82%;
     min-width: 82%;
     scroll-snap-align: start;

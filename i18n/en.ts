@@ -134,7 +134,7 @@ const en = {
       { date: 'Aug 2026', title: 'FCAI GD Club Jam 3', text: 'Orpita is a Community Partner of FCAI GD Club Jam 3.', alt: 'A community partnership' },
       { date: 'Aug 2026', title: 'Catastrophe', text: 'A cursed casino card game for Brackeys Game Jam 2026.2.', alt: 'Catastrophe' },
       { date: 'Oct 2026', title: 'Final Notice', text: 'A visual novel published after the Spooktober jam.', alt: 'Final Notice' },
-      { date: 'End of Season 2', title: 'Made together. Remembered together.', text: 'We close this chapter by recognising the people behind it.', alt: 'Designed Orpita archive cover, not an event photograph' },
+      { date: 'End of Season 2', title: 'Made together. Remembered together.', text: 'We close this chapter by recognising the people behind it.', alt: 'Season 1 training certificates poster, standing in for Season 2 art' },
     ],
     next: { label: 'Next chapter', title: 'Season 3', text: 'Original Orpita games join the season cycle.', tag: 'Upcoming' },
     news: [
@@ -155,6 +155,32 @@ const en = {
     businessTitle: 'Start a conversation.',
     businessText: 'Looking to connect with our team or explore partnership opportunities? We\'re always open to hearing from you.',
     businessCta: 'Email the team',
+    contactTitle: 'Want to contact us?',
+    contactText:
+      'Are you a studio, a student activity, or another community? Reach someone from the Orpita team, sponsor a season, or open a partnership conversation. Whatever brings you here, this is the shortest way in.',
+    contactCta: 'Contact',
+    /* The tiny spinning mascot in the Find your place card: one line per press, in order, and the
+       press after the last one makes it disappear. */
+    mascot: [
+      'Heeeeeeeeeeeelp',
+      'I cant stop spinning!!!',
+      'Just press the buttoon!!',
+      "What are you thinking? Don't you want to be part of the orbit?",
+      "We've already made 5 games, what are you thinking!!!",
+      'Are you just going to keep pressing me?',
+      "That doesn't help, just join the team.",
+      "If you're hesitating, just join the Discord server.",
+      'You really enjoy pressing me, huh.',
+      'Stoooooooop',
+      'Somebody save me from this maniac.',
+      "The moment I can stop, I'll come and destroy your planet.",
+      'I know where you live!!!',
+      'Somebody call the developer and fix the spinning code!!!',
+      "You know what, I'm bored.",
+      "Press me one more time and I'll disappear.",
+      "You're really determined, huh!!!",
+      'Fine, have it your way.',
+    ],
   },
   pages: {
     home: 'Home',
