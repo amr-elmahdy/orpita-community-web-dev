@@ -71,9 +71,10 @@ for (const locale of ['en']) for (const w of [390, 1360]) {
     const panel = [...document.querySelectorAll('[role=tabpanel]')].find((p) => !p.hidden);
     return {
       id: panel?.id,
-      games: panel?.querySelectorAll('a[href*="/games/"]').length ?? 0,
+      // The shared card links to a game twice (title and button), so count the games, not the links.
+      games: new Set([...(panel?.querySelectorAll('a[href*="/games/"]') ?? [])].map((a) => a.getAttribute('href'))).size,
       jams: panel?.querySelectorAll('.sn-jam').length ?? 0,
-      articles: panel?.querySelectorAll('a[href*="/news/"]').length ?? 0,
+      articles: new Set([...(panel?.querySelectorAll('a[href*="/news/"]') ?? [])].map((a) => a.getAttribute('href'))).size,
       board: panel?.querySelectorAll('.sn-board .ab-card').length ?? 0,
       portraits: panel?.querySelectorAll('.sn-board img.ab-portrait').length ?? 0,
       frames: panel?.querySelectorAll('.sn-board .sn-frame').length ?? 0,
@@ -81,9 +82,9 @@ for (const locale of ['en']) for (const w of [390, 1360]) {
     };
   });
   check(`${t} Season 2 panel opens`, s2.id === 'season-panel-2', s2.id);
-  check(`${t} Season 2 has four game links`, s2.games === 4, String(s2.games));
+  check(`${t} Season 2 has four games`, s2.games === 4, String(s2.games));
   check(`${t} Season 2 has four jam cards`, s2.jams === 4, String(s2.jams));
-  check(`${t} Season 2 has four article links`, s2.articles === 4, String(s2.articles));
+  check(`${t} Season 2 has four articles`, s2.articles === 4, String(s2.articles));
   check(`${t} Season 2 team board of eight, all with portraits`, s2.board === 8 && s2.portraits === 8 && s2.frames === 0, `${s2.board}/${s2.portraits}/${s2.frames}`);
   check(`${t} Season 2 heading`, s2.h2.length > 5, s2.h2);
 
