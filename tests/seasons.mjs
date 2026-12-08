@@ -125,6 +125,22 @@ for (const locale of ['en']) for (const w of [390, 1360]) {
   await page.screenshot({ path: `${shots}/${locale}-seasons-${w}-top.png` });
   await page.close();
 }
+// A link can name its season, and a bare visit opens the most recent finished one. A silent
+// fallback to the wrong chapter is the failure this covers.
+for (const [url, want] of [
+  ['/en/seasons/', 'season-panel-2'],
+  ['/en/seasons/?season=1', 'season-panel-1'],
+  ['/en/seasons/#season-3', 'season-panel-3'],
+]) {
+  const deep = await browser.newPage();
+  await deep.setViewport({ width: 1360, height: 900 });
+  await deep.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'networkidle2' });
+  await new Promise((r) => setTimeout(r, 900));
+  const got = await deep.evaluate(() => [...document.querySelectorAll('[role=tabpanel]')].find((p) => !p.hidden)?.id);
+  check(`en seasons ${url} opens ${want}`, got === want, String(got));
+  await deep.close();
+}
+
 await browser.close(); server.close?.();
 console.log(failed ? `${failed} FAILED` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);

@@ -8,6 +8,9 @@ const BRAND_MARK = "/images/orpita.webp";
 
 const tabId = (n: number) => `season-tab-${n}`;
 
+/** "1 game", "4 games": the counts read as English, not as a number glued to a plural. */
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 /**
  * The season rail: one card per season, newest first, each a tab for the chapter below it. A card
  * carries the season's poster (or the brand mark until it has one), its state, its tagline, the
@@ -85,9 +88,9 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
           <span className="sn-pick-tag">{s.tagline}</span>
           <span className="sn-pick-range">{s.range}</span>
           <span className="sn-pick-stats">
-            {s.games.length > 0 && <span>{s.games.length} games</span>}
-            {s.jams.length > 0 && <span>{s.jams.length} jams</span>}
-            {s.articles.length > 0 && <span>{s.articles.length} reads</span>}
+            {s.games.length > 0 && <span>{count(s.games.length, "game", "games")}</span>}
+            {s.jams.length > 0 && <span>{count(s.jams.length, "jam", "jams")}</span>}
+            {s.articles.length > 0 && <span>{count(s.articles.length, "read", "reads")}</span>}
             {s.games.length === 0 && s.jams.length === 0 && <span>Starting soon</span>}
           </span>
         </button>
