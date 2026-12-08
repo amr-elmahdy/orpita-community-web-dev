@@ -145,15 +145,35 @@ export function createWave(container: HTMLElement, options: { onReady?: () => vo
   );
   observer.observe(container);
 
+  /* The layer is 148% wide on desktop and 240% below it, so a third to nearly half of the canvas
+     is off screen. Scissoring to the part that is on screen skips that fill and leaves every
+     visible pixel exactly as it was. */
+  function clipToVisible() {
+    const rect = container.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    if (!w || !h) return;
+    const left = Math.max(0, -rect.left);
+    const right = Math.min(w, window.innerWidth - rect.left);
+    const top = Math.max(0, -rect.top);
+    const bottom = Math.min(h, window.innerHeight - rect.top);
+    if (right <= left || bottom <= top) return;
+    renderer.setScissorTest(true);
+    renderer.setScissor(left, h - bottom, right - left, bottom - top);
+  }
+
   const onResize = () => {
     if (!container.clientWidth || !container.clientHeight) return;
     camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
+    clipToVisible();
     renderer.render(scene, camera);
   };
   window.addEventListener('resize', onResize);
+  window.addEventListener('scroll', clipToVisible, { passive: true });
 
+  clipToVisible();
   animate();
 
   return {
@@ -164,6 +184,7 @@ export function createWave(container: HTMLElement, options: { onReady?: () => vo
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', clipToVisible);
       geometry.dispose();
       material.dispose();
       dotTexture.dispose();
