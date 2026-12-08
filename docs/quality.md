@@ -13,7 +13,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Files | 156 | 156 |
 | Lines | 14,484 | 14,484 |
 | Rules | 2,347 | 2,347 |
-| `!important` | 14 | 18 |
+| `!important` | 13 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
@@ -35,7 +35,7 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 743 | 0 |
-| `components/` | 59 | 6,130 | 9 |
+| `components/` | 59 | 6,130 | 8 |
 | `entry/` | 1 | 132 | 0 |
 | `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
