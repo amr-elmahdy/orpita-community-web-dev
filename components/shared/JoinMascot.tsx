@@ -1,17 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
- * The tiny mascot in the Find your place card. It spins without stopping, and each press pops the
- * next line of copy out of it; the press after the last line makes it fade out for good.
- * Absolutely positioned by the stylesheet, so it never touches the card's own spacing.
+ * The mascot in the Find your place card. It is the hero's own voxel character, spinning without
+ * stopping, and each press pops the next line out of it; the press after the last line makes it
+ * fade out for good. The scene lives in lib/mascot/createCardMascot.
  */
 export default function JoinMascot({ messages }: { messages: readonly string[] }) {
+  const hostRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(-1);
   const [gone, setGone] = useState(false);
+  const [removed, setRemoved] = useState(false);
   /* Six lines a tier: the character gets louder and shakes harder the longer it cannot stop. */
   const tier = Math.min(3, Math.floor(Math.max(0, index) / 6) + 1);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || removed) return;
+    let dispose: (() => void) | void;
+    let cancelled = false;
+    import("@/lib/mascot/createCardMascot")
+      .then(({ createCardMascot }) => {
+        if (!cancelled) dispose = createCardMascot(host);
+      })
+      .catch((error) => {
+        if (process.env.NODE_ENV !== "production") console.warn("Card mascot unavailable", error);
+      });
+    return () => {
+      cancelled = true;
+      if (dispose) dispose();
+    };
+  }, [removed]);
+
+  /* Once it has faded out the scene goes too, so nothing keeps rendering behind an invisible box. */
+  useEffect(() => {
+    if (!gone) return;
+    const timer = window.setTimeout(() => setRemoved(true), 520);
+    return () => window.clearTimeout(timer);
+  }, [gone]);
 
   const press = () => {
     if (gone) return;
@@ -24,9 +51,9 @@ export default function JoinMascot({ messages }: { messages: readonly string[] }
   };
 
   return (
-    <div className={gone ? "jm is-gone" : "jm"}>
+    <div className={gone ? (removed ? "jm is-gone is-removed" : "jm is-gone") : "jm"}>
       {index >= 0 && !gone && (
-        <p className={`jm-msg jm-tier-${tier}`} role="status">
+        <p key={index} className={`jm-msg jm-tier-${tier}`} role="status">
           {messages[index]}
         </p>
       )}
@@ -37,22 +64,7 @@ export default function JoinMascot({ messages }: { messages: readonly string[] }
         disabled={gone}
         aria-label="Press the spinning mascot"
       >
-        <svg className="jm-body" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <g fill="currentColor">
-            <rect x="4" y="0" width="2" height="2" />
-            <rect x="10" y="0" width="2" height="2" />
-            <rect x="3" y="2" width="10" height="8" />
-            <rect x="2" y="4" width="1" height="4" />
-            <rect x="13" y="4" width="1" height="4" />
-            <rect x="3" y="10" width="3" height="3" />
-            <rect x="10" y="10" width="3" height="3" />
-            <rect x="7" y="10" width="2" height="1.5" />
-          </g>
-          <g className="jm-eye">
-            <rect x="5" y="4.5" width="1.7" height="1.7" />
-            <rect x="9.3" y="4.5" width="1.7" height="1.7" />
-          </g>
-        </svg>
+        {!removed && <div className="jm-figure" ref={hostRef} aria-hidden="true" />}
       </button>
     </div>
   );
