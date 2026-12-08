@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useState } from "react";
 import TeamCard from "../../shared/TeamCard";
 import Arrow from "../../shared/Arrow";
 import GameCard, { type GameCardLabels } from "../../shared/GameCard";
 import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
 import type { OverviewGame } from "@/content/games";
+import SeasonRail from "./SeasonRail";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
@@ -38,10 +39,10 @@ const tabId = (n: number) => `season-tab-${n}`;
  * and the page works with the keyboard alone.
  */
 export default function SeasonTabs({ locale, seasons }: { locale: string; seasons: SeasonView[] }) {
-  const [open, setOpen] = useState(seasons[0]?.number ?? 1);
+  // The page opens on the most recent finished season, not on the one still to come.
+  const [open, setOpen] = useState((seasons.find((s) => s.badge !== "Next") ?? seasons[0])?.number ?? 1);
   // The opening switch runs the chapter animation; the first paint stays still.
   const [touched, setTouched] = useState(false);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   /* A link can name the season it wants: /seasons/?season=2 or /seasons/#season-2 opens that
      chapter on load, from a fresh tab, without a click. */
@@ -69,69 +70,9 @@ export default function SeasonTabs({ locale, seasons }: { locale: string; season
     setOpen(n);
   };
 
-  const move = (from: number, step: number) => {
-    const next = (from + step + seasons.length) % seasons.length;
-    const target = seasons[next];
-    if (!target) return;
-    pick(target.number);
-    tabs.current[next]?.focus();
-  };
-
-  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-      e.preventDefault();
-      move(i, 1);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-      e.preventDefault();
-      move(i, -1);
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      const firstSeason = seasons[0];
-      if (firstSeason) pick(firstSeason.number);
-      tabs.current[0]?.focus();
-    } else if (e.key === "End") {
-      e.preventDefault();
-      const lastSeason = seasons[seasons.length - 1];
-      if (lastSeason) pick(lastSeason.number);
-      tabs.current[seasons.length - 1]?.focus();
-    }
-  };
-
   return (
     <div className="sn-switch">
-      <div className="sn-picks" role="tablist" aria-label="Seasons">
-        {seasons.map((s, i) => (
-          <button
-            key={s.number}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={tabId(s.number)}
-            aria-selected={open === s.number}
-            aria-controls={panelId(s.number)}
-            tabIndex={open === s.number ? 0 : -1}
-            className={open === s.number ? "sn-pick on" : "sn-pick"}
-            onClick={() => pick(s.number)}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            {s.poster && <img className="sn-pick-bg" src={s.poster.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
-            <span className="sn-pick-top">
-              <span className="mono">{s.label}</span>
-              <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
-            </span>
-            <span className="sn-pick-tag">{s.tagline}</span>
-            <span className="sn-pick-range">{s.range}</span>
-            <span className="sn-pick-stats">
-              {s.games.length > 0 && <span>{s.games.length} games</span>}
-              {s.jams.length > 0 && <span>{s.jams.length} jams</span>}
-              {s.articles.length > 0 && <span>{s.articles.length} reads</span>}
-              {s.games.length === 0 && s.jams.length === 0 && <span>Starting soon</span>}
-            </span>
-          </button>
-        ))}
-      </div>
+      <SeasonRail seasons={seasons} open={open} onPick={pick} />
 
       {seasons.map((s) => (
         <section

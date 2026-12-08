@@ -36,7 +36,7 @@ export default function RevealMotion({ variant }: { variant: Variant }) {
       document.querySelectorAll(".ar-more .news > *").forEach((c, i) => add(c, i % 2));
     } else if (variant === "seasons") {
       document.querySelectorAll(".gm-hero-body > *").forEach((c, i) => add(c, i));
-      document.querySelectorAll(".sn-picks > *").forEach((c, i) => add(c, i));
+      document.querySelectorAll(".sn-rail > *").forEach((c, i) => add(c, i));
       document
         .querySelectorAll(".sn-chapter:not([hidden]) .sn-part, .sn-chapter:not([hidden]) .sn-stats, .sn-chapter:not([hidden]) .sn-poster, .sn-next-card")
         .forEach((c) => add(c));
@@ -61,7 +61,7 @@ export default function RevealMotion({ variant }: { variant: Variant }) {
     // Chapters hidden at mount reveal everything the moment they open: the chapter card itself
     // runs the fade, and its sections run the same rise keyframes. (The observer only manages the
     // chapter that was visible on load; elements revealed this way need no observer.)
-    const switcher = variant === "seasons" ? document.querySelector(".sn-picks") : null;
+    const switcher = variant === "seasons" ? document.querySelector(".sn-rail") : null;
     const onPick = () => {
       requestAnimationFrame(() => {
         document

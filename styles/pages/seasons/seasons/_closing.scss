@@ -24,7 +24,7 @@
 }
 
 @include tablet-up {
-  .sn-picks {
+  .sn-rail {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: $space-3;
@@ -36,6 +36,10 @@
   .sn-pick {
     flex: none;
     padding: $space-4 $space-4 $space-4;
+  }
+
+  .sn-pick-media {
+    height: 210px;
   }
 
   .sn-chapter {
