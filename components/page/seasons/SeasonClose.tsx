@@ -17,9 +17,6 @@ export default function SeasonClose({ copy }: { copy: SeasonCloseCopy }) {
     <OverviewSection className="sn-band sn-close" labelledBy="sn-close-title">
       <h2 id="sn-close-title">{copy.title}</h2>
       <p className="sn-close-lead">{copy.lead}</p>
-      <p className="sn-close-how">
-        <b>{copy.howTitle}</b> {copy.howLead}
-      </p>
       <div className="sn-close-actions">
         <a className="btn" href={copy.join.href}>
           {copy.join.label} <Arrow />
@@ -28,6 +25,8 @@ export default function SeasonClose({ copy }: { copy: SeasonCloseCopy }) {
           {copy.how.label} <Arrow />
         </a>
       </div>
+      <h3 className="sn-close-how-title">{copy.howTitle}</h3>
+      <p className="sn-close-how">{copy.howLead}</p>
     </OverviewSection>
   );
 }

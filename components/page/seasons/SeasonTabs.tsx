@@ -10,7 +10,7 @@ import SeasonPartners from "./SeasonPartners";
 import SeasonNews from "./SeasonNews";
 import SeasonBoard from "./SeasonBoard";
 import SeasonBest from "./SeasonBest";
-import SeasonNow, { type SeasonNowLinks } from "./SeasonNow";
+import SeasonNow from "./SeasonNow";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
@@ -39,7 +39,7 @@ const tabId = (n: number) => `season-tab-${n}`;
  * Every chapter stays in the HTML (inactive ones are hidden), so crawlers read the whole record
  * and the page works with the keyboard alone.
  */
-export default function SeasonTabs({ seasons, nowLinks }: { seasons: SeasonView[]; nowLinks: SeasonNowLinks }) {
+export default function SeasonTabs({ seasons }: { seasons: SeasonView[] }) {
   // The page opens on the most recent finished season, not on the one still to come.
   const [open, setOpen] = useState((seasons.find((s) => s.badge !== "Next") ?? seasons[0])?.number ?? 1);
   // The opening switch runs the chapter animation; the first paint stays still.
@@ -88,7 +88,7 @@ export default function SeasonTabs({ seasons, nowLinks }: { seasons: SeasonView[
           tabIndex={0}
         >
           <div className="wrap">
-            <SeasonNow season={s} links={nowLinks} />
+            <SeasonNow season={s} />
           </div>
 
           <SeasonGames season={s} />

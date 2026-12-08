@@ -77,10 +77,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
         <section className="sn-sec" aria-label="The seasons">
           <SeasonTabs
               seasons={views}
-              nowLinks={{
-                join: { href: `/${locale}/join/`, label: "Join page" },
-                how: { href: `/${locale}/join/#how-season`, label: messages.copy.seasonsReadCycle },
-              }}
             />
         </section>
 

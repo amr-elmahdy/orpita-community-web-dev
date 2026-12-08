@@ -1,8 +1,4 @@
-import Arrow from "../../shared/Arrow";
 import type { SeasonView } from "./SeasonTabs";
-
-/** The two links a season with no record yet offers, both already on the Join page. */
-export type SeasonNowLinks = { join: { href: string; label: string }; how: { href: string; label: string } };
 
 /**
  * The open season's anchor card: what the season says about itself on the left (its state, the
@@ -10,7 +6,7 @@ export type SeasonNowLinks = { join: { href: string; label: string }; how: { hre
  * right. A season that has not started yet has no record to summarise, so it shows when it starts,
  * what it holds and the two ways to join it.
  */
-export default function SeasonNow({ season: s, links }: { season: SeasonView; links: SeasonNowLinks }) {
+export default function SeasonNow({ season: s }: { season: SeasonView }) {
   const record = s.games.length + s.jams.length + s.partners.length + s.articles.length + s.board.length + s.best.length;
   const numbers = [
     s.members ? { value: s.members, label: "members" } : null,
@@ -37,14 +33,6 @@ export default function SeasonNow({ season: s, links }: { season: SeasonView; li
                 ))}
               </ul>
             )}
-            <div className="sn-now-actions">
-              <a className="btn sm" href={links.join.href}>
-                {links.join.label} <Arrow />
-              </a>
-              <a className="btn sm s" href={links.how.href}>
-                {links.how.label} <Arrow />
-              </a>
-            </div>
           </div>
         ) : (
           <ul className="sn-stats" aria-label={`${s.label} in numbers`}>

@@ -1,5 +1,21 @@
 @use "../../../base/tokens" as *;
 /* The end of the record: one band with the two ways on, in place of two boxes. */
+/* The closing band carries the anchor card's surface: it closes the page, it is not a note. */
+.sn-close > .wrap {
+  padding: $space-6 $space-5;
+  border-radius: $radius-xl;
+  background: linear-gradient(165deg, $c-violet-850, $c-indigo-950-a95 72%);
+  box-shadow: inset 0 0 0 1px $c-white-50-a10;
+}
+
+.sn-close-how-title {
+  margin: $space-6 0 0;
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-lg;
+  font-weight: 650;
+  color: var(--v5);
+}
+
 .sn-close-lead {
   margin: 0;
   max-width: 68ch;

@@ -50,8 +50,8 @@ change as easily as invent one.
 
 Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
 duplicate selectors **<!--n:duplicateSelectors-->3<!--/n:duplicateSelectors-->**,
-files <!--n:files-->156<!--/n:files--> of which <!--n:componentOwnerFiles-->52<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2345<!--/n:rules-->, lines <!--n:lines-->14444<!--/n:lines-->, forced declarations <!--n:important-->17<!--/n:important--> as
-`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->549<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->27<!--/n:identityPrefixSelectors--> selectors
+files <!--n:files-->156<!--/n:files--> of which <!--n:componentOwnerFiles-->52<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2347<!--/n:rules-->, lines <!--n:lines-->14456<!--/n:lines-->, forced declarations <!--n:important-->17<!--/n:important--> as
+`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->551<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->27<!--/n:identityPrefixSelectors--> selectors
 that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->11<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
 at `2616981`. The duplicate queue is empty:
 `duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
