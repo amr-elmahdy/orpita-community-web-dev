@@ -35,12 +35,18 @@ interface CharData {
 }
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-/** The click spin: six full turns, fast off the mark and a long decelerating tail, like a small tornado. */
+/** The click spin: five full turns, fast off the mark and a long decelerating tail, like a small tornado. */
 const SPIN_SECONDS = 2;
-const SPIN_TURNS = 6;
+const SPIN_TURNS = 5;
 const SPIN_LIFT = 38;
+/** Where the spin stops turning and starts pulling itself back: a hair past the resting angle. */
+const SPIN_SETTLE = 0.82;
+/** How far past the resting angle it overshoots before the correction, in radians (about 9 degrees). */
+const SPIN_OVERSHOOT = 0.16;
 /** Fast at the start, most of the turns in the first half, then a long tail that settles. */
 const spinEase = (x: number) => 1 - Math.pow(1 - x, 4);
+/** The correction: weight on both ends, no bounce, so it reads as pulling itself back. */
+const correctEase = (x: number) => x * x * (3 - 2 * x);
 /** The lift rises over the first third and is back on the floor before the spin settles. */
 const spinLift = (x: number) => Math.sin(Math.PI * Math.min(1, x * 1.35)) * SPIN_LIFT;
 const TAU = Math.PI * 2;
@@ -163,13 +169,18 @@ export function createHeroMascots(host: HTMLElement): () => void {
 
   /** Where the click spin has the mascot right now: an angle, and a lift off the floor. */
   function spinOf(d: CharData, time: number) {
-    if (d.spinStart < 0) return { angle: 0, lift: 0, running: false };
+    if (d.spinStart < 0) return { angle: 0, lift: 0, running: false, target: 0 };
     const x = THREE.MathUtils.clamp((time - d.spinStart) / SPIN_SECONDS, 0, 1);
-    if (x >= 1) return { angle: d.spinTo, lift: 0, running: false };
-    const angle = d.spinFrom + (d.spinTo - d.spinFrom) * spinEase(x);
+    if (x >= 1) return { angle: d.spinTo, lift: 0, running: false, target: d.spinTo };
+    /* Two phases: the spin winds out to a hair past the resting angle, then a short weighted
+       counter-rotation brings it back onto the resting pose exactly. */
+    const angle =
+      x < SPIN_SETTLE
+        ? d.spinFrom + (d.spinTo + SPIN_OVERSHOOT - d.spinFrom) * spinEase(x / SPIN_SETTLE)
+        : d.spinTo + SPIN_OVERSHOOT * (1 - correctEase((x - SPIN_SETTLE) / (1 - SPIN_SETTLE)));
     /* A re-triggered spin picks the lift up where it left it instead of dropping to the floor. */
     const lift = d.spinLiftFrom * (1 - Math.min(1, x * 4)) + spinLift(x);
-    return { angle, lift, running: true };
+    return { angle, lift, running: true, target: d.spinTo };
   }
 
   /* Clicking a mascot spins it. The hit test happens here in world space because the layer stays
