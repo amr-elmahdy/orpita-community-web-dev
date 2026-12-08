@@ -186,11 +186,11 @@
   }
 }
 
-// The short cards: the business route and the contact route.
+// The contact card under the headline card: a violet tint, one step lighter than the headline.
 #join .closing-path:not(:first-child) {
   @include below-desktop {
     padding: $space-4 $space-5;
-    background: $c-white-50-a04;
+    background: $c-violet-500-a25;
 
     h3 {
       margin: 0;
@@ -205,7 +205,7 @@
     gap: $space-3 $space-6;
     padding: $space-4 $space-6;
     border-radius: $radius-lg;
-    background: $c-white-50-a04;
+    background: $c-violet-500-a25;
     align-self: start;
 
     > .mono {
@@ -241,15 +241,11 @@
   margin: 0;
 }
 
-/* Where the short cards sit beside the headline card: one on each side of the second row. */
+/* The contact card sits under the intro, on the left; the headline card keeps the right column. */
 @include desktop-up {
   #join .closing-path:nth-child(2) {
     grid-column: 1;
     grid-row: 2;
-  }
-
-  #join .closing-path:nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
+    align-self: end;
   }
 }

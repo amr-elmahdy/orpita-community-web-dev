@@ -11,8 +11,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 153 | 152 |
-| Lines | 14,140 | 14,088 |
-| Rules | 2,298 | 2,290 |
+| Lines | 14,136 | 14,088 |
+| Rules | 2,297 | 2,290 |
 | `!important` | 18 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
@@ -35,7 +35,7 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 749 | 1 |
-| `components/` | 59 | 5,955 | 11 |
+| `components/` | 59 | 5,951 | 11 |
 | `entry/` | 1 | 131 | 0 |
 | `home/` | 21 | 1,058 | 2 |
 | `identity/` | 11 | 292 | 0 |
