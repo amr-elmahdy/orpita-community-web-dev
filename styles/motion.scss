@@ -17,7 +17,6 @@
   }
 
   /* The pieces that run on purpose, frame after frame, are switched off rather than shortened. */
-  .hero9 *,
   .nf *,
   .nf *:before,
   .nf *:after,
@@ -33,6 +32,19 @@
 
   /* The marquee's own start rule is .mq .mqt, so the reset names the same selector and wins on order. */
   .mq .mqt {
+    animation: none;
+  }
+
+  /* The hero, named selector by selector: each of these is the rule that starts it, so the reset
+     matches its specificity and wins on order. `.hero9 .h9-foot` keeps the two classes it needs. */
+  .h9-top,
+  .h9-middle,
+  .h9-desc,
+  .h9-acts,
+  .h9-final i,
+  .h9-final > span,
+  .h21-stats,
+  .hero9 .h9-foot {
     animation: none;
   }
 
