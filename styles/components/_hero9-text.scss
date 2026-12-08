@@ -75,3 +75,9 @@
   
 
   
+
+  /* One small step lighter than the headline's ink, from the muted token rather than a new
+     value: the paragraph reads as secondary copy without dropping toward grey. */
+  .hero9 .h9-desc {
+    color: $theme-mute;
+  }
