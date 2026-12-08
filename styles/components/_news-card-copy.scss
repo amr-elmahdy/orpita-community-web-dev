@@ -53,7 +53,18 @@
     outline-offset: 0;
   }
 
-  &:hover .gm-card-media > img:first-child,
+  // The cover zooms on hover only where the pointer can hover: on a touch screen a tap would leave it
+  // stuck at 1.03 until something else is tapped. Keyboard focus keeps the same zoom.
+  @include hover {
+    &:hover .gm-card-media > img:first-child {
+      transform: scale(1.03);
+
+      @include reduced-motion {
+        transform: none;
+      }
+    }
+  }
+
   &:focus-within .gm-card-media > img:first-child {
     transform: scale(1.03);
 

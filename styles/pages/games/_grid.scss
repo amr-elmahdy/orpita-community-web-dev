@@ -142,13 +142,65 @@
 .gm-grid > li > .gm-card.glass:not([data-card="news"]) {
   background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
   border: 0;
+  /* Flat at rest and on hover: no ring, no glow, no shadow, no lift. The cover's own zoom is the
+     only hover movement the card keeps. */
+  box-shadow: none;
+}
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
+  transform: none;
+  box-shadow: none;
 }
 
-/* The resting shadow only, so the card's own hover cue (.gm-card:hover: the glow, the 1px ring and
-   the lift) still wins. Without the :not(:hover) this rule's specificity beats .gm-card:hover and
-   the card loses its hover. */
-.gm-grid > li > .gm-card.glass:not([data-card="news"]):not(:hover) {
+/* The lockup on the cover: the game icon, the name and its type line, over a soft scrim so both read
+   on any poster. Nothing here is a badge, a chip or a pill. */
+.gm-card-lockup {
+  position: absolute;
+  inset: 0;
+  z-index: $z-raised;
+  display: flex;
+  align-items: flex-end;
+  gap: $space-3;
+  padding: $space-7 $space-4 $space-4;
+  background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, color-mix(in srgb, var(--bg) 92%, transparent));
+}
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-lockup .gm-card-icon {
+  position: static;
+  inset: auto;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 0;
   box-shadow: none;
+}
+.gm-card-lockup .gm-card-name {
+  min-width: 0;
+}
+.gm-card-lockup h3 {
+  margin: 0;
+  font-size: $fs-xl;
+  line-height: 1.2;
+}
+.gm-card-lockup .gm-card-type {
+  margin-top: $space-1;
+}
+
+/* The type line under the name: plain small text, not a badge. */
+.gm-card-type {
+  margin: 0;
+  font-size: $fs-xs;
+  color: var(--mute);
+}
+
+/* The secondary button sits above the card-wide link overlay, like the play button does. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-actions .btn {
+  position: relative;
+  z-index: $z-2;
+}
+
+/* The surface carries no border and no shadow, so keyboard focus draws its own outline. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):has(:focus-visible) {
+  outline: 1px solid $c-violet-200-a56;
+  outline-offset: 0;
 }
 .gm-card-media {
   position: relative;

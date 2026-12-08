@@ -3,9 +3,8 @@
 import Arrow from "../../shared/Arrow";
 import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { FilterIcon } from "../../shared/Select";
-import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
+import { ExternalIcon, ItchIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
-import { formatNumber } from "@/lib/format";
 
 type SortKey = "new" | "rating" | "plays" | "az";
 type Kind = "all" | "jam" | "original";
@@ -47,40 +46,22 @@ export default function GamesGrid({ items, labels }: { items: OverviewGame[]; la
         <article className="gm-card glass">
           <div className="gm-card-media">
             <img src={game.banner.src} width={game.banner.width} height={game.banner.height} alt="" loading="lazy" decoding="async" />
-            <img className="gm-card-icon" src={game.icon} width={56} height={56} alt="" />
+            <div className="gm-card-lockup">
+              <img className="gm-card-icon" src={game.icon} width={56} height={56} alt="" />
+              <div className="gm-card-name">
+                <h3>
+                  <a href={game.gameHref}>{game.title}</a>
+                </h3>
+                <p className="gm-card-type">{game.badges.join(" · ")}</p>
+              </div>
+            </div>
           </div>
           <div className="gm-card-body">
-            <h3>
-              <a href={game.gameHref}>{game.title}</a>
-            </h3>
             <p className="gm-card-sum">{game.summary}</p>
-            <div className="gm-slide-meta">
-              <ul className="gp-badges">
-                {game.badges.map((badge) => (
-                  <li key={badge}>{badge}</li>
-                ))}
-              </ul>
-              <span className="gp-platforms">
-                {game.platforms.map((platform) => (
-                  <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform] ?? platform} />
-                ))}
-              </span>
-            </div>
-            <p className="gm-card-stats">
-              <span>
-                <b>{formatNumber(game.plays)}</b> {labels.plays}
-              </span>
-              {game.rating && (
-                <span>
-                  <b>{game.rating.value.toFixed(1)}</b> {labels.rating}
-                </span>
-              )}
-              <span className="gm-card-jam">{game.jam}</span>
-            </p>
             <div className="gm-card-actions">
-              <span className="gm-card-view">
+              <a className="btn s sm" href={game.gameHref}>
                 {labels.view} <Arrow />
-              </span>
+              </a>
               <a className="gm-card-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
                 <ItchIcon /> {labels.play} <ExternalIcon />
               </a>
