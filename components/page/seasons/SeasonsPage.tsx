@@ -15,6 +15,7 @@ import { seasons } from "@/content/seasons";
 import { team } from "@/content/team";
 import { newsRows, type NewsRow } from "@/content/news/rows";
 import SeasonTabs, { type SeasonView } from "./SeasonTabs";
+import SeasonClose from "./SeasonClose";
 import RevealMotion from "../../shared/RevealMotion";
 
 /** Turn the season data into view models, pulling game, article and team details from their registries. */
@@ -75,7 +76,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
 
         <section className="sn-sec" aria-label="The seasons">
           <SeasonTabs
-              locale={locale}
               seasons={views}
               nowLinks={{
                 join: { href: `/${locale}/join/`, label: "Join page" },
@@ -84,25 +84,16 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
             />
         </section>
 
-        <section className="sn-sec sn-next" aria-labelledby="sn-next-title">
-          <div className="wrap">
-            <div className="sn-next-grid">
-              <div className="sn-next-card">
-                <h2 id="sn-next-title">{messages.copy.seasonsJoinNext}</h2>
-                <p>{messages.copy.seasonsJoinNextLead}</p>
-                <a className="btn sm" href={`/${locale}/join/`}>
-                  Join page <Arrow />
-                </a>
-              </div>
-              <div className="sn-next-card">
-                <h2>{messages.copy.seasonsHowTitle}</h2>
-                <p>{messages.copy.seasonsHowLead}</p>
-                <a className="btn sm s" href={`/${locale}/join/#how-season`}>{`${messages.copy.seasonsReadCycle} `}<Arrow />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SeasonClose
+          copy={{
+            title: messages.copy.seasonsJoinNext,
+            lead: messages.copy.seasonsJoinNextLead,
+            howTitle: messages.copy.seasonsHowTitle,
+            howLead: messages.copy.seasonsHowLead,
+            join: { href: `/${locale}/join/`, label: "Join page" },
+            how: { href: `/${locale}/join/#how-season`, label: messages.copy.seasonsReadCycle },
+          }}
+        />
       </PageShell>
       <RevealMotion variant="seasons" />
     </>

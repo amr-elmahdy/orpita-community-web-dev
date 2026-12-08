@@ -91,7 +91,8 @@ export default function FilterGrid<T>({ items, keyOf, sort, filters = [], pageSi
           </li>
         ))}
       </ul>
-      <Pager page={at} pages={pages} onGo={go} labels={pager} />
+      {/* A pager with a single page is noise: it appears only when there is somewhere to go. */}
+      {pages > 1 && <Pager page={at} pages={pages} onGo={go} labels={pager} />}
     </div>
   );
 }

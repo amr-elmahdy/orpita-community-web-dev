@@ -4,6 +4,11 @@
   padding-top: $space-10;
 }
 
+/* An anchor to a band lands clear of the fixed nav, the same 90px the page's own anchors use. */
+.sn-band > .wrap > h2 {
+  scroll-margin-top: 90px;
+}
+
 .gm-grid.sn-band-grid {
   grid-template-columns: minmax(0, 1fr);
 }

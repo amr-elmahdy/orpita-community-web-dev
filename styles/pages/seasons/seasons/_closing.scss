@@ -1,26 +1,31 @@
 @use "../../../base/tokens" as *;
-/* Closing: two ways on from here. */
-
-.sn-next-grid {
-  display: grid;
-  gap: $space-3;
-}
-
-.sn-next-card {
-  display: grid;
-  gap: $space-2;
-  align-content: start;
-  padding: $space-5 $space-4;
-  border-radius: $radius-lg;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px $c-white-50-a08;
-}
-
-.sn-next-card p {
+/* The end of the record: one band with the two ways on, in place of two boxes. */
+.sn-close-lead {
   margin: 0;
+  max-width: 68ch;
+  font-size: $fs-md;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.sn-close-how {
+  margin: $space-3 0 0;
+  max-width: 68ch;
   font-size: $fs-sm;
   line-height: 1.6;
   color: var(--mute);
+}
+
+.sn-close-how b {
+  font-weight: 650;
+  color: var(--v5);
+}
+
+.sn-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-5;
 }
 
 @include tablet-up {
@@ -41,22 +46,6 @@
   .sn-pick-media {
     height: 210px;
   }
-
-  .sn-part {
-    margin-top: $space-7;
-  }
-
-  .sn-jams {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .sn-partners {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .sn-next-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @include reduced-motion {
@@ -66,14 +55,12 @@
 
   .sn-pick,
   .sn-jam,
-  .sn-partners li,
   .sn-poster img {
     transition: none;
   }
 
   .sn-pick:hover,
   .sn-jam:hover,
-  .sn-partners li:hover,
   .sn-poster:hover img {
     transform: none;
   }

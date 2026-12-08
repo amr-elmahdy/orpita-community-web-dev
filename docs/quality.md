@@ -11,15 +11,15 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 156 | 156 |
-| Lines | 14,427 | 14,427 |
-| Rules | 2,343 | 2,343 |
+| Lines | 14,419 | 14,419 |
+| Rules | 2,341 | 2,341 |
 | `!important` | 17 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
-| Token references | 690 | 690 |
+| Token references | 691 | 691 |
 | Distinct font sizes | 55 | 55 |
-| Font sizes in px | 295 | 295 |
+| Font sizes in px | 296 | 296 |
 | Distinct radii | 16 | 16 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
@@ -27,8 +27,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Mixin media | 289 | 289 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
-| Duplicate selectors | 3 | 4 |
-| Global classes | 546 | 546 |
+| Duplicate selectors | 3 | 3 |
+| Global classes | 548 | 548 |
 
 By layer:
 
@@ -39,7 +39,7 @@ By layer:
 | `entry/` | 1 | 132 | 0 |
 | `home/` | 21 | 1,058 | 2 |
 | `identity/` | 11 | 292 | 0 |
-| `pages/` | 53 | 6,049 | 3 |
+| `pages/` | 53 | 6,041 | 3 |
 
 <!-- /generated:quality -->
 

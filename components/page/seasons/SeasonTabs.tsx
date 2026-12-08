@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Arrow from "../../shared/Arrow";
 import type { NewsRow } from "@/content/news/rows";
 import type { OverviewGame } from "@/content/games";
 import SeasonRail from "./SeasonRail";
@@ -40,7 +39,7 @@ const tabId = (n: number) => `season-tab-${n}`;
  * Every chapter stays in the HTML (inactive ones are hidden), so crawlers read the whole record
  * and the page works with the keyboard alone.
  */
-export default function SeasonTabs({ locale, seasons, nowLinks }: { locale: string; seasons: SeasonView[]; nowLinks: SeasonNowLinks }) {
+export default function SeasonTabs({ seasons, nowLinks }: { seasons: SeasonView[]; nowLinks: SeasonNowLinks }) {
   // The page opens on the most recent finished season, not on the one still to come.
   const [open, setOpen] = useState((seasons.find((s) => s.badge !== "Next") ?? seasons[0])?.number ?? 1);
   // The opening switch runs the chapter animation; the first paint stays still.
@@ -99,13 +98,6 @@ export default function SeasonTabs({ locale, seasons, nowLinks }: { locale: stri
           <SeasonBoard season={s} />
           <SeasonBest season={s} />
 
-          {s.number === 3 && (
-            <div className="wrap">
-              <a className="btn sn-join" href={`/${locale}/join/`}>
-                Join the next season <Arrow />
-              </a>
-            </div>
-          )}
         </section>
       ))}
     </div>

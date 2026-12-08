@@ -1,0 +1,33 @@
+import OverviewSection from "../../shared/OverviewSection";
+import Arrow from "../../shared/Arrow";
+
+/** What the closing band says, and the two ways on from the record. */
+export type SeasonCloseCopy = {
+  title: string;
+  lead: string;
+  howTitle: string;
+  howLead: string;
+  join: { href: string; label: string };
+  how: { href: string; label: string };
+};
+
+/** The end of the record: one band with the two ways on, in place of the two closing boxes. */
+export default function SeasonClose({ copy }: { copy: SeasonCloseCopy }) {
+  return (
+    <OverviewSection className="sn-band sn-close" labelledBy="sn-close-title">
+      <h2 id="sn-close-title">{copy.title}</h2>
+      <p className="sn-close-lead">{copy.lead}</p>
+      <p className="sn-close-how">
+        <b>{copy.howTitle}</b> {copy.howLead}
+      </p>
+      <div className="sn-close-actions">
+        <a className="btn" href={copy.join.href}>
+          {copy.join.label} <Arrow />
+        </a>
+        <a className="btn s" href={copy.how.href}>
+          {copy.how.label} <Arrow />
+        </a>
+      </div>
+    </OverviewSection>
+  );
+}
