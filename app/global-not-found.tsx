@@ -4,6 +4,7 @@ import PageShell from '@/components/shared/PageShell';
 import { getMessages } from '@/i18n';
 import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
+import '@/styles/motion.scss';
 
 // Served by the host for any address that does not exist (404.html). English for now; links follow the language in the address.
 export const metadata: Metadata = {
