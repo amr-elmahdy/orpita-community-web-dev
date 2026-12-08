@@ -15,6 +15,9 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
  * The season rail: one card per season, newest first, each a tab for the chapter below it. A card
  * carries the season's poster (or the brand mark until it has one), its state, its tagline, the
  * dates in mono and what the season holds. Three cards, keyboard driven, one ring on the open one.
+ *
+ * The rail does not stick. Measured at 1360 it is 403px tall, so pinning it would take 45% of a
+ * 900px screen for the whole page and sit over the bands below; it scrolls with the page instead.
  */
 export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonView[]; open: number; onPick: (n: number) => void }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
