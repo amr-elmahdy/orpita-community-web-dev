@@ -62,10 +62,12 @@
     margin: 0;
     z-index: $z-raised;
 
+    // One flat colour from the card's own family, no scrim and no gradient, so the badge reads the
+    // same over any photograph. $c-violet-850 is the palette step closest to the card's surface.
     li {
       border: 0;
-      background: $c-black-950-a53;
-      color: $c-white-50;
+      background: $c-violet-850;
+      color: $c-violet-150-a84;
       font-size: $fs-2xs;
       padding: $space-1 $space-2;
     }

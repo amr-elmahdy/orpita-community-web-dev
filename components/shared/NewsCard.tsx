@@ -1,5 +1,5 @@
 import Arrow from "./Arrow";
-import { KIND_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
+import { KIND_LABELS, type NewsRow } from "@/content/news/rows";
 
 /** Copy a page authors for a card instead of the article's own title and summary. */
 export interface NewsCardCopy {
@@ -28,7 +28,6 @@ export default function NewsCard({ article, copy }: { article: NewsRow; copy?: N
         )}
         <ul className="gp-badges nw-chips">
           <li>{KIND_LABELS[article.kind]}</li>
-          <li>{seasonLabel(article.season)}</li>
         </ul>
       </div>
       <div className="gm-card-body">
