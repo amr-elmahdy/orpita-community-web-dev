@@ -28,3 +28,53 @@
     align-items: flex-start;
     gap: $space-2;
   }
+
+// The shared news card's own look, wherever NewsCard renders: the index, the home strip, the end of
+// an article and the end of a game page. The games listing uses .gm-card too and keeps its rules, so
+// everything here is scoped to data-card="news" and the listing is untouched.
+.gm-card[data-card="news"] {
+  border: 0;
+  background: linear-gradient(150deg, $c-violet-250-a40, color-mix(in srgb, var(--bg) 62%, transparent));
+
+  // No glow and no lift: an outline that takes no layout space, and the image does the moving.
+  &:hover,
+  &:focus-within {
+    transform: none;
+    box-shadow: none;
+    outline: 1px solid $c-violet-200-a56;
+    outline-offset: 0;
+  }
+
+  &:hover .gm-card-media > img:first-child,
+  &:focus-within .gm-card-media > img:first-child {
+    transform: scale(1.03);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+
+  // Kind and season ride on the image in the bottom-left corner and take no layout space.
+  .nw-chips {
+    position: absolute;
+    left: $space-3;
+    bottom: $space-3;
+    margin: 0;
+    z-index: $z-raised;
+
+    li {
+      border: 0;
+      background: $c-black-950-a53;
+      color: $c-white-50;
+      font-size: $fs-2xs;
+      padding: $space-1 $space-2;
+    }
+  }
+
+  // Smaller and dimmer than the old 14px --mute date, but still 7.9:1 over the lifted card:
+  // the 45% violet step measures 2.9:1 at 12px, which is under the 4.5 floor for small text.
+  .nw-card-date {
+    font-size: $fs-2xs;
+    color: $c-violet-150-a84;
+  }
+}

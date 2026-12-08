@@ -19,27 +19,25 @@ export default function NewsCard({ article, copy }: { article: NewsRow; copy?: N
      image from a screen reader and a crawler. A game page's own alt wins where it has one. */
   const imageAlt = copy?.image?.alt || article.image.alt || article.title;
   return (
-    <article className="gm-card glass">
+    <article className="gm-card glass" data-card="news">
       <div className="gm-card-media">
         {copy?.image ? (
           <img src={copy.image.src} alt={copy.image.alt} loading="lazy" decoding="async" />
         ) : (
           <img src={article.image.src} width={article.image.width} height={article.image.height} alt={imageAlt} loading="lazy" decoding="async" />
         )}
-      </div>
-      <div className="gm-card-body">
         <ul className="gp-badges nw-chips">
           <li>{KIND_LABELS[article.kind]}</li>
           <li>{seasonLabel(article.season)}</li>
         </ul>
-        <h3>
-          <a href={article.href}>{copy?.title ?? article.title}</a>
-        </h3>
+      </div>
+      <div className="gm-card-body">
+        <h3>{copy?.title ?? article.title}</h3>
         <p className="gm-card-sum">{copy?.description ?? article.description}</p>
         <div className="gm-card-actions">
-          <span className="gm-card-view">
+          <a className="btn s sm" href={article.href} aria-label={`Read the article: ${copy?.title ?? article.title}`}>
             Read the article <Arrow />
-          </span>
+          </a>
           <time className="nw-card-date" dateTime={new Date(article.time).toISOString().slice(0, 10)}>
             {article.dateLabel}
           </time>

@@ -216,8 +216,10 @@
       flex: 1 1 auto;
     }
 
+    // The description is part of the card at every width: it used to be hidden from desktop up.
     p {
-      display: none;
+      flex: 1 0 100%;
+      margin: 0;
     }
 
     .btn {
