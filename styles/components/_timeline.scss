@@ -33,12 +33,16 @@
   
   
   
+  // The connector line reaches back over the last node on a phone. It is decoration, so it must
+  // not take the pointer: without this the orb and the middle of the node hit this pseudo box and
+  // the twelfth node never opens.
   .journey-next:before {
   left: -22px;
   height: 70px;
   left: -144px;
   right: 144px;
   width: 157px;
+  pointer-events: none;
 }
   .journey-next .journey-dot {
     top: 7px;

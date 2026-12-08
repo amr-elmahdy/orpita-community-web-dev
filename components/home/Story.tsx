@@ -9,7 +9,8 @@ import Timeline from "./Timeline";
 
 export default function Story({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.story;
-  const news = newsRows(locale).slice(0, 3);
+  // Newest first, the order the news index opens on. The list itself is file order, not editorial.
+  const news = [...newsRows(locale)].sort((a, b) => b.time - a.time).slice(0, 3);
   return (
     <section id="story">
       <div className="wrap">

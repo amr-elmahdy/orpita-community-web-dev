@@ -134,7 +134,7 @@ const en = {
       { date: 'Aug 2026', title: 'FCAI GD Club Jam 3', text: 'Orpita is a Community Partner of FCAI GD Club Jam 3.', alt: 'A community partnership' },
       { date: 'Aug 2026', title: 'Catastrophe', text: 'A cursed casino card game for Brackeys Game Jam 2026.2.', alt: 'Catastrophe' },
       { date: 'Oct 2026', title: 'Final Notice', text: 'A visual novel published after the Spooktober jam.', alt: 'Final Notice' },
-      { date: 'End of Season 2', title: 'Made together. Remembered together.', text: 'We close this chapter by recognising the people behind it.', alt: 'Designed Orpita archive cover, not an event photograph' },
+      { date: 'End of Season 2', title: 'Made together. Remembered together.', text: 'We close this chapter by recognising the people behind it.', alt: 'Season 1 training certificates poster, standing in for Season 2 art' },
     ],
     next: { label: 'Next chapter', title: 'Season 3', text: 'Original Orpita games join the season cycle.', tag: 'Upcoming' },
     news: [

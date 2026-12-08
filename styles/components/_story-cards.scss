@@ -120,7 +120,10 @@
     gap: $space-3;
     scroll-snap-type: x mandatory;
   }
-  #story .journey-news .nc {
+  // The strip's cards are the shared news card now, so it needs the same phone width the old
+  // .nc cards had: without it three cards share the row in thirds and the titles break apart.
+  #story .journey-news .nc,
+  #story .journey-news .gm-card {
     flex: 0 0 82%;
     min-width: 82%;
     scroll-snap-align: start;
