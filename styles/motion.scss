@@ -17,9 +17,6 @@
   }
 
   /* The pieces that run on purpose, frame after frame, are switched off rather than shortened. */
-  .nf *,
-  .nf *:before,
-  .nf *:after,
   .gp-bar i,
   .gp-id h1,
   .gp-icon,
@@ -48,9 +45,35 @@
     animation: none;
   }
 
-  .nf *,
-  .nf *:before,
-  .nf *:after {
-    transition: none !important;
+  /* The 404, named: its idle loops, the stronger glitch burst the page adds on a timer, and the one
+     transition it owns. Each selector matches the rule that starts it, glitch state included. */
+  .nf-scan,
+  .nf-d,
+  .nf-d:before,
+  .nf-d:after,
+  .nf-planet,
+  .nf-planet .nf-p-a,
+  .nf-planet .nf-p-b,
+  .nf-stars i,
+  .nf.glitch .nf-code,
+  .nf.glitch .nf-scan,
+  .nf.glitch .nf-d,
+  .nf.glitch .nf-d:before,
+  .nf.glitch .nf-d:after,
+  .nf.glitch .nf-planet,
+  .nf.glitch .nf-p-a,
+  .nf.glitch .nf-p-b {
+    animation: none;
+  }
+
+  .nf-d:after {
+    transition: none;
+  }
+
+  /* The 404's buttons and their icons kept their transitions off before, so they stay off. */
+  .nf .btn,
+  .nf .btn .link-arrow,
+  .nf svg {
+    transition: none;
   }
 }
