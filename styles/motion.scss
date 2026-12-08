@@ -21,7 +21,6 @@
   .nf *,
   .nf *:before,
   .nf *:after,
-  .mqt,
   .gp-bar i,
   .gp-id h1,
   .gp-icon,
@@ -30,6 +29,11 @@
   .gp-summary,
   .gp-records li {
     animation: none !important;
+  }
+
+  /* The marquee's own start rule is .mq .mqt, so the reset names the same selector and wins on order. */
+  .mq .mqt {
+    animation: none;
   }
 
   .nf *,
