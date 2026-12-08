@@ -41,11 +41,14 @@
   // No shadow at rest and none on hover: the .glass drop shadow is gone from both states.
   box-shadow: none;
 
-  // No glow and no lift: an outline that takes no layout space, and the image does the moving.
-  &:hover,
-  &:focus-within {
+  // Hover is the image scale and nothing else: no lift, no shadow, no outline on the card.
+  &:hover {
     transform: none;
     box-shadow: none;
+  }
+
+  // The card outline is for the keyboard only, so a mouse hover or a mouse click never draws it.
+  &:has(:focus-visible) {
     outline: 1px solid $c-violet-200-a56;
     outline-offset: 0;
   }
