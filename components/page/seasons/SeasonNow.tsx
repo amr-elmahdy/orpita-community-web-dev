@@ -20,16 +20,16 @@ export default function SeasonNow({ season: s, links }: { season: SeasonView; li
   ].filter((n): n is { value: string; label: string } => n !== null);
 
   return (
-    <div className={s.poster ? "sn-now" : "sn-now sn-now-wide"}>
+    <div className="sn-now">
       <div className="sn-now-copy">
         <div className="sn-chapter-top">
           <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
         </div>
+        {record > 0 && <p className="sn-now-range">{s.range}</p>}
         <h2>{s.tagline}</h2>
         <p>{s.summary}</p>
         {record === 0 ? (
           <div className="sn-now-empty">
-            <p className="sn-now-date">{s.range}</p>
             {s.notes.length > 0 && (
               <ul className="sn-chips">
                 {s.notes.map((n) => (
@@ -57,6 +57,7 @@ export default function SeasonNow({ season: s, links }: { season: SeasonView; li
           </ul>
         )}
       </div>
+      {!s.poster && record === 0 && <p className="sn-now-when">{s.range}</p>}
       {s.poster && (
         <figure className="sn-poster sn-now-media">
           <img src={s.poster.src} width={s.poster.width} height={s.poster.height} alt={s.poster.alt} loading="lazy" decoding="async" />

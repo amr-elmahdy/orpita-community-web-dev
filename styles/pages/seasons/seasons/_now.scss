@@ -35,6 +35,15 @@
   align-content: start;
 }
 
+.sn-now-range {
+  margin: 0;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-2xs;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
 .sn-now-copy p {
   margin: 0;
   max-width: 68ch;
@@ -50,15 +59,19 @@
   margin-top: $space-2;
 }
 
-.sn-now-date {
+/* The next season has no poster yet: the date takes the poster's place, so the card closes. */
+.sn-now-when {
+  display: grid;
+  place-items: center;
   margin: 0;
-  padding: $space-4 $space-5;
-  border-radius: $radius-md;
-  background: $c-violet-550-a14;
-  box-shadow: inset 0 0 0 1px $c-violet-500-a32;
+  padding: $space-6 $space-4;
+  border-radius: $radius-lg;
+  background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
+  box-shadow: inset 0 0 0 1px $c-white-50-a08;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: $fs-md;
-  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
   color: var(--v5);
 }
 
