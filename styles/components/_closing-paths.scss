@@ -98,7 +98,8 @@
   @include desktop-up {
     padding: $space-8;
     background: linear-gradient(155deg, $c-violet-500-a26, $c-violet-700-a19);
-    justify-content: space-between;
+    /* No space-between: it spread the card's blocks unevenly. The gap sets the rhythm and the
+       button's own margin-top:auto keeps it on the floor. */
     align-self: stretch;
     border-radius: $radius-xl;
     -webkit-backdrop-filter: blur(20px);
@@ -138,20 +139,20 @@
 
   @include desktop-up {
     > .mono {
-      margin: 0 0 $space-8;
+      margin: 0;
     }
 
     h3 {
       font-size: $fs-2xl;
       line-height: 1.3;
       color: $c-white-50;
-      margin: 0 0 $space-3;
+      margin: 0;
     }
 
     p {
       font-size: $fs-base;
       max-width: 380px;
-      margin: 0 0 $space-5;
+      margin: 0;
       color: var(--mute);
     }
 
@@ -170,12 +171,12 @@
   @include below-desktop {
     h3 {
       font-size: $fs-lg;
-      margin: $space-3 0 $space-2;
+      margin: 0;
     }
 
     p {
       font-size: $fs-xs;
-      margin-bottom: $space-4;
+      margin: 0;
     }
 
     .btn {
@@ -195,7 +196,7 @@
     background: $c-white-50-a04;
 
     h3 {
-      margin: $space-2 0 $space-3;
+      margin: 0;
       font-size: $fs-lg;
     }
   }
