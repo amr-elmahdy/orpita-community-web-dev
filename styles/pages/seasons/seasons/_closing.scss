@@ -1,30 +1,57 @@
 @use "../../../base/tokens" as *;
-/* Closing: two ways on from here. */
-
-.sn-next-grid {
-  display: grid;
-  gap: $space-3;
+/* The end of the record: one band with the two ways on, in place of two boxes. */
+/* The closing band carries the anchor card's surface: it closes the page, it is not a note. */
+.sn-close > .wrap {
+  padding: $space-6 $space-5;
+  border-radius: $radius-xl;
+  background: linear-gradient(165deg, $c-violet-850, $c-indigo-950-a95 72%);
+  box-shadow: inset 0 0 0 1px $c-white-50-a10;
 }
 
-.sn-next-card {
-  display: grid;
-  gap: $space-2;
-  align-content: start;
-  padding: $space-5 $space-4;
-  border-radius: $radius-lg;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px $c-white-50-a08;
+.sn-close-how-title {
+  margin: $space-6 0 0;
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-lg;
+  font-weight: 650;
+  color: var(--v5);
 }
 
-.sn-next-card p {
+.sn-close-lead {
   margin: 0;
+  max-width: 68ch;
+  font-size: $fs-md;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.sn-close-how {
+  margin: $space-3 0 0;
+  max-width: 68ch;
   font-size: $fs-sm;
   line-height: 1.6;
   color: var(--mute);
 }
 
+.sn-close-how b {
+  font-weight: 650;
+  color: var(--v5);
+}
+
+.sn-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-5;
+}
+
+/* The section keeps the same horizontal inset as every other card, so the surface never touches
+   the screen edge on a phone and stays centred where the wrap is narrower than the page. */
+.sn-close {
+  padding-inline: $space-5;
+}
+
 @include tablet-up {
-  .sn-picks {
+  .sn-rail {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: $space-3;
@@ -38,30 +65,8 @@
     padding: $space-4 $space-4 $space-4;
   }
 
-  .sn-chapter {
-    padding: $space-6 $space-6 $space-6;
-  }
-
-  .sn-chapter-head {
-    grid-template-columns: 1.5fr 0.9fr;
-    gap: $space-6;
-    align-items: start;
-  }
-
-  .sn-part {
-    margin-top: $space-7;
-  }
-
-  .sn-jams {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .sn-partners {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .sn-next-grid {
-    grid-template-columns: 1fr 1fr;
+  .sn-pick-media {
+    height: 210px;
   }
 }
 
@@ -72,14 +77,12 @@
 
   .sn-pick,
   .sn-jam,
-  .sn-partners li,
   .sn-poster img {
     transition: none;
   }
 
   .sn-pick:hover,
   .sn-jam:hover,
-  .sn-partners li:hover,
   .sn-poster:hover img {
     transform: none;
   }

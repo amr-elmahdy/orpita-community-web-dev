@@ -39,9 +39,6 @@
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--v4) 60%, transparent);
 }
 
-.gp-ratings-grid[data-empty] .gp-bar i {
-  width: 0 !important;
-}
 .gp-ratings-grid[data-empty] .gp-cat-head b {
   color: var(--mute);
 }

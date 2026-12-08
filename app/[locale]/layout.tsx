@@ -8,6 +8,7 @@ import { organizationJsonLd } from '@/lib/schema';
 import Script from 'next/script';
 import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
+import '@/styles/motion.scss';
 
 export const dynamicParams = false;
 

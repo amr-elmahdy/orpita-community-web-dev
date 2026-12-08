@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 154
+      "value": 156
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 154
+      "value": 156
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14311
+      "value": 14565
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2324
+      "value": 2361
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2324
+      "value": 2361
     },
     {
       "id": "important",
@@ -53,7 +53,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 18
+      "value": 0
     },
     {
       "id": "important",
@@ -62,7 +62,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 18
+      "value": 0
     },
     {
       "id": "globalClasses",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 533
+      "value": 552
     },
     {
       "id": "duplicateSelectors",
@@ -107,7 +107,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "matches"
       },
-      "value": 27
+      "value": 28
     },
     {
       "id": "identityPrefixFiles",
@@ -117,7 +117,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "files"
       },
-      "value": 11
+      "value": 12
     },
     {
       "id": "baselineSnapshots",

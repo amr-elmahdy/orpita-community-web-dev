@@ -259,17 +259,15 @@
 }
 
 .timeline-live {
-  position: fixed !important;
+  position: fixed;
   z-index: $z-overlay;
-  display: grid !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transform: none !important;
+  display: grid;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
   grid-template-columns: 86px 1fr;
   gap: $space-4;
   padding: $space-4;
-  margin: 0 !important;
   background: $c-indigo-950-a95;
   border: 1px solid var(--line);
   border-radius: $radius-lg;
@@ -280,8 +278,18 @@
   overflow: auto;
 }
 
-.timeline-live[hidden] {
-  display: none !important;
+/* The card is a body-level overlay, so it keeps its own box against the story card it came from.
+   The hover lift loads after this file, so the transform carries the identity context as weight. */
+.chapter-card.timeline-live {
+  margin: 0;
+}
+
+html body[data-ui="identity"] .chapter-card.timeline-live {
+  transform: none;
+}
+
+.chapter-card.timeline-live[hidden] {
+  display: none;
 }
 
 .chapter-card.timeline-live > img {

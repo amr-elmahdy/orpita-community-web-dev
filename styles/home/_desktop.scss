@@ -17,13 +17,6 @@
   }
   
 }
-@include reduced-motion {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
 @include below-desktop {
   
   h1 {
