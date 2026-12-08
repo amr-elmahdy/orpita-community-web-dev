@@ -15,13 +15,16 @@ export interface NewsCardCopy {
  * writes its own copy passes it in `copy`; everything else about the card stays the article's.
  */
 export default function NewsCard({ article, copy }: { article: NewsRow; copy?: NewsCardCopy }) {
+  /* Article heroes carry no authored alt today, so the title stands in: an empty alt would hide the
+     image from a screen reader and a crawler. A game page's own alt wins where it has one. */
+  const imageAlt = copy?.image?.alt || article.image.alt || article.title;
   return (
     <article className="gm-card glass">
       <div className="gm-card-media">
         {copy?.image ? (
           <img src={copy.image.src} alt={copy.image.alt} loading="lazy" decoding="async" />
         ) : (
-          <img src={article.image.src} width={article.image.width} height={article.image.height} alt="" loading="lazy" decoding="async" />
+          <img src={article.image.src} width={article.image.width} height={article.image.height} alt={imageAlt} loading="lazy" decoding="async" />
         )}
       </div>
       <div className="gm-card-body">
