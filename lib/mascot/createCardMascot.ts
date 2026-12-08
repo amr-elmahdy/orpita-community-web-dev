@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { prefersReducedMotion } from '../motion';
 import { createMascotAssets, createMascotRenderer } from './material';
 
-/** Radians per second: a little under two seconds a turn, which reads as spinning, not idling. */
-const SPIN = 3.4;
+/** Radians per second: 0.6s a turn. Fast enough to read as a tornado, still ~36 frames a turn at
+    60Hz (10 degrees a frame), so it turns instead of strobing. */
+const SPIN = 10.472;
 
 /**
  * The mascot in the Find your place card: the same voxel character, materials and lights as the

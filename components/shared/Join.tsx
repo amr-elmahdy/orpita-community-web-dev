@@ -45,11 +45,12 @@ export default function Join({
               )
             })}
           </div>
+          {/* Between the role rail and the button: one row, so moving it again is this line. */}
+          <JoinMascot messages={t.mascot} />
           <a className="btn" href={memberHref ?? `/${locale}/join/`}>
             {memberCta ?? t.memberCta}
             <Arrow />
           </a>
-          <JoinMascot messages={t.mascot} />
         </article>
         {!memberOnly && (
         <article className="closing-path">
