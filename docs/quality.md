@@ -11,9 +11,9 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 154 | 154 |
-| Lines | 14,333 | 14,333 |
-| Rules | 2,328 | 2,328 |
-| `!important` | 18 | 18 |
+| Lines | 14,330 | 14,333 |
+| Rules | 2,327 | 2,328 |
+| `!important` | 17 | 18 |
 | Hex colours | 141 | 141 |
 | Distinct hex | 141 | 141 |
 | `rgba()` | 3 | 3 |
@@ -39,7 +39,7 @@ By layer:
 | `entry/` | 1 | 132 | 0 |
 | `home/` | 21 | 1,058 | 2 |
 | `identity/` | 11 | 292 | 0 |
-| `pages/` | 51 | 5,955 | 4 |
+| `pages/` | 51 | 5,952 | 3 |
 
 <!-- /generated:quality -->
 
