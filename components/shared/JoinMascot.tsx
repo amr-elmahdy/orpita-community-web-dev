@@ -10,6 +10,8 @@ import { useState } from "react";
 export default function JoinMascot({ messages }: { messages: readonly string[] }) {
   const [index, setIndex] = useState(-1);
   const [gone, setGone] = useState(false);
+  /* Six lines a tier: the character gets louder and shakes harder the longer it cannot stop. */
+  const tier = Math.min(3, Math.floor(Math.max(0, index) / 6) + 1);
 
   const press = () => {
     if (gone) return;
@@ -24,7 +26,7 @@ export default function JoinMascot({ messages }: { messages: readonly string[] }
   return (
     <div className={gone ? "jm is-gone" : "jm"}>
       {index >= 0 && !gone && (
-        <p className="jm-msg" role="status">
+        <p className={`jm-msg jm-tier-${tier}`} role="status">
           {messages[index]}
         </p>
       )}

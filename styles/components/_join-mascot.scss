@@ -58,7 +58,8 @@
 }
 
 #join .closing-path .jm-msg {
-  max-width: 200px;
+  /* Width, not max-width: the card's own paragraph rule caps p at 380px and would win the cascade. */
+  width: 196px;
   margin: 0;
   padding: $space-2 $space-3;
   border-radius: $radius-md;
@@ -67,10 +68,36 @@
   line-height: 1.5;
   color: $c-white-50;
   text-align: right;
+  /* It is screaming because it cannot stop: a small jitter while a line is on screen. The
+     amplitude is the tier's, so the shake grows as the lines get more frantic. */
+  --jm-sx: 0.5px;
+  animation: jm-shake 0.34s steps(3, end) infinite;
+}
+
+/* Louder as it goes: a size and a weight step each six lines, and a harder shake. The tier class
+   doubles up with .jm-msg so it outranks the card's own paragraph size. */
+#join .closing-path .jm-msg.jm-tier-1 {
+  font-size: $fs-2xs;
+  font-weight: 400;
+}
+
+#join .closing-path .jm-msg.jm-tier-2 {
+  font-size: $fs-base;
+  font-weight: 600;
+  --jm-sx: 0.9px;
+  animation-duration: 0.28s;
+}
+
+#join .closing-path .jm-msg.jm-tier-3 {
+  font-size: $fs-md;
+  font-weight: 700;
+  --jm-sx: 1.3px;
+  animation-duration: 0.22s;
 }
 
 @include reduced-motion {
-  #join .closing-path .jm-body {
+  #join .closing-path .jm-body,
+  #join .closing-path .jm-msg {
     animation: none;
   }
 }
@@ -78,6 +105,22 @@
 @keyframes jm-spin {
   to {
     transform: rotate(1turn);
+  }
+}
+
+@keyframes jm-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(-1 * var(--jm-sx)), calc(0.7 * var(--jm-sx)));
+  }
+  50% {
+    transform: translate(var(--jm-sx), calc(-0.8 * var(--jm-sx)));
+  }
+  75% {
+    transform: translate(calc(-0.6 * var(--jm-sx)), calc(-0.4 * var(--jm-sx)));
   }
 }
 
