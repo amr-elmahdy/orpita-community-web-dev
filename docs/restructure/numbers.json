@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14484
+      "value": 14492
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2347
+      "value": 2349
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2347
+      "value": 2349
     },
     {
       "id": "important",
@@ -53,7 +53,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 13
+      "value": 5
     },
     {
       "id": "important",
@@ -62,7 +62,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 13
+      "value": 5
     },
     {
       "id": "globalClasses",
@@ -107,7 +107,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "matches"
       },
-      "value": 27
+      "value": 28
     },
     {
       "id": "identityPrefixFiles",
@@ -117,7 +117,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "files"
       },
-      "value": 11
+      "value": 12
     },
     {
       "id": "baselineSnapshots",
