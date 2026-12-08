@@ -53,7 +53,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 3
+      "value": 2
     },
     {
       "id": "important",
@@ -62,7 +62,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 3
+      "value": 2
     },
     {
       "id": "globalClasses",

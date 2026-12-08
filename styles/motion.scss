@@ -24,7 +24,7 @@
   .gp-banner,
   .gp-summary,
   .gp-records li {
-    animation: none !important;
+    animation: none;
   }
 
   /* The marquee's own start rule is .mq .mqt, so the reset names the same selector and wins on order. */
