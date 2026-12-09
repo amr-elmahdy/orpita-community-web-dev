@@ -11,7 +11,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 156 | 156 |
-| Lines | 14,587 | 14,587 |
+| Lines | 14,588 | 14,588 |
 | Rules | 2,367 | 2,367 |
 | `!important` | 0 | 18 |
 | Hex colours | 141 | 141 |
@@ -40,7 +40,7 @@ By layer:
 | `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 53 | 6,147 | 0 |
+| `pages/` | 53 | 6,148 | 0 |
 
 <!-- /generated:quality -->
 

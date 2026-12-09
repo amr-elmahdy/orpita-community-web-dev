@@ -32,6 +32,7 @@
   overflow: hidden;
   flex: 0 0 76%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-2;
   align-content: start;
   padding: $space-4 $space-4 $space-3;
@@ -78,18 +79,18 @@
 
 /* The cover zoom is the whole hover, the same 1.07 the games card uses. No lift, no ring, no shadow. */
 @include hover {
-  .sn-pick:hover .sn-pick-poster {
+  .sn-pick:hover .sn-pick-media > img {
     transform: scale(1.07);
   }
 }
 
-.sn-pick:focus-visible .sn-pick-poster {
+.sn-pick:focus-visible .sn-pick-media > img {
   transform: scale(1.07);
 }
 
 @include reduced-motion {
-  .sn-pick:hover .sn-pick-poster,
-  .sn-pick:focus-visible .sn-pick-poster {
+  .sn-pick:hover .sn-pick-media > img,
+  .sn-pick:focus-visible .sn-pick-media > img {
     transform: none;
   }
 }
