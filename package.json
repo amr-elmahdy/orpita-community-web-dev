@@ -10,7 +10,7 @@
     "lint": "eslint . && stylelint \"styles/**/*.scss\" --max-warnings 43",
     "typecheck": "tsc --noEmit && tsc -p identity-src && node scripts/build-identity.mjs",
     "identity": "node scripts/build-identity.mjs",
-    "test": "node scripts/gen-site-map.mjs --check && node content/games/emit-metrics.mjs --check && node scripts/docs-quality.mjs --check && node tests/run.mjs && node tests/pages.mjs && node tests/seasons.mjs && node tests/about.mjs && node tests/gallery.mjs && node tests/info.mjs && node tests/privacy.mjs",
+    "test": "node scripts/gen-site-map.mjs --check && node content/games/emit-metrics.mjs --check && node scripts/docs-quality.mjs --check && node tests/run.mjs && node tests/pages.mjs && node tests/seasons.mjs && node tests/about.mjs && node tests/gallery.mjs && node tests/info.mjs && node tests/privacy.mjs && node tests/motion.mjs",
     "test:rules": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/comment-lifecycle-rules.mjs\"",
     "test:firestore-rules": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/firestore-rules.mjs\"",
     "test:firestore-audit": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/firestore-audit.mjs\"",

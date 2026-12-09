@@ -36,6 +36,14 @@
   }
 }
 
+/* The news and games bands follow their own listings: three up from the same 1000px those grids use,
+   so a card here is the same 329px card as on /en/news/ and /en/games/. */
+@media (min-width: 1000px) {
+  .gm-grid.sn-band-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* A partnership: the name, then what it was. */
 .sn-partner {
   display: grid;
