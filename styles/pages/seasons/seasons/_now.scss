@@ -2,6 +2,9 @@
 /* ===== The season sheet: the season says what it is on one band, no surface and no chips ===== */
 .sn-sheet {
   padding-top: $space-10;
+  /* The approved sheet starts its left column 40px inside the wrap, so the numeral hangs clear of
+     the page edge and the rows line up under the h2's own column. */
+  padding-left: 40px;
 }
 
 /* The kicker: the season's own dates in mono, behind a hairline that runs into it. */
@@ -139,6 +142,10 @@
 }
 
 @include below-tablet {
+  .sn-sheet {
+    padding-left: 0;
+  }
+
   .sn-sheet-kicker {
     margin-bottom: $space-4;
     font-size: 10px;
