@@ -1,58 +1,53 @@
 import type { SeasonView } from "./SeasonTabs";
 
 /**
- * The open season's anchor card: what the season says about itself on the left (its state, the
- * tagline as the page's second heading, the summary and its four numbers) and its poster on the
- * right. A season that has not started yet has no record to summarise, so it shows when it starts,
- * what it holds and the two ways to join it.
+ * The season sheet: one band where the season says what it is. A played season leads with its
+ * numeral, its tagline and summary, its poster in the third column and its numbers as ledger rows;
+ * a season that has not started yet has no record, so its notes become numbered rows instead.
  */
 export default function SeasonNow({ season: s }: { season: SeasonView }) {
-  const record = s.games.length + s.jams.length + s.partners.length + s.articles.length + s.board.length + s.best.length;
-  const numbers = [
-    s.members ? { value: s.members, label: "members" } : null,
-    { value: String(s.games.length), label: "games" },
-    { value: String(s.jams.length), label: "jams" },
-    { value: String(s.articles.length), label: "articles" },
-  ].filter((n): n is { value: string; label: string } => n !== null);
+  const played = s.games.length + s.jams.length + s.articles.length + s.board.length + s.best.length + s.partners.length > 0;
+  const numeral = String(s.number).padStart(2, "0");
+
+  const rows: { k: string; v: string }[] = played
+    ? [
+        s.members ? { k: "Members", v: s.members } : null,
+        { k: "Games", v: String(s.games.length) },
+        { k: "Jams", v: String(s.jams.length) },
+        { k: "Articles", v: String(s.articles.length) },
+      ].filter((r): r is { k: string; v: string } => r !== null)
+    : s.notes.map((note) => {
+        const at = note.indexOf(":");
+        return at > -1 ? { k: note.slice(0, at).trim(), v: note.slice(at + 1).trim() } : { k: note, v: "" };
+      });
 
   return (
-    <div className="sn-now">
-      <div className="sn-now-copy">
-        <div className="sn-chapter-top">
-          <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
+    <div className={played ? "sn-band sn-sheet" : "sn-band sn-sheet sn-sheet-open-season"}>
+      <p className="sn-sheet-kicker">{s.range}</p>
+      <div className={s.poster ? "sn-sheet-open has-media" : "sn-sheet-open"}>
+        <div className="sn-sheet-num" aria-hidden="true">
+          {numeral}
         </div>
-        {record > 0 && <p className="sn-now-range">{s.range}</p>}
-        <h2>{s.tagline}</h2>
-        <p>{s.summary}</p>
-        {record > 0 && (
-          <ul className="sn-stats" aria-label={`${s.label} in numbers`}>
-            {numbers.map((n) => (
-              <li key={n.label}>
-                <b dir="ltr">{n.value}</b>
-                <span>{n.label}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="sn-sheet-copy">
+          <h2>{s.tagline}</h2>
+          <p className="sn-sheet-sum">{s.summary}</p>
+        </div>
+        {s.poster && (
+          <figure className="sn-sheet-media">
+            <img src={s.poster.src} width={s.poster.width} height={s.poster.height} alt={s.poster.alt} loading="lazy" decoding="async" />
+            <figcaption>{s.poster.caption}</figcaption>
+          </figure>
         )}
       </div>
-      {!s.poster && record === 0 && (
-        <div className="sn-now-empty">
-          <p className="sn-now-when">{s.range}</p>
-          {s.notes.length > 0 && (
-            <ul className="sn-chips sn-now-chips">
-              {s.notes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-      {s.poster && (
-        <figure className="sn-poster sn-now-media">
-          <img src={s.poster.src} width={s.poster.width} height={s.poster.height} alt={s.poster.alt} loading="lazy" decoding="async" />
-          <figcaption>{s.poster.caption}</figcaption>
-        </figure>
-      )}
+      <ol className={played ? "sn-sheet-rows sn-sheet-ledger" : "sn-sheet-rows"}>
+        {rows.map((row, i) => (
+          <li key={row.k}>
+            <span className="i">{String(i + 1).padStart(2, "0")}</span>
+            <span className="k">{row.k}</span>
+            <span className="v">{row.v}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

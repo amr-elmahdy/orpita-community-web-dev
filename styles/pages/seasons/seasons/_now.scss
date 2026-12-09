@@ -1,93 +1,196 @@
 @use "../../../base/tokens" as *;
-/* --- The open season's anchor card: copy on the left, its poster on the right --- */
-.sn-now {
-  display: grid;
-  gap: $space-5;
-  padding: $space-5;
-  border-radius: $radius-xl;
-  background: linear-gradient(165deg, $c-violet-850, $c-indigo-950-a95 72%);
-  box-shadow: inset 0 0 0 1px $c-white-50-a10;
+/* ===== The season sheet: the season says what it is on one band, no surface and no chips ===== */
+.sn-sheet {
+  padding-top: $space-10;
 }
 
-@include tablet-up {
-  .sn-now {
-    padding: $space-6;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: $space-7;
-    align-items: start;
-  }
-
-  /* A season with no poster yet keeps the whole width for its copy and its two actions. */
-  .sn-now-wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* The poster keeps the width it had in the chapter head, and no more. */
-  .sn-now-media {
-    max-width: 340px;
-    justify-self: end;
-  }
-}
-
-.sn-now-copy {
-  display: grid;
+/* The kicker: the season's own dates in mono, behind a hairline that runs into it. */
+.sn-sheet-kicker {
+  display: flex;
+  align-items: center;
   gap: $space-3;
-  align-content: start;
-}
-
-.sn-now-range {
-  margin: 0;
+  margin: 0 0 20px;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-2xs;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
 }
 
-.sn-now-copy p {
+.sn-sheet-kicker:before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: color-mix(in srgb, var(--mute) 70%, transparent);
+}
+
+/* The open row: the hanging numeral, the copy, and the poster in the third column when there is one. */
+.sn-sheet-open {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 0 36px;
+  align-items: start;
+}
+
+.sn-sheet-open.has-media {
+  grid-template-columns: 132px minmax(0, 1fr) 288px;
+}
+
+.sn-sheet-num {
+  margin-top: -8px;
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: 118px;
+  font-weight: 650;
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--v4) 32%, transparent);
+}
+
+.sn-sheet-copy h2 {
   margin: 0;
-  max-width: 68ch;
-  font-size: $fs-base;
+  font-size: $fs-h2;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  /* Tighter than the shared band heading's 1.15: the sheet's h2 is the approved sheet's own measure,
+     and at 52px the difference is the 53px line the mockup sets against the site's 59.8px. */
+  line-height: 1.02;
+  max-width: 19ch;
+  text-wrap: balance;
+  color: var(--v5);
+}
+
+.sn-sheet-sum {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 17px;
   line-height: 1.7;
   color: var(--mute);
 }
 
-/* A season that has not started yet: when it runs, what it holds, and the two ways in. */
-.sn-now-empty {
-  display: grid;
-  gap: $space-4;
+.sn-sheet-media {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+}
+
+.sn-sheet-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.sn-sheet-media figcaption {
   margin-top: $space-2;
-}
-
-/* The notes stack under the date tile so the column is filled, not one chip and air. */
-.sn-now-chips {
-  flex-direction: column;
-  align-items: stretch;
-  margin: 0;
-}
-
-.sn-now-chips li {
-  border-radius: $radius-lg;
-}
-
-/* The next season has no poster yet: the date takes the poster's place, so the card closes. */
-.sn-now-when {
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: $space-6 $space-4;
-  border-radius: $radius-lg;
-  background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
-  box-shadow: inset 0 0 0 1px $c-white-50-a08;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-md;
-  line-height: 1.5;
-  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* The rows: numbered, on hairlines, with the label and the value in their own columns. */
+.sn-sheet-rows {
+  margin: $space-6 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.sn-sheet-rows li {
+  display: grid;
+  grid-template-columns: 132px 290px minmax(0, 1fr);
+  gap: 0 36px;
+  align-items: baseline;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sn-sheet-rows .i {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+}
+
+.sn-sheet-rows .k {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--v5);
 }
 
-.sn-now-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-2;
+.sn-sheet-rows .v {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+/* A played season's rows are a ledger: the numbers run to the wrap's right edge in mono. */
+.sn-sheet-ledger .v {
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: $fs-md;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--v5);
+}
+
+@include below-tablet {
+  .sn-sheet-kicker {
+    margin-bottom: $space-4;
+    font-size: 10px;
+  }
+
+  .sn-sheet-open,
+  .sn-sheet-open.has-media {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-3;
+  }
+
+  .sn-sheet-num {
+    margin: 0 0 $space-2;
+    font-size: 62px;
+    line-height: 0.8;
+  }
+
+  .sn-sheet-copy h2 {
+    font-size: $fs-2xl;
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+  }
+
+  .sn-sheet-sum {
+    margin-top: $space-3;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .sn-sheet-media {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 320px;
+  }
+
+  .sn-sheet-rows li {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px $space-3;
+    padding: 14px 0;
+  }
+
+  .sn-sheet-rows .k {
+    font-size: $fs-md;
+  }
+
+  .sn-sheet-rows .v {
+    grid-column: 2;
+    font-size: $fs-base;
+  }
+
+  .sn-sheet-ledger .v {
+    justify-self: start;
+    text-align: left;
+  }
 }
