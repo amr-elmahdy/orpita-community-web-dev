@@ -5,6 +5,7 @@
   /* The approved sheet starts its left column 40px inside the wrap, so the numeral hangs clear of
      the page edge and the rows line up under the h2's own column. */
   padding-left: 40px;
+  padding-right: 40px;
 }
 
 /* The kicker: the season's own dates in mono, behind a hairline that runs into it. */
@@ -144,6 +145,7 @@
 @include below-tablet {
   .sn-sheet {
     padding-left: 0;
+    padding-right: 0;
   }
 
   .sn-sheet-kicker {

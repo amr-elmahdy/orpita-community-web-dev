@@ -18,7 +18,11 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
       ].filter((r): r is { k: string; v: string } => r !== null)
     : s.notes.map((note) => {
         const at = note.indexOf(":");
-        return at > -1 ? { k: note.slice(0, at).trim(), v: note.slice(at + 1).trim() } : { k: note, v: "" };
+        if (at > -1) return { k: note.slice(0, at).trim(), v: note.slice(at + 1).trim() };
+        // A note with no colon ("Joining opens at the season start.") splits at the
+        // first " at " so the phrase stays in the value column, as the sheet shows.
+        const clause = note.indexOf(" at ");
+        return clause > -1 ? { k: note.slice(0, clause).trim(), v: note.slice(clause + 1).trim() } : { k: note, v: "" };
       });
 
   return (
