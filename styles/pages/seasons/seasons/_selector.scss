@@ -59,6 +59,7 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 9;
+  width: calc(100% + #{$space-4} * 2);
   margin: calc(-1 * #{$space-4}) calc(-1 * #{$space-4}) $space-3;
   background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
   overflow: hidden;
