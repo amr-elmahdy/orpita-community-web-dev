@@ -26,11 +26,12 @@
   color: var(--v5);
 }
 
-/* Best members: the posters Amr sent, shown as-is (never stretched or recropped). */
+/* Best members: the posters Amr sent, shown as-is (never stretched or recropped), on the board
+   card's own geometry so the two cards measure the same box. */
 .sn-best-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-3;
+  gap: $space-4;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -43,6 +44,8 @@
 
 .sn-best-card {
   margin: 0;
+  height: 100%;
+  padding-bottom: $space-3;
   border-radius: $radius-lg;
   overflow: hidden;
   background: $c-indigo-950;
@@ -56,25 +59,30 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 720 / 766;
+  object-fit: cover;
 }
 
 .sn-best-card figcaption {
   display: flex;
   flex-direction: column;
   gap: $space-1;
-  padding: $space-2 $space-3 $space-3;
+  padding: $space-3 $space-3 0;
 }
 
 .sn-best-name {
   font-family: var(--font-display, Sora, sans-serif);
   font-size: $fs-base;
-  font-weight: 650;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: color-mix(in srgb, var(--ink) 100%, transparent);
 }
 
 .sn-best-track {
   font-size: $fs-xs;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--mute);
 }
 
@@ -95,6 +103,10 @@
 @media (min-width: 1000px) {
   .sn-best-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sn-best-name {
+    font-size: $fs-md;
   }
 
   /* Nine in three columns already close as 3+3+3; the last one keeps its own cell. */

@@ -64,10 +64,6 @@
     flex: none;
     padding: $space-4 $space-4 $space-4;
   }
-
-  .sn-pick-media {
-    height: 210px;
-  }
 }
 
 @include reduced-motion {

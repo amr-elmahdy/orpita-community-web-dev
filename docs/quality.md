@@ -11,7 +11,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 156 | 156 |
-| Lines | 14,588 | 14,588 |
+| Lines | 14,597 | 14,597 |
 | Rules | 2,367 | 2,367 |
 | `!important` | 0 | 18 |
 | Hex colours | 141 | 141 |
@@ -19,7 +19,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | `rgba()` | 3 | 3 |
 | Token references | 697 | 697 |
 | Distinct font sizes | 55 | 55 |
-| Font sizes in px | 298 | 298 |
+| Font sizes in px | 299 | 299 |
 | Distinct radii | 16 | 16 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 10 | 10 |
@@ -40,7 +40,7 @@ By layer:
 | `home/` | 21 | 1,051 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 53 | 6,148 | 0 |
+| `pages/` | 53 | 6,157 | 0 |
 
 <!-- /generated:quality -->
 
