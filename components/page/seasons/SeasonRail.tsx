@@ -50,6 +50,16 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
     }
   };
 
+  /* The rail's one meta line: the dates, then the counts joined the way the card prints them. */
+  const countsOf = (s: (typeof seasons)[number]) =>
+    [
+      s.games.length > 0 ? count(s.games.length, "game", "games") : "",
+      s.jams.length > 0 ? count(s.jams.length, "jam", "jams") : "",
+      s.articles.length > 0 ? count(s.articles.length, "read", "reads") : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
   return (
     <div className="sn-rail" role="tablist" aria-label="Seasons">
       {seasons.map((s, i) => (
@@ -68,7 +78,7 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
           onClick={() => onPick(s.number)}
           onKeyDown={(e) => onKey(e, i)}
         >
-          <span className="sn-pick-media">
+          <span className="sn-pick-cover">
             {s.poster ? (
               <img
                 className="sn-pick-poster"
@@ -83,18 +93,15 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
             ) : (
               <img className="sn-pick-mark" src={BRAND_MARK} width={686} height={669} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             )}
-          </span>
-          <span className="sn-pick-top">
-            <span className="mono">{s.label}</span>
             <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
           </span>
-          <span className="sn-pick-tag">{s.tagline}</span>
-          <span className="sn-pick-range">{s.range}</span>
-          <span className="sn-pick-stats">
-            {s.games.length > 0 && <span>{count(s.games.length, "game", "games")}</span>}
-            {s.jams.length > 0 && <span>{count(s.jams.length, "jam", "jams")}</span>}
-            {s.articles.length > 0 && <span>{count(s.articles.length, "read", "reads")}</span>}
-            {s.games.length === 0 && s.jams.length === 0 && <span>Starting soon</span>}
+          <span className="sn-pick-body">
+            <span className="sn-pick-title">{s.label}</span>
+            <span className="sn-pick-tag">{s.tagline}</span>
+            <span className="sn-pick-meta">
+              <span className="sn-pick-when">{s.range}</span>
+              <span className="sn-pick-counts">{countsOf(s)}</span>
+            </span>
           </span>
         </button>
       ))}
