@@ -68,6 +68,15 @@
   flex-direction: column;
   gap: $space-1;
   padding: $space-3 $space-3 0;
+  /* The board card carries a socials row this data does not have. Holding the same copy block height
+     keeps both cards the same box: 453 against the board's 453 at 1360, 282 at 390. */
+  min-height: 91px;
+}
+
+@include below-tablet {
+  .sn-best-card figcaption {
+    min-height: 88px;
+  }
 }
 
 .sn-best-name {
