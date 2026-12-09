@@ -31,11 +31,8 @@
   position: relative;
   overflow: hidden;
   flex: 0 0 76%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: $space-2;
-  align-content: start;
-  padding: $space-4 $space-4 $space-3;
+  display: block;
+  padding: 0;
   border: 0;
   border-radius: $radius-xl;
   background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
@@ -48,50 +45,113 @@
   transition: box-shadow 0.22s ease;
 }
 
-.sn-pick > * {
+/* The cover is full-bleed and 16:9. A poster fills it and is cropped from the top; a season with no
+   poster shows the brand mark at 44% of the cover, contained, never stretched. */
+.sn-pick-cover {
   position: relative;
-}
-
-/* The card's media: the season's poster, or the brand mark until the season has one. A poster fills
-   the 16:9 box and is cropped from the top, the same as the news and games covers. */
-.sn-pick-media {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  width: calc(100% + #{$space-4} * 2);
-  margin: calc(-1 * #{$space-4}) calc(-1 * #{$space-4}) $space-3;
-  background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
   overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
 }
 
-.sn-pick-poster {
+.sn-pick-cover > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 0%;
   transition: transform 1s var(--ease, ease);
 }
 
-.sn-pick-mark {
-  width: 150px;
+.sn-pick-cover > .sn-pick-mark {
+  width: 44%;
   height: auto;
+  object-fit: contain;
 }
 
-/* The cover zoom is the whole hover, the same 1.07 the games card uses. No lift, no ring, no shadow. */
+/* The state badge sits in the cover's corner on the news card's chip metrics, scoped here so the
+   anchor card's own badge keeps its look. */
+.sn-pick .sn-badge {
+  position: absolute;
+  right: $space-3;
+  top: $space-3;
+  z-index: $z-raised;
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+  background: $c-violet-850;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: $fs-xs;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+  text-transform: none;
+  color: $c-violet-150-a84;
+}
+
+.sn-pick .sn-badge.next {
+  background: $c-violet-850;
+  color: $c-violet-150-a84;
+}
+
+.sn-pick-body {
+  display: grid;
+  gap: 6px;
+  padding: 14px 14px 13px;
+}
+
+.sn-pick-title {
+  font-family: var(--font-display, Sora, sans-serif);
+  font-size: $fs-lg;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--v5);
+}
+
+.sn-pick-tag {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: $fs-base;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.sn-pick-counts:not(:empty):before {
+  content: " · ";
+}
+
+.sn-pick-meta {
+  margin-top: 2px;
+  font-size: $fs-xs;
+  line-height: 1.65;
+  color: $c-violet-150-a84;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The cover zoom is the whole hover, at the same 1.07 the news and games cards use. No lift, no ring,
+   no shadow change; the open card's own ring lives on .sn-pick.on. */
 @include hover {
-  .sn-pick:hover .sn-pick-media > img {
+  .sn-pick:hover .sn-pick-cover > img {
     transform: scale(1.07);
   }
 }
 
-.sn-pick:focus-visible .sn-pick-media > img {
+.sn-pick:focus-visible .sn-pick-cover > img {
   transform: scale(1.07);
 }
 
 @include reduced-motion {
-  .sn-pick:hover .sn-pick-media > img,
-  .sn-pick:focus-visible .sn-pick-media > img {
+  .sn-pick:hover .sn-pick-cover > img,
+  .sn-pick:focus-visible .sn-pick-cover > img {
     transform: none;
   }
 }
@@ -106,46 +166,8 @@
   outline-offset: 2px;
 }
 
-.sn-pick-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-2;
-}
-
-.sn-pick-tag {
-  font-family: var(--font-display, Sora, sans-serif);
-  font-size: $fs-lg;
-  font-weight: 800;
-  line-height: 1.05;
-  color: var(--v5);
-}
-
-.sn-pick-range {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-2xs;
-  letter-spacing: 0.04em;
-  color: var(--mute);
-}
-
-.sn-pick-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-1 $space-3;
-  margin-top: $space-1;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-2xs;
-  letter-spacing: 0.03em;
-  color: $c-violet-200-a56;
-}
-
-.sn-pick-stats span:before {
-  content: "·";
-  margin-right: $space-1;
-  color: var(--accent);
-}
-
-.sn-pick-stats span:first-child:before {
-  content: "";
-  margin: 0;
+@include below-tablet {
+  .sn-pick-counts {
+    display: none;
+  }
 }
