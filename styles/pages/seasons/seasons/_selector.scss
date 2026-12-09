@@ -36,28 +36,28 @@
   align-content: start;
   padding: $space-4 $space-4 $space-3;
   border: 0;
-  border-radius: $radius-lg;
-  background: linear-gradient(165deg, $c-violet-850, $c-indigo-950-a95 75%);
-  box-shadow: inset 0 0 0 1px $c-white-50-a08;
+  border-radius: $radius-xl;
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  box-shadow: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
   scroll-snap-align: start;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: box-shadow 0.22s ease;
 }
 
 .sn-pick > * {
   position: relative;
 }
 
-/* The card's media: the season's poster, or the brand mark until the season has one. The poster is
-   contained, never cropped or stretched, so it renders narrower than the card. */
+/* The card's media: the season's poster, or the brand mark until the season has one. A poster fills
+   the 16:9 box and is cropped from the top, the same as the news and games covers. */
 .sn-pick-media {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 190px;
+  aspect-ratio: 16 / 9;
   margin: calc(-1 * #{$space-4}) calc(-1 * #{$space-4}) $space-3;
   background: radial-gradient(120% 100% at 50% 0%, $c-violet-750-a92, $c-indigo-950-a95 70%);
   overflow: hidden;
@@ -68,6 +68,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
+  transition: transform 1s var(--ease, ease);
 }
 
 .sn-pick-mark {
@@ -75,9 +76,22 @@
   height: auto;
 }
 
-.sn-pick:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 0 0 0 1px $c-violet-400-a35, 0 14px 34px $c-violet-950-a50;
+/* The cover zoom is the whole hover, the same 1.07 the games card uses. No lift, no ring, no shadow. */
+@include hover {
+  .sn-pick:hover .sn-pick-poster {
+    transform: scale(1.07);
+  }
+}
+
+.sn-pick:focus-visible .sn-pick-poster {
+  transform: scale(1.07);
+}
+
+@include reduced-motion {
+  .sn-pick:hover .sn-pick-poster,
+  .sn-pick:focus-visible .sn-pick-poster {
+    transform: none;
+  }
 }
 
 .sn-pick.on {
@@ -99,9 +113,9 @@
 
 .sn-pick-tag {
   font-family: var(--font-display, Sora, sans-serif);
-  font-size: $fs-md;
-  font-weight: 650;
-  line-height: 1.3;
+  font-size: $fs-lg;
+  font-weight: 800;
+  line-height: 1.05;
   color: var(--v5);
 }
 
