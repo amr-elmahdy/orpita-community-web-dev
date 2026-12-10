@@ -67,6 +67,8 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           </div>
         </section>
 
+        <ApplySteps />
+
         <section className="season-cycle" id="how-season">
           <div className="wrap">
             <div className="work-heading how-heading">
@@ -85,8 +87,6 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
             <CommitteeBoard />
           </div>
         </section>
-
-        <ApplySteps />
 
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
