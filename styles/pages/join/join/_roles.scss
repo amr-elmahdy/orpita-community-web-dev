@@ -39,7 +39,8 @@
 }
 .as-step h3 {
   margin: 0 0 $space-3;
-  font-size: $fs-md;
+  font-size: $fs-lg;
+  font-weight: 800;
   color: var(--v5);
 }
 .as-body {
@@ -67,12 +68,14 @@
 
 @include desktop-up {
   .jn-apply {
-    min-height: 540px;
     padding-top: $space-8;
     padding-bottom: $space-8;
   }
   .jn-apply-lead {
     margin-bottom: $space-6;
+  }
+  .as-cta {
+    min-height: 44px;
   }
   .as-step {
     padding-right: $space-4;
