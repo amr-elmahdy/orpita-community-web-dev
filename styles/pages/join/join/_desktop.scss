@@ -22,10 +22,12 @@
     padding: $space-5;
   }
 
-  /* Committees: wider strip, panel with the art beside the copy. */
+  /* Committees: one row of tabs, one panel with the name on top of it. */
   .cb-tabs {
-    margin: 0 0 -1px;
-    padding: 0;
+    margin-right: -$radius-lg;
+    margin-bottom: -1px;
+    margin-left: -$radius-lg;
+    padding: 0 $radius-lg;
   }
   .cb-tab {
     height: 56px;
@@ -42,38 +44,11 @@
     max-width: 240px;
   }
   .cb-panel {
-    padding: $space-7 $space-7 $space-7;
+    padding: $space-7;
     border-radius: $radius-lg;
   }
   .cb-panel-inner {
-    grid-template-columns: 132px minmax(0, 1fr) minmax(0, 290px);
-    align-items: center;
-    gap: $space-7;
-  }
-  .cb-panel-art {
-    width: 132px;
-    height: 132px;
-    border-radius: $radius-xl;
-  }
-  .cb-panel-art svg {
-    width: 24px;
-    height: 24px;
-  }
-  
-  .cb-panel p {
-    font-size: $fs-base;
-    max-width: 56ch;
-  }
-  .cb-min {
-    margin: 0;
-    align-self: stretch;
-    display: grid;
-    align-content: center;
-    padding: $space-4 $space-5;
-    border-top: 0;
-    border-radius: $radius-lg;
-    background: $c-white-50-a02;
-    box-shadow: inset 0 0 0 1px $c-white-50-a08;
+    gap: $space-5;
   }
   .jn-faq-a p {
     padding: 0 $space-6 $space-5 $space-8;

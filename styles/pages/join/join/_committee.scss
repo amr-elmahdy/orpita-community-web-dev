@@ -1,10 +1,15 @@
 @use "../../../base/tokens" as *;
-/* ===== committees: icon tabs over one shared panel ===== */
+/* ===== committees: icon tabs over one shared panel =====
+   The strip is one row at every width and scrolls sideways on a phone instead of
+   wrapping. The open tab widens, curls into the panel with the same radius the panel
+   uses, and the panel below it holds the whole committee: the name on top, then the
+   season line, the three things you actually do, what you need to start and the tools. */
 .jn-roles .section-title,
 .jn-faq .section-title {
   margin-bottom: $space-6;
 }
 .cb {
+  position: relative;
   display: grid;
   gap: 0;
 }
@@ -14,9 +19,22 @@
   display: flex;
   align-items: flex-end;
   gap: $space-1;
-  margin: 0 0 -1px;
-  padding: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: $radius-lg;
+  scrollbar-width: none;
+  /* The negative margin cancels the padding, so the first tab still lines up with the
+     heading and the open tab's curl has room to draw on both sides. */
+  margin-right: -$radius-lg;
+  margin-bottom: -1px;
+  margin-left: -$radius-lg;
+  padding: 0 $radius-lg;
+}
+.cb-tabs::-webkit-scrollbar {
+  display: none;
 }
 .cb-tab {
   position: relative;
@@ -27,7 +45,7 @@
   height: 48px;
   padding: 0 $space-3;
   border: 0;
-  border-radius: $radius-md $radius-md 0 0;
+  border-radius: $radius-lg $radius-lg 0 0;
   background: $c-white-50-a02;
   color: $c-purple-200;
   cursor: pointer;
@@ -76,67 +94,177 @@
   margin-left: $space-2;
   opacity: 1;
 }
-/* The open tab curls into the panel's top edge: concave cuts either side of it. */
+/* The open tab curls into the panel's top edge with the panel's own radius. */
 .cb-tab[data-active="true"]::before,
 .cb-tab[data-active="true"]::after {
   content: "";
   position: absolute;
   bottom: 0;
-  width: 14px;
-  height: 14px;
+  width: $radius-lg;
+  height: $radius-lg;
   background: var(--bg);
   pointer-events: none;
 }
 .cb-tab[data-active="true"]::before {
-  left: -14px;
-  border-bottom-right-radius: 12px;
+  left: (-$radius-lg);
+  border-bottom-right-radius: $radius-lg;
 }
 .cb-tab[data-active="true"]::after {
-  right: -14px;
-  border-bottom-left-radius: 12px;
+  right: (-$radius-lg);
+  border-bottom-left-radius: $radius-lg;
+}
+/* Where the open tab reaches the panel's own edge, the panel squares that corner and the
+   tab drops its curl on that side, so the surface meets in one straight line. */
+.cb[data-edge="start"] .cb-panel {
+  border-top-left-radius: 0;
+}
+.cb[data-edge="start"] .cb-tab[data-active="true"]::before {
+  display: none;
 }
 .cb-panel {
   position: relative;
   padding: $space-5 $space-4;
   border-radius: $radius-lg;
   background: $c-violet-900;
+  min-height: var(--cb-panel-min, 0);
+}
+.cb-panel[hidden] {
+  display: none;
+}
+.cb-panel:not([hidden]) {
+  animation: cb-reveal 0.35s ease both;
+}
+@keyframes cb-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@include reduced-motion {
+  .cb-panel:not([hidden]) {
+    animation: none;
+  }
 }
 .cb-panel-inner {
   display: grid;
   gap: $space-4;
 }
-.cb-panel-art {
+/* The name sits on top of the panel at every width. */
+.cb-head {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding-bottom: $space-3;
+  border-bottom: 1px solid var(--line);
+}
+.cb-art {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: $radius-lg;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
   color: $c-violet-350;
   background: linear-gradient(150deg, $c-white-50-a06, $c-purple-400-a02);
   box-shadow: inset 0 0 0 1px $c-white-50-a10;
 }
-.cb-panel-art svg {
-  width: 24px;
-  height: 24px;
+.cb-art svg {
+  width: 20px;
+  height: 20px;
 }
-
-.cb-panel p {
+.cb-head h3 {
   margin: 0;
-  font-size: $fs-base;
-  line-height: 1.7;
+  font-size: clamp(22px, 5.4vw, 28px);
+  line-height: 1.15;
+  color: var(--v5);
+}
+.cb-line {
+  margin: 0;
+  max-width: 62ch;
+  font-size: $fs-lg;
+  line-height: 1.6;
   color: $c-violet-250;
 }
-.cb-min {
-  margin: $space-3 0 0;
-  padding-top: $space-3;
+.cb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: $space-6;
+  align-items: start;
+}
+.cb-label {
+  margin: 0 0 $space-2;
+  font: 600 $fs-xs/1.4 $font-mono;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $c-purple-200;
+}
+.cb-do ul {
+  display: grid;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-do li {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $c-violet-250;
+}
+.cb-do li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: $c-violet-450;
+}
+.cb-side {
+  display: grid;
+  gap: $space-4;
+  border-left: 1px solid var(--line);
+  padding-left: $space-5;
+}
+.cb-fact + .cb-fact {
   border-top: 1px solid var(--line);
+  padding-top: $space-4;
+}
+.cb-text {
+  margin: 0;
   font-size: $fs-base;
   line-height: 1.6;
   color: $c-violet-375;
 }
-.cb-min strong {
-  display: block;
-  margin-bottom: $space-1;
-  font-weight: 600;
-  color: $c-purple-200;
+@include below-tablet {
+  .cb-panel {
+    padding: $space-4 $space-4 $space-5;
+  }
+  .cb-art {
+    width: 36px;
+    height: 36px;
+  }
+  .cb-art svg {
+    width: 18px;
+    height: 18px;
+  }
+  .cb-line {
+    font-size: 16px;
+  }
+  .cb-body {
+    grid-template-columns: 1fr;
+    gap: $space-4;
+  }
+  .cb-side {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: $space-4;
+  }
 }
