@@ -1,4 +1,6 @@
-/** Copy for the Join page: the role lines and the FAQ. */
+import { SITE } from "@/lib/origin";
+
+/** Copy for the Join page: the role lines, the showcase, the socials and the FAQ. */
 
 export interface Faq {
   q: string;
@@ -18,6 +20,16 @@ export const roleBlurbs: string[] = [
   "Connects Orpita outward, and builds ties beyond the community it already has.",
   "Keeps projects moving and unblocked, and holds the plan together.",
 ];
+
+/** The socials the Join page sends questions to, read from the site's own list in lib/origin,
+    so a profile that changes there changes here too. */
+export const JOIN_SOCIALS = {
+  discord: SITE.discord.invite,
+};
+
+/** The games the Join page shows as proof of the work. Slugs only: the card, the numbers and
+    the jam record all come from content/games, the same source the games pages read. */
+export const showcaseGames: string[] = ["the-last-lantern", "catastrophe", "rewind"];
 
 export const faqs: Faq[] = [
   {

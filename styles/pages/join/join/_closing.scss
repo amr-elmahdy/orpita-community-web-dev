@@ -22,3 +22,29 @@
   color: var(--mute);
 }
 
+
+.jn-close-meta {
+  margin: 0;
+  font: 500 12px/1.4 $font-mono;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $c-violet-375;
+}
+
+@include desktop-up {
+  .jn-close-box {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: $space-8;
+    align-items: start;
+  }
+  .jn-close-box > .section-title,
+  .jn-close-line,
+  .jn-close-meta {
+    grid-column: 1;
+  }
+  .jn-close-box > .btn {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+}

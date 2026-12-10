@@ -90,47 +90,49 @@
 }
 
 @media (max-width: 767px) {
+  /* The steps read as one vertical path on a phone: number in the margin, words beside it.
+     No fixed height and no horizontal rail, so nothing is cut off and nothing has to be swiped. */
   .jn-apply {
-    height: 430px;
-    padding-top: $space-5;
-    padding-bottom: $space-5;
-    overflow: hidden;
-  }
-  .jn-apply-lead {
-    margin-bottom: $space-5;
+    height: auto;
+    overflow: visible;
   }
   .jn-apply .wrap {
-    padding-right: 0;
+    padding-right: inherit;
   }
   .as-track {
-    display: flex;
-    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .as-track::-webkit-scrollbar {
-    display: none;
+    width: auto;
+    overflow: visible;
+    scroll-snap-type: none;
   }
   .as-step,
   .as-step:first-child {
-    box-sizing: border-box;
-    flex: 0 0 82%;
-    min-height: 230px;
-    padding: 0 $space-3 0 $space-3;
-    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      "num title"
+      ".   body";
+    flex: none;
+    width: auto;
+    min-height: 0;
+    padding: $space-5 0;
+    border-left: 0;
+    scroll-snap-align: none;
   }
   .as-step + .as-step {
-    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
-  .as-step:first-child {
-    padding-left: $space-3;
-    border-left: 1px solid var(--line);
+  .as-index {
+    grid-area: num;
+    margin: 0;
   }
   .as-step h3 {
-    margin-bottom: $space-2;
+    grid-area: title;
+    margin: 0 0 $space-3;
+  }
+  .as-body {
+    grid-area: body;
   }
 }
