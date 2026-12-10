@@ -22,34 +22,6 @@
     padding: $space-5;
   }
 
-  /* Committees: one row of tabs, one panel with the name on top of it. */
-  .cb-tabs {
-    margin-right: -$radius-lg;
-    margin-bottom: -1px;
-    margin-left: -$radius-lg;
-    padding: 0 $radius-lg;
-  }
-  .cb-tab {
-    height: 56px;
-    padding: 0 $space-3;
-  }
-  .cb-ico svg {
-    width: 24px;
-    height: 24px;
-  }
-  .cb-name {
-    font-size: $fs-base;
-  }
-  .cb-tab[data-active="true"] .cb-name {
-    max-width: 240px;
-  }
-  .cb-panel {
-    padding: $space-7;
-    border-radius: $radius-lg;
-  }
-  .cb-panel-inner {
-    gap: $space-5;
-  }
   .jn-faq-a p {
     padding: 0 $space-6 $space-5 $space-8;
   }

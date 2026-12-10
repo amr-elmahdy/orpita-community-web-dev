@@ -29,14 +29,14 @@ export const applySteps: ApplyStep[] = [
     key: "committee",
     title: "Find your committee",
     text: [
-      "Look through the committees, read what each one needs, and pick the one that fits you. If you have a question before you apply, ask us on ",
+      "Look through the roles, see what each one is for, and pick the one that fits you. If you have a question before you apply, ask us on ",
       { label: "Discord", href: SITE.discord.invite },
       " or ",
       { label: "Instagram", href: socialUrl("Instagram") },
       " and we will answer.",
     ],
-    cta: "See the committees",
-    href: "#roles",
+    cta: "See the roles",
+    href: "#who-can-join",
   },
   {
     key: "apply",

@@ -5,9 +5,11 @@ import Arrow from "../../shared/Arrow";
 import WorkCycle from "../../shared/WorkCycle";
 import WorkMascot from "../../shared/WorkMascot";
 import ApplySteps from "./ApplySteps";
-import CommitteeBoard from "./CommitteeBoard";
 import Countdown from "./Countdown";
 import Faq from "./Faq";
+import HowWeWork from "../../shared/HowWeWork";
+import RoleGroups from "./RoleGroups";
+import { roleBlurbs } from "@/content/join";
 
 /** The old Orpita application form on Tally, still the live intake. */
 const APPLY_URL = "https://tally.so/r/Ekd5V2";
@@ -23,7 +25,7 @@ const ALTERNATIVES = [
   },
 ];
 
-/** Join page: how to apply, the season cycle, the committees and the FAQ. */
+/** Join page: how to apply, the season cycle, who can join and the FAQ. */
 export default function JoinPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const t = messages.how;
   return (
@@ -40,7 +42,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
             <div className="jn-hero-actions">
               <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">{`${messages.copy.joinCta} `}<Arrow />
               </a>
-              <a className="btn s" href="#roles">{messages.copy.joinCommittees}</a>
+              <a className="btn s" href="#who-can-join">{messages.copy.joinCommittees}</a>
             </div>
           </div>
         </header>
@@ -80,13 +82,13 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           </div>
         </section>
 
-        <section className="jn-sec jn-roles" id="roles" aria-labelledby="jn-roles-title">
-          <div className="wrap">
-            <h2 className="section-title" id="jn-roles-title">{messages.copy.joinCommitteesTitle}</h2>
-            <p className="jn-sec-lead">{messages.copy.joinCommitteesLead}</p>
-            <CommitteeBoard />
-          </div>
-        </section>
+        <HowWeWork
+          locale={locale}
+          messages={messages}
+          cycle={false}
+          cta={false}
+          grid={<RoleGroups labels={messages.how.roles} newTag={messages.how.newTag} blurbs={roleBlurbs} />}
+        />
 
         <section className="jn-sec jn-faq" id="faq" aria-labelledby="jn-faq-title">
           <div className="wrap">
