@@ -68,9 +68,56 @@
   }
 }
 
-/* Records: the shared Records component, the same block the game pages draw. Only the space
-   above it is set here. */
+/* Records: the shared Records component, the same block the game pages draw. Two records on a
+   four-column strip left half the row empty, so here the two cards take a column each and turn
+   their badge sideways, which fills the width the section already has. */
 .jn-show .gp-records {
   margin-top: $space-6;
+}
+.jn-show .gp-records ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@include below-tablet {
+  /* One card per row on a phone: two columns squeeze the badge and the name into nothing. */
+  .jn-show .gp-records ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.jn-show .gp-records li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "badge name"
+    "badge rank";
+  align-items: center;
+  column-gap: $space-4;
+  row-gap: $space-1;
+  text-align: left;
+  padding: $space-3 $space-4;
+}
+/* The badge is a third of its game-page size here, so it needs its own box: the wreath's inner
+   text is absolutely placed and would otherwise centre against the whole card. */
+.jn-show .gp-records li > .gp-wreath {
+  grid-area: badge;
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner small {
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner b {
+  font-size: 20px;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner em {
+  font-size: 8px;
+}
+.jn-show .gp-records li > .gp-record-name {
+  grid-area: name;
+}
+.jn-show .gp-records li > .gp-record-rank {
+  grid-area: rank;
 }
 

@@ -14,8 +14,6 @@ export type HeroStat = {
 
 type Props = {
   locale: Locale;
-  /** The "back home" label the page already carries in its messages. */
-  homeLabel: string;
   title: string;
   /** One line under the title saying what the page holds. */
   intro: ReactNode;
@@ -25,9 +23,9 @@ type Props = {
 };
 
 /** Header of the overview pages (Games, News and Seasons): the shared page hero, one intro line and the numbers row. */
-export default function OverviewHero({ locale, homeLabel, title, intro, introClassName = "gm-intro", stats }: Props) {
+export default function OverviewHero({ locale, title, intro, introClassName = "gm-intro", stats }: Props) {
   return (
-    <PageHero locale={locale} homeLabel={homeLabel} title={title}>
+    <PageHero locale={locale} title={title}>
       <p className={introClassName}>{intro}</p>
       <ul className="gm-hero-stats">
         {stats.map((stat) => (

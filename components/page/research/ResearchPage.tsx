@@ -13,7 +13,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
   return (
     <>
       <PageShell locale={locale} messages={messages} mainClassName="cp gm rs">
-        <PageHero locale={locale} homeLabel={messages.pages.home} title="Game industry research">
+        <PageHero locale={locale} title="Game industry research">
             <p className="gm-intro">Market studies and a closer look at what players want from the games we make.</p>
           </PageHero>
 

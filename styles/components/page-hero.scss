@@ -78,11 +78,6 @@
   color: $c-white-50;
 }
 
-.gm-hero .ar-back {
-  position: static;
-  margin-bottom: $space-2;
-}
-
 @include desktop-up {
   .gm-hero {
       padding-top: 140px;

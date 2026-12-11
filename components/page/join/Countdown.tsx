@@ -15,7 +15,7 @@ function remaining() {
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** Live countdown to the season start. Shows dashes until the first client tick. */
+/** Live countdown to the application deadline. Shows dashes until the first client tick. */
 export default function Countdown() {
   const [left, setLeft] = useState<ReturnType<typeof remaining> | null>(null);
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function Countdown() {
     { key: "seconds", value: left ? two(left.seconds) : "--", label: "Seconds" },
   ];
   return (
-    <div className="jn-clock" role="timer" aria-label="Time left until Season 3 starts">
+    <div className="jn-clock" role="timer" aria-label="Time left until applications for Season 3 close">
       {units.map((u) => (
         <div className={`jn-unit jn-${u.key}`} key={u.key}>
           <b dir="ltr">{u.value}</b>

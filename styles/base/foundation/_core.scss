@@ -69,7 +69,7 @@ h3,
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
-body[data-ui="identity"] h3 {
+body[data-ui="identity"] h3:not(.section-title) {
   color: var(--v5);
 }
 .wrap {

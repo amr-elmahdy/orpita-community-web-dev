@@ -61,7 +61,6 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
       <PageShell locale={locale} messages={messages} path="seasons/" mainClassName="cp gm sn">
         <OverviewHero
           locale={locale}
-          homeLabel={messages.pages.home}
           title="Seasons of Orpita"
           introClassName="sn-lead"
           intro={

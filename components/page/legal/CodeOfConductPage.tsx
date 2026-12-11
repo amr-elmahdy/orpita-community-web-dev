@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export default function CodeOfConductPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
-      <PageHero locale={locale} homeLabel={messages.pages.home} title="Code of Conduct">
+      <PageHero locale={locale} title="Code of Conduct">
         <p>How we treat each other here, on the Discord server and at our events.</p>
       </PageHero>
       <div className="wrap privacy-content">

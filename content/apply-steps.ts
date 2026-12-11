@@ -5,12 +5,6 @@ import { SITE, socialUrl } from "@/lib/origin";
  * stage lives with the component that draws it, `components/page/join/StageIcons.tsx`, keyed by `key`.
  */
 
-/**
- * Placeholder target for the IQ test step. Amr has not built that form yet, so the
- * button points at nothing on purpose: swap this for the real link when it exists.
- */
-const IQ_TEST_URL = "#iq-test";
-
 /** A run of words, or a link inside them (opened in a new tab). */
 export type StepText = string | { label: string; href: string };
 
@@ -49,8 +43,6 @@ export const applySteps: ApplyStep[] = [
     key: "test",
     title: "IQ test",
     text: "A set of questions you answer online, on your own, right after the form. It shows us how you work through a problem you have not seen before, and there is nothing to prepare.",
-    cta: "Take the test",
-    href: IQ_TEST_URL,
   },
   {
     key: "interview",

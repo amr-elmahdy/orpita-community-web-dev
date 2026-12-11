@@ -86,14 +86,6 @@
   gap: $space-2;
   margin-top: 0;
 }
-.jn-hero-note {
-  margin: 0;
-  font: 500 12px/1.4 $font-mono;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $c-violet-375;
-}
-
 /* ===== countdown: numbers on the page, no box around them ===== */
 .jn-count-card {
   display: grid;
@@ -103,6 +95,10 @@
 }
 .jn .jn-count-title {
   margin: 0;
+  /* The label is a sentence, not a section title: centre it in the centred hero, including when it
+     wraps on a phone (h2.section-title is left-aligned site-wide). */
+  text-align: center;
+  text-wrap: balance;
   font-size: $fs-xl;
   font-weight: 600;
   letter-spacing: -0.02em;

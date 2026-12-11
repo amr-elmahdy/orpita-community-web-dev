@@ -67,25 +67,39 @@
 }
 
 @include desktop-up {
-  .jn-apply {
-    padding-top: $space-8;
-    padding-bottom: $space-8;
-  }
   .jn-apply-lead {
     margin-bottom: $space-6;
   }
   .as-cta {
     min-height: 44px;
   }
+  /* Five steps read as three across then two: a six-column track lets the last two take
+     half the width each, so no step is squeezed into a fifth of the page and no cell is left empty. */
+  .as-track {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+  }
   .as-step {
-    padding-right: $space-4;
-    padding-left: $space-4;
+    grid-column: span 2;
+    padding: 0 $space-5 0 0;
+    border-left: 0;
   }
-  .as-step:first-child {
-    padding-left: 0;
+  .as-step + .as-step {
+    border-left: 0;
   }
-  .as-step:last-child {
-    padding-right: 0;
+  .as-step:not(:nth-child(3n + 1)) {
+    padding-left: $space-5;
+    border-left: 1px solid var(--line);
+  }
+  .as-step:nth-child(4),
+  .as-step:nth-child(5) {
+    grid-column: span 3;
+    margin-top: $space-6;
+    padding-top: $space-6;
+    border-top: 1px solid var(--line);
+  }
+  .as-step:nth-child(5) {
+    padding-left: $space-5;
   }
 }
 

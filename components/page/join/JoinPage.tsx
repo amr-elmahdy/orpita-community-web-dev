@@ -37,9 +37,6 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <header className="jn-hero">
           <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
-            <a className="ar-back" href={`/${locale}/`}>
-              <Arrow /> {messages.pages.home}
-            </a>
             <div className="jn-hero-center">
               <h1>{c.joinTitle}</h1>
               <p className="jn-lead">{c.joinLead}</p>
@@ -53,11 +50,10 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                   {`${c.joinApplyNow} `}
                   <Arrow />
                 </a>
-                <a className="btn s" href="#apply">
-                  {c.joinHowApply}
+                <a className="btn s" href="#jams">
+                  {c.joinJamCta}
                 </a>
               </div>
-              <p className="jn-hero-note">{c.joinHeroNote}</p>
             </div>
           </div>
         </header>
@@ -118,7 +114,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 <a className="btn s sm" href={JOIN_SOCIALS.discord} target="_blank" rel="noopener noreferrer">
                   {c.joinDiscord} <Arrow />
                 </a>
-                <SocialLinks exclude={["Email", "Discord"]} />
+                <SocialLinks exclude={["Email", "Discord", "YouTube", "GitHub", "itch.io"]} />
               </div>
             </div>
           </div>
@@ -131,11 +127,13 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 {c.joinApplyTitle}
               </h2>
               <p className="jn-close-line">{c.joinApplyLead}</p>
-              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                {`${c.joinApplyCta} `}
-                <Arrow />
-              </a>
-              <p className="jn-close-meta">{c.joinCountDate}</p>
+              <div className="jn-close-row">
+                <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                  {`${c.joinApplyCta} `}
+                  <Arrow />
+                </a>
+                <p className="jn-close-meta">{c.joinCountDate}</p>
+              </div>
             </div>
           </div>
         </section>
