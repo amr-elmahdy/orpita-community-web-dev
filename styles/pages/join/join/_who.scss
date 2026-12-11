@@ -17,6 +17,9 @@
   text-align: left;
   margin: $space-3 0 0;
   max-width: 60ch;
+  font-size: $fs-md;
+  line-height: 1.6;
+  color: var(--mute);
 }
 .jn #who-can-join .wg {
   display: grid;

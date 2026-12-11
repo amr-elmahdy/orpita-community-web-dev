@@ -1,0 +1,10 @@
+@use "../../base/tokens" as *;
+
+// Shared background for the Home and Join hero shells.
+$hero9-background: linear-gradient(
+  to top,
+  $c-violet-950-a97 0,
+  $c-violet-950-a87 32%,
+  $c-indigo-950-a40 60%,
+  $c-violet-200-a00 85%
+);

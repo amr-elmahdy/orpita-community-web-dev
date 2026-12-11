@@ -3,6 +3,7 @@
 // order these rules compile in, so keep it when you add a concern.
 
 @use "../../base/tokens" as *;
+@use "background" as hero9;
 
 // --- wave-volume ---
 /* v11: full-hero wave volume, no boxed viewport edge. */
@@ -49,6 +50,10 @@
   $c-indigo-950-a40 60%,
   $c-violet-200-a00 85%
 );
+}
+
+.hero9 {
+  background: hero9.$hero9-background;
 }
 
 // 1.1: a wash over the hero's own background. It starts one step lighter than the page and is

@@ -1,4 +1,5 @@
 @use "../../../base/tokens" as *;
+@use "../../../components/hero9/background" as hero9;
 /* ===== Join page: hero, countdown, FAQ. Mobile first. ===== */
 .jn-lead {
   margin: 0;
@@ -45,6 +46,7 @@
   isolation: isolate;
   padding: 116px 0 $space-6;
   overflow: hidden;
+  background: hero9.$hero9-background;
 }
 .jn-hero-glow {
   position: absolute;
@@ -242,16 +244,4 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--v4);
-}
-
-/* ===== section division =====
-   Every band on the page opens on the same hairline, so the eye gets one repeatable signal
-   for "a new question starts here" instead of reading the page as one long scroll. */
-.jn .jn-apply,
-.jn #who-can-join,
-.jn .season-cycle,
-.jn .jn-jams,
-.jn .jn-show,
-.jn .jn-faq {
-  border-top: 1px solid var(--line);
 }
