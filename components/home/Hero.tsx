@@ -5,12 +5,13 @@ import HeroMotion from "./HeroMotion";
 import HeroMascots from "./HeroMascots";
 import HeroStars from "./HeroStars";
 import HeroWave from "./HeroWave";
+import HeroWash from "../shared/HeroWash";
 
 export default function Hero({ messages }: { messages: Messages }) {
   const t = messages.hero;
   return (
     <header className="hero hero9 type-variant">
-      <div aria-hidden="true" className="hero9-wash" />
+      <HeroWash />
       <HeroMascots />
       <HeroStars />
       <HeroWave />

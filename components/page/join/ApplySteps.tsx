@@ -1,5 +1,6 @@
 /** The five joining steps, divided by the site's own hairline rules. */
 import { applySteps, type StepText } from "@/content/apply-steps";
+import { stageIcons } from "./StageIcons";
 
 /** Words with links in them, or plain words. */
 function StepWords({ text }: { text: string | StepText[] }) {
@@ -30,26 +31,15 @@ export default function ApplySteps() {
           Five steps from picking a committee to your first day on a game.
         </p>
         <ol className="as-track">
-          {applySteps.map((step, i) => (
-            <li className="as-step" key={step.key}>
-              <span className="as-index">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <div className="as-body">
-                <p>
-                  <StepWords text={step.text} />
-                </p>
-                {step.href && (
-                  <a
-                    className="btn sm s as-cta"
-                    href={step.href}
-                    {...(step.href.startsWith("#")
-                      ? {}
-                      : { target: "_blank", rel: "noopener noreferrer" })}
-                  >
-                    {step.cta}
-                  </a>
-                )}
+          {applySteps.map((step) => (
+            <li className="gm-card glass as-step" data-card="news" key={step.key}>
+              <div className="as-title">
+                <span className="as-icon role-icon">{stageIcons[step.key]}</span>
+                <h3>{step.title}</h3>
               </div>
+              <p className="gm-card-sum as-description">
+                <StepWords text={step.text} />
+              </p>
             </li>
           ))}
         </ol>

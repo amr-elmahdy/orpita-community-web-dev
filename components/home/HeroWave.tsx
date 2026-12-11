@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Full-hero dotted wave. The page and its static background show first, the wave fades in once ready. */
-export default function HeroWave() {
+export default function HeroWave({ className }: { className?: string } = {}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -29,7 +29,7 @@ export default function HeroWave() {
       aria-hidden="true"
       id="hero10-wave"
       ref={hostRef}
-      className={loaded ? "wave-loaded" : undefined}
+      className={[loaded ? "wave-loaded" : "", className ?? ""].filter(Boolean).join(" ") || undefined}
     />
   );
 }

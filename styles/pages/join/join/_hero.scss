@@ -3,8 +3,9 @@
 .jn-lead {
   margin: 0;
   max-width: 620px;
-  font-size: clamp($fs-base, 3.6vw, $fs-md);
-  line-height: 1.6;
+  font-size: clamp($fs-md, 3.8vw, $fs-lg);
+  line-height: 1.55;
+  font-weight: 500;
   color: $c-violet-150-a84;
 }
 .jn-sec {
@@ -54,20 +55,69 @@
   z-index: $z-below;
   pointer-events: none;
 }
+/* Home's two low-alpha purple blooms, reused behind the Join wave (which sits at z-index 0).
+   Kept in a dedicated layer so the existing top glow and foreground copy remain undisturbed. */
+.jn-hero-blooms {
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 100%,
+      $c-purple-400-a07,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 50% 70%,
+      $c-purple-400-a02,
+      transparent 75%
+    );
+}
+/* Reuse the Home wave canvas and rendering values, clipped into the lower hero behind text.
+   Positioning it here keeps the dots in the deadline/CTA region instead of tracing the hero seam. */
+.jn-wave-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: $z-base;
+  pointer-events: none;
+}
+.jn-hero #hero10-wave.jn-wave {
+  inset: 0 -24% -1px;
+  width: 148%;
+  height: 100%;
+  opacity: 0.84;
+  transform: translateY(60px);
+  mask-image: linear-gradient(transparent 0%, transparent 55%, $c-black-950 82%);
+  -webkit-mask-image: linear-gradient(transparent 0%, transparent 55%, $c-black-950 82%);
+}
+@media (max-width: 899px) {
+  .jn-hero #hero10-wave.jn-wave {
+    opacity: 0.72;
+  }
+}
 .jn-hero-body {
+  position: relative;
+  z-index: $z-3;
   display: grid;
   justify-items: start;
   gap: $space-3;
 }
 
-/* The hero answers "where am I" in one centred column: title, line, countdown, two ways in. */
+/* Three blocks create a pitch, deadline and action hierarchy; block gaps stay larger than local gaps. */
 .jn-hero-center {
   display: grid;
   justify-items: center;
-  gap: $space-5;
+  gap: 32px;
   width: 100%;
   margin-top: $space-2;
   text-align: center;
+}
+.jn-pitch {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
 }
 .jn-hero-center h1 {
   margin: 0;
@@ -75,7 +125,7 @@
   text-wrap: balance;
 }
 .jn-hero-center .jn-lead {
-  max-width: 56ch;
+  max-width: 42ch;
 }
 
 .jn-hero-actions {
@@ -84,14 +134,14 @@
   justify-content: center;
   align-items: center;
   gap: $space-2;
-  margin-top: 0;
+  margin-top: 32px;
 }
 /* ===== countdown: numbers on the page, no box around them ===== */
 .jn-count-card {
   display: grid;
   justify-items: center;
-  gap: $space-4;
-  margin-top: $space-2;
+  gap: 8px;
+  margin-top: 0;
 }
 .jn .jn-count-title {
   margin: 0;
@@ -115,7 +165,7 @@
 }
 .jn-unit {
   display: grid;
-  gap: $space-2;
+  gap: 2px;
   justify-items: start;
 }
 .jn-unit + .jn-unit {
@@ -123,7 +173,7 @@
   border-left: 1px solid var(--line);
 }
 .jn-hero .jn-unit b {
-  font-size: clamp(34px, 6vw, 56px);
+  font-size: clamp(30px, 5vw, 48px);
 }
 .jn-unit b {
   font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
@@ -139,7 +189,7 @@
 }
 .jn-count-date {
   margin: 0;
-  font: 500 12px/1.4 $font-mono;
+  font: 600 15px/1.4 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $c-violet-375;

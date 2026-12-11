@@ -1,5 +1,3 @@
-import { SITE, socialUrl } from "@/lib/origin";
-
 /**
  * The application stages on the Join page: the words, the links and the order. The icon for each
  * stage lives with the component that draws it, `components/page/join/StageIcons.tsx`, keyed by `key`.
@@ -13,45 +11,32 @@ export interface ApplyStep {
   title: string;
   /** One paragraph: plain text, or text with links in it. */
   text: string | StepText[];
-  /** Button label and target. Stages without a link show no button at all. */
-  cta?: string;
-  href?: string;
 }
 
 export const applySteps: ApplyStep[] = [
   {
     key: "committee",
     title: "Find your committee",
-    text: [
-      "Look through the roles, see what each one is for, and pick the one that fits you. If you have a question before you apply, ask us on ",
-      { label: "Discord", href: SITE.discord.invite },
-      " or ",
-      { label: "Instagram", href: socialUrl("Instagram") },
-      " and we will answer.",
-    ],
-    cta: "See the roles",
-    href: "#who-can-join",
+    text: "Pick the role that fits you. Half of them need no technical background, so there is a place for you either way.",
   },
   {
     key: "apply",
     title: "Apply",
-    text: "Fill in the application form. It asks about your track, your work, and the part of the team you want to join.",
-    cta: "Open the form",
-    href: "https://tally.so/r/Ekd5V2",
+    text: "One form. It asks about your track, your work, and which part of the team you want to join.",
   },
   {
     key: "test",
     title: "IQ test",
-    text: "A set of questions you answer online, on your own, right after the form. It shows us how you work through a problem you have not seen before, and there is nothing to prepare.",
+    text: "A few questions you answer on your own right after the form. Nothing to prepare and nothing to study.",
   },
   {
     key: "interview",
     title: "Interview",
-    text: "An online interview on Google Meet. Not comfortable on camera? That is fine, tell us and we will do it as a voice meeting.",
+    text: "A short online call on Google Meet. Not comfortable on camera? We can do it as a voice meeting.",
   },
   {
     key: "welcome",
     title: "Welcome aboard",
-    text: "If everything lines up, the Orpita team contacts you to confirm your place, and your journey with the team starts right away.",
+    text: "If it all lines up, we confirm your place and you start your season with your team.",
   },
 ];

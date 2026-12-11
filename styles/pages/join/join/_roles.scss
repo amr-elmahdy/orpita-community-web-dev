@@ -1,5 +1,5 @@
 @use "../../../base/tokens" as *;
-/* ===== How to apply: five open columns divided by hairline rules ===== */
+/* ===== How to apply: reusable news-card surface in a fit-or-scroll row ===== */
 .jn-apply {
   box-sizing: border-box;
 }
@@ -11,142 +11,61 @@
   color: var(--mute);
 }
 .as-track {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.as-step {
   display: flex;
+  align-items: stretch;
+  gap: $space-3;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 $space-2;
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.as-step.gm-card {
+  box-sizing: border-box;
+  flex: 1 0 204px;
+  min-width: 204px;
+  padding: $space-4;
+  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
+  border: 1px solid var(--line);
+}
+.as-title {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+.as-title h3 {
   min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0 $space-3;
-}
-.as-step:first-child {
-  padding-left: 0;
-}
-.as-step + .as-step {
-  border-left: 1px solid var(--line);
-}
-.as-index {
-  display: block;
-  margin-bottom: $space-3;
-  font: 500 12px/1.2 $font-mono;
-  letter-spacing: 0.08em;
-  color: var(--v4);
-}
-.as-step h3 {
-  margin: 0 0 $space-3;
+  margin: 0;
   font-size: $fs-lg;
   font-weight: 800;
+  line-height: 1.25;
   color: var(--v5);
 }
-.as-body {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-4;
+.as-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: $radius-md;
+  background: $c-violet-300-a14;
+  color: var(--v5);
 }
-.as-step p {
-  margin: 0;
-  font-size: $fs-base;
+.as-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.as-step .as-description {
+  margin: $space-3 0 0;
+  font-size: $fs-sm;
   line-height: 1.55;
   color: var(--mute);
 }
-.as-step p a {
+.as-description a {
   color: var(--v5);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-.as-cta {
-  margin-top: auto;
-}
-
-@include desktop-up {
-  .jn-apply-lead {
-    margin-bottom: $space-6;
-  }
-  .as-cta {
-    min-height: 44px;
-  }
-  /* Five steps read as three across then two: a six-column track lets the last two take
-     half the width each, so no step is squeezed into a fifth of the page and no cell is left empty. */
-  .as-track {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0;
-  }
-  .as-step {
-    grid-column: span 2;
-    padding: 0 $space-5 0 0;
-    border-left: 0;
-  }
-  .as-step + .as-step {
-    border-left: 0;
-  }
-  .as-step:not(:nth-child(3n + 1)) {
-    padding-left: $space-5;
-    border-left: 1px solid var(--line);
-  }
-  .as-step:nth-child(4),
-  .as-step:nth-child(5) {
-    grid-column: span 3;
-    margin-top: $space-6;
-    padding-top: $space-6;
-    border-top: 1px solid var(--line);
-  }
-  .as-step:nth-child(5) {
-    padding-left: $space-5;
-  }
-}
-
-@media (max-width: 767px) {
-  /* The steps read as one vertical path on a phone: number in the margin, words beside it.
-     No fixed height and no horizontal rail, so nothing is cut off and nothing has to be swiped. */
-  .jn-apply {
-    height: auto;
-    overflow: visible;
-  }
-  .jn-apply .wrap {
-    padding-right: inherit;
-  }
-  .as-track {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    width: auto;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-  .as-step,
-  .as-step:first-child {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    grid-template-areas:
-      "num title"
-      ".   body";
-    flex: none;
-    width: auto;
-    min-height: 0;
-    padding: $space-5 0;
-    border-left: 0;
-    scroll-snap-align: none;
-  }
-  .as-step + .as-step {
-    border-top: 1px solid var(--line);
-  }
-  .as-index {
-    grid-area: num;
-    margin: 0;
-  }
-  .as-step h3 {
-    grid-area: title;
-    margin: 0 0 $space-3;
-  }
-  .as-body {
-    grid-area: body;
-  }
 }
