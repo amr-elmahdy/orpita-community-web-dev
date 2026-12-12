@@ -1,4 +1,11 @@
 @use "../base/tokens" as *;
+@use "game-card-surface" as game-card;
+
+.gm-card.glass {
+  background: game-card.$surface;
+  border: 1px solid rgba(201, 184, 255, 0.26);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
+}
 
 // The news card copy, one file for both pages that use it. The story page calls
 // it .journey-news .nc-copy and the game page calls it .gp-news .nc-copy; the
@@ -33,13 +40,9 @@
 // an article and the end of a game page. The games listing uses .gm-card too and keeps its rules, so
 // everything here is scoped to data-card="news" and the listing is untouched.
 .gm-card[data-card="news"] {
-  border: 0;
-  // The home games panel's own surface: the same two stops the dossier and the story cards use,
-  // so the card reads as the panel Amr pointed at. Over the page background the light corner
-  // composites to rgb(40, 26, 70), which is what the built panel samples at its light corner.
-  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
-  // No shadow at rest and none on hover: the .glass drop shadow is gone from both states.
-  box-shadow: none;
+  background: game-card.$surface;
+  border: 1px solid rgba(201, 184, 255, 0.26);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
 
   // Hover is the image scale and nothing else: no lift, no shadow, no outline on the card.
   &:hover {

@@ -11,7 +11,6 @@ import RoleGroups from "./RoleGroups";
 import Showcase from "./Showcase";
 import SocialLinks from "../../shared/SocialLinks";
 import { JOIN_SOCIALS, roleBlurbs } from "@/content/join";
-import HeroWash from "../../shared/HeroWash";
 import HeroWave from "../../home/HeroWave";
 
 /** The old Orpita application form on Tally, still the live intake. */
@@ -37,7 +36,6 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
     <>
       <PageShell locale={locale} messages={messages} path="join/" mainClassName="cp jn">
         <header className="jn-hero">
-          <HeroWash />
           <span className="jn-hero-glow" aria-hidden="true" />
           <span className="jn-hero-blooms" aria-hidden="true" />
           <div className="jn-wave-stage" aria-hidden="true">

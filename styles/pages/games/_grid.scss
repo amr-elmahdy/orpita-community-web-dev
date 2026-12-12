@@ -1,4 +1,5 @@
 @use "../../base/tokens" as *;
+@use "../../components/game-card-surface" as game-card;
 /* all games: filter, sort, grid */
 .gm-tools {
   position: relative;
@@ -132,19 +133,17 @@
 /* The card carries its own light violet fill, so it reads as a card at every width and does not
    depend on the shared .glass surface or on what is behind it. */
 .gm-card.glass {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
-  border: 1px solid var(--line);
+  background: game-card.$surface;
+  border: 1px solid rgba(201, 184, 255, 0.26);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
 }
 
 /* The games listing takes the news card's surface and keeps everything else it has: its own layout,
    its own media, no button and no badge cluster. Scoped to the listing's own cards, so the news card
    (data-card="news") and the dossier keep their rules. */
 .gm-grid > li > .gm-card.glass:not([data-card="news"]) {
-  background: linear-gradient(150deg, $c-violet-500-a25, $c-indigo-800-a36);
-  border: 0;
-  /* Flat at rest and on hover: no ring, no glow, no shadow, no lift. The cover's own zoom is the
-     only hover movement the card keeps. */
-  box-shadow: none;
+  border: 1px solid rgba(201, 184, 255, 0.26);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
 }
 .gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
   transform: none;
@@ -161,7 +160,13 @@
   align-items: flex-end;
   gap: $space-3;
   padding: $space-7 $space-4 $space-4;
-  background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, color-mix(in srgb, var(--bg) 92%, transparent));
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    color-mix(in srgb, #281e48 18%, transparent) 48%,
+    color-mix(in srgb, #281e48 48%, transparent) 82%,
+    color-mix(in srgb, #281e48 58%, transparent) 100%
+  );
 }
 .gm-grid > li > .gm-card.glass:not([data-card="news"]) .gm-card-lockup .gm-card-icon {
   position: static;
@@ -224,7 +229,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 55%, color-mix(in srgb, var(--bg) 80%, transparent));
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    color-mix(in srgb, #281e48 18%, transparent) 68%,
+    color-mix(in srgb, #281e48 42%, transparent) 100%
+  );
 }
 .gm-card-icon {
   position: absolute;
@@ -312,7 +322,7 @@
    answers a tap: the cover takes the hover's scale and the panel's first stop deepens. Still no
    ring, glow, shadow or lift, which he removed on purpose. */
 .gm-grid > li > .gm-card.glass:not([data-card="news"]):active {
-  background: linear-gradient(150deg, $c-violet-500-a55, $c-indigo-800-a36);
+  background: game-card.$surface;
 }
 .gm-card:not([data-card="news"]):active .gm-card-media > img:first-child {
   transform: scale(1.07);
