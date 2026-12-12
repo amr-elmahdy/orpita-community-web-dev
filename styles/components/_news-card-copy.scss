@@ -46,6 +46,7 @@
 
   // Hover is the image scale and nothing else: no lift, no shadow, no outline on the card.
   &:hover {
+    background: game-card.$surface-hover;
     transform: none;
     box-shadow: none;
   }

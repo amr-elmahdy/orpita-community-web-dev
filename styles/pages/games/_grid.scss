@@ -144,12 +144,10 @@
 .gm-grid > li > .gm-card.glass:not([data-card="news"]) {
   box-shadow: none;
 }
-@include hover {
-  .gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
-    background: game-card.$surface-hover;
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent);
-  }
+// Color-only hover applies to Games and News cards without an any-hover media gate.
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover,
+.gm-card[data-card="news"]:hover {
+  background: game-card.$surface-hover;
 }
 
 /* The lockup on the cover: the game icon, the name and its type line, over a soft scrim so both read
