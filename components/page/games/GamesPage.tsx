@@ -24,7 +24,6 @@ export default function GamesPage({ locale, messages }: { locale: Locale; messag
     <PageShell locale={locale} messages={messages} path="games/" mainClassName="cp gm">
       <OverviewHero
         locale={locale}
-        homeLabel={messages.pages.home}
         title="Games"
         intro={
           <>

@@ -82,29 +82,6 @@
   align-items: flex-start;
   gap: $space-3;
 }
-.ar-back {
-  position: absolute;
-  top: 80px;
-  left: 20px;
-  z-index: $z-2;
-  display: inline-flex;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-2 $space-3 $space-2 $space-2;
-  border-radius: $radius-full;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 40%, transparent);
-  backdrop-filter: blur(8px);
-  color: var(--ink);
-  font-size: $fs-sm;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.ar-back:hover {
-  border-color: color-mix(in srgb, var(--v4) 53%, transparent);
-}
-
 .ar-dek {
   margin: 0;
   max-width: 60ch;
@@ -130,10 +107,6 @@
   .ar-hero {
       max-height: 65vh;
       padding: 170px $space-8 $space-9;
-    }
-  .ar-back {
-      top: 96px;
-      left: max(40px, calc((100% - 720px) / 2));
     }
   .ar-dek {
       font-size: $fs-lg;

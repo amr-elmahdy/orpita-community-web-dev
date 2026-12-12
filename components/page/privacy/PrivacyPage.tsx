@@ -8,7 +8,7 @@ export default function PrivacyPage({ locale, messages }: { locale: Locale; mess
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
   return <>
     <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
-      <PageHero locale={locale} homeLabel={messages.pages.home} title="Privacy">
+      <PageHero locale={locale} title="Privacy">
           <p>What we keep when you rate a game or leave a comment.</p>
         </PageHero>
       <div className="wrap privacy-content">

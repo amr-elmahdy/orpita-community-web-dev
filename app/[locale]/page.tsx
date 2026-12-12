@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <HowWeWork locale={locale} messages={messages} cycle={false} />
         <Games locale={locale} messages={messages} />
         <Story locale={locale} messages={messages} />
-        <Join locale={locale} messages={messages} />
+        <Join locale={locale} messages={messages} hideIntroText />
       </main>
       <Footer messages={messages} />
     </>

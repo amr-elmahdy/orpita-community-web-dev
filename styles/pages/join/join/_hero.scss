@@ -1,10 +1,12 @@
 @use "../../../base/tokens" as *;
-/* ===== Join page: hero, countdown, committees, FAQ. Mobile first. ===== */
+@use "../../../components/hero9/background" as hero9;
+/* ===== Join page: hero, countdown, FAQ. Mobile first. ===== */
 .jn-lead {
   margin: 0;
   max-width: 620px;
-  font-size: clamp($fs-base, 3.6vw, $fs-md);
-  line-height: 1.6;
+  font-size: clamp($fs-md, 3.8vw, $fs-lg);
+  line-height: 1.55;
+  font-weight: 500;
   color: $c-violet-150-a84;
 }
 .jn-sec {
@@ -44,6 +46,7 @@
   isolation: isolate;
   padding: 116px 0 $space-6;
   overflow: hidden;
+  background: hero9.$hero9-background;
 }
 .jn-hero-glow {
   position: absolute;
@@ -54,43 +57,125 @@
   z-index: $z-below;
   pointer-events: none;
 }
+/* Home's two low-alpha purple blooms, reused behind the Join wave (which sits at z-index 0).
+   Kept in a dedicated layer so the existing top glow and foreground copy remain undisturbed. */
+.jn-hero-blooms {
+  position: absolute;
+  inset: 0;
+  z-index: $z-below;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 100%,
+      $c-purple-400-a07,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 50% 70%,
+      $c-purple-400-a02,
+      transparent 75%
+    );
+}
+/* Reuse the Home wave canvas and rendering values, clipped into the lower hero behind text.
+   Positioning it here keeps the dots in the deadline/CTA region instead of tracing the hero seam. */
+.jn-wave-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: $z-base;
+  pointer-events: none;
+}
+.jn-hero #hero10-wave.jn-wave {
+  inset: 0 -24% -1px;
+  width: 148%;
+  height: 100%;
+  opacity: 0.84;
+  transform: translateY(60px);
+  mask-image: linear-gradient(transparent 0%, transparent 55%, $c-black-950 82%);
+  -webkit-mask-image: linear-gradient(transparent 0%, transparent 55%, $c-black-950 82%);
+}
+@media (max-width: 899px) {
+  .jn-hero #hero10-wave.jn-wave {
+    opacity: 0.72;
+  }
+}
 .jn-hero-body {
+  position: relative;
+  z-index: $z-3;
   display: grid;
   justify-items: start;
   gap: $space-3;
 }
 
+/* Three blocks create a pitch, deadline and action hierarchy; block gaps stay larger than local gaps. */
+.jn-hero-center {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  width: 100%;
+  margin-top: $space-2;
+  text-align: center;
+}
+.jn-pitch {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.jn-hero-center h1 {
+  margin: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.jn-hero-center .jn-lead {
+  max-width: 42ch;
+}
+
 .jn-hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: $space-2;
-  margin-top: $space-1;
+  margin-top: 32px;
 }
-
 /* ===== countdown: numbers on the page, no box around them ===== */
 .jn-count-card {
   display: grid;
-  gap: $space-4;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 0;
 }
-.jn-count-title {
+.jn .jn-count-title {
   margin: 0;
+  /* The label is a sentence, not a section title: centre it in the centred hero, including when it
+     wraps on a phone (h2.section-title is left-aligned site-wide). */
+  text-align: center;
+  text-wrap: balance;
+  font-size: $fs-xl;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--mute);
 }
 .jn-clock {
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   gap: $space-4;
   margin: 0;
   flex-wrap: wrap;
 }
 .jn-unit {
   display: grid;
-  gap: $space-2;
+  gap: 2px;
   justify-items: start;
 }
 .jn-unit + .jn-unit {
   padding-left: $space-4;
   border-left: 1px solid var(--line);
+}
+.jn-hero .jn-unit b {
+  font-size: clamp(30px, 5vw, 48px);
 }
 .jn-unit b {
   font: 600 clamp(30px, 8vw, 44px)/1 $font-display;
@@ -106,13 +191,17 @@
 }
 .jn-count-date {
   margin: 0;
-  font: 500 12px/1.4 $font-mono;
+  font: 600 15px/1.4 $font-mono;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $c-violet-375;
 }
 
 /* ===== the two jams ===== */
+/* ===== jams: the second way in, kept short and out of the application path ===== */
+.jn-jams-title {
+  font-size: clamp(24px, 3.4vw, 34px);
+}
 .jn-alt {
   margin-top: $space-5;
 }
