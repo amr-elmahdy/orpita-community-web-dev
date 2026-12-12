@@ -205,7 +205,7 @@ which the merge to `main` has changed, so none of them passes the test for held.
 
 Duplicate selectors: 100 at the start of the queue, 23 at the time of writing, 21 on `main` at
 `95cfb59` which is the count the table above accounts for, and **<!--n:duplicateSelectors-->3<!--/n:duplicateSelectors--> now**, the figure `main` also held at `2616981`. Files <!--n:files-->156<!--/n:files-->,
-rules <!--n:rules-->2386<!--/n:rules-->, `!important` <!--n:important-->0<!--/n:important--> in the built stylesheet. These are the audit's own figures;
+rules <!--n:rules-->2364<!--/n:rules-->, `!important` <!--n:important-->0<!--/n:important--> in the built stylesheet. These are the audit's own figures;
 `docs/quality.md` owns the rule for quoting them, so a number here that disagrees with that file is a
 stale number here. Every fold above is guard-identical on the 48 snapshots, and each commit names its
 own media-context result.

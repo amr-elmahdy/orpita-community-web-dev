@@ -248,12 +248,6 @@ a.btn:not(.s) {
   cursor: not-allowed;
 }
 
-.ar-back .link-arrow {
-  width: 16px;
-  height: 16px;
-  transform: scaleX(-1);
-}
-
 .ar-banner .btn {
   background: $c-white-50;
   color: var(--deep);

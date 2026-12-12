@@ -1,0 +1,123 @@
+@use "../../../base/tokens" as *;
+/* ===== Join page: what the team made =====
+   The cards, the grid and the records strip are the site's own: .gm-card from /games/ and Seasons,
+   .gm-grid for the cards, and the game pages' .gp-records with its .gp-wreath badge for the ranks.
+   This file only places them; nothing here redraws a card or a badge. */
+.sh-grid {
+  margin-top: $space-6;
+}
+.sh-grid > li > .gm-card {
+  height: 100%;
+}
+.sh-note {
+  margin: $space-5 0 0;
+  max-width: 60ch;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+/* ===== the questions the FAQ does not answer ===== */
+.jn-ask {
+  display: grid;
+  gap: $space-4;
+  margin-top: $space-7;
+  padding: $space-5;
+}
+.jn-ask h3 {
+  margin: 0;
+  font-size: $fs-lg;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.jn-ask p {
+  margin: $space-2 0 0;
+  max-width: 52ch;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.jn-ask-actions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+.jn-ask-actions > .btn {
+  justify-content: center;
+}
+.jn-ask .of-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-1;
+}
+
+@include desktop-up {
+  .jn-ask {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $space-6;
+    padding: $space-6;
+  }
+  .jn-ask-actions {
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .jn-ask .of-icons {
+    justify-content: flex-end;
+  }
+}
+
+/* Records: the shared Records component, the same block the game pages draw. Two records on a
+   four-column strip left half the row empty, so here the two cards take a column each and turn
+   their badge sideways, which fills the width the section already has. */
+.jn-show .gp-records {
+  margin-top: $space-6;
+}
+.jn-show .gp-records ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@include below-tablet {
+  /* One card per row on a phone: two columns squeeze the badge and the name into nothing. */
+  .jn-show .gp-records ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.jn-show .gp-records li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "badge name"
+    "badge rank";
+  align-items: center;
+  column-gap: $space-4;
+  row-gap: $space-1;
+  text-align: left;
+  padding: $space-3 $space-4;
+}
+/* The badge is a third of its game-page size here, so it needs its own box: the wreath's inner
+   text is absolutely placed and would otherwise centre against the whole card. */
+.jn-show .gp-records li > .gp-wreath {
+  grid-area: badge;
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner small {
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner b {
+  font-size: 20px;
+}
+.jn-show .gp-records li > .gp-wreath .gp-wreath-inner em {
+  font-size: 8px;
+}
+.jn-show .gp-records li > .gp-record-name {
+  grid-area: name;
+}
+.jn-show .gp-records li > .gp-record-rank {
+  grid-area: rank;
+}
+

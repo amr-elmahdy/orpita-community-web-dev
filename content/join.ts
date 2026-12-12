@@ -1,67 +1,35 @@
-/** Copy for the Join page: committees and FAQ. */
+import { SITE } from "@/lib/origin";
 
-export interface Committee {
-  key: string;
-  label: string;
-  blurb: string;
-  minimum: string;
-}
+/** Copy for the Join page: the role lines, the showcase, the socials and the FAQ. */
 
 export interface Faq {
   q: string;
   a: string;
 }
 
-export const committees: Committee[] = [
-  {
-    key: "game-dev",
-    label: "Game Dev",
-    blurb: "You turn ideas into something playable: gameplay systems, UI and the fixes that make a build feel good.",
-    minimum: "A small feature you can build on your own, or the time to learn.",
-  },
-  {
-    key: "game-artist",
-    label: "Game Artist",
-    blurb: "You make the look of our games: characters, environments and UI art.",
-    minimum: "You draw in any tool you like and want to finish real work.",
-  },
-  {
-    key: "game-designer",
-    label: "Game Designer",
-    blurb: "You shape what the player does and why it is fun: rules, levels and pacing.",
-    minimum: "You play a lot of games and can say what makes them work.",
-  },
-  {
-    key: "audio",
-    label: "Audio Producer",
-    blurb: "You make the sound: effects, music and the mix players feel before they notice it.",
-    minimum: "You work in any DAW, or you are learning sound.",
-  },
-  {
-    key: "hr",
-    label: "HR",
-    blurb: "You look after the team: onboarding, who is active, and what keeps each committee running.",
-    minimum: "You are organised and comfortable talking to new people.",
-  },
-  {
-    key: "media",
-    label: "Media & Marketing",
-    blurb: "You run our channels: posts, videos and coverage of the jams and launches.",
-    minimum: "You can write a clear post or cut a short video.",
-  },
-  {
-    key: "pr",
-    label: "PR",
-    blurb: "You build the relationships outside the community: partners, universities, clubs and press.",
-    minimum: "You are comfortable reaching out and following up.",
-  },
-  {
-    key: "pm",
-    label: "Project Management",
-    blurb: "You keep projects on schedule: scope, tasks, deadlines and the check-ins in between.",
-    minimum: "You are organised and can track several people at once.",
-  },
+/** One sentence per role, in the order the i18n labels list them, for the Join page's role cards.
+    Each runs onto a second line and stops there at every width, down to 320px.
+    Purpose only: no activities, no tools, no numbers, nothing that changes from season to season. */
+export const roleBlurbs: string[] = [
+  "Takes what the team makes and turns it into a game that runs and plays.",
+  "Decides how a game looks, from the characters to the art on screen.",
+  "Shapes what the player does and why, and sets the idea the team builds toward.",
+  "Owns the sound of a game, from the effects to the music and the mix.",
+  "Looks after the people, so the community stays a place worth joining.",
+  "Tells people what the community made, and brings new players in.",
+  "Connects Orpita outward, and builds ties beyond the community it already has.",
+  "Keeps projects moving and unblocked, and holds the plan together.",
 ];
+
+/** The socials the Join page sends questions to, read from the site's own list in lib/origin,
+    so a profile that changes there changes here too. */
+export const JOIN_SOCIALS = {
+  discord: SITE.discord.invite,
+};
+
+/** The games the Join page shows as proof of the work. Slugs only: the card, the numbers and
+    the jam record all come from content/games, the same source the games pages read. */
+export const showcaseGames: string[] = ["the-last-lantern", "catastrophe", "rewind"];
 
 export const faqs: Faq[] = [
   {

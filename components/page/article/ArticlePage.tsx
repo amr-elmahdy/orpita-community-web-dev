@@ -2,7 +2,6 @@ import PageShell from "../../shared/PageShell";
 import type { ArticleEntry, Block } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
-import Arrow from "../../shared/Arrow";
 import Icon from "../../shared/Icon";
 import ArticleBlocks, { readingMinutes } from "./ArticleBlocks";
 import ArticleComments from "./ArticleComments";
@@ -30,9 +29,6 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
             <span className="ar-hero-grid" />
             <span className="ar-hero-glow" />
           </div>
-          <a className="ar-back" href={`/${locale}/#news`}>
-            <Arrow /> All articles
-          </a>
           <div className="ar-hero-body">
             <h1>{t.title}</h1>
             {dek && <p className="ar-dek">{dek}</p>}

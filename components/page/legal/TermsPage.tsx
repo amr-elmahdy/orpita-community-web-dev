@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export default function TermsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
-      <PageHero locale={locale} homeLabel={messages.pages.home} title="Terms of Use">
+      <PageHero locale={locale} title="Terms of Use">
         <p>What you agree to when you browse, rate or comment on this site.</p>
       </PageHero>
       <div className="wrap privacy-content">

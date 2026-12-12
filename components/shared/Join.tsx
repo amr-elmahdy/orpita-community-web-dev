@@ -11,6 +11,7 @@ export default function Join({
   memberHref,
   memberCta,
   memberOnly,
+  hideIntroText = false,
 }: {
   locale: Locale;
   messages: Messages;
@@ -20,6 +21,8 @@ export default function Join({
   memberCta?: string;
   /** Leave out the business route, for pages whose only job is applications. */
   memberOnly?: boolean;
+  /** Omit the short intro sentence on the Home CTA only. */
+  hideIntroText?: boolean;
 }) {
   const t = messages.join;
   /* The role icons and names, in one rail above the member button. */
@@ -28,7 +31,7 @@ export default function Join({
     <section className="cta closing-connect" id="join">
       <div className="closing-intro">
         <h2 className="section-title">{t.title}</h2>
-        <p>{t.text}</p>
+        {!hideIntroText && <p>{t.text}</p>}
       </div>
       <div className="closing-paths">
         <article className="closing-path">

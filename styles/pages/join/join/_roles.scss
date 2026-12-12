@@ -1,184 +1,73 @@
 @use "../../../base/tokens" as *;
-/* ===== How to apply: stage cards in a transparent, sideways-scrolling track ===== */
-.as-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: $space-5;
+@use "../../../components/game-card-surface" as game-card;
+/* ===== How to apply: reusable news-card surface in a fit-or-scroll row ===== */
+.jn-apply {
+  box-sizing: border-box;
 }
 .jn-apply-lead {
-  margin: $space-2 0 $space-6;
+  margin: $space-3 0 $space-5;
   max-width: 60ch;
   font-size: $fs-md;
   line-height: 1.6;
   color: var(--mute);
 }
-/* The slider arrows, reused: they sit in the heading row instead of over the track. */
-.as-nav {
-  display: none;
-  gap: $space-2;
-  padding-bottom: $space-6;
-}
-.as-nav .gm-arrow {
-  position: static;
-  inset: auto;
-  flex: none;
-}
 .as-track {
   display: flex;
-  gap: $space-4;
+  align-items: stretch;
+  gap: $space-3;
+  width: 100%;
   margin: 0;
-  padding: $space-1 0 $space-5;
-  list-style: none;
+  padding: 0 0 $space-2;
   overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
-.as-track::-webkit-scrollbar {
-  display: none;
+.as-step.gm-card {
+  box-sizing: border-box;
+  flex: 1 0 204px;
+  min-width: 204px;
+  padding: $space-4;
+  background: game-card.$surface;
+  border: 0;
+  box-shadow: none;
 }
-.as-card {
-  position: relative;
-  flex: 0 0 min(300px, 84vw);
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  padding: $space-5 $space-5 $space-5;
-  border-radius: $radius-lg;
-  background: linear-gradient(160deg, $c-violet-850, $c-violet-900);
-  box-shadow:
-    inset 0 0 0 1px $c-white-50-a08,
-    0 18px 40px -30px $c-black-950;
-  scroll-snap-align: start;
-  transition:
-    transform 0.35s var(--ease),
-    box-shadow 0.35s var(--ease);
-}
-.as-card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 0 0 1px $role-border,
-    0 24px 46px -28px $c-black-950;
-}
-/* A quiet arrow in the gap points on to the next stage. */
-.as-card::after {
-  content: "";
-  position: absolute;
-  top: 46px;
-  right: -13px;
-  width: 8px;
-  height: 8px;
-  border-top: 1.5px solid $c-violet-625;
-  border-right: 1.5px solid $c-violet-625;
-  transform: rotate(45deg);
-  opacity: 0.55;
-  pointer-events: none;
-}
-.as-card:last-child::after {
-  display: none;
-}
-.as-head {
+.as-title {
   display: flex;
   align-items: center;
   gap: $space-3;
 }
-.as-ico {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  flex: none;
-  border-radius: 50%;
-  color: var(--accent);
-  background: radial-gradient(circle at 35% 30%, $c-violet-500-a25, $c-white-50-a02 70%);
-  box-shadow: inset 0 0 0 1px $c-white-50-a12;
-}
-.as-step {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  display: grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 $space-1;
-  border-radius: $radius-full;
-  font: 600 12px/1 $font-mono;
-  letter-spacing: 0.02em;
-  color: $c-purple-200;
-  background: $c-violet-850;
-  box-shadow: 0 0 0 2px $c-violet-900;
-}
-.as-ico svg {
-  width: 24px;
-  height: 24px;
-}
-
-.as-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: $space-4;
-}
-.as-card p {
+.as-title h3 {
+  min-width: 0;
   margin: 0;
-  font-size: $fs-base;
-  line-height: 1.7;
-  color: $c-violet-250;
+  font-size: $fs-lg;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v5);
 }
-.as-card p a {
-  color: $c-purple-200;
+.as-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: $radius-md;
+  background: $c-violet-300-a14;
+  color: var(--v5);
+}
+.as-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.as-step .as-description {
+  margin: $space-3 0 0;
+  font-size: $fs-sm;
+  line-height: 1.55;
+  color: var(--mute);
+}
+.as-description a {
+  color: var(--v5);
   text-decoration: underline;
-  text-decoration-color: $c-violet-500-a55;
   text-underline-offset: 2px;
-}
-.as-card p a:is(:hover, :focus-visible) {
-  color: $c-white-50;
-}
-/* The card button is the site button; this only pins it to the bottom of the card. */
-.as-cta {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-@include desktop-up {
-  /* The closing call to action ends this page too: intro on top, the two routes side by side. */
-  main.jn #join.closing-connect {
-    display: block;
-  }
-  main.jn #join.closing-connect > .closing-paths {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $space-5;
-    align-items: stretch;
-  }
-  main.jn #join .closing-intro {
-    margin: 0 0 $space-6;
-  }
-  .as-nav {
-    display: flex;
-  }
-  .jn-apply-lead {
-    margin-bottom: $space-7;
-  }
-  
-  .as-track {
-    gap: $space-5;
-  }
-  .as-card {
-    flex-basis: 336px;
-    padding: $space-6 $space-6 $space-6;
-  }
-  
-  .as-ico {
-    width: 58px;
-    height: 58px;
-  }
-  .as-ico svg {
-    width: 24px;
-    height: 24px;
-  }
 }

@@ -8,7 +8,7 @@ import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
-import Wreath from "./Wreath";
+import Records from "../../shared/Records";
 import { formatNumber } from "@/lib/format";
 
 type Cats = Messages["games"]["categories"];
@@ -16,22 +16,6 @@ const label = (messages: Messages, key: string) => messages.games.categories[key
 
 
 type Tab = "jam" | "general";
-
-/** Moves the glow on a record card with the pointer. */
-const glow = (e: React.PointerEvent<HTMLElement>) => {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  el.style.setProperty("--mx", `${x * 100}%`);
-  el.style.setProperty("--my", `${y * 100}%`);
-  el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
-  el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
-};
-const unglow = (e: React.PointerEvent<HTMLElement>) => {
-  e.currentTarget.style.setProperty("--ry", "0deg");
-  e.currentTarget.style.setProperty("--rx", "0deg");
-};
 
 /**
  * Ratings with two views: the jam results, and the general player ratings (same five categories for every game).
@@ -139,32 +123,25 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
               </div>
             )}
           </div>
-          {records.length > 0 && (
-            <div className="gp-records">
-              <h3 className="gp-records-title">{messages.pages.recordsTitle}</h3>
-              <ul>
-                {records.map((r) => (
-                  <li key={r.key} onPointerMove={glow} onPointerLeave={unglow}>
-                    <Wreath>
-                      <small>{messages.pages.recordTopWord}</small>
-                      <b dir="ltr">{r.top}%</b>
-                      <em dir="ltr">#{formatNumber(r.rank)}</em>
-                    </Wreath>
-                    <span className="gp-record-name">{r.name}</span>
-                    <span className="gp-record-rank" dir="ltr">
-                      of {formatNumber(jam.entries)} entries
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p>
+          <Records
+            title={messages.pages.recordsTitle}
+            items={records.map((r) => ({
+              key: r.key,
+              topWord: messages.pages.recordTopWord,
+              top: r.top,
+              rank: r.rank,
+              name: r.name,
+              detail: `of ${formatNumber(jam.entries)} entries`,
+            }))}
+            footer={
+              <>
                 {messages.pages.recordSource}{" "}
                 <a href={jam.url} target="_blank" rel="noopener noreferrer">
                   {jam.name}
                 </a>
-              </p>
-            </div>
-          )}
+              </>
+            }
+          />
         </>
       ) : generalState === "loading" ? (
         <div className="gp-ratings-grid glass">

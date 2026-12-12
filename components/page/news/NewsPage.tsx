@@ -19,7 +19,6 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
     <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">
       <OverviewHero
         locale={locale}
-        homeLabel={messages.pages.home}
         title="News"
         intro="Events, game news and devlogs from Orpita."
         stats={[
