@@ -1,12 +1,8 @@
 @use "../base/tokens" as *;
 
-$surface: linear-gradient(
-  330deg,
-  color-mix(in srgb, #33275d 70%, transparent),
-  color-mix(in srgb, #2b1f4e 70%, transparent)
-);
+$surface: linear-gradient(155deg, $c-violet-500-a26, $c-violet-700-a19);
 $surface-hover: linear-gradient(
-  330deg,
-  color-mix(in srgb, #3f3073 80%, transparent),
-  color-mix(in srgb, #372963 80%, transparent)
+  155deg,
+  color-mix(in srgb, #7c5ae0 35%, transparent),
+  color-mix(in srgb, #48258d 28%, transparent)
 );
