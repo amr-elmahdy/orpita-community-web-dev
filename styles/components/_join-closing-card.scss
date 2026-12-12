@@ -1,4 +1,5 @@
 @use "../base/tokens" as *;
+@use "game-card-surface" as game-card;
 @use "../base/closing-card" as *;
 
 // The closing card on /join and the home page: the big card itself and the
@@ -101,6 +102,15 @@ body main > #join.closing-connect {
     width: calc(100% - 40px);
     margin: $space-10 auto $space-8;
   }
+}
+
+// Home CTA only: use the shared card surface on its primary path and a quiet step on its secondary.
+// The Join page and other uses of this shared component stay unchanged.
+body main#main-content > #join.closing-connect .closing-path:first-child,
+body main#main-content > #join.closing-connect .closing-path:not(:first-child) {
+  background: game-card.$surface;
+  border: 0;
+  box-shadow: none;
 }
 
 
