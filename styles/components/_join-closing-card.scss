@@ -104,11 +104,15 @@ body main > #join.closing-connect {
   }
 }
 
-// Home CTA only: use the shared card surface on its primary path and a quiet step on its secondary.
-// The Join page and other uses of this shared component stay unchanged.
+// Home CTA only: retain its pre-round violet fill rather than the Games/News/Join palette.
+// Keep the headline glow and the outer panel owned by their existing rules.
 body main#main-content > #join.closing-connect .closing-path:first-child,
 body main#main-content > #join.closing-connect .closing-path:not(:first-child) {
-  background: game-card.$surface;
+  background: linear-gradient(
+    155deg,
+    rgba(124, 90, 224, 0.70),
+    rgba(72, 37, 141, 0.70)
+  );
   border: 0;
   box-shadow: none;
 }

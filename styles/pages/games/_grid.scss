@@ -128,7 +128,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: $radius-xl;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  transition: background 0.35s ease;
 }
 /* The card carries its own light violet fill, so it reads as a card at every width and does not
    depend on the shared .glass surface or on what is behind it. */
@@ -144,12 +144,9 @@
 .gm-grid > li > .gm-card.glass:not([data-card="news"]) {
   box-shadow: none;
 }
-@include hover {
-  .gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
-    background: game-card.$surface-hover;
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent);
-  }
+/* Games grid keeps its color-only hover. */
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
+  background: game-card.$surface-hover;
 }
 
 /* The lockup on the cover: the game icon, the name and its type line, over a soft scrim so both read
@@ -309,10 +306,6 @@
   height: 16px;
   transition: transform 0.3s ease;
 }
-.gm-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
-  }
 /* The cover zoom belongs to the games listing only and only where the pointer can hover: ungated it
    applied to every .gm-card, so a tap on a news card left its cover scaled. */
 @include hover {
@@ -320,12 +313,8 @@
     transform: scale(1.07);
   }
 }
-/* Press carries the same two moves without needing a hover state, so a finger-only device still
-   answers a tap: the cover takes the hover's scale and the panel's first stop deepens. Still no
-   ring, glow, shadow or lift, which he removed on purpose. */
-.gm-grid > li > .gm-card.glass:not([data-card="news"]):active {
-  background: game-card.$surface;
-}
+/* Press can still scale the cover for touch; the card colour stays on the shared rest surface unless
+   the Games hover selector above is active. */
 .gm-card:not([data-card="news"]):active .gm-card-media > img:first-child {
   transform: scale(1.07);
 }
