@@ -148,6 +148,8 @@
 .gm-grid > li > .gm-card.glass:not([data-card="news"]):hover,
 .gm-card[data-card="news"]:hover {
   background: game-card.$surface-hover;
+  transform: none;
+  box-shadow: none;
 }
 
 /* The lockup on the cover: the game icon, the name and its type line, over a soft scrim so both read
