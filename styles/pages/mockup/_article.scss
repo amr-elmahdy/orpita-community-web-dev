@@ -65,6 +65,9 @@
   gap: $space-3;
 }
 .mk-facts dt {
+  /* On a phone two of these labels wrap and two do not, so every label keeps the two-line box and
+     the values under them stay on one baseline. */
+  min-height: 2.4em;
   font-weight: 500;
   font-size: $fs-2xs;
   line-height: 1.2;
@@ -332,6 +335,9 @@
   }
   .mk-related {
     font-size: $fs-base;
+  }
+  .mk-facts dt {
+    min-height: 0;
   }
   .mk-head,
   .mk-body,
