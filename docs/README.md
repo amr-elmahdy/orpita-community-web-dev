@@ -5,6 +5,10 @@ file states its own scope at the top; where a page quotes measured numbers, it s
 belong to. Live numbers are the ones `docs/quality.md` carries, because that page is generated from the
 CSS audit and `npm run docs-quality --check` fails when it drifts.
 
+> **Commit names in this folder.** These notes were written before the repository's history was
+> rewritten on 16 December 2026. A commit named here refers to that earlier history, so the SHA no
+> longer resolves on `main`; the work it describes is in the 48-commit history that replaced it.
+
 | File | What it covers |
 | --- | --- |
 | `code-analysis.md` | How the tree is put together: layers, file counts, the largest files, the rules the CSS follows. A snapshot at the commit it names. |

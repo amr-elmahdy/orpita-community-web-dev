@@ -51,16 +51,6 @@
   margin-top: $space-3;
 }
 
-.gt img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.45;
-  transition: 0.5s;
-  filter: saturate(0.7);
-}
 .gt.on img,
 .gt:hover img {
   opacity: 1;

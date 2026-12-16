@@ -41,8 +41,8 @@ the two cannot drift apart.
 
 ## How a page becomes a route
 
-Every route file stays thin: it validates the locale, loads data from `content/`, `data/` and
-`i18n/`, sets metadata, and renders a component from `components/`. Slug pages use
+Every route file stays thin: it validates the locale, loads data from `content/` and `i18n/`, sets
+metadata, and renders a component from `components/`. Slug pages use
 `generateStaticParams`, so each game and each article is one static page in `out/`.
 
 ## What is not a page

@@ -66,7 +66,7 @@ the seasons page through its `seasons` variant. Styles:
 ### The Join page's apply steps
 
 `page/join/ApplySteps` draws the sideways track of application stages. The words, the links and the
-order live in `data/apply-steps.ts`, with no JSX; the icons live in `page/join/StageIcons.tsx`, keyed
+order live in `content/apply-steps.ts`, with no JSX; the icons live in `page/join/StageIcons.tsx`, keyed
 by stage. Moving the words out of the component left one difference in the built page: React's
 `<!-- -->` text separators around the Discord and Instagram links are gone, because the paragraph is
 now a list of parts rather than adjacent JSX children. That is a rendering artefact with no visible

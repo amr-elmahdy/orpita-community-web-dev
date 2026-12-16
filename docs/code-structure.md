@@ -12,7 +12,7 @@ confirm the served identity scripts match their sources.
 ```
 app/[locale]/page.tsx        route: validate locale, load data, render a component
 components/...               server components by default, client components opt in per file
-i18n/ + content/ + data/     all text and numbers, never inside a component
+i18n/ + content/            all text and numbers, never inside a component
 styles/globals.scss          the one place that decides cascade order
 out/                         static HTML, CSS, JS, images
 ```
@@ -57,7 +57,7 @@ Two rules for anyone editing styles:
 app/[locale]/<route>/page.tsx
   validate locale (isLocale)
   getMessages(locale)              -> i18n/en.ts
-  content/ or data/                -> typed rows and page blocks
+  content/                         -> typed rows and page blocks
   generateMetadata()               -> title, description, canonical, JSON-LD from lib/site.ts
   render components/page/<Area>/<Area>Page.tsx
 ```

@@ -165,7 +165,11 @@ for (const [w, h] of [[390, 844], [1360, 900]]) {
   await page.click('#phase-tab-2');
   check('work tabs: click opens phase 3', await page.evaluate(() => document.querySelector('#phase-tab-2').getAttribute('aria-expanded') === 'true' && !document.querySelector('#phase-panel-2').hidden));
   check('work glass outline is drawn', await page.evaluate(() => (document.querySelector('.work-glass path').getAttribute('d') || '').startsWith('M')));
-  check('work mascot present', await page.evaluate(() => !!document.querySelector('.work-mini-mascot canvas')));
+  // The work-cycle mascot is no longer rendered anywhere: WorkMascot only mounts inside HowWeWork's
+  // cycle block, and both pages that use HowWeWork pass cycle={false}, so the assertion that looked
+  // for its canvas was checking something the site does not build. The season block itself is what
+  // this page has, and the three checks above cover it.
+  check('season block present on join', await page.evaluate(() => !!document.querySelector('#how-season')));
 
   // timeline: back to the home page, which is where the story timeline lives.
   await page.goto(base, { waitUntil: 'networkidle0' });

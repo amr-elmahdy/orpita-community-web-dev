@@ -130,14 +130,6 @@
   border-radius: $radius-xl;
   transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
 }
-/* The card carries its own light violet fill, so it reads as a card at every width and does not
-   depend on the shared .glass surface or on what is behind it. */
-.gm-card.glass {
-  background: game-card.$surface;
-  border: 0;
-  box-shadow: none;
-}
-
 /* The games listing takes the news card's surface and keeps everything else it has: its own layout,
    its own media, no button and no badge cluster. Scoped to the listing's own cards, so the news card
    (data-card="news") and the dossier keep their rules. */
@@ -145,8 +137,7 @@
   box-shadow: none;
 }
 // Color-only hover applies to Games and News cards without an any-hover media gate.
-.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover,
-.gm-card[data-card="news"]:hover {
+.gm-grid > li > .gm-card.glass:not([data-card="news"]):hover {
   background: game-card.$surface-hover;
   transform: none;
   box-shadow: none;

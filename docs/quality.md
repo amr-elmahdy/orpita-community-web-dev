@@ -10,37 +10,37 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 156 | 156 |
-| Lines | 14,564 | 14,733 |
-| Rules | 2,364 | 2,386 |
-| `!important` | 0 | 18 |
-| Hex colours | 141 | 141 |
-| Distinct hex | 141 | 141 |
+| Files | 159 | 159 |
+| Lines | 14,774 | 14,774 |
+| Rules | 2,387 | 2,387 |
+| `!important` | 0 | 0 |
+| Hex colours | 151 | 151 |
+| Distinct hex | 147 | 147 |
 | `rgba()` | 3 | 3 |
-| Token references | 704 | 705 |
-| Distinct font sizes | 59 | 61 |
-| Font sizes in px | 310 | 311 |
+| Token references | 682 | 682 |
+| Distinct font sizes | 65 | 65 |
+| Font sizes in px | 317 | 317 |
 | Distinct radii | 17 | 17 |
 | Distinct z-index | 18 | 18 |
-| Distinct breakpoints | 11 | 10 |
-| Raw `@media` | 37 | 36 |
-| Mixin media | 288 | 289 |
+| Distinct breakpoints | 11 | 11 |
+| Raw `@media` | 37 | 37 |
+| Mixin media | 291 | 291 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
-| Duplicate selectors | 3 | 3 |
-| Global classes | 550 | 556 |
+| Duplicate selectors | 2 | 2 |
+| Global classes | 562 | 562 |
 
 By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
-| `base/` | 10 | 743 | 0 |
-| `components/` | 59 | 6,120 | 0 |
+| `base/` | 10 | 747 | 0 |
+| `components/` | 61 | 6,156 | 0 |
 | `entry/` | 1 | 132 | 0 |
-| `home/` | 21 | 1,051 | 0 |
+| `home/` | 21 | 1,039 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 53 | 6,142 | 0 |
+| `pages/` | 54 | 6,324 | 0 |
 
 <!-- /generated:quality -->
 

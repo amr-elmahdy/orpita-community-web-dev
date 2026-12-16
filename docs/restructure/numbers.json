@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 156
+      "value": 159
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 156
+      "value": 159
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14564
+      "value": 14774
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2364
+      "value": 2387
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2364
+      "value": 2387
     },
     {
       "id": "important",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 550
+      "value": 562
     },
     {
       "id": "duplicateSelectors",
@@ -80,7 +80,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 3
+      "value": 2
     },
     {
       "id": "duplicateSelectors",
@@ -89,7 +89,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 3
+      "value": 2
     },
     {
       "id": "componentOwnerFiles",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 52
+      "value": 53
     },
     {
       "id": "identityPrefixSelectors",
@@ -107,7 +107,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "matches"
       },
-      "value": 28
+      "value": 29
     },
     {
       "id": "identityPrefixFiles",
@@ -117,7 +117,7 @@
         "pattern": "body\\[data-ui=\"identity\"\\]",
         "count": "files"
       },
-      "value": 12
+      "value": 13
     },
     {
       "id": "baselineSnapshots",

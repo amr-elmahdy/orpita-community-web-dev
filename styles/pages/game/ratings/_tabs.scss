@@ -129,10 +129,6 @@
       grid-template-columns: repeat(4, 1fr);
     }
 }
-.gp-records li {
-transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
-}
-
 .gp-records li:hover:before {
     opacity: 1;
   }
