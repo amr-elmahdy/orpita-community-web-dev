@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 159
+      "value": 160
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 159
+      "value": 160
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14832
+      "value": 15158
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2395
+      "value": 2446
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2395
+      "value": 2446
     },
     {
       "id": "important",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 563
+      "value": 588
     },
     {
       "id": "duplicateSelectors",
@@ -228,7 +228,7 @@
         "kind": "fileLines",
         "file": "styles/globals.scss"
       },
-      "value": 131
+      "value": 133
     },
     {
       "id": "globalsUse",
@@ -238,7 +238,7 @@
         "file": "styles/globals.scss",
         "pattern": "^@use"
       },
-      "value": 97
+      "value": 98
     },
     {
       "id": "identityPartials",
