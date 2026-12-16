@@ -1,5 +1,6 @@
 import OverviewSection from "../../shared/OverviewSection";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 
 /** What the closing band says, and the two ways on from the record. */
 export type SeasonCloseCopy = {
@@ -18,12 +19,12 @@ export default function SeasonClose({ copy }: { copy: SeasonCloseCopy }) {
       <h2 id="sn-close-title">{copy.title}</h2>
       <p className="sn-close-lead">{copy.lead}</p>
       <div className="sn-close-actions">
-        <a className="btn" href={copy.join.href}>
+        <Button variant="primary" href={copy.join.href}>
           {copy.join.label} <Arrow />
-        </a>
-        <a className="btn s" href={copy.how.href}>
+        </Button>
+        <Button variant="secondary" href={copy.how.href}>
           {copy.how.label} <Arrow />
-        </a>
+        </Button>
       </div>
       <h3 className="sn-close-how-title">{copy.howTitle}</h3>
       <p className="sn-close-how">{copy.howLead}</p>

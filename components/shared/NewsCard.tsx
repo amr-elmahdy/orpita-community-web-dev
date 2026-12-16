@@ -1,4 +1,6 @@
 import Arrow from "./Arrow";
+import Button from "./Button";
+import BadgeList from "./BadgeList";
 import { KIND_LABELS, type NewsRow } from "@/content/news/rows";
 
 /** Copy a page authors for a card instead of the article's own title and summary. */
@@ -26,17 +28,15 @@ export default function NewsCard({ article, copy }: { article: NewsRow; copy?: N
         ) : (
           <img src={article.image.src} width={article.image.width} height={article.image.height} alt={imageAlt} loading="lazy" decoding="async" />
         )}
-        <ul className="gp-badges nw-chips">
-          <li>{KIND_LABELS[article.kind]}</li>
-        </ul>
+        <BadgeList items={[KIND_LABELS[article.kind]]} className="nw-chips" />
       </div>
       <div className="gm-card-body">
         <h3>{copy?.title ?? article.title}</h3>
         <p className="gm-card-sum">{copy?.description ?? article.description}</p>
         <div className="gm-card-actions">
-          <a className="btn s sm" href={article.href} aria-label={`Read the article: ${copy?.title ?? article.title}`}>
+          <Button variant="secondarySmall" href={article.href} ariaLabel={`Read the article: ${copy?.title ?? article.title}`}>
             Read the article <Arrow />
-          </a>
+          </Button>
           <time className="nw-card-date" dateTime={new Date(article.time).toISOString().slice(0, 10)}>
             {article.dateLabel}
           </time>

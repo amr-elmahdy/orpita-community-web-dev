@@ -5,6 +5,7 @@ import type { Milestone } from "@/content/story";
 import { fill, type Messages } from "@/i18n";
 import { bindTimeline } from "@/lib/timeline";
 import Arrow from "../shared/Arrow";
+import Button from "../shared/Button";
 
 /** Horizontal milestone rail. Cards are in the server HTML and become floating previews on the client. */
 export default function Timeline({ milestones, t }: { milestones: Milestone[]; t: Messages["story"] }) {
@@ -47,9 +48,9 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                   <div>
                     <p>{m.text}</p>
                     {m.href && (
-                      <span className="btn s sm">
+                      <Button variant="secondarySmall" as="span">
                         {m.cta} <Arrow />
-                      </span>
+                      </Button>
                     )}
                   </div>
                 </>

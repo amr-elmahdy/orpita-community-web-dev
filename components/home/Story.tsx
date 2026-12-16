@@ -4,6 +4,7 @@ import { newsRows } from "@/content/news/rows";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
+import Button from "../shared/Button";
 import NewsCard from "../shared/NewsCard";
 import Timeline from "./Timeline";
 
@@ -28,9 +29,9 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
             ))}
           </div>
           <div className="journey-all">
-            <a className="btn" href={`/${locale}/news/`}>
+            <Button variant="primary" href={`/${locale}/news/`}>
               {t.seeAllNews} <Arrow />
-            </a>
+            </Button>
           </div>
         </div>
       </div>

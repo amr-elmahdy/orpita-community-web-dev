@@ -4,6 +4,8 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
+import BadgeList from "../../shared/BadgeList";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
 
 /** Banner with the game's icon, title, genre badges and platforms in front, then Play and Story buttons. */
@@ -18,11 +20,7 @@ export default function GameHero({ game, platforms, locale, messages }: { game: 
           <div className="gp-id-text">
             <h1>{game.title}</h1>
             <div className="gp-meta">
-              <ul className="gp-badges" aria-label={t.jam}>
-                {t.badges.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
+              <BadgeList items={t.badges} label={t.jam} />
               <span className="gp-platforms">
                 {platforms.map((p) => (
                   <PlatformIcon key={p} platform={p} label={messages.games.platforms[p]} />
@@ -33,16 +31,16 @@ export default function GameHero({ game, platforms, locale, messages }: { game: 
         </div>
       </header>
       <div className="wrap gp-actions">
-        <a className="btn" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+        <Button variant="primary" href={game.playUrl} external>
           <ItchIcon />
           {messages.pages.playNow}
           <ExternalIcon />
-        </a>
+        </Button>
         {game.articleSlug && (
-          <a className="btn s" href={pageUrl(locale, `news/${game.articleSlug}/`)}>
+          <Button variant="secondary" href={pageUrl(locale, `news/${game.articleSlug}/`)}>
             {messages.pages.storyBehind}
             <Arrow />
-          </a>
+          </Button>
         )}
       </div>
     </>

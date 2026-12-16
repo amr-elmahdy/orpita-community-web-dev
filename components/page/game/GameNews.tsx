@@ -2,6 +2,7 @@ import type { GameNewsItem } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { newsRows } from "@/content/news/rows";
 import NewsCard from "../../shared/NewsCard";
+import NewsStrip from "../../shared/NewsStrip";
 
 /**
  * Articles about this game, in the news card the index uses. The game page authors its own title
@@ -17,15 +18,13 @@ export default function GameNews({ items, locale }: { items: GameNewsItem[]; loc
   });
   if (cards.length === 0) return null;
   return (
-    <section className="gp-news journey-news gp-game-news" aria-labelledby="gp-news-title">
-      <div className="wrap">
-        <h2 id="gp-news-title">News</h2>
-        <div className="news">
-          {cards.map(({ article, copy }) => (
-            <NewsCard key={article.slug} article={article} copy={copy} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <NewsStrip
+      className="gp-game-news"
+      title="News"
+      titleId="gp-news-title"
+      cards={cards.map(({ article, copy }) => (
+        <NewsCard key={article.slug} article={article} copy={copy} />
+      ))}
+    />
   );
 }

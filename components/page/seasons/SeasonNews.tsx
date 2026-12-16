@@ -1,19 +1,14 @@
 "use client";
 
-import OverviewSection from "../../shared/OverviewSection";
+import SeasonBand from "./SeasonBand";
 import FilterGrid from "../../shared/FilterGrid";
 import NewsCard from "../../shared/NewsCard";
 import type { SeasonView } from "./SeasonTabs";
 
 /** The season in the news: the same FilterGrid and card the /news/ index uses. */
 export default function SeasonNews({ season }: { season: SeasonView }) {
-  if (season.articles.length === 0) return null;
-  const id = `sn-news-${season.number}`;
   return (
-    <OverviewSection className="sn-band" labelledBy={id}>
-      <h2 id={id}>
-        The season in the news <span className="sn-count">{season.articles.length}</span>
-      </h2>
+    <SeasonBand season={season} name="news" title="The season in the news" count={season.articles.length}>
       <FilterGrid
         key={season.number}
         items={season.articles}
@@ -25,6 +20,6 @@ export default function SeasonNews({ season }: { season: SeasonView }) {
         pager={{ nav: "News pages", page: "Page", prev: "Previous page", next: "Next page" }}
         renderCard={(article) => <NewsCard article={article} />}
       />
-    </OverviewSection>
+    </SeasonBand>
   );
 }

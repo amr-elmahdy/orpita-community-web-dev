@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
+import Button from "./Button";
 import RolesGrid from "./RolesGrid";
 import WorkCycle from "./WorkCycle";
 import WorkMascot from "./WorkMascot";
@@ -47,9 +48,9 @@ export default function HowWeWork({
           {grid ?? <RolesGrid labels={t.roles} newTag={t.newTag} />}
           {cta && (
             <div className="section-action">
-              <a className="btn section-primary" href={`/${locale}/join/`}>
+              <Button variant="sectionPrimary" href={`/${locale}/join/`}>
                 {t.seeAll} <Arrow />
-              </a>
+              </Button>
             </div>
           )}
         </div>

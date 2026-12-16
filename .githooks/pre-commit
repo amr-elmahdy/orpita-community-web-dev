@@ -1,0 +1,11 @@
+#!/bin/sh
+# A commit that touches styles/ regenerates the CSS numbers the docs quote, and stages them, so a
+# styles edit cannot leave the repo red on numbers nobody edited by hand. The gate itself does not
+# move: npm test still checks those numbers, it just cannot find them stale behind a styles change.
+set -e
+git diff --cached --name-only | grep -q '^styles/' || exit 0
+command -v node >/dev/null 2>&1 || exit 0
+node scripts/css-audit.mjs >/dev/null
+for f in docs/quality.md docs/restructure/numbers.json docs/restructure/README.md README.md; do
+  [ -f "$f" ] && git add "$f"
+done

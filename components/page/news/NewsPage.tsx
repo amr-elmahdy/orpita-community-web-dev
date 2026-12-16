@@ -4,6 +4,7 @@ import OverviewSection from "../../shared/OverviewSection";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import RevealMotion from "../../shared/RevealMotion";
 import NewsGrid from "./NewsGrid";
 import NewsFeatured from "./NewsFeatured";
@@ -41,9 +42,9 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
             News tells you what happened. Seasons show what each one added up to: the games, the
             jams, the partnerships and the articles that came out of it.
           </p>
-          <a className="btn sm" href={`/${locale}/seasons/`}>
+          <Button variant="small" href={`/${locale}/seasons/`}>
             Browse the seasons <Arrow />
-          </a>
+          </Button>
         </aside>
         <h2 id="nw-all-title">All news</h2>
         <NewsGrid items={all} />

@@ -10,6 +10,7 @@ import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import { SITE } from "@/lib/site";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
@@ -60,9 +61,9 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
             <h1>{messages.copy.contactTitle}</h1>
             <p className="jn-lead">{messages.copy.contactLead}</p>
             <div className="jn-hero-actions">
-              <a className="btn" href={`mailto:${EMAIL}`}>{`${messages.copy.contactEmail} `}<Arrow />
-              </a>
-              <a className="btn s" href={`/${locale}/join/`}>{messages.copy.contactJoin}</a>
+              <Button variant="primary" href={`mailto:${EMAIL}`}>{`${messages.copy.contactEmail} `}<Arrow />
+              </Button>
+              <Button variant="secondary" href={`/${locale}/join/`}>{messages.copy.contactJoin}</Button>
             </div>
           </div>
         </header>
@@ -75,24 +76,20 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
                   <h2>{card.title}</h2>
                   <p>{card.line}</p>
                   <div className="ct-actions">
-                    <a
-                      className="btn"
+                    <Button
+                      variant="primary"
                       href={card.primary.internal ? `/${locale}/${card.primary.href}` : card.primary.href}
-                      {...(card.primary.internal || card.primary.href.startsWith("mailto:")
-                        ? {}
-                        : { target: "_blank", rel: "noopener noreferrer" })}
+                      external={!card.primary.internal && !card.primary.href.startsWith("mailto:")}
                     >
                       {card.primary.label} <Arrow />
-                    </a>
-                    <a
-                      className="btn s"
+                    </Button>
+                    <Button
+                      variant="secondary"
                       href={card.secondary.internal ? `/${locale}/${card.secondary.href}` : card.secondary.href}
-                      {...(card.secondary.internal || card.secondary.href.startsWith("mailto:")
-                        ? {}
-                        : { target: "_blank", rel: "noopener noreferrer" })}
+                      external={!card.secondary.internal && !card.secondary.href.startsWith("mailto:")}
                     >
                       {card.secondary.label}
-                    </a>
+                    </Button>
                   </div>
                 </li>
               ))}

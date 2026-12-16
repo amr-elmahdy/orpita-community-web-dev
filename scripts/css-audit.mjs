@@ -5,6 +5,7 @@
 //   --check  exit 1 when a metric is worse than styles/css-budget.json
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const STYLES = join(ROOT, 'styles');
@@ -271,4 +272,11 @@ if (args.has('--check')) {
         process.exit(1);
     }
     console.log('\nwithin budget');
+}
+
+/* The audit is the one command a styles edit already has to run, so it also refreshes the numbers
+   docs/quality.md and docs/restructure quote from styles/css-budget.json. Without this a styles
+   commit leaves those docs behind the tree and `npm test` fails on numbers nobody edited by hand. */
+if (!args.has('--check')) {
+    execFileSync(process.execPath, [join(ROOT, 'scripts', 'docs-quality.mjs')], { stdio: 'inherit' });
 }

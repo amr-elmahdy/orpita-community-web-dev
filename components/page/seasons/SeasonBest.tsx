@@ -1,16 +1,11 @@
-import OverviewSection from "../../shared/OverviewSection";
+import SeasonBand from "./SeasonBand";
 import TeamCard from "../../shared/TeamCard";
 import type { SeasonView } from "./SeasonTabs";
 
 /** The season's best members: their own posters as sent, never stretched or recropped. */
 export default function SeasonBest({ season }: { season: SeasonView }) {
-  if (season.best.length === 0) return null;
-  const id = `sn-best-${season.number}`;
   return (
-    <OverviewSection className="sn-band sn-best" labelledBy={id}>
-      <h2 id={id}>
-        Best members <span className="sn-count">{season.best.length}</span>
-      </h2>
+    <SeasonBand season={season} name="best" title="Best members" count={season.best.length} className="sn-best">
       <ul className="sn-best-grid">
         {season.best.map((person) => (
           <li key={person.name}>
@@ -28,6 +23,6 @@ export default function SeasonBest({ season }: { season: SeasonView }) {
           </li>
         ))}
       </ul>
-    </OverviewSection>
+    </SeasonBand>
   );
 }

@@ -1,4 +1,5 @@
 import Arrow from "./Arrow";
+import Button from "./Button";
 import { ExternalIcon, ItchIcon } from "../page/icons/Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
@@ -36,12 +37,12 @@ export default function GameCard({ game, labels, summary }: { game: OverviewGame
         </p>
         <p className="gm-card-sum">{summary ?? game.summary}</p>
         <div className="gm-card-actions">
-          <a className="btn s sm" href={game.gameHref}>
+          <Button variant="secondarySmall" href={game.gameHref}>
             {labels.view} <Arrow />
-          </a>
-          <a className="btn t sm" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+          </Button>
+          <Button variant="tertiarySmall" href={game.playUrl} external>
             <ItchIcon /> {labels.play} <ExternalIcon />
-          </a>
+          </Button>
         </div>
       </div>
     </article>

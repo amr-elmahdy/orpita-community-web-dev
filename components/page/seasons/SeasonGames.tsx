@@ -1,6 +1,6 @@
 "use client";
 
-import OverviewSection from "../../shared/OverviewSection";
+import SeasonBand from "./SeasonBand";
 import FilterGrid from "../../shared/FilterGrid";
 import GameCard, { type GameCardLabels } from "../../shared/GameCard";
 import type { SeasonView } from "./SeasonTabs";
@@ -9,13 +9,8 @@ const LABELS: GameCardLabels = { plays: "plays", rating: "rating", view: "See th
 
 /** The games a season made, in the page's own grid: the same FilterGrid the /games/ index uses. */
 export default function SeasonGames({ season }: { season: SeasonView }) {
-  if (season.games.length === 0) return null;
-  const id = `sn-games-${season.number}`;
   return (
-    <OverviewSection className="sn-band" labelledBy={id}>
-      <h2 id={id}>
-        The games <span className="sn-count">{season.games.length}</span>
-      </h2>
+    <SeasonBand season={season} name="games" title="The games" count={season.games.length}>
       <FilterGrid
         key={season.number}
         items={season.games}
@@ -27,6 +22,6 @@ export default function SeasonGames({ season }: { season: SeasonView }) {
         pager={{ nav: "Games pages", page: "Page", prev: "Previous page", next: "Next page" }}
         renderCard={(row) => <GameCard game={row.game} labels={LABELS} summary={row.note} />}
       />
-    </OverviewSection>
+    </SeasonBand>
   );
 }

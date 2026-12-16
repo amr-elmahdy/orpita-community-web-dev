@@ -1,5 +1,6 @@
 /** The role list for the Join page: two groups, one short line on what each role is for. */
 import { roles } from "../../shared/roles";
+import RoleIcon from "../../shared/RoleIcon";
 
 /** The two paths someone can join on. The labels are the site's own role order, 4 and 4. */
 const GROUPS = [
@@ -29,10 +30,7 @@ export default function RoleGroups({
               if (!role) return null;
               return (
                 <li className="wg-card" key={label}>
-                  <span className="role-icon">
-                    {role.icon}
-                    {role.isNew && <small className="role-new">{newTag}</small>}
-                  </span>
+                  <RoleIcon role={role} newTag={newTag} />
                   <span className="wg-name">{label}</span>
                   <span className="wg-blurb">{blurbs[index]}</span>
                 </li>

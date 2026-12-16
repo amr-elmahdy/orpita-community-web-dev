@@ -3,6 +3,7 @@
 import type { Block, GameText } from "@/content/types";
 import type { Messages } from "@/i18n";
 import { DialogShell, useModalDialog } from "../../shared/ModalDialog";
+import Button from "../../shared/Button";
 
 /** Plain formatted text for the popup: headings, paragraphs, short bullet lists and keycaps. No boxes. */
 function PopupBlocks({ blocks }: { blocks: Block[] }) {
@@ -74,9 +75,9 @@ export default function GameInfo({ title, text, messages }: { title: string; tex
   return (
     <section className="gp-summary wrap">
       <p>{text.summary}</p>
-      <button className="btn s sm" type="button" ref={opener} onClick={open} aria-haspopup="dialog">
+      <Button variant="secondarySmall" type="button" buttonRef={opener} onClick={open} ariaHaspopup="dialog">
         {messages.pages.gameInfo}
-      </button>
+      </Button>
       <DialogShell dialog={dialog} labelledBy="gp-dialog-title" title={title} closeLabel={messages.pages.close} onClose={close}>
           <PopupBlocks blocks={text.about} />
           <table className="gp-info">

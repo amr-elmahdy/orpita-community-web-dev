@@ -2,6 +2,7 @@ import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import WorkCycle from "../../shared/WorkCycle";
 import ApplySteps from "./ApplySteps";
 import Countdown from "./Countdown";
@@ -53,10 +54,10 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 <p className="jn-count-date">{c.joinCountDate}</p>
               </div>
               <div className="jn-hero-actions">
-                <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                <Button variant="primary" href={APPLY_URL} external>
                   {`${c.joinApplyNow} `}
                   <Arrow />
-                </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -115,9 +116,9 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 <p>{c.joinFaqAskLead}</p>
               </div>
               <div className="jn-ask-actions">
-                <a className="btn s sm" href={JOIN_SOCIALS.discord} target="_blank" rel="noopener noreferrer">
+                <Button variant="secondarySmall" href={JOIN_SOCIALS.discord} external>
                   {c.joinDiscord} <Arrow />
-                </a>
+                </Button>
                 <SocialLinks exclude={["Email", "Discord", "YouTube", "GitHub", "itch.io"]} />
               </div>
             </div>
@@ -132,10 +133,10 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
               </h2>
               <p className="jn-close-line">{c.joinApplyLead}</p>
               <div className="jn-close-row">
-                <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                <Button variant="primary" href={APPLY_URL} external>
                   {`${c.joinApplyCta} `}
                   <Arrow />
-                </a>
+                </Button>
                 <p className="jn-close-meta">{c.joinCountDate}</p>
               </div>
             </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { commentLifecycleEnabled, removeComment, commentsConfigured, loadComments, myCommentVote, SOURCE_LABEL, voteComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
+import Button from "../../shared/Button";
 import CommentForm from "./CommentForm";
 import { STAR_PATH } from "./star-path";
 
@@ -226,9 +227,9 @@ export default function Comments({
       {items === null && failed && (
         <p className="gp-comments-empty glass" role="alert">
           {loadError}{" "}
-          <button type="button" className="btn s sm" onClick={() => { setFailed(false); load(); }}>
+          <Button variant="secondarySmall" type="button" onClick={() => { setFailed(false); load(); }}>
             {retry}
-          </button>
+          </Button>
         </p>
       )}
       {items && items.length === 0 && (
