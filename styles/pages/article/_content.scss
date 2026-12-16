@@ -309,3 +309,12 @@
     width: 100%;
   }
 }
+
+/* The first section sits directly under the hero, so its heading does not need the padding and margin
+   the later ones use to separate themselves from the text above. */
+.ar-body > .ar-text:first-child .ar-sec-head {
+  margin-bottom: $space-3;
+}
+.ar-body > .ar-text:first-child .ar-sec-head h2 {
+  padding-top: 0;
+}
