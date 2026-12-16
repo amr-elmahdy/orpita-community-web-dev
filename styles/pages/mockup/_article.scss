@@ -111,7 +111,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: $space-1 $space-4;
-  font: 500 $fs-2xs/1.4 "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: $fs-2xs;
+  line-height: 1.4;
+  font-family: "JetBrains Mono", monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
