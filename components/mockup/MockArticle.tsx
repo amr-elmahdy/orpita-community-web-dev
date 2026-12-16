@@ -59,7 +59,7 @@ export default function MockArticle({ article, locale }: { article: ArticleEntry
           <header className="mk-head">
             <p className="mk-kicker">{KIND_LABELS[article.kind]}</p>
             <h1 className="mk-title">{t.title}</h1>
-            <p className="mk-standfirst">{t.subtitle}</p>
+            <p className="mk-standfirst">{t.description || t.subtitle}</p>
             <p className="mk-meta">
               <span>Orpita Community</span>
               <span>{date}</span>

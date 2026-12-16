@@ -11,15 +11,15 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 160 | 160 |
-| Lines | 15,170 | 15,170 |
-| Rules | 2,446 | 2,446 |
+| Lines | 15,180 | 15,180 |
+| Rules | 2,447 | 2,447 |
 | `!important` | 0 | 0 |
 | Hex colours | 151 | 151 |
 | Distinct hex | 147 | 147 |
 | `rgba()` | 3 | 3 |
 | Token references | 691 | 691 |
-| Distinct font sizes | 64 | 65 |
-| Font sizes in px | 336 | 336 |
+| Distinct font sizes | 63 | 65 |
+| Font sizes in px | 338 | 338 |
 | Distinct radii | 17 | 17 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 11 | 11 |
@@ -40,7 +40,7 @@ By layer:
 | `home/` | 21 | 1,039 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 55 | 6,718 | 0 |
+| `pages/` | 55 | 6,728 | 0 |
 
 <!-- /generated:quality -->
 
