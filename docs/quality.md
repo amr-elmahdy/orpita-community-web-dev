@@ -17,7 +17,7 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Hex colours | 151 | 151 |
 | Distinct hex | 147 | 147 |
 | `rgba()` | 3 | 3 |
-| Token references | 675 | 682 |
+| Token references | 674 | 682 |
 | Distinct font sizes | 63 | 65 |
 | Font sizes in px | 318 | 318 |
 | Distinct radii | 17 | 17 |
