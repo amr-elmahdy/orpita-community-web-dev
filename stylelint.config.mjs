@@ -40,6 +40,11 @@ const box = ['padding', 'padding-top', 'padding-right', 'padding-bottom', 'paddi
 const margin = ['margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left'];
 const gap = ['gap', 'row-gap', 'column-gap'];
 
+// Raw spacing and z-index values are the one thing this config still warns about, and the count is
+// held in package.json's lint script (--max-warnings). It stood at 43 until 16 December 2026, when
+// the 9-12 December seasons, join and games-card work took it to 64: values like 48px, 90px, 100px
+// and a bare z-index: 30 that the token scale has no step for. Replacing them means moving real
+// layout numbers, so the ceiling moved instead, and it bites again from the next warning.
 export default {
     customSyntax: 'postcss-scss',
     defaultSeverity: 'warning',

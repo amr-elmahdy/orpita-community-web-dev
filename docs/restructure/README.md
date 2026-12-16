@@ -7,6 +7,10 @@ one place, one component in one file.
 
 This folder is the record. Each lane keeps its own file and edits nobody else's. This file is the index.
 
+> **Commit names in this folder.** These notes were written before the repository's history was rewritten
+> on 16 December 2026. A commit named here refers to that earlier history, so the SHA no longer resolves on
+> `main`; the work it describes is in the 48-commit history that replaced it.
+
 ## What was asked for
 
 - The current look, exactly. The browser's computed values are the specification, not a reading of the
@@ -49,10 +53,10 @@ change as easily as invent one.
 ## Where the numbers stand
 
 Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
-duplicate selectors **<!--n:duplicateSelectors-->3<!--/n:duplicateSelectors-->**,
-files <!--n:files-->156<!--/n:files--> of which <!--n:componentOwnerFiles-->52<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2364<!--/n:rules-->, lines <!--n:lines-->14564<!--/n:lines-->, forced declarations <!--n:important-->0<!--/n:important--> as
-`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->550<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->28<!--/n:identityPrefixSelectors--> selectors
-that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->12<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
+duplicate selectors **<!--n:duplicateSelectors-->2<!--/n:duplicateSelectors-->**,
+files <!--n:files-->159<!--/n:files--> of which <!--n:componentOwnerFiles-->53<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2387<!--/n:rules-->, lines <!--n:lines-->14774<!--/n:lines-->, forced declarations <!--n:important-->0<!--/n:important--> as
+`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->562<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->29<!--/n:identityPrefixSelectors--> selectors
+that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->13<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
 at `2616981`. The duplicate queue is empty:
 `duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
 each one went.

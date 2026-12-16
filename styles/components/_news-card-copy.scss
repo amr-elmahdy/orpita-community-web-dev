@@ -1,6 +1,8 @@
 @use "../base/tokens" as *;
 @use "game-card-surface" as game-card;
 
+/* The card carries its own light violet fill, so it reads as a card at every width and does not
+   depend on the shared .glass surface or on what is behind it. */
 .gm-card.glass {
   background: game-card.$surface;
   border: 0;

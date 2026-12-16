@@ -14,7 +14,7 @@ same audit.
 A Next.js 16 App Router site in TypeScript with SCSS, exported as static HTML (`output: 'export'`) and
 served from Firebase Hosting. Two code layers live side by side:
 
-1. **The React layer.** `app/`, `components/`, `lib/`, `data/`, `content/`, `i18n/`. Pages are server
+1. **The React layer.** `app/`, `components/`, `lib/`, `content/`, `i18n/`. Pages are server
    components rendered at build time; client components opt in one file at a time.
 2. **The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) and `identity-src/` (<!--n:identitySrcFiles-->8<!--/n:identitySrcFiles--> TypeScript
    files, <!--n:identitySrcLines-->511<!--/n:identitySrcLines--> lines) which `scripts/build-identity.mjs` joins and transpiles into
@@ -28,7 +28,7 @@ served from Firebase Hosting. Two code layers live side by side:
 | `styles/` SCSS | 177 | 14,246 |
 | `identity-src/` TS | 9 | <!--n:identitySrcLines-->511<!--/n:identitySrcLines--> |
 | `components/` TSX | 94 | 7,310 |
-| `data/` | 5 | 534 |
+| `data/` (folded into `content/` on 7 December) | 5 | 534 |
 | `content/` | 29 | 2,046 |
 | `lib/` | 22 | 1,838 |
 | `tests/` | 32 | 15,093 |
