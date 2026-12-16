@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
+import BadgeList from "../../shared/BadgeList";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
 
 /** Banner with the game's icon, title, genre badges and platforms in front, then Play and Story buttons. */
@@ -18,11 +19,7 @@ export default function GameHero({ game, platforms, locale, messages }: { game: 
           <div className="gp-id-text">
             <h1>{game.title}</h1>
             <div className="gp-meta">
-              <ul className="gp-badges" aria-label={t.jam}>
-                {t.badges.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
+              <BadgeList items={t.badges} label={t.jam} />
               <span className="gp-platforms">
                 {platforms.map((p) => (
                   <PlatformIcon key={p} platform={p} label={messages.games.platforms[p]} />

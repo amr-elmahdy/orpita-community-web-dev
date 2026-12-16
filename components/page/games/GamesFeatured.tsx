@@ -1,6 +1,7 @@
 "use client";
 
 import Arrow from "../../shared/Arrow";
+import BadgeList from "../../shared/BadgeList";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import Wreath from "../game/Wreath";
 import { PlatformIcon } from "../icons/Icons";
@@ -27,11 +28,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
               <div>
                 <h3>{game.title}</h3>
                 <div className="gm-slide-meta">
-                  <ul className="gp-badges">
-                    {game.badges.map((badge) => (
-                      <li key={badge}>{badge}</li>
-                    ))}
-                  </ul>
+                  <BadgeList items={game.badges} />
                   <span className="gp-platforms">
                     {game.platforms.map((platform) => (
                       <PlatformIcon key={platform} platform={platform} label={labels.platforms[platform] ?? platform} />

@@ -1,4 +1,5 @@
 import Arrow from "./Arrow";
+import BadgeList from "./BadgeList";
 import { KIND_LABELS, type NewsRow } from "@/content/news/rows";
 
 /** Copy a page authors for a card instead of the article's own title and summary. */
@@ -26,9 +27,7 @@ export default function NewsCard({ article, copy }: { article: NewsRow; copy?: N
         ) : (
           <img src={article.image.src} width={article.image.width} height={article.image.height} alt={imageAlt} loading="lazy" decoding="async" />
         )}
-        <ul className="gp-badges nw-chips">
-          <li>{KIND_LABELS[article.kind]}</li>
-        </ul>
+        <BadgeList items={[KIND_LABELS[article.kind]]} className="nw-chips" />
       </div>
       <div className="gm-card-body">
         <h3>{copy?.title ?? article.title}</h3>

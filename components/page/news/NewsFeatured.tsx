@@ -1,6 +1,7 @@
 "use client";
 
 import Arrow from "../../shared/Arrow";
+import BadgeList from "../../shared/BadgeList";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import { KIND_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
 
@@ -22,10 +23,7 @@ export default function NewsFeatured({ items, labels }: { items: NewsRow[]; labe
           <div className="gm-slide-media">
             <div className="gm-slide-id">
               <div>
-                <ul className="gp-badges nw-chips">
-                  <li>{KIND_LABELS[article.kind]}</li>
-                  <li>{seasonLabel(article.season)}</li>
-                </ul>
+                <BadgeList items={[KIND_LABELS[article.kind], seasonLabel(article.season)]} className="nw-chips" />
                 <h3>{article.title}</h3>
               </div>
             </div>
