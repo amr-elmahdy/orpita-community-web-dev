@@ -1,5 +1,64 @@
 /* ===== Contact page: four doors, then the address once ===== */
 @use "../../base/tokens" as *;
+@use "../../components/hero9/background" as hero9;
+
+/* Contact's own copy of the inner-page hero it renders. The markup carries the Join hero's class
+   names, and until now the values lived in the Join stylesheet, so editing Join silently changed
+   this page. Scoped to .ct, which outranks the bare .jn-hero rules, so Contact is governed by this
+   file. Every value is the Join one, unchanged. */
+.ct .jn-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 116px 0 $space-6;
+  overflow: hidden;
+  background: hero9.$hero9-background;
+}
+.ct .jn-hero-glow {
+  position: absolute;
+  inset: -30% -20% auto;
+  height: 460px;
+  background: radial-gradient(60% 60% at 50% 40%, $c-violet-500-a28 0%, transparent 70%);
+  filter: blur(30px);
+  z-index: $z-below;
+  pointer-events: none;
+}
+.ct .jn-hero-body {
+  position: relative;
+  z-index: $z-3;
+  display: grid;
+  justify-items: start;
+  gap: $space-3;
+}
+.ct .jn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: $space-2;
+  margin-top: 32px;
+}
+.ct .jn-lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp($fs-md, 3.8vw, $fs-lg);
+  line-height: 1.55;
+  font-weight: 500;
+  color: $c-violet-150-a84;
+}
+.ct .jn-sec {
+  padding: $space-8 0 $space-6;
+}
+.ct [id] {
+  scroll-margin-top: 96px;
+}
+@include desktop-up {
+  .ct .jn-hero {
+    padding: 132px 0 $space-7;
+  }
+  .ct .jn-sec {
+    padding: $space-10 0 $space-8;
+  }
+}
 
 /* Small mono label above the hero title, same as the other pages. */
 .ct-kicker {

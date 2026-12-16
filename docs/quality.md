@@ -11,8 +11,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 159 | 159 |
-| Lines | 14,774 | 14,774 |
-| Rules | 2,387 | 2,387 |
+| Lines | 14,833 | 14,833 |
+| Rules | 2,397 | 2,397 |
 | `!important` | 0 | 0 |
 | Hex colours | 151 | 151 |
 | Distinct hex | 147 | 147 |
@@ -24,11 +24,11 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 11 | 11 |
 | Raw `@media` | 37 | 37 |
-| Mixin media | 291 | 291 |
+| Mixin media | 292 | 292 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 2 | 2 |
-| Global classes | 562 | 562 |
+| Global classes | 563 | 563 |
 
 By layer:
 
@@ -40,7 +40,7 @@ By layer:
 | `home/` | 21 | 1,039 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 54 | 6,324 | 0 |
+| `pages/` | 54 | 6,383 | 0 |
 
 <!-- /generated:quality -->
 
