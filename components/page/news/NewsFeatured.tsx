@@ -1,6 +1,7 @@
 "use client";
 
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import BadgeList from "../../shared/BadgeList";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import { KIND_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
@@ -45,9 +46,9 @@ export default function NewsFeatured({ items, labels }: { items: NewsRow[]; labe
               </div>
             </dl>
             <div className="gm-slide-actions">
-              <a className="btn" href={article.href}>
+              <Button variant="primary" href={article.href}>
                 {labels.read} <Arrow />
-              </a>
+              </Button>
             </div>
           </div>
         </>

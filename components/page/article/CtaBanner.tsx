@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import ExtArrow from "../../shared/ExtArrow";
 
 type Props = {
@@ -37,9 +38,9 @@ export default function CtaBanner({ heading, text, label, href, external, source
     <section className="ar-banner" ref={ref}>
       {heading && <h2>{heading}</h2>}
       {text && <p className="ar-banner-text">{text}</p>}
-      <a className="btn" href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <Button variant="primary" href={href} external={external}>
         {label} {external ? <ExtArrow /> : <Arrow />}
-      </a>
+      </Button>
       {source && (
         <p className="ar-source">
           {sourceWord}:{" "}

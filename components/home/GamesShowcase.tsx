@@ -9,6 +9,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useStageClock } from "../shared/useStageClock";
 import PauseChip from "../shared/PauseChip";
 import Arrow from "../shared/Arrow";
+import Button from "../shared/Button";
 import GameDetails from "./GameDetails";
 
 interface MetricsFile {
@@ -141,13 +142,13 @@ export default function GamesShowcase({
                     <h3>{g.title}</h3>
                     <p>{g.brief}</p>
                     <div className="game-actions">
-                      <a className="btn sm s" href={g.url}>
+                      <Button variant="smallSecondary" href={g.url}>
                         {t.visit} <Arrow />
-                      </a>
+                      </Button>
                       {g.story && (
-                        <a className="btn sm t" href={g.story}>
+                        <Button variant="smallTertiary" href={g.story}>
                           {t.story} <Arrow />
-                        </a>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -186,12 +187,9 @@ export default function GamesShowcase({
           </aside>
         </div>
         <div className="section-action games-all">
-          <a
-            className="btn section-primary"
-            href={allGamesHref}
-          >
+          <Button variant="sectionPrimary" href={allGamesHref}>
             {t.seeAll} <Arrow />
-          </a>
+          </Button>
         </div>
       </div>
     </section>

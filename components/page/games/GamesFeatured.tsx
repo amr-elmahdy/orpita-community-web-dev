@@ -1,6 +1,7 @@
 "use client";
 
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import BadgeList from "../../shared/BadgeList";
 import FeaturedSlider from "../../shared/FeaturedSlider";
 import Wreath from "../game/Wreath";
@@ -68,13 +69,13 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
               </div>
             </dl>
             <div className="gm-slide-actions">
-              <a className="btn" href={game.gameHref}>
+              <Button variant="primary" href={game.gameHref}>
                 {labels.primary} <Arrow />
-              </a>
+              </Button>
               {game.storyHref && (
-                <a className="btn s" href={game.storyHref}>
+                <Button variant="secondary" href={game.storyHref}>
                   {labels.secondary} <Arrow />
-                </a>
+                </Button>
               )}
             </div>
           </div>

@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { roles } from "./roles";
 import Arrow from "./Arrow";
+import Button from "./Button";
 import JoinMascot from "./JoinMascot";
 
 export default function Join({
@@ -50,19 +51,19 @@ export default function Join({
           </div>
           {/* Between the role rail and the button: one row, so moving it again is this line. */}
           <JoinMascot messages={t.mascot} />
-          <a className="btn" href={memberHref ?? `/${locale}/join/`}>
+          <Button variant="primary" href={memberHref ?? `/${locale}/join/`}>
             {memberCta ?? t.memberCta}
             <Arrow />
-          </a>
+          </Button>
         </article>
         {!memberOnly && (
         <article className="closing-path">
           <h3>{t.contactTitle}</h3>
           <p>{t.contactText}</p>
-          <a className="btn s sm" href={`/${locale}/contact/`}>
+          <Button variant="secondarySmall" href={`/${locale}/contact/`}>
             {t.contactCta}
             <Arrow />
-          </a>
+          </Button>
         </article>
         )}
       </div>

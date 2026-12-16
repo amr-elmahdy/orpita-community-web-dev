@@ -6,6 +6,7 @@ import Link from "next/link";
 import { NAV_LINKS, navSectionFor } from "@/lib/site";
 import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
+import Button from "./Button";
 import NavBehaviour from "./NavBehaviour";
 
 const BARS = (
@@ -69,10 +70,10 @@ export default function Nav({
         </button>
 
         <div className="nr">
-          <a className="btn sm" href={joinHref} aria-current={onJoin ? "page" : undefined}>
+          <Button variant="small" href={joinHref} ariaCurrent={onJoin ? "page" : undefined}>
             {messages.nav.join}
             <Arrow />
-          </a>
+          </Button>
         </div>
       </nav>
 

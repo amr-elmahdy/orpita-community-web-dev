@@ -1,4 +1,5 @@
 import Arrow from "./Arrow";
+import Button from "./Button";
 import BadgeList from "./BadgeList";
 import { KIND_LABELS, type NewsRow } from "@/content/news/rows";
 
@@ -33,9 +34,9 @@ export default function NewsCard({ article, copy }: { article: NewsRow; copy?: N
         <h3>{copy?.title ?? article.title}</h3>
         <p className="gm-card-sum">{copy?.description ?? article.description}</p>
         <div className="gm-card-actions">
-          <a className="btn s sm" href={article.href} aria-label={`Read the article: ${copy?.title ?? article.title}`}>
+          <Button variant="secondarySmall" href={article.href} ariaLabel={`Read the article: ${copy?.title ?? article.title}`}>
             Read the article <Arrow />
-          </a>
+          </Button>
           <time className="nw-card-date" dateTime={new Date(article.time).toISOString().slice(0, 10)}>
             {article.dateLabel}
           </time>

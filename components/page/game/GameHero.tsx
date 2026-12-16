@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import { pageUrl } from "@/lib/site";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 import BadgeList from "../../shared/BadgeList";
 import { ExternalIcon, ItchIcon, PlatformIcon } from "../icons/Icons";
 
@@ -30,16 +31,16 @@ export default function GameHero({ game, platforms, locale, messages }: { game: 
         </div>
       </header>
       <div className="wrap gp-actions">
-        <a className="btn" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+        <Button variant="primary" href={game.playUrl} external>
           <ItchIcon />
           {messages.pages.playNow}
           <ExternalIcon />
-        </a>
+        </Button>
         {game.articleSlug && (
-          <a className="btn s" href={pageUrl(locale, `news/${game.articleSlug}/`)}>
+          <Button variant="secondary" href={pageUrl(locale, `news/${game.articleSlug}/`)}>
             {messages.pages.storyBehind}
             <Arrow />
-          </a>
+          </Button>
         )}
       </div>
     </>
