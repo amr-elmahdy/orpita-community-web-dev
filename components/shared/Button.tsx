@@ -87,15 +87,21 @@ export default function Button(props: LinkShape | ButtonShape | SpanShape) {
   if ("href" in props && props.href !== undefined) {
     // One rule for the new tab and the rel that has to come with it, so no page writes them.
     const tab = props.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+    // Only the attributes that are set go on the element. An undefined one would still be written
+    // into the serialized props of a server component, which is a byte the page does not need.
+    const aria = {
+      ...(props.ariaCurrent ? { "aria-current": props.ariaCurrent } : {}),
+      ...(props.ariaLabel ? { "aria-label": props.ariaLabel } : {}),
+    };
     if (props.nextLink) {
       return (
-        <Link className={classes} href={props.href} {...tab} aria-current={props.ariaCurrent} aria-label={props.ariaLabel}>
+        <Link className={classes} href={props.href} {...tab} {...aria}>
           {props.children}
         </Link>
       );
     }
     return (
-      <a className={classes} href={props.href} {...tab} aria-current={props.ariaCurrent} aria-label={props.ariaLabel}>
+      <a className={classes} href={props.href} {...tab} {...aria}>
         {props.children}
       </a>
     );
@@ -105,15 +111,14 @@ export default function Button(props: LinkShape | ButtonShape | SpanShape) {
     return <span className={classes}>{props.children}</span>;
   }
 
+  const behaviour = {
+    ...(props.disabled !== undefined ? { disabled: props.disabled } : {}),
+    ...(props.onClick ? { onClick: props.onClick } : {}),
+    ...(props.buttonRef ? { ref: props.buttonRef } : {}),
+    ...(props.ariaHaspopup ? { "aria-haspopup": props.ariaHaspopup } : {}),
+  };
   return (
-    <button
-      className={classes}
-      type={props.type ?? "button"}
-      disabled={props.disabled}
-      onClick={props.onClick}
-      ref={props.buttonRef}
-      aria-haspopup={props.ariaHaspopup}
-    >
+    <button className={classes} type={props.type ?? "button"} {...behaviour}>
       {props.children}
     </button>
   );
