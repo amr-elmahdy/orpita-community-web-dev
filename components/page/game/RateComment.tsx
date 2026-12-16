@@ -20,7 +20,7 @@ export default function RateComment({ slug }: { slug: string }) {
       dialogTitle="Rate and comment"
       dialogLabelledBy="gp-rate-dialog-title"
     >
-      {() => <RateForm slug={slug} onSaved={() => window.dispatchEvent(new CustomEvent("orpita:rated"))} />}
+      {(_, near) => <RateForm slug={slug} near={near} onSaved={() => window.dispatchEvent(new CustomEvent("orpita:rated"))} />}
     </RateCtaCard>
   );
 }

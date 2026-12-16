@@ -8,7 +8,7 @@ import { readCommentName, rememberCommentName } from "@/lib/comment-name";
 import { AVATAR_NAMES } from "./AvatarGlyphs";
 
 /** Shown after rating: optional comment with a display name and one of the built-in avatars. */
-export default function CommentForm({ slug, startOpen = false, onCancel, editing, onSaved }: { slug: string; startOpen?: boolean; onCancel?: () => void; editing?: GameComment; onSaved?: () => void }) {
+export default function CommentForm({ slug, startOpen = false, near = true, onCancel, editing, onSaved }: { slug: string; startOpen?: boolean; near?: boolean; onCancel?: () => void; editing?: GameComment; onSaved?: () => void }) {
   const [open, setOpen] = useState(startOpen);
   const [skipped, setSkipped] = useState(false);
   const [done, setDone] = useState(false);
@@ -21,14 +21,14 @@ export default function CommentForm({ slug, startOpen = false, onCancel, editing
     setName((current) => current || readCommentName());
     let live = true;
     const check = () => hasCommented(slug).then((c) => live && setDone(c));
-    if (!editing) check();
+    if (!editing && near) check();
     // After the visitor deletes their comment the form is available again.
     window.addEventListener("orpita:comment-posted", check);
     return () => {
       live = false;
       window.removeEventListener("orpita:comment-posted", check);
     };
-  }, [slug, editing]);
+  }, [slug, editing, near]);
 
   if (done) return <p className="gp-rate-thanks glass" role="status">You already submitted a comment here. Your visible comment is first in the comments list.</p>;
   if (skipped) return null;

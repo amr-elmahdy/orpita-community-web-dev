@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { DialogShell, useModalDialog } from "./ModalDialog";
+import { useNearViewport } from "@/lib/near-viewport";
 import Button from "./Button";
 
 /**
@@ -27,11 +28,15 @@ export default function RateCtaCard({
   cta: ReactNode;
   dialogTitle: string;
   dialogLabelledBy: string;
-  children: (close: () => void) => ReactNode;
+  /** The form in the dialog. It gets the close function and whether the card is near the viewport. */
+  children: (close: () => void, near: boolean) => ReactNode;
 }) {
   const { dialog, opener, open, close } = useModalDialog();
+  // The card is what the reader scrolls to, so it decides when the form inside may touch Firebase.
+  const root = useRef<HTMLElement>(null);
+  const near = useNearViewport(root);
   return (
-    <section className="wrap gp-ratecta" aria-label={ariaLabel}>
+    <section ref={root} className="wrap gp-ratecta" aria-label={ariaLabel}>
       <div className="gp-ratecta-card glass">
         <div>
           <h2>{title}</h2>
@@ -42,7 +47,7 @@ export default function RateCtaCard({
         </Button>
       </div>
       <DialogShell dialog={dialog} labelledBy={dialogLabelledBy} title={dialogTitle} closeLabel="Close" className="gp-ratedialog" onClose={close}>
-        {children(close)}
+        {children(close, near)}
       </DialogShell>
     </section>
   );

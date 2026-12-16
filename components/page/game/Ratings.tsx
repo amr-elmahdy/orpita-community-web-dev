@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { JamResult } from "@/content/types";
 import type { GameFacts } from "@/content/types";
 import type { Messages } from "@/i18n";
@@ -11,6 +11,7 @@ import LiquidStar from "./LiquidStar";
 import Button from "../../shared/Button";
 import Records from "../../shared/Records";
 import { formatNumber } from "@/lib/format";
+import { useNearViewport } from "@/lib/near-viewport";
 
 type Cats = Messages["games"]["categories"];
 const label = (messages: Messages, key: string) => messages.games.categories[key as keyof Cats] ?? key;
@@ -30,8 +31,11 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
   // The general tab is loading until the first read returns; null general after that means nobody rated yet.
   const [generalState, setGeneralState] = useState<"loading" | "error" | "ready">("loading");
   const [reload, setReload] = useState(0);
+  // The general view reads from Firestore, so it waits until the section is near the viewport too.
+  const root = useRef<HTMLElement>(null);
+  const near = useNearViewport(root);
   useEffect(() => {
-    if (tab !== "general") return; // Firebase is only loaded once the General view is opened
+    if (tab !== "general" || !near) return; // Firebase is only loaded once the General view is opened and in reach
     let live = true;
     setGeneralState("loading");
     loadGeneralRatings(slug).then(
@@ -45,7 +49,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
     return () => {
       live = false;
     };
-  }, [slug, reload, tab]);
+  }, [slug, reload, tab, near]);
   useEffect(() => {
     const on = () => setReload((n) => n + 1);
     window.addEventListener("orpita:rated", on);
@@ -69,7 +73,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
     : [];
 
   return (
-    <section className="gp-ratings wrap" aria-labelledby="gp-ratings-title">
+    <section ref={root} className="gp-ratings wrap" aria-labelledby="gp-ratings-title">
       <div className="gp-ratings-head">
         <h2 id="gp-ratings-title" className="cp-h2">
           {messages.pages.ratingsTitle}

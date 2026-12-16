@@ -9,17 +9,18 @@ import { STAR_PATH } from "./star-path";
 type State = "idle" | "sending" | "done" | "already" | "error";
 
 /** Rate-this-game form: 1 to 5 per category. One rating per visitor (enforced by the database rules). */
-export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () => void }) {
+export default function RateForm({ slug, onSaved, near = true }: { slug: string; onSaved: () => void; near?: boolean }) {
   const cats = GENERAL_CATEGORIES;
   const [vals, setVals] = useState<Partial<Record<GeneralCategory["key"], number>>>({});
   const [state, setState] = useState<State>("idle");
   useEffect(() => {
+    if (!near) return;
     let live = true;
     hasRatedGeneral(slug).then((r) => live && r && setState("already"));
     return () => {
       live = false;
     };
-  }, [slug]);
+  }, [slug, near]);
 
   if (state === "already" || state === "done") {
     return (

@@ -24,7 +24,7 @@ export default function ArticleComments({ slug }: { slug: string }) {
         dialogTitle="Leave a comment"
         dialogLabelledBy="ar-comment-dialog-title"
       >
-        {(close) => <CommentForm slug={key} startOpen onCancel={close} />}
+        {(close, near) => <CommentForm slug={key} startOpen near={near} onCancel={close} />}
       </RateCtaCard>
     </div>
   );
