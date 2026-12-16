@@ -38,7 +38,10 @@ export default function ArticleRail() {
 
   return (
     <aside className="ar-rail" aria-label="On this page">
-      <p className="ar-rail-title">On this page</p>
+      {/* The aside stretches to the height of the body's grid row and this box does the sticking, so
+          the contents stop where the article stops instead of riding the whole page. */}
+      <div className="ar-rail-inner">
+        <p className="ar-rail-title">On this page</p>
       <ol>
         {items.map((it) => (
           <li key={it.id}>
@@ -47,7 +50,8 @@ export default function ArticleRail() {
             </a>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </aside>
   );
 }

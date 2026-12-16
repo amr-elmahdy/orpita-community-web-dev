@@ -10,12 +10,17 @@
 @media (min-width: 1100px) {
   /* Sticky inside the grid column that ends where the article body ends, so it stops with the text
      instead of floating over what follows it. */
+  /* The aside spans the height of the body's row; the box inside it is what sticks, so the contents
+     are bounded by the article and stop when it stops. */
   .ar-rail {
       display: block;
+      width: 210px;
+      align-self: stretch;
+      height: 100%;
+    }
+  .ar-rail-inner {
       position: sticky;
       top: 120px;
-      align-self: start;
-      width: 210px;
       max-height: calc(100vh - 160px);
       overflow: auto;
     }
