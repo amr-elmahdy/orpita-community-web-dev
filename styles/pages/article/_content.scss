@@ -81,7 +81,7 @@
       gap: $space-2;
     }
   .ar-body {
-      padding: $space-9 0 $space-2;
+      padding: $space-5 0 $space-2;
       gap: $space-7;
     }
   .ar-text p,
@@ -267,10 +267,8 @@
   gap: $space-2;
   color: $c-violet-500;
 }
-.ar-meta li + li:before {
-  content: "\00b7";
-  color: var(--line);
-}
+/* The items are separated by the gap alone. A separator that wraps to the start of a line reads as a
+   stray dot, and this line is long enough to wrap on a desktop. */
 .ar-meta b {
   color: var(--v5);
   font-weight: 600;
@@ -278,4 +276,36 @@
 }
 .ar-hero .ar-chips {
   margin-top: $space-4;
+}
+
+/* ===== The column grid =====
+   One grid at desktop: an empty gutter, the contents column, a gap, the reading column, and the rest
+   of the width. The contents sit in their own column, so they are bounded by the article body's row
+   and stop when it stops. Wide images break into the last column, which is why they can only go
+   right. */
+@media (min-width: 1100px) {
+  main.ar {
+    display: grid;
+    grid-template-columns: max(20px, calc(50vw - 550px)) 210px 44px 720px minmax(0, 1fr);
+    align-items: start;
+  }
+  main.ar > .ar-hero {
+    grid-column: 1 / -1;
+  }
+  main.ar > .ar-rail,
+  main.ar > .ar-body {
+    grid-row: 2;
+  }
+  main.ar > .ar-rail {
+    grid-column: 2;
+  }
+  main.ar > .ar-body,
+  main.ar > .ar-comments,
+  main.ar > .ar-more {
+    grid-column: 4;
+  }
+  .ar-body {
+    margin-inline: 0;
+    width: 100%;
+  }
 }

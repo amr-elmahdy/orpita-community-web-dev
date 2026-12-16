@@ -93,12 +93,12 @@
 }
 /* first block: the strip sits on the hero's bottom edge */
 .ar-hero.has-lead {
-  padding-bottom: 84px;
+  padding-bottom: $space-5;
   max-height: calc(55svh + 60px);
 }
 @include tokens.tablet-up {
   .ar-hero.has-lead {
-      padding-bottom: 110px;
+      padding-bottom: $space-6;
       max-height: calc(65vh + 70px);
     }
 }
