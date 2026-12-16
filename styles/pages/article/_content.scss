@@ -318,3 +318,10 @@
 .ar-body > .ar-text:first-child .ar-sec-head h2 {
   padding-top: 0;
 }
+
+/* The site's bare section element carries 90px (110px on desktop) of top padding, which the article
+   sections do not need: the body already separates its blocks with its own gap, and the first
+   section sits right under the hero, where that padding was pure dead space. */
+.ar-body > section {
+  padding-top: 0;
+}
