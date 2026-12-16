@@ -11,23 +11,24 @@ import GameGallery from "../game/GameGallery";
  */
 export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; messages: Messages }) {
   let n = 0; // section counter for the numbered kickers
+  /* One image may run wide, and it is the one nearest the middle of the article. Everything else
+     stays at the text's own width, so there is one inline rule and one wide rule, not four. */
+  const mid = blocks.length / 2;
+  let wideAt = -1;
+  for (const i of blocks.map((b, k) => (b.type === "image" ? k : -1))) {
+    if (i < 0) continue;
+    if (wideAt < 0 || Math.abs(i - mid) < Math.abs(wideAt - mid)) wideAt = i;
+  }
   return (
     <>
       {blocks.map((b, i) => {
         if (b.type === "text") {
           const num = b.heading ? ++n : 0;
           return (
-            <section className={num > 1 ? "ar-text ar-sx ar-sx-div" : num ? "ar-text ar-sx" : "ar-text"} key={i}>
+            <section className={num ? "ar-text ar-sx" : "ar-text"} key={i}>
               {num > 0 && (
                 <div className="ar-sec-head" id={`section-${num}`}>
-                  <span className="ar-sec-chip" aria-hidden="true">
-                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
-                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h2>{b.heading}</h2>
-                  </div>
+                  <h2>{b.heading}</h2>
                 </div>
               )}
               {b.quote && <blockquote className="cp-quote">{b.quote}</blockquote>}
@@ -103,7 +104,7 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
         }
         if (b.type === "image") {
           return (
-            <figure className="ar-image" key={i}>
+            <figure className={i === wideAt ? "ar-image ar-image-wide" : "ar-image"} key={i}>
               <img src={b.image.src} width={b.image.width} height={b.image.height} alt={b.image.alt} loading="lazy" />
               {b.image.caption && <figcaption>{b.image.caption}</figcaption>}
             </figure>

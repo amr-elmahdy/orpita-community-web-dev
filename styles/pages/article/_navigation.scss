@@ -1,30 +1,28 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
-/* On this page rail: desktop only, fixed in the right margin beside the reading column */
+/* On this page: desktop only, in the left margin beside the reading column. It is there from the
+   top of the page to the end, so nothing appears or disappears as the reader scrolls; only the
+   current section is marked. The column it sits in is empty at every scroll position because the
+   reading column is left-aligned, not centred, and wide images only break to the right. */
 .ar-rail {
   display: none;
 }
 @media (min-width: 1100px) {
+  /* Sticky inside the grid column that ends where the article body ends, so it stops with the text
+     instead of floating over what follows it. */
+  /* The aside spans the height of the body's row; the box inside it is what sticks, so the contents
+     are bounded by the article and stop when it stops. */
   .ar-rail {
       display: block;
-      position: fixed;
-      z-index: $z-5;
-      top: 120px;
-      left: calc(50% + 360px + 36px);
-      width: min(230px, calc(50vw - 360px - 36px - 20px));
-      max-height: calc(100vh - 160px);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition:
-        opacity 0.35s ease,
-        transform 0.35s ease;
+      width: 210px;
+      align-self: stretch;
+      height: 100%;
     }
-  .ar-rail.is-on {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
+  .ar-rail-inner {
+      position: sticky;
+      top: 120px;
+      max-height: calc(100vh - 160px);
+      overflow: auto;
     }
   .ar-rail-title {
       margin: 0 0 $space-2;
@@ -66,34 +64,6 @@
       border-radius: $radius-xs;
       background: linear-gradient(180deg, var(--accent), var(--v4));
       box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
-    }
-  .ar-rail-facts {
-      margin: $space-4 0 0;
-      padding: $space-3 0 0;
-      border-top: 1px solid var(--line);
-      display: grid;
-      gap: $space-2;
-    }
-  .ar-rail-facts div {
-      display: grid;
-      gap: $space-1;
-    }
-  .ar-rail-facts dt {
-      font: 500 12px/1.2 "JetBrains Mono", monospace;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: $c-violet-500;
-    }
-  .ar-rail-facts dd {
-      margin: 0;
-      font-size: $fs-sm;
-      font-weight: 600;
-      color: var(--v5);
-    }
-}
-@include reduced-motion {
-  .ar-rail {
-      transition: none;
     }
 }
 /* Steps: an existing list as numbered glass cards */

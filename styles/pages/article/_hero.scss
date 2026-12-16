@@ -82,27 +82,6 @@
   align-items: flex-start;
   gap: $space-3;
 }
-.ar-dek {
-  margin: 0;
-  max-width: 60ch;
-  font-size: $fs-base;
-  line-height: 1.45;
-  color: color-mix(in srgb, var(--v5) 80%, transparent);
-  text-wrap: pretty;
-  text-shadow: 0 1px 14px $c-black-950-a67;
-}
-.ar-dek {
-  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
-}
-
-.ar-dek {
-  animation-delay: 0.22s;
-}
-@include reduced-motion {
-  .ar-dek {
-      animation: none;
-    }
-}
 @include tokens.tablet-up {
   .ar-hero {
       max-height: 65vh;
@@ -114,12 +93,12 @@
 }
 /* first block: the strip sits on the hero's bottom edge */
 .ar-hero.has-lead {
-  padding-bottom: 84px;
+  padding-bottom: $space-5;
   max-height: calc(55svh + 60px);
 }
 @include tokens.tablet-up {
   .ar-hero.has-lead {
-      padding-bottom: 110px;
+      padding-bottom: $space-6;
       max-height: calc(65vh + 70px);
     }
 }

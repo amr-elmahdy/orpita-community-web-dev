@@ -81,7 +81,7 @@
       gap: $space-2;
     }
   .ar-body {
-      padding: $space-9 0 $space-2;
+      padding: $space-5 0 $space-2;
       gap: $space-7;
     }
   .ar-text p,
@@ -135,7 +135,7 @@
       padding-inline: 0;
     }
 }
-/* Numbered section heads with an icon chip, and hairline dividers between sections */
+/* Section heads: the heading and nothing else. No bookmark chip, no divider. */
 .ar-sx {
   position: relative;
 }
@@ -149,59 +149,6 @@
 
 .ar-text .ar-sec-head h2:before {
   display: none;
-}
-.ar-sec-chip {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: $radius-md;
-  color: var(--accent);
-  border: 1px solid var(--line);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-deep) 33%, transparent), color-mix(in srgb, var(--accent) 13%, transparent));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent);
-}
-.ar-sec-chip svg {
-  width: 20px;
-  height: 20px;
-}
-.ar-sx-div:before {
-  content: "";
-  position: absolute;
-  top: 22px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 80%, transparent) 50%, transparent);
-}
-.ar-sx-div:after {
-  content: "";
-  position: absolute;
-  top: 19px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: var(--v4);
-  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--accent) 67%, transparent);
-}
-@include tokens.tablet-up {
-  .ar-sec-head {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: $space-4;
-    }
-  .ar-sec-chip {
-      margin-top: $space-1;
-    }
-  .ar-sx-div:before {
-      top: 26px;
-    }
-  .ar-sx-div:after {
-      top: 23px;
-    }
 }
 /* section anchors land below the fixed header */
 .ar-sec-head {
@@ -277,4 +224,109 @@
   .ar-chips {
     animation: none;
   }
+}
+
+/* ===== Desktop geometry: the reading column is left-aligned, not centred =====
+   The contents sit in the left margin, which stays empty at every scroll position, and wide images
+   break out to the right only. That is what makes the layout deliberately asymmetric: nothing can
+   reach the contents column, and there is no image width other than the text's own and the one wide
+   image mid-article. */
+@media (min-width: 1100px) {
+  .ar-hero-body,
+  .ar-body {
+    margin-inline-start: calc(50vw - 296px);
+    margin-inline-end: auto;
+  }
+  .ar-image,
+  .ar-photos {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .ar-image-wide {
+    width: min(1000px, calc(50vw + 272px));
+    margin-inline: 0;
+  }
+}
+
+/* The facts an article declares, as one line under the title: date, theme, result, separated. */
+.ar-meta {
+  list-style: none;
+  margin: $space-3 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $space-1 $space-2;
+  font: 500 12px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ar-meta li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: $space-2;
+  color: $c-violet-500;
+}
+/* The items are separated by the gap alone. A separator that wraps to the start of a line reads as a
+   stray dot, and this line is long enough to wrap on a desktop. */
+.ar-meta b {
+  color: var(--v5);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.ar-hero .ar-chips {
+  margin-top: $space-4;
+}
+
+/* ===== The column grid =====
+   One grid at desktop: an empty gutter, the contents column, a gap, the reading column, and the rest
+   of the width. The contents sit in their own column, so they are bounded by the article body's row
+   and stop when it stops. Wide images break into the last column, which is why they can only go
+   right. */
+@media (min-width: 1100px) {
+  main.ar {
+    display: grid;
+    grid-template-columns: max(20px, calc(50vw - 550px)) 210px 44px 720px minmax(0, 1fr);
+    align-items: start;
+  }
+  main.ar > .ar-hero {
+    grid-column: 1 / -1;
+  }
+  main.ar > .ar-rail,
+  main.ar > .ar-body {
+    grid-row: 2;
+  }
+  main.ar > .ar-rail {
+    grid-column: 2;
+  }
+  main.ar > .ar-body,
+  main.ar > .ar-comments {
+    grid-column: 4;
+  }
+  /* More articles is a strip with its own 1000px wrap and its own two-column grid. It keeps the
+     whole width, the way it had it before the article became a grid, so its cards do not end up
+     stacked in the reading column. */
+  main.ar > .ar-more {
+    grid-column: 1 / -1;
+  }
+  .ar-body {
+    margin-inline: 0;
+    width: 100%;
+  }
+}
+
+/* The first section sits directly under the hero, so its heading does not need the padding and margin
+   the later ones use to separate themselves from the text above. */
+.ar-body > .ar-text:first-child .ar-sec-head {
+  margin-bottom: $space-3;
+}
+.ar-body > .ar-text:first-child .ar-sec-head h2 {
+  padding-top: 0;
+}
+
+/* The site's bare section element carries 90px (110px on desktop) of top padding, which the article
+   sections do not need: the body already separates its blocks with its own gap, and the first
+   section sits right under the hero, where that padding was pure dead space. */
+.ar-body > section {
+  padding-top: 0;
 }
