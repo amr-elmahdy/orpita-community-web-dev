@@ -14,12 +14,11 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const t = article.text[locale];
   // Older articles still carry cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
-  // Dek: the first sentence of the article's own opening paragraph (nothing is written for it).
-  const first = t.blocks.find((b) => b.type === "text" && b.paragraphs.length > 0);
-  const para = first && first.type === "text" ? (first.paragraphs[0] ?? "") : "";
-  const dek = para.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? para;
-  const firstFacts = blocks.find((b) => b.type === "facts");
-  const railFacts = firstFacts && firstFacts.type === "facts" ? firstFacts.facts.map((x) => ({ label: x.label, value: x.value })) : [];
+  /* The article opens on its own words. The facts it declares become one line under the title, and
+     that block is taken out of the body so nothing is said twice. */
+  const leadFacts = blocks.find((b) => b.type === "facts");
+  const meta = leadFacts && leadFacts.type === "facts" ? leadFacts.facts : [];
+  const body = leadFacts ? blocks.filter((b) => b !== leadFacts) : blocks;
   return (
     <>
       <PageShell locale={locale} messages={messages} path={`news/${article.slug}/`} mainClassName="cp cp-article ar" bgClassName="ar-bg" beforeNav={<ScrollProgress />}>
@@ -31,7 +30,16 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
           </div>
           <div className="ar-hero-body">
             <h1>{t.title}</h1>
-            {dek && <p className="ar-dek">{dek}</p>}
+            {meta.length > 0 && (
+              <ul className="ar-meta">
+                {meta.map((f) => (
+                  <li key={f.label}>
+                    <span>{f.label}</span>
+                    <b>{f.value}</b>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ul className="ar-chips">
               <li>
                 <Icon strokeWidth={1.5}>
@@ -62,10 +70,10 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
             </ul>
           </div>
         </header>
-        <ArticleRail facts={railFacts} />
+        <ArticleRail />
         <RevealMotion variant="article" />
         <article className="ar-body">
-          <ArticleBlocks blocks={blocks} messages={messages} />
+          <ArticleBlocks blocks={body} messages={messages} />
         </article>
         <ArticleComments slug={article.slug} />
         <MoreArticles current={article.slug} locale={locale} />

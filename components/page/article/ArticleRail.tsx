@@ -1,18 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-type Fact = { label: string; value: string };
 type Item = { id: string; text: string };
 
 /**
- * Desktop rail beside the reading column: the article's section headings with scroll-spy, and the opening facts.
- * It is built from the rendered sections (.ar-sec-head with an id), so it needs no per-article setup.
+ * The article's contents, in the left margin from the top of the page to the end. It is always
+ * there: no fade, no collision check, nothing that appears or disappears while the reader scrolls.
+ * Only the current section is marked, which the scroll listener below keeps up to date.
  */
-export default function ArticleRail({ facts }: { facts: Fact[] }) {
+export default function ArticleRail() {
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState("");
-  const rail = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const heads = [...document.querySelectorAll<HTMLElement>(".ar-body .ar-sec-head[id]")];
@@ -20,27 +19,9 @@ export default function ArticleRail({ facts }: { facts: Fact[] }) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const r = rail.current;
-      if (!r) return;
-      // active section: the last heading that has passed the top offset
       let cur = heads[0]?.id ?? "";
       for (const h of heads) if (h.getBoundingClientRect().top <= 150) cur = h.id;
       setActive(cur);
-      // show after the hero, hide near the end of the article, and step aside for wide blocks
-      const hero = document.querySelector(".ar-hero")?.getBoundingClientRect();
-      const body = document.querySelector(".ar-body")?.getBoundingClientRect();
-      const box = r.getBoundingClientRect();
-      let on = !!hero && !!body && hero.bottom < 90 && body.bottom > box.height + 140;
-      if (on) {
-        for (const w of document.querySelectorAll(".ar-body .ar-image, .ar-body .ar-photos, .ar-body .ar-facts, .ar-body .ar-people, .ar-body .ar-steps, .ar-body .ar-banner")) {
-          const q = w.getBoundingClientRect();
-          if (q.right > box.left - 12 && q.bottom > box.top - 12 && q.top < box.bottom + 12) {
-            on = false;
-            break;
-          }
-        }
-      }
-      r.classList.toggle("is-on", on);
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -56,7 +37,7 @@ export default function ArticleRail({ facts }: { facts: Fact[] }) {
   }, []);
 
   return (
-    <aside className="ar-rail" ref={rail} aria-label="On this page">
+    <aside className="ar-rail" aria-label="On this page">
       <p className="ar-rail-title">On this page</p>
       <ol>
         {items.map((it) => (
@@ -67,16 +48,6 @@ export default function ArticleRail({ facts }: { facts: Fact[] }) {
           </li>
         ))}
       </ol>
-      {facts.length > 0 && (
-        <dl className="ar-rail-facts">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
     </aside>
   );
 }
