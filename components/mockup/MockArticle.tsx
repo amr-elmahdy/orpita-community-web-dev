@@ -78,7 +78,7 @@ export default function MockArticle({ article, locale }: { article: ArticleEntry
               <h2 id="mk-comments-title">Join the conversation</h2>
               <p>Comments are open on this piece. Be the first to leave one, or read what other makers said.</p>
             </div>
-            <a className="mk-button" href={`/${locale}/news/${article.slug}/#comments`}>
+            <a className="mk-button" href={`/${locale}/news/${article.slug}/`}>
               Leave a comment
             </a>
           </section>
