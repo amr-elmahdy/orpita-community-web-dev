@@ -13,8 +13,12 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
   let n = 0; // section counter for the numbered kickers
   /* One image may run wide, and it is the one nearest the middle of the article. Everything else
      stays at the text's own width, so there is one inline rule and one wide rule, not four. */
-  const imageAt = blocks.map((b, i) => (b.type === "image" ? i : -1)).filter((i) => i >= 0);
-  const wideAt = imageAt.length ? imageAt.reduce((best, i) => (Math.abs(i - blocks.length / 2) < Math.abs(best - blocks.length / 2) ? i : best), imageAt[0]) : -1;
+  const mid = blocks.length / 2;
+  let wideAt = -1;
+  for (const i of blocks.map((b, k) => (b.type === "image" ? k : -1))) {
+    if (i < 0) continue;
+    if (wideAt < 0 || Math.abs(i - mid) < Math.abs(wideAt - mid)) wideAt = i;
+  }
   return (
     <>
       {blocks.map((b, i) => {
