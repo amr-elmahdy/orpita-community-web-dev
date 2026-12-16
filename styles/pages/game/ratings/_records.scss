@@ -131,10 +131,10 @@
       filter: drop-shadow(0 8px 30px color-mix(in srgb, var(--v4) 60%, transparent));
     }
   .gp-records li {
-  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+  transition: border-color 0.35s, box-shadow 0.35s;
 }
+  /* No lift here either: the records card stays where it is and only its light moves. */
   .gp-records li:hover {
-      transform: translateY(-6px);
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
       box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--v4) 60%, transparent);
     }

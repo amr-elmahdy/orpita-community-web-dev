@@ -21,7 +21,8 @@ export interface RecordCardItem {
   detail: string;
 }
 
-/** Moves the glow on a record card with the pointer. */
+/** Moves the light on a record card with the pointer. The card itself does not tilt: only the
+    gradient in .gp-records li:before follows, through --mx and --my. */
 const glow = (e: React.PointerEvent<HTMLElement>) => {
   const el = e.currentTarget;
   const r = el.getBoundingClientRect();
@@ -29,17 +30,11 @@ const glow = (e: React.PointerEvent<HTMLElement>) => {
   const y = (e.clientY - r.top) / r.height;
   el.style.setProperty("--mx", `${x * 100}%`);
   el.style.setProperty("--my", `${y * 100}%`);
-  el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
-  el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
-};
-const unglow = (e: React.PointerEvent<HTMLElement>) => {
-  e.currentTarget.style.setProperty("--ry", "0deg");
-  e.currentTarget.style.setProperty("--rx", "0deg");
 };
 
 export default function RecordCard({ item }: { item: RecordCardItem }) {
   return (
-    <li onPointerMove={glow} onPointerLeave={unglow}>
+    <li onPointerMove={glow}>
       <Wreath>
         <small>{item.topWord}</small>
         <b dir="ltr">{item.top}%</b>
