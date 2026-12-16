@@ -37,7 +37,11 @@ try{
   await p.evaluate(()=>localStorage.setItem('orpita:comment-name','Test Visitor'));
   await p.reload({waitUntil:'networkidle2'});await p.click('.ar-comments .gp-ratecta button');
   assert.equal(await p.$eval('.gp-comment-form input',e=>e.value),'Test Visitor');
-  await p.$eval('.gp-comment-form input',e=>{e.value='Edited';e.dispatchEvent(new Event('input',{bubbles:true}));});
+  /* Type through the native value setter so React sees the change, the way a keystroke does. Setting
+     .value directly leaves React's tracker thinking nothing changed, so any re-render (the comments
+     carousel finishing its own load is one) puts the old value back and the assertion reads the
+     wrong thing. */
+  await p.$eval('.gp-comment-form input',e=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(e,'Edited');e.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await p.$eval('.gp-comment-form input',e=>e.value),'Edited');
   assert.equal(await p.$('.gp-interaction-privacy'),null);
   await p.screenshot({path:`/tmp/o/privacy-shots/name-${w}.png`});
