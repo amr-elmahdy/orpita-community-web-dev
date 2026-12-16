@@ -44,7 +44,9 @@ const gap = ['gap', 'row-gap', 'column-gap'];
 // held in package.json's lint script (--max-warnings). It stood at 43 until 16 December 2026, when
 // the 9-12 December seasons, join and games-card work took it to 64: values like 48px, 90px, 100px
 // and a bare z-index: 30 that the token scale has no step for. Replacing them means moving real
-// layout numbers, so the ceiling moved instead, and it bites again from the next warning.
+// layout numbers, so the ceiling moved instead, and it bites again from the next warning. It moved
+// once more, 64 to 66, when the Contact hero took its own copy of the Join values: the 116px and
+// 132px paddings come with that copy and the scale has no step for either.
 export default {
     customSyntax: 'postcss-scss',
     defaultSeverity: 'warning',
