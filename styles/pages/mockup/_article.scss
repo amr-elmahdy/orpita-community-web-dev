@@ -13,6 +13,11 @@
 .mk {
   padding: $space-9 0 $space-9;
 }
+/* The site's bare section rule carries 110px of top padding for its page bands. Inside a piece the
+   sections are just parts of the prose, so they take none: the rhythm here comes from the headings. */
+.mk section {
+  padding: 0;
+}
 .mk-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
