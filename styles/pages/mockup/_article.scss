@@ -14,8 +14,9 @@
   padding: $space-9 0 $space-9;
 }
 /* The site's bare section rule carries 110px of top padding for its page bands. Inside a piece the
-   sections are just parts of the prose, so they take none: the rhythm here comes from the headings. */
-.mk section {
+   sections are just parts of the prose, so they take none: the rhythm here comes from the headings.
+   The comment card is a section too and keeps its own padding, so this reaches the prose only. */
+.mk-body > section {
   padding: 0;
 }
 .mk-grid {
@@ -280,6 +281,7 @@
 }
 .mk-related {
   margin: $space-8 0 0;
+  padding: 0;
 }
 .mk-related > h2 {
   margin: 0 0 $space-5;
