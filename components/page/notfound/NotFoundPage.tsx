@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 
 const GLYPHS = "#%&@01<>/\\|";
 const STARS = Array.from({ length: 14 }, (_, i) => {
@@ -138,12 +138,12 @@ export default function NotFoundPage() {
           <span>Signal lost at</span> <code dir="ltr">{decoded || "\u00a0"}</code>
         </p>
         <div className="nf-actions">
-          <Link className="btn" href="/en/">
+          <Button variant="primary" nextLink href="/en/">
             Back to Orpita <Arrow />
-          </Link>
-          <Link className="btn s" href="/en/games/">
+          </Button>
+          <Button variant="secondary" nextLink href="/en/games/">
             Browse games <Arrow />
-          </Link>
+          </Button>
         </div>
       </div>
     </>

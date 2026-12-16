@@ -8,6 +8,7 @@ import { fill } from "@/i18n";
 import { GENERAL_CATEGORIES, loadGeneralRatings, type GeneralRatings } from "@/lib/ratings/general";
 import { RECORD_LIMIT, recordsOf, topPercent } from "@/lib/game-stats";
 import LiquidStar from "./LiquidStar";
+import Button from "../../shared/Button";
 import Records from "../../shared/Records";
 import { formatNumber } from "@/lib/format";
 
@@ -167,9 +168,9 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
         <div className="gp-ratings-grid glass" data-empty="">
           <p className="gp-ratings-error" role="alert">
             {messages.pages.ratingsError}{" "}
-            <button type="button" className="btn s sm" onClick={() => setReload((n) => n + 1)}>
+            <Button variant="secondarySmall" type="button" onClick={() => setReload((n) => n + 1)}>
               {messages.pages.retry}
-            </button>
+            </Button>
           </p>
         </div>
       ) : (

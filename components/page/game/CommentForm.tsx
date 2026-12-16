@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AVATAR_COUNT, COMMENT_NAME_MAX, COMMENT_TEXT_MAX, hasCommented, postComment, editComment, type GameComment } from "@/lib/comments";
 import Avatar from "./Avatar";
+import Button from "../../shared/Button";
 import { readCommentName, rememberCommentName } from "@/lib/comment-name";
 import { AVATAR_NAMES } from "./AvatarGlyphs";
 
@@ -36,12 +37,12 @@ export default function CommentForm({ slug, startOpen = false, onCancel, editing
       <div className="gp-comment-ask glass">
         <p>Want to leave a comment too?</p>
         <div>
-          <button className="btn" type="button" onClick={() => setOpen(true)}>
+          <Button variant="primary" type="button" onClick={() => setOpen(true)}>
             Write a comment
-          </button>
-          <button className="btn s" type="button" onClick={() => setSkipped(true)}>
+          </Button>
+          <Button variant="secondary" type="button" onClick={() => setSkipped(true)}>
             No thanks
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -88,12 +89,12 @@ export default function CommentForm({ slug, startOpen = false, onCancel, editing
         </small>
       </label>
       <div className="gp-comment-actions">
-        <button className="btn" type="submit" disabled={!ok}>
+        <Button variant="primary" type="submit" disabled={!ok}>
           {busy ? "Saving…" : editing ? "Save changes" : "Post comment"}
-        </button>
-        <button className="btn s" type="button" onClick={() => (onCancel ? onCancel() : setSkipped(true))}>
+        </Button>
+        <Button variant="secondary" type="button" onClick={() => (onCancel ? onCancel() : setSkipped(true))}>
           Cancel
-        </button>
+        </Button>
       </div>
       {err && <p className="gp-rate-err" role="alert">Could not save your comment. Please try again in a moment.</p>}
     </form>

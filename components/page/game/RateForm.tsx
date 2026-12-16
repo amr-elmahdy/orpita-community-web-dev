@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import CommentForm from "./CommentForm";
+import Button from "../../shared/Button";
 import { GENERAL_CATEGORIES, hasRatedGeneral, submitGeneralRating, type GeneralCategory, type NewRating } from "@/lib/ratings/general";
 import { STAR_PATH } from "./star-path";
 
@@ -78,9 +79,9 @@ export default function RateForm({ slug, onSaved }: { slug: string; onSaved: () 
           </li>
         ))}
       </ul>
-      <button className="btn" type="submit" disabled={!ready || state === "sending"}>
+      <Button variant="primary" type="submit" disabled={!ready || state === "sending"}>
         {state === "sending" ? "Sending…" : "Submit rating"}
-      </button>
+      </Button>
       {state === "error" && <p className="gp-rate-err" role="alert">Could not save your rating. Please try again in a moment.</p>}
     </form>
   );

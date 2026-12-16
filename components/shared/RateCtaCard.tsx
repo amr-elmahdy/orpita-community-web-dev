@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { DialogShell, useModalDialog } from "./ModalDialog";
+import Button from "./Button";
 
 /**
  * The "rate it" / "comment on it" card that closes a game page and an article: the same glass card,
@@ -36,9 +37,9 @@ export default function RateCtaCard({
           <h2>{title}</h2>
           <p>{line}</p>
         </div>
-        <button className="btn" type="button" ref={opener} onClick={open} aria-haspopup="dialog">
+        <Button variant="primary" type="button" buttonRef={opener} onClick={open} ariaHaspopup="dialog">
           {cta}
-        </button>
+        </Button>
       </div>
       <DialogShell dialog={dialog} labelledBy={dialogLabelledBy} title={dialogTitle} closeLabel="Close" className="gp-ratedialog" onClose={close}>
         {children(close)}
