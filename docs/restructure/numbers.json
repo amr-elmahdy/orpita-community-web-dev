@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 14827
+      "value": 14832
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2394
+      "value": 2395
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2394
+      "value": 2395
     },
     {
       "id": "important",

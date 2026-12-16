@@ -300,9 +300,14 @@
     grid-column: 2;
   }
   main.ar > .ar-body,
-  main.ar > .ar-comments,
-  main.ar > .ar-more {
+  main.ar > .ar-comments {
     grid-column: 4;
+  }
+  /* More articles is a strip with its own 1000px wrap and its own two-column grid. It keeps the
+     whole width, the way it had it before the article became a grid, so its cards do not end up
+     stacked in the reading column. */
+  main.ar > .ar-more {
+    grid-column: 1 / -1;
   }
   .ar-body {
     margin-inline: 0;
