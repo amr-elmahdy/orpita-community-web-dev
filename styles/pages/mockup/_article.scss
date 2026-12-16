@@ -209,7 +209,7 @@
   color: var(--mute);
 }
 .mk-facts-inline {
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   margin: $space-5 0;
   padding: $space-4;
   border: 1px solid var(--line);
@@ -293,7 +293,7 @@
   padding: 0;
   display: grid;
   gap: $space-4;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 .mk-related li {
   min-width: 0;

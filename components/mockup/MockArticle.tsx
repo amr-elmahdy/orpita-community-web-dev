@@ -19,7 +19,7 @@ export default function MockArticle({ article, locale }: { article: ArticleEntry
   const sections = blocks
     .map((b, i) => (b.type === "text" && b.heading ? { id: `mk-s-${i}`, heading: b.heading } : null))
     .filter((s): s is { id: string; heading: string } => s !== null);
-  const related = newsRows(locale).filter((row) => row.slug !== article.slug).slice(0, 3);
+  const related = newsRows(locale).filter((row) => row.slug !== article.slug).slice(0, 4);
   const [year, month] = article.published.split("-");
   const date = new Date(Number(year), Number(month ?? 1) - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
