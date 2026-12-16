@@ -17,6 +17,7 @@
     "test:comment-lifecycle-ui": "firebase emulators:exec --config firebase.emulators.json --only firestore --project demo-orpita \"node tests/comment-lifecycle-ui.mjs\"",
     "serve": "node tests/static-server.mjs out 4100",
     "audit:css": "node scripts/css-audit.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
     "visual:regression": "node tests/visual-regression.mjs",
     "site-map": "node scripts/gen-site-map.mjs",
     "check:metrics": "node content/games/emit-metrics.mjs --check",
