@@ -1,6 +1,7 @@
 /** Home hero: headline, intro and the animated word, wave and mascots. */
 import type { Messages } from "@/i18n";
 import Arrow from "../shared/Arrow";
+import Button from "../shared/Button";
 import HeroMotion from "./HeroMotion";
 import HeroMascots from "./HeroMascots";
 import HeroStars from "./HeroStars";
@@ -30,12 +31,12 @@ export default function Hero({ messages }: { messages: Messages }) {
         </h1>
         <p className="h9-desc">{t.desc}</p>
         <div className="acts h9-acts">
-          <a className="btn" href="#join">
+          <Button variant="primary" href="#join">
             {t.join} <Arrow />
-          </a>
-          <a className="btn s" href="#games">
+          </Button>
+          <Button variant="secondary" href="#games">
             {t.projects} <Arrow />
-          </a>
+          </Button>
         </div>
         <div aria-label={t.statsLabel} className="h21-stats">
           {t.stats.map((stat, i) => (

@@ -2,6 +2,7 @@ import PageShell from "../../shared/PageShell";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
+import Button from "../../shared/Button";
 
 /** Landing page for links to pages that are not built yet. English copy on both routes. */
 export default function UnderConstructionPage({ locale }: { locale: Locale }) {
@@ -23,13 +24,13 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
               latest news.
             </p>
             <div className="acts">
-              <a className="btn" href={`/${locale}/`}>
+              <Button variant="primary" href={`/${locale}/`}>
                 Back to home
                 <Arrow />
-              </a>
-              <a className="btn s" href={`/${locale}/games/`}>
+              </Button>
+              <Button variant="secondary" href={`/${locale}/games/`}>
                 Explore games
-              </a>
+              </Button>
             </div>
           </div>
         </section>
