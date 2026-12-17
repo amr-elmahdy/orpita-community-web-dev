@@ -251,6 +251,15 @@
     width: 100%;
     margin-inline: 0;
   }
+  /* The steps and the people row still carry the tablet rule's 1000px box, centred on the old 720px
+     reading column. In this grid the column is not centred, so that offset pushes them off the left
+     edge; sit them flush with the column instead, as the images do. The closing banner takes the same
+     reset in its own partial, which is imported after this sheet. */
+  .ar-steps,
+  .ar-people {
+    width: 100%;
+    margin-inline: 0;
+  }
 }
 
 .ar-hero .ar-chips {

@@ -69,6 +69,15 @@
     }
   
 }
+/* The banner's tablet geometry is a 1000px box centred on the old 720px reading column, which the
+   desktop grid no longer centres. The reset lives here rather than in the content sheet's 1100px
+   block because this partial is imported after that one, so the tablet rule above would win. */
+@media (min-width: 1100px) {
+  .ar-banner {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
 /* R8: comment prompt card (lighter cousin of the CTA banner) and More articles hover */
 .ar-comments .gp-ratecta-card {
   position: relative;
