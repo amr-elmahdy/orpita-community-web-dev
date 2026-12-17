@@ -6,7 +6,7 @@
  ],
  "heroAlt": "",
  "published": "2026-08-24",
- "kind": "event",
+ "eventDate": "2026-08-24",
  "season": 2,
  "featured": 2,
  "card": {
@@ -163,5 +163,6 @@
     }
    ]
   }
- }
+ },
+ "type": "event"
 }

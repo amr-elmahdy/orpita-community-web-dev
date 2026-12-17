@@ -6,7 +6,7 @@
  ],
  "heroAlt": "",
  "published": "2026-08-10",
- "kind": "devlog",
+ "eventDate": "2026-08-10",
  "season": 2,
  "featured": 3,
  "card": {
@@ -152,5 +152,6 @@
     }
    ]
   }
- }
+ },
+ "type": "devlog"
 }

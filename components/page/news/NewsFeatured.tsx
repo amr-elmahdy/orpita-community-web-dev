@@ -4,7 +4,7 @@ import Arrow from "../../shared/Arrow";
 import Button from "../../shared/Button";
 import BadgeList from "../../shared/BadgeList";
 import FeaturedSlider from "../../shared/FeaturedSlider";
-import { KIND_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
+import { TYPE_LABELS, seasonLabel, type NewsRow } from "@/content/news/rows";
 
 type Labels = { read: string; published: string; type: string; season: string; dots: string; prev: string; next: string };
 
@@ -24,7 +24,7 @@ export default function NewsFeatured({ items, labels }: { items: NewsRow[]; labe
           <div className="gm-slide-media">
             <div className="gm-slide-id">
               <div>
-                <BadgeList items={[KIND_LABELS[article.kind], seasonLabel(article.season)]} className="nw-chips" />
+                <BadgeList items={[TYPE_LABELS[article.type], seasonLabel(article.season)]} className="nw-chips" />
                 <h3>{article.title}</h3>
               </div>
             </div>
@@ -38,7 +38,7 @@ export default function NewsFeatured({ items, labels }: { items: NewsRow[]; labe
               </div>
               <div>
                 <dt>{labels.type}</dt>
-                <dd>{KIND_LABELS[article.kind]}</dd>
+                <dd>{TYPE_LABELS[article.type]}</dd>
               </div>
               <div>
                 <dt>{labels.season}</dt>

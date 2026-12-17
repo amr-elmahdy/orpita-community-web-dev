@@ -4,10 +4,10 @@ import FilterGrid, { type GridFilter } from "../../shared/FilterGrid";
 import { CalendarIcon, FilterIcon } from "../../shared/Select";
 import NewsCard from "../../shared/NewsCard";
 import type { NewsRow } from "@/content/news/rows";
-import { KIND_LABELS } from "@/content/news/rows";
+import { TYPE_LABELS } from "@/content/news/rows";
 
 type Sort = "new" | "old";
-type Kind = "all" | NewsRow["kind"];
+type Kind = "all" | NewsRow["type"];
 type Season = "all" | "1" | "2" | "none";
 
 const SORT_OPTIONS = [
@@ -27,12 +27,12 @@ const COUNTS = ["3", "6", "9", "12"];
 export default function NewsGrid({ items }: { items: NewsRow[] }) {
   const filters: GridFilter<NewsRow>[] = [
     {
-      key: "kind",
+      key: "type",
       label: "Type",
       icon: <FilterIcon />,
-      options: [{ value: "all", label: "All types" }, ...(Object.keys(KIND_LABELS) as NewsRow["kind"][]).map((kind) => ({ value: kind, label: KIND_LABELS[kind] }))],
+      options: [{ value: "all", label: "All types" }, ...(Object.keys(TYPE_LABELS) as NewsRow["type"][]).map((type) => ({ value: type, label: TYPE_LABELS[type] }))],
       initial: "all",
-      match: (article, kind) => kind === "all" || article.kind === kind,
+      match: (article, type) => type === "all" || article.type === type,
     },
     {
       key: "season",

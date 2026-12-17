@@ -14,7 +14,7 @@ import { FEATURED_NEWS, newsRows, shortDate } from "@/content/news/rows";
 export default function NewsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const all = newsRows(locale);
   const featured = FEATURED_NEWS.map((slug) => all.find((article) => article.slug === slug)!).filter(Boolean);
-  const events = all.filter((article) => article.kind === "event").length;
+  const events = all.filter((article) => article.type === "event").length;
   const latest = shortDate(Math.max(...all.map((article) => article.time)));
   return (
     <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">

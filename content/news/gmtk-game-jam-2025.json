@@ -6,7 +6,7 @@
  ],
  "heroAlt": "",
  "published": "2025-08",
- "kind": "event",
+ "eventDate": "2025-08",
  "season": 1,
  "featured": 0,
  "card": {
@@ -229,5 +229,6 @@
     }
    ]
   }
- }
+ },
+ "type": "event"
 }

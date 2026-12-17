@@ -126,6 +126,13 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
   );
 }
 
+/** The article's sections, in the order the body renders them: the same numbering the body's headings
+ *  take, so the contents list and the anchors can never drift apart. */
+export function sectionsOf(blocks: Block[]): { id: string; text: string }[] {
+  let n = 0;
+  return blocks.flatMap((b) => (b.type === "text" && b.heading ? [{ id: `section-${++n}`, text: b.heading }] : []));
+}
+
 /** All text a reader sees in a block, so the reading time and the word count use the same words. */
 function blockText(b: Block): string[] {
   switch (b.type) {
