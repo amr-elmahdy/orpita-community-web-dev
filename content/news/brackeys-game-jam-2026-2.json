@@ -6,7 +6,7 @@
  ],
  "heroAlt": "",
  "published": "2026-10-02",
- "kind": "game-update",
+ "eventDate": "2026-10-02",
  "season": 2,
  "featured": 1,
  "card": {
@@ -207,5 +207,6 @@
     }
    ]
   }
- }
+ },
+ "type": "games"
 }

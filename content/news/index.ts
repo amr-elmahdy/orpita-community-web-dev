@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { ArticleEntry, ArticleKind, ArticleText } from "../types";
+import type { ArticleEntry, ArticleText, ArticleType } from "../types";
 import brackeysJson from "./brackeys-game-jam-2026-2.json";
 import fcaiJson from "./fcai-gd-club-jam-3.json";
 import gmtk2025Json from "./gmtk-game-jam-2025.json";
@@ -20,9 +20,13 @@ export interface ArticleFile {
   heroSize: [number, number];
   /** Alt text for the hero image. Empty means decorative. */
   heroAlt: string;
-  /** Publish date, `YYYY-MM-DD` or `YYYY-MM`. */
+  /** Publish date, `YYYY-MM-DD` or `YYYY-MM`. The crawler and the structured data read this. */
   published: string;
-  kind: ArticleKind;
+  /** The date the piece is about: the event date. Every visible date on the site reads this one. */
+  eventDate: string;
+  /** Optional object-position for the hero image, e.g. "72% 40%", so the title side stays clear. */
+  heroFocus?: string;
+  type: ArticleType;
   season?: 1 | 2 | 3;
   /** Rank in the news featured slider, 1 first. 0 means not featured. */
   featured: number;
@@ -74,10 +78,12 @@ const fileFor = (slug: string): ArticleFile => {
 
 const entry = (slug: string, f: ArticleFile): ArticleEntry => ({
   slug,
-  kind: f.kind,
+  type: f.type,
   season: f.season,
   hero: { src: f.hero, width: f.heroSize[0], height: f.heroSize[1], alt: f.heroAlt },
   published: f.published,
+  eventDate: f.eventDate,
+  heroFocus: f.heroFocus,
   text: f.text,
 });
 
@@ -96,7 +102,7 @@ const cardMeta = (slug: string): ArticleCardMeta => {
   const f = fileFor(slug);
   if (!f.card || !f.card.image || !f.card.alt)
     throw new Error(`Article "${slug}" needs a card image and an alt in its JSON`);
-  return { date: shortMonthYear(f.published), image: f.card.image, alt: f.card.alt };
+  return { date: shortMonthYear(f.eventDate), image: f.card.image, alt: f.card.alt };
 };
 
 export const articleCardMeta: Record<string, ArticleCardMeta> = Object.fromEntries(

@@ -11,36 +11,36 @@ run rewrites the block, and `--check` fails when the two disagree.
 | Metric | Value | Budget |
 | --- | --- | --- |
 | Files | 159 | 159 |
-| Lines | 14,832 | 14,836 |
-| Rules | 2,395 | 2,397 |
+| Lines | 15,212 | 15,212 |
+| Rules | 2,444 | 2,444 |
 | `!important` | 0 | 0 |
-| Hex colours | 151 | 151 |
+| Hex colours | 153 | 153 |
 | Distinct hex | 147 | 147 |
-| `rgba()` | 3 | 3 |
-| Token references | 663 | 682 |
-| Distinct font sizes | 63 | 65 |
-| Font sizes in px | 317 | 318 |
-| Distinct radii | 17 | 17 |
+| `rgba()` | 32 | 32 |
+| Token references | 660 | 660 |
+| Distinct font sizes | 63 | 63 |
+| Font sizes in px | 318 | 318 |
+| Distinct radii | 18 | 18 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 11 | 11 |
 | Raw `@media` | 39 | 39 |
-| Mixin media | 289 | 292 |
+| Mixin media | 288 | 288 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 2 | 2 |
-| Global classes | 563 | 563 |
+| Global classes | 591 | 591 |
 
 By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 0 |
-| `components/` | 61 | 6,156 | 0 |
+| `components/` | 61 | 6,166 | 0 |
 | `entry/` | 1 | 132 | 0 |
 | `home/` | 21 | 1,039 | 0 |
 | `identity/` | 11 | 292 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 54 | 6,382 | 0 |
+| `pages/` | 54 | 6,752 | 0 |
 
 <!-- /generated:quality -->
 

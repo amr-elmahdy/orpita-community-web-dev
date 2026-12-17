@@ -126,14 +126,19 @@ export interface ArticleText {
   source?: Link;
 }
 
-/** What an article is about: a development log, an event we took part in or covered, or an update about one of our games. */
-export type ArticleKind = "devlog" | "event" | "game-update";
+/** What an article is: a development log, an event we took part in or covered, one of our games, or news about Orpita itself. */
+export type ArticleType = "devlog" | "event" | "games" | "orpita-updates";
 
 export interface ArticleEntry {
   slug: string;
   hero: Img;
+  /** When the article was published. The crawler and the structured data read this. */
   published: string;
-  kind: ArticleKind;
+  /** The date the piece is about: the event date. This is the date every surface displays. */
+  eventDate: string;
+  /** Optional object-position for the hero image, so the title side can avoid the part that matters. */
+  heroFocus?: string;
+  type: ArticleType;
   /** Orpita season the article belongs to. Leave out for work outside any season (for example work by individual team members). */
   season?: 1 | 2 | 3;
   text: Record<Locale, ArticleText>;

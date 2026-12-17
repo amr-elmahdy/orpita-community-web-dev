@@ -381,10 +381,20 @@ h3.section-title {
 .ar-hero h1 {
   margin: 0;
   font-size: $fs-page-h1;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-shadow: 0 2px 28px $c-black-950-a67;
+  font-weight: 700;
+  /* Display setting for Sora at 72px: the line box is tighter than body leading because the glyphs
+     carry their own space at this size, and the tracking opens slightly from -0.035em, which closes
+     the counters in the round letters (o, e, a) once the line gets long. */
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  /* The title takes the full content width. The measure that keeps it readable is the body's, not
+     the title's: at 72px the page column already holds about 30 characters a line. */
+  max-width: 100%;
+  /* Two soft layers, no edge and no box: a wide one that lifts the background the glyphs sit on and a
+     tight one that keeps the edges crisp at display size. */
+  text-shadow:
+    0 2px 34px rgba(0, 0, 0, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.35);
   text-wrap: balance;
   animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
   animation-delay: 0.1s;

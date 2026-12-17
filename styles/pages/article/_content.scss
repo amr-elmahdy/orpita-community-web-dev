@@ -37,7 +37,7 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: $space-7 $space-5 $space-2;
+  padding: $space-8 $space-5 $space-2;
   display: flex;
   flex-direction: column;
   gap: $space-6;
@@ -81,7 +81,9 @@
       gap: $space-2;
     }
   .ar-body {
-      padding: $space-5 0 $space-2;
+      /* The hero's own bottom padding plus this makes the breathing room under the fold: 56 + 56 is
+         112px of clear page before the first heading, which is what stops the body crowding the hero. */
+      padding: $space-9 0 $space-2;
       gap: $space-7;
     }
   .ar-text p,
@@ -227,14 +229,17 @@
 }
 
 /* ===== Desktop geometry: the reading column is left-aligned, not centred =====
-   The contents sit in the left margin, which stays empty at every scroll position, and wide images
-   break out to the right only. That is what makes the layout deliberately asymmetric: nothing can
-   reach the contents column, and there is no image width other than the text's own and the one wide
-   image mid-article. */
+   The body starts on the page's left margin and the contents sit in the right margin, in a column of
+   their own, which is what keeps them off the text, the comment bar and the related articles. */
 @media (min-width: 1100px) {
-  .ar-hero-body,
-  .ar-body {
-    margin-inline-start: calc(50vw - 296px);
+  /* One margin for the whole page: the title, the body, the comment bar and the related articles all
+     start on it, and the contents end on the right one. The hero drops its own side padding so the
+     title starts on that same edge. */
+  .ar-hero {
+    padding-inline: 0;
+  }
+  .ar-hero-body {
+    margin-inline-start: max(20px, calc(50vw - 600px));
     margin-inline-end: auto;
   }
   .ar-image,
@@ -243,75 +248,79 @@
     margin-inline: 0;
   }
   .ar-image-wide {
-    width: min(1000px, calc(50vw + 272px));
+    width: 100%;
     margin-inline: 0;
   }
 }
 
-/* The facts an article declares, as one line under the title: date, theme, result, separated. */
-.ar-meta {
-  list-style: none;
-  margin: $space-3 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: $space-1 $space-2;
-  font: 500 12px/1.4 "JetBrains Mono", monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.ar-meta li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: $space-2;
-  color: $c-violet-500;
-}
-/* The items are separated by the gap alone. A separator that wraps to the start of a line reads as a
-   stray dot, and this line is long enough to wrap on a desktop. */
-.ar-meta b {
-  color: var(--v5);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
 .ar-hero .ar-chips {
-  margin-top: $space-4;
+  margin-top: $space-2;
 }
 
 /* ===== The column grid =====
-   One grid at desktop: an empty gutter, the contents column, a gap, the reading column, and the rest
-   of the width. The contents sit in their own column, so they are bounded by the article body's row
-   and stop when it stops. Wide images break into the last column, which is why they can only go
+   One grid at desktop: an empty gutter, the reading column, a gap, the panel's column, and the rest
+   of the width. The panel sits in its own column, so it is bounded by the article body's row and
+   stops when it stops. Its column is 300 wide, which the reading column's 68ch measure leaves free. Wide images break into the last column, which is why they can only go
    right. */
 @media (min-width: 1100px) {
   main.ar {
     display: grid;
-    grid-template-columns: max(20px, calc(50vw - 550px)) 210px 44px 720px minmax(0, 1fr);
+    grid-template-columns:
+      max(20px, calc(50vw - 600px))
+      minmax(0, 1fr)
+      48px
+      300px
+      max(20px, calc(50vw - 600px));
     align-items: start;
   }
   main.ar > .ar-hero {
     grid-column: 1 / -1;
   }
-  main.ar > .ar-rail,
+  main.ar > .ar-panel,
   main.ar > .ar-body {
     grid-row: 2;
   }
-  main.ar > .ar-rail {
-    grid-column: 2;
+  /* The contents sit in the right margin, in their own column, so they are bounded by the body's row
+     and stop when it stops. */
+  main.ar > .ar-panel {
+    grid-column: 4;
+    justify-self: end;
   }
   main.ar > .ar-body,
   main.ar > .ar-comments {
-    grid-column: 4;
+    grid-column: 2;
   }
-  /* More articles is a strip with its own 1000px wrap and its own two-column grid. It keeps the
-     whole width, the way it had it before the article became a grid, so its cards do not end up
-     stacked in the reading column. */
   main.ar > .ar-more {
-    grid-column: 1 / -1;
+    grid-column: 2 / 5;
   }
   .ar-body {
+    /* The measure is declared on the column so the ch unit measures the body text itself: 68
+       characters at 18px is about 772px. */
+    max-width: 68ch;
+    font-size: $fs-lg;
     margin-inline: 0;
     width: 100%;
+  }
+  /* The way back is the site's own tertiary button, quiet and out of the title's way. It carries no
+     padding of its own here, so its left edge lands exactly on the title's. */
+  .ar-back-slot {
+    display: block;
+    position: absolute;
+    top: 104px;
+    inset-inline-start: max(20px, calc(50vw - 600px));
+  }
+  .ar-back-slot svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  /* The related articles start on the same left edge as the body. */
+  main.ar > .ar-more .wrap {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  main.ar > .ar-comments {
+    margin-inline: 0;
   }
 }
 
