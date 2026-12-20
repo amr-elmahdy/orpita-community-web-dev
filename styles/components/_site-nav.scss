@@ -253,6 +253,8 @@ nav {
 
 nav img {
   height: 28px;
+  /* width:auto, or the 686 width attribute stretches the logo at this height. */
+  width: auto;
   display: block;
 }
 
