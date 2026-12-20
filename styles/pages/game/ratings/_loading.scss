@@ -20,6 +20,12 @@
   background-size: 200% 100%;
   animation: gp-skel 1.6s linear infinite;
 }
+// Shared with the comments skeleton: the keyframes live here because the
+// ratings sheet loads on routes the comments sheet does not (games, join).
+@keyframes gp-skel {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
 @include reduced-motion {
   .gp-skel-bar i, .gp-skel-star { animation: none; }
 }

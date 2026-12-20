@@ -25,14 +25,6 @@
   }
 }
 
-.sn-chapter-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-2;
-}
-
 .sn-badge {
   padding: $space-1 $space-2;
   border-radius: $radius-full;
@@ -49,25 +41,6 @@
   background: $c-violet-500-a26;
   box-shadow: inset 0 0 0 1px $c-violet-500-a55;
   color: var(--v5);
-}
-
-.sn-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-2;
-  margin: $space-3 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sn-chips li {
-  padding: $space-2 $space-3;
-  border-radius: $radius-full;
-  background: $c-violet-550-a14;
-  box-shadow: inset 0 0 0 1px $c-violet-500-a32;
-  font-size: $fs-xs;
-  line-height: 1.45;
-  color: $c-violet-150-a84;
 }
 
 .sn-poster {

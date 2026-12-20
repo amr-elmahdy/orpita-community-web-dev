@@ -50,7 +50,7 @@ The site is English only. Arabic was removed in December 2026.
 | **Next.js 16** (App Router) | Pages, metadata, static export |
 | **React 19** | Components; client components opt in per file |
 | **TypeScript** (strict) | The app and, as a second project, the identity scripts |
-| **SCSS** | One partial per component under `styles/`, cascade order fixed in `styles/globals.scss` |
+| **SCSS** | One partial per component under `styles/`, shared cascade in `styles/globals.scss`, page layer per route in `styles/routes/` |
 | **Firebase** | Hosting, Firestore (comments, ratings), App Check |
 | **Node scripts** | Build guards: routes, links, the site map, the CSS budget and the docs numbers |
 | **Puppeteer** | Browser tests, visual regression and the reduced-motion guard |
@@ -102,7 +102,7 @@ components/    home/ (one file per home section), page/ (one folder per page typ
 content/       every game, article, season, team card and piece of join copy, as typed data
 i18n/          the words of the shared chrome
 lib/           Firebase, comments, ratings, routes, the site's addresses, and the Three.js scenes
-styles/        SCSS: base/, components/, home/, pages/ and identity/, ordered by globals.scss
+styles/        SCSS: base/, components/, home/, pages/, identity/ and routes/ (per-route page sheets)
 identity-src/  the TypeScript that becomes public/identity/*.js at build time
 public/        fonts, images, licenses, game metrics and the OG image
 scripts/       the build guards and one-off tools

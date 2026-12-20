@@ -5,6 +5,7 @@ import ResearchPage from '@/components/page/research/ResearchPage';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { localeMetadata, staticLocaleParams } from '@/lib/site';
+import '@/styles/routes/research.scss';
 
 export const generateStaticParams = staticLocaleParams;
 

@@ -5,6 +5,7 @@ import ContactPage from '@/components/page/contact/ContactPage';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { localeMetadata, staticLocaleParams } from '@/lib/site';
+import '@/styles/routes/contact.scss';
 
 export const generateStaticParams = staticLocaleParams;
 

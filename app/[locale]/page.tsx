@@ -12,6 +12,7 @@ import Ticker from '@/components/home/Ticker';
 import WhoWeAre from '@/components/page/about/WhoWeAre';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
+import '@/styles/routes/home.scss';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -19,6 +19,16 @@
   animation: work-reveal 0.45s ease both;
   border-color: $c-purple-300-a26;
 }
+// The panel's entrance keyframes live with the panel: they were in
+// home/work-cycle, which only some routes load since the route CSS split.
+@keyframes work-reveal {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @include reduced-motion {
   .work-panel {
     animation: none;

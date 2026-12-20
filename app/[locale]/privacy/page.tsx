@@ -4,6 +4,7 @@ import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n";
 import { localeMetadata, staticLocaleParams } from "@/lib/site";
 import PrivacyPage from "@/components/page/privacy/PrivacyPage";
+import '@/styles/routes/legal.scss';
 
 export const generateStaticParams = staticLocaleParams;
 type Props = { params: Promise<{ locale: string }> };

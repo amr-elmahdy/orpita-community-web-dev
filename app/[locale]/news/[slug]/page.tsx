@@ -7,6 +7,7 @@ import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
 import { articleJsonLd } from '@/lib/schema';
+import '@/styles/routes/article.scss';
 
 export const generateStaticParams = () => locales.flatMap((locale) => articles.map((a) => ({ locale, slug: a.slug })));
 

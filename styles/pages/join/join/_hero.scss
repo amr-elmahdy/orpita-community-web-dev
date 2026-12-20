@@ -202,15 +202,6 @@
 .jn-jams-title {
   font-size: clamp(24px, 3.4vw, 34px);
 }
-.jn-alt {
-  margin-top: $space-5;
-}
-.jn-alt-head {
-  margin: 0 0 $space-3;
-  font-size: $fs-base;
-  line-height: 1.4;
-  color: var(--mute);
-}
 .jn-alt-grid {
   display: grid;
   gap: $space-2;

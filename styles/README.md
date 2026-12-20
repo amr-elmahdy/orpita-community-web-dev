@@ -1,10 +1,19 @@
 # styles/
 
-All styles are plain SCSS partials compiled into one global stylesheet. `globals.scss` is the only entry point (imported once from `app/[locale]/layout.tsx`). It lists every partial with `@use`, and **the order of those lines is the CSS cascade order**. Two rules with the same specificity are decided by which comes later, so do not reorder lines without checking the pages.
+All styles are plain SCSS partials. `globals.scss` is the shared entry point (imported once from
+`app/[locale]/layout.tsx`): base, the home hero/sections/desktop partials that carry site-wide rules,
+the shared shell, identity, then components. Page-layer partials are **not** in it any more: each route
+imports a sheet from `styles/routes/` in its `page.tsx`, listing the partials it renders — shared ones
+included — in the order they held in the old single-file cascade. Next loads the route sheet after
+`globals.scss`, so a page rule now sits after the identity and components layers: win by specificity,
+not by file order, and never rely on another route's sheet. **The order of `@use` lines is the CSS
+cascade order** within each file; two rules with the same specificity are decided by which comes later,
+so do not reorder lines without checking the pages.
 
 ```
 styles/
-  globals.scss        entry point: the ordered list of partials
+  globals.scss        shared entry point: base, home foundation, shell, identity, components
+  routes/             one sheet per route: the page partials that route renders
   base/               tokens (fonts, breakpoints, mixins), @font-face, foundation (page background, nav, buttons,
                       reveal, glass and glow-border), accessibility
   home/               the home page: hero, sections, desktop layout, closing section
@@ -24,7 +33,7 @@ styles/
 ## How to work here
 
 - **Find a style by its class prefix.** `gp-` is the game page, `ar-` the article page, `gm-` the Games overview, `cp-` the shared page shell. The partial is named after the component that uses the class.
-- **Add styles for a new component** in the folder of its page type. Create `_name.scss`, start it with `@use "../../base/tokens";` (mixins such as `tokens.tablet-up` and `tokens.reduced-motion` live there), then add one `@use "pages/<type>/<name>" as <type>-<name>;` line to `globals.scss`. The `as` alias is required because two partials can share a file name.
+- **Add styles for a new component** in the folder of its page type. Create `_name.scss`, start it with `@use "../../base/tokens";` (mixins such as `tokens.tablet-up` and `tokens.reduced-motion` live there), then add one `@use "../pages/<type>/<name>";` line to the sheet of every route that renders it in `styles/routes/`, in cascade order. The `as` alias is required when two partials in one sheet share a file name.
 - **Mobile first.** Base rules are for phones. Wider screens use `@include tokens.tablet-up { ... }` (760px) and `tokens.desktop-up` (900px).
 - **Motion.** Use transform and opacity only. Hover effects are written for every device: no `@media (hover: hover)` gate, and a `:active` state carries the same treatment where a touch screen would otherwise show nothing. Honour `tokens.reduced-motion`. No infinite loops except the carousels and the article page background drift.
 - **Images are never stretched.** Use `object-fit: cover` with `object-position: center`.
@@ -32,8 +41,8 @@ styles/
 
 ## The components layer
 
-`styles/components/` is loaded **last**, after the base, home, pages and identity layers, and it
-holds 51 partials, one owner per component. That is the layer a component's final rules belong in:
+`styles/components/` is loaded last **inside `globals.scss`**, after the base, home foundation and
+identity layers (route sheets load after the whole file), and it holds one owner per component. That is the layer a component's final rules belong in:
 when a rule for a component would otherwise sit in a page folder or be restated by the identity
 layer, it moves here instead. Order inside the layer matters as much as order between layers, so a
 partial that has to win over another one in this folder has to come after it in `globals.scss`.

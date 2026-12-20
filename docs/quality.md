@@ -10,37 +10,38 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 159 | 159 |
-| Lines | 15,230 | 15,230 |
-| Rules | 2,447 | 2,447 |
+| Files | 171 | 171 |
+| Lines | 15,122 | 15,122 |
+| Rules | 2,392 | 2,392 |
 | `!important` | 0 | 0 |
 | Hex colours | 153 | 153 |
 | Distinct hex | 147 | 147 |
 | `rgba()` | 32 | 32 |
-| Token references | 660 | 660 |
-| Distinct font sizes | 63 | 63 |
-| Font sizes in px | 318 | 318 |
+| Token references | 652 | 652 |
+| Distinct font sizes | 62 | 62 |
+| Font sizes in px | 297 | 297 |
 | Distinct radii | 18 | 18 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 11 | 11 |
 | Raw `@media` | 40 | 40 |
-| Mixin media | 288 | 288 |
+| Mixin media | 278 | 278 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 2 | 2 |
-| Global classes | 591 | 591 |
+| Global classes | 578 | 578 |
 
 By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 0 |
-| `components/` | 61 | 6,166 | 0 |
-| `entry/` | 1 | 132 | 0 |
-| `home/` | 21 | 1,039 | 0 |
-| `identity/` | 11 | 292 | 0 |
+| `components/` | 61 | 6,015 | 0 |
+| `entry/` | 1 | 114 | 0 |
+| `home/` | 21 | 1,031 | 0 |
+| `identity/` | 11 | 291 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 54 | 6,770 | 0 |
+| `pages/` | 54 | 6,674 | 0 |
+| `routes/` | 12 | 166 | 0 |
 
 <!-- /generated:quality -->
 
@@ -91,9 +92,11 @@ conservative on purpose: `:not()` is stripped, selectors using `:is()`/`:where()
 selectors across 13 classes whose markup is already gone (`nc-copy`, `archive-caption`, `as-card`,
 `gm-card-stats`/`-jam`/`-view`, `jn-alt`/`jn-alt-head`, and five `sn-*` seasons classes). Those are
 recorded with a reason each in `scripts/dead-css-allow.json` as a baseline that only ratchets down — a
-new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule —
-and the rules themselves are deleted with the route-level CSS split, where the cascade is already being
-touched under the pixel guard.
+new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule.
+The route-level CSS split later the same day deleted all 35 rules and emptied the allowlist, so the
+check now fails on any dead selector at all. That split also took per-page CSS from 192KB raw /
+36KB gzip on every page to 92–145KB raw / 19–29KB gzip by route: `styles/globals.scss` carries the
+shared layers and each route imports its page partials from `styles/routes/`.
 
 **The two stale rules suites.** `tests/firestore-rules.mjs` and `tests/firestore-audit.mjs` could not run
 until the emulator dependencies landed, so nobody knew what they said. They run now and they are out of

@@ -268,18 +268,6 @@ h3.section-title {
   color: var(--v5);
 }
 
-.journey-news .nc-copy h3 {
-  font-size: $fs-lg;
-  line-height: 1.45;
-  letter-spacing: -0.03em;
-  margin: $space-3 0;
-  @include below-tablet {
-    font-size: $fs-2xs;
-    margin: $space-2 0;
-    line-height: 1.55;
-  }
-}
-
 .cp-cards h3 {
   margin: 0 0 $space-1;
   font-size: $fs-md;
@@ -296,16 +284,6 @@ h3.section-title {
 .jn-alt-card h3 {
   font-size: $fs-md;
   line-height: 1.25;
-}
-
-.as-card h3 {
-  margin: 0;
-  font-size: $fs-lg;
-  line-height: 1.25;
-  color: var(--v5);
-  @include desktop-up {
-    font-size: $fs-lg;
-  }
 }
 
 .gp-dialog-body h3 {
@@ -337,11 +315,6 @@ h3.section-title {
   white-space: nowrap;
 }
 
-.gp-news .nc-copy h3 {
-  margin: 0;
-  font-size: $fs-lg;
-}
-
 .ar-comments .gp-comment-form > h3 {
   display: none;
 }
@@ -355,7 +328,10 @@ h3.section-title {
   color: var(--v5);
 }
 
-.gm-card h3 {
+// The lockup selector keeps this rule winning over the route sheet's
+// .gm-card-lockup h3, as it did when the components layer loaded last.
+.gm-card h3,
+.gm-card .gm-card-lockup h3 {
   margin: 0;
   font-size: $fs-lg;
   font-weight: 800;
@@ -368,11 +344,10 @@ h3.section-title {
 // reduced-motion rule with .gp-icon and .gp-meta, and splitting it out would
 // put a second forced declaration in the sheet for the same effect.
 
-
-
-
-
-.jn-hero h1 {
+// Same reason as .gm-card h3 above: this max-width beat the join route
+// sheet's .jn-hero-center h1 when components loaded after the page layer.
+.jn-hero h1,
+.jn-hero .jn-hero-center h1 {
   font: 650 $fs-page-h1/1.15 $font-display;
   letter-spacing: -0.03em;
   max-width: 15ch;

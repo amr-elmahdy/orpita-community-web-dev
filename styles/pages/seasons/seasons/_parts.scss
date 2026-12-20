@@ -4,17 +4,6 @@
   margin-top: $space-6;
 }
 
-.sn-part-title {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  margin: 0 0 $space-3;
-  font-family: var(--font-display, Sora, sans-serif);
-  font-size: $fs-md;
-  font-weight: 650;
-  color: var(--v5);
-}
-
 .sn-count {
   padding: $space-1 $space-2;
   border-radius: $radius-full;
@@ -125,13 +114,6 @@
 }
 
 /* Jams: logo left, facts right. */
-.sn-jams {
-  display: grid;
-  gap: $space-2;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
 .sn-jam {
   display: flex;
