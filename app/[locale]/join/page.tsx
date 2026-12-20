@@ -5,6 +5,7 @@ import JoinPage from '@/components/page/join/JoinPage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
+import '@/styles/routes/join.scss';
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 

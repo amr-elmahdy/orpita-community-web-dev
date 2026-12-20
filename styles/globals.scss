@@ -1,7 +1,17 @@
-// The site's stylesheet, in layer order. Next.js loads this one file for every
-// page, so the order below is the cascade: tokens, then the base layer, the home
-// page and the inner pages, then the identity layer that restates the nav, footer,
-// cards and tabs on top of them, and last the components layer, one owner each.
+// The shared stylesheet, in layer order: tokens and the base layer, the shared
+// pieces, the folded-in identity rules in their original slot, and last the
+// components layer, one owner each. Next.js loads this file for every page
+// from app/[locale]/layout.tsx.
+//
+// Page-layer partials no longer live here: each route imports its own sheet
+// from styles/routes/ in its page.tsx, and Next loads that sheet after this
+// one. A route sheet lists the partials it renders in the order they held in
+// the old single-file cascade, shared partials included, so no route depends
+// on another route's CSS. Because route sheets load last, a page rule now sits
+// after the identity and components layers instead of before them; the split
+// was checked rule by rule against the built pages (no page rule ties with an
+// identity or component rule on the same element and property), and new page
+// rules must keep it that way: win by specificity, not by file order.
 //
 // Splitting a partial is safe; reordering these lines is not. If a rule has to
 // move between layers, move the rule, not the @use.
@@ -12,54 +22,31 @@
 @use "base/foundation";
 @use "base/button";
 
-// The home page: hero, sections, the desktop pass, work cycle, game cards, story.
+// The home hero, sections and desktop partials stay global in their original
+// slot: they carry site-wide rules (h1, h2, .wrap padding, the gallery .slide)
+// that inner pages render with, so they are foundation in all but folder name.
 @use "home/hero";
 @use "home/sections";
 @use "home/desktop";
-@use "home/work-cycle";
-@use "home/games/details";
-@use "home/games/detail-schema";
-@use "home/games/dossier";
-@use "home/story";
 
-// Shared pieces that sit between the home page and the inner pages.
+// Shared pieces every page carries: the closing card, accessibility, the page shell.
 @use "base/closing-card";
 @use "base/accessibility";
 @use "pages/shell";
 
-// Inner pages, one block per page.
-@use "pages/join/join";
-@use "pages/contact/contact";
-@use "pages/game/hero" as game-hero;
-@use "pages/game/gallery" as game-gallery;
-@use "pages/game/info" as game-info;
-@use "pages/game/ratings" as game-ratings;
-@use "pages/game/comments" as game-comments;
-@use "pages/game/credits" as game-credits;
-@use "pages/game/news" as game-news;
-@use "pages/article/hero" as article-hero;
-@use "pages/article/facts" as article-facts;
-@use "pages/article/people" as article-people;
-@use "pages/article/navigation" as article-navigation;
-@use "pages/article/content" as article-content;
-@use "pages/article/cta" as article-cta;
-@use "pages/games/featured" as games-featured;
-@use "pages/games/grid" as games-grid;
-@use "pages/games/overview" as games-overview;
-@use "pages/research/research";
-@use "pages/news/overview" as news-overview;
-@use "pages/news/featured" as news-featured;
-@use "pages/about/about" as about;
-@use "pages/seasons/seasons" as seasons;
-@use "pages/news/seasons-link" as news-seasons;
-@use "pages/notfound/notfound" as notfound;
-
-// The identity layer, last: it overrides what the pages above set.
-@use "identity/page-theme" as page-theme;
-@use "identity/buttons" as buttons;
-@use "identity/hero-overrides" as hero-overrides;
-@use "identity/chips-spacing" as chips-spacing;
-@use "identity/phone-fixes" as phone-fixes;
+// The rules the identity layer used to restate from outside, folded into
+// component-owned partials in their original slot and order, so the cascade
+// is unchanged. Route sheets load after this file, so these rules win by
+// specificity (body[data-ui=...]), not by coming after the page rules.
+@use "components/page-type";
+@use "components/hero-chrome";
+@use "components/journey-next-theme";
+@use "components/page-surfaces";
+@use "components/button-reduced-motion";
+@use "components/hero-word";
+@use "components/hero-offscreen";
+@use "components/section-spacing";
+@use "components/phone-fixes";
 
 // The component layer, last of all: one file per component, the only place that
 // styles its own selectors. A component rewritten here has had its rules taken

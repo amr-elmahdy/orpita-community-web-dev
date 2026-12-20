@@ -7,6 +7,7 @@ import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
 import { gameJsonLd } from '@/lib/schema';
+import '@/styles/routes/game.scss';
 
 export const generateStaticParams = () => locales.flatMap((locale) => games.map((g) => ({ locale, slug: g.slug })));
 

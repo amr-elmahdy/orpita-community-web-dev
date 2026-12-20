@@ -1,0 +1,12 @@
+// Route sheet for /games: the page-layer partials this route renders, in the
+// order they held in the old single globals.scss cascade. Imported by the
+// route's page.tsx, so Next loads it after globals.scss. Shared partials
+// (the game card grid, the game hero badges, the featured slider, the
+// comments and ratings, the about cards) are listed by every route that
+// renders them; a route must never rely on another route's sheet.
+
+@use "../pages/game/hero";
+@use "../pages/game/ratings";
+@use "../pages/games/featured";
+@use "../pages/games/grid";
+@use "../pages/games/overview";

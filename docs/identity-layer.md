@@ -1,89 +1,87 @@
-# The identity layer
+# The identity layer, folded in
 
-What `identity-src/` and `styles/identity/` are, what they may touch, and how to
-change the site without breaking them.
+Decision record, 20 December 2026. The identity layer no longer exists as a
+separate project: its behaviour lives in the React components that own the
+markup, and its styles live in component-owned partials. This page records
+where everything went, so the next reader does not have to reconstruct it
+from the diff.
 
-Every number here was measured on `main` at `9ba5c58`, and each one names the
-command that produced it, so the next reader can re-measure instead of trusting
-this page.
+## What it was
 
-## 1. What it is
+`identity-src/` was a second TypeScript project (8 files, 511 lines) joined by
+`scripts/build-identity.mjs` into `public/identity/identity.js` (18,285 bytes)
+and loaded on every page from the layout with `next/script`. It had no import
+edges into or out of the React graph, so a DOM change in `components/` broke
+its selectors silently. `styles/identity/` (11 partials, 291 lines) restyled
+markup it did not own, from its own slot in `styles/globals.scss`.
 
-`identity-src/` is a second TypeScript project, built separately from the Next.js
-app and shipped as a static file.
+## Where the behaviour went
 
-- 9 TypeScript files, 522 lines (`find identity-src -name '*.ts' | wc -l`,
-  `find identity-src -name '*.ts' -exec cat {} + | wc -l`). The folder also holds
-  `README.md`, `identity/manifest.json` and `tsconfig.json`, which are not counted
-  in that total.
-- Compiled by `scripts/build-identity.mjs` through `identity-src/tsconfig.json`
-  (target ES2019, `strict: true`, `noUncheckedIndexedAccess` **not** enabled).
-- The output is one file, `public/identity/identity.js`: 516 lines, 18,649 bytes
-  on this tree. The builder reads the 9 files in the order
-  `identity-src/identity/manifest.json` lists them, strips the types from one
-  file at a time with the TypeScript compiler, and joins the parts with a
-  newline. `node scripts/build-identity.mjs --check` fails when the served file
-  is out of date, and `tsc -p identity-src` checks the types.
-- It has **0 import edges** into or out of the Next.js import graph. No file in
-  `identity-src/` carries an `import` statement, and nothing in `components/`,
-  `app/` or `lib/` imports it.
+| Was | Now | Notes |
+| --- | --- | --- |
+| `home/hero-foot-link.ts` | `components/home/Hero.tsx` | `tabIndex={-1}` and `aria-hidden` are in the markup; no script |
+| `home/hero-height-var.ts` | `components/home/HeroMotion.tsx` | Publishes `--orp-hh` on the document element, same triggers (mount, rAF, load, fonts, ResizeObserver, resize) |
+| `home/hero-offscreen-pause.ts` | `components/home/HeroMotion.tsx` | Toggles `orp-hero-off`, dispatches `resize` 60ms after the hero returns |
+| `home/roles-edge-fade.ts` | `components/shared/RolesRail.tsx` | Toggles `orp-fade` on the rail; same scroll/resize/500ms polling |
+| `home/timeline-snap.ts` | `lib/timeline.ts` (`bindTimeline`) | Same 300ms polling, 90px threshold, one snap |
+| `shared/workflow-outline.ts` | `lib/work-cycle-motion.ts` (`bindWorkflowMotion`) | `--shape` outline, 260ms ease, phone panel expand/collapse, same MutationObserver contract |
+| `home/work-tab-motion.ts` | `lib/work-cycle-motion.ts` | The `orp-ghost` panel copy, capture phase, 200ms, skipped on phones and reduced motion |
+| `home/workflow-offscreen-pause.ts` | `lib/work-cycle-motion.ts` | Toggles `orp-wf-off` after the same 1500ms delay, 80px root margin |
 
-That isolation is deliberate: it keeps the identity scripts out of the React
-bundle. It is also the reason a DOM change in `components/` produces no signal
-here, only a silent selector miss. Treat the boundary as a contract, not an
-oversight.
+Timings, easings, class names, custom properties and the reduced-motion
+behaviour are unchanged. What the React versions add is cleanup: observers
+disconnect, listeners come off, timers clear and the document-level classes
+and properties are removed on unmount, which the script never needed because
+it lived for the page's lifetime.
 
-## 2. What it styles
+One behaviour was already dead when it moved: `orp-wf-off` had no stylesheet
+or script reading it. The toggle is preserved so the class contract does not
+change silently; deleting it is a separate, visible decision.
 
-`styles/identity/` is 11 SCSS partials (`find styles/identity -name '*.scss' | wc -l`).
-It does not own components; it restyles markup that `components/` renders.
+## Where the styles went
 
-- 10 CSS custom properties are read. Eight come from
-  `styles/base/foundation/_core.scss`: `--accent`, `--accent-deep`, `--bg`,
-  `--ink`, `--v4`, `--v5`, `--mute`, `--line`. One is defined inside the layer:
-  `--orp-sec` (`chips-spacing/_section-spacing.scss`). One is published at
-  runtime by the layer's own script: `--orp-hh`, set on the document element by
-  `identity-src/home/hero-height-var.ts` and read with a 700px fallback in
-  `page-theme/_surfaces.scss`.
-- 54 class selectors are written, 39 distinct names
-  (`rg -o '\.[a-zA-Z][a-zA-Z0-9_-]*' styles/identity/`). The `globalClasses` 520
-  in `styles/css-budget.json` is a site-wide count, not this layer's.
-- 0 `!important` declarations in the source, since the forced-declaration sweep.
-  The built stylesheet still carries 18 site-wide; none of them is written here.
-- 1 `:has()` selector: `nav > a:has(> img) + .orp-word`
-  (`_phone-fixes.scss`).
+The 11 identity partials became 9 component-owned partials under
+`styles/components/`, listed in `styles/globals.scss` in the exact slot and
+order the identity layer held, so the built CSS is byte-identical to the
+pre-fold build (verified by hashing every built stylesheet before and after):
 
-## 3. Rules
+| Was | Now |
+| --- | --- |
+| `identity/page-theme/_type.scss` | `components/_page-type.scss` |
+| `identity/page-theme/_hero-chrome.scss` | `components/_hero-chrome.scss` |
+| `identity/page-theme/_dossier-and-journey.scss` | `components/_journey-next-theme.scss` |
+| `identity/page-theme/_surfaces.scss` | `components/_page-surfaces.scss` |
+| `identity/_buttons.scss` | `components/_button-reduced-motion.scss` |
+| `identity/_hero-overrides.scss` | `components/_hero-word.scss` |
+| `identity/chips-spacing/_hero-offscreen.scss` | `components/_hero-offscreen.scss` |
+| `identity/chips-spacing/_section-spacing.scss` | `components/_section-spacing.scss` |
+| `identity/_phone-fixes.scss` | `components/_phone-fixes.scss` |
 
-1. **Changing a class name in `components/` is a breaking change here.** Grep
-   `styles/identity/` for the old name before you rename. The compiler will not
-   catch it.
-2. **New colours go through the custom properties listed above.** A hex value
-   written inside `styles/identity/` will not follow a theme change and will not
-   appear in `css-audit`'s token counts.
-3. **No new `!important`.** There are none left to match: if a new rule needs
-   one, the selector it fights is the thing to fix.
-4. **`identity-src/` does not get `noUncheckedIndexedAccess` for free.** The app
-   tree has it on; this project does not. Turning it on is a separate change with
-   its own error count.
-5. **Nothing in `components/` may import from `identity-src/`**, and the reverse
-   holds too. The build is one-way: source to `public/identity/`.
+The two barrel indexes (`page-theme/_index.scss`, `chips-spacing/_index.scss`)
+were deleted; `globals.scss` lists the partials directly. Moving any of these
+rules into a later component partial is still a cascade change and needs the
+same before/after comparison.
 
-## 4. How to check you did not break it
+`body[data-ui="identity"]` stays. It is the theme hook half the stylesheet
+keys off, and renaming it is a rename across the whole tree, not part of
+dissolving the layer.
 
-1. `node scripts/build-identity.mjs --check` passes, and
-   `tsc -p identity-src` is clean.
-2. The pages that load identity still load it: `app/[locale]/layout.tsx` loads
-   `public/identity/identity.js`, and `tests/pages.mjs` covers every route the
-   site builds (22 of them) and fails on any console error, which is what a
-   broken identity script throws on the page.
-3. Any renamed class appears in `styles/identity/` with the new name, or the rule
-   was deleted on purpose.
+## What was deleted
 
-## 5. What is not measured
+- `identity-src/` (all 11 files) and `scripts/build-identity.mjs`
+- The `next/script` load in `app/[locale]/layout.tsx`; no page references
+  `identity.js` any more, and the built output has no `identity/` folder
+- The `identity` npm script, and the identity steps in `dev`, `build` and
+  `typecheck` (`typecheck` is now just `tsc --noEmit`, over the whole app
+  including the moved behaviour)
+- The generated-file entries in `.gitignore` and `eslint.config.mjs`, and the
+  `identity-src` exclusion in `tsconfig.json`
 
-- Which of the 39 class names still match markup that exists. This needs the
-  built `out/` and a cross-reference against the 22 routes, and nothing does that
-  yet.
-- The cost of the layer on the wire. 18,649 bytes is the file on disk before
-  compression, not what a visitor transfers.
+## How to check it stayed folded
+
+1. `npm run build` passes, including the dead-CSS guard at 0 dead and
+   0 allowlisted, and no built HTML references `identity.js`.
+2. The runtime classes still exist in the built JS: `orp-hero-off`,
+   `orp-wf-off`, `orp-fade`, `orp-ghost`, and `--orp-hh` is still published.
+3. The hero foot link carries `tabindex="-1"` and `aria-hidden="true"` in the
+   built home page HTML.

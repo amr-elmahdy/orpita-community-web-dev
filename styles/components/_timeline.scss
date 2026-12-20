@@ -65,10 +65,6 @@
   every width, cropped to the card {
     padding: 0;
   }
-  .journey-news .nc-copy > .mono {
-    font-size: 6px;
-    letter-spacing: 0.08em;
-  }
   
   
   .journey-all {
@@ -318,7 +314,7 @@ html body[data-ui="identity"] .chapter-card.timeline-live {
   transform: translateY(-2px);
 }
 
-main :is( .tab-note, .timeline-node .mono, .journey-next p, .upcoming-tag, .nc-copy .mono ) {
+main :is( .tab-note, .timeline-node .mono, .journey-next p, .upcoming-tag) {
   @include below-tablet {
     font-size: $fs-2xs;
   }

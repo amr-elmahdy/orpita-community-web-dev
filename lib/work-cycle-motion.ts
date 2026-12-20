@@ -1,9 +1,14 @@
 /**
- * Draws the rounded outline that follows the open "how we work" tab, animating
- * between tabs on desktop. The outline is a CSS path() custom property on .workflow, so it
- * scales with the section and needs no extra element.
+ * The "how we work" section's motion, owned by WorkCycle: the rounded outline
+ * that follows the open tab (a CSS path() custom property, --shape, on the
+ * section), the phone expand/collapse of its panels, the ghost copy that keeps
+ * a desktop tab change from jumping, and the off-screen pause class.
+ *
+ * This is the behaviour the identity script used to add from outside React;
+ * the timings, easings, classes and custom properties are unchanged. The
+ * outline needs no extra element, so it scales with the section.
  */
-(function () {
+export function bindWorkflowMotion(section: HTMLElement): () => void {
   /** Shape of the outline in the section's own coordinates. */
   type Shape = { W: number; H: number; t: number; b: number; c: number };
 
@@ -18,8 +23,22 @@
    * again), so it has to ignore its own writes or it starts the same collapse forever.
    */
   const animating = new WeakSet<HTMLElement>();
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const ac = new AbortController();
+  const { signal } = ac;
   let current: Shape | null = null;
   let frame = 0;
+  let busy = false;
+  let ghost: HTMLElement | null = null;
+
+  const later = (fn: () => void, ms: number) => {
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      fn();
+    }, ms);
+    timers.add(timer);
+    return timer;
+  };
 
   /** Rounds to two decimals so the generated path stays short. */
   function round(value: number): number {
@@ -121,7 +140,7 @@
     );
   }
 
-  function paint(section: HTMLElement, shape: Shape): void {
+  function paint(shape: Shape): void {
     section.style.setProperty("--shape", 'path("' + build(shape.W, shape.H, shape.c, shape.t, shape.b) + '")');
   }
 
@@ -131,8 +150,6 @@
 
   /** Measures the open tab and either snaps the outline or animates it there. */
   function update(): void {
-    const section = document.querySelector<HTMLElement>(".workflow");
-    if (!section) return;
     const tab = section.querySelector<HTMLElement>('.work-tab[aria-expanded="true"]');
     if (!tab || window.innerWidth < 760) {
       section.style.removeProperty("--shape");
@@ -161,12 +178,12 @@
     if (moved || reduced.matches) {
       cancelAnimationFrame(frame);
       current = shape;
-      paint(section, shape);
+      paint(shape);
       return;
     }
     if (Math.abs(previous.t - shape.t) < 0.5 && Math.abs(previous.b - shape.b) < 0.5) {
       current = shape;
-      paint(section, shape);
+      paint(shape);
       return;
     }
 
@@ -184,11 +201,11 @@
         t: from.t + (shape.t - from.t) * eased,
         b: from.b + (shape.b - from.b) * eased,
       };
-      paint(section, current);
+      paint(current);
       if (progress < 1) frame = requestAnimationFrame(step);
       else {
         current = shape;
-        paint(section, shape);
+        paint(shape);
       }
     };
     frame = requestAnimationFrame(step);
@@ -200,7 +217,7 @@
 
   /** Remembers how tall each open panel was, so collapsing can animate from that height. */
   function rememberHeights(): void {
-    document.querySelectorAll<HTMLElement>(".work-panel:not([hidden])").forEach((panel) => {
+    section.querySelectorAll<HTMLElement>(".work-panel:not([hidden])").forEach((panel) => {
       openHeights.set(panel, panel.getBoundingClientRect().height);
     });
   }
@@ -219,7 +236,7 @@
     panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
     panel.style.height = height + "px";
     panel.style.opacity = "1";
-    setTimeout(() => {
+    later(() => {
       clearInlineStyles(panel);
       release(panel);
     }, 420);
@@ -239,7 +256,7 @@
     panel.style.transition = "height .38s cubic-bezier(.4,0,.2,1),opacity .3s ease";
     panel.style.height = "0px";
     panel.style.opacity = "0";
-    setTimeout(() => {
+    later(() => {
       clearInlineStyles(panel);
       if (tab && tab.getAttribute("aria-expanded") !== "true") panel.setAttribute("hidden", "");
       release(panel);
@@ -252,55 +269,124 @@
    * ended the animation; it is dropped in the next task instead.
    */
   function release(panel: HTMLElement): void {
-    setTimeout(() => animating.delete(panel), 0);
+    later(() => animating.delete(panel), 0);
   }
 
   function clearInlineStyles(panel: HTMLElement): void {
-    for (const key of ["overflow", "height", "minHeight", "opacity", "transition"]) {
-      panel.style[key as "overflow" | "height" | "minHeight" | "opacity" | "transition"] = "";
+    for (const key of ["overflow", "height", "minHeight", "opacity", "transition"] as const) {
+      panel.style[key] = "";
     }
   }
 
-  function init(): void {
-    const section = document.querySelector<HTMLElement>(".workflow");
-    if (!section) {
-      setTimeout(init, 300);
+  /**
+   * Desktop tab change: keeps a ghost copy of the outgoing panel in place for one frame so the
+   * height change animates instead of jumping. Skipped on phones and with reduced motion.
+   * Capture phase, so the ghost is taken before React swaps the panels.
+   */
+  function ghostOutgoing(event: Event): void {
+    const target = event.target as Element | null;
+    const tab = target?.closest?.(".work-tab") ?? null;
+    if (
+      !tab ||
+      busy ||
+      window.innerWidth < 760 ||
+      reduced.matches ||
+      tab.getAttribute("aria-expanded") === "true"
+    )
       return;
-    }
-    update();
-    section.addEventListener(
-      "click",
-      (event) => {
-        if ((event.target as Element | null)?.closest(".work-tab")) rememberHeights();
-      },
-      true,
-    );
-    new MutationObserver((records) => {
-      records.forEach((record) => {
-        const target = record.target as HTMLElement;
-        if (record.attributeName === "hidden" && target.classList.contains("work-panel")) {
-          if (animating.has(target)) return;
-          if (target.hasAttribute("hidden")) collapse(target);
-          else expand(target);
-        }
-      });
-      update();
-    }).observe(section, {
-      attributes: true,
-      subtree: true,
-      attributeFilter: ["aria-expanded", "class", "hidden"],
-    });
-    if (window.ResizeObserver) new ResizeObserver(update).observe(section);
-    window.addEventListener("resize", update);
-    window.visualViewport?.addEventListener("resize", update);
-    window.addEventListener("orientationchange", update);
-    setTimeout(update, 500);
-    setTimeout(update, 1500);
-    /* Late layout: web fonts and the images above the section. */
-    document.fonts?.ready.then(update);
-    window.addEventListener("load", update);
+    const panel = section.querySelector<HTMLElement>(".work-panel:not([hidden])");
+    if (!panel) return;
+    const sectionBox = section.getBoundingClientRect();
+    const panelBox = panel.getBoundingClientRect();
+    ghost = panel.cloneNode(true) as HTMLElement;
+    ghost.removeAttribute("id");
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.classList.add("orp-ghost");
+    ghost.style.cssText =
+      "position:absolute;left:" +
+      (panelBox.left - sectionBox.left) +
+      "px;top:" +
+      (panelBox.top - sectionBox.top) +
+      "px;width:" +
+      panelBox.width +
+      "px;height:" +
+      panelBox.height +
+      "px;margin:0;pointer-events:none;z-index:3";
+    section.appendChild(ghost);
+    const ghostBox = ghost.getBoundingClientRect();
+    ghost.style.left = parseFloat(ghost.style.left) + panelBox.left - ghostBox.left + "px";
+    ghost.style.top = parseFloat(ghost.style.top) + panelBox.top - ghostBox.top + "px";
+    busy = true;
+    later(() => {
+      ghost?.remove();
+      ghost = null;
+      busy = false;
+    }, 200);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-})();
+  update();
+  section.addEventListener(
+    "click",
+    (event) => {
+      if ((event.target as Element | null)?.closest(".work-tab")) rememberHeights();
+    },
+    { capture: true, signal },
+  );
+  section.addEventListener("click", ghostOutgoing, { capture: true, signal });
+  const mutations = new MutationObserver((records) => {
+    records.forEach((record) => {
+      const target = record.target as HTMLElement;
+      if (record.attributeName === "hidden" && target.classList.contains("work-panel")) {
+        if (animating.has(target)) return;
+        if (target.hasAttribute("hidden")) collapse(target);
+        else expand(target);
+      }
+    });
+    update();
+  });
+  mutations.observe(section, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["aria-expanded", "class", "hidden"],
+  });
+  const resizeObserver = window.ResizeObserver ? new ResizeObserver(update) : null;
+  resizeObserver?.observe(section);
+  window.addEventListener("resize", update, { signal });
+  window.visualViewport?.addEventListener("resize", update, { signal });
+  window.addEventListener("orientationchange", update, { signal });
+  later(update, 500);
+  later(update, 1500);
+  /* Late layout: web fonts and the images above the section. */
+  document.fonts?.ready.then(update);
+  window.addEventListener("load", update, { signal });
+
+  /* Pauses the section's motion while it is off screen, as the identity script did. */
+  let offscreen: IntersectionObserver | null = null;
+  later(() => {
+    if (!window.IntersectionObserver) return;
+    offscreen = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        if (!first) return;
+        document.documentElement.classList.toggle("orp-wf-off", !first.isIntersecting);
+      },
+      { rootMargin: "80px" },
+    );
+    offscreen.observe(section);
+  }, 1500);
+
+  return () => {
+    ac.abort();
+    cancelAnimationFrame(frame);
+    mutations.disconnect();
+    resizeObserver?.disconnect();
+    offscreen?.disconnect();
+    timers.forEach(clearTimeout);
+    timers.clear();
+    ghost?.remove();
+    ghost = null;
+    section.style.removeProperty("--shape");
+    document.documentElement.classList.remove("orp-wf-off");
+    section.querySelectorAll<HTMLElement>(".work-panel").forEach(clearInlineStyles);
+  };
+}

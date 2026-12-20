@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { glassDefs, phases } from "./work-phases";
+import { bindWorkflowMotion } from "@/lib/work-cycle-motion";
 import type { Messages } from "@/i18n";
 
 interface Glass {
@@ -143,6 +144,13 @@ export default function WorkCycle({ label, phases: text }: { label: string; phas
   useLayoutEffect(() => {
     drawGlass();
   }, [open, panelHeight, drawGlass]);
+
+  // Outline, panel motion, ghost and off-screen pause: the behaviour the
+  // identity script used to add from outside React, now owned here.
+  useEffect(() => {
+    const root = rootRef.current;
+    return root ? bindWorkflowMotion(root) : undefined;
+  }, []);
 
   const choose = (index: number) => setOpen(index);
 

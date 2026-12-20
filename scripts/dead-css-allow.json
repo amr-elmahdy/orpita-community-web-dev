@@ -1,19 +1,5 @@
 {
-  "_note": "Baseline for scripts/check-dead-css.mjs, measured 2026-12-20: classes in the built stylesheet that no page, component or script can emit any more. They predate the check, so they are recorded here instead of failing it, and their rules are deleted with the route-level CSS split, where the cascade is already being touched and the pixel guard is running. This list only ratchets down: the check fails on a new dead selector, and on an entry here that no longer describes a dead rule. Do not add a class without the reason it has to stay.",
-  "classes": {
-    "archive-caption": "Story archive caption markup is gone; rules remain in styles/components/_story-cards.scss.",
-    "as-card": "Card markup is gone; rules remain in styles/components/_elements.scss and _button-overrides.scss.",
-    "gm-card-jam": "Games card jam line is gone; rule remains in styles/pages/games/_grid.scss.",
-    "gm-card-stats": "Games card stats line is gone; rules remain in styles/pages/games/_grid.scss.",
-    "gm-card-view": "Games card view affordance is gone; rules remain in styles/pages/games/_grid.scss.",
-    "jn-alt": "Join alternatives wrapper is gone (only jn-alt-grid/jn-alt-card remain); rule remains in styles/pages/join/join/_hero.scss.",
-    "jn-alt-head": "Join alternatives heading is gone; rule remains in styles/pages/join/join/_hero.scss.",
-    "nc-copy": "News card copy wrapper is gone; rules remain in styles/components/_news-card-copy.scss, _journey-news.scss, _story-cards.scss, _elements.scss and _button-overrides.scss.",
-    "sn-chapter-top": "Seasons chapter header row is gone; rule remains in styles/pages/seasons/seasons/_chapter.scss.",
-    "sn-chips": "Seasons chapter chips are gone; rules remain in styles/pages/seasons/seasons/_chapter.scss.",
-    "sn-jams": "Seasons jams block is gone; rule remains in styles/pages/seasons/seasons/_parts.scss.",
-    "sn-join": "Seasons join block is gone; rule remains in styles/pages/seasons/seasons/_partners.scss.",
-    "sn-part-title": "Seasons part title is gone; rule remains in styles/pages/seasons/seasons/_parts.scss."
-  },
+  "_note": "Baseline for scripts/check-dead-css.mjs. The 35 dead selectors recorded here on 2026-12-20 were deleted with the route-level CSS split the same day, so the list is empty: the check now fails on any selector nothing can emit. Do not add a class without the reason it has to stay, and remove an entry as soon as its rule is deleted.",
+  "classes": {},
   "selectors": {}
 }

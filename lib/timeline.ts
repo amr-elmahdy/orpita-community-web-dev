@@ -134,6 +134,33 @@ export function bindTimeline(rail: HTMLElement): () => void {
   addEventListener('scroll', onScroll, { passive: true, signal });
   addEventListener('resize', place, { signal });
 
+  /* First scroll that moves the rail: pull the nearest step to the start of
+     * the visible area so the section opens on a whole card. This is the snap
+     * the identity script used to poll for from outside React. */
+  let snapped = false;
+  let snapTicks = 0;
+  const snapTimer = setInterval(() => {
+    snapTicks += 1;
+    if (rail.scrollLeft > 0 && !snapped) {
+      const origin = rail.getBoundingClientRect().left + 6;
+      let nearest: number | null = null;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+      for (const step of rail.querySelectorAll<HTMLElement>('.journey-step')) {
+        const offset = step.getBoundingClientRect().left - origin;
+        const distance = Math.abs(offset);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = offset;
+        }
+      }
+      if (nearest !== null && nearestDistance < 90 && nearestDistance > 0.5) {
+        rail.scrollLeft += nearest;
+      }
+      snapped = true;
+    }
+    if (snapTicks > 20) clearInterval(snapTimer);
+  }, 300);
+
   const toEnd = () => {
     rail.scrollLeft = rail.scrollWidth;
   };
@@ -141,6 +168,7 @@ export function bindTimeline(rail: HTMLElement): () => void {
   addEventListener('load', toEnd, { once: true, signal });
 
   return () => {
+    clearInterval(snapTimer);
     ac.abort();
     cancelAnimationFrame(raf);
     close();

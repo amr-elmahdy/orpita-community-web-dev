@@ -137,7 +137,10 @@ a.btn:not(.s) {
   }
 }
 
-.btn .link-arrow {
+// The banner selector keeps the 16px arrow winning over the article route
+// sheet's .ar-banner .link-ext, as it did when components loaded last.
+.btn .link-arrow,
+.ar-banner .btn .link-arrow {
   display: block;
   width: 16px;
   height: 16px;
@@ -177,14 +180,6 @@ a.btn:not(.s) {
 
 .jn-hero-actions .btn {
   padding: $space-4 $space-6;
-}
-
-.as-card .btn {
-  min-height: 44px;
-
-  @include desktop-up {
-    min-height: 0;
-  }
 }
 
 .jn-close-box .btn {
@@ -353,10 +348,6 @@ a.btn:not(.s) {
   font-size: $fs-2xs;
   display: inline-flex;
   text-decoration: none;
-}
-
-.gp-news .nc-copy .nc-btn {
-  margin-top: $space-2;
 }
 
 .section-action .btn {

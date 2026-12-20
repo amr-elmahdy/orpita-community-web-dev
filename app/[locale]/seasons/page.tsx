@@ -5,6 +5,7 @@ import SeasonsPage from '@/components/page/seasons/SeasonsPage';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { localeMetadata, staticLocaleParams } from '@/lib/site';
+import '@/styles/routes/seasons.scss';
 
 export const generateStaticParams = staticLocaleParams;
 

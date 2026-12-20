@@ -1,5 +1,5 @@
-// Split out of styles/identity/_chips-spacing.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
+// Hero background layers do no work while the hero is off screen. The
+// orp-hero-off class is toggled by HeroMotion; folded in from the identity layer.
 
 /* v17 perf: hero background layers do no work while the hero is off screen */
 html.orp-hero-off #hero10-wave,

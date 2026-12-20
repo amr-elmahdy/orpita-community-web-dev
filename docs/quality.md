@@ -10,37 +10,37 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 159 | 159 |
-| Lines | 15,230 | 15,230 |
-| Rules | 2,447 | 2,447 |
+| Files | 169 | 169 |
+| Lines | 15,115 | 15,115 |
+| Rules | 2,392 | 2,392 |
 | `!important` | 0 | 0 |
 | Hex colours | 153 | 153 |
 | Distinct hex | 147 | 147 |
 | `rgba()` | 32 | 32 |
-| Token references | 660 | 660 |
-| Distinct font sizes | 63 | 63 |
-| Font sizes in px | 318 | 318 |
+| Token references | 652 | 652 |
+| Distinct font sizes | 62 | 62 |
+| Font sizes in px | 297 | 297 |
 | Distinct radii | 18 | 18 |
 | Distinct z-index | 18 | 18 |
 | Distinct breakpoints | 11 | 11 |
 | Raw `@media` | 40 | 40 |
-| Mixin media | 288 | 288 |
+| Mixin media | 278 | 278 |
 | Id hacks | 0 | 0 |
 | `:has()` selectors | 0 | 0 |
 | Duplicate selectors | 2 | 2 |
-| Global classes | 591 | 591 |
+| Global classes | 578 | 578 |
 
 By layer:
 
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 0 |
-| `components/` | 61 | 6,166 | 0 |
-| `entry/` | 1 | 132 | 0 |
-| `home/` | 21 | 1,039 | 0 |
-| `identity/` | 11 | 292 | 0 |
+| `components/` | 70 | 6,294 | 0 |
+| `entry/` | 1 | 119 | 0 |
+| `home/` | 21 | 1,031 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
-| `pages/` | 54 | 6,770 | 0 |
+| `pages/` | 54 | 6,674 | 0 |
+| `routes/` | 12 | 166 | 0 |
 
 <!-- /generated:quality -->
 
@@ -71,7 +71,9 @@ markup, so renaming them is a component change with the pixel guard as the only 
 **The layering behind the duplicate selectors.** The audit reports 2 duplicate selectors, `h1` and
 `h2`, each a type rule and a colour rule in different layers rather than the same rule written twice.
 What is left in the cascade is the base/override architecture, where `base/` sets a rule and `home/`
-or `identity/` overrides part of it later. Flattening that means moving rules between
+or a folded identity partial overrides part of it later. The identity layer itself folded into
+React on 20 December 2026 (`docs/identity-layer.md` records where each behaviour and partial
+went, with the built CSS byte-identical across the fold). Flattening that means moving rules between
 files while preserving which declaration wins, one guard run each. It is documented rather than
 restructured.
 
@@ -84,16 +86,18 @@ stays where it is. Closed, not deferred.
 **A dead-rule check.** Closed on 20 December 2026: `scripts/check-dead-css.mjs` runs at the end of
 `npm run build`, next to the route and link checks, and standalone as `npm run check:dead-css` against an
 existing `out/`. It reads the built stylesheet and fails on any selector naming a class, id or attribute
-that neither the built HTML nor a string in the app source or built JS can emit, so runtime states (the
-identity layer, `classList` toggles, comment markup) count as emittable without being enumerated. It is
+that neither the built HTML nor a string in the app source or built JS can emit, so runtime states
+(motion classes, `classList` toggles, comment markup) count as emittable without being enumerated. It is
 conservative on purpose: `:not()` is stripped, selectors using `:is()`/`:where()`/`:has()` are skipped
 (36 of 2,121 on the day it landed), and tag-only selectors are not judged. The first run found 35 dead
 selectors across 13 classes whose markup is already gone (`nc-copy`, `archive-caption`, `as-card`,
 `gm-card-stats`/`-jam`/`-view`, `jn-alt`/`jn-alt-head`, and five `sn-*` seasons classes). Those are
 recorded with a reason each in `scripts/dead-css-allow.json` as a baseline that only ratchets down — a
-new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule —
-and the rules themselves are deleted with the route-level CSS split, where the cascade is already being
-touched under the pixel guard.
+new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule.
+The route-level CSS split later the same day deleted all 35 rules and emptied the allowlist, so the
+check now fails on any dead selector at all. That split also took per-page CSS from 192KB raw /
+36KB gzip on every page to 92–145KB raw / 19–29KB gzip by route: `styles/globals.scss` carries the
+shared layers and each route imports its page partials from `styles/routes/`.
 
 **The two stale rules suites.** `tests/firestore-rules.mjs` and `tests/firestore-audit.mjs` could not run
 until the emulator dependencies landed, so nobody knew what they said. They run now and they are out of

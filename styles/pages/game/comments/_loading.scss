@@ -25,10 +25,6 @@
 .gp-skel-line.short {
   width: 70%;
 }
-@keyframes gp-skel {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
 @include reduced-motion {
   .gp-skel-line { animation: none; }
 }

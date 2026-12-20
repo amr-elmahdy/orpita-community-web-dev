@@ -1,6 +1,6 @@
-// Split out of styles/identity/_page-theme.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
+// Page surfaces: the background grid, its hero fade and the bottom shade.
+// Folded in from the identity layer; rules unchanged, original cascade slot.
+@use "../base/tokens" as *;
 
 body[data-ui="identity"] #roles p {
   color: var(--mute);

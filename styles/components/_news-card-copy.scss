@@ -9,34 +9,14 @@
   box-shadow: none;
 }
 
-// The news card copy, one file for both pages that use it. The story page calls
-// it .journey-news .nc-copy and the game page calls it .gp-news .nc-copy; the
-// writes that used to override each other by file order now sit here in the
-// order the sheet resolved them.
-
-  .journey-news .nc-copy {
-    padding: $space-5;
-  }
-
-  @include below-tablet {
-    .journey-news .nc-copy {
-      padding: $space-4;
-    }
-  }
-
-  @include below-tablet {
-    .journey-news .nc-copy {
-      padding: $space-3 $space-2;
-    }
-  }
-
-  .gp-news .nc-copy {
-    padding: $space-4 $space-5 $space-6;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: $space-2;
-  }
+// The news card date, wherever a news card renders (home strip, listings,
+// article and game footers, seasons). It lived in pages/news/_featured.scss,
+// which only the news route loads since the route CSS split.
+.nw-card-date {
+  font-size: $fs-sm;
+  color: var(--mute);
+  white-space: nowrap;
+}
 
 // The shared news card's own look, wherever NewsCard renders: the index, the home strip, the end of
 // an article and the end of a game page. The games listing uses .gm-card too and keeps its rules, so

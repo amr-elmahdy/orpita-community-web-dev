@@ -265,20 +265,6 @@
   line-height: 1.5;
   color: $c-violet-250;
 }
-.gm-card-stats {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-1 $space-3;
-  font-size: $fs-xs;
-  color: var(--mute);
-}
-.gm-card-stats b {
-  color: var(--ink);
-}
-.gm-card-jam {
-  flex-basis: 100%;
-}
 .gm-card-actions {
   margin-top: auto;
   padding-top: $space-1;
@@ -286,19 +272,6 @@
   align-items: center;
   justify-content: space-between;
   gap: $space-2;
-}
-.gm-card-view {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-1;
-  font-size: $fs-base;
-  font-weight: 600;
-  color: var(--accent);
-}
-.gm-card-view svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.3s ease;
 }
 /* The card itself does not move or glow on hover: no lift, no shadow, no ring. Hover is the cover
    zoom below and nothing else, which is what the news card does too. */
@@ -318,9 +291,6 @@
 .gm-card:not([data-card="news"]):active .gm-card-media > img:first-child {
   transform: scale(1.07);
 }
-.gm-card:hover .gm-card-view svg {
-    transform: translateX(3px);
-  }
 .gm-pager {
   display: flex;
   justify-content: center;

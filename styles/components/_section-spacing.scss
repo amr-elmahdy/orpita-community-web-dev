@@ -1,6 +1,6 @@
-// Split out of styles/identity/_chips-spacing.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
+// One spacing token between home sections, folded in from the identity layer.
+// Rules are unchanged and stay in their original cascade slot in globals.scss.
+@use "../base/tokens" as *;
 
 /* v19 one spacing token between home sections */
 body[data-ui="identity"] {

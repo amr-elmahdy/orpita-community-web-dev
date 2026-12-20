@@ -5,6 +5,7 @@ import { roles } from "./roles";
 import Arrow from "./Arrow";
 import Button from "./Button";
 import JoinMascot from "./JoinMascot";
+import RolesRail from "./RolesRail";
 
 export default function Join({
   locale,
@@ -38,7 +39,7 @@ export default function Join({
         <article className="closing-path">
           <h3>{t.memberTitle}</h3>
           <p>{t.memberText}</p>
-          <div className="orp-roles" aria-hidden="true">
+          <RolesRail>
             {roles.map((role, i) => {
               const label = roleLabels[i] ?? `role-${i + 1}`
               return (
@@ -48,7 +49,7 @@ export default function Join({
                 </span>
               )
             })}
-          </div>
+          </RolesRail>
           {/* Between the role rail and the button: one row, so moving it again is this line. */}
           <JoinMascot messages={t.mascot} />
           <Button variant="primary" href={memberHref ?? `/${locale}/join/`}>

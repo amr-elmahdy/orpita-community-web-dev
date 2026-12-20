@@ -5,7 +5,6 @@ import { getMessages } from '@/i18n';
 import { canonicalFor, INDEXABLE, SITE } from '@/lib/site';
 import { headMetadata } from '@/lib/head';
 import { organizationJsonLd } from '@/lib/schema';
-import Script from 'next/script';
 import RootDocument from '@/components/shared/RootDocument';
 import '@/styles/globals.scss';
 import '@/styles/motion.scss';
@@ -49,7 +48,6 @@ export default async function LocaleLayout({
     <RootDocument lang={locale} dir={dirOf(locale)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(locale, getMessages(locale))) }} />
       {children}
-      <Script src="/identity/identity.js" strategy="afterInteractive" />
     </RootDocument>
   );
 }

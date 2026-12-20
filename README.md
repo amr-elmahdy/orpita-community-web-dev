@@ -49,8 +49,8 @@ The site is English only. Arabic was removed in December 2026.
 | --- | --- |
 | **Next.js 16** (App Router) | Pages, metadata, static export |
 | **React 19** | Components; client components opt in per file |
-| **TypeScript** (strict) | The app and, as a second project, the identity scripts |
-| **SCSS** | One partial per component under `styles/`, cascade order fixed in `styles/globals.scss` |
+| **TypeScript** (strict) | The whole app, behaviour included |
+| **SCSS** | One partial per component under `styles/`, shared cascade in `styles/globals.scss`, page layer per route in `styles/routes/` |
 | **Firebase** | Hosting, Firestore (comments, ratings), App Check |
 | **Node scripts** | Build guards: routes, links, the site map, the CSS budget and the docs numbers |
 | **Puppeteer** | Browser tests, visual regression and the reduced-motion guard |
@@ -81,9 +81,9 @@ that reads every variable).
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Builds the identity scripts, then starts Next on port 3000 |
+| `npm run dev` | Starts Next on port 3000 |
 | `npm run build` | Static export into `out/`, then the route and link checks |
-| `npm run typecheck` | `tsc` over the app, then over `identity-src/`, then confirms the built identity scripts match their sources |
+| `npm run typecheck` | `tsc` over the whole app |
 | `npm run lint` | ESLint and Stylelint |
 | `npm test` | The docs and site-map guards, then the browser suites over a built site |
 | `npm run visual:regression` | Pixel compare against the committed baseline in `tests/visual-baseline/` |
@@ -102,8 +102,7 @@ components/    home/ (one file per home section), page/ (one folder per page typ
 content/       every game, article, season, team card and piece of join copy, as typed data
 i18n/          the words of the shared chrome
 lib/           Firebase, comments, ratings, routes, the site's addresses, and the Three.js scenes
-styles/        SCSS: base/, components/, home/, pages/ and identity/, ordered by globals.scss
-identity-src/  the TypeScript that becomes public/identity/*.js at build time
+styles/        SCSS: base/, components/, home/, pages/ and routes/ (per-route page sheets)
 public/        fonts, images, licenses, game metrics and the OG image
 scripts/       the build guards and one-off tools
 tests/         browser suites, Firestore suites, and the visual baselines
@@ -111,8 +110,8 @@ docs/          the written reference: how it is built, how it is checked, what w
 types/         ambient types for SCSS modules and globals
 ```
 
-Each of `app/`, `components/`, `content/`, `i18n/`, `lib/`, `scripts/`, `styles/`, `tests/` and
-`identity-src/` carries its own `README.md` with the structure and how to add a page, a game, an
+Each of `app/`, `components/`, `content/`, `i18n/`, `lib/`, `scripts/`, `styles/` and
+`tests/` carries its own `README.md` with the structure and how to add a page, a game, an
 article or a style.
 
 ---
@@ -127,7 +126,7 @@ article or a style.
 | ✅ **Quality** | [The CSS shape and the budget it is held to](./docs/quality.md) |
 | 🎨 **Theme** | [What each colour token means](./docs/theme-audit.md) |
 | 🎬 **Motion** | [What stops when the reader asks for less motion](./docs/reduced-motion.md) |
-| 🧩 **Identity layer** | [The second TypeScript project and the SCSS that restyles the pages](./docs/identity-layer.md) |
+| 🧩 **Identity layer** | [Where the second TypeScript project and its SCSS went when they folded into React](./docs/identity-layer.md) |
 | 🚀 **Launch** | [What has to be true before the site goes public](./docs/launch.md) |
 | 💬 **Comment rollout** | [The one-time rules and index release](./docs/comment-lifecycle-rollout.md) |
 | 🔥 **Firestore audit** | [The rules and index audit of 30 November 2026](./docs/firestore-audit-2026-11-30.md) |

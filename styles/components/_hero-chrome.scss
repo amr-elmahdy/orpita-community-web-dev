@@ -1,0 +1,7 @@
+// Hero chrome colour, folded in from the identity layer.
+// Rules are unchanged and stay in their original cascade slot in globals.scss.
+@use "../base/tokens" as *;
+
+.hero9 .grad, .h9-middle span {
+  color: $c-violet-150;
+}

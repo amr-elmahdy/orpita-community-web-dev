@@ -23,14 +23,6 @@
 .work-panel p + p {
   margin-top: $space-3;
 }
-@keyframes work-reveal {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @include below-tablet {
 
   

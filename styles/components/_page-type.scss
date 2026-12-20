@@ -1,0 +1,10 @@
+// Page type the identity layer used to restate: heading colour and step copy.
+// Rules are unchanged and stay in their original cascade slot in globals.scss.
+
+/* The palette lives once in base/_foundation.scss :root; no overrides here. */
+h4 {
+  color: var(--v5);
+}
+.step p {
+  color: var(--ink);
+}
