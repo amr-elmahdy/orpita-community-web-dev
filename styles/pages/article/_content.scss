@@ -269,7 +269,7 @@
 /* ===== The column grid =====
    One grid at desktop: an empty gutter, the reading column, a gap, the panel's column, and the rest
    of the width. The panel sits in its own column, so it is bounded by the article body's row and
-   stops when it stops. Its column is 300 wide, which the reading column's 68ch measure leaves free. Wide images break into the last column, which is why they can only go
+   stops when it stops. Its column is 248 wide, which the reading column's 68ch measure leaves free. Wide images break into the last column, which is why they can only go
    right. */
 @media (min-width: 1100px) {
   main.ar {
@@ -277,8 +277,8 @@
     grid-template-columns:
       max(20px, calc(50vw - 600px))
       minmax(0, 1fr)
-      48px
-      300px
+      56px
+      248px
       max(20px, calc(50vw - 600px));
     align-items: start;
   }
@@ -296,6 +296,7 @@
     justify-self: end;
   }
   main.ar > .ar-body,
+  main.ar > .ar-endgame,
   main.ar > .ar-comments {
     grid-column: 2;
   }

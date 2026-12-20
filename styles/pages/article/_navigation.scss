@@ -1,428 +1,296 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
-@use "../../components/game-card-surface" as card;
 
-/* ===== The article panel =====
-   The right column as one themed container, not a bare list. Two layers above the page and no more:
-   the panel's own surface, which is the closing CTA's palette, and the cards inside it, which are the
-   games and news card colour. The groups that hold those cards draw nothing themselves. */
+/* ===== The article rail =====
+   One slim sticky column on desktop: contents, share, play.
+   No internal scroll, no duplicated hero metadata, no promo cards. Below desktop
+   the same tools live in a fixed bottom bar with a contents sheet. */
 .ar-panel {
   display: none;
 }
-@media (min-width: 1100px) {
-  /* The aside spans the height of the body's row and the box inside it is the one that sticks, so the
-     panel is bounded by the article and releases when the text ends. Nothing in this chain clips it:
-     no overflow on the aside, none on the grid, so the sticky actually holds. */
-  .ar-panel {
-      display: block;
-      width: 300px;
-      align-self: stretch;
-      height: 100%;
-    }
-  /* The panel's own surface, read off the home page's CTA band rather than from the tokens: a light
-     film over the page, the same 28px blur behind it, the same 32px radius, no border, no shadow, and
-     the band's purple bloom as its own layer on top of the film. */
-  .ar-panel-inner {
-      position: sticky;
-      top: 120px;
-      display: flex;
-      flex-direction: column;
-      gap: $space-2;
-      max-height: calc(100vh - 160px);
-      /* The panel itself never scrolls: its metadata group is pinned and the block under it is the
-         one scroller, so the panel can never open on a fragment of a group. */
-      overflow: hidden;
-      padding: $space-3;
-      border-radius: $radius-xl;
-      background: rgba(255, 255, 255, 0.015);
-      -webkit-backdrop-filter: blur(28px);
-      backdrop-filter: blur(28px);
-      scrollbar-width: thin;
-    }
-  /* The article card and the contents group are one block, pinned under the top of the panel, so the
-     list and its heading are visible at every scroll depth and nothing slides under them. No box of
-     its own: the cards are the only surfaces. */
-  .ar-panel-pinned {
-      position: sticky;
-      top: 0;
-      z-index: $z-2;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 0;
-    }
-  .ar-panel-pinned .ar-panel-group {
-      margin-bottom: 0;
-    }
-  /* One card: the banner bleeds to its top, left and right edges with no padding, and the title,
-     badges and part-of sit under it inside the same card. */
-  .ar-panel-group.ar-panel-article {
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-  .ar-panel-titleblock {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: $space-3;
-    }
-  /* Everything under it scrolls, and only this box does. */
-  .ar-panel-scroll {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      scrollbar-color: $c-violet-200-a56 transparent;
-      /* One gap between every block in the panel, set here and nowhere else, so the space between
-         the card, the contents, the related games and the share row is the same everywhere. */
-      gap: $space-2;
-      /* Anything leaving the bottom fades instead of being sliced. The room that lets the last row
-         come to rest above the fade is a margin on the last child, not padding here: padding is
-         outside the containing block a sticky child may travel through, and a sticky block that runs
-         out of travel slides up and gets clipped at the top. */
-      -webkit-mask-image: linear-gradient(180deg, $c-black-950 calc(100% - 32px), transparent 100%);
-      mask-image: linear-gradient(180deg, $c-black-950 calc(100% - 32px), transparent 100%);
-    }
-  /* Once the panel has moved, what leaves through its top fades as well, so a scrolled panel never
-     shows a card sliced flat across the panel's top edge. */
-  .ar-panel-scroll.is-scrolled {
-      -webkit-mask-image: linear-gradient(180deg, transparent 0, $c-black-950 20px, $c-black-950 calc(100% - 32px), transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0, $c-black-950 20px, $c-black-950 calc(100% - 32px), transparent 100%);
-    }
-  /* Flex children shrink to fit by default, which silently squeezed the card and the groups whenever
-     the content was taller than the panel. They keep their own height and the box scrolls instead. */
-  .ar-panel-scroll > * {
-      flex: none;
-    }
-  .ar-panel-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-  .ar-panel-scroll::-webkit-scrollbar-thumb {
-      background: $c-violet-200-a56;
-      border-radius: $radius-full;
-    }
-  /* The CTA's bloom, at panel scale, in its own clipping box so it cannot leave the rounded panel. */
-  .ar-panel-glow {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      border-radius: inherit;
-      pointer-events: none;
-    }
-  .ar-panel-glow:before {
-      content: "";
-      position: absolute;
-      top: -150px;
-      left: -110px;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(165, 106, 255, 0.4), rgba(113, 70, 232, 0.14) 50%, transparent 70%);
-      opacity: 0.19;
-      -webkit-mask-image: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
-      mask-image: radial-gradient(circle at 50% 0, $c-black-950, transparent 70%);
-    }
-  /* Each group takes the fill of the CTA band's "Want to contact us?" card, read off the rendered
-     element on the home page: the same two-stop gradient the news and games cards carry, radius 18,
-     padding 12, no edge. The panel's own film stays the only layer under them. */
-  .ar-panel-group {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: $space-2;
-      margin: 0;
-      padding: 8px 10px;
-      border: 0;
-      border-radius: 16px;
-      background: rgb(34, 24, 70);
-    }
-  /* The entity group is the exception the design asks for: no fill and no edge, so its cards sit
-     straight on the panel's own surface. */
-  .ar-panel-group.ar-panel-entities {
-      padding: 0;
-      border: 0;
-      background: none;
-    }
-  /* The contents group has no surface of its own either: the game card is the one box in the panel,
-     so the list's heading sits on the panel's edge with the other bare sections, and its selected
-     row carries the only fill left in that part of the panel. */
-  .ar-panel-group.ar-panel-toc {
-      padding: 0;
-      border: 0;
-      background: none;
-    }
-  .ar-panel-entities > .ar-panel-head {
-      padding: 0;
-    }
-  .ar-panel-scroll > :last-child {
-      margin-bottom: $space-7;
-    }
-  /* The game card: the game's own cover bled to the card's top, left and right edges, then its name,
-     one line about it and the play action. Nothing here is written by the panel: the cover, the name,
-     the line and the play address all come from the game's own entry. */
-  .ar-panel-group.ar-panel-game {
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-  /* The cover, full bleed to the card's top, left and right edges and clipped by the card's own
-     radius. The art is shown as it is, at its own 2:1, so the "One more day" burned along its bottom
-     fifth sits above the card's own title and both stay. */
-  .ar-game-cover {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  .ar-game-body {
-      display: flex;
-      flex-direction: column;
-      gap: $space-2;
-      padding: $space-3;
-    }
-  .ar-game-title {
-      font: 800 18px/1.12 Sora, sans-serif;
-      letter-spacing: -0.01em;
-      color: rgb(237, 232, 255);
-      text-decoration: none;
-    }
-  .ar-game-title:hover {
-      color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  .ar-game-line {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin: 0;
-      font: 400 12px/1.35 Inter, sans-serif;
-      color: rgb(196, 183, 224);
-    }
-  .ar-game-play {
-      align-self: stretch;
-      margin-top: 2px;
-      text-align: center;
-    }
-  /* The article's own banner, across the group above the title, at whatever ratio that image has:
-     nothing in the panel crops an image to a shape it does not have. */
-  .ar-panel-banner {
-      display: block;
-      width: 100%;
-      /* The width and height attributes are the intrinsic size; without this the height wins over it. */
-      height: auto;
-      background: rgba(255, 255, 255, 0.04);
-    }
-  .ar-panel-title {
-      margin: 0;
-      font: 800 18px/1.12 Sora, sans-serif;
-      letter-spacing: -0.01em;
-      color: rgb(237, 232, 255);
-    }
-  /* The news card's own chip, at panel size. */
-  .ar-panel-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-  .ar-panel-chips li {
-      padding: $space-1 $space-2;
-      border-radius: $radius-pill;
-      background: rgb(27, 17, 69);
-      font: 400 11px/1.2 Inter, sans-serif;
-      color: rgba(217, 204, 255, 0.84);
-      white-space: nowrap;
-    }
-  /* The card's footer: a real row at the bottom of the card, edge to edge, closed off from the
-     badges by a hairline. The season is the link, the dates are the quiet half of the row. */
-  .ar-panel-foot {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px 10px;
-      border-top: 1px solid rgba(196, 183, 224, 0.16);
-    }
-  .ar-panel-season {
-      flex: none;
-      font: 600 12px/1.2 Inter, sans-serif;
-      color: $c-violet-350;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-  .ar-panel-season:hover {
-      color: rgb(201, 182, 255);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-  .ar-panel-season:focus-visible {
-      outline: 1px solid $c-violet-200-a56;
-      outline-offset: 2px;
-      border-radius: $radius-xs;
-    }
-  .ar-panel-range {
-      font: 400 11px/1.2 Inter, sans-serif;
-      letter-spacing: 0.01em;
-      color: rgba(196, 183, 224, 0.6);
-      white-space: nowrap;
-    }
-  /* The group heading: the strongest thing in its group, so the three levels under it (the item
-     titles, then the meta) read in order. Uppercase and tracking carry it at 13px without it
-     competing with the article's own title at 16. */
-  .ar-panel-head {
-      margin: 0;
-      font: 800 13px/1.25 Sora, sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgb(237, 232, 255);
-    }
-  /* No cap of its own: the panel is the one scroller, so the contents can never trap the scroll. */
-  /* A reading path, not a list: every row carries its number in a fixed gutter, the rest of the
-     list is quiet, and the section the reader is in is the one row with weight behind it. */
-  .ar-toc {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-  .ar-toc li a {
-      display: grid;
-      grid-template-columns: 20px minmax(0, 1fr);
-      align-items: baseline;
-      column-gap: $space-2;
-      padding: 5px 8px;
-      border-radius: $radius-sm;
-      font: 500 13px/1.35 Inter, sans-serif;
-      color: rgba(226, 218, 246, 0.72);
-      text-decoration: none;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-  .ar-toc-n {
-      font: 600 11px/1.55 Inter, sans-serif;
-      font-variant-numeric: tabular-nums;
-      color: rgba(196, 183, 224, 0.45);
-      transition: color 0.2s ease;
-    }
-  .ar-toc li a:hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.04);
-    }
-  .ar-toc li a.on {
-      color: #fff;
-      font-weight: 600;
-      background: rgba(140, 95, 225, 0.22);
-    }
-  .ar-toc li a.on .ar-toc-n {
-      color: $c-violet-350;
-    }
-  /* The entity card, rebuilt from a real news card: the same surface gradient and 24px radius, the
-     card's Sora 800 title and Inter meta line, the card's hover surface. Horizontal, image left as a
-     1:1 crop, the title and one meta line only. */
-  .ar-entity {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: stretch;
-      overflow: hidden;
-      border-radius: $radius-md;
-      background: rgb(34, 24, 70);
-      text-decoration: none;
-      transition: filter 0.25s ease;
-    }
-  .ar-entity:hover {
-      filter: brightness(1.14);
-    }
-  .ar-entity:focus-visible {
-      outline: 1px solid $c-violet-200-a56;
-      outline-offset: 2px;
-    }
-  /* A 1:1 window over a 2:1 cover: the cover's own name is burned in along its bottom, so the window
-     takes the top square of the art and leaves that name out. */
-  .ar-entity-thumb {
-      position: relative;
-      aspect-ratio: 1;
-      height: 100%;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
-    }
-  .ar-entity-thumb img {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 170%;
-      height: 170%;
-      transform: translateX(-50%);
-      object-fit: cover;
-      display: block;
-    }
-  .ar-entity-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: $space-1;
-      min-width: 0;
-      padding: $space-3;
-    }
-  .ar-entity-text b {
-      font: 800 15px/1.12 Sora, sans-serif;
-      color: rgb(237, 232, 255);
-    }
-  .ar-entity-text small {
-      font: 400 12px/1.4 Inter, sans-serif;
-      color: rgb(196, 183, 224);
-    }
-  /* Share: three small icon buttons in a row, no surface of their own. Copy link first, and it is
-     the only one with a fill, because it is the action that matters. */
-  .ar-panel-share {
-      display: flex;
-      flex-direction: column;
-      gap: $space-2;
-      margin-bottom: 0;
-    }
-  .ar-share-row {
-      display: flex;
-      align-items: center;
-      gap: $space-2;
-    }
-  .ar-share-btn {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border: 0;
-      border-radius: $radius-full;
-      background: rgba(130, 80, 206, 0.25);
-      color: var(--ink);
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-  .ar-share-btn:hover {
-      background: rgba(130, 80, 206, 0.45);
-    }
-  .ar-share-btn:focus-visible {
-      outline: 1px solid $c-violet-200-a56;
-      outline-offset: 2px;
-    }
-  .ar-share-btn svg {
-      width: 16px;
-      height: 16px;
-      flex: none;
-    }
-  .ar-share-main {
-      background: rgb(106, 70, 184);
-    }
-  .ar-share-main:hover {
-      background: rgb(126, 90, 204);
-    }
+.ar-rail-head {
+  margin: 0 0 $space-2;
+  font: 700 13px/1.25 Sora, sans-serif;
+  letter-spacing: 0.02em;
+  color: rgb(237, 232, 255);
 }
+.ar-toc {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ar-toc li a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: $space-2;
+  padding: $space-2 $space-3;
+  border-left: 2px solid rgba(196, 183, 224, 0.18);
+  border-radius: 0 $radius-sm $radius-sm 0;
+  font: 500 13.5px/1.4 Inter, sans-serif;
+  color: rgba(226, 218, 246, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ar-toc-n {
+  font: 600 11px/1.55 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: rgba(196, 183, 224, 0.5);
+}
+.ar-toc li a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ar-toc li a.on {
+  color: #fff;
+  font-weight: 600;
+  border-left-color: $c-violet-350;
+  background: rgba(140, 95, 225, 0.18);
+}
+.ar-toc li a.on .ar-toc-n {
+  color: $c-violet-350;
+}
+.ar-toc li a:focus-visible,
+.ar-share-btn:focus-visible,
+.ar-rail-play:focus-visible,
+.ar-mobilebar-btn:focus-visible,
+.ar-sheet-close:focus-visible {
+  outline: 2px solid $c-violet-350;
+  outline-offset: 2px;
+}
+.ar-share-row {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+.ar-share-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(196, 183, 224, 0.25);
+  border-radius: $radius-full;
+  background: rgba(130, 80, 206, 0.16);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.ar-share-btn:hover {
+  background: rgba(130, 80, 206, 0.38);
+  border-color: rgba(196, 183, 224, 0.5);
+}
+.ar-share-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.ar-copied {
+  font: 600 12px/1.2 Inter, sans-serif;
+  color: $c-violet-350;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ar-copied.on {
+  opacity: 1;
+}
+
+/* Mobile / tablet: fixed bottom bar + contents sheet. */
+.ar-mobilebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-sticky;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3 calc($space-2 + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(196, 183, 224, 0.28);
+  border-radius: $radius-lg $radius-lg 0 0;
+  background: rgba(18, 12, 46, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+.ar-mobilebar.is-hidden {
+  transform: translateY(110%);
+  pointer-events: none;
+}
+.ar-mobilebar > :first-child {
+  margin-right: auto;
+}
+.ar-mobilebar-btn {
+  min-height: 40px;
+  padding: 0 $space-4;
+  border: 0;
+  border-radius: $radius-pill;
+  background: rgba(130, 80, 206, 0.22);
+  color: var(--ink);
+  font: 600 13.5px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+.ar-mobilebar-play {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 $space-5;
+  border-radius: $radius-pill;
+  background: rgb(106, 70, 184);
+  color: #fff;
+  font: 700 13.5px/1 Inter, sans-serif;
+  text-decoration: none;
+}
+.ar-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  background: rgba(4, 2, 16, 0.66);
+  display: flex;
+  align-items: flex-end;
+}
+.ar-sheet {
+  width: 100%;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: $space-5 $space-4 calc($space-5 + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(196, 183, 224, 0.3);
+  border-radius: $radius-xl $radius-xl 0 0;
+  background: rgb(20, 14, 52);
+}
+.ar-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-3;
+}
+.ar-sheet-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: $radius-full;
+  background: rgba(130, 80, 206, 0.22);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+.ar-sheet .ar-toc li a {
+  padding: $space-3;
+  font-size: 15px;
+}
+.ar-sheet-share {
+  margin-top: $space-4;
+  padding-top: $space-4;
+  border-top: 1px solid rgba(196, 183, 224, 0.18);
+}
+
+@media (min-width: 1100px) {
+  .ar-mobilebar,
+  .ar-sheet-backdrop {
+    display: none;
+  }
+  .ar-panel {
+    display: block;
+    width: 248px;
+    align-self: stretch;
+    height: 100%;
+  }
+  .ar-rail {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    padding: $space-4;
+    border: 1px solid rgba(196, 183, 224, 0.22);
+    border-radius: $radius-lg;
+    background: rgb(22, 16, 56);
+  }
+  .ar-rail-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    min-height: 44px;
+    padding: 0 $space-4;
+    border-radius: $radius-pill;
+    background: rgb(106, 70, 184);
+    color: #fff;
+    font: 700 14px/1.2 Inter, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .ar-rail-play:hover {
+    background: rgb(126, 90, 204);
+  }
+}
+
+/* Short laptop viewports: a nine-section contents list makes the sticky rail
+   taller than the screen, which buries Share and Play below the fold until the
+   article ends. Compact the rail there so the whole thing always fits. */
+@media (min-width: 1100px) and (max-height: 760px) {
+  .ar-rail {
+    top: calc($space-10 + $space-4);
+    gap: $space-3;
+    padding: $space-3;
+  }
+  .ar-rail .ar-toc li a {
+    padding-top: $space-1;
+    padding-bottom: $space-1;
+  }
+}
+
+/* End-of-article game block: the conversion moment, after the story. */
+.ar-endgame {
+  display: grid;
+  width: min(748px, 100%);
+  gap: $space-4;
+  margin: $space-8 0;
+  padding: $space-4;
+  border: 1px solid rgba(196, 183, 224, 0.25);
+  border-radius: $radius-xl;
+  background: rgb(26, 19, 64);
+}
+.ar-endgame img {
+  width: 100%;
+  height: auto;
+  border-radius: $radius-md;
+  display: block;
+}
+.ar-endgame-kicker {
+  margin: 0 0 $space-1;
+  font: 700 12px/1.3 Inter, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $c-violet-350;
+}
+.ar-endgame h2 {
+  margin: 0 0 $space-2;
+  font: 800 26px/1.15 Sora, sans-serif;
+  color: rgb(237, 232, 255);
+}
+.ar-endgame-body > p:not(.ar-endgame-kicker) {
+  margin: 0 0 $space-4;
+  color: rgba(226, 218, 246, 0.85);
+}
+.ar-endgame-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .ar-endgame {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
 /* Steps: an existing list as numbered glass cards */
 .ar-steps {
   list-style: none;
