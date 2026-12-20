@@ -32,6 +32,11 @@ identity layer no longer wins through `!important` (0 in the audit; the 4 source
 or the `body:has(...)` gate (`:has()` selectors 0 in the audit, id hacks 0). Phase 4 closed on
 20 December 2026: the silent coupling is gone, every behaviour lives with the component that
 renders its markup, and `docs/identity-layer.md` is the record of where each part went.
+`three` and `@types/three` were upgraded from 0.160 to 0.187 on 20 December 2026 with no code
+changes: the mascot and wave scenes already used physical light units, `outputColorSpace` and
+ACES tone mapping, so nothing in the r161–r187 migration notes touches the APIs they call. The
+lazy three chunk grew from 494KB to 566KB raw (141KB gzip) and still appears in no page's
+initial HTML; it loads only behind the dynamic imports in the mascot and wave components.
 
 ## Phase 6. Replace the `:has()` gate with a page attribute
 
