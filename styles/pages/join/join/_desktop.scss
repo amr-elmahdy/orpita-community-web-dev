@@ -9,10 +9,10 @@
     padding: 132px 0 $space-7;
   }
   .jn-hero-actions {
-    margin-top: 32px;
+    margin-top: $space-7;
   }
   .jn-count-card {
-    gap: 8px;
+    gap: $space-2;
   }
   .jn-alt-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

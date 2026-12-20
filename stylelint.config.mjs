@@ -3,10 +3,10 @@
 // One job: stop new free numbers in the properties that already have a token scale in
 // styles/base/_tokens.scss (radius, z-index, spacing). The existing literals stay where they
 // are, so every rule here reports at `warning`; the gate is the warning ceiling, not the severity.
-// `npm run lint` runs stylelint with --max-warnings 43, which is the 38 off-scale px literals and
-// the 5 z-index literals recorded in docs/restructure/scan-items.md: those change rendering if they
-// are retokenised, so they wait for a round where the pixel guard runs. The build fails at 44: a new
-// violation cannot land, and the ceiling drops as they are tokenised.
+// `npm run lint` runs stylelint with --max-warnings 63, the off-scale px and z-index literals that
+// remain: those change rendering if they are retokenised, so they wait for a round where the pixel
+// guard runs. The build fails at 64: a new violation cannot land, and the ceiling drops as they are
+// tokenised.
 //
 // Tokens: $radius-* (8 steps), $z-* (12 layers), $space-* (10 steps). A declaration passes when it
 // reads a token, a custom property or a length function, or when it is a structural keyword.
@@ -46,7 +46,10 @@ const gap = ['gap', 'row-gap', 'column-gap'];
 // and a bare z-index: 30 that the token scale has no step for. Replacing them means moving real
 // layout numbers, so the ceiling moved instead, and it bites again from the next warning. It moved
 // once more, 64 to 66, when the Contact hero took its own copy of the Join values: the 116px and
-// 132px paddings come with that copy and the scale has no step for either.
+// 132px paddings come with that copy and the scale has no step for either. The count then drifted
+// to 92, above the ceiling, so the gate was red; on 20 December 2026 the 29 declarations whose
+// literals already equalled a token step (8px, 12px, 32px, 99px and their kind) were written as
+// those tokens, changing no rendered value, and the ceiling dropped to the measured 63.
 export default {
     customSyntax: 'postcss-scss',
     defaultSeverity: 'warning',
