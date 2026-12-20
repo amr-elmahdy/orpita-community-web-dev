@@ -5,7 +5,7 @@
   "description": "Orpita Community website, Next.js + TypeScript + SCSS static export",
   "scripts": {
     "dev": "node scripts/build-identity.mjs && next dev",
-    "build": "node scripts/build-identity.mjs && next build && node scripts/check-routes.mjs && node scripts/check-links.mjs",
+    "build": "node scripts/build-identity.mjs && next build && node scripts/check-routes.mjs && node scripts/check-links.mjs && node scripts/check-dead-css.mjs",
     "start": "npx serve out",
     "lint": "eslint . && stylelint \"styles/**/*.scss\" --max-warnings 63",
     "typecheck": "tsc --noEmit && tsc -p identity-src && node scripts/build-identity.mjs",
@@ -23,6 +23,7 @@
     "check:metrics": "node content/games/emit-metrics.mjs --check",
     "check:routes": "node scripts/check-routes.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:dead-css": "node scripts/check-dead-css.mjs",
     "check:docs": "node scripts/docs-quality.mjs --check"
   },
   "dependencies": {

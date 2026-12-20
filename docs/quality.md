@@ -81,14 +81,19 @@ sees them. That only mattered while a second language was possible, and on 7 Dec
 site is English only and Arabic is not coming, so the reason to move the copy is gone and the file
 stays where it is. Closed, not deferred.
 
-**A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
-whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
-counts files, lines, rules and tokens but never asks whether a rule can match, and
-`scripts/keyframes-audit.mjs`, deleted in batch 5, only covered keyframes. So the next sweep starts from scratch, and a rule
-brought back by a later refactor would not be caught. A check would need to build the site, collect every
-class, id and attribute the HTML and the scripts can emit, and report the selectors in the built stylesheet
-that cannot match any of them, with an allowlist for the ones that exist for a state the markup only
-reaches at runtime.
+**A dead-rule check.** Closed on 20 December 2026: `scripts/check-dead-css.mjs` runs at the end of
+`npm run build`, next to the route and link checks, and standalone as `npm run check:dead-css` against an
+existing `out/`. It reads the built stylesheet and fails on any selector naming a class, id or attribute
+that neither the built HTML nor a string in the app source or built JS can emit, so runtime states (the
+identity layer, `classList` toggles, comment markup) count as emittable without being enumerated. It is
+conservative on purpose: `:not()` is stripped, selectors using `:is()`/`:where()`/`:has()` are skipped
+(36 of 2,121 on the day it landed), and tag-only selectors are not judged. The first run found 35 dead
+selectors across 13 classes whose markup is already gone (`nc-copy`, `archive-caption`, `as-card`,
+`gm-card-stats`/`-jam`/`-view`, `jn-alt`/`jn-alt-head`, and five `sn-*` seasons classes). Those are
+recorded with a reason each in `scripts/dead-css-allow.json` as a baseline that only ratchets down — a
+new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule —
+and the rules themselves are deleted with the route-level CSS split, where the cascade is already being
+touched under the pixel guard.
 
 **The two stale rules suites.** `tests/firestore-rules.mjs` and `tests/firestore-audit.mjs` could not run
 until the emulator dependencies landed, so nobody knew what they said. They run now and they are out of
