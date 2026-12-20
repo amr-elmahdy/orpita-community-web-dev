@@ -54,11 +54,13 @@ above, not a grep count.
 Four things in the refactor plan are open, plus two follow-ups from the structure pass and the merges. None of them is half-finished work; each stops where
 continuing changes something a person has to sign off on, or where the cost is not worth the risk.
 
-**The palette.** 141 hex literals, all 141 distinct, plus 3 `rgba()`. Turning them into a small palette
-means choosing a new colour for most of them, so every page changes appearance, and the pixel guard
-cannot check it because the change is the point. That is the owner's decision.
+**The palette.** The audit counts 153 hex literals, 147 of them distinct, plus 32 `rgba()`. Almost
+all of the hex now lives in the token file: 144 literals in `styles/base/_colors.scss` and 9 outside
+it (the games-card surface stops in `_game-card-surface.scss` and `pages/games/_grid.scss`, and two
+`#fff` in the article panel). Naming those 9 means either adding token steps for colours nothing else
+uses or choosing a nearer existing colour, which changes what renders. That is the owner's decision.
 
-**The one-off widths.** 32 raw `@media` blocks remain against 309 mixin media over 10 distinct
+**The one-off widths.** 40 raw `@media` blocks remain against 288 mixin media over 11 distinct
 breakpoints. The raw ones are single-use widths and a few queries that combine hover with a width;
 folding them into the scale moves layout at exactly those widths, which needs before/after images at each
 one.
@@ -66,28 +68,32 @@ one.
 **The two-letter class names.** `.gs`, `.gt`, `.nc`, `.mq` and their neighbours are named in the TSX
 markup, so renaming them is a component change with the pixel guard as the only safety net. Not started.
 
-**The layering behind the duplicate selectors.** The audit reports 0 duplicate selectors after the
-2026-12-06 parser fix; what is left in the cascade is the base/override architecture, where `base/` sets
-a rule and `home/` or `identity/` overrides part of it later. Flattening that means moving rules between
+**The layering behind the duplicate selectors.** The audit reports 2 duplicate selectors, `h1` and
+`h2`, each a type rule and a colour rule in different layers rather than the same rule written twice.
+What is left in the cascade is the base/override architecture, where `base/` sets a rule and `home/`
+or `identity/` overrides part of it later. Flattening that means moving rules between
 files while preserving which declaration wins, one guard run each. It is documented rather than
 restructured.
 
-**The Join page copy.** `data/join.ts` is the only file in `data/` that is nothing but copy: 91 lines,
-41 fields, five committees and eight FAQs. `CommitteeBoard.tsx` and `Faq.tsx` read it, and it sits
-outside `i18n/en.ts`, so copy edits land where the translation path never sees them. Moving it means
-touching exactly `i18n/en.ts`, those two components and deleting `data/join.ts`, which is four
-boundary crossings and a deletion for a change with no behaviour in it. That only mattered while a
-second language was possible, and on 7 December Amr ruled the site is English only and Arabic is not
-coming, so the reason to move the copy is gone and the file stays where it is. Closed, not deferred. The five files moved to `content/` on 7 December, and the empty `data/` folder was deleted in batch 5.
+**The Join page copy.** `content/join.ts` is 59 lines of copy read by `Faq.tsx`, `JoinPage.tsx` and
+`Showcase.tsx`, and it sits outside `i18n/en.ts`, so copy edits land where the translation path never
+sees them. That only mattered while a second language was possible, and on 7 December Amr ruled the
+site is English only and Arabic is not coming, so the reason to move the copy is gone and the file
+stays where it is. Closed, not deferred.
 
-**A dead-rule check.** The dead sweep was measured by hand: a one-off probe asked, for each selector,
-whether any page or script can emit it, and nothing in the repo runs that probe now. `scripts/css-audit.mjs`
-counts files, lines, rules and tokens but never asks whether a rule can match, and
-`scripts/keyframes-audit.mjs`, deleted in batch 5, only covered keyframes. So the next sweep starts from scratch, and a rule
-brought back by a later refactor would not be caught. A check would need to build the site, collect every
-class, id and attribute the HTML and the scripts can emit, and report the selectors in the built stylesheet
-that cannot match any of them, with an allowlist for the ones that exist for a state the markup only
-reaches at runtime.
+**A dead-rule check.** Closed on 20 December 2026: `scripts/check-dead-css.mjs` runs at the end of
+`npm run build`, next to the route and link checks, and standalone as `npm run check:dead-css` against an
+existing `out/`. It reads the built stylesheet and fails on any selector naming a class, id or attribute
+that neither the built HTML nor a string in the app source or built JS can emit, so runtime states (the
+identity layer, `classList` toggles, comment markup) count as emittable without being enumerated. It is
+conservative on purpose: `:not()` is stripped, selectors using `:is()`/`:where()`/`:has()` are skipped
+(36 of 2,121 on the day it landed), and tag-only selectors are not judged. The first run found 35 dead
+selectors across 13 classes whose markup is already gone (`nc-copy`, `archive-caption`, `as-card`,
+`gm-card-stats`/`-jam`/`-view`, `jn-alt`/`jn-alt-head`, and five `sn-*` seasons classes). Those are
+recorded with a reason each in `scripts/dead-css-allow.json` as a baseline that only ratchets down — a
+new dead selector fails the build, and so does an allowlist entry that stops describing a dead rule —
+and the rules themselves are deleted with the route-level CSS split, where the cascade is already being
+touched under the pixel guard.
 
 **The two stale rules suites.** `tests/firestore-rules.mjs` and `tests/firestore-audit.mjs` could not run
 until the emulator dependencies landed, so nobody knew what they said. They run now and they are out of
@@ -100,6 +106,14 @@ Amr's call and not a lane's, so they stay out of CI until he makes it.
 Phase 12, removing classes the markup no longer uses, stays closed: the scripted attempt broke the
 cascade (join +4.4%, home +1.0%) and was reverted, so it needs a class-by-class pass with the guard
 behind it.
+
+**The off-scale spacing literals.** Stylelint warns on 63 declarations whose spacing, radius or
+z-index value is not a token step, and `npm run lint` holds the ceiling at that measured 63. The count
+had drifted to 92, above the old ceiling of 66, so the gate was red; on 20 December 2026 the 29
+declarations whose literal already equalled a token (8px as `$space-2`, 99px as `$radius-pill`, and
+their kind) were written as those tokens, which changes no rendered value. The 63 that remain are
+real layout numbers the scale has no step for (90px and 116px hero paddings, 48px gaps, a bare
+`z-index: 30`), so retokenising them moves pixels and waits for a round with the pixel guard running.
 
 A refactor that lowers a counter lowers the budget in the same commit, so the gate keeps the gain.
 

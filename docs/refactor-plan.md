@@ -20,17 +20,24 @@ the work, in order, with the check that proves each step did what it claims.
 | 1 | Baseline: record what the site looks like, route by route | done |
 | 2 | Expand the token set (font sizes, radii, spacing, z-index) | done |
 | 3 | One `Button` component instead of per-page buttons | done |
-| 4 | Dissolve the identity layer file by file | partially: 2 of 16 files cleaned (32 dead declarations removed) |
+| 4 | Dissolve the identity layer file by file | partially: the layer is down to 11 partials / 292 lines, still separate from React |
 | 5 | Merge the round files into one file per component | done: story, work-cycle, hero merged |
 | 6 | Per-component scoping | not started |
-| 7 | Stylelint gate in CI | not started |
+| 7 | Stylelint gate in CI | done: `npm run lint` in CI, ceiling 63 warnings (measured 2026-12-20) |
 
-Phases 1 to 3 and 5 landed as PRs #10 to #16 on `main`. Phase 4 stalled for a real reason: the
-identity layer wins its fights partly through `!important` and partly through the `body:has(...)`
-gate and fake ids, so removing a declaration changes the page. That is why phase 6 (scoping) has to
-come before the rest of phase 4. The order below reflects that.
+Phases 1 to 3 and 5 landed as PRs #10 to #16 on `main`. The numbers in the phase sections below
+were the measurements when the plan was written; each section now carries a status line with the
+figure measured on 20 December 2026, from `npm run audit:css -- --check` and the source tree. The
+identity layer no longer wins through `!important` (0 in the audit; the 4 source hits are comments)
+or the `body:has(...)` gate (`:has()` selectors 0 in the audit, id hacks 0), so what keeps phase 4
+slow is the silent coupling: `styles/identity/` restates markup it does not own, and a DOM change
+breaks a selector with no signal.
 
 ## Phase 6. Replace the `:has()` gate with a page attribute
+
+**Status: done.** The audit counts 0 `:has()` selectors and 0 id hacks. Eight `:has()` uses remain
+in the source and are legitimate local selectors (`:has(:focus-visible)`, `:has(> img)` and their
+kind), not a page gate. The section below is the record of how it was planned.
 
 **Why.** 446 selectors depend on `body:has(.hero9, nav)`. That is the single
 largest source of unreadable specificity in the project, and it is a per-recalculation cost on every
@@ -59,6 +66,10 @@ before touching `_01-base-identity` (129).
 
 ## Phase 7. A colour token layer
 
+**Status: largely done.** `styles/base/_colors.scss` holds 144 of the 153 hex literals the audit
+counts (147 distinct, 32 `rgba()`); 9 hex literals remain outside it, in the games-card surface
+stops and two `#fff` in the article panel. See `docs/quality.md` for why those 9 stay.
+
 **Why.** 766 hex literals and 202 `rgba()`, 397 distinct values, with twelve near-identical white
 alpha steps. There is no colour token set, so every new component invents its own grey.
 
@@ -82,6 +93,10 @@ contain no hex literal outside `_colors.scss`.
 
 ## Phase 8. One breakpoint scale
 
+**Status: partial.** Raw `@media` is down from 98 to 40, against 288 mixin media, over 11 distinct
+breakpoints rather than the 3 the plan aimed at. The remaining raw blocks are single-use widths and
+hover-plus-width queries; folding them in moves layout at exactly those widths.
+
 **Why.** 98 raw `@media` blocks over 15 breakpoints, with the same boundary written both ways
 (`max-width: 759px` 20 times, `min-width: 760px` 8 times) and one-offs at 520, 560, 640, 700, 860,
 1000, 1024, 1100, 1600.
@@ -103,6 +118,10 @@ where a mistake shows up.
 
 ## Phase 9. Kill the duplicate selectors and rename the two-letter classes
 
+**Status: partial.** Duplicate selectors are down from 152 to 2 (`h1` and `h2`, a type rule and a
+colour rule in different layers). Global classes measure 591. The two-letter names (`.gt`, `.nc`,
+`.mq` and their neighbours) are still in the markup and the SCSS, so that half has not started.
+
 **Why.** 130 real cross-file collisions, 46 files with internal repeats, and class names like `.gt`,
 `.gs`, `.info`, `.sh` that mean nothing outside their page.
 
@@ -123,6 +142,9 @@ pairs removed.
 classes` 624 → about 480.
 
 ## Phase 10. Remove `!important`
+
+**Status: done.** The audit counts 0; the 4 hits a grep finds in `styles/` are comments. Reduced
+motion is handled by an unlayered sheet ordered after the base rules instead of forced declarations.
 
 **Why.** 657 uses, 474 of them in the identity layer. Each one is a lost argument about scope.
 
@@ -170,6 +192,12 @@ fails the build rather than the pixels.
 
 ## Phase 12. Delete what is not used
 
+**Status: partial, and the class-removal half is closed.** `_lv.mjs` is gone, and the `console`
+calls that remain are development-only warnings in the mascot/wave components plus the App Check
+initialisation warning in `lib/app-check.ts`. Removing classes the markup no longer uses was tried,
+broke the cascade, and was reverted; `docs/quality.md` records it as closed pending a
+class-by-class pass, and the dead-rule check that would guard it is still open there.
+
 **Why.** Dead CSS and dead files are read by every person who opens the folder.
 
 **How.**
@@ -192,6 +220,14 @@ markup still references shows up as a build warning or a pixel diff).
 
 ## Phase 13. Make the gate bite
 
+**Status: largely done, with a narrower rule set than planned.** `styles/css-budget.json` sits at
+the measured actuals and `npm run audit:css -- --check` runs in CI next to `npm run lint`, which
+runs eslint and stylelint. The stylelint config carries one project rule,
+`declaration-property-value-allowed-list` for spacing, radius and z-index, held at a ceiling of 63
+warnings after the 20 December 2026 exact-token pass brought the count down from 92; the broader
+rules listed below (`color-no-hex`, `selector-max-id` and the rest) were not adopted, and the CSS
+audit's counters cover most of what they would have caught.
+
 **Why.** The audit already runs in CI, but its budget sits above the real numbers, so the numbers
 can only grow. And nothing in CI objects to a new `!important` or a new hex literal.
 
@@ -213,6 +249,11 @@ can only grow. And nothing in CI objects to a new `!important` or a new hex lite
 CI fails on both, then delete the branch.
 
 ## Phase 14. Documentation
+
+**Status: largely done.** `docs/code-structure.md`, `docs/site-map.md`, `docs/quality.md` and the
+`docs/README.md` index all exist. The generated numbers in `docs/quality.md` are written by
+`scripts/docs-quality.mjs` from the budget file; the prose numbers around them were refreshed
+against the audit on 20 December 2026, as were the status lines in this plan.
 
 **Why.** The folder READMEs are good and two of them are wrong; there is nothing that describes the
 site as a whole.
@@ -260,7 +301,9 @@ floor for that page; anything above it is a real change.
 ## Definition of done
 
 - `has selectors` 0, `id hacks` 0, `important` under 30, `hex` 0 outside `_colors.scss`,
-  `breakpoints distinct` 3, `duplicate selectors` under 20, `raw media` 0.
+  `breakpoints distinct` 3, `duplicate selectors` under 20, `raw media` 0. Measured 2026-12-20:
+  has selectors 0, id hacks 0, important 0 and duplicate selectors 2 are met; hex outside
+  `_colors.scss` is 9, breakpoints distinct is 11 and raw media is 40, so those three are not.
 - Every style file has a name that says what it styles, and no file over 600 lines.
 - CI fails on a new `!important`, a new hex literal, an id selector or a selector deeper than four
   compound levels.

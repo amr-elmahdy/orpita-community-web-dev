@@ -46,10 +46,10 @@ export default function Nav({
       <nav>
         {homeHref ? (
           <a href={homeHref} aria-label={messages.nav.logoAlt}>
-            <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
+            <img alt={messages.nav.logoAlt} src="/images/orpita.webp" width={686} height={669} />
           </a>
         ) : (
-          <img alt={messages.nav.logoAlt} src="/images/orpita.webp" />
+          <img alt={messages.nav.logoAlt} src="/images/orpita.webp" width={686} height={669} />
         )}
         <span className="orp-word" aria-hidden="true">
           Orpita Community

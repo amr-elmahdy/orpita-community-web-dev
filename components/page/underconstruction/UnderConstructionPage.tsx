@@ -17,7 +17,7 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
         />
         <section className="orp-uc">
           <div className="box">
-            <img src="/images/orpita.webp" alt="Orpita" />
+            <img src="/images/orpita.webp" alt="Orpita" width={686} height={669} />
             <h1>This page is under construction</h1>
             <p>
               We are still building it. Meanwhile, explore our games or read the

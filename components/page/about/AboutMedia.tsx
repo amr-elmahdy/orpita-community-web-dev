@@ -13,14 +13,20 @@ import PauseChip from "../../shared/PauseChip";
 const IMAGES = [
   {
     src: "/images/news/fcai-gd-club-jam-3/event-laptop.webp",
+    width: 715,
+    height: 414,
     alt: "Participants trying a game on a laptop at the FCAI GD Club Jam 3 game fair",
   },
   {
     src: "/images/story/a-community-partnership.webp",
+    width: 720,
+    height: 540,
     alt: "Participants and organizers at the FCAI GD Club Jam 3 closing event",
   },
   {
     src: "/images/news/fcai-gd-club-jam-3/closing-event.webp",
+    width: 800,
+    height: 463,
     alt: "The closing event of FCAI GD Club Jam 3, with the top teams on stage",
   },
 ];
@@ -51,7 +57,7 @@ export default function AboutMedia({ pauseLabel, resumeLabel }: { pauseLabel: st
       <div className="gstage ab-stage">
         {IMAGES.map((image, i) => (
           <div key={image.src} className={i === cur ? "slide on" : "slide"} inert={i !== cur}>
-            <img src={image.src} alt={image.alt} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading={i === 0 ? "eager" : "lazy"} />
           </div>
         ))}
         <PauseChip

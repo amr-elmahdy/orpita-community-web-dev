@@ -16,7 +16,7 @@ export default function Footer({ messages }: { messages: Messages }) {
       <div className="orp-foot">
         <div className="of-top">
           <div className="of-brand">
-            <img src="/images/orpita-logo-full.webp" alt="Orpita Game Community" />
+            <img src="/images/orpita-logo-full.webp" alt="Orpita Game Community" width={1084} height={420} />
             <p>A community for game makers</p>
             <SocialLinks />
           </div>

@@ -27,13 +27,13 @@
       top: 120px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: $space-2;
       max-height: calc(100vh - 160px);
       /* The panel itself never scrolls: its metadata group is pinned and the block under it is the
          one scroller, so the panel can never open on a fragment of a group. */
       overflow: hidden;
-      padding: 12px;
-      border-radius: 24px;
+      padding: $space-3;
+      border-radius: $radius-xl;
       background: rgba(255, 255, 255, 0.015);
       -webkit-backdrop-filter: blur(28px);
       backdrop-filter: blur(28px);
@@ -45,7 +45,7 @@
   .ar-panel-pinned {
       position: sticky;
       top: 0;
-      z-index: 2;
+      z-index: $z-2;
       display: flex;
       flex-direction: column;
       gap: 0;
@@ -65,7 +65,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 12px;
+      padding: $space-3;
     }
   /* Everything under it scrolls, and only this box does. */
   .ar-panel-scroll {
@@ -78,7 +78,7 @@
       scrollbar-color: $c-violet-200-a56 transparent;
       /* One gap between every block in the panel, set here and nowhere else, so the space between
          the card, the contents, the related games and the share row is the same everywhere. */
-      gap: 8px;
+      gap: $space-2;
       /* Anything leaving the bottom fades instead of being sliced. The room that lets the last row
          come to rest above the fade is a margin on the last child, not padding here: padding is
          outside the containing block a sticky child may travel through, and a sticky block that runs
@@ -132,7 +132,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: $space-2;
       margin: 0;
       padding: 8px 10px;
       border: 0;
@@ -158,7 +158,7 @@
       padding: 0;
     }
   .ar-panel-scroll > :last-child {
-      margin-bottom: 32px;
+      margin-bottom: $space-7;
     }
   /* The game card: the game's own cover bled to the card's top, left and right edges, then its name,
      one line about it and the play action. Nothing here is written by the panel: the cover, the name,
@@ -179,8 +179,8 @@
   .ar-game-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px;
+      gap: $space-2;
+      padding: $space-3;
     }
   .ar-game-title {
       font: 800 18px/1.12 Sora, sans-serif;
@@ -232,8 +232,8 @@
       padding: 0;
     }
   .ar-panel-chips li {
-      padding: 4px 8px;
-      border-radius: 99px;
+      padding: $space-1 $space-2;
+      border-radius: $radius-pill;
       background: rgb(27, 17, 69);
       font: 400 11px/1.2 Inter, sans-serif;
       color: rgba(217, 204, 255, 0.84);
@@ -297,9 +297,9 @@
       display: grid;
       grid-template-columns: 20px minmax(0, 1fr);
       align-items: baseline;
-      column-gap: 8px;
+      column-gap: $space-2;
       padding: 5px 8px;
-      border-radius: 8px;
+      border-radius: $radius-sm;
       font: 500 13px/1.35 Inter, sans-serif;
       color: rgba(226, 218, 246, 0.72);
       text-decoration: none;
@@ -331,7 +331,7 @@
       grid-template-columns: auto minmax(0, 1fr);
       align-items: stretch;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: $radius-md;
       background: rgb(34, 24, 70);
       text-decoration: none;
       transition: filter 0.25s ease;
@@ -366,9 +366,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
+      gap: $space-1;
       min-width: 0;
-      padding: 12px;
+      padding: $space-3;
     }
   .ar-entity-text b {
       font: 800 15px/1.12 Sora, sans-serif;
@@ -383,13 +383,13 @@
   .ar-panel-share {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: $space-2;
       margin-bottom: 0;
     }
   .ar-share-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: $space-2;
     }
   .ar-share-btn {
       display: grid;
