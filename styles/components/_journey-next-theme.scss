@@ -1,6 +1,6 @@
-// Split out of styles/identity/_page-theme.scss, one file per subject.
-// Rules are unchanged and stay in their original order.
-@use "../../base/tokens" as *;
+// The journey-next marker and its dashed connector, folded in from the identity layer.
+// Rules are unchanged and stay in their original cascade slot in globals.scss.
+@use "../base/tokens" as *;
 
 .journey-next .journey-dot {
   top: 79px;

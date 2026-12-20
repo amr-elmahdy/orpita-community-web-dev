@@ -2,7 +2,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 
 const config = [
-  { ignores: ['next-env.d.ts', 'out/**', '.next/**', 'tests/**', 'scripts/**', 'node_modules/**', 'public/identity/**'] },
+  { ignores: ['next-env.d.ts', 'out/**', '.next/**', 'tests/**', 'scripts/**', 'node_modules/**'] },
   ...nextVitals,
   ...nextTs,
   {

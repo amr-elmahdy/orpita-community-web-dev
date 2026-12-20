@@ -54,7 +54,7 @@ export default function Hero({ messages }: { messages: Messages }) {
         resume={t.resume}
         words={{ entrance: t.entranceWords, steady: t.steadyWords, home: t.home }}
       />
-      <a aria-label={t.foot} className="h9-foot" href="#how">
+      <a aria-hidden="true" aria-label={t.foot} className="h9-foot" href="#how" tabIndex={-1}>
         <span></span>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 4v15m-6-6 6 6 6-6"></path>

@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 171
+      "value": 169
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 171
+      "value": 169
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 15122
+      "value": 15115
     },
     {
       "id": "rules",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 53
+      "value": 62
     },
     {
       "id": "identityPrefixSelectors",
@@ -228,7 +228,7 @@
         "kind": "fileLines",
         "file": "styles/globals.scss"
       },
-      "value": 113
+      "value": 118
     },
     {
       "id": "globalsUse",
@@ -238,67 +238,7 @@
         "file": "styles/globals.scss",
         "pattern": "^@use"
       },
-      "value": 67
-    },
-    {
-      "id": "identityPartials",
-      "doc": "docs/code-structure.md",
-      "derive": {
-        "kind": "dirFiles",
-        "dir": "styles/identity",
-        "ext": ".scss"
-      },
-      "value": 11
-    },
-    {
-      "id": "identitySrcFiles",
-      "doc": "docs/code-structure.md",
-      "derive": {
-        "kind": "dirFiles",
-        "dir": "identity-src",
-        "ext": ".ts"
-      },
-      "value": 8
-    },
-    {
-      "id": "identitySrcLines",
-      "doc": "docs/code-structure.md",
-      "derive": {
-        "kind": "dirLines",
-        "dir": "identity-src",
-        "ext": ".ts"
-      },
-      "value": 511
-    },
-    {
-      "id": "identityPartials",
-      "doc": "docs/code-analysis.md",
-      "derive": {
-        "kind": "dirFiles",
-        "dir": "styles/identity",
-        "ext": ".scss"
-      },
-      "value": 11
-    },
-    {
-      "id": "identitySrcFiles",
-      "doc": "docs/code-analysis.md",
-      "derive": {
-        "kind": "dirFiles",
-        "dir": "identity-src",
-        "ext": ".ts"
-      },
-      "value": 8
-    },
-    {
-      "id": "identitySrcLines",
-      "doc": "docs/code-analysis.md",
-      "derive": {
-        "kind": "dirLines",
-        "dir": "identity-src",
-        "ext": ".ts"
-      },
-      "value": 511
+      "value": 71
     }
   ],
   "exempt": [

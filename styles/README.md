@@ -2,17 +2,18 @@
 
 All styles are plain SCSS partials. `globals.scss` is the shared entry point (imported once from
 `app/[locale]/layout.tsx`): base, the home hero/sections/desktop partials that carry site-wide rules,
-the shared shell, identity, then components. Page-layer partials are **not** in it any more: each route
-imports a sheet from `styles/routes/` in its `page.tsx`, listing the partials it renders — shared ones
-included — in the order they held in the old single-file cascade. Next loads the route sheet after
-`globals.scss`, so a page rule now sits after the identity and components layers: win by specificity,
+the shared shell, the folded identity partials in their original slot, then components. Page-layer
+partials are **not** in it any more: each route imports a sheet from `styles/routes/` in its
+`page.tsx`, listing the partials it renders — shared ones included — in the order they held in the
+old single-file cascade. Next loads the route sheet after `globals.scss`, so a page rule now sits
+after the folded partials and the components layer: win by specificity,
 not by file order, and never rely on another route's sheet. **The order of `@use` lines is the CSS
 cascade order** within each file; two rules with the same specificity are decided by which comes later,
 so do not reorder lines without checking the pages.
 
 ```
 styles/
-  globals.scss        shared entry point: base, home foundation, shell, identity, components
+  globals.scss        shared entry point: base, home foundation, shell, folded identity, components
   routes/             one sheet per route: the page partials that route renders
   base/               tokens (fonts, breakpoints, mixins), @font-face, foundation (page background, nav, buttons,
                       reveal, glass and glow-border), accessibility
@@ -41,14 +42,17 @@ styles/
 
 ## The components layer
 
-`styles/components/` is loaded last **inside `globals.scss`**, after the base, home foundation and
-identity layers (route sheets load after the whole file), and it holds one owner per component. That is the layer a component's final rules belong in:
-when a rule for a component would otherwise sit in a page folder or be restated by the identity
-layer, it moves here instead. Order inside the layer matters as much as order between layers, so a
-partial that has to win over another one in this folder has to come after it in `globals.scss`.
+`styles/components/` is loaded last **inside `globals.scss`**, after the base and home foundation
+layers and the folded identity partials (route sheets load after the whole file), and it holds one
+owner per component. That is the layer a component's final rules belong in: when a rule for a
+component would otherwise sit in a page folder, it moves here instead. Order inside the layer
+matters as much as order between layers, so a partial that has to win over another one in this
+folder has to come after it in `globals.scss`.
 
-The identity layer above it is a restatement layer, not an owner: it carries the v-numbered design
-rounds that re-skin the nav, footer, cards and tabs on top of whatever the page folders built.
+The nine folded identity partials sit in the slot the identity layer held, ahead of the rest of
+this folder, in their original order: that is what keeps the built CSS byte-identical across the
+fold (`docs/identity-layer.md`). Moving one of their rules into a later partial is a cascade
+change and needs a before/after comparison.
 
 ## Notes on the layered files
 
@@ -56,10 +60,7 @@ The `home/hero`, `home/story`, `home/work-cycle` and `home/games` folders keep t
 
 ## Identity scripts
 
-The script served from `public/identity/identity.js` is built from readable parts in `identity-src/`:
-9 TypeScript parts, listed in order in `identity-src/identity/manifest.json` (8 in `home/`, one
-shared part in `shared/`). Edit them, then run `npm run identity` to rebuild the served file.
-Types are checked with `tsc -p identity-src`. `node scripts/build-identity.mjs --check` fails when a
-served file is out of date, but no npm script passes `--check` today: `npm run typecheck` and
-`npm run build` run the build, which regenerates the served file instead of failing on it.
-`identity-src/README.md` explains how the bundles are put together.
+There are none. The behaviour the identity script used to add from outside
+React lives with its components now (`HeroMotion`, `RolesRail`,
+`lib/timeline.ts`, `lib/work-cycle-motion.ts`); `docs/identity-layer.md`
+records the fold.

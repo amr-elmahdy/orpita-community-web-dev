@@ -1,7 +1,7 @@
 // The shared stylesheet, in layer order: tokens and the base layer, the shared
-// pieces, then the identity layer that restates the nav, footer, cards and tabs,
-// and last the components layer, one owner each. Next.js loads this file for
-// every page from app/[locale]/layout.tsx.
+// pieces, the folded-in identity rules in their original slot, and last the
+// components layer, one owner each. Next.js loads this file for every page
+// from app/[locale]/layout.tsx.
 //
 // Page-layer partials no longer live here: each route imports its own sheet
 // from styles/routes/ in its page.tsx, and Next loads that sheet after this
@@ -34,14 +34,19 @@
 @use "base/accessibility";
 @use "pages/shell";
 
-// The identity layer: it restates the shared pieces above. Route sheets load
-// after this file, so identity rules win by specificity (body[data-ui=...]),
-// not by coming after the page rules as they did in the single-file cascade.
-@use "identity/page-theme" as page-theme;
-@use "identity/buttons" as buttons;
-@use "identity/hero-overrides" as hero-overrides;
-@use "identity/chips-spacing" as chips-spacing;
-@use "identity/phone-fixes" as phone-fixes;
+// The rules the identity layer used to restate from outside, folded into
+// component-owned partials in their original slot and order, so the cascade
+// is unchanged. Route sheets load after this file, so these rules win by
+// specificity (body[data-ui=...]), not by coming after the page rules.
+@use "components/page-type";
+@use "components/hero-chrome";
+@use "components/journey-next-theme";
+@use "components/page-surfaces";
+@use "components/button-reduced-motion";
+@use "components/hero-word";
+@use "components/hero-offscreen";
+@use "components/section-spacing";
+@use "components/phone-fixes";
 
 // The component layer, last of all: one file per component, the only place that
 // styles its own selectors. A component rewritten here has had its rules taken

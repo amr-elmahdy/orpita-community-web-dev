@@ -11,8 +11,8 @@
 // few bytes, a false alarm costs trust in the gate:
 //
 //   - A class or id counts as emittable if the word appears anywhere in app/,
-//     components/, lib/, content/, i18n/ or identity-src/, or in the built JS.
-//     That covers runtime states (classList.add("on"), the identity layer,
+//     components/, lib/, content/ or i18n/, or in the built JS.
+//     That covers runtime states (classList.add("on"), motion classes,
 //     comment markup built in lib/) without enumerating them. Comments count
 //     too: mentioning a class in prose keeps its rule alive, never the reverse.
 //   - A class built from a template prefix (`jm-tier-${tier}`) counts as
@@ -38,7 +38,7 @@ import { join, relative } from 'node:path'
 
 const OUT = 'out'
 const ALLOW = join('scripts', 'dead-css-allow.json')
-const SOURCE_DIRS = ['app', 'components', 'lib', 'content', 'i18n', 'identity-src']
+const SOURCE_DIRS = ['app', 'components', 'lib', 'content', 'i18n']
 const SOURCE_EXTS = ['.ts', '.tsx', '.js', '.mjs', '.json']
 
 if (!existsSync(OUT)) {

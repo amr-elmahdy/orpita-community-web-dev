@@ -20,7 +20,7 @@ the work, in order, with the check that proves each step did what it claims.
 | 1 | Baseline: record what the site looks like, route by route | done |
 | 2 | Expand the token set (font sizes, radii, spacing, z-index) | done |
 | 3 | One `Button` component instead of per-page buttons | done |
-| 4 | Dissolve the identity layer file by file | partially: the layer is down to 11 partials / 292 lines, still separate from React |
+| 4 | Dissolve the identity layer file by file | done 2026-12-20: behaviour in React, 9 component partials in the old slot, built CSS byte-identical |
 | 5 | Merge the round files into one file per component | done: story, work-cycle, hero merged |
 | 6 | Per-component scoping | not started |
 | 7 | Stylelint gate in CI | done: `npm run lint` in CI, ceiling 63 warnings (measured 2026-12-20) |
@@ -29,9 +29,9 @@ Phases 1 to 3 and 5 landed as PRs #10 to #16 on `main`. The numbers in the phase
 were the measurements when the plan was written; each section now carries a status line with the
 figure measured on 20 December 2026, from `npm run audit:css -- --check` and the source tree. The
 identity layer no longer wins through `!important` (0 in the audit; the 4 source hits are comments)
-or the `body:has(...)` gate (`:has()` selectors 0 in the audit, id hacks 0), so what keeps phase 4
-slow is the silent coupling: `styles/identity/` restates markup it does not own, and a DOM change
-breaks a selector with no signal.
+or the `body:has(...)` gate (`:has()` selectors 0 in the audit, id hacks 0). Phase 4 closed on
+20 December 2026: the silent coupling is gone, every behaviour lives with the component that
+renders its markup, and `docs/identity-layer.md` is the record of where each part went.
 
 ## Phase 6. Replace the `:has()` gate with a page attribute
 

@@ -70,8 +70,8 @@ and `locales` in `i18n/config.ts` holds `['en']`.
 ## Page sections on the home page
 
 `Hero` (with the animated word and the wave), `Ticker`, `WhoWeAre`, `HowWeWork` (phases, tabs),
-`Games` (featured slider, grid), `Story`, `Join` (roles carousel), `Footer`. The identity scripts
-then restate parts of all of them at runtime from `public/identity/`.
+`Games` (featured slider, grid), `Story`, `Join` (roles carousel), `Footer`. Each section owns
+its own runtime behaviour; there is no script restating them from outside.
 
 ## Where a link can point
 

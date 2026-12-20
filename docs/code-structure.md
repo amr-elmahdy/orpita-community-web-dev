@@ -6,8 +6,7 @@ How the site is built, in the order a page actually goes through.
 
 `npm run build` runs Next.js with `output: 'export'`, so every route is written to plain HTML in
 `out/`. Firebase Hosting serves that folder; there is no server at runtime. `npm run typecheck`
-covers the app and, separately, `identity-src/`, then runs `scripts/build-identity.mjs --check` to
-confirm the served identity scripts match their sources.
+is `tsc --noEmit` over the whole app.
 
 ```
 app/[locale]/page.tsx        route: validate locale, load data, render a component
@@ -17,25 +16,23 @@ styles/globals.scss          shared cascade order; styles/routes/ carries each r
 out/                         static HTML, CSS, JS, images
 ```
 
-## The two layers
+## One layer
 
-**1. The React layer.** Routes in `app/`, components in `components/`, helpers in `lib/`, text in
-`i18n/` and `content/`, numbers in `content/`. It renders the page markup at build time.
+Routes in `app/`, components in `components/`, helpers in `lib/`, text in
+`i18n/` and `content/`, numbers in `content/`. It renders the page markup at
+build time, and each client component owns the behaviour that touches its own
+markup.
 
-**2. The identity layer.** `styles/identity/` (<!--n:identityPartials-->11<!--/n:identityPartials--> SCSS partials) plus `identity-src/` (<!--n:identitySrcFiles-->8<!--/n:identitySrcFiles--> TypeScript
-files, <!--n:identitySrcLines-->511<!--/n:identitySrcLines--> lines). `scripts/build-identity.mjs` reads a `manifest.json` per area, transpiles each part with
-types stripped and joins them into `public/identity/{boot,home,site,uc}.js`. `app/[locale]/layout.tsx`
-loads `boot.js`, which loads `home.js` on the home page and `site.js` on the inner pages.
-
-The identity layer was written to override the React layer from outside: the navigation, the footer,
-the theme, the hover rules and the work-tab SVG all live there. That is why the
-CSS still carries the base/override layering; the audit counts 0 `:has()` gate selectors and 18 forced
-declarations outside comments in the styles source, with 3 more inside comment prose; the built
-stylesheet also measures 18.
+That was not always true: an identity layer (`identity-src/` plus
+`styles/identity/`) used to restyle and re-script the React markup from
+outside, with no import edges either way. It folded into React on
+20 December 2026; `docs/identity-layer.md` records where every behaviour and
+partial went. `body[data-ui="identity"]` remains as the theme hook the
+stylesheet keys off.
 
 ## Cascade order
 
-`styles/globals.scss` is <!--n:globalsLines-->113<!--/n:globalsLines--> lines and <!--n:globalsUse-->67<!--/n:globalsUse--> `@use` statements, counted as
+`styles/globals.scss` is <!--n:globalsLines-->118<!--/n:globalsLines--> lines and <!--n:globalsUse-->71<!--/n:globalsUse--> `@use` statements, counted as
 lines matching an anchored `@use` with comment lines excluded; a looser search also matches the one
 comment that mentions `@use`, which is where 97 comes from. **The order of those statements is the
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file
@@ -44,15 +41,15 @@ up or down in that list changes the page. Current order:
 1. `base/` (tokens, fonts, foundation, button), then the `home/` hero, sections and desktop
    partials that carry site-wide rules (h1, h2, `.wrap` padding, the gallery)
 2. the shared pieces (closing card, accessibility, the `pages/` shell)
-3. `identity/`, then `components/` (one owner per component)
+3. the folded identity partials in their original slot, then `components/` (one owner per component)
 4. the route's own sheet from `styles/routes/`, imported by its `page.tsx` and loaded after
    `globals.scss`: the page partials that route renders, shared ones included, in their old
-   cascade order. A page rule therefore sits after identity and components now and must win
+   cascade order. A page rule therefore sits after the folded partials and components now and must win
    by specificity, not by file order
 
 Two rules for anyone editing styles:
 
-- New page styles go in `styles/pages/<area>/`, never in `identity/`.
+- New page styles go in `styles/pages/<area>/`.
 - Do not reorder `globals.scss` unless you have run the pixel guard before and after.
 
 ## Data flow for a page
@@ -90,8 +87,7 @@ fails typecheck.
 | `i18n/` | English strings, typed | `i18n/README.md` |
 | `lib/` | Three.js scenes, formatting, Firebase, site constants | `lib/README.md` |
 | `styles/` | SCSS, shared order in `globals.scss`, page layer per route in `styles/routes/` | `styles/README.md`, `styles/BASELINE.md` |
-| `identity-src/` | TypeScript parts compiled into `public/identity/*.js` | `identity-src/README.md` |
-| `scripts/` | build-identity, css-audit, importers | `scripts/README.md` |
+| `scripts/` | build guards, css-audit, importers | `scripts/README.md` |
 | `tests/` | browser tests, static server, visual regression | `tests/README.md` |
 | `docs/` | this folder | `docs/README.md` |
 

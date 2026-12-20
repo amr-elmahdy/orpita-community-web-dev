@@ -10,8 +10,8 @@ run rewrites the block, and `--check` fails when the two disagree.
 
 | Metric | Value | Budget |
 | --- | --- | --- |
-| Files | 171 | 171 |
-| Lines | 15,122 | 15,122 |
+| Files | 169 | 169 |
+| Lines | 15,115 | 15,115 |
 | Rules | 2,392 | 2,392 |
 | `!important` | 0 | 0 |
 | Hex colours | 153 | 153 |
@@ -35,10 +35,9 @@ By layer:
 | Layer | Files | Lines | `!important` |
 | --- | --- | --- | --- |
 | `base/` | 10 | 747 | 0 |
-| `components/` | 61 | 6,015 | 0 |
-| `entry/` | 1 | 114 | 0 |
+| `components/` | 70 | 6,294 | 0 |
+| `entry/` | 1 | 119 | 0 |
 | `home/` | 21 | 1,031 | 0 |
-| `identity/` | 11 | 291 | 0 |
 | `motion.scss/` | 1 | 84 | 0 |
 | `pages/` | 54 | 6,674 | 0 |
 | `routes/` | 12 | 166 | 0 |
@@ -72,7 +71,9 @@ markup, so renaming them is a component change with the pixel guard as the only 
 **The layering behind the duplicate selectors.** The audit reports 2 duplicate selectors, `h1` and
 `h2`, each a type rule and a colour rule in different layers rather than the same rule written twice.
 What is left in the cascade is the base/override architecture, where `base/` sets a rule and `home/`
-or `identity/` overrides part of it later. Flattening that means moving rules between
+or a folded identity partial overrides part of it later. The identity layer itself folded into
+React on 20 December 2026 (`docs/identity-layer.md` records where each behaviour and partial
+went, with the built CSS byte-identical across the fold). Flattening that means moving rules between
 files while preserving which declaration wins, one guard run each. It is documented rather than
 restructured.
 
@@ -85,8 +86,8 @@ stays where it is. Closed, not deferred.
 **A dead-rule check.** Closed on 20 December 2026: `scripts/check-dead-css.mjs` runs at the end of
 `npm run build`, next to the route and link checks, and standalone as `npm run check:dead-css` against an
 existing `out/`. It reads the built stylesheet and fails on any selector naming a class, id or attribute
-that neither the built HTML nor a string in the app source or built JS can emit, so runtime states (the
-identity layer, `classList` toggles, comment markup) count as emittable without being enumerated. It is
+that neither the built HTML nor a string in the app source or built JS can emit, so runtime states
+(motion classes, `classList` toggles, comment markup) count as emittable without being enumerated. It is
 conservative on purpose: `:not()` is stripped, selectors using `:is()`/`:where()`/`:has()` are skipped
 (36 of 2,121 on the day it landed), and tag-only selectors are not judged. The first run found 35 dead
 selectors across 13 classes whose markup is already gone (`nc-copy`, `archive-caption`, `as-card`,
