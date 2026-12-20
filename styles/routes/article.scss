@@ -5,6 +5,7 @@
 // comments and ratings, the about cards) are listed by every route that
 // renders them; a route must never rely on another route's sheet.
 
+@use "../components/reveal";
 @use "../home/games/details";
 @use "../home/story";
 @use "../pages/game/hero";

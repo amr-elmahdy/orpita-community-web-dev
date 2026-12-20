@@ -1,0 +1,25 @@
+/* Scroll reveal: RevealMotion.tsx adds .ar-rise to the blocks it watches and .in
+   when they enter the viewport. It was defined in styles/pages/article/_hero.scss,
+   which only the article route imported, so news, games and seasons lost the
+   fade-up; every route that renders RevealMotion imports this sheet instead. */
+@use "../base/tokens" as *;
+.ar-rise:not(.in) {
+  opacity: 0;
+}
+.ar-rise.in {
+  animation: ar-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@include reduced-motion {
+  .ar-rise:not(.in) {
+      opacity: 1;
+    }
+  .ar-rise.in {
+      animation: none;
+    }
+}

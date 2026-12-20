@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 169
+      "value": 170
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 169
+      "value": 170
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 15119
+      "value": 15128
     },
     {
       "id": "rules",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 62
+      "value": 63
     },
     {
       "id": "identityPrefixSelectors",
