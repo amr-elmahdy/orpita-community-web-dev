@@ -5,7 +5,7 @@
 }
 .ar-more .wrap {
   /* Centered on the same measure as the comments section above it. */
-  max-width: 900px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: 0;
 }
@@ -14,7 +14,9 @@
 }
 @include tokens.tablet-up {
   .ar-more .news {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* Two cards stretch to fill the row; three sit side by side.
+         Either way there is no dead space at the row's end. */
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 }
 
@@ -98,5 +100,5 @@
 }
 .ar-more > .ar-rise {
   margin-inline: auto;
-  width: min(900px, 100%);
+  width: min(1200px, 100%);
 }

@@ -5,7 +5,8 @@ import NewsStrip from "../../shared/NewsStrip";
 
 /** The other articles, in the news card the index uses. */
 export default function MoreArticles({ current, locale }: { current: string; locale: Locale }) {
-  const items = newsRows(locale).filter((row) => row.slug !== current);
+  /* Three at most: one full row, never a leftover card with dead space beside it. */
+  const items = newsRows(locale).filter((row) => row.slug !== current).slice(0, 3);
   if (items.length === 0) return null;
   return (
     <NewsStrip
