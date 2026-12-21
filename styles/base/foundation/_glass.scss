@@ -28,3 +28,26 @@
 .sp:hover:before {
   opacity: 1;
 }
+
+/* ===== The CTA surface =====
+   One layered surface for every section that asks for an action: rating,
+   comments, article banner, home closing band. Depth, bottom to top:
+   1. gradient border (border-box), 2. translucent base (padding-box),
+   3. violet glow from the top-left (padding-box), 4. backdrop blur over the
+   page, 5. soft shadow under the card. Content sits above all of it. */
+.gp-ratecta-card,
+.ar-banner,
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+  background:
+    radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 25%, transparent), transparent 70%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 85%, transparent), color-mix(in srgb, var(--bg) 92%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 60%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 45%, transparent)) border-box;
+  box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--accent-deep) 33%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}

@@ -484,3 +484,44 @@
   /* Related articles keep the full page width on purpose: the one deliberate
      break from the reading measure, signalling the article has ended. */
 }
+
+/* ===== Image locks: bounded in both directions, never off-screen ===== */
+.ar-image img {
+  max-width: 100%;
+  max-height: min(80vh, 720px);
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+}
+.ar-image-wide img,
+.ar-image-standard img {
+  width: 100%;
+}
+@media (max-width: 1099px) {
+  /* The old tablet breakout could push wide images past the screen edge. */
+  .ar-body > .ar-image,
+  .ar-body > .ar-photos {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .ar-body > .ar-image-square {
+    width: min(480px, 100%);
+    margin-inline: auto;
+  }
+  .ar-body > .ar-image-portrait {
+    width: min(420px, 100%);
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1100px) {
+  /* After the article the rail is gone, so what follows takes the full page
+     width instead of leaving an empty column where the rail was. */
+  main.ar > .ar-endgame,
+  main.ar > .ar-comments {
+    grid-column: 2 / 5;
+    width: 100%;
+  }
+  .ar-back-slot {
+    inset-inline-start: max(20px, calc(50vw - 600px));
+  }
+}

@@ -20,19 +20,6 @@
   padding: $space-9 $space-5 46px;
   border-radius: $radius-2xl;
   text-align: center;
-  position: relative;
-  overflow: hidden;
-  border-color: $c-purple-300-a30;
-  background: radial-gradient(
-    70% 110% at 20% 0,
-    $c-violet-750-a38,
-    $c-indigo-800-a36 55%,
-    $c-indigo-900-a50
-  );
-  border: 0;
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
-  box-shadow: none;
 
   @include desktop-up {
     padding: 90px $space-8 80px;

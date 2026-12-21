@@ -24,21 +24,16 @@
      "type": "facts",
      "facts": [
       {
-       "label": "Dates",
-       "value": "Jul 12-16, 2026"
-      },
-      {
-       "label": "Team",
-       "value": "Orpita only",
-       "sub": "Internal practice jam"
-      },
-      {
-       "label": "Theme",
+       "label": "theme",
        "value": "Nostalgia"
       },
       {
-       "label": "Credited",
-       "value": "14 members"
+       "label": "credited members",
+       "value": "14"
+      },
+      {
+       "label": "the game it produced",
+       "value": "Rewind"
       }
      ]
     },
@@ -46,14 +41,14 @@
      "type": "text",
      "heading": "A nostalgic idea",
      "paragraphs": [
-      "The theme was Nostalgia, and the team leaned into it. As we understand it, the idea took its jumping-up-the-platforms feel from an old Windows XP-era platformer, added a twist of closing and destroying viruses, and trapped the player inside an old computer from that era. It is a light, fun and charming idea, which suits a practice jam."
+      "**Before GMTK, we practiced on ourselves.** In July 2026 Orpita ran an internal mini game jam, Orpita only, and it produced [Rewind](/en/games/rewind/). The theme was Nostalgia, and the team leaned into it. As we understand it, the idea took its jumping-up-the-platforms feel from an old Windows XP-era platformer, added a twist of closing and destroying viruses, and trapped the player inside an old computer from that era. It is a light, fun and charming idea, which suits a practice jam."
      ]
     },
     {
      "type": "text",
      "heading": "Practice first",
      "paragraphs": [
-      "The Orpita Mini Game Jam ran from July 12 to July 16, 2026. It was an internal practice jam for Orpita members only, made to simulate the full game jam experience before GMTK Game Jam 2026, which started on July 22. Orpita was the only team, so the whole team built one game together. The point was learning and practice, not competition. That simulation most likely helped us a lot at GMTK.",
+      "The Orpita Mini Game Jam ran from July 12 to July 16, 2026. It was an internal practice jam for Orpita members only, made to simulate the full game jam experience before [GMTK Game Jam 2026](/en/news/gmtk-game-jam-2026/), which started on July 22. Orpita was the only team, so the whole team built one game together. The point was learning and practice, not competition. That simulation most likely helped us a lot at GMTK.",
       "The jam page was published on jams.team, and the finished game was released on itch.io on July 16."
      ]
     },
@@ -85,26 +80,16 @@
      "type": "text",
      "heading": "The game",
      "paragraphs": [
-      "The jam produced Rewind, a retro platformer made in 96 hours. Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious virus drags them into a corrupted digital world, and the only way back is to jump across platforms, defeat virus enemies, collect nostalgic icons and survive a final multi-phase boss fight to restore the system.",
+      "The jam produced [Rewind](/en/games/rewind/), a retro platformer made in 96 hours. Tired of the same daily routine, the player turns on an old computer hoping to relive the golden days of gaming. Instead, a mysterious virus drags them into a corrupted digital world, and the only way back is to jump across platforms, defeat virus enemies, collect nostalgic icons and survive a final multi-phase boss fight to restore the system.",
       "Fourteen members are credited on the game page across design, development, art and audio."
      ]
     },
     {
-     "type": "callout",
+     "type": "text",
      "heading": "Why it mattered",
      "paragraphs": [
-      "The jam page said it plainly: this was not about creating the perfect game, it was about becoming a better team. After the jam the team planned to review the experience together, talk about what worked and what did not, and use that to prepare for GMTK. On July 22 the same community started GMTK Game Jam 2026 and made The Last Lantern."
+      "The jam page said it plainly: this was not about creating the perfect game, it was about becoming a better team. After the jam the team planned to review the experience together, talk about what worked and what did not, and use that to prepare for GMTK. On July 22 the same community started [GMTK Game Jam 2026](/en/news/gmtk-game-jam-2026/) and made The Last Lantern."
      ]
-    },
-    {
-     "type": "cta",
-     "label": "Play Rewind on itch.io",
-     "href": "https://orpita-community.itch.io/rewind",
-     "external": true,
-     "source": {
-      "label": "Orpita Mini Game Jam 2026 on jams.team",
-      "href": "https://jams.team/jams/orpita-mini-2026"
-     }
     }
    ]
   }

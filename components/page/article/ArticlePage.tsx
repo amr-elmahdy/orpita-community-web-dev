@@ -32,6 +32,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         cover: game.banner,
         /* The site's own one-line brief for this game, from its game entry: nothing written here. */
         line: game.text[locale].card.brief,
+        description: game.text[locale].description,
       }
     : null;
   return (
@@ -105,7 +106,8 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
             <div className="ar-endgame-body">
               <p className="ar-endgame-kicker">The game in this story</p>
               <h2>{panelGame.title}</h2>
-              <p>{panelGame.line}</p>
+              <p className="ar-endgame-brief">{panelGame.line}</p>
+              <p>{panelGame.description}</p>
               <div className="ar-endgame-actions">
                 <Button variant="small" href={panelGame.playUrl} external>
                   Play {panelGame.title}

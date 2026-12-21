@@ -40,9 +40,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* The title sits on the left, so the image keeps the part that matters to the right of it unless
-     an article names its own focal point. */
-  object-position: 70% 50%;
+  /* Horizontally centred focal point: the crop stays balanced from both sides
+     as the screen narrows instead of sliding left or right. */
+  object-position: 50% 50%;
   z-index: -5;
 }
 /* royal purple tint at the top and edges, fading into the page background at the bottom edge */
@@ -89,9 +89,18 @@
   color: var(--mute);
   text-wrap: pretty;
 }
-/* Desktop only: the way back, quiet, above the title. */
+/* The way back, quiet, above the title. Hidden only on phones. */
 .ar-back-slot {
   display: none;
+}
+@media (min-width: 760px) {
+  .ar-back-slot {
+    display: block;
+    position: absolute;
+    top: 104px;
+    inset-inline-start: $space-8;
+    z-index: $z-3;
+  }
 }
 @include tokens.tablet-up {
   .ar-hero {
@@ -114,3 +123,12 @@
   text-underline-offset: 3px;
 }
 
+.ar-back-slot .ar-back {
+  white-space: nowrap;
+  width: max-content;
+}
+.ar-back-slot svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}

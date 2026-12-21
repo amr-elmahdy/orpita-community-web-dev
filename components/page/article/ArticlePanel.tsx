@@ -9,6 +9,7 @@ export type PanelGame = {
   playUrl: string;
   cover: { src: string; width: number; height: number };
   line: string;
+  description: string;
 };
 
 type Props = {

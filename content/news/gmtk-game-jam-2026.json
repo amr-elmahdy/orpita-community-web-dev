@@ -23,17 +23,16 @@
      "type": "facts",
      "facts": [
       {
-       "label": "Dates",
-       "value": "Jul 22-26, 2026"
+       "label": "of 10,000+ entries",
+       "value": "#569"
       },
       {
-       "label": "Theme",
-       "value": "Count Down"
+       "label": "Narrative",
+       "value": "Top 3%"
       },
       {
-       "label": "Our GMTKs",
-       "value": "2nd",
-       "sub": "First was 2025"
+       "label": "overall score",
+       "value": "3.78/5"
       }
      ]
     },
@@ -42,14 +41,14 @@
      "heading": "Our second GMTK",
      "paragraphs": [
       "**96 hours, one theme, and a lantern that only lasts 20 seconds.** That was our second GMTK Game Jam, and it ended with The Last Lantern at **#569 out of more than 10,000 entries**, around the top 5.5% of one of the biggest game jams in the world.",
-      "GMTK Game Jam is the annual marathon hosted by Game Maker's Toolkit: thousands of teams build a game around a single theme in about four days. The 2026 edition ran from July 22 to 26, and the theme was **Count Down**. A year earlier we had entered for the first time with One More Day and learned how a jam really runs. This time we came back with more experience, and more ambition."
+      "GMTK Game Jam is the annual marathon hosted by Game Maker's Toolkit: thousands of teams build a game around a single theme in about four days. The 2026 edition ran from July 22 to 26, and the theme was **Count Down**. A year earlier we had entered for the first time with [One More Day](/en/games/one-more-day/) and learned how a jam really runs. This time we came back with more experience, and more ambition."
      ]
     },
     {
      "type": "text",
      "heading": "From a theme to a lantern",
      "paragraphs": [
-      "The Last Lantern is a 2D side-scrolling horror exploration game. Looking through your late grandmother's photo album, you learn she hid a treasure somewhere inside her abandoned mansion. You go in carrying an old lantern, and the lantern is the countdown: **when the light fades, the mansion turns dangerous**.",
+      "[The Last Lantern](/en/games/the-last-lantern/) is a 2D side-scrolling horror exploration game. Looking through your late grandmother's photo album, you learn she hid a treasure somewhere inside her abandoned mansion. You go in carrying an old lantern, and the lantern is the countdown: **when the light fades, the mansion turns dangerous**.",
       "You search rooms, find keys, open chests, and piece together a map that reveals the treasure, keeping the flame alive with candles and wax. The trail ends at a big chest in the basement. Every step deeper is a trade: explore further, or stay where it is safe. If the darkness closes in, the ghosts take your soul."
      ]
     },
@@ -70,7 +69,7 @@
      "type": "text",
      "heading": "2025 and 2026",
      "paragraphs": [
-      "One More Day was our first GMTK. We finished a game in 96 hours and learned the ropes. The Last Lantern was our second, and the difference shows in every category. The jam grows a little each year, so the ranks are not perfectly comparable, but all five moved up:"
+      "[One More Day](/en/games/one-more-day/) was our first GMTK. We finished a game in 96 hours and learned the ropes. The Last Lantern was our second, and the difference shows in every category. The jam grows a little each year, so the ranks are not perfectly comparable, but all five moved up:"
      ],
      "list": [
       "**Narrative:** #1694 in 2025, **#312** in 2026",

@@ -265,7 +265,15 @@
   display: block;
 }
 .ar-endgame-body {
+  display: flex;
+  flex-direction: column;
   padding: $space-5;
+}
+.ar-endgame-brief {
+  margin: 0 0 $space-2;
+  font-size: 17px;
+  font-weight: 600;
+  color: rgb(237, 232, 255);
 }
 .ar-endgame-kicker {
   margin: 0 0 $space-1;
@@ -284,6 +292,8 @@
   color: rgba(226, 218, 246, 0.85);
 }
 .ar-endgame-actions {
+  margin-top: auto;
+  padding-top: $space-4;
   display: flex;
   flex-wrap: wrap;
   gap: $space-3;

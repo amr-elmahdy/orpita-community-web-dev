@@ -23,17 +23,16 @@
      "type": "facts",
      "facts": [
       {
-       "label": "Dates",
-       "value": "Aug 23-30, 2026"
+       "label": "Overall, top 11%",
+       "value": "#254"
       },
       {
-       "label": "Theme",
-       "value": "Everybody Lies"
+       "label": "Visuals, top 2%",
+       "value": "#46"
       },
       {
-       "label": "Categories",
-       "value": "6",
-       "sub": "Enjoyment, Gameplay, Innovation, Theme, Visuals, Audio"
+       "label": "of 2,300+ games",
+       "value": "Top 11%"
       }
      ]
     },
@@ -96,14 +95,14 @@
      "heading": "How people reacted",
      "paragraphs": [
       "The art style got the strongest reaction, and commenters liked the idea of the game. We were a bit behind on enjoyment and theme fit, so we did not highlight those.",
-      "Along with The Last Lantern, Catastrophe became one of the games we are most proud of, especially for its art style."
+      "Along with [The Last Lantern](/en/games/the-last-lantern/), Catastrophe became one of the games we are most proud of, especially for its art style."
      ]
     },
     {
      "type": "text",
      "heading": "The game",
      "paragraphs": [
-      "Catastrophe is a cursed casino card game. You keep the running total of the cards at or below 21 while racing to empty your hand. Special cards named RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they do not always work in your favor. You have nine hearts, which are nine lives, and when they are gone the Reaper takes your soul.",
+      "[Catastrophe](/en/games/catastrophe/) is a cursed casino card game. You keep the running total of the cards at or below 21 while racing to empty your hand. Special cards named RESET, UNKNOWN, SWAP, STOP and LIGHT SOURCE bend the rules, but they do not always work in your favor. You have nine hearts, which are nine lives, and when they are gone the Reaper takes your soul.",
       "The curses are what make each round feel different. The Eyes curse distorts what you see. The Paw curse makes your own paw rebel, and you fight back through quick-time struggles and strange cursor mazes. The Mouth curse fills your head with whispers you have to judge for yourself."
      ]
     },
