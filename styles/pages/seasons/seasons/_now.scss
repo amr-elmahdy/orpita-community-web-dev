@@ -88,24 +88,16 @@
   margin: $space-6 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
 .sn-sheet-rows li {
   display: grid;
-  grid-template-columns: 132px 290px minmax(0, 1fr);
+  grid-template-columns: 290px minmax(0, 1fr);
   gap: 0 36px;
   align-items: baseline;
   padding: 17px 0;
-  border-bottom: 1px solid var(--line);
 }
 
-.sn-sheet-rows .i {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--mute);
-}
 
 .sn-sheet-rows .k {
   font-size: 19px;
@@ -168,7 +160,7 @@
   }
 
   .sn-sheet-rows li {
-    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: $space-1 $space-3;
     padding: 14px 0;
   }

@@ -40,9 +40,8 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
         )}
       </div>
       <ol className={played ? "sn-sheet-rows sn-sheet-ledger" : "sn-sheet-rows"}>
-        {rows.map((row, i) => (
+        {rows.map((row) => (
           <li key={row.k}>
-            <span className="i">{String(i + 1).padStart(2, "0")}</span>
             <span className="k">{row.k}</span>
             <span className="v">{row.v}</span>
           </li>
