@@ -323,7 +323,7 @@
   }
   /* The related articles start on the same left edge as the body. */
   main.ar > .ar-more .wrap {
-    margin-inline: 0;
+    margin-inline: auto;
     padding-inline: 0;
   }
   main.ar > .ar-comments {

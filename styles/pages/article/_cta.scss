@@ -4,14 +4,19 @@
   margin-top: $space-9;
 }
 .ar-more .wrap {
-  max-width: 1000px;
+  /* Centered on the same measure as the comments section above it. */
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 0;
 }
 .ar-more .news {
   grid-template-columns: minmax(0, 1fr);
 }
 @include tokens.tablet-up {
   .ar-more .news {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* Two cards stretch to fill the row; three sit side by side.
+         Either way there is no dead space at the row's end. */
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 }
 
@@ -88,3 +93,12 @@
     box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
   }
 
+@media (max-width: 1099px) {
+  .ar-more .wrap {
+    padding-inline: $space-5;
+  }
+}
+.ar-more > .ar-rise {
+  margin-inline: auto;
+  width: min(1200px, 100%);
+}

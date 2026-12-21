@@ -81,3 +81,18 @@
   .hero9 .h9-desc {
     color: $theme-mute;
   }
+
+/* Readability over the wave without touching the wave itself: a soft dark
+   halo sits behind the copy and stats only, so the wave keeps its height
+   and shine everywhere else. */
+.hero9 .h9-desc,
+.hero9 .h21-stats {
+  text-shadow: 0 1px 14px rgb(5 2 20 / 85%), 0 0 34px rgb(5 2 20 / 65%);
+}
+/* Hero-only secondary button: clearer surface over the wave.
+   Scoped to the hero actions, the site-wide secondary stays as is. */
+.hero9 .h9-acts .btn.s {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v4) 45%, transparent);
+  backdrop-filter: blur(10px);
+}
