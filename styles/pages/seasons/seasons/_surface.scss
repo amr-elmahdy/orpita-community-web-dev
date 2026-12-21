@@ -5,15 +5,18 @@
   background: color-mix(in srgb, var(--accent-deep) 26%, transparent);
   border-color: color-mix(in srgb, var(--v4) 45%, transparent);
 }
-.sn .sn-close {
+/* The mascot is anchored to the closing card itself (.wrap), not the
+   full-width section, so it stays inside the card on giant screens
+   instead of drifting out to the section edge. */
+.sn .sn-close > .wrap {
   position: relative;
   overflow: hidden;
 }
 .sn .sn-close .jn-mascot {
   position: absolute;
-  inset-inline-end: $space-8;
-  bottom: $space-4;
-  width: clamp(120px, 16vw, 230px);
+  inset-inline-end: $space-6;
+  bottom: $space-5;
+  width: clamp(130px, 14vw, 190px);
   aspect-ratio: 5 / 4;
   pointer-events: none;
 }
@@ -23,9 +26,15 @@
 }
 @media (max-width: 759px) {
   .sn .sn-close .jn-mascot {
-    width: 96px;
-    height: 78px;
+    inset-inline-end: $space-4;
+    bottom: $space-4;
+    width: 84px;
+    height: 67px;
     opacity: 0.85;
+  }
+  /* Keep the closing line clear of the mascot in the corner. */
+  .sn .sn-close-how {
+    padding-inline-end: 96px;
   }
 }
 

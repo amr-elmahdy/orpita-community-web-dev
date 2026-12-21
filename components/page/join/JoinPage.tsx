@@ -13,7 +13,6 @@ import Showcase from "./Showcase";
 import SocialLinks from "../../shared/SocialLinks";
 import { JOIN_SOCIALS, roleBlurbs } from "@/content/join";
 import HeroWave from "../../home/HeroWave";
-import JoinMascot from "./JoinMascot";
 
 /** The old Orpita application form on Tally, still the live intake. */
 const APPLY_URL = "https://tally.so/r/Ekd5V2";
@@ -129,7 +128,6 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
         <section className="jn-sec jn-close" aria-labelledby="jn-close-title">
           <div className="wrap">
             <div className="jn-close-box">
-              <JoinMascot />
               <h2 className="section-title" id="jn-close-title">
                 {c.joinApplyTitle}
               </h2>
