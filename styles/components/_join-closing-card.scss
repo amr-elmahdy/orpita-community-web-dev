@@ -95,17 +95,32 @@ body main > #join.closing-connect {
 
 // Home CTA only: use the shared card surface on its primary path and a quiet step on its secondary.
 // The Join page and other uses of this shared component stay unchanged.
-body main#main-content > #join.closing-connect .closing-path:first-child,
-body main#main-content > #join.closing-connect .closing-path:not(:first-child) {
-  /* Inner cards carry the same layered CTA surface, one depth step up. */
+/* Closing CTA hierarchy, identical everywhere the section appears
+   (home, about, join): the big outer card is the quietest layer, the
+   inner path cards sit one depth step up with stronger glow and border,
+   and the primary path carries the strongest accent. */
+#join.closing-connect {
+  background:
+    radial-gradient(70% 120% at 0 0, color-mix(in srgb, var(--accent-deep) 16%, transparent), transparent 70%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 68%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 34%, transparent), $c-white-50-a06 45%, color-mix(in srgb, var(--accent-deep) 26%, transparent)) border-box;
+  box-shadow: 0 24px 60px -36px color-mix(in srgb, var(--accent-deep) 35%, transparent);
+}
+#join.closing-connect .closing-path {
   border: 1px solid transparent;
   background:
-    radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 32%, transparent), transparent 70%) padding-box,
-    linear-gradient(160deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 82%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 60%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 45%, transparent)) border-box;
-  box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--accent-deep) 40%, transparent);
+    radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 30%, transparent), transparent 70%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 74%, transparent), color-mix(in srgb, var(--bg) 84%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 55%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 42%, transparent)) border-box;
+  box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--accent-deep) 45%, transparent);
 }
-
+#join.closing-connect .closing-path:first-child {
+  background:
+    radial-gradient(100% 170% at 0 0, color-mix(in srgb, var(--accent-deep) 44%, transparent), transparent 72%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 66%, transparent), color-mix(in srgb, var(--bg) 78%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 75%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 58%, transparent)) border-box;
+  box-shadow: 0 20px 48px -24px color-mix(in srgb, var(--accent-deep) 60%, transparent);
+}
 
 // the closing card edge, folded here on the owner file
 

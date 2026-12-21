@@ -4,7 +4,9 @@
   margin-top: $space-9;
 }
 .ar-more .wrap {
-  max-width: none;
+  /* Centered on the same measure as the comments section above it. */
+  max-width: 900px;
+  margin-inline: auto;
   padding-inline: 0;
 }
 .ar-more .news {
@@ -93,4 +95,8 @@
   .ar-more .wrap {
     padding-inline: $space-5;
   }
+}
+.ar-more > .ar-rise {
+  margin-inline: auto;
+  width: min(900px, 100%);
 }
