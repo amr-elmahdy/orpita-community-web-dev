@@ -32,8 +32,8 @@ export default function TeamCard({ member }: { member: BoardMember }) {
           </span>
         </span>
       )}
-      <h3 className="ab-name">{member.name}</h3>
-      <p className="ab-role">{member.role}</p>
+      <div className="ab-head">
+        <h3 className="ab-name">{member.name}</h3>
       {member.linkedin && (
         <a
           className="ab-li"
@@ -47,6 +47,8 @@ export default function TeamCard({ member }: { member: BoardMember }) {
           </svg>
         </a>
       )}
+      </div>
+      <p className="ab-role">{member.role}</p>
     </div>
   );
 }

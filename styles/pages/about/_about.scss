@@ -272,3 +272,19 @@
   }
 }
 
+
+/* Name row: LinkedIn sits beside the name at the card's right edge, not below it. */
+.ab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  margin: $space-3 $space-3 0;
+}
+.ab-head .ab-name {
+  margin: 0;
+}
+.ab-head .ab-li {
+  flex: none;
+  margin: 0;
+}

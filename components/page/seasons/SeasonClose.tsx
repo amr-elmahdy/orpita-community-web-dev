@@ -1,6 +1,7 @@
 import OverviewSection from "../../shared/OverviewSection";
 import Arrow from "../../shared/Arrow";
 import Button from "../../shared/Button";
+import JoinMascot from "../join/JoinMascot";
 
 /** What the closing band says, and the two ways on from the record. */
 export type SeasonCloseCopy = {
@@ -16,6 +17,7 @@ export type SeasonCloseCopy = {
 export default function SeasonClose({ copy }: { copy: SeasonCloseCopy }) {
   return (
     <OverviewSection className="sn-band sn-close" labelledBy="sn-close-title">
+      <JoinMascot />
       <h2 id="sn-close-title">{copy.title}</h2>
       <p className="sn-close-lead">{copy.lead}</p>
       <div className="sn-close-actions">

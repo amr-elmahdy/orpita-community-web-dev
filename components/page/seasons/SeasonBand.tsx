@@ -30,7 +30,6 @@ export default function SeasonBand({
     <OverviewSection className={className ? `sn-band ${className}` : "sn-band"} labelledBy={id}>
       <h2 id={id}>
         {title}{" "}
-        <span className="sn-count">{count}</span>
       </h2>
       {children}
     </OverviewSection>

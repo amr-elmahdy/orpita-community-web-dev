@@ -70,6 +70,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
             { label: "Seasons", value: seasons.length },
             { label: "Games", value: gameCount },
             { label: "Jams", value: jamCount },
+            { label: "Members", value: "70+" },
           ]}
         />
 

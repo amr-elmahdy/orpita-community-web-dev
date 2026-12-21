@@ -7,7 +7,6 @@ import type { SeasonView } from "./SeasonTabs";
  */
 export default function SeasonNow({ season: s }: { season: SeasonView }) {
   const played = s.games.length + s.jams.length + s.articles.length + s.board.length + s.best.length + s.partners.length > 0;
-  const numeral = String(s.number).padStart(2, "0");
 
   const rows: { k: string; v: string }[] = played
     ? [
@@ -29,12 +28,17 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
     <div className={played ? "sn-band sn-sheet" : "sn-band sn-sheet sn-sheet-open-season"}>
       <p className="sn-sheet-kicker">{s.range}</p>
       <div className={s.poster ? "sn-sheet-open has-media" : "sn-sheet-open"}>
-        <div className="sn-sheet-num" aria-hidden="true">
-          {numeral}
-        </div>
         <div className="sn-sheet-copy">
           <h2>{s.tagline}</h2>
           <p className="sn-sheet-sum">{s.summary}</p>
+          <ol className="sn-highlights">
+            {rows.map((row) => (
+              <li key={row.k}>
+                <b>{row.v}</b>
+                <span>{row.k}</span>
+              </li>
+            ))}
+          </ol>
         </div>
         {s.poster && (
           <figure className="sn-sheet-media">
@@ -43,15 +47,6 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
           </figure>
         )}
       </div>
-      <ol className={played ? "sn-sheet-rows sn-sheet-ledger" : "sn-sheet-rows"}>
-        {rows.map((row, i) => (
-          <li key={row.k}>
-            <span className="i">{String(i + 1).padStart(2, "0")}</span>
-            <span className="k">{row.k}</span>
-            <span className="v">{row.v}</span>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

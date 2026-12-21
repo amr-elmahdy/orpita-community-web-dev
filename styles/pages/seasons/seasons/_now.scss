@@ -28,28 +28,18 @@
   background: color-mix(in srgb, var(--mute) 70%, transparent);
 }
 
-/* The open row: the hanging numeral, the copy, and the poster in the third column when there is one. */
+/* The open row: the copy, and the poster in the second column when there is one. */
 .sn-sheet-open {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0 36px;
   align-items: start;
 }
 
 .sn-sheet-open.has-media {
-  grid-template-columns: 132px minmax(0, 1fr) 288px;
+  grid-template-columns: minmax(0, 1fr) 288px;
 }
 
-.sn-sheet-num {
-  margin-top: -8px;
-  font-family: var(--font-display, Sora, sans-serif);
-  font-size: 118px;
-  font-weight: 650;
-  line-height: 0.76;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--v4) 32%, transparent);
-}
 
 .sn-sheet-copy h2 {
   margin: 0;
@@ -72,7 +62,7 @@
 }
 
 .sn-sheet-media {
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1;
   margin: 0;
 }
@@ -94,52 +84,12 @@
 }
 
 /* The rows: numbered, on hairlines, with the label and the value in their own columns. */
-.sn-sheet-rows {
-  margin: $space-6 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
 
-.sn-sheet-rows li {
-  display: grid;
-  grid-template-columns: 132px 290px minmax(0, 1fr);
-  gap: 0 36px;
-  align-items: baseline;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
 
-.sn-sheet-rows .i {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--mute);
-}
 
-.sn-sheet-rows .k {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--v5);
-}
 
-.sn-sheet-rows .v {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--mute);
-}
 
 /* A played season's rows are a ledger: the numbers run to the wrap's right edge in mono. */
-.sn-sheet-ledger .v {
-  justify-self: end;
-  text-align: right;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-md;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--v5);
-}
 
 @include below-tablet {
   .sn-sheet {
@@ -158,14 +108,6 @@
     gap: $space-3;
   }
 
-  .sn-sheet-num {
-    margin: 0 0 $space-2;
-    /* A 62px numeral at -0.05em paints its first glyph flush with the content edge; 2px of padding
-       puts the ink inside it without moving the kicker or the rows. */
-    padding-left: 2px;
-    font-size: 62px;
-    line-height: 0.8;
-  }
 
   .sn-sheet-copy h2 {
     font-size: $fs-2xl;
@@ -185,23 +127,7 @@
     max-width: 320px;
   }
 
-  .sn-sheet-rows li {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: $space-1 $space-3;
-    padding: 14px 0;
-  }
 
-  .sn-sheet-rows .k {
-    font-size: $fs-md;
-  }
 
-  .sn-sheet-rows .v {
-    grid-column: 2;
-    font-size: $fs-base;
-  }
 
-  .sn-sheet-ledger .v {
-    justify-self: start;
-    text-align: left;
-  }
 }

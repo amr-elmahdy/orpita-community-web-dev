@@ -15,10 +15,23 @@ export function createWorkMascot(host: HTMLElement): () => void {
   const light = new THREE.DirectionalLight(0xe4d7ff, 2);
   light.position.set(0, 0, 1000);
   scene.add(light);
-  renderer.render(scene, camera);
   host.append(renderer.domElement);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame = 0;
+  const start = performance.now();
+  const tick = (now: number) => {
+    const t = (now - start) / 1000;
+    mascot.rotation.y = -0.34 + Math.sin(t * 0.7) * 0.22;
+    mascot.rotation.z = 0.13 + Math.sin(t * 0.9) * 0.05;
+    mascot.position.y = Math.sin(t * 1.1) * 0.35;
+    renderer.render(scene, camera);
+    frame = requestAnimationFrame(tick);
+  };
+  if (reduced) renderer.render(scene, camera);
+  else frame = requestAnimationFrame(tick);
   window.workMascotReady = true;
   return () => {
+    cancelAnimationFrame(frame);
     assets.dispose();
     renderer.dispose();
     renderer.domElement.remove();
