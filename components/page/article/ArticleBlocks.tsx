@@ -2,8 +2,27 @@ import type { Block } from "@/content/types";
 import type { Messages } from "@/i18n";
 import Blocks from "../blocks/Blocks";
 import CtaBanner from "./CtaBanner";
-import FactIcon from "./FactIcon";
 import GameGallery from "../game/GameGallery";
+import ArticleImage from "./ArticleImage";
+import { Fragment, type ReactNode } from "react";
+
+/** Minimal inline formatting for article prose: **bold** and [label](href). */
+function inline(text: string): ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
+  return parts.map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link?.[1] && link[2]) {
+      const external = link[2].startsWith("http");
+      return (
+        <a key={i} href={link[2]} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {link[1]}
+        </a>
+      );
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
 
 /**
  * Renders an article from its blocks array. "text" is the article's own flowing text (heading and paragraphs, no card).
@@ -11,14 +30,6 @@ import GameGallery from "../game/GameGallery";
  */
 export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; messages: Messages }) {
   let n = 0; // section counter for the numbered kickers
-  /* One image may run wide, and it is the one nearest the middle of the article. Everything else
-     stays at the text's own width, so there is one inline rule and one wide rule, not four. */
-  const mid = blocks.length / 2;
-  let wideAt = -1;
-  for (const i of blocks.map((b, k) => (b.type === "image" ? k : -1))) {
-    if (i < 0) continue;
-    if (wideAt < 0 || Math.abs(i - mid) < Math.abs(wideAt - mid)) wideAt = i;
-  }
   return (
     <>
       {blocks.map((b, i) => {
@@ -33,12 +44,12 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
               )}
               {b.quote && <blockquote className="cp-quote">{b.quote}</blockquote>}
               {b.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>{inline(p)}</p>
               ))}
               {b.list && (
                 <ul>
                   {b.list.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{inline(item)}</li>
                   ))}
                 </ul>
               )}
@@ -49,10 +60,9 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
           return (
             <ul className={i === 0 ? "ar-facts ar-facts-lead" : "ar-facts"} key={i} style={{ "--cols": b.facts.length % 3 === 0 && b.facts.length > 3 ? 3 : Math.min(b.facts.length, 4) } as React.CSSProperties}>
               {b.facts.map((f) => (
-                <li className="glass" key={f.label}>
-                  <FactIcon label={f.label} />
-                  <span>{f.label}</span>
+                <li key={f.label}>
                   <b>{f.value}</b>
+                  <span>{f.label}</span>
                   {f.sub && <small>{f.sub}</small>}
                 </li>
               ))}
@@ -63,8 +73,7 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
           return (
             <ul className="ar-people" key={i}>
               {b.people.map((x) => (
-                <li className="glass" key={x.name}>
-                  <i aria-hidden="true">{x.initials}</i>
+                <li key={x.name}>
                   <b>{x.name}</b>
                   <span>{x.role}</span>
                 </li>
@@ -97,18 +106,15 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
             <aside className="ar-callout glass" key={i}>
               <h2>{b.heading}</h2>
               {b.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>{inline(p)}</p>
               ))}
             </aside>
           );
         }
         if (b.type === "image") {
-          return (
-            <figure className={i === wideAt ? "ar-image ar-image-wide" : "ar-image"} key={i}>
-              <img src={b.image.src} width={b.image.width} height={b.image.height} alt={b.image.alt} loading="lazy" />
-              {b.image.caption && <figcaption>{b.image.caption}</figcaption>}
-            </figure>
-          );
+          const ratio = b.image.width / b.image.height;
+          const shape = ratio >= 1.5 ? "wide" : ratio <= 0.9 ? "portrait" : ratio <= 1.15 ? "square" : "standard";
+          return <ArticleImage key={i} image={b.image} shape={shape} />;
         }
         if (b.type === "photos") {
           return (

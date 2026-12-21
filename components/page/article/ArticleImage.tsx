@@ -1,0 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Img } from "@/content/types";
+
+/**
+ * An article image at the size its shape earns: wide art runs the column,
+ * square and portrait posters sit narrower and centred instead of taking a
+ * whole screen. Clicking opens the full image in a lightbox.
+ */
+export default function ArticleImage({ image, shape }: { image: Img; shape: "wide" | "standard" | "square" | "portrait" }) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <figure className={`ar-image ar-image-${shape}`}>
+      <button type="button" className="ar-image-btn" onClick={() => setOpen(true)} aria-label={`View larger: ${image.alt}`}>
+        <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" />
+      </button>
+      {image.caption && <figcaption>{image.caption}</figcaption>}
+      {open && (
+        <div className="ar-lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={() => setOpen(false)}>
+          <button type="button" className="ar-lightbox-close" aria-label="Close image">
+            ×
+          </button>
+          <img src={image.src} width={image.width} height={image.height} alt={image.alt} onClick={(e) => e.stopPropagation()} />
+          {image.caption && <p>{image.caption}</p>}
+        </div>
+      )}
+    </figure>
+  );
+}

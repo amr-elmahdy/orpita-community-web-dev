@@ -41,6 +41,7 @@
      "type": "text",
      "heading": "The jam",
      "paragraphs": [
+      "**Trust no one.** That was the whole game, and it carried Catastrophe to **#254 out of more than 2,300 games** at Brackeys Game Jam 2026.2, with **#46 in Visuals**, inside the top 2% of the jam.",
       "Brackeys Game Jam is one of the big community game jams on itch.io. It runs twice a year, it is hosted by the Brackeys team, and it works on peer review: after the jam ends, participants rate each other's games in six categories. Those categories are Enjoyment, Gameplay, Innovation, Theme, Visuals and Audio.",
       "The 2026.2 edition ran from August 23 to August 30, 2026. The theme was Everybody Lies."
      ]
@@ -54,7 +55,7 @@
     },
     {
      "type": "quote",
-     "text": "The game page sums it up in three words: trust no one."
+     "text": "Trust no one."
     },
     {
      "type": "text",
@@ -94,28 +95,9 @@
      "type": "text",
      "heading": "How people reacted",
      "paragraphs": [
-      "The art style got the strongest reaction, and commenters liked the idea of the game. We were a bit behind on enjoyment and theme fit, so we did not highlight those."
+      "The art style got the strongest reaction, and commenters liked the idea of the game. We were a bit behind on enjoyment and theme fit, so we did not highlight those.",
+      "Along with The Last Lantern, Catastrophe became one of the games we are most proud of, especially for its art style."
      ]
-    },
-    {
-     "type": "quote",
-     "text": "Along with The Last Lantern, Catastrophe is one of the games we are most proud of, especially for its art style."
-    },
-    {
-     "type": "text",
-     "heading": "The livestream",
-     "paragraphs": [
-      "On October 17 at 8 PM we went live on Discord together with the team behind Reflections of Her, to talk about the stories behind the development of both games, Reflections of Her and Catastrophe."
-     ]
-    },
-    {
-     "type": "image",
-     "image": {
-      "src": "/images/news/brackeys-game-jam-2026-2/livestream-poster.webp",
-      "width": 720,
-      "height": 854,
-      "alt": "Poster for the Discord livestream about the development of Reflections of Her and Catastrophe, October 17 at 8 PM"
-     }
     },
     {
      "type": "text",
@@ -135,21 +117,20 @@
      }
     },
     {
-     "type": "image",
-     "image": {
-      "src": "/images/news/brackeys-game-jam-2026-2/results-poster.webp",
-      "width": 720,
-      "height": 720,
-      "alt": "Orpita results graphic for Catastrophe at Brackeys Game Jam 2026.2 with category ranks",
-      "caption": "Our own results graphic."
-     }
+     "type": "text",
+     "heading": "The livestream",
+     "paragraphs": [
+      "On October 17 at 8 PM we went live on Discord together with the team behind Reflections of Her, to talk about the stories behind the development of both games, Reflections of Her and Catastrophe."
+     ]
     },
     {
-     "type": "text",
-     "heading": "The team",
-     "paragraphs": [
-      "Catastrophe was built during the jam under a tight deadline, taking an idea from concept to a finished playable game in just a few days. Twelve members are credited in our results post, plus our CEO: game designers, game artists, a UI artist, developers, and an audio team that handled music, sound design and sound effects. The full list of names and roles is on the game page."
-     ]
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/livestream-poster.webp",
+      "width": 720,
+      "height": 854,
+      "alt": "Poster for the Discord livestream about the development of Reflections of Her and Catastrophe, October 17 at 8 PM"
+     }
     },
     {
      "type": "text",
@@ -188,7 +169,17 @@
      ]
     },
     {
-     "type": "callout",
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/results-poster.webp",
+      "width": 720,
+      "height": 720,
+      "alt": "Orpita results graphic for Catastrophe at Brackeys Game Jam 2026.2 with category ranks",
+      "caption": "Our own results graphic."
+     }
+    },
+    {
+     "type": "text",
      "heading": "What the numbers say",
      "paragraphs": [
       "The strongest result is Visuals, where Catastrophe ranked #46, inside the top 2% of the jam. That matches what you see in the game: a neon cat dealer and a purple casino. Audio was next at #145. For a game made in a few days by volunteers, those two categories show how much the art and audio teams put into it.",
@@ -196,14 +187,11 @@
      ]
     },
     {
-     "type": "cta",
-     "label": "Play Catastrophe on itch.io",
-     "href": "https://orpita-community.itch.io/catastrophe",
-     "external": true,
-     "source": {
-      "label": "Orpita Community on LinkedIn, Oct 2 2026",
-      "href": "https://www.linkedin.com/posts/orpita-community_orpita-brackeysgamejam-gamedevelopment-activity-7511857160763465728-2R7f"
-     }
+     "type": "text",
+     "heading": "The team",
+     "paragraphs": [
+      "Catastrophe was built during the jam under a tight deadline, taking an idea from concept to a finished playable game in just a few days. Twelve members are credited in our results post, plus our CEO: game designers, game artists, a UI artist, developers, and an audio team that handled music, sound design and sound effects. The full list of names and roles is on the game page."
+     ]
     }
    ]
   }

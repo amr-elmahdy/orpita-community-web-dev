@@ -18,9 +18,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const t = article.text[locale];
   // Older articles still carry cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
-  /* The facts an article declares are held for a later design and are not rendered anywhere for now:
-     the data stays in the content, the page leaves it out. */
-  const body = blocks.filter((b) => b.type !== "facts");
+  const body = blocks;
   const sections = sectionsOf(body);
   const [y, m] = article.eventDate.split("-");
   const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });

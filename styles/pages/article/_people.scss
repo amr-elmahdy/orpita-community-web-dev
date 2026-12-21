@@ -1,103 +1,54 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
-/* Article people cards and callout */
+/* Article credits: quiet name/role rows, not glass cards. */
 .ar-people {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: $space-4 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: $space-3;
+  gap: $space-3 $space-5;
+  border-top: 1px solid rgba(196, 183, 224, 0.22);
 }
 .ar-people li {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  column-gap: $space-3;
-  row-gap: $space-1;
-  align-items: center;
-  padding: $space-4;
-  border-radius: $radius-lg;
-}
-.ar-people i {
-  grid-row: 1 / span 2;
-  align-self: start;
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font: 700 18px/1 Sora, sans-serif;
-  font-style: normal;
-  letter-spacing: 0.02em;
-  color: $c-white-50;
-  background: linear-gradient(135deg, var(--accent-deep), var(--accent));
-  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 0 0 1px $c-white-50-a20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $space-1 $space-3;
 }
 .ar-people b {
-  font-size: $fs-md;
-  line-height: 1.25;
+  font: 700 15px/1.3 Inter, sans-serif;
   color: var(--ink);
 }
 .ar-people span {
   font-size: $fs-base;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--mute);
 }
+/* Callout: a short note, not a disguised section. */
 .ar-callout {
   position: relative;
-  padding: $space-6 $space-5 $space-2 $space-6;
-  border-radius: $radius-lg;
-  overflow: hidden;
+  padding: $space-4 $space-5;
+  border-left: 3px solid $c-violet-350;
+  border-radius: 0 $radius-md $radius-md 0;
+  background: rgba(130, 80, 206, 0.1);
 }
-.ar-callout:before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 5px;
-  background: linear-gradient(180deg, var(--v4), var(--v2));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 67%, transparent);
+.ar-callout h2 {
+  margin: 0 0 $space-2;
+  font: 700 17px/1.3 Sora, sans-serif;
+  color: rgb(237, 232, 255);
 }
-
 .ar-callout p {
-  margin: 0 0 $space-4;
+  margin: 0 0 $space-3;
   font-size: $fs-md;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--ink);
+}
+.ar-callout p:last-child {
+  margin-bottom: 0;
 }
 @include tokens.tablet-up {
   .ar-people {
-      grid-template-columns: repeat(3, 1fr);
-      gap: $space-3;
-      width: min(1040px, calc(100vw - 80px));
-      margin-inline: calc((720px - min(1040px, 100vw - 80px)) / 2);
-    }
-  .ar-people li {
-      grid-template-columns: 1fr;
-      align-content: start;
-      justify-items: start;
-      row-gap: $space-2;
-      padding: $space-5;
-    }
-  .ar-people i {
-      grid-row: auto;
-      margin-bottom: $space-1;
-    }
-  .ar-callout {
-      padding: $space-7 $space-7 $space-4 $space-7;
-    }
-  .ar-callout p {
-      font-size: $fs-lg;
-    }
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-.ar-people li,
-  .ar-callout {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-.ar-people li:hover,
-  .ar-callout:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
-  }
-

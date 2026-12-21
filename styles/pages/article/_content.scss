@@ -209,17 +209,14 @@
 }
 .ar-rv {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(8px);
+  transform: translateY(10px);
   transition:
-    opacity 0.9s var(--ease, ease),
-    transform 0.9s var(--ease, ease),
-    filter 0.9s var(--ease, ease);
+    opacity 0.45s var(--ease, ease),
+    transform 0.45s var(--ease, ease);
 }
 .ar-rv.in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 @include reduced-motion {
@@ -348,4 +345,142 @@
    section sits right under the hero, where that padding was pure dead space. */
 .ar-body > section {
   padding-top: 0;
+}
+
+/* ===== Image shapes: size follows the art, not one width for everything ===== */
+.ar-image {
+  margin: 0;
+}
+.ar-image-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.ar-image-btn:focus-visible {
+  outline: 2px solid $c-violet-350;
+  outline-offset: 3px;
+  border-radius: $radius-lg;
+}
+.ar-image img {
+  border-radius: $radius-lg;
+  border: 1px solid rgba(196, 183, 224, 0.25);
+}
+.ar-image-square,
+.ar-image-portrait {
+  width: min(480px, 100%);
+  margin-inline: auto;
+}
+.ar-image-portrait {
+  width: min(420px, 100%);
+}
+.ar-image figcaption {
+  padding-inline: 0;
+  margin-top: $space-3;
+  font-size: $fs-sm;
+  color: rgba(226, 218, 246, 0.78);
+  text-align: center;
+}
+.ar-image-wide figcaption,
+.ar-image-standard figcaption {
+  text-align: start;
+}
+.ar-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-4;
+  padding: $space-5;
+  background: rgba(4, 2, 16, 0.92);
+  cursor: zoom-out;
+}
+.ar-lightbox img {
+  max-width: min(1100px, 100%);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: $radius-md;
+}
+.ar-lightbox p {
+  margin: 0;
+  max-width: 640px;
+  text-align: center;
+  font-size: $fs-sm;
+  color: rgba(226, 218, 246, 0.85);
+}
+.ar-lightbox-close {
+  position: absolute;
+  top: $space-4;
+  right: $space-4;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(196, 183, 224, 0.4);
+  border-radius: $radius-full;
+  background: rgba(130, 80, 206, 0.25);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+/* Lead paragraph: the first text block opens bigger. */
+.ar-body > .ar-text:first-of-type > p:first-of-type {
+  font-size: 20px;
+  line-height: 1.6;
+  color: rgb(240, 236, 252);
+}
+.ar-text p strong {
+  color: #fff;
+  font-weight: 700;
+}
+.ar-text p a {
+  color: $c-violet-350;
+  text-underline-offset: 3px;
+}
+/* Reading rhythm: more air before a heading, less after media. */
+.ar-body > .ar-text:not(:first-child) {
+  margin-top: $space-4;
+}
+.ar-body > .ar-pull {
+  margin-block: $space-5;
+}
+@media (max-width: 759px) {
+  .ar-text .ar-sec-head h2 {
+    font-size: 27px;
+  }
+  .ar-body > .ar-text:first-of-type > p:first-of-type {
+    font-size: 18px;
+  }
+}
+
+/* ===== Spacing pass: one measure, used fully =====
+   Below desktop every block shares the body's measure and 20px safe edge:
+   the endgame card and comments no longer bleed wider than the text. */
+.ar-endgame {
+  width: min(720px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.ar-comments {
+  width: min(720px, calc(100% - 40px));
+  margin-inline: auto;
+}
+@media (min-width: 1100px) {
+  /* The reading column is 748 of an 896 grid column; the spare 148px is not
+     dead space, wide media and steps break into it while text keeps its measure. */
+  .ar-body > .ar-image-wide,
+  .ar-body > .ar-photos,
+  .ar-body > .ar-steps {
+    width: calc(100% + max(0px, min(148px, 100vw - 1108px)));
+  }
+  .ar-endgame,
+  .ar-comments {
+    width: 748px;
+    margin-inline: 0;
+  }
+  /* Related articles keep the full page width on purpose: the one deliberate
+     break from the reading measure, signalling the article has ended. */
 }
