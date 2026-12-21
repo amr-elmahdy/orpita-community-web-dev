@@ -57,15 +57,15 @@ export function createMascotAssets(renderer: THREE.WebGLRenderer, scene: THREE.S
   pm.dispose();
 
   const face = new THREE.MeshStandardMaterial({
-    color: 0x593787,
+    color: 0x5a529e,
     metalness: 0,
-    roughness: 0.98,
+    roughness: 0.82,
     roughnessMap: tex,
     bumpMap: tex,
     bumpScale: 0.006,
-    envMapIntensity: 0,
-    emissive: 0x382051,
-    emissiveIntensity: 0.48,
+    envMapIntensity: 0.4,
+    emissive: 0x241a4d,
+    emissiveIntensity: 0.22,
   });
 
   const outlines = silhouette as Outline[];
