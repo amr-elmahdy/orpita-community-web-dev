@@ -99,9 +99,9 @@ export const seasons: SeasonEntry[] = [
     state: "upcoming",
     range: "Starts 15 January 2027",
     badge: "Next",
-    tagline: "Original games join the season",
+    tagline: "Train, jam, and now build our own games",
     summary:
-      "Season 3 keeps what worked: committees train, then the team takes the work into jams. It adds a third step. For the first time the season also covers original Orpita games, built outside a jam deadline.",
+      "Season 3 keeps the pattern and adds a third step. Committees train, the team takes the work into jams, and for the first time the season also builds original Orpita games with no jam clock running.",
     notes: [
       "Build beyond the jam: original Orpita games, new in Season 3.",
       "Two committees join the eight: PR and Project Management.",
@@ -119,9 +119,9 @@ export const seasons: SeasonEntry[] = [
     state: "closed",
     range: "Feb 2026 - Nov 2026",
     badge: "Closed",
-    tagline: "Four games, four jams, three partnerships",
+    tagline: "The year Orpita went public",
     summary:
-      "Season 2 opened its call for members on 1 February 2026 and closed in November. The team trained inside its committees, ran its own jam as practice, then entered three jams in one year. Two collaborations and a community partnership ran alongside the games.",
+      "Season 2 is where Orpita stopped being a small circle. 48+ members trained in committees, ran our own jam as practice, then entered three jams in one year and shipped four games. Partnerships with FCAI-CU and two other partners ran alongside.",
     notes: [],
     members: "48+",
     poster: {
@@ -187,9 +187,9 @@ export const seasons: SeasonEntry[] = [
     state: "closed",
     range: "May 2025 - Sep 2025",
     badge: "Closed",
-    tagline: "Where it started",
+    tagline: "22 people, one jam, a shape that stuck",
     summary:
-      "Orpita began in May 2025 as a volunteer team learning in the open. The first season set the shape everything since has followed: training inside a track, then a jam to put it to use. It closed with the Training of Trainers certificates in September 2025.",
+      "Orpita started in May 2025 with 22 volunteers learning in the open. Season 1 set the pattern every season since has followed: train inside a track, then prove it in a jam. It closed with Training of Trainers certificates in September 2025.",
     notes: [],
     members: "22",
     poster: {

@@ -263,7 +263,7 @@ const en = {
     contactLead: 'Four doors, one community. Pick the one that fits.',
     contactEmail: 'Email the team',
     contactJoin: 'Join the team',
-    seasonsLead: 'Orpita runs in seasons. Each one trains a group, takes the work into jams and leaves games behind. Here is what every season did.',
+    seasonsLead: 'Every Orpita season trains a group, takes the work into jams, and leaves games behind. Three seasons in, this is the record.',
     seasonsJoinNext: 'Join the next season',
     seasonsJoinNextLead: 'Committees, the season countdown and the questions people ask before joining.',
     seasonsHowTitle: 'How a season works',

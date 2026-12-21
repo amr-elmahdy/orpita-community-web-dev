@@ -1,38 +1,15 @@
 @use "../../../base/tokens" as *;
 
-/* One surface language for the seasons page, same layers as join/CTA.
-   Game and news cards are shared components and stay untouched. */
-.sn .sn-sheet,
-.sn .sn-close {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--accent-deep) 38%, var(--bg)), color-mix(in srgb, var(--bg) 88%, black) 38%) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 65%, transparent), $c-white-50-a10 50%, color-mix(in srgb, var(--accent-deep) 55%, transparent)) border-box;
-  box-shadow: 0 24px 60px -40px rgb(0 0 0 / 60%);
-}
 .sn .sn-pick,
 .sn .sn-best-card,
 .sn .sn-band {
   border: 1px solid color-mix(in srgb, var(--v4) 18%, transparent);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-deep) 20%, transparent), color-mix(in srgb, var(--bg) 55%, transparent));
+  background: color-mix(in srgb, var(--accent-deep) 16%, transparent);
   box-shadow: inset 0 1px $c-white-50-a06;
 }
 .sn .sn-pick.on {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-deep) 36%, transparent), color-mix(in srgb, var(--bg) 60%, transparent));
+  background: color-mix(in srgb, var(--accent-deep) 26%, transparent);
   border-color: color-mix(in srgb, var(--v4) 45%, transparent);
-}
-.sn .section-title::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-inline-end: $space-3;
-  background: var(--v4);
-  box-shadow: 14px 0 0 color-mix(in srgb, var(--v4) 55%, transparent), 28px 0 0 color-mix(in srgb, var(--v4) 28%, transparent);
-}
-.sn .section-title {
-  padding-inline-start: 44px;
-  text-indent: -44px;
 }
 .sn .sn-close {
   position: relative;
