@@ -14,21 +14,10 @@
   width: calc(100% - 80px);
   margin: 105px auto 65px;
   @include outer;
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, $c-indigo-850-a42, $c-violet-900-a67 70%);
-  box-shadow:
-    inset 0 1px $c-white-50-a06,
-    0 20px 60px $c-black-950-a13;
-  backdrop-filter: blur(20px);
+  /* Surface comes from the shared CTA surface (.cta in foundation/_glass):
+     gradient border, translucent base, top-left glow, blur, soft shadow. */
   text-align: left;
-  overflow: hidden;
-  background: $c-white-50-a04;
-  -webkit-backdrop-filter: blur(28px);
-  backdrop-filter: blur(28px);
   border-radius: $radius-2xl;
-  border-color: $c-purple-300-a30;
-  border: 0;
-  box-shadow: none;
 }
 
 /* The section spacing reset in the identity layer zeroes padding on a section
@@ -108,9 +97,13 @@ body main > #join.closing-connect {
 // The Join page and other uses of this shared component stay unchanged.
 body main#main-content > #join.closing-connect .closing-path:first-child,
 body main#main-content > #join.closing-connect .closing-path:not(:first-child) {
-  background: game-card.$surface;
-  border: 0;
-  box-shadow: none;
+  /* Inner cards carry the same layered CTA surface, one depth step up. */
+  border: 1px solid transparent;
+  background:
+    radial-gradient(90% 160% at 0 0, color-mix(in srgb, var(--accent-deep) 32%, transparent), transparent 70%) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 82%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--v4) 60%, transparent), $c-white-50-a10 45%, color-mix(in srgb, var(--accent-deep) 45%, transparent)) border-box;
+  box-shadow: 0 16px 40px -24px color-mix(in srgb, var(--accent-deep) 40%, transparent);
 }
 
 

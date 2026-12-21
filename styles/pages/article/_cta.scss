@@ -4,7 +4,8 @@
   margin-top: $space-9;
 }
 .ar-more .wrap {
-  max-width: 1000px;
+  max-width: none;
+  padding-inline: 0;
 }
 .ar-more .news {
   grid-template-columns: minmax(0, 1fr);
@@ -88,3 +89,8 @@
     box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
   }
 
+@media (max-width: 1099px) {
+  .ar-more .wrap {
+    padding-inline: $space-5;
+  }
+}
