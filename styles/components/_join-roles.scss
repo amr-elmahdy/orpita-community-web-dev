@@ -108,12 +108,3 @@
 }
 
 /* The About page has no hero to hang the pause control on, so it sits under the join card. */
-.about-motion {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 $space-4;
-
-  .hero10-pause {
-    position: static;
-  }
-}

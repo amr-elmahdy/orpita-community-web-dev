@@ -84,44 +84,12 @@
 }
 
 /* The rows: numbered, on hairlines, with the label and the value in their own columns. */
-.sn-sheet-rows {
-  margin: $space-6 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sn-sheet-rows li {
-  display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 0 36px;
-  align-items: baseline;
-  padding: 17px 0;
-}
 
 
-.sn-sheet-rows .k {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--v5);
-}
 
-.sn-sheet-rows .v {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--mute);
-}
+
 
 /* A played season's rows are a ledger: the numbers run to the wrap's right edge in mono. */
-.sn-sheet-ledger .v {
-  justify-self: end;
-  text-align: right;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: $fs-md;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--v5);
-}
 
 @include below-tablet {
   .sn-sheet {
@@ -159,23 +127,7 @@
     max-width: 320px;
   }
 
-  .sn-sheet-rows li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: $space-1 $space-3;
-    padding: 14px 0;
-  }
 
-  .sn-sheet-rows .k {
-    font-size: $fs-md;
-  }
 
-  .sn-sheet-rows .v {
-    grid-column: 2;
-    font-size: $fs-base;
-  }
 
-  .sn-sheet-ledger .v {
-    justify-self: start;
-    text-align: left;
-  }
 }

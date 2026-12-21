@@ -31,6 +31,14 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
         <div className="sn-sheet-copy">
           <h2>{s.tagline}</h2>
           <p className="sn-sheet-sum">{s.summary}</p>
+          <ol className="sn-highlights">
+            {rows.map((row) => (
+              <li key={row.k}>
+                <b>{row.v}</b>
+                <span>{row.k}</span>
+              </li>
+            ))}
+          </ol>
         </div>
         {s.poster && (
           <figure className="sn-sheet-media">
@@ -39,14 +47,6 @@ export default function SeasonNow({ season: s }: { season: SeasonView }) {
           </figure>
         )}
       </div>
-      <ol className={played ? "sn-sheet-rows sn-sheet-ledger" : "sn-sheet-rows"}>
-        {rows.map((row) => (
-          <li key={row.k}>
-            <span className="k">{row.k}</span>
-            <span className="v">{row.v}</span>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

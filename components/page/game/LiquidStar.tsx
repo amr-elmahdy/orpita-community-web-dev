@@ -32,7 +32,7 @@ export default function LiquidStar({ value, size = 104 }: { value: number; size?
         </clipPath>
         <linearGradient id={`${id}f`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="var(--v3)" />
-          <stop offset="1" stopColor="var(--v4-hi)" />
+          <stop offset="1" stopColor="var(--v5)" />
         </linearGradient>
       </defs>
       <path d={STAR_PATH} className="gp-star-base" />

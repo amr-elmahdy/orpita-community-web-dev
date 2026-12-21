@@ -20,6 +20,7 @@
   /* Fade the banner into the page background instead of painting a colour over it. */
   -webkit-mask-image: linear-gradient(180deg, $c-black-950 45%, transparent 100%);
   mask-image: linear-gradient(180deg, $c-black-950 45%, transparent 100%);
+  animation: gp-drift 14s ease-out both;
 }
 .gp-hero:after {
   content: "";
