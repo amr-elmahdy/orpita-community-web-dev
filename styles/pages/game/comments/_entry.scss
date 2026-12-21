@@ -12,8 +12,6 @@
   gap: $space-3;
   padding: $space-5 $space-5;
   border-radius: $radius-xl;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), $c-white-50-a04 60%);
-  border-color: $role-border;
 }
 .gp-ratecta-card:after {
   display: none;

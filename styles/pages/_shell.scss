@@ -329,6 +329,8 @@
 }
 .orp-uc img {
   height: 56px;
+  /* Same guard as nav img: the width attribute must not stretch the logo. */
+  width: auto;
   margin: 0 auto $space-5;
   display: block;
 }

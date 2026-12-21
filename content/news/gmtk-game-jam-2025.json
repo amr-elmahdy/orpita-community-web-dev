@@ -23,20 +23,16 @@
      "type": "facts",
      "facts": [
       {
-       "label": "Time",
+       "label": "to build a game",
        "value": "96 hours"
       },
       {
-       "label": "Competing against",
-       "value": "9,600+ games"
+       "label": "competing games",
+       "value": "9,600+"
       },
       {
-       "label": "Team spread across",
+       "label": "team across",
        "value": "3 continents"
-      },
-      {
-       "label": "Our first",
-       "value": "Game jam"
       }
      ]
     },
@@ -44,8 +40,8 @@
      "type": "text",
      "heading": "How It Started",
      "paragraphs": [
-      "We weren't ready. Like, really weren't ready.",
-      "Half our team was still in training when GMTK 2025 was announced. But we looked at each other and thought, \"Let's just try it.\" That's how One More Day happened."
+      "**Our first major game jam, and we finished a game in 96 hours.** We weren't ready. Like, really weren't ready.",
+      "Half our team was still in training when GMTK 2025 was announced. But we looked at each other and thought, \"Let's just try it.\" That's how [One More Day](/en/games/one-more-day/) happened."
      ]
     },
     {
@@ -99,10 +95,6 @@
      ]
     },
     {
-     "type": "quote",
-     "text": "Someone even commented that our pixel art was so nice they forgot about the emergency and just wandered around outside the hospital."
-    },
-    {
      "type": "text",
      "heading": "What We Learned",
      "paragraphs": [
@@ -123,7 +115,7 @@
      }
     },
     {
-     "type": "callout",
+     "type": "text",
      "heading": "Looking to 2026",
      "paragraphs": [
       "We're already thinking about GMTK 2026. Now that we know what a game jam actually feels like, we want to see what we can do when we're actually prepared."
@@ -218,14 +210,6 @@
        "role": "Audio · volunteer"
       }
      ]
-    },
-    {
-     "type": "cta",
-     "heading": "Experience the Loop",
-     "text": "Curious to see what we built in 96 hours? Take the role of Dr. Zain and try to break the cycle.",
-     "label": "Play on Itch.io",
-     "href": "https://orpita-community.itch.io/one-more-day",
-     "external": true
     }
    ]
   }

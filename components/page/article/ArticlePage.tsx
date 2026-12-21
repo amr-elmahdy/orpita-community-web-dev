@@ -12,29 +12,18 @@ import ScrollProgress from "../../shared/ScrollProgress";
 import Button from "../../shared/Button";
 import { TYPE_LABELS } from "@/content/news/rows";
 import { games } from "@/content/games/entries";
-import { seasons } from "@/content/seasons";
 import { pageUrl, SITE } from "@/lib/site";
 
 export default function ArticlePage({ article, locale, messages }: { article: ArticleEntry; locale: Locale; messages: Messages }) {
   const t = article.text[locale];
   // Older articles still carry cta/source fields; show them as a cta block.
   const blocks: Block[] = t.blocks.some((b) => b.type === "cta") || !t.cta ? t.blocks : [...t.blocks, { type: "cta", ...t.cta, source: t.source }];
-  /* The facts an article declares are held for a later design and are not rendered anywhere for now:
-     the data stays in the content, the page leaves it out. */
-  const body = blocks.filter((b) => b.type !== "facts");
+  const body = blocks;
   const sections = sectionsOf(body);
   const [y, m] = article.eventDate.split("-");
   const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-  /* The panel only shows what the content actually holds: the season the piece belongs to, and the
-     game that names this article as its story. No article carries a byline yet, so there is none. */
-  const season = article.season ? seasons.find((s) => s.number === article.season) ?? null : null;
+  /* The game that names this article as its story, when there is one. */
   const game = games.find((g) => g.articleSlug === article.slug) ?? null;
-  /* The panel's first card is the game this piece is about, and the related row leaves that game
-     out: the same game twice in one panel is one card too many. */
-  const related = games
-    .filter((g) => g.slug !== game?.slug)
-    .slice(0, 3)
-    .map((g) => ({ title: g.title, meta: g.text[locale].jam, image: g.icon, href: pageUrl(locale, `games/${g.slug}/`) }));
   const panelGame = game
     ? {
         title: game.title,
@@ -43,6 +32,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         cover: game.banner,
         /* The site's own one-line brief for this game, from its game entry: nothing written here. */
         line: game.text[locale].card.brief,
+        description: game.text[locale].description,
       }
     : null;
   return (
@@ -102,14 +92,6 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
           </div>
         </header>
         <ArticlePanel
-          title={t.title}
-          typeLabel={TYPE_LABELS[article.type]}
-          minutes={readingMinutes(t.blocks)}
-          date={eventDate}
-          banner={article.hero}
-          partOf={season ? { number: season.number, range: season.range, href: pageUrl(locale, "seasons/") } : null}
-          entities={related}
-          entityLabel="Related games"
           sections={sections}
           shareUrl={`${SITE.origin}/${locale}/news/${article.slug}/`}
           game={panelGame}
@@ -118,6 +100,25 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
         <article className="ar-body">
           <ArticleBlocks blocks={body} messages={messages} />
         </article>
+        {panelGame && (
+          <aside className="ar-endgame" aria-label={`Play ${panelGame.title}`}>
+            <img src={panelGame.cover.src} width={panelGame.cover.width} height={panelGame.cover.height} alt="" loading="lazy" />
+            <div className="ar-endgame-body">
+              <p className="ar-endgame-kicker">The game in this story</p>
+              <h2>{panelGame.title}</h2>
+              <p className="ar-endgame-brief">{panelGame.line}</p>
+              <p>{panelGame.description}</p>
+              <div className="ar-endgame-actions">
+                <Button variant="small" href={panelGame.playUrl} external>
+                  Play {panelGame.title}
+                </Button>
+                <Button variant="tertiarySmall" href={panelGame.href} nextLink>
+                  View game page
+                </Button>
+              </div>
+            </div>
+          </aside>
+        )}
         <ArticleComments slug={article.slug} />
         <MoreArticles current={article.slug} locale={locale} />
       </PageShell>
