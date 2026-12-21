@@ -76,7 +76,7 @@
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: translate 0.25s;
+  transition: translate 0.2s;
 }
 
 // Main put the font chain on everything inside the hero with one !important rule. That rule did not
@@ -86,4 +86,23 @@
 // needs its own.
 .hero9 .btn .link-arrow {
   font-family: Sora, Inter, sans-serif;
+}
+
+/* Mobile hero: equal-width stacked actions over a solid-enough secondary,
+   so the wave never shows through the button. */
+@media (max-width: 759px) {
+  .hero9 .h9-acts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero9 .h9-acts .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero9 .h9-acts .btn.s {
+    background: var(--surface-important);
+  }
+  .hero9 .h21-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

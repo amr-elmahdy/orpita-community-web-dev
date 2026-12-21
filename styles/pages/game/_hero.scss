@@ -244,14 +244,14 @@
       animation: gp-drift 14s ease-out both;
     }
   .gp-icon {
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+      transition: transform 0.35s var(--ease), box-shadow 0.4s var(--ease);
     }
   .gp-icon:hover {
       transform: translateY(-4px) rotate(-2deg) scale(1.04);
       box-shadow: 0 24px 50px -14px color-mix(in srgb, var(--v4) 53%, transparent);
     }
   .gp-badges li {
-      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
+      transition: transform 0.2s var(--ease), background 0.25s, border-color 0.25s;
     }
   .gp-badges li:hover {
       transform: translateY(-2px);
@@ -259,7 +259,7 @@
       border-color: color-mix(in srgb, var(--v4) 53%, transparent);
     }
   .gp-platform svg {
-      transition: transform 0.25s var(--ease), opacity 0.25s;
+      transition: transform 0.2s var(--ease), opacity 0.25s;
     }
   .gp-platform:hover svg {
       transform: scale(1.18);
@@ -267,7 +267,7 @@
   
   
   .gp-stats li {
-      transition: background 0.3s, transform 0.3s var(--ease);
+      transition: background 0.35s, transform 0.3s var(--ease);
       border-radius: $radius-md;
     }
   .gp-stats li:hover {

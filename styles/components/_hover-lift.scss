@@ -10,7 +10,7 @@
 @include hover {
   body[data-ui="identity"] .role {
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       color 0.25s ease,
       filter 0.25s ease,
@@ -18,7 +18,7 @@
   }
   .chapter-card {
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       color 0.25s ease,
       filter 0.25s ease,
@@ -62,7 +62,7 @@
     :is(a, button) {
     translate: 0 0;
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       box-shadow 0.25s ease,
       color 0.25s ease,

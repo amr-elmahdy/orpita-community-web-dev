@@ -32,7 +32,7 @@
   font: inherit;
   font-size: $fs-sm;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition: background 0.2s ease, border-color 0.25s ease;
 }
 .gm-sel.open .gm-sel-btn {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);
@@ -57,7 +57,7 @@
   width: 16px;
   height: 16px;
   color: var(--mute);
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease;
 }
 .gm-sel.open .gm-sel-chev {
   transform: rotate(180deg);
@@ -309,7 +309,7 @@
   color: var(--v5);
   font: 600 14px $font-display;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition: background 0.2s ease, border-color 0.25s ease;
 }
 .gm-pager button.on {
   border-color: color-mix(in srgb, var(--v4) 60%, transparent);

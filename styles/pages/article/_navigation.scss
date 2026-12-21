@@ -73,7 +73,7 @@
   height: 40px;
   padding: 0;
   border: 1px solid rgba(196, 183, 224, 0.25);
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   background: rgba(130, 80, 206, 0.16);
   color: var(--ink);
   cursor: pointer;
@@ -115,7 +115,7 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 .ar-mobilebar.is-hidden {
   transform: translateY(110%);
@@ -172,7 +172,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   background: rgba(130, 80, 206, 0.22);
   color: var(--ink);
   font-size: 20px;
@@ -328,7 +328,7 @@
     linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
     linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-50-a08 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
   transition:
-    transform 0.25s ease,
+    transform 0.2s ease,
     box-shadow 0.25s ease;
 }
 .ar-steps i {

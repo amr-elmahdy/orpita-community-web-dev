@@ -27,7 +27,7 @@
 }
 .gp-records li:hover {
 border-color: color-mix(in srgb, var(--accent-deep) 67%, transparent);
-box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--accent-deep) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent-deep) 27%, transparent), inset 0 1px $c-white-50-a12;
+box-shadow: 0 24px 46px -22px color-mix(in srgb, var(--accent-deep) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent-deep) 22%, transparent), inset 0 1px $c-white-50-a12;
 box-shadow: 0 28px 50px -22px color-mix(in srgb, var(--accent-deep) 87%, transparent), 0 0 34px -6px color-mix(in srgb, var(--accent-deep) 53%, transparent), inset 0 1px $c-white-50-a12;
 animation: gp-ring 1.6s ease-in-out infinite;
 transform: translateY(-3px) scale(1.02);

@@ -113,7 +113,7 @@ body main > #join.closing-connect {
   box-shadow: none;
 }
 #join.closing-connect .closing-path:first-child {
-  background: color-mix(in srgb, color-mix(in srgb, var(--accent-deep) 27%, var(--bg)) 80%, transparent);
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent-deep) 22%, var(--bg)) 80%, transparent);
 }
 #join.closing-connect .closing-path:first-child .orp-roles li {
   background: color-mix(in srgb, var(--ink) 10%, transparent);

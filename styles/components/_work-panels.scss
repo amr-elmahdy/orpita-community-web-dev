@@ -92,7 +92,7 @@ body[data-ui="identity"] .work-panel.orp-ghost {
 
 @include motion-ok {
   .work-panel {
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.35s ease;
   }
 
   main .work-panel:hover {
@@ -134,7 +134,7 @@ body[data-ui="identity"] .work-panel.orp-ghost {
     background: linear-gradient(125deg, $c-white-50-a06, $c-white-50-a02);
     backdrop-filter: blur(26px) saturate(0.8);
     overflow: visible;
-    transition: box-shadow 0.3s, border-color 0.3s;
+    transition: box-shadow 0.35s, border-color 0.3s;
     border-color: $c-white-50-a12;
     box-shadow: inset 0 1px $c-white-50-a04, 0 12px 24px -20px $c-black-950-a53;
   }

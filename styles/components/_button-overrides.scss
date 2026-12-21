@@ -9,7 +9,7 @@
 // One selector each, in the order the sheet resolves them.
 
 :is(main, header, nav) .btn {
-  transition: transform 0.25s ease,
+  transition: transform 0.2s ease,
     translate 0.14s ease,
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -18,7 +18,7 @@
 }
 
 :is(main, header, nav) .btn .link-arrow {
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease;
 }
 
 :is(main, header, nav) .btn:is(:hover, :focus-visible) .link-arrow {
@@ -145,7 +145,7 @@ a.btn:not(.s) {
   width: 16px;
   height: 16px;
   flex: none;
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease;
   translate: none;
 
   @include below-desktop {
@@ -225,7 +225,7 @@ a.btn:not(.s) {
 
   @media (min-width: 1024px) {
     animation: gp-rise 0.8s var(--ease) both;
-    transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
+    transition: transform 0.2s var(--ease), box-shadow 0.25s, border-color 0.25s, background 0.25s;
   }
 
   @include tokens.reduced-motion {
