@@ -8,7 +8,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 170
+      "value": 174
     },
     {
       "id": "files",
@@ -17,7 +17,7 @@
         "kind": "audit",
         "metric": "files"
       },
-      "value": 170
+      "value": 174
     },
     {
       "id": "lines",
@@ -26,7 +26,7 @@
         "kind": "audit",
         "metric": "lines"
       },
-      "value": 15128
+      "value": 15334
     },
     {
       "id": "rules",
@@ -35,7 +35,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2392
+      "value": 2436
     },
     {
       "id": "rules",
@@ -44,7 +44,7 @@
         "kind": "audit",
         "metric": "rules"
       },
-      "value": 2392
+      "value": 2436
     },
     {
       "id": "important",
@@ -53,7 +53,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 0
+      "value": 3
     },
     {
       "id": "important",
@@ -62,7 +62,7 @@
         "kind": "audit",
         "metric": "important"
       },
-      "value": 0
+      "value": 3
     },
     {
       "id": "globalClasses",
@@ -71,7 +71,7 @@
         "kind": "audit",
         "metric": "globalClasses"
       },
-      "value": 578
+      "value": 571
     },
     {
       "id": "duplicateSelectors",
@@ -80,7 +80,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 2
+      "value": 14
     },
     {
       "id": "duplicateSelectors",
@@ -89,7 +89,7 @@
         "kind": "audit",
         "metric": "duplicateSelectors"
       },
-      "value": 2
+      "value": 14
     },
     {
       "id": "componentOwnerFiles",
@@ -97,7 +97,7 @@
       "derive": {
         "kind": "listing"
       },
-      "value": 63
+      "value": 64
     },
     {
       "id": "identityPrefixSelectors",
@@ -228,7 +228,7 @@
         "kind": "fileLines",
         "file": "styles/globals.scss"
       },
-      "value": 118
+      "value": 120
     },
     {
       "id": "globalsUse",
@@ -238,7 +238,7 @@
         "file": "styles/globals.scss",
         "pattern": "^@use"
       },
-      "value": 71
+      "value": 72
     }
   ],
   "exempt": [

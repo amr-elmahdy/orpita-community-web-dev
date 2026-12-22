@@ -7,7 +7,6 @@ the application steps. It is plain TypeScript and JSON, read at build time.
 content/
   types.ts           the shapes: GameEntry, ArticleEntry (with `kind` and `season`), GameFacts, and the Block types that pages are made of
   index.ts           the article registry: `articles`, `getArticle(slug)`, plus `games` and `getGame(slug)` re-exported from games/
-  article-cards.ts   builds the small news cards shown on game pages
   seasons.ts         the seasons, as the Seasons page lists them, with the Season 3 start the countdown reads
   team.ts            team cards on the About page, the Season 2 heads, and the board both pages show
   story.ts           story and news cards, and the timeline milestones

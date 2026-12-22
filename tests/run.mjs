@@ -95,8 +95,8 @@ const active = (page) => page.evaluate(() => { const a = document.activeElement;
   check(`HTML robots is ${INDEXABLE ? 'index' : 'noindex'}`, INDEXABLE ? /<meta name="robots" content="index, ?follow"/.test(html) : /<meta name="robots" content="noindex, ?nofollow"/.test(html));
   check('HTML has canonical', html.includes('<link rel="canonical" href="https://orpita-community.web.app/en/"'));
   check('HTML has og:image 1200x630', html.includes('og:image:width" content="1200"') && html.includes('og:image:height" content="630"'));
-  const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
-  let ok = false; try { ok = JSON.parse(ld[1])['@graph'].length === 3; } catch {}
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+  let ok = false; try { const g = ld.flatMap((m) => { const d = JSON.parse(m[1]); return d['@graph'] || [d]; }); ok = ['Organization','WebSite','WebPage'].every((t) => g.some((n) => n['@type'] === t)); } catch {}
   check('JSON-LD parses (Organization, WebSite, WebPage)', ok);
   check('No inlined base64 assets', !/base64,/.test(html));
   const ids = [...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);

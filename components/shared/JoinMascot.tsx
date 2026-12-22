@@ -8,13 +8,14 @@ import type { Locale } from "@/i18n/config";
  * stopping, and each press pops the next line out of it; the press after the last line makes it
  * fade out for good. The scene lives in lib/mascot/createCardMascot.
  */
-export default function JoinMascot({ messages, locale = "en" }: { messages: readonly string[]; locale?: Locale }) {
+export default function JoinMascot({ messages, locale = "en" }: { messages: readonly { text: string; level: number }[]; locale?: Locale }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(-1);
   const [gone, setGone] = useState(false);
   const [removed, setRemoved] = useState(false);
-  /* Six lines a tier: the character gets louder and shakes harder the longer it cannot stop. */
-  const tier = Math.min(3, Math.floor(Math.max(0, index) / 6) + 1);
+  /* Each line carries its own intensity (0 calm pitch, 4 full rage), so the shake
+     follows the script's mood instead of just counting presses. */
+  const level = (index >= 0 ? messages[index]?.level : undefined) ?? 0;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -54,8 +55,8 @@ export default function JoinMascot({ messages, locale = "en" }: { messages: read
   return (
     <div className={gone ? (removed ? "jm is-gone is-removed" : "jm is-gone") : "jm"}>
       {index >= 0 && !gone && (
-        <p key={index} className={`jm-msg jm-tier-${tier}`} role="status">
-          {messages[index]}
+        <p key={index} className={`jm-msg jm-lvl-${level}`} role="status">
+          {messages[index]?.text}
         </p>
       )}
       <button

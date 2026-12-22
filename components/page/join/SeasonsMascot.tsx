@@ -3,7 +3,7 @@
 /** The same Orpita voxel mascot and materials used by Home's hero, rendered once for Join. */
 import { useEffect, useRef } from "react";
 
-export default function JoinMascot() {
+export default function SeasonsMascot() {
   const hostRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = hostRef.current;

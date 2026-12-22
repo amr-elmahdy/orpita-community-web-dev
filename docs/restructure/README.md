@@ -53,9 +53,9 @@ change as easily as invent one.
 ## Where the numbers stand
 
 Measured by `node scripts/docs-quality.mjs --check`, which fails when one of these drifts from the tree:
-duplicate selectors **<!--n:duplicateSelectors-->2<!--/n:duplicateSelectors-->**,
-files <!--n:files-->170<!--/n:files--> of which <!--n:componentOwnerFiles-->63<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2392<!--/n:rules-->, lines <!--n:lines-->15128<!--/n:lines-->, forced declarations <!--n:important-->0<!--/n:important--> as
-`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->578<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->29<!--/n:identityPrefixSelectors--> selectors
+duplicate selectors **<!--n:duplicateSelectors-->14<!--/n:duplicateSelectors-->**,
+files <!--n:files-->174<!--/n:files--> of which <!--n:componentOwnerFiles-->64<!--/n:componentOwnerFiles--> are component owner files, rules <!--n:rules-->2436<!--/n:rules-->, lines <!--n:lines-->15334<!--/n:lines-->, forced declarations <!--n:important-->3<!--/n:important--> as
+`docs/quality.md` counts them and none added by this stage, class selectors that only a page uses <!--n:globalClasses-->571<!--/n:globalClasses-->, and <!--n:identityPrefixSelectors-->29<!--/n:identityPrefixSelectors--> selectors
 that still carry the `body[data-ui="identity"]` prefix across <!--n:identityPrefixFiles-->13<!--/n:identityPrefixFiles--> files. The paragraph was first stamped against `main`
 at `2616981`. The duplicate queue is empty:
 `duplicates.md` accounts for all 21 it carried at `95cfb59`, 8 held and 13 outstanding, and names where
@@ -95,7 +95,7 @@ commit that says what it did.
   while the rendered value differed. The accent feeds about forty-five `color-mix` glows and borders, so
   it shows on most pages; it is also the whole of the difference seen on `.ab-li:hover` on the about
   page, where the mix percentages are identical on both sides.
-- **Forced declarations**: <!--n:important-->0<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
+- **Forced declarations**: <!--n:important-->3<!--/n:important--> in the built stylesheet, the same number the audit reports. It read 19 built
   against 21 source-side before the dead sweep removed the `.static` forced declaration, which
   `styles/css-budget.json` records. The explanation of the two measurement methods is in `duplicates.md`.
 

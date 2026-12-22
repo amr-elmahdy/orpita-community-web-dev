@@ -2,7 +2,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
-    function validSlug(s) { return s.matches('^[a-z0-9-]{1,60}$'); }
+    // Only the five real games and five real articles can collect ratings/comments;
+    // anything else is a bot inventing pages. Keep in sync with content/games + content/news.
+    function validGameSlug(s) { return s in ['catastrophe','final-notice','one-more-day','rewind','the-last-lantern']; }
+    function validArticleSlug(s) { return s in ['brackeys-game-jam-2026-2','fcai-gd-club-jam-3','gmtk-game-jam-2025','gmtk-game-jam-2026','orpita-mini-game-jam-2026']; }
+    function validSlugFor(k,s) { return k == 'games' ? validGameSlug(s) : validArticleSlug(s); }
+    function validSlug(s) { return validGameSlug(s) || validArticleSlug(s); }
     function validKind(k) { return k in ['games', 'articles']; }
     function score(v) { return v is int && v >= 1 && v <= 5; }
     function ratingPath(s) { return /databases/$(database)/documents/games/$(s)/votes/$(request.auth.uid); }
@@ -107,6 +112,20 @@ service cloud.firestore {
              : next.diff(old).affectedKeys().hasAny(['name','text','avatar']))
         && !exists(hp) && getAfter(hp).data.snapshot == old && getAfter(hp).data.savedAt == request.time;
     }
+    // Anonymous analytics events: create-only with strict shape; only the owner reads.
+    match /analytics/{id} {
+      allow read: if signed() && request.auth.token.email == 'amrelmahdy001@gmail.com'
+        && request.auth.token.email_verified == true;
+      allow create: if request.resource.data.keys().hasOnly(['type','path','lang','vid','track','dur','createdAt'])
+        && request.resource.data.type in ['pageview','click','session']
+        && request.resource.data.path is string && request.resource.data.path.size() <= 120
+        && request.resource.data.lang in ['en','ar']
+        && request.resource.data.vid is string && request.resource.data.vid.size() >= 8 && request.resource.data.vid.size() <= 64
+        && (!('track' in request.resource.data) || (request.resource.data.track is string && request.resource.data.track.size() <= 60))
+        && (!('dur' in request.resource.data) || (request.resource.data.dur is int && request.resource.data.dur >= 0 && request.resource.data.dur <= 3600))
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
     match /games/{slug} {
       allow read: if validSlug(slug);
       allow create, update: if signed() && validSlug(slug) && !exists(ratingPath(slug))
@@ -121,27 +140,27 @@ service cloud.firestore {
       }
     }
     match /{kind}/{slug}/commenters/{uid} {
-      allow get: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug);
+      allow get: if signed() && request.auth.uid == uid && validKind(kind) && validSlugFor(kind,slug);
       allow list, delete: if false;
-      allow create: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug)
+      allow create: if signed() && request.auth.uid == uid && validKind(kind) && validSlugFor(kind,slug)
         && validMarker(uid,request.resource.data) && markerCreate(kind,slug,uid,request.resource.data);
-      allow update: if signed() && request.auth.uid == uid && validKind(kind) && validSlug(slug)
+      allow update: if signed() && request.auth.uid == uid && validKind(kind) && validSlugFor(kind,slug)
         && validMarker(uid,request.resource.data) && markerUpdate(kind,slug,uid,resource.data,request.resource.data);
     }
     match /{kind}/{slug}/comments/{cid} {
       // Queries must filter hidden == false. Owners can also look up their own tombstone.
-      allow get: if validKind(kind) && validSlug(slug)
+      allow get: if validKind(kind) && validSlugFor(kind,slug)
         && (resource == null || (signed() && resource.data.uid == request.auth.uid) || resource.data.hidden == false);
-      allow list: if validKind(kind) && validSlug(slug) && resource.data.hidden == false;
-      allow create: if signed() && validKind(kind) && validSlug(slug)
+      allow list: if validKind(kind) && validSlugFor(kind,slug) && resource.data.hidden == false;
+      allow create: if signed() && validKind(kind) && validSlugFor(kind,slug)
         && validComment(kind,slug,request.resource.data)
         && markerStamped(kind,slug,cid) && getAfter(markerPath(kind,slug,request.auth.uid)).data.active == true;
-      allow update: if signed() && validKind(kind) && validSlug(slug)
+      allow update: if signed() && validKind(kind) && validSlugFor(kind,slug)
         && (ownerChange(kind,slug,cid) || reactionMatches(kind,slug,cid));
       allow delete: if false;
       match /history/{version} {
         allow read,update,delete: if false;
-        allow create: if signed() && validKind(kind) && validSlug(slug)
+        allow create: if signed() && validKind(kind) && validSlugFor(kind,slug)
           && request.resource.data.keys().hasOnly(['snapshot','savedAt'])
           && request.resource.data.savedAt == request.time
           && request.resource.data.snapshot == get(commentPath(kind,slug,cid)).data
@@ -154,14 +173,14 @@ service cloud.firestore {
       match /votes/{uid} {
         allow get: if signed() && request.auth.uid == uid;
         allow list: if false;
-        allow create: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+        allow create: if signed() && validKind(kind) && validSlugFor(kind,slug) && request.auth.uid == uid
           && request.resource.data.keys().hasOnly(['v','createdAt'])
           && request.resource.data.v is int && request.resource.data.v in [1,-1]
           && request.resource.data.createdAt == request.time && reactionMatches(kind,slug,cid);
-        allow update: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+        allow update: if signed() && validKind(kind) && validSlugFor(kind,slug) && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v'])
           && request.resource.data.v is int && request.resource.data.v in [1,-1] && reactionMatches(kind,slug,cid);
-        allow delete: if signed() && validKind(kind) && validSlug(slug) && request.auth.uid == uid
+        allow delete: if signed() && validKind(kind) && validSlugFor(kind,slug) && request.auth.uid == uid
           && reactionMatches(kind,slug,cid);
       }
     }

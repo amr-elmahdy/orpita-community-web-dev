@@ -7,7 +7,7 @@
   opacity: 0;
 }
 .ar-rise.in {
-  animation: gp-rise 0.7s var(--ease-soft) var(--d, 0ms) backwards;
+  animation: gp-rise 0.45s var(--ease-soft) var(--d, 0ms) backwards;
 }
 @include reduced-motion {
   .ar-rise:not(.in) {

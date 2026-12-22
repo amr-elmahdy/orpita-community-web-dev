@@ -65,13 +65,33 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
     };
   }, [sections]);
 
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const contentsBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!sheetOpen) return;
+    const contentsEl = contentsBtn.current;
+    sheetRef.current?.querySelector<HTMLElement>(".ar-sheet-close")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSheetOpen(false);
+      if (e.key === "Tab") {
+        const focusable = Array.from(sheetRef.current?.querySelectorAll<HTMLElement>("button,a[href]") ?? []).filter((el) => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
     };
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    return () => {
+      removeEventListener("keydown", onKey);
+      contentsEl?.focus();
+    };
   }, [sheetOpen]);
 
   /* The docked mobile bar steps aside once the footer arrives, so it never sits on top of it. */
@@ -179,7 +199,7 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
           {game && (
             <a className="ar-rail-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
               {t.play(game.title)}
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
             </a>
           )}
         </div>
@@ -187,7 +207,7 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
 
       <div className={footerVisible ? "ar-mobilebar is-hidden" : "ar-mobilebar"} aria-hidden={footerVisible}>
         {sections.length > 0 && (
-          <button type="button" className="ar-mobilebar-btn" onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
+          <button type="button" ref={contentsBtn} className="ar-mobilebar-btn" onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
             {t.contents}
           </button>
         )}
@@ -203,7 +223,7 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
 
       {sheetOpen && (
         <div className="ar-sheet-backdrop" onClick={() => setSheetOpen(false)}>
-          <div className="ar-sheet" role="dialog" aria-modal="true" aria-label={t.articleContents} onClick={(e) => e.stopPropagation()}>
+          <div ref={sheetRef} className="ar-sheet" role="dialog" aria-modal="true" aria-label={t.articleContents} onClick={(e) => e.stopPropagation()}>
             <div className="ar-sheet-top">
               <h2 className="ar-rail-head">{t.onThisPage}</h2>
               <button type="button" className="ar-sheet-close" onClick={() => setSheetOpen(false)} aria-label={t.closeContents}>

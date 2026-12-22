@@ -31,7 +31,7 @@ export default function Hero({ locale, messages }: { locale: string; messages: M
         </h1>
         <p className="h9-desc">{t.desc}</p>
         <div className="acts h9-acts">
-          <Button variant="primary" href={`/${locale}/join/`}>
+          <Button variant="primary" href={`/${locale}/join/`} dataTrack="hero-join">
             {t.join} <Arrow />
           </Button>
           <Button variant="secondary" href="#games">

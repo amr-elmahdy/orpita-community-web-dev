@@ -25,7 +25,7 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   return (
     <>
-      <PageShell locale={locale} messages={messages} background={false}>
+      <PageShell locale={locale} messages={messages} path="under-construction/" background={false}>
         <span
           className="hero9"
           style={{ display: "none" }}

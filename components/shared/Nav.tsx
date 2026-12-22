@@ -77,7 +77,7 @@ export default function Nav({
 
         <div className="nr">
           <a
-            className="orp-lang"
+            className="orp-lang" data-locale-choice={otherLocale}
             href={otherHref}
             hrefLang={otherLocale}
             lang={otherLocale}
@@ -90,6 +90,7 @@ export default function Nav({
             <Arrow />
           </Button>
         </div>
+        <span className="orp-beta">{locale === "ar" ? "بث تجريبي" : "Beta preview"}</span>
       </nav>
 
       <div className="orp-sheet" id="orp-sheet" role="dialog" aria-modal="true" aria-label={locale === "ar" ? "القايمة" : "Menu"}>

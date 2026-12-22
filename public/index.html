@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orpita Community</title>
+    <meta name="description" content="Orpita is an Egyptian volunteer game development community. / أوربيتا مجتمع مصري تطوعي لتطوير الألعاب." />
+    <link rel="canonical" href="https://orpita-community.web.app/en/" />
+    <link rel="alternate" hreflang="en" href="https://orpita-community.web.app/en/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://orpita-community.web.app/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://orpita-community.web.app/en/" />
+    <meta name="robots" content="noindex, follow" />
+    <script>
+      // Root language detection: Arabic browsers go to /ar/, everyone else to /en/.
+      // A saved explicit choice (set when a visitor uses the language switch) wins.
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("orpita-locale");
+          if (saved === "ar" || saved === "en") {
+            window.location.replace("/" + saved + "/");
+            return;
+          }
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        var arabic = langs.some(function (l) { return /^ar($|[-_])/i.test(l); });
+        window.location.replace(arabic ? "/ar/" : "/en/");
+      })();
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0629; color: #f5f0f8; font-family: system-ui, sans-serif; text-align: center; }
+      a { color: #c9b8ff; margin: 0 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Orpita Community</p>
+      <p><a href="/en/" hreflang="en">English</a> <a href="/ar/" hreflang="ar-EG" lang="ar">العربية</a></p>
+    </main>
+  </body>
+</html>

@@ -10,8 +10,8 @@ const COPY = {
     intro: "Market studies and a closer look at what players want from the games we make.",
   },
   ar: {
-    title: "أبحاث صناعة الألعاب",
-    intro: "دراسات سوق وبصّة أقرب على اللاعبين عايزين إيه من الألعاب اللي بنعملها.",
+    title: "أبحاث الألعاب",
+    intro: "دراسات سوق ونظرة أقرب على اللاعبين عايزين إيه من الألعاب اللي بنعملها.",
   },
 };
 
@@ -24,7 +24,7 @@ export default function ResearchPage({ locale, messages }: { locale: Locale; mes
   const copy = COPY[locale];
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp gm rs">
+      <PageShell locale={locale} messages={messages} path="game-research/" mainClassName="cp gm rs">
         <PageHero locale={locale} title={copy.title}>
             <p className="gm-intro">{copy.intro}</p>
           </PageHero>

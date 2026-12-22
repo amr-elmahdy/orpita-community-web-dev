@@ -53,8 +53,18 @@
 
   // Directional arrows point the other way.
   .orp-sh-join svg,
-  .btn svg {
+  .btn svg,
+  .gm-arrow svg {
     transform: scaleX(-1);
+  }
+
+  // Article wide media breaks toward the panel in RTL; keep it in the column.
+  @media (min-width: 1100px) {
+    .ar-body > .ar-image-wide,
+    .ar-body > .ar-photos,
+    .ar-body > .ar-steps {
+      width: 100%;
+    }
   }
 
   // Latin/numeric runs inside Arabic copy stay readable.

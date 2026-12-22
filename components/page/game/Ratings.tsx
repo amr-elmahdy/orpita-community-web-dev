@@ -33,15 +33,15 @@ const copy = {
     jam: "الجام",
     general: "عام",
     average: (n: number) => `متوسط ${n} فئات من الجام`,
-    top: (value: number) => `أعلى ${value}%`,
+    top: (value: number) => `من أعلى ${value}٪`,
     overallIn: (name: string) => `إجمالي في ${name}`,
-    rankOf: (rank: string, entries: string) => `#${rank} من ${entries} مشاركة`,
+    rankOf: (rank: string, entries: string) => `المركز ${rank} من ${entries} مشاركة`,
     detail: (entries: string) => `من ${entries} مشاركة`,
     generalRatings: "التقييمات العامة",
     noRatings: "لسه مفيش تقييمات",
     count: (n: string) => `${n} تقييم`,
     playerRatings: "تقييمات اللاعبين هتظهر هنا أول ما الناس تبدأ تقيم اللعبة دي.",
-    cats: { fun: "المتعة", gameplay: "أسلوب اللعب", creativity: "الإبداع", audio: "الصوت", visuals: "البصريات" } as Record<string, string> | null,
+    cats: { fun: "المتعة", gameplay: "أسلوب اللعب", creativity: "الإبداع", audio: "الصوت", visuals: "الشكل والفن" } as Record<string, string> | null,
   },
 };
 
@@ -72,7 +72,8 @@ export default function Ratings({ slug, facts, jam, messages, locale = "en" }: {
     if (tab !== "general" || !near) return; // Firebase is only loaded once the General view is opened and in reach
     let live = true;
     setGeneralState("loading");
-    loadGeneralRatings(slug).then(
+    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000));
+    Promise.race([loadGeneralRatings(slug), timeout]).then(
       (g) => {
         if (!live) return;
         setGeneral(g);
@@ -239,7 +240,7 @@ export default function Ratings({ slug, facts, jam, messages, locale = "en" }: {
               </b>
             </div>
             <small>{general ? t.count(formatNumber(general.count), general.count === 1) : t.noRatings}</small>
-            {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
+            {!general && <span className="gp-overall-rank is-quiet">{locale === "ar" ? t.playerRatings : "Player ratings will appear here once people start rating this game."}</span>}
           </div>
         </div>
       )}

@@ -59,6 +59,16 @@ export default function NavBehaviour() {
       if (event.matches && isOpen()) closeSheet();
     };
 
+    /* Remember an explicit language-switch choice so the root page honours it. */
+    const onLangChoice = (event: Event) => {
+      const choice = (event.currentTarget as HTMLElement).dataset.localeChoice;
+      try {
+        if (choice) window.localStorage.setItem("orpita-locale", choice);
+      } catch {}
+    };
+    const langLink = document.querySelector<HTMLElement>("nav .orp-lang");
+    langLink?.addEventListener("click", onLangChoice);
+
     button.addEventListener("click", onButton);
     sheet.querySelector(".orp-sh-x")?.addEventListener("click", onClose);
     sheet.addEventListener("click", onSheetClick);
@@ -67,6 +77,7 @@ export default function NavBehaviour() {
     wide.addEventListener("change", onWide);
 
     return () => {
+      langLink?.removeEventListener("click", onLangChoice);
       button.removeEventListener("click", onButton);
       sheet.querySelector(".orp-sh-x")?.removeEventListener("click", onClose);
       sheet.removeEventListener("click", onSheetClick);

@@ -47,7 +47,7 @@ const copy = {
     title: "التعليقات",
     prev: "التعليقات اللي قبل",
     next: "التعليقات اللي بعد",
-    empty: "لسه مفيش تعليقات. قيم اللعبة وخليك أول واحد يعلق.",
+    empty: "لسه مفيش تعليقات. قيّم اللعبة وخليك أول واحد يعلق.",
     loading: "بنحمل التعليقات",
     loadError: "التعليقات معرفتش تتحمل.",
     retry: "جرب تاني",
@@ -210,7 +210,9 @@ export default function Comments({
   const track = useRef<HTMLUListElement>(null);
   const paused = useRef(false);
   const load = useCallback(() => {
-    loadComments(slug).then(
+    /* A hung Firestore read must not leave skeletons forever: fail to the retry state. */
+    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000));
+    Promise.race([loadComments(slug), timeout]).then(
       (cs) => {
         setItems(cs);
         setFailed(false);
@@ -247,8 +249,11 @@ export default function Comments({
       const ul = track.current;
       if (!ul || paused.current) return;
       const step = (ul.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? 320;
-      const end = ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 4;
-      ul.scrollTo({ left: end ? 0 : ul.scrollLeft + step + 16, behavior: "smooth" });
+      const rtl = getComputedStyle(ul).direction === "rtl";
+      const pos = Math.abs(ul.scrollLeft);
+      const end = pos + ul.clientWidth >= ul.scrollWidth - 4;
+      const target = end ? 0 : pos + step + 16;
+      ul.scrollTo({ left: rtl ? -target : target, behavior: "smooth" });
     }, 5000);
     return () => clearInterval(t);
   }, [items]);
@@ -256,7 +261,9 @@ export default function Comments({
   if (!commentsConfigured) return null;
   const scroll = (dir: number) => {
     const ul = track.current;
-    if (ul) ul.scrollBy({ left: dir * (ul.clientWidth * 0.8), behavior: "smooth" });
+    if (!ul) return;
+    const rtl = getComputedStyle(ul).direction === "rtl";
+    ul.scrollBy({ left: (rtl ? -dir : dir) * (ul.clientWidth * 0.8), behavior: "smooth" });
   };
   return (
     <section ref={root} className="wrap gp-comments" aria-label={t.title}>
@@ -264,8 +271,8 @@ export default function Comments({
         <h2>{t.title}</h2>
         {items && items.length > 1 && (
           <span className="gp-comments-arrows">
-            <button type="button" onClick={() => scroll(-1)} aria-label={t.prev}>‹</button>
-            <button type="button" onClick={() => scroll(1)} aria-label={t.next}>›</button>
+            <button type="button" onClick={() => scroll(-1)} aria-label={t.prev}>{locale === "ar" ? "›" : "‹"}</button>
+            <button type="button" onClick={() => scroll(1)} aria-label={t.next}>{locale === "ar" ? "‹" : "›"}</button>
           </span>
         )}
       </div>

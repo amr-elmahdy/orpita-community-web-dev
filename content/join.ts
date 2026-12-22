@@ -67,6 +67,14 @@ export const faqs: Record<Locale, Faq[]> = {
     a: "A set of questions you answer online, on your own, right after you send the form. It shows us how you work through a problem you have not seen before. There is nothing to study for it.",
   },
   {
+    q: "How old do I need to be?",
+    a: "You need to be 13 or older to comment or join the Discord server. If you are under 18, you take part in events with a guardian's consent.",
+  },
+  {
+    q: "Not ready to apply yet?",
+    a: "Come hang out on our Discord first. Meet the community, see the games, and apply when the timing feels right.",
+  },
+  {
     q: "When does the next season start?",
     a: "Season 3 starts on 15 January 2027.",
   },
@@ -91,6 +99,14 @@ export const faqs: Record<Locale, Faq[]> = {
     {
       q: "الاختبار اللي بعد الفورم شكله إيه؟",
       a: "شوية أسئلة بتجاوب عليها أونلاين لوحدك، على طول بعد ما تبعت الفورم. بيورينا بتفكر إزاي في مشكلة ما شفتهاش قبل كده. مفيش حاجة تذاكرها، ما تقلقش.",
+    },
+    {
+      q: "لازم يكون عندي كام سنة؟",
+      a: "لازم يكون عندك 13 سنة أو أكتر عشان تعلق أو تنضم لسيرفر Discord. ولو عندك أقل من 18 سنة، مشاركتك في الفعاليات بتكون بموافقة ولي أمرك.",
+    },
+    {
+      q: "لسه مش جاهز تقدم؟",
+      a: "تعالى اقعد معانا على Discord الأول. اتعرف على المجتمع وشوف الألعاب، وقدم لما التوقيت يناسبك.",
     },
     {
       q: "السيزون الجاي بيبدأ إمتى؟",

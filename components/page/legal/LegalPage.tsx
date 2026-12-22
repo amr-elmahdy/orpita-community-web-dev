@@ -28,13 +28,15 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
   const appCheckEnabled = Boolean(process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY?.trim());
   const t = COPY[locale];
   return (
-    <PageShell locale={locale} messages={messages} mainClassName="cp gm privacy-page">
+    <PageShell locale={locale} messages={messages} path="legal/" mainClassName="cp gm privacy-page">
       <PageHero locale={locale} title={t.title}>
         <p>{t.lead}</p>
       </PageHero>
-      <nav className="wrap" aria-label={t.sectionsLabel}>
-        <a href="#terms">{t.terms}</a> · <a href="#privacy">{t.privacy}</a> · <a href="#code-of-conduct">{t.codeOfConduct}</a>
-      </nav>
+      <div className="wrap privacy-anchors" role="navigation" aria-label={t.sectionsLabel}>
+        <a href="#terms">{t.terms}</a>
+        <a href="#privacy">{t.privacy}</a>
+        <a href="#code-of-conduct">{t.codeOfConduct}</a>
+      </div>
       {locale === "ar" ? (
         <>
       <div className="wrap privacy-content" id="terms"><h2>شروط الاستخدام</h2>
@@ -45,13 +47,13 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
             <p>الموقع متقدم زي ما هو. الصفحات والألعاب والمميزات ممكن تتغير، وحاجة ممكن تبقى مش متاحة وإحنا شغالين عليها.</p>
           </section>
           <section><h2>التقييمات والتعليقات</h2>
-            <p>تقييم لعبة أو كتابة تعليق بيعمل حساب مجهول عشوائي في المتصفح بتاعك، زي ما هو موصوف في صفحة الخصوصية. بنحتفظ بتقييم واحد لكل لعبة. التعليقات واسم العرض اللي بتختاره والأفاتار بتاعك ممكن يظهروا لزوار تانيين.</p>
+            <p>تقييم لعبة أو كتابة تعليق بيعمل حساب مجهول عشوائي في المتصفح بتاعك، زي ما هو موصوف في قسم الخصوصية تحت. بنحتفظ بتقييم واحد لكل لعبة. التعليقات واسم العرض اللي بتختاره والصورة بتاعتك ممكن يظهروا لزوار تانيين.</p>
             <p>اكتب بطريقة تبقى مبسوط لو أي حد قراها. ما تنشرش معلومات خاصة عنك أو عن أي حد تاني.</p>
           </section>
           <section><h2>تعليقاتك بتفضل بتاعتك</h2>
             <p>إنت بتفضل صاحب اللي بتكتبه. ولما تنشر، إنت بتسمحلنا نعرض التعليق ده على الموقع، ونحتفظ بيه في سجلاتنا، ونشيله لو كسر الشروط دي أو قواعد السلوك.</p>
             <p>إحنا مش بنوعد نحتفظ بأي تعليق. تعليق ممكن يتشال، وصفحة أو الموقع كله ممكن يقفل، من غير إشعار.</p>
-            <p>تقدر تطلب شيل تعليق بإنك تبعت إيميل على <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. بنرد على طلب الشيل في خلال 7 أيام.</p>
+            <p>تقدر تطلب شيل تعليق بإنك تبعت إيميل على (<a href={`mailto:${SITE.email}`}>{SITE.email}</a>). بنرد على طلب الشيل في خلال 7 أيام.</p>
           </section>
           <section><h2>سلوك المجتمع</h2>
             <p><a href="#code-of-conduct">قواعد السلوك</a> بتتطبق على التعليقات هنا، وعلى سيرفر Discord، وعلى فعاليات المجتمع. كسرها ممكن يؤدي لشيل تعليق أو سحب الوصول.</p>
@@ -67,7 +69,7 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
             <p>الشروط دي بيحكمها قانون مصر. وأي نزاع عليها بيتحل في محاكم إسكندرية.</p>
           </section>
           <section><h2>التغييرات والأسئلة</h2>
-            <p>الشروط دي ممكن تتغير والموقع بيكبر. النسخة الحالية دايمًا على الصفحة دي. ولو حاجة هنا مش واضحة، ابعت إيميل على <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+            <p>الشروط دي ممكن تتغير والموقع بيكبر. النسخة الحالية دايمًا على الصفحة دي. ولو حاجة هنا مش واضحة، ابعت إيميل على (<a href={`mailto:${SITE.email}`}>{SITE.email}</a>).</p>
           </section>
       </div>
       <div className="wrap privacy-content" id="privacy"><h2>الخصوصية</h2>
@@ -76,7 +78,7 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
           <p>بنستخدم الحساب ده عشان نحد التقييمات بتقييم واحد لكل لعبة ونربط تعليقاتك وتصويتك على التعليقات بنفس الحساب. مسح بيانات المتصفح، أو التصفح الخاص، أو تغيير المتصفح ممكن يديلك حساب جديد.</p>
         </section>
         <section><h2>التعليقات باينة لزوار تانيين</h2>
-          <p>بنخزن الاسم والتعليق والأفاتار الجاهز اللي بتختاره، مع وقت النشر. تعليقك واسمك والأفاتار بتاعك ممكن يظهروا على الموقع. وتعليق اللعبة ممكن يبين تقييمك كمان.</p>
+          <p>بنخزن الاسم والتعليق والصورة الجاهزة اللي بتختارها، مع وقت النشر. تعليقك واسمك والصورة بتاعتك ممكن يظهروا على الموقع. وتعليق اللعبة ممكن يبين تقييمك كمان.</p>
           <p>ما تحطش معلومات خاصة في تعليق. تقدر تختار اسم عرض بدل اسمك الحقيقي.</p>
         </section>
         <section><h2>بنفتكر اسمك</h2>
@@ -85,17 +87,17 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
         <section><h2>خدمات Google والحماية من البوتات</h2>
           <p>بنستخدم Google Firebase عشان نستضيف الموقع ونخزن التقييمات والتعليقات والحسابات المجهولة.</p>
           {appCheckEnabled
-            ? <p>بنستخدم Google reCAPTCHA عشان نساعد نحمي التقييمات والتعليقات من البوتات. Google ممكن تعالج معلومات عن المتصفح والاتصال بتاعك، بما فيها عنوان الـIP بتاعك، عشان الحماية دي.</p>
+            ? <p>بنستخدم Google reCAPTCHA عشان نساعد نحمي التقييمات والتعليقات من البوتات. Google ممكن تعالج معلومات عن المتصفح والاتصال بتاعك، بما فيها عنوان IP بتاعك، عشان الحماية دي.</p>
             : <p>حماية Google reCAPTCHA من البوتات بتتجهز بس لسه مش شغالة في النسخة التجريبية دي.</p>}
           <p>اقرا <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> و<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">شروط الخدمة</a> بتاعة Google عشان تعرف خدماتها بتتعامل مع المعلومات إزاي.</p>
         </section>
         <section><h2>إيه اللي مش بنجمعه</h2>
-          <p>كود الموقع بتاعنا مش بيخزن عنوان الـIP بتاعك ومش بيعمل بصمة جهاز. الموقع حاليًا مش بيستخدم أداة تحليلات. الكلام ده مش معناه إن الخدمات اللي بتشغل الموقع أو بتحميه مش بتعالج أي معلومات اتصال.</p>
+          <p>كود الموقع بتاعنا مش بيخزن عنوان IP بتاعك ومش بيعمل بصمة جهاز. الموقع بيستخدم تحليلات بسيطة من عندنا: رقم زائر عشوائي بيتحفظ في متصفحك، وبيتسجل الصفحات اللي اتفتحت والأزرار اللي اتداس عليها ومدة الزيارة، من غير أي بيانات شخصية. الرقم ده مش مربوط باسمك ولا بإيميلك، والبيانات بيقراها صاحب الموقع بس. الكلام ده مش معناه إن الخدمات اللي بتشغل الموقع أو بتحميه مش بتعالج أي معلومات اتصال. صفحة الرئيسية بتطلب بيانات عامة من Discord (عدد الأعضاء اللي أونلاين) عشان تعرضها، وفيديوهات YouTube بتتضمّن بنطاق youtube-nocookie، فالمتصفح بتاعك بيكلم الخدمتين دول مباشرة لما الصفحات دي تتحمّل.</p>
         </section>
         <section><h2>اختياراتك</h2>
           {process.env.NEXT_PUBLIC_COMMENT_LIFECYCLE === "true" && <p>طول ما المتصفح ده لسه عارف حسابك، تقدر تعدل أو تمسح تعليقك. التعليق الممسوح مش بيبان على الموقع تاني ومش تقدر ترجعه. ممكن نفضل محتفظين بالتعليقات الممسوحة والنسخ اللي قبلها في سجلاتنا. وهي مش متاحة لزوار تانيين عن طريق الموقع. بعد المسح، تقدر تكتب تعليق جديد على الصفحة دي. تعليق واحد بس من حسابك بيبان على صفحة في نفس الوقت.</p>}
           <p>تقدر تتصفح من غير ما تقيم أو تعلق. تقدر تشيل الحساب المجهول المحفوظ والاسم المفتكر بمسح بيانات الموقع ده في المتصفح بتاعك. ده مش بيشيل التقييمات أو التعليقات اللي متخزنة عندنا خلاص.</p>
-          <p>عشان تسأل عن بياناتك أو تطلب شيل تعليق، ابعت إيميل على <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. حط لينك الصفحة وتفاصيل كفاية عشان نلاقي التعليق. ممكن نحتاج معلومات أكتر عشان نتحقق من الطلب.</p>
+          <p>عشان تسأل عن بياناتك أو تطلب شيل تعليق، ابعت إيميل على (<a href={`mailto:${SITE.email}`}>{SITE.email}</a>). حط لينك الصفحة وتفاصيل كفاية عشان نلاقي التعليق. ممكن نحتاج معلومات أكتر عشان نتحقق من الطلب.</p>
         </section>
       </div>
       <div className="wrap privacy-content" id="code-of-conduct"><h2>قواعد السلوك</h2>
@@ -190,7 +192,7 @@ export default function LegalPage({ locale, messages }: { locale: Locale; messag
           <p>Read Google&apos;s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> for how its services handle information.</p>
         </section>
         <section><h2>What we do not collect</h2>
-          <p>Our site code does not store your IP address or create a device fingerprint. The site does not currently use an analytics tool. These statements do not mean that the services used to run or protect the site process no connection information.</p>
+          <p>Our site code does not store your IP address or create a device fingerprint. The site uses simple first-party analytics: a random visitor id stored in your browser, recording pages opened, buttons clicked and visit duration, with no personal data. The id is not linked to your name or email, and only the site owner can read the data. These statements do not mean that the services used to run or protect the site process no connection information. The home page requests public data from Discord (how many members are online) to display it, and YouTube videos are embedded through youtube-nocookie, so your browser contacts both services directly when those pages load.</p>
         </section>
         <section><h2>Your choices</h2>
           {process.env.NEXT_PUBLIC_COMMENT_LIFECYCLE === "true" && <p>While this browser still recognizes your account, you can edit or delete your own comment. A deleted comment is no longer shown on the site and you cannot bring it back. We may still keep deleted comments and earlier versions in our records. They are not available to other visitors through the site. After deleting, you can write a new comment on that page. Only one comment from your account is visible on a page at a time.</p>}

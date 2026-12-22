@@ -13,7 +13,7 @@ const COPY: Record<Locale, { title: string; bestOf: (label: string) => string; a
   ar: {
     title: "أحسن أعضاء",
     bestOf: (label) => `أحسن عضو في ${label}`,
-    alt: (name, track, label) => `${name}، ${track} - بوستر أفضل أعضاء ${label}`,
+    alt: (name, track, label) => `${name}، ${track} - بوستر أحسن أعضاء ${label}`,
   },
 };
 

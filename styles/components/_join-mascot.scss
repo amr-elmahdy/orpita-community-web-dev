@@ -111,25 +111,40 @@
   }
 }
 
-/* Louder as it goes: a size and a weight step each six lines, and a harder shake. The tier class
-   doubles up with .jm-msg so it outranks the card's own paragraph size. */
-#join .closing-path .jm-msg.jm-tier-1 {
+/* Intensity follows the script, not the press count: level 0 is the calm sales pitch
+   (no shake at all), 4 is full rage. Size, weight, shake amplitude and speed step together. */
+#join .closing-path .jm-msg.jm-lvl-0 {
   font-size: $fs-2xs;
   font-weight: 400;
+  animation: jm-pop 0.24s steps(3, end) 1;
 }
 
-#join .closing-path .jm-msg.jm-tier-2 {
-  font-size: $fs-base;
+#join .closing-path .jm-msg.jm-lvl-1 {
+  font-size: $fs-2xs;
+  font-weight: 500;
+  --jm-sx: 0.4px;
+  animation-duration: 0.38s;
+}
+
+#join .closing-path .jm-msg.jm-lvl-2 {
+  font-size: $fs-xs;
   font-weight: 600;
-  --jm-sx: 0.9px;
-  animation-duration: 0.28s;
+  --jm-sx: 0.8px;
+  animation-duration: 0.3s;
 }
 
-#join .closing-path .jm-msg.jm-tier-3 {
-  font-size: $fs-md;
+#join .closing-path .jm-msg.jm-lvl-3 {
+  font-size: $fs-base;
   font-weight: 700;
-  --jm-sx: 1.3px;
-  animation-duration: 0.22s;
+  --jm-sx: 1.2px;
+  animation-duration: 0.24s;
+}
+
+#join .closing-path .jm-msg.jm-lvl-4 {
+  font-size: $fs-md;
+  font-weight: 800;
+  --jm-sx: 1.8px;
+  animation-duration: 0.18s;
 }
 
 @include reduced-motion {
