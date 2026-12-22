@@ -71,7 +71,7 @@ export default function FeaturedSlider<T extends SlideItem>({ items, imageOf, re
                 aria-roledescription={locale === "ar" ? "شريحة" : "slide"}
                 aria-label={locale === "ar" ? `${cur + 1} من ${n}` : `${cur + 1} of ${n}`}
               >
-                <img className="gm-slide-bg" src={image.src} width={image.width} height={image.height} alt="" loading="eager" decoding="async" />
+                <img className="gm-slide-bg" src={image.src} width={image.width} height={image.height} alt="" loading={i === 1 ? "eager" : "lazy"} fetchPriority={i === 1 ? "high" : "low"} decoding="async" />
                 {renderSlide(item)}
               </article>
             );

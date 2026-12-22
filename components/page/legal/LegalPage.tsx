@@ -14,7 +14,7 @@ const COPY = {
     codeOfConduct: "Code of Conduct",
   },
   ar: {
-    title: "القانوني",
+    title: "الشروط والخصوصية",
     lead: "شروط الاستخدام والخصوصية وقواعد السلوك، كلهم في مكان واحد.",
     sectionsLabel: "أقسام الصفحة القانونية",
     terms: "شروط الاستخدام",

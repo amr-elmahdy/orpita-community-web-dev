@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { empty: "No comments yet. Be the first to leave one.", leave: "Leave a comment", title: "Read it?", line: "Leave a comment." },
-  ar: { empty: "لسه مفيش تعليقات. كن أول واحد يسيب تعليق.", leave: "سيب تعليق", title: "قريته؟", line: "سيب تعليق." },
+  ar: { empty: "لسه مفيش تعليقات. خليك أول واحد يعلق.", leave: "قولنا رأيك", title: "خلصت قراية؟", line: "قولنا رأيك." },
 };
 
 /**

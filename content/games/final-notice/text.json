@@ -12,7 +12,7 @@
     "badges": [
       "Visual novel"
     ],
-    "description": "Final Notice is a story-driven visual novel made in Unity for the Spooktober 8th Annual Visual Novel Jam (September 2026), where every entry is built around spooky and Halloween themes. Play it in your browser.",
+    "description": "Final Notice is a spooky, story-driven visual novel made in Unity for Spooktober Visual Novel Jam 2026. Play it in your browser.",
     "summary": "A quiet visual novel about people and kindness.",
     "about": [
       {
@@ -50,22 +50,22 @@
     "card": {
       "jam": "Spooktober VN Jam 2026",
       "brief": "حكاية هادية، بتتحكي محادثة ورا محادثة.",
-      "lead": "رواية مرئية هادية عن الناس والطيبة.",
+      "lead": "فيجوال نوفل هادية عن الناس والطيبة.",
       "published": "سبتمبر 2026",
       "emptyJamNote": "مشاركة في جام روايات مرئية."
     },
-    "tagline": "رواية مرئية بتعتمد على الحكاية.",
+    "tagline": "فيجوال نوفل بتعتمد على الحكاية.",
     "badges": [
-      "رواية مرئية"
+      "فيجوال نوفل"
     ],
-    "description": "Final Notice رواية مرئية بتعتمد على الحكاية، اتعملت بـ Unity عشان Spooktober 8th Annual Visual Novel Jam (سبتمبر 2026)، وكل المشاركات فيه حوالين أجواء الرعب والهالوين. العبها في المتصفح بتاعك.",
-    "summary": "رواية مرئية هادية عن الناس والطيبة.",
+    "description": "Final Notice فيجوال نوفل مرعبة بتعتمد على الحكاية، اتعملت بـ Unity عشان Spooktober Visual Novel Jam 2026. العبها في المتصفح بتاعك.",
+    "summary": "فيجوال نوفل هادية عن الناس والطيبة.",
     "about": [
       {
         "type": "text",
         "heading": "عن اللعبة",
         "paragraphs": [
-          "Final Notice رواية مرئية عملها Orpita Community عشان Spooktober Visual Novel Jam، وكل المشاركات فيه حوالين أجواء الرعب والهالوين. وتتلعب في المتصفح."
+          "Final Notice فيجوال نوفل عملها Orpita Community عشان Spooktober Visual Novel Jam، وكل المشاركات فيه حوالين أجواء الرعب والهالوين. وتتلعب في المتصفح."
         ]
       },
       {

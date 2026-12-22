@@ -12,6 +12,7 @@ import Ticker from '@/components/home/Ticker';
 import WhoWeAre from '@/components/page/about/WhoWeAre';
 import { isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n';
+import { homePageJsonLd } from '@/lib/schema';
 import '@/styles/routes/home.scss';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,6 +21,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const messages = getMessages(locale);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd(locale, messages)) }} />
       <a className="skip-link" href="#main-content">
         {messages.skip}
       </a>

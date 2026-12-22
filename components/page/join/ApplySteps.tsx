@@ -23,7 +23,7 @@ function StepWords({ text }: { text: string | StepText[] }) {
 
 const COPY: Record<Locale, { title: string; lead: string }> = {
   en: { title: "How to apply", lead: "Five steps from picking a committee to your first day on a game." },
-  ar: { title: "تقدّم إزاي", lead: "خمس خطوات من اختيار اللجنة لحد أول يوم ليك في لعبة." },
+  ar: { title: "تقدم إزاي", lead: "خمس خطوات من اختيار تراكك لحد أول يوم شغل." },
 };
 
 export default function ApplySteps({ locale }: { locale: Locale }) {

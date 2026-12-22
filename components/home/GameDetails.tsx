@@ -55,6 +55,8 @@ export default function GameDetails({ game, t }: { game: Game; t: Messages["game
                 <span key={p}>
                   <img
                     src={`/images/icons/${platformIcon[p]}.svg`}
+                    width={20}
+                    height={20}
                     alt={fill(t.platformIcon, { platform: game.platformLabels[p] })}
                   />
                   {game.platformLabels[p]}

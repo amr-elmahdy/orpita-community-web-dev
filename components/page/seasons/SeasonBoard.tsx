@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 /** The season's board: the About page's own team card, untouched. */
 const COPY: Record<Locale, { season: string; team: string }> = {
   en: { season: "The season's board", team: "The team board" },
-  ar: { season: "بورد السيزون", team: "بورد الفريق" },
+  ar: { season: "فريق السيزون", team: "الفريق" },
 };
 
 export default function SeasonBoard({ locale, season }: { locale: Locale; season: SeasonView }) {

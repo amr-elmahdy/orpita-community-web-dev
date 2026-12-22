@@ -25,9 +25,9 @@ export type FooterLink = { label: string; href: string; external?: boolean };
 
 /** Link to a listed page. The label overrides the page's short name only where the context words it differently. */
 const AR_LABELS: Record<string, string> = {
-  About: 'عننا', Legal: 'قانوني', Join: 'انضم', Games: 'الألعاب', News: 'الأخبار', Seasons: 'السيزونات',
-  Collaboration: 'تعاون', Contact: 'تواصل', 'Game industry research': 'بحث صناعة الألعاب',
-  'Join Orpita': 'انضم لـOrpita', 'Orpita Game Jam': 'Orpita Game Jam', Presskit: 'Presskit',
+  About: 'عننا', Legal: 'الشروط والخصوصية', Join: 'انضم', Games: 'الألعاب', News: 'الأخبار', Seasons: 'السيزونات',
+  Collaboration: 'شراكات', Contact: 'تواصل', 'Game industry research': 'أبحاث الألعاب',
+  'Join Orpita': 'انضم لـ Orpita', 'Orpita Game Jam': 'Orpita Game Jam', Presskit: 'Presskit',
 };
 const pageLink = (path: string, label?: string, locale: Locale = 'en'): FooterLink => {
   const en = label ?? route(path).label ?? path;
@@ -113,7 +113,7 @@ export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
 /** generateMetadata for the simple [locale] routes: validates the locale, then pageMetadata. */
 export async function localeMetadata(
   params: Promise<{ locale: string }>,
-  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' },
+  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; noindex?: boolean },
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -125,34 +125,36 @@ export type CardImage = { src: string; width: number; height: number; alt?: stri
 
 /** Metadata shared by every inner page: one title rule, canonical, both languages, the full social card, noindex on previews. */
 const AR_META: Record<string, { title: string; description: string }> = {
-  'about/': { title: 'عن Orpita Community', description: 'Orpita Community دي مين، بنعمل إيه، بنشتغل إزاي، والناس اللي بتقود لجاننا في مصر.' },
-  'collaboration/': { title: 'تعاون', description: 'شارك Orpita Community: جامعات ومجتمعات ورعاة ومرشدين.' },
-  'contact/': { title: 'تواصل مع Orpita', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية وبيزنس.' },
+  'about/': { title: 'عن Orpita | مجتمع تطوير ألعاب في مصر', description: 'Orpita Community دي مين، بنعمل إيه، بنشتغل إزاي، والناس اللي بتقود لجاننا في مصر.' },
+  'collaboration/': { title: 'شارك Orpita | جامعات ورعاة ومنتورز', description: 'شارك مجتمع Orpita في مصر في ورش جامعية وجامز ألعاب للطلبة وفعاليات مجتمعية ورعايات وسيشنات منتورز وكلام عن صناعة الألعاب.' },
+  'contact/': { title: 'تواصل مع Orpita Community | انضمام وشراكات ورعاية', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية وبيزنس.' },
   'game-research/': { title: 'بحث صناعة الألعاب', description: 'بحث عن صناعة الألعاب من مجتمع Orpita: دراسات سوق واللاعبين بيفضلوا إيه.' },
-  'games/': { title: 'الألعاب', description: 'كل الألعاب اللي مجتمع Orpita عملها في الجامز: The Last Lantern وCatastrophe وOne More Day وRewind وFinal Notice.' },
-  'join/': { title: 'انضم لفريق Orpita', description: 'انضم لـOrpita Community: عداد السيزون، مين يقدر ينضم، الانضمام بيشتغل إزاي، وردود على أسئلة شايعة.' },
-  'legal/': { title: 'قانوني', description: 'شروط الاستخدام والخصوصية وقواعد السلوك لـOrpita Community.' },
-  'news/': { title: 'الأخبار', description: 'أخبار مجتمع Orpita: نتايج الجامز والفعاليات اللي شاركنا فيها وتحديثات ألعابنا.' },
-  'seasons/': { title: 'السيزونات', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
+  'games/': { title: 'العب ألعاب الجامز بتاعتنا', description: 'العب خمس ألعاب عملها مجتمع Orpita في مصر في جامز GMTK وBrackeys وSpooktober وOrpita Mini Game Jam، من الرعب والبلاتفورمر للروايات المرئية.' },
+  'join/': { title: 'انضم لـ Orpita | مجتمع تطوير ألعاب تطوعي في مصر', description: 'انضم لمجتمع Orpita لتطوير الألعاب في مصر. الشغل تطوعي وعن بُعد ومش محتاج خبرة. سيزون 3 بيبدأ يوم 15 يناير 2027، شوف الأدوار وخطوات التقديم والأسئلة الشايعة.' },
+  'legal/': { title: 'الشروط والخصوصية وقواعد السلوك', description: 'شروط الاستخدام وسياسة الخصوصية وقواعد السلوك لـOrpita Community، كلهم في مكان واحد.' },
+  'news/': { title: 'أخبار ونتايج جامز الألعاب', description: 'أخبار ونتايج جامز Orpita من مصر: GMTK وBrackeys وFCAI GD Club Jam وشراكات مجتمعية والألعاب اللي طلعناها.' },
+  'seasons/': { title: 'سيزونات Orpita | ألعاب وجامز ومحطات المجتمع', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
 };
-export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string }) {
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string; noindex?: boolean; article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; tags?: string[]; section?: string } }) {
   const { locale, path, image, type, ogTitle } = opts;
   const arMeta = locale === 'ar' ? AR_META[path] : undefined;
   const title = arMeta?.title ?? opts.title;
   const description = arMeta?.description ?? opts.description;
   const { meta } = getMessages(locale);
   /* Append the site name unless the page's own title already carries the brand, so /about does not read it twice. */
-  const branded = title.includes(meta.siteName) ? title : `${title} | ${meta.siteName}`;
+  const branded = title.includes('Orpita') ? title : `${title} | ${meta.siteName}`;
   return headMetadata({
     title: branded,
     ogTitle: ogTitle ?? branded,
     description,
     canonical: `${SITE.origin}/${locale}/${path}`,
+    languages: { en: `${SITE.origin}/en/${path}`, ar: `${SITE.origin}/ar/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
+    ...(opts.article ? { article: opts.article } : {}),
     ogUrl: `${SITE.origin}/${locale}/${path}`,
     image: { url: `${SITE.assetOrigin}${image.src}`, width: image.width, height: image.height, alt: image.alt ?? title },
     type,
     ogLocale: meta.ogLocale,
     siteName: meta.siteName,
-    indexable: INDEXABLE,
+    indexable: INDEXABLE && !opts.noindex,
   });
 }

@@ -279,24 +279,24 @@ const posterAr: Record<number, { alt: string; caption: string }> = {
 
 const gameNoteAr: Record<string, string> = {
   rewind: "اتعملت في الجام الصغير بتاع المجتمع نفسه",
-  "the-last-lantern": "اتعملت لـGMTK Game Jam 2026",
-  catastrophe: "اتعملت لـBrackeys Game Jam 2026.2",
+  "the-last-lantern": "اتعملت عشان GMTK Game Jam 2026",
+  catastrophe: "اتعملت عشان Brackeys Game Jam 2026.2",
   "final-notice": "اتعملت لجام Spooktober للروايات البصرية",
-  "one-more-day": "اتعملت في أقل من 96 ساعة لـGMTK Game Jam 2025",
+  "one-more-day": "اتعملت في أقل من 96 ساعة عشان GMTK Game Jam 2025",
 };
 
 const jamResultAr: Record<string, string> = {
   "Orpita Mini Game Jam 2026": "الجام بتاع الفريق نفسه، اتعمل كتدريب قبل GMTK",
-  "GMTK Game Jam 2026": "المركز 569 من أكتر من 10,000 مشاركة، حوالين أعلى 5.5%",
-  "Brackeys Game Jam 2026.2": "أعلى 11% من أكتر من 2,300 لعبة، والمركز 46 في الفيجوالز",
-  "Spooktober VN Jam 2026": "القصة أعلى 40%، والسينماتوجرافي أعلى 42.9%، والمزيكا أعلى 43.1%",
+  "GMTK Game Jam 2026": "المركز 569 من أكتر من 10 آلاف لعبة، يعني من أعلى 5.5٪",
+  "Brackeys Game Jam 2026.2": "من أعلى 11٪ من أكتر من 2300 لعبة، والمركز 46 في الشكل والفن",
+  "Spooktober VN Jam 2026": "من أعلى 40٪ في القصة، و42.9٪ في التصوير، و43.1٪ في المزيكا",
   "GMTK Game Jam 2025": "أول مشاركة للمجتمع في جام",
 };
 
 const partnerNoteAr: Record<string, string> = {
   "Paradox Team": "مشروع تصميم ألعاب مشترك عن علوم الفضاء والألعاب",
   "FCAI-CU Game Development Club": "شريك مجتمع في Game Jam 3 بتاعهم",
-  "Reflections of Her": "بث مباشر مشترك على Discord",
+  "Reflections of Her": "لايف سوا على Discord",
 };
 
 const trackAr: Record<string, string> = {

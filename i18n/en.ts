@@ -4,7 +4,7 @@ const en = {
     siteName: 'Orpita Community',
     title: 'Orpita Community | Game Development Community in Egypt',
     description:
-      'An Egyptian game development community bringing developers, artists and designers together to learn, collaborate and make games. Explore our games, story and team roles.',
+      'Orpita is an Egyptian volunteer game development community where developers, artists and designers learn together, join game jams and ship games.',
     socialDescription:
       'Learn, collaborate and make games with an Egyptian game development community. Explore our games, story and team roles.',
     twitterDescription: 'Learn, collaborate and make games with an Egyptian game development community.',

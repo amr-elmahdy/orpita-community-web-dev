@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { done: "You already submitted a comment here. Your visible comment is first in the comments list.", ask: "Want to leave a comment too?", write: "Write a comment", noThanks: "No thanks", edit: "Edit your comment", leave: "Leave a comment", avatar: "Avatar", name: "Display name", comment: "Your comment", saving: "Saving…", save: "Save changes", post: "Post comment", cancel: "Cancel", error: "{t.error}" },
-  ar: { done: "إنت سيبت تعليق هنا خلاص. تعليقك اللي ظاهر هو أول واحد في قايمة التعليقات.", ask: "عايز تسيب تعليق إنت كمان؟", write: "اكتب تعليق", noThanks: "لا، شكرًا", edit: "عدل تعليقك", leave: "سيب تعليق", avatar: "الأفاتار", name: "الاسم اللي هيظهر", comment: "تعليقك", saving: "بنحفظ…", save: "احفظ التعديلات", post: "انشر التعليق", cancel: "إلغاء", error: "معرفناش نحفظ تعليقك. جرب تاني كمان شوية." },
+  ar: { done: "إنت علقت هنا قبل كده، وتعليقك هو اللي ظاهر فوق.", ask: "عايز تسيب تعليق إنت كمان؟", write: "اكتب تعليق", noThanks: "لا، تمام", edit: "عدل تعليقك", leave: "سيب تعليق", avatar: "الصورة", name: "الاسم اللي هيظهر", comment: "تعليقك", saving: "بنحفظ…", save: "احفظ التعديلات", post: "انشر التعليق", cancel: "خلاص", error: "معرفناش نحفظ تعليقك. جرب تاني كمان شوية." },
 };
 
 /** Shown after rating: optional comment with a display name and one of the built-in avatars. */

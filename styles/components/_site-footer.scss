@@ -372,7 +372,7 @@ a.of-ic:is(:hover, :focus-visible) {
   }
 }
 
-.orp-foot .of-col h4 {
+.orp-foot .of-col h2 {
   font-family: inherit;
   font-size: $fs-lg;
   font-weight: 600;
@@ -383,7 +383,7 @@ a.of-ic:is(:hover, :focus-visible) {
   line-height: 1.25;
 }
 @media (max-width: 560px) {
-  .orp-foot .of-col h4 {
+  .orp-foot .of-col h2 {
     font-size: $fs-lg;
   }
 }

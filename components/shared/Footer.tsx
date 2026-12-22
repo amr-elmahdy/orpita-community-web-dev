@@ -18,13 +18,13 @@ export default function Footer({ messages, locale = "en" }: { messages: Messages
         <div className="of-top">
           <div className="of-brand">
             <img src="/images/orpita-logo-full.webp" alt="Orpita Game Community" width={1084} height={420} />
-            <p>{locale === 'ar' ? 'مجتمع لصناع الألعاب' : 'A community for game makers'}</p>
+            <p>{locale === 'ar' ? 'مجتمع صناع ألعاب من مصر' : 'A community for game makers'}</p>
             <SocialLinks locale={locale} />
           </div>
 
           {footerColumns(locale).map((column) => (
             <div className="of-col" key={column.title}>
-              <h4>{column.title}</h4>
+              <h2>{column.title}</h2>
               {column.links.map((link) =>
                 link.external ? (
                   <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">

@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { newest: "Newest first", oldest: "Oldest first", type: "Type", allTypes: "All types", season: "Season", allSeasons: "All seasons", season1: "Season 1", season2: "Season 2", noSeason: "No season", sort: "Sort", perPage: "Per page", empty: "No articles here yet.", pages: "News pages", page: "Page", prev: "Previous page", next: "Next page" },
-  ar: { newest: "الأجدد الأول", oldest: "الأقدم الأول", type: "النوع", allTypes: "كل الأنواع", season: "السيزون", allSeasons: "كل السيزونات", season1: "سيزون 1", season2: "سيزون 2", noSeason: "من غير سيزون", sort: "الترتيب", perPage: "في الصفحة", empty: "لسه مفيش مقالات هنا.", pages: "صفحات الأخبار", page: "صفحة", prev: "الصفحة اللي قبل", next: "الصفحة اللي بعد" },
+  ar: { newest: "الأجدد الأول", oldest: "الأقدم الأول", type: "النوع", allTypes: "كل الأنواع", season: "السيزون", allSeasons: "كل السيزونات", season1: "سيزون 1", season2: "سيزون 2", noSeason: "من غير سيزون", sort: "رتب", perPage: "عدد في الصفحة", empty: "لسه مفيش مقالات هنا.", pages: "صفحات الأخبار", page: "صفحة", prev: "الصفحة اللي قبل", next: "الصفحة اللي بعد" },
 };
 
 type Sort = "new" | "old";

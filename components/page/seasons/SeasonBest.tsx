@@ -11,8 +11,8 @@ const COPY: Record<Locale, { title: string; bestOf: (label: string) => string; a
     alt: (name, track, label) => `${name}, ${track} - ${label} best member poster`,
   },
   ar: {
-    title: "أفضل الأعضاء",
-    bestOf: (label) => `أفضل عضو في ${label}`,
+    title: "أحسن أعضاء",
+    bestOf: (label) => `أحسن عضو في ${label}`,
     alt: (name, track, label) => `${name}، ${track} - بوستر أفضل أعضاء ${label}`,
   },
 };
@@ -29,7 +29,7 @@ export default function SeasonBest({ locale, season }: { locale: Locale; season:
                 name: person.name,
                 role: person.track ?? person.note ?? copy.bestOf(season.label),
                 photo: person.poster,
-                alt: copy.alt(person.name, person.track ?? (locale === "ar" ? "أفضل عضو" : "best member"), season.label),
+                alt: copy.alt(person.name, person.track ?? (locale === "ar" ? "أحسن عضو" : "best member"), season.label),
               }}
               locale={locale}
             />

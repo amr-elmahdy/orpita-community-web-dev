@@ -166,14 +166,14 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
         <div className="ar-rail">
           {sections.length > 0 && (
             <div className="ar-rail-toc" role="navigation" aria-labelledby="ar-toc-head">
-              <h3 className="ar-rail-head" id="ar-toc-head">
+              <h2 className="ar-rail-head" id="ar-toc-head">
                 {t.onThisPage}
-              </h3>
+              </h2>
               {toc}
             </div>
           )}
           <div className="ar-rail-share">
-            <h3 className="ar-rail-head">{t.share}</h3>
+            <h2 className="ar-rail-head">{t.share}</h2>
             {shareRow}
           </div>
           {game && (
@@ -205,7 +205,7 @@ export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }
         <div className="ar-sheet-backdrop" onClick={() => setSheetOpen(false)}>
           <div className="ar-sheet" role="dialog" aria-modal="true" aria-label={t.articleContents} onClick={(e) => e.stopPropagation()}>
             <div className="ar-sheet-top">
-              <h3 className="ar-rail-head">{t.onThisPage}</h3>
+              <h2 className="ar-rail-head">{t.onThisPage}</h2>
               <button type="button" className="ar-sheet-close" onClick={() => setSheetOpen(false)} aria-label={t.closeContents}>
                 ×
               </button>

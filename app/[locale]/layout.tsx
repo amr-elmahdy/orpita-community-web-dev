@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ogDescription: messages.meta.socialDescription,
     twitterDescription: messages.meta.twitterDescription,
     canonical: canonicalFor(locale),
+    languages: { en: canonicalFor('en'), ar: canonicalFor('ar'), 'x-default': canonicalFor('en') },
     ogUrl: canonicalFor(locale),
     image: { url: `${SITE.assetOrigin}/og-community.webp`, width: 1200, height: 630, alt: messages.meta.siteName },
     type: 'website',
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0b0629' };
 
 export default async function LocaleLayout({
   children,

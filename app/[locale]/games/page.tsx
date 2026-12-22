@@ -14,8 +14,8 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return localeMetadata(params, {
     path: 'games/',
-    title: 'Games',
-    description: 'All the games made by the Orpita community in game jams: The Last Lantern, Catastrophe, One More Day, Rewind and Final Notice.',
+    title: 'Play Our Game Jam Games',
+    description: 'Play five games made by Orpita’s Egyptian community for GMTK, Brackeys, Spooktober and our own Mini Game Jam—from horror and platformers to visual novels.',
     image: { src: '/images/games/the-last-lantern/the-last-lantern-cover.webp', width: 960, height: 540 },
     type: 'website',
   });

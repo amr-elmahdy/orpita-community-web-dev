@@ -55,7 +55,7 @@ const CARDS: Record<Locale, Card[]> = {
   ar: [
     {
       title: "اتعرف على الفريق",
-      line: "إحنا مين، وبنشتغل إزاي، ولوحة الفريق، قبل ما تكلم أي حد.",
+      line: "اعرفنا الأول، وبعدين كلمنا.",
       primary: { label: "عن Orpita", href: "about/", internal: true },
       secondary: { label: "كلم حد من الفريق", href: TEAM_MEMBER_LINKEDIN },
     },
@@ -82,7 +82,7 @@ const CARDS: Record<Locale, Card[]> = {
 
 const COPY = {
   en: { waysLabel: "Ways to reach us" },
-  ar: { waysLabel: "طرق توصلنا بيها" },
+  ar: { waysLabel: "توصلنا إزاي" },
 };
 
 /** Contact page: four doors, then the address once and the same social row the footer uses. */

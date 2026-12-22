@@ -86,7 +86,7 @@ export default function GameGallery({ video, images, messages, credit, locale = 
               />
             ) : (
               <>
-                <img src={it.video.thumb} alt="" />
+                <img src={it.video.thumb} width={1280} height={720} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                 <button className="gp-play" type="button" onClick={play} aria-label={fill(messages.pages.playVideo, { title: it.video.title })}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5Z" />
@@ -127,7 +127,7 @@ export default function GameGallery({ video, images, messages, credit, locale = 
                 }}
                 onClick={() => show(i)}
               >
-                <img src={thumbSrc(it)} alt="" loading="lazy" />
+                <img src={thumbSrc(it)} width={320} height={180} alt="" loading="lazy" decoding="async" />
                 {it.kind === "video" && (
                   <svg className="gp-thumb-play" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5Z" />

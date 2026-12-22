@@ -18,7 +18,7 @@
   "en": {
    "title": "Orpita Mini Game Jam 2026",
    "subtitle": "July 2026",
-   "description": "Orpita ran an internal practice game jam in July 2026 to prepare for GMTK Game Jam 2026. It produced the game Rewind.",
+   "description": "Orpita ran a practice game jam in July 2026 before GMTK Game Jam 2026, producing Rewind, a retro platformer about a corrupted computer.",
    "blocks": [
     {
      "type": "facts",
@@ -179,7 +179,7 @@
    ]
   },
   "ar": {
-   "title": "Orpita Mini Game Jam 2026",
+   "title": "Orpita Mini Game Jam 2026 — جام تدريبي",
    "subtitle": "يوليو 2026",
    "description": "Orpita عملت جام تدريبي داخلي في يوليو 2026 عشان تستعد لـ GMTK Game Jam 2026، وطلع منه لعبة Rewind.",
    "blocks": [

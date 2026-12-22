@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { ariaLabel: "Rate and comment", title: "Played it?", line: "Rate the game and leave a comment.", cta: "Rate and comment" },
-  ar: { ariaLabel: "قيم وعلق", title: "لعبتها؟", line: "قيم اللعبة وسيب تعليق.", cta: "قيم وعلق" },
+  ar: { ariaLabel: "قيّم وعلّق", title: "لعبتها؟", line: "قيّم اللعبة وقولنا رأيك.", cta: "قيّم وعلّق" },
 };
 
 /**

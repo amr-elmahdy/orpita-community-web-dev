@@ -25,7 +25,7 @@ export default function NewsCard({ article, copy, locale = "en" }: { article: Ne
     <article className="gm-card glass" data-card="news">
       <div className="gm-card-media">
         {copy?.image ? (
-          <img src={copy.image.src} alt={copy.image.alt} loading="lazy" decoding="async" />
+          <img src={copy.image.src} width={960} height={540} alt={copy.image.alt} loading="lazy" decoding="async" />
         ) : (
           <img src={article.image.src} width={article.image.width} height={article.image.height} alt={imageAlt} loading="lazy" decoding="async" />
         )}
