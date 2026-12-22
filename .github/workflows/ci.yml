@@ -134,6 +134,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The deploy gate. A push publishes the preview, so nothing is published unless lint,
+      # typecheck and the full test suite pass first: a red gate stops the deploy below.
+      - run: npm run lint
+      - run: npm run typecheck
       - name: Build with the deploy flags
         run: npm run build
         env:
@@ -148,6 +152,7 @@ jobs:
           ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
           grep -qF 'edit or delete your own comment' "$privacy"
           echo 'ON build: preview origin and lifecycle sentence inlined'
+      - run: npm test
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
