@@ -8,6 +8,7 @@ import Wreath, { WreathSprite } from "../game/Wreath";
 import { PlatformIcon } from "../icons/Icons";
 import type { OverviewGame } from "@/content/games";
 import { formatNumber } from "@/lib/format";
+import type { Locale } from "@/i18n/config";
 
 type Labels = { platforms: Record<string, string>; plays: string; rating: string; jam: string; primary: string; secondary: string; dots: string; prev: string; next: string };
 
@@ -15,7 +16,7 @@ type Labels = { platforms: Record<string, string>; plays: string; rating: string
  * Featured games: one game at a time in the shared featured slider. This file is the game slide
  * itself: icon, title, badges, platforms, the jam record badge, the numbers and the two buttons.
  */
-export default function GamesFeatured({ items, labels }: { items: OverviewGame[]; labels: Labels }) {
+export default function GamesFeatured({ items, labels, locale = "en" }: { items: OverviewGame[]; labels: Labels; locale?: Locale }) {
   return (
     <>
       <WreathSprite />
@@ -23,6 +24,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
         items={items}
         imageOf={(game) => game.banner}
         labels={labels}
+        locale={locale}
         renderSlide={(game) => (
           <>
             <div className="gm-slide-media">
@@ -43,7 +45,7 @@ export default function GamesFeatured({ items, labels }: { items: OverviewGame[]
               {game.record && (
                 <div className="gm-rank" title={`#${formatNumber(game.record.rank)}`}>
                   <Wreath>
-                    <small>Top</small>
+                    <small>{locale === "ar" ? "أعلى" : "Top"}</small>
                     <b dir="ltr">{game.record.top}%</b>
                     <em dir="ltr">#{formatNumber(game.record.rank)}</em>
                   </Wreath>

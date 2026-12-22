@@ -66,8 +66,8 @@ export const shortMonthYear = (published: string): string =>
   new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Month and year in full: a publish date of 2026-10-02 reads "October 2026". */
-export const longMonthYear = (published: string): string =>
-  new Date(publishedTime(published)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+export const longMonthYear = (published: string, locale: Locale = "en"): string =>
+  new Date(publishedTime(published)).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 /** The file for a slug, or a build failure: ORDER and FILES must name the same articles. */
 const fileFor = (slug: string): ArticleFile => {

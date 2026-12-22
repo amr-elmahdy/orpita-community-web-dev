@@ -14,16 +14,17 @@ export default function GameNews({ items, locale }: { items: GameNewsItem[]; loc
   const cards = items.map((item) => {
     const article = rows.find((row) => row.slug === item.slug);
     if (!article) throw new Error(`GameNews: no article in content/news for slug "${item.slug}"`);
-    return { article, copy: { title: item.title, description: item.text, image: { src: item.image, alt: item.alt } } };
+    /* The game's own card copy is English only, so the Arabic page takes the article's own Arabic title and summary. */
+    return { article, copy: locale === "ar" ? { title: article.title, description: article.description, image: { src: item.image, alt: item.alt } } : { title: item.title, description: item.text, image: { src: item.image, alt: item.alt } } };
   });
   if (cards.length === 0) return null;
   return (
     <NewsStrip
       className="gp-game-news"
-      title="News"
+      title={locale === "ar" ? "الأخبار" : "News"}
       titleId="gp-news-title"
       cards={cards.map(({ article, copy }) => (
-        <NewsCard key={article.slug} article={article} copy={copy} />
+        <NewsCard key={article.slug} article={article} copy={copy} locale={locale} />
       ))}
     />
   );

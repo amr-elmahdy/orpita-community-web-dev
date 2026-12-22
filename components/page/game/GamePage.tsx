@@ -23,13 +23,13 @@ export default function GamePage({ game, locale, messages }: { game: GameEntry; 
     <>
       <PageShell locale={locale} messages={messages} path={`games/${game.slug}/`} mainClassName="cp gp">
         <GameHero game={game} platforms={facts.platforms} locale={locale} messages={messages} />
-        <QuickStats game={game} facts={facts} messages={messages} />
-        <GameGallery video={game.youtube} images={images} messages={messages} />
+        <QuickStats game={game} facts={facts} messages={messages} locale={locale} />
+        <GameGallery video={game.youtube} images={images} messages={messages} locale={locale} />
         <GameInfo title={game.title} text={t} messages={messages} />
-        <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} messages={messages} />
-        <Comments slug={game.slug} loadingLabel={messages.pages.commentsLoading} loadError={messages.pages.commentsError} retry={messages.pages.retry} />
-        <RateComment slug={game.slug} />
-        {game.credits && <Credits credits={game.credits} />}
+        <Ratings slug={game.slug} facts={facts} jam={game.jam} hasStory={game.hasStory} messages={messages} locale={locale} />
+        <Comments slug={game.slug} locale={locale} loadingLabel={messages.pages.commentsLoading} loadError={messages.pages.commentsError} retry={messages.pages.retry} />
+        <RateComment slug={game.slug} locale={locale} />
+        {game.credits && <Credits credits={game.credits} locale={locale} />}
         {game.news && game.news.length > 0 && <GameNews items={game.news} locale={locale} />}
       </PageShell>
     </>

@@ -120,6 +120,8 @@ const en = {
     readArticle: 'Read the article',
     readArticleNamed: 'Read the article: {title}',
     exploreGame: 'Explore the game',
+    seeSeason: 'See the season',
+    joinTeam: 'Join the team',
     archiveLabel: 'Designed Orpita archive cover, not an event photograph',
     seeAllNews: 'See all news',
     milestones: [

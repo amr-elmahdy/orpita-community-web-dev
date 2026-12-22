@@ -6,7 +6,7 @@ import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 
 // English only, like the identity preview.
-export const generateStaticParams = () => locales.filter((l) => l === 'en').map((locale) => ({ locale }));
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 type Props = { params: Promise<{ locale: string }> };
 

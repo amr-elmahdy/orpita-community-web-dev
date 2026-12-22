@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
+
+const copy = {
+  en: { onlineOne: "1 Online", online: (n: number) => `${n} Online`, joinServer: "Join the server", onlineLabel: "Online", member: "Member", voice: "Voice", joinDiscord: "Join Discord" },
+  ar: { onlineOne: "1 أونلاين", online: (n: number) => `${n} أونلاين`, joinServer: "انضم للسيرفر", onlineLabel: "أونلاين", member: "عضو", voice: "صوتي", joinDiscord: "انضم لـDiscord" },
+};
 
 type Member = { username?: string; avatar_url?: string };
 type Channel = { name?: string };
@@ -15,8 +21,13 @@ const BRAND =
  * server name, who is online and the voice channels once Discord answers. If the request fails
  * the block keeps the plain "Join the server" state and the button still works.
  */
-export default function DiscordWidget({ invite, serverId }: { invite: string; serverId: string }) {
+export default function DiscordWidget({ invite, serverId, locale }: { invite: string; serverId: string; locale?: Locale }) {
   const [data, setData] = useState<Widget | null>(null);
+  const [lang, setLang] = useState<Locale>(locale ?? "en");
+  useEffect(() => {
+    if (!locale && document.documentElement.lang === "ar") setLang("ar");
+  }, [locale]);
+  const t = copy[lang];
 
   useEffect(() => {
     /* Give up after six seconds so a slow or blocked request never leaves the block half loaded. */
@@ -51,13 +62,13 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
           <b>{data?.name || "Orpita Discord"}</b>
           <small className="of-dc-status">
             <i className="of-dc-dot" data-live={online > 0 ? "true" : "false"} aria-hidden="true" />
-            <span>{online === 1 ? "1 Online" : online > 0 ? `${online} Online` : "Join the server"}</span>
+            <span>{online === 1 ? t.onlineOne : online > 0 ? t.online(online) : t.joinServer}</span>
           </small>
         </span>
       </div>
       <div className="of-dc-body" hidden={!members.length && !channels.length}>
         <p className="of-dc-label" hidden={!members.length}>
-          Online
+          {t.onlineLabel}
         </p>
         <ul className="of-dc-members">
           {members.map((member, index) => (
@@ -67,12 +78,12 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
               ) : (
                 <span className="of-dc-av of-dc-av-empty" aria-hidden="true" />
               )}
-              <span className="of-dc-mname">{member.username || "Member"}</span>
+              <span className="of-dc-mname">{member.username || t.member}</span>
             </li>
           ))}
         </ul>
         <div className="of-dc-chans" hidden={!channels.length}>
-          <p className="of-dc-label">Voice</p>
+          <p className="of-dc-label">{t.voice}</p>
           <ul className="of-dc-chan-list">
             {channels.map((channel, index) => (
               <li className="of-dc-chan" key={`${channel.name ?? "voice"}-${index}`}>
@@ -80,14 +91,14 @@ export default function DiscordWidget({ invite, serverId }: { invite: string; se
                   <path d="M11 5 6 9H3v6h3l5 4z" />
                   <path d="M15.5 8.5a5 5 0 0 1 0 7" />
                 </svg>
-                <span>{channel.name || "Voice"}</span>
+                <span>{channel.name || t.voice}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
       <a className="of-dc-btn" href={invite} target="_blank" rel="noopener noreferrer">
-        Join Discord
+        {t.joinDiscord}
       </a>
     </div>
   );

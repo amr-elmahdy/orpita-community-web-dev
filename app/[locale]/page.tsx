@@ -30,17 +30,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <i />
         <i />
       </div>
-      <Nav messages={messages} />
+      <Nav messages={messages} locale={locale} />
       <main id="main-content" tabIndex={-1}>
         <Hero locale={locale} messages={messages} />
         <Ticker t={messages.ticker} />
-        <WhoWeAre pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
+        <WhoWeAre locale={locale} pauseLabel={messages.games.pause} resumeLabel={messages.games.resume} />
         <HowWeWork locale={locale} messages={messages} cycle={false} />
         <Games locale={locale} messages={messages} />
         <Story locale={locale} messages={messages} />
         <Join locale={locale} messages={messages} hideIntroText />
       </main>
-      <Footer messages={messages} />
+      <Footer messages={messages} locale={locale} />
     </>
   );
 }

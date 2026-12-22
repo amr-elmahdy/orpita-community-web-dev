@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /**
  * Team cards on the About page. Portraits are cropped from Amr's own card artwork; the name and
  * role are rendered by the site, not part of the image.
@@ -17,7 +19,7 @@ export interface TeamMember {
   linkedin?: string;
 }
 
-export const team: TeamMember[] = [
+const teamEn: TeamMember[] = [
   {
     slug: 'amr-elmahdy',
     name: 'Amr Elmahdy',
@@ -83,7 +85,7 @@ export interface BoardMember {
  * The two heads who joined the board for Season 2. Their portraits are cropped from the
  * 1-year-in-orbit posters Amr sent (30 Nov 2026); the posters themselves are not shown.
  */
-export const seasonTwoHeads: BoardMember[] = [
+const seasonTwoHeadsEn: BoardMember[] = [
   {
     name: 'Mark Asaad',
     role: 'Head of Game Dev',
@@ -98,11 +100,42 @@ export const seasonTwoHeads: BoardMember[] = [
   },
 ];
 
+/** Role titles in Arabic; names stay in English. Keyed by the English role above. */
+export const roleAr: Record<string, string> = {
+  "Community Founder": "مؤسس المجتمع",
+  "Head of Game Design": "هيد تصميم الألعاب",
+  "Leader of Audio Production": "ليدر إنتاج الصوت",
+  "Head of Game Art": "هيد فن الألعاب",
+  "Vice Head of Game Art": "نائب هيد فن الألعاب",
+  "Leader of Game Dev": "ليدر تطوير الألعاب",
+  "Head of Game Dev": "هيد تطوير الألعاب",
+  "Head of HR": "هيد الموارد البشرية",
+  "Founder, Head of Game Design": "مؤسس وهيد تصميم الألعاب",
+};
+
+const localizeMember = <T extends { name: string; role: string; alt?: string }>(member: T): T => {
+  const role = roleAr[member.role] ?? member.role;
+  return { ...member, role, alt: member.alt ? `${member.name}، ${role}` : member.alt };
+};
+
+export const team: Record<Locale, TeamMember[]> = {
+  en: teamEn,
+  ar: teamEn.map(localizeMember),
+};
+
+export const seasonTwoHeads: Record<Locale, BoardMember[]> = {
+  en: seasonTwoHeadsEn,
+  ar: seasonTwoHeadsEn.map(localizeMember),
+};
+
 /**
  * The board the About page shows: the current team plus the Season 2 heads, the same eight
  * people as the Season 2 board on Seasons.
  */
-export const teamBoard: BoardMember[] = [
-  ...team.map(({ name, role, photo, alt, linkedin }) => ({ name, role, photo, alt, linkedin })),
-  ...seasonTwoHeads,
+export const teamBoardFor = (locale: Locale): BoardMember[] => [
+  ...team[locale].map(({ name, role, photo, alt, linkedin }) => ({ name, role, photo, alt, linkedin })),
+  ...seasonTwoHeads[locale],
 ];
+
+/** English board, kept for consumers outside the Join/Seasons group (About). */
+export const teamBoard: BoardMember[] = teamBoardFor("en");

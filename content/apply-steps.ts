@@ -3,6 +3,8 @@
  * stage lives with the component that draws it, `components/page/join/StageIcons.tsx`, keyed by `key`.
  */
 
+import type { Locale } from "@/i18n/config";
+
 /** A run of words, or a link inside them (opened in a new tab). */
 export type StepText = string | { label: string; href: string };
 
@@ -13,7 +15,8 @@ export interface ApplyStep {
   text: string | StepText[];
 }
 
-export const applySteps: ApplyStep[] = [
+export const applySteps: Record<Locale, ApplyStep[]> = {
+  en: [
   {
     key: "committee",
     title: "Find your committee",
@@ -39,4 +42,32 @@ export const applySteps: ApplyStep[] = [
     title: "Welcome aboard",
     text: "If it all lines up, we confirm your place and you start your season with your team.",
   },
-];
+  ],
+  ar: [
+    {
+      key: "committee",
+      title: "لاقي لجنتك",
+      text: "اختار الدور اللي يناسبك. نصهم مش محتاج خلفية تقنية، ففي مكان ليك في الحالتين.",
+    },
+    {
+      key: "apply",
+      title: "قدّم",
+      text: "فورم واحد. بيسأل عن التراك بتاعك وشغلك، وعايز تنضم لأي جزء من الفريق.",
+    },
+    {
+      key: "test",
+      title: "اختبار IQ",
+      text: "شوية أسئلة بتجاوب عليها لوحدك على طول بعد الفورم. مافيش حاجة تحضرها ولا تذاكرها.",
+    },
+    {
+      key: "interview",
+      title: "مقابلة",
+      text: "مكالمة قصيرة أونلاين على Google Meet. مش مرتاح للكاميرا؟ نقدر نعملها مكالمة صوتية.",
+    },
+    {
+      key: "welcome",
+      title: "أهلًا بيك معانا",
+      text: "لو كل حاجة ظبطت، بنأكد مكانك وبتبدأ السيزون بتاعك مع فريقك.",
+    },
+  ],
+};

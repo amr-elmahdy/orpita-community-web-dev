@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { faqs } from "@/content/join";
+import type { Locale } from "@/i18n/config";
 
 /** FAQ accordion: one answer open at a time, opening and closing with motion. */
-export default function Faq() {
+export default function Faq({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(0);
   return (
     <div className="jn-faq-list">
-      {faqs.map((item, i) => {
+      {faqs[locale].map((item, i) => {
         const isOpen = open === i;
         return (
           <div className={`jn-faq-item${isOpen ? " open" : ""}`} key={item.q}>

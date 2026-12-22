@@ -1,5 +1,6 @@
 /** The five joining steps, divided by the site's own hairline rules. */
 import { applySteps, type StepText } from "@/content/apply-steps";
+import type { Locale } from "@/i18n/config";
 import { stageIcons } from "./StageIcons";
 
 /** Words with links in them, or plain words. */
@@ -20,18 +21,24 @@ function StepWords({ text }: { text: string | StepText[] }) {
   );
 }
 
-export default function ApplySteps() {
+const COPY: Record<Locale, { title: string; lead: string }> = {
+  en: { title: "How to apply", lead: "Five steps from picking a committee to your first day on a game." },
+  ar: { title: "تقدّم إزاي", lead: "خمس خطوات من اختيار اللجنة لحد أول يوم ليك في لعبة." },
+};
+
+export default function ApplySteps({ locale }: { locale: Locale }) {
+  const copy = COPY[locale];
   return (
     <section className="jn-sec jn-apply" id="apply" aria-labelledby="jn-apply-title">
       <div className="wrap">
         <h2 className="section-title" id="jn-apply-title">
-          How to apply
+          {copy.title}
         </h2>
         <p className="jn-apply-lead">
-          Five steps from picking a committee to your first day on a game.
+          {copy.lead}
         </p>
         <ol className="as-track">
-          {applySteps.map((step) => (
+          {applySteps[locale].map((step) => (
             <li className="gm-card glass as-step" data-card="news" key={step.key}>
               <div className="as-title">
                 <span className="as-icon role-icon">{stageIcons[step.key]}</span>

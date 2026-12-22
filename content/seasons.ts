@@ -20,7 +20,8 @@
  *   the section appears. Never photos, names only (his standing rule).
  */
 
-import { seasonTwoHeads } from './team';
+import type { Locale } from "@/i18n/config";
+import { roleAr, seasonTwoHeads } from './team';
 
 type SeasonState = "closed" | "upcoming";
 
@@ -93,7 +94,7 @@ export interface SeasonEntry {
 export const SEASON_START = Date.UTC(2027, 0, 14, 22, 0, 0);
 
 /** Newest first: the page opens on the season people are asking about. */
-export const seasons: SeasonEntry[] = [
+const seasonsEn: SeasonEntry[] = [
   {
     number: 3,
     state: "upcoming",
@@ -131,7 +132,7 @@ export const seasons: SeasonEntry[] = [
       alt: "The Season 2 call for members poster",
       caption: "The post that opened Season 2, February 2026",
     },
-    boardExtra: seasonTwoHeads,
+    boardExtra: seasonTwoHeads.en,
     best: [
       { name: "Mayar Mohammed", track: "Game Artist", poster: "/images/seasons/best/s2-mayar-mohammed.webp" },
       { name: "Esraa Anas", track: "Game Artist", poster: "/images/seasons/best/s2-esraa-anas.webp" },
@@ -235,3 +236,98 @@ export const seasons: SeasonEntry[] = [
     articles: ["gmtk-game-jam-2025"],
   },
 ];
+
+/** Arabic copy per season number; names, game/jam titles and images stay as they are. */
+const seasonAr: Record<number, Pick<SeasonEntry, "range" | "badge" | "tagline" | "summary" | "notes">> = {
+  3: {
+    range: "بيبدأ 15 يناير 2027",
+    badge: "الجاي",
+    tagline: "اتدرب، ادخل جامز، ودلوقتي ابني ألعابنا إحنا",
+    summary:
+      "سيزون 3 بيكمل على نفس النمط وبيزود خطوة تالتة. اللجان بتتدرب، والفريق بياخد الشغل لجامز، ولأول مرة السيزون هيبني كمان ألعاب Orpita أصلية من غير ساعة جام شغالة.",
+    notes: [
+      "ابني بره الجام: ألعاب Orpita أصلية، جديدة في سيزون 3.",
+      "لجنتين بينضموا للتمانية: PR وإدارة المشاريع.",
+      "الانضمام بيفتح مع بداية السيزون: صفحة الانضمام هتقول كده أول ما يفتح.",
+    ],
+  },
+  2: {
+    range: "فبراير 2026 - نوفمبر 2026",
+    badge: "خلص",
+    tagline: "السنة اللي Orpita طلعت فيها للناس",
+    summary:
+      "سيزون 2 هو اللي Orpita بطلت فيه تبقى دايرة صغيرة. أكتر من 48 عضو اتدربوا في لجان، عملنا الجام بتاعنا كتدريب، وبعدين دخلنا تلات جامز في سنة واحدة وطلعنا أربع ألعاب. وشراكات مع FCAI-CU وشريكين تانيين كانت ماشية على جنب.",
+    notes: [],
+  },
+  1: {
+    range: "مايو 2025 - سبتمبر 2025",
+    badge: "خلص",
+    tagline: "22 واحد، جام واحد، وشكل ثبت",
+    summary:
+      "Orpita بدأت في مايو 2025 بـ22 متطوع بيتعلموا على المكشوف. سيزون 1 حط النمط اللي كل سيزون بعده مشي عليه: اتدرب جوه تراك، وبعدين اثبت نفسك في جام. وخلص بشهادات Training of Trainers في سبتمبر 2025.",
+    notes: [],
+  },
+};
+
+const posterAr: Record<number, { alt: string; caption: string }> = {
+  2: { alt: "بوستر دعوة الانضمام لسيزون 2", caption: "البوست اللي فتح سيزون 2، فبراير 2026" },
+  1: {
+    alt: "بوستر شهادات Training of Trainers اللي قفل سيزون 1",
+    caption: "الشهادات اللي قفلت سيزون 1، سبتمبر 2025",
+  },
+};
+
+const gameNoteAr: Record<string, string> = {
+  rewind: "اتعملت في الجام الصغير بتاع المجتمع نفسه",
+  "the-last-lantern": "اتعملت لـGMTK Game Jam 2026",
+  catastrophe: "اتعملت لـBrackeys Game Jam 2026.2",
+  "final-notice": "اتعملت لجام Spooktober للروايات البصرية",
+  "one-more-day": "اتعملت في أقل من 96 ساعة لـGMTK Game Jam 2025",
+};
+
+const jamResultAr: Record<string, string> = {
+  "Orpita Mini Game Jam 2026": "الجام بتاع الفريق نفسه، اتعمل كتدريب قبل GMTK",
+  "GMTK Game Jam 2026": "المركز 569 من أكتر من 10,000 مشاركة، حوالين أعلى 5.5%",
+  "Brackeys Game Jam 2026.2": "أعلى 11% من أكتر من 2,300 لعبة، والمركز 46 في الفيجوالز",
+  "Spooktober VN Jam 2026": "القصة أعلى 40%، والسينماتوجرافي أعلى 42.9%، والمزيكا أعلى 43.1%",
+  "GMTK Game Jam 2025": "أول مشاركة للمجتمع في جام",
+};
+
+const partnerNoteAr: Record<string, string> = {
+  "Paradox Team": "مشروع تصميم ألعاب مشترك عن علوم الفضاء والألعاب",
+  "FCAI-CU Game Development Club": "شريك مجتمع في Game Jam 3 بتاعهم",
+  "Reflections of Her": "بث مباشر مشترك على Discord",
+};
+
+const trackAr: Record<string, string> = {
+  "Game Artist": "فنان ألعاب",
+  "Game Developer": "مطور ألعاب",
+  "Game Designer + Game Artist": "مصمم ألعاب + فنان ألعاب",
+  "Game Designer + Audio Producer": "مصمم ألعاب + منتج صوت",
+  "Human Resources": "موارد بشرية",
+};
+
+/** Board alts that are not just "name, role" in English. */
+const boardAltAr: Record<string, string> = {
+  "Youssef Amr": "أيقونة Youssef Amr الشخصية، قبعة صياد",
+};
+
+const localizeSeason = (s: SeasonEntry): SeasonEntry => ({
+  ...s,
+  ...seasonAr[s.number],
+  poster: s.poster ? { ...s.poster, ...posterAr[s.number] } : s.poster,
+  board: s.board?.map((m) => {
+    const role = roleAr[m.role] ?? m.role;
+    return { ...m, role, alt: m.alt ? (boardAltAr[m.name] ?? `${m.name}، ${role}`) : m.alt };
+  }),
+  boardExtra: s.boardExtra ? seasonTwoHeads.ar : s.boardExtra,
+  best: s.best.map((b) => ({ ...b, track: b.track ? (trackAr[b.track] ?? b.track) : b.track })),
+  games: s.games.map((g) => ({ ...g, note: gameNoteAr[g.slug] ?? g.note })),
+  jams: s.jams.map((j) => ({ ...j, result: jamResultAr[j.name] ?? j.result })),
+  partners: s.partners.map((partner) => ({ ...partner, note: partnerNoteAr[partner.name] ?? partner.note })),
+});
+
+export const seasons: Record<Locale, SeasonEntry[]> = {
+  en: seasonsEn,
+  ar: seasonsEn.map(localizeSeason),
+};

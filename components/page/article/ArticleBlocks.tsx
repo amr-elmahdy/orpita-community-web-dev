@@ -5,6 +5,7 @@ import CtaBanner from "./CtaBanner";
 import GameGallery from "../game/GameGallery";
 import ArticleImage from "./ArticleImage";
 import { Fragment, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
 
 /** Minimal inline formatting for article prose: **bold** and [label](href). */
 function inline(text: string): ReactNode[] {
@@ -28,7 +29,7 @@ function inline(text: string): ReactNode[] {
  * Renders an article from its blocks array. "text" is the article's own flowing text (heading and paragraphs, no card).
  * Other block types fall back to the shared renderer until they get their own article design.
  */
-export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; messages: Messages }) {
+export default function ArticleBlocks({ blocks, messages, locale = "en" }: { blocks: Block[]; messages: Messages; locale?: Locale }) {
   let n = 0; // section counter for the numbered kickers
   return (
     <>
@@ -114,12 +115,12 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
         if (b.type === "image") {
           const ratio = b.image.width / b.image.height;
           const shape = ratio >= 1.5 ? "wide" : ratio <= 0.9 ? "portrait" : ratio <= 1.15 ? "square" : "standard";
-          return <ArticleImage key={i} image={b.image} shape={shape} />;
+          return <ArticleImage key={i} image={b.image} shape={shape} locale={locale} />;
         }
         if (b.type === "photos") {
           return (
             <div className="ar-photos" key={i}>
-              <GameGallery video={b.video} images={b.images} messages={messages} credit={b.credit} />
+              <GameGallery video={b.video} images={b.images} messages={messages} credit={b.credit} locale={locale} />
             </div>
           );
         }

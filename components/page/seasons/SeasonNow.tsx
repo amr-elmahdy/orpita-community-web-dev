@@ -1,19 +1,26 @@
 import type { SeasonView } from "./SeasonTabs";
+import type { Locale } from "@/i18n/config";
 
 /**
  * The season sheet: one band where the season says what it is. A played season leads with its
  * numeral, its tagline and summary, its poster in the third column and its numbers as ledger rows;
  * a season that has not started yet has no record, so its notes become numbered rows instead.
  */
-export default function SeasonNow({ season: s }: { season: SeasonView }) {
+const ROWS: Record<Locale, { members: string; games: string; jams: string; articles: string }> = {
+  en: { members: "Members", games: "Games", jams: "Jams", articles: "Articles" },
+  ar: { members: "أعضاء", games: "ألعاب", jams: "جامز", articles: "مقالات" },
+};
+
+export default function SeasonNow({ locale, season: s }: { locale: Locale; season: SeasonView }) {
+  const labels = ROWS[locale];
   const played = s.games.length + s.jams.length + s.articles.length + s.board.length + s.best.length + s.partners.length > 0;
 
   const rows: { k: string; v: string }[] = played
     ? [
-        s.members ? { k: "Members", v: s.members } : null,
-        { k: "Games", v: String(s.games.length) },
-        { k: "Jams", v: String(s.jams.length) },
-        { k: "Articles", v: String(s.articles.length) },
+        s.members ? { k: labels.members, v: s.members } : null,
+        { k: labels.games, v: String(s.games.length) },
+        { k: labels.jams, v: String(s.jams.length) },
+        { k: labels.articles, v: String(s.articles.length) },
       ].filter((r): r is { k: string; v: string } => r !== null)
     : s.notes.map((note) => {
         const at = note.indexOf(":");

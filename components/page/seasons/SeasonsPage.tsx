@@ -23,9 +23,10 @@ const buildViews = (locale: Locale, messages: Messages): SeasonView[] => {
   const gamesBySlug = new Map<string, OverviewGame>(overviewGames(locale, messages).map((g) => [g.slug, g]));
   const news = newsRows(locale);
   const newsBySlug = new Map<string, NewsRow>(news.map((n) => [n.slug, n]));
-  return seasons.map((s) => ({
+  return seasons[locale].map((s) => ({
     number: s.number,
-    label: `Season ${s.number}`,
+    label: locale === "ar" ? `سيزون ${s.number}` : `Season ${s.number}`,
+    state: s.state,
     range: s.range,
     badge: s.badge,
     tagline: s.tagline,
@@ -33,7 +34,7 @@ const buildViews = (locale: Locale, messages: Messages): SeasonView[] => {
     notes: s.notes,
     members: s.members,
     poster: s.poster,
-    board: [...(s.board ?? team), ...(s.boardExtra ?? [])].map((b) => ({
+    board: [...(s.board ?? team[locale]), ...(s.boardExtra ?? [])].map((b) => ({
       name: b.name,
       role: b.role,
       photo: "photo" in b ? b.photo : undefined,
@@ -51,33 +52,40 @@ const buildViews = (locale: Locale, messages: Messages): SeasonView[] => {
   }));
 };
 
-const gameCount = new Set(seasons.flatMap((s) => s.games.map((g) => g.slug))).size;
-const jamCount = new Set(seasons.flatMap((s) => s.jams.map((j) => j.name))).size;
+const gameCount = new Set(seasons.en.flatMap((s) => s.games.map((g) => g.slug))).size;
+const jamCount = new Set(seasons.en.flatMap((s) => s.jams.map((j) => j.name))).size;
+
+const COPY: Record<
+  Locale,
+  { title: string; stats: [string, string, string, string]; aria: string; joinLabel: string }
+> = {
+  en: { title: "Seasons of Orpita", stats: ["Seasons", "Games", "Jams", "Members"], aria: "The seasons", joinLabel: "Join page" },
+  ar: { title: "سيزونات Orpita", stats: ["سيزونات", "ألعاب", "جامز", "أعضاء"], aria: "السيزونات", joinLabel: "صفحة الانضمام" },
+};
 
 export default function SeasonsPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   const views = buildViews(locale, messages);
+  const copy = COPY[locale];
   return (
     <>
       <PageShell locale={locale} messages={messages} path="seasons/" mainClassName="cp gm sn">
         <OverviewHero
           locale={locale}
-          title="Seasons of Orpita"
+          title={copy.title}
           introClassName="sn-lead"
           intro={
             <>{messages.copy.seasonsLead}</>
           }
           stats={[
-            { label: "Seasons", value: seasons.length },
-            { label: "Games", value: gameCount },
-            { label: "Jams", value: jamCount },
-            { label: "Members", value: "70+" },
+            { label: copy.stats[0], value: seasons.en.length },
+            { label: copy.stats[1], value: gameCount },
+            { label: copy.stats[2], value: jamCount },
+            { label: copy.stats[3], value: "70+" },
           ]}
         />
 
-        <section className="sn-sec" aria-label="The seasons">
-          <SeasonTabs
-              seasons={views}
-            />
+        <section className="sn-sec" aria-label={copy.aria}>
+          <SeasonTabs locale={locale} seasons={views} />
         </section>
 
         <SeasonClose
@@ -86,7 +94,7 @@ export default function SeasonsPage({ locale, messages }: { locale: Locale; mess
             lead: messages.copy.seasonsJoinNextLead,
             howTitle: messages.copy.seasonsHowTitle,
             howLead: messages.copy.seasonsHowLead,
-            join: { href: `/${locale}/join/`, label: "Join page" },
+            join: { href: `/${locale}/join/`, label: copy.joinLabel },
             how: { href: `/${locale}/join/#how-season`, label: messages.copy.seasonsReadCycle },
           }}
         />

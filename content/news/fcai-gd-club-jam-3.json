@@ -145,6 +145,138 @@
      }
     }
    ]
+  },
+  "ar": {
+   "title": "FCAI GD Club Jam 3: Orpita كـ Community Partner",
+   "subtitle": "أغسطس 2026",
+   "description": "Orpita Community كانت Community Partner في FCAI GD Club Jam 3، اللي نظّمه FCAI-CU Game Development Club في جامعة القاهرة، بجوايز 10,000 EGP.",
+   "blocks": [
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "مجموع الجوايز",
+       "value": "10,000 EGP"
+      },
+      {
+       "label": "مدة الجام",
+       "value": "4 أيام"
+      },
+      {
+       "label": "لكل فريق",
+       "value": "لحد 3"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "دورنا كـ Community Partner",
+     "paragraphs": [
+      "**Orpita كانت Community Partner في FCAI GD Club Jam 3**، اللي نظّمه FCAI-CU Game Development Club في جامعة القاهرة. FCAI-CU Game Development Club هو مجتمع تطوير الألعاب بتاع كلية الحاسبات والذكاء الاصطناعي في جامعة القاهرة. وفي تالت جام ألعاب ليهم، FCAI GD Club Jam 3، دعوا Orpita Community تنضم كـ Community Partner.",
+      "ساعدنا في الترويج للجام. أعلنّا عنه لجمهورنا وشجّعنا أي حد عنده فكرة لعبة إنه يسجّل. إحنا مدخلناش بلعبة بنفسنا، عشان فريقنا كان في نص Brackeys Game Jam في نفس الوقت. بس برضه كنا عايزين ندعم مجتمع بيشتغل على إنه يدخّل الشباب في تطوير الألعاب."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/fcai-gd-club-jam-3/partnership-poster.webp",
+      "width": 720,
+      "height": 720,
+      "alt": "بوستر الإعلان: Orpita x FCAI Cairo GD Club، Community Partner في FCAI GD Club Jam 3، من 26 لـ 30 أغسطس، مجموع جوايز 10,000 EGP",
+      "caption": "إعلان الشراكة بتاعنا."
+     }
+    },
+    {
+     "type": "text",
+     "heading": "الجام باختصار",
+     "paragraphs": [
+      "الجام قعد أربعة أيام، وكان مسموح بأي إنجن."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الحكّام",
+     "paragraphs": [
+      "لجنة التحكيم كانت مكوّنة من تلاتة متخصصين من صناعة الألعاب، زي ما أعلن FCAI-CU Game Development Club:"
+     ]
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Eng. Ziad El-Gabaly",
+       "initials": "ZG",
+       "role": "CEO بتاع Tafra Games، من أشهر شركات تطوير الألعاب في مصر والعالم العربي."
+      },
+      {
+       "name": "Eng. Khaled Ibrahim",
+       "initials": "KI",
+       "role": "مدرّب في Information Technology Institute (ITI)، وبيعلّم كمان في جامعة حلوان وبيشتغل character artist فريلانس."
+      },
+      {
+       "name": "Eng. Bassel Ahmed",
+       "initials": "BA",
+       "role": "مبرمج ألعاب في Limbic Entertainment، وكان قبل كده مدرّب في ITI ومعيد في جامعة القاهرة."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الإيفنت الختامي ومعرض الألعاب",
+     "paragraphs": [
+      "أكتر جزء استمتعنا بيه كان الإيفنت الختامي يوم 5 سبتمبر 2026 في Creativa Giza. البرنامج كان فيه محاضرات، وبانل نقاش، ووركشوبس، ومعرض ألعاب المشاركين عرضوا فيه الألعاب اللي عملوها. فريق Orpita كان هناك. لعبنا وجرّبنا الألعاب، ودخلنا في النقاشات، وقابلنا ناس من المجتمع.",
+      "إنك تشوف فرق شباب تانية بتخلّص لعبة في أربعة أيام وتحطها قدام اللاعبين هو بالظبط السبب اللي بيخلّينا نحب إيفنتات زي دي."
+     ]
+    },
+    {
+     "type": "photos",
+     "credit": "الصور: FCAI-CU Game Development Club",
+     "images": [
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/closing-event.webp",
+       "width": 800,
+       "height": 463,
+       "alt": "الإيفنت الختامي بتاع FCAI GD Club Jam 3 والفرق اللي في المقدمة على المسرح",
+       "caption": "الإيفنت الختامي بتاع FCAI GD Club Jam 3."
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-panel.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "المتحدثين وقت بانل النقاش في الإيفنت الختامي"
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-visitors.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "زوار متجمّعين حوالين معرض الألعاب في الإيفنت الختامي"
+      },
+      {
+       "src": "/images/news/fcai-gd-club-jam-3/event-laptop.webp",
+       "width": 715,
+       "height": 414,
+       "alt": "مشاركين بيجرّبوا لعبة على لابتوب في معرض الألعاب"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "شكرًا",
+     "paragraphs": [
+      "مبروك للفايزين ولكل حد سلّم لعبة، وشكرًا لـ FCAI-CU Game Development Club إنهم دعونا. صفحة الجام بتاعتهم على itch.io فيها القواعد والألعاب المشاركة والنتايج."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/story/a-community-partnership.webp",
+      "width": 720,
+      "height": 540,
+      "alt": "صورة جماعية للمشاركين والمنظّمين في الإيفنت الختامي بتاع FCAI GD Club Jam 3، ولوجو Orpita باين وسط الشركا",
+      "caption": "الصورة: FCAI-CU Game Development Club."
+     }
+    }
+   ]
   }
  },
  "type": "event"

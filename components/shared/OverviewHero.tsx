@@ -31,7 +31,7 @@ export default function OverviewHero({ locale, title, intro, introClassName = "g
         {stats.map((stat) => (
           <li key={stat.label}>
             <span>{stat.label}</span>
-            <b className={stat.valueClassName} dir="ltr">
+            <b className={stat.valueClassName} dir={locale === "ar" ? "rtl" : "ltr"}>
               {stat.value}
             </b>
           </li>

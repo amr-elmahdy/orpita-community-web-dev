@@ -1,6 +1,7 @@
 import type { GameEntry } from "@/content/types";
 import type { GameFacts } from "@/content/types";
 import type { Messages } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 import { fill } from "@/i18n";
 import { sizeLabel } from "@/lib/game-stats";
 import { jamBadgeOf } from "@/content/games";
@@ -10,7 +11,7 @@ import { formatNumber } from "@/lib/format";
 
 
 /** Size, players and rating in one row with dividers. Each cell is left out when the game has no data for it. */
-export default function QuickStats({ game, facts, messages }: { game: GameEntry; facts: GameFacts; messages: Messages }) {
+export default function QuickStats({ game, facts, messages, locale = "en" }: { game: GameEntry; facts: GameFacts; messages: Messages; locale?: Locale }) {
   const size = sizeLabel(game.sizeMb);
   const rating = facts.rating;
   const jam = jamBadgeOf(game.slug);
@@ -37,7 +38,7 @@ export default function QuickStats({ game, facts, messages }: { game: GameEntry;
       )}
       {jam && (
         <li className="gp-stat-jam">
-          <span>Jam</span>
+          <span>{locale === "ar" ? "الجام" : "Jam"}</span>
           <img src={jam.logo} width={jam.width} height={jam.height} alt={jam.name} title={jam.name} decoding="async" />
         </li>
       )}

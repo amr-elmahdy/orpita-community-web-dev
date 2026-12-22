@@ -17,16 +17,28 @@ import HeroWave from "../../home/HeroWave";
 /** The old Orpita application form on Tally, still the live intake. */
 const APPLY_URL = "https://tally.so/r/Ekd5V2";
 
-const ALTERNATIVES = [
-  {
-    title: "Join Orpita's entry in a season game jam",
-    text: "When a jam comes, our people enter as a team and you can join one.",
-  },
-  {
-    title: "Take part in the Orpita Game Jam",
-    text: "Our own online jam. Anyone can enter.",
-  },
-];
+const ALTERNATIVES: Record<Locale, { title: string; text: string }[]> = {
+  en: [
+    {
+      title: "Join Orpita's entry in a season game jam",
+      text: "When a jam comes, our people enter as a team and you can join one.",
+    },
+    {
+      title: "Take part in the Orpita Game Jam",
+      text: "Our own online jam. Anyone can enter.",
+    },
+  ],
+  ar: [
+    {
+      title: "انضم لمشاركة Orpita في جام ألعاب السيزون",
+      text: "لما ييجي جام، ناسنا بيدخلوا كفريق وإنت تقدر تنضم لواحد منهم.",
+    },
+    {
+      title: "شارك في Orpita Game Jam",
+      text: "الجام الأونلاين بتاعنا. أي حد يقدر يدخل.",
+    },
+  ],
+};
 
 /** Join page: the countdown and the two ways in, the steps, the roles, the season,
     the jams, the work the team made, the FAQ and the closing apply. */
@@ -50,7 +62,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
               </div>
               <div className="jn-count-card">
                 <h2 className="section-title jn-count-title">{c.joinCountLead}</h2>
-                <Countdown />
+                <Countdown locale={locale} />
                 <p className="jn-count-date">{c.joinCountDate}</p>
               </div>
               <div className="jn-hero-actions">
@@ -63,14 +75,14 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
           </div>
         </header>
 
-        <ApplySteps />
+        <ApplySteps locale={locale} />
 
         <HowWeWork
           locale={locale}
           messages={messages}
           cycle={false}
           cta={false}
-          grid={<RoleGroups labels={messages.how.roles} newTag={messages.how.newTag} blurbs={roleBlurbs} />}
+          grid={<RoleGroups locale={locale} labels={messages.how.roles} newTag={messages.how.newTag} blurbs={roleBlurbs[locale]} />}
         />
 
         <section className="season-cycle" id="how-season">
@@ -90,7 +102,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
             </h2>
             <p className="jn-sec-lead">{c.joinJamLead}</p>
             <ul className="jn-alt-grid">
-              {ALTERNATIVES.map((a) => (
+              {ALTERNATIVES[locale].map((a) => (
                 <li className="jn-alt-card" key={a.title}>
                   <h3>{a.title}</h3>
                   <p>{a.text}</p>
@@ -109,7 +121,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
               {c.joinFaq}
             </h2>
             <p className="jn-sec-lead">{c.joinFaqLead}</p>
-            <Faq />
+            <Faq locale={locale} />
             <div className="jn-ask glass">
               <div className="jn-ask-text">
                 <h3>{c.joinFaqAskTitle}</h3>
@@ -119,7 +131,7 @@ export default function JoinPage({ locale, messages }: { locale: Locale; message
                 <Button variant="secondarySmall" href={JOIN_SOCIALS.discord} external>
                   {c.joinDiscord} <Arrow />
                 </Button>
-                <SocialLinks exclude={["Email", "Discord", "YouTube", "GitHub", "itch.io"]} />
+                <SocialLinks locale={locale} exclude={["Email", "Discord", "YouTube", "GitHub", "itch.io"]} />
               </div>
             </div>
           </div>

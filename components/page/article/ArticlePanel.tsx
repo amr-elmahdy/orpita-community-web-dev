@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SocialMark } from "../../shared/SocialLinks";
+import type { Locale } from "@/i18n/config";
+
+const uiCopy = {
+  en: { copyLink: "Copy link", whatsapp: "Share on WhatsApp", discord: "Copy link and open Discord", copied: "Link copied", tools: "Article tools", onThisPage: "On this page", share: "Share", play: (title: string) => `Play ${title}`, contents: "Contents", copiedShort: "Copied", playShort: "Play", articleContents: "Article contents", closeContents: "Close contents" },
+  ar: { copyLink: "انسخ اللينك", whatsapp: "شارك على WhatsApp", discord: "انسخ اللينك وافتح Discord", copied: "اللينك اتنسخ", tools: "أدوات المقال", onThisPage: "في الصفحة دي", share: "شارك", play: (title: string) => `العب ${title}`, contents: "المحتويات", copiedShort: "اتنسخ", playShort: "العب", articleContents: "محتويات المقال", closeContents: "اقفل المحتويات" },
+};
 
 export type PanelGame = {
   title: string;
@@ -16,6 +22,7 @@ type Props = {
   sections: { id: string; text: string }[];
   shareUrl: string;
   game: PanelGame | null;
+  locale?: Locale;
 };
 
 const DISCORD_APP = "https://discord.com/app";
@@ -27,7 +34,8 @@ const DISCORD_APP = "https://discord.com/app";
  * bar whose Contents button opens the same list as a sheet, so the tools never
  * disappear on a phone.
  */
-export default function ArticlePanel({ sections, shareUrl, game }: Props) {
+export default function ArticlePanel({ sections, shareUrl, game, locale = "en" }: Props) {
+  const t = uiCopy[locale];
   const [active, setActive] = useState("");
   const [footerVisible, setFooterVisible] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -137,40 +145,40 @@ export default function ArticlePanel({ sections, shareUrl, game }: Props) {
 
   const shareRow = (
     <div className="ar-share-row">
-      <button type="button" className="ar-share-btn" onClick={copy} aria-label="Copy link" title="Copy link">
+      <button type="button" className="ar-share-btn" onClick={copy} aria-label={t.copyLink} title={t.copyLink}>
         <SocialMark name="Link" />
       </button>
-      <a className="ar-share-btn" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">
+      <a className="ar-share-btn" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp} title={t.whatsapp}>
         <SocialMark name="WhatsApp" />
       </a>
-      <button type="button" className="ar-share-btn" onClick={discord} aria-label="Copy link and open Discord" title="Copy link and open Discord">
+      <button type="button" className="ar-share-btn" onClick={discord} aria-label={t.discord} title={t.discord}>
         <SocialMark name="Discord" />
       </button>
       <span className={copied ? "ar-copied on" : "ar-copied"} role="status" aria-live="polite">
-        {copied ? "Link copied" : ""}
+        {copied ? t.copied : ""}
       </span>
     </div>
   );
 
   return (
     <>
-      <aside className="ar-panel" aria-label="Article tools">
+      <aside className="ar-panel" aria-label={t.tools}>
         <div className="ar-rail">
           {sections.length > 0 && (
             <div className="ar-rail-toc" role="navigation" aria-labelledby="ar-toc-head">
               <h3 className="ar-rail-head" id="ar-toc-head">
-                On this page
+                {t.onThisPage}
               </h3>
               {toc}
             </div>
           )}
           <div className="ar-rail-share">
-            <h3 className="ar-rail-head">Share</h3>
+            <h3 className="ar-rail-head">{t.share}</h3>
             {shareRow}
           </div>
           {game && (
             <a className="ar-rail-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
-              Play {game.title}
+              {t.play(game.title)}
               <span aria-hidden="true">→</span>
             </a>
           )}
@@ -180,25 +188,25 @@ export default function ArticlePanel({ sections, shareUrl, game }: Props) {
       <div className={footerVisible ? "ar-mobilebar is-hidden" : "ar-mobilebar"} aria-hidden={footerVisible}>
         {sections.length > 0 && (
           <button type="button" className="ar-mobilebar-btn" onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
-            Contents
+            {t.contents}
           </button>
         )}
         <button type="button" className="ar-mobilebar-btn" onClick={copy}>
-          {copied ? "Copied" : "Share"}
+          {copied ? t.copiedShort : t.share}
         </button>
         {game && (
           <a className="ar-mobilebar-play" href={game.playUrl} target="_blank" rel="noopener noreferrer">
-            Play
+            {t.playShort}
           </a>
         )}
       </div>
 
       {sheetOpen && (
         <div className="ar-sheet-backdrop" onClick={() => setSheetOpen(false)}>
-          <div className="ar-sheet" role="dialog" aria-modal="true" aria-label="Article contents" onClick={(e) => e.stopPropagation()}>
+          <div className="ar-sheet" role="dialog" aria-modal="true" aria-label={t.articleContents} onClick={(e) => e.stopPropagation()}>
             <div className="ar-sheet-top">
-              <h3 className="ar-rail-head">On this page</h3>
-              <button type="button" className="ar-sheet-close" onClick={() => setSheetOpen(false)} aria-label="Close contents">
+              <h3 className="ar-rail-head">{t.onThisPage}</h3>
+              <button type="button" className="ar-sheet-close" onClick={() => setSheetOpen(false)} aria-label={t.closeContents}>
                 ×
               </button>
             </div>

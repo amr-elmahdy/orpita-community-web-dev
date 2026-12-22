@@ -3,7 +3,8 @@
  * All of it is markup on the server; NavBehaviour only opens and closes the sheet.
  */
 import Link from "next/link";
-import { NAV_LINKS, navSectionFor } from "@/lib/site";
+import { navLinks, navSectionFor } from "@/lib/site";
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Arrow from "./Arrow";
 import Button from "./Button";
@@ -23,11 +24,13 @@ const CROSS = (
 
 export default function Nav({
   messages,
+  locale = "en",
   joinHref = "#join",
   homeHref,
   currentPath,
 }: {
   messages: Messages;
+  locale?: Locale;
   /** Where the Join button goes: the home page's join section, or the join page elsewhere. */
   joinHref?: string;
   /** Where the logo goes. Omitted on the home page, where the logo is not a link. */
@@ -36,11 +39,14 @@ export default function Nav({
   currentPath?: string;
 }) {
   /* The site base: the home link when the page has one, the English root otherwise. */
-  const base = homeHref ?? "/en/";
+  const base = homeHref ?? `/${locale}/`;
+  const links = navLinks(locale);
   /* The nav link that owns this page, marked aria-current="page" in the bar and in the sheet. */
-  const current = currentPath ? navSectionFor(currentPath) : undefined;
+  const current = currentPath ? navSectionFor(currentPath, locale) : undefined;
   /* Join is the CTA, not a nav link, so it marks itself from the path. */
   const onJoin = !!currentPath && currentPath.replace(/^\/+/, "").startsWith("join");
+  const otherLocale = locale === "ar" ? "en" : "ar";
+  const otherHref = `/${otherLocale}/${currentPath ? currentPath.replace(/^\/+/, "") : ""}`;
   return (
     <>
       <nav>
@@ -56,7 +62,7 @@ export default function Nav({
         </span>
 
         <div className="orp-nm">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <div className="orp-g" key={link.label}>
               <a className="orp-tr orp-ln" href={link.href} aria-current={link.href === current ? "page" : undefined}>
                 {link.label}
@@ -65,11 +71,20 @@ export default function Nav({
           ))}
         </div>
 
-        <button type="button" className="orp-mb" aria-label="Menu" aria-expanded="false" aria-controls="orp-sheet">
+        <button type="button" className="orp-mb" aria-label={locale === "ar" ? "القايمة" : "Menu"} aria-expanded="false" aria-controls="orp-sheet">
           {BARS}
         </button>
 
         <div className="nr">
+          <a
+            className="orp-lang"
+            href={otherHref}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+            aria-label={locale === "ar" ? "English" : "العربية"}
+          >
+            {locale === "ar" ? "EN" : "عربي"}
+          </a>
           <Button variant="small" href={joinHref} ariaCurrent={onJoin ? "page" : undefined}>
             {messages.nav.join}
             <Arrow />
@@ -77,15 +92,15 @@ export default function Nav({
         </div>
       </nav>
 
-      <div className="orp-sheet" id="orp-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+      <div className="orp-sheet" id="orp-sheet" role="dialog" aria-modal="true" aria-label={locale === "ar" ? "القايمة" : "Menu"}>
         <div className="orp-sh-top">
           <span className="orp-sh-name">Orpita Community</span>
-          <button type="button" className="orp-sh-x" aria-label="Close menu">
+          <button type="button" className="orp-sh-x" aria-label={locale === "ar" ? "اقفل القايمة" : "Close menu"}>
             {CROSS}
           </button>
         </div>
         <div className="orp-sh-body">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <a className="orp-sat orp-sln" href={link.href} key={link.label} aria-current={link.href === current ? "page" : undefined}>
               {link.label}
             </a>
@@ -93,7 +108,7 @@ export default function Nav({
         </div>
         <div className="orp-sh-foot">
           <Link className="orp-sh-join" href={`${base}join/`} aria-current={onJoin ? "page" : undefined}>
-            Join Orpita
+            {locale === 'ar' ? 'انضم لـOrpita' : 'Join Orpita'}
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 12h16m-6-6 6 6-6 6" />
             </svg>

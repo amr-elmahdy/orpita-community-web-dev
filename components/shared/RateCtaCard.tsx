@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { DialogShell, useModalDialog } from "./ModalDialog";
 import { useNearViewport } from "@/lib/near-viewport";
 import Button from "./Button";
+import type { Locale } from "@/i18n/config";
 
 /**
  * The "rate it" / "comment on it" card that closes a game page and an article: the same glass card,
@@ -20,6 +21,7 @@ export default function RateCtaCard({
   cta,
   dialogTitle,
   dialogLabelledBy,
+  locale = "en",
   children,
 }: {
   ariaLabel: string;
@@ -28,6 +30,7 @@ export default function RateCtaCard({
   cta: ReactNode;
   dialogTitle: string;
   dialogLabelledBy: string;
+  locale?: Locale;
   /** The form in the dialog. It gets the close function and whether the card is near the viewport. */
   children: (close: () => void, near: boolean) => ReactNode;
 }) {
@@ -46,7 +49,7 @@ export default function RateCtaCard({
           {cta}
         </Button>
       </div>
-      <DialogShell dialog={dialog} labelledBy={dialogLabelledBy} title={dialogTitle} closeLabel="Close" className="gp-ratedialog" onClose={close}>
+      <DialogShell dialog={dialog} labelledBy={dialogLabelledBy} title={dialogTitle} closeLabel={locale === "ar" ? "اقفل" : "Close"} className="gp-ratedialog" onClose={close}>
         {children(close, near)}
       </DialogShell>
     </section>

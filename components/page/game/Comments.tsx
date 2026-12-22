@@ -6,6 +6,54 @@ import Avatar from "./Avatar";
 import Button from "../../shared/Button";
 import CommentForm from "./CommentForm";
 import { STAR_PATH } from "./star-path";
+import type { Locale } from "@/i18n/config";
+
+const copy = {
+  en: {
+    reactionError: "Could not save your reaction. Please try again.",
+    yourComment: "Your comment",
+    edited: " · edited",
+    rated: (value: string) => `Rated ${value} out of 5`,
+    deleteAsk: "Delete this comment? This can't be undone.",
+    deleteError: "Could not delete your comment. Please try again.",
+    deleteComment: "Delete comment",
+    cancel: "Cancel",
+    edit: "Edit",
+    delete: "Delete",
+    like: "Like",
+    dislike: "Dislike",
+    title: "Comments",
+    prev: "Previous comments",
+    next: "Next comments",
+    empty: "No comments yet. Rate the game and be the first to leave one.",
+    loading: "Loading comments",
+    loadError: "Comments could not be loaded.",
+    retry: "Try again",
+    source: null as Record<string, string> | null,
+  },
+  ar: {
+    reactionError: "معرفناش نحفظ تفاعلك. جرب تاني.",
+    yourComment: "تعليقك",
+    edited: " · اتعدل",
+    rated: (value: string) => `التقييم ${value} من 5`,
+    deleteAsk: "تمسح التعليق ده؟ مفيش رجوع بعد كده.",
+    deleteError: "معرفناش نمسح تعليقك. جرب تاني.",
+    deleteComment: "امسح التعليق",
+    cancel: "إلغاء",
+    edit: "تعديل",
+    delete: "مسح",
+    like: "عجبني",
+    dislike: "معجبنيش",
+    title: "التعليقات",
+    prev: "التعليقات اللي قبل",
+    next: "التعليقات اللي بعد",
+    empty: "لسه مفيش تعليقات. قيم اللعبة وكن أول واحد يسيب تعليق.",
+    loading: "بنحمل التعليقات",
+    loadError: "التعليقات معرفتش تتحمل.",
+    retry: "جرب تاني",
+    source: { web: "Orpita Community", itch_page: "صفحة اللعبة على itch.io", itch_jam: "صفحة الجام على itch.io" } as Record<string, string> | null,
+  },
+};
 
 function Thumb({ up }: { up: boolean }) {
   return (
@@ -34,7 +82,8 @@ function Thread({ thread }: { thread: NonNullable<GameComment["thread"]> }) {
   );
 }
 
-function Card({ c, slug }: { c: GameComment; slug: string }) {
+function Card({ c, slug, locale = "en" }: { c: GameComment; slug: string; locale?: Locale }) {
+  const t = copy[locale];
   const [mine, setMine] = useState<0 | 1 | -1>(0);
   const [editing, setEditing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -78,7 +127,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
       if (next === 1) setLikes((n) => n + 1);
       if (next === -1) setDislikes((n) => n + 1);
     } catch {
-      setError("Could not save your reaction. Please try again.");
+      setError(t.reactionError);
       myCommentVote(slug, c.id).then(setMine);
     }
     setBusy(false);
@@ -89,10 +138,10 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         <Avatar value={c.avatar} size={48} seed={`${c.id}|${c.name}`} />
         <div className="gp-comment-who">
           <b>{c.name}</b>
-          <small>{c.own ? "Your comment" : SOURCE_LABEL[c.source]}{c.edited ? " · edited" : ""}</small>
+          <small>{c.own ? t.yourComment : (t.source?.[c.source] ?? SOURCE_LABEL[c.source])}{c.edited ? t.edited : ""}</small>
         </div>
         {c.avg != null && (
-          <span className="gp-comment-rate" dir="ltr" aria-label={`Rated ${c.avg.toFixed(1)} out of 5`}>
+          <span className="gp-comment-rate" dir="ltr" aria-label={t.rated(c.avg.toFixed(1))}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path d={STAR_PATH} />
             </svg>
@@ -101,7 +150,7 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
         )}
       </div>
       <div className="gp-comment-scroll" tabIndex={0}>
-        {editing ? <CommentForm slug={slug} editing={c} startOpen onCancel={() => setEditing(false)} onSaved={() => setEditing(false)} /> : <>
+        {editing ? <CommentForm slug={slug} editing={c} startOpen locale={locale} onCancel={() => setEditing(false)} onSaved={() => setEditing(false)} /> : <>
 
         <p className="gp-comment-text">{c.text}</p>
         {c.thread && <Thread thread={c.thread} />}
@@ -109,24 +158,24 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
       </div>
       {c.own && commentLifecycleEnabled && !editing && <div className="gp-comment-manage">
         {confirmDelete ? <>
-          <span>Delete this comment? This can&apos;t be undone.</span>
+          <span>{t.deleteAsk}</span>
           <button type="button" disabled={busy} onClick={async () => {
             setBusy(true); setError("");
-            try { await removeComment(slug, c.id); } catch { setError("Could not delete your comment. Please try again."); }
+            try { await removeComment(slug, c.id); } catch { setError(t.deleteError); }
             setBusy(false);
-          }}>Delete comment</button>
-          <button type="button" onClick={() => setConfirmDelete(false)}>Cancel</button>
+          }}>{t.deleteComment}</button>
+          <button type="button" onClick={() => setConfirmDelete(false)}>{t.cancel}</button>
         </> : <>
-          <button type="button" onClick={() => setEditing(true)}>Edit</button>
-          <button type="button" onClick={() => setConfirmDelete(true)}>Delete</button>
+          <button type="button" onClick={() => setEditing(true)}>{t.edit}</button>
+          <button type="button" onClick={() => setConfirmDelete(true)}>{t.delete}</button>
         </>}
       </div>}
       {error && <p role="alert" className="gp-comment-error">{error}</p>}
       <div className="gp-comment-votes">
-        <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label="Like">
+        <button type="button" className={mine === 1 ? "on" : undefined} aria-pressed={mine === 1} disabled={busy} onClick={() => vote(1)} aria-label={t.like}>
           <Thumb up /> <span dir="ltr">{likes}</span>
         </button>
-        <button type="button" className={mine === -1 ? "on" : undefined} aria-pressed={mine === -1} disabled={busy} onClick={() => vote(-1)} aria-label="Dislike">
+        <button type="button" className={mine === -1 ? "on" : undefined} aria-pressed={mine === -1} disabled={busy} onClick={() => vote(-1)} aria-label={t.dislike}>
           <Thumb up={false} /> <span dir="ltr">{dislikes}</span>
         </button>
       </div>
@@ -137,17 +186,24 @@ function Card({ c, slug }: { c: GameComment; slug: string }) {
 /** Side-scrolling comments: the 3 most liked plus 2 random. Auto-advances until hovered or focused; never on touch devices. */
 export default function Comments({
   slug,
-  empty = "No comments yet. Rate the game and be the first to leave one.",
-  loadingLabel = "Loading comments",
-  loadError = "Comments could not be loaded.",
-  retry = "Try again",
+  empty,
+  loadingLabel,
+  loadError,
+  retry,
+  locale = "en",
 }: {
   slug: string;
   empty?: string;
   loadingLabel?: string;
   loadError?: string;
   retry?: string;
+  locale?: Locale;
 }) {
+  const t = copy[locale];
+  const emptyText = empty ?? t.empty;
+  const loadingText = loadingLabel ?? t.loading;
+  const loadErrorText = loadError ?? t.loadError;
+  const retryText = retry ?? t.retry;
   const [items, setItems] = useState<GameComment[] | null>(null);
   const [failed, setFailed] = useState(false);
   const root = useRef<HTMLElement>(null);
@@ -203,18 +259,18 @@ export default function Comments({
     if (ul) ul.scrollBy({ left: dir * (ul.clientWidth * 0.8), behavior: "smooth" });
   };
   return (
-    <section ref={root} className="wrap gp-comments" aria-label="Comments">
+    <section ref={root} className="wrap gp-comments" aria-label={t.title}>
       <div className="gp-comments-head">
-        <h2>Comments</h2>
+        <h2>{t.title}</h2>
         {items && items.length > 1 && (
           <span className="gp-comments-arrows">
-            <button type="button" onClick={() => scroll(-1)} aria-label="Previous comments">‹</button>
-            <button type="button" onClick={() => scroll(1)} aria-label="Next comments">›</button>
+            <button type="button" onClick={() => scroll(-1)} aria-label={t.prev}>‹</button>
+            <button type="button" onClick={() => scroll(1)} aria-label={t.next}>›</button>
           </span>
         )}
       </div>
       {items === null && !failed && (
-        <ul className="gp-comments-track" aria-busy="true" aria-label={loadingLabel}>
+        <ul className="gp-comments-track" aria-busy="true" aria-label={loadingText}>
           {[0, 1, 2].map((i) => (
             <li key={i} className="gp-skel glass" aria-hidden="true">
               <span className="gp-skel-line" />
@@ -226,14 +282,14 @@ export default function Comments({
       )}
       {items === null && failed && (
         <p className="gp-comments-empty glass" role="alert">
-          {loadError}{" "}
+          {loadErrorText}{" "}
           <Button variant="secondarySmall" type="button" onClick={() => { setFailed(false); load(); }}>
-            {retry}
+            {retryText}
           </Button>
         </p>
       )}
       {items && items.length === 0 && (
-        <p className="gp-comments-empty glass">{empty}</p>
+        <p className="gp-comments-empty glass">{emptyText}</p>
       )}
       {items && items.length > 0 && (
         <ul
@@ -245,7 +301,7 @@ export default function Comments({
           onBlur={() => (paused.current = false)}
         >
           {items.map((c) => (
-            <Card key={`${c.id}:${c.version ?? 0}`} c={c} slug={slug} />
+            <Card key={`${c.id}:${c.version ?? 0}`} c={c} slug={slug} locale={locale} />
           ))}
         </ul>
       )}

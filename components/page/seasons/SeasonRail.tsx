@@ -2,6 +2,7 @@
 
 import { useRef, type KeyboardEvent } from "react";
 import type { SeasonView } from "./SeasonTabs";
+import type { Locale } from "@/i18n/config";
 
 /** The brand mark a season with no poster yet shows in its rail card. */
 const BRAND_MARK = "/images/orpita.webp";
@@ -19,7 +20,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
  * The rail does not stick. Measured at 1360 it is 403px tall, so pinning it would take 45% of a
  * 900px screen for the whole page and sit over the bands below; it scrolls with the page instead.
  */
-export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonView[]; open: number; onPick: (n: number) => void }) {
+export default function SeasonRail({ locale, seasons, open, onPick }: { locale: Locale; seasons: SeasonView[]; open: number; onPick: (n: number) => void }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const move = (from: number, step: number) => {
@@ -51,17 +52,21 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
   };
 
   /* The rail's one meta line: the dates, then the counts joined the way the card prints them. */
+  const words =
+    locale === "ar"
+      ? ({ game: ["لعبة", "ألعاب"], jam: ["جام", "جامز"], read: ["مقالة", "مقالات"] } as const)
+      : ({ game: ["game", "games"], jam: ["jam", "jams"], read: ["read", "reads"] } as const);
   const countsOf = (s: (typeof seasons)[number]) =>
     [
-      s.games.length > 0 ? count(s.games.length, "game", "games") : "",
-      s.jams.length > 0 ? count(s.jams.length, "jam", "jams") : "",
-      s.articles.length > 0 ? count(s.articles.length, "read", "reads") : "",
+      s.games.length > 0 ? count(s.games.length, words.game[0], words.game[1]) : "",
+      s.jams.length > 0 ? count(s.jams.length, words.jam[0], words.jam[1]) : "",
+      s.articles.length > 0 ? count(s.articles.length, words.read[0], words.read[1]) : "",
     ]
       .filter(Boolean)
       .join(" · ");
 
   return (
-    <div className="sn-rail" role="tablist" aria-label="Seasons">
+    <div className="sn-rail" role="tablist" aria-label={locale === "ar" ? "السيزونات" : "Seasons"}>
       {seasons.map((s, i) => (
         <button
           key={s.number}
@@ -93,7 +98,7 @@ export default function SeasonRail({ seasons, open, onPick }: { seasons: SeasonV
             ) : (
               <img className="sn-pick-mark" src={BRAND_MARK} width={686} height={669} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             )}
-            <span className={s.badge === "Next" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
+            <span className={s.state === "upcoming" ? "sn-badge next" : "sn-badge"}>{s.badge}</span>
           </span>
           <span className="sn-pick-body">
             <span className="sn-pick-title">{s.label}</span>

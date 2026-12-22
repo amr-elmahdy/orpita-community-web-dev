@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     /* The share card and the card's own line word the home page differently from the tab. */
     ogDescription: messages.meta.socialDescription,
     twitterDescription: messages.meta.twitterDescription,
-    canonical: canonicalFor('en'),
+    canonical: canonicalFor(locale),
     ogUrl: canonicalFor(locale),
     image: { url: `${SITE.assetOrigin}/og-community.webp`, width: 1200, height: 630, alt: messages.meta.siteName },
     type: 'website',

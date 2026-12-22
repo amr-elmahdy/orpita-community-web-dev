@@ -24,15 +24,24 @@ const route = (path: string): PageRoute => {
 export type FooterLink = { label: string; href: string; external?: boolean };
 
 /** Link to a listed page. The label overrides the page's short name only where the context words it differently. */
-const pageLink = (path: string, label?: string): FooterLink => ({ label: label ?? route(path).label ?? path, href: `/en/${path}` });
+const AR_LABELS: Record<string, string> = {
+  About: 'عننا', Legal: 'قانوني', Join: 'انضم', Games: 'الألعاب', News: 'الأخبار', Seasons: 'السيزونات',
+  Collaboration: 'تعاون', Contact: 'تواصل', 'Game industry research': 'بحث صناعة الألعاب',
+  'Join Orpita': 'انضم لـOrpita', 'Orpita Game Jam': 'Orpita Game Jam', Presskit: 'Presskit',
+};
+const pageLink = (path: string, label?: string, locale: Locale = 'en'): FooterLink => {
+  const en = label ?? route(path).label ?? path;
+  return { label: locale === 'ar' ? (AR_LABELS[en] ?? en) : en, href: `/${locale}/${path}` };
+};
 
 /** The site navigation, in the order the bar shows it. */
-export const NAV_LINKS: { label: string; href: string }[] = [
-  pageLink('games/'),
-  pageLink('news/'),
-  pageLink('seasons/'),
-  pageLink('about/'),
+export const navLinks = (locale: Locale): { label: string; href: string }[] => [
+  pageLink('games/', undefined, locale),
+  pageLink('news/', undefined, locale),
+  pageLink('seasons/', undefined, locale),
+  pageLink('about/', undefined, locale),
 ];
+export const NAV_LINKS = navLinks('en');
 
 /**
  * The nav link a page belongs to, so the bar can mark it current: the page's own
@@ -40,41 +49,41 @@ export const NAV_LINKS: { label: string; href: string }[] = [
  * News). Undefined for a page in no section, such as the legal pages, Join and
  * the 404, where the bar marks nothing.
  */
-export const navSectionFor = (path: string): string | undefined => {
-  const url = `/en/${path}`;
-  return NAV_LINKS.find((link) => url === link.href || url.startsWith(link.href))?.href;
+export const navSectionFor = (path: string, locale: Locale = 'en'): string | undefined => {
+  const url = `/${locale}/${path}`;
+  return navLinks(locale).find((link) => url === link.href || url.startsWith(link.href))?.href;
 };
 
 /** The footer columns, in order. */
-export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+export const footerColumns = (locale: Locale): { title: string; links: FooterLink[] }[] => [
   {
-    title: 'Explore',
+    title: locale === 'ar' ? 'اكتشف' : 'Explore',
     links: [
-      pageLink('games/'),
-      pageLink('news/'),
-      { label: 'Our Story', href: '/en/#story' },
-      pageLink('about/'),
+      pageLink('games/', undefined, locale),
+      pageLink('news/', undefined, locale),
+      pageLink('about/', undefined, locale),
     ],
   },
   {
-    title: 'Community',
+    title: locale === 'ar' ? 'المجتمع' : 'Community',
     links: [
-      pageLink('join/', 'Join Orpita'),
-      pageLink('seasons/'),
-      pageLink('collaboration/'),
-      pageLink('under-construction/', 'Orpita Game Jam'),
+      pageLink('join/', 'Join Orpita', locale),
+      pageLink('seasons/', undefined, locale),
+      pageLink('collaboration/', undefined, locale),
+      pageLink('under-construction/', 'Orpita Game Jam', locale),
     ],
   },
   {
-    title: 'Resources',
+    title: locale === 'ar' ? 'مصادر' : 'Resources',
     links: [
-      pageLink('game-research/'),
+      pageLink('game-research/', undefined, locale),
       { label: 'Presskit', href: SITE.pressKit, external: true },
-      pageLink('contact/'),
-      pageLink('legal/'),
+      pageLink('contact/', undefined, locale),
+      pageLink('legal/', undefined, locale),
     ],
   },
-];
+ ];
+export const FOOTER_COLUMNS = footerColumns('en');
 
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
@@ -115,8 +124,22 @@ export async function localeMetadata(
 export type CardImage = { src: string; width: number; height: number; alt?: string };
 
 /** Metadata shared by every inner page: one title rule, canonical, both languages, the full social card, noindex on previews. */
+const AR_META: Record<string, { title: string; description: string }> = {
+  'about/': { title: 'عن Orpita Community', description: 'Orpita Community دي مين، بنعمل إيه، بنشتغل إزاي، والناس اللي بتقود لجاننا في مصر.' },
+  'collaboration/': { title: 'تعاون', description: 'شارك Orpita Community: جامعات ومجتمعات ورعاة ومرشدين.' },
+  'contact/': { title: 'تواصل مع Orpita', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية وبيزنس.' },
+  'game-research/': { title: 'بحث صناعة الألعاب', description: 'بحث عن صناعة الألعاب من مجتمع Orpita: دراسات سوق واللاعبين بيفضلوا إيه.' },
+  'games/': { title: 'الألعاب', description: 'كل الألعاب اللي مجتمع Orpita عملها في الجامز: The Last Lantern وCatastrophe وOne More Day وRewind وFinal Notice.' },
+  'join/': { title: 'انضم لفريق Orpita', description: 'انضم لـOrpita Community: عداد السيزون، مين يقدر ينضم، الانضمام بيشتغل إزاي، وردود على أسئلة شايعة.' },
+  'legal/': { title: 'قانوني', description: 'شروط الاستخدام والخصوصية وقواعد السلوك لـOrpita Community.' },
+  'news/': { title: 'الأخبار', description: 'أخبار مجتمع Orpita: نتايج الجامز والفعاليات اللي شاركنا فيها وتحديثات ألعابنا.' },
+  'seasons/': { title: 'السيزونات', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
+};
 export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string }) {
-  const { locale, path, title, description, image, type, ogTitle } = opts;
+  const { locale, path, image, type, ogTitle } = opts;
+  const arMeta = locale === 'ar' ? AR_META[path] : undefined;
+  const title = arMeta?.title ?? opts.title;
+  const description = arMeta?.description ?? opts.description;
   const { meta } = getMessages(locale);
   /* Append the site name unless the page's own title already carries the brand, so /about does not read it twice. */
   const branded = title.includes(meta.siteName) ? title : `${title} | ${meta.siteName}`;
@@ -124,7 +147,7 @@ export function pageMetadata(opts: { locale: Locale; path: string; title: string
     title: branded,
     ogTitle: ogTitle ?? branded,
     description,
-    canonical: `${SITE.origin}/en/${path}`,
+    canonical: `${SITE.origin}/${locale}/${path}`,
     ogUrl: `${SITE.origin}/${locale}/${path}`,
     image: { url: `${SITE.assetOrigin}${image.src}`, width: image.width, height: image.height, alt: image.alt ?? title },
     type,

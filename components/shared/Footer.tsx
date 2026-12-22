@@ -4,24 +4,25 @@
  * The addresses come from lib/site.ts; the social row is SocialLinks, shared with the Join page.
  */
 import Link from "next/link";
-import { FOOTER_COLUMNS, SITE } from "@/lib/site";
+import { footerColumns, SITE } from "@/lib/site";
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import BackToTop from "./BackToTop";
 import SocialLinks from "./SocialLinks";
 import DiscordWidget from "./DiscordWidget";
 
-export default function Footer({ messages }: { messages: Messages }) {
+export default function Footer({ messages, locale = "en" }: { messages: Messages; locale?: Locale }) {
   return (
     <footer className="orp-footed">
       <div className="orp-foot">
         <div className="of-top">
           <div className="of-brand">
             <img src="/images/orpita-logo-full.webp" alt="Orpita Game Community" width={1084} height={420} />
-            <p>A community for game makers</p>
-            <SocialLinks />
+            <p>{locale === 'ar' ? 'مجتمع لصناع الألعاب' : 'A community for game makers'}</p>
+            <SocialLinks locale={locale} />
           </div>
 
-          {FOOTER_COLUMNS.map((column) => (
+          {footerColumns(locale).map((column) => (
             <div className="of-col" key={column.title}>
               <h4>{column.title}</h4>
               {column.links.map((link) =>
@@ -38,12 +39,12 @@ export default function Footer({ messages }: { messages: Messages }) {
             </div>
           ))}
 
-          <DiscordWidget invite={SITE.discord.invite} serverId={SITE.discord.serverId} />
+          <DiscordWidget invite={SITE.discord.invite} serverId={SITE.discord.serverId} locale={locale} />
         </div>
 
         <div className="of-bot">
           <span>{messages.footer.copyright}</span>
-          <BackToTop />
+          <BackToTop locale={locale} />
         </div>
       </div>
     </footer>

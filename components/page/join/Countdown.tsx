@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SEASON_START } from "@/content/seasons";
+import type { Locale } from "@/i18n/config";
 
 function remaining() {
   const total = Math.floor(Math.max(0, SEASON_START - Date.now()) / 1000);
@@ -16,7 +17,16 @@ function remaining() {
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** Live countdown to the application deadline. Shows dashes until the first client tick. */
-export default function Countdown() {
+const COPY: Record<Locale, { units: [string, string, string, string]; aria: string }> = {
+  en: {
+    units: ["Days", "Hours", "Minutes", "Seconds"],
+    aria: "Time left until applications for Season 3 close",
+  },
+  ar: { units: ["يوم", "ساعة", "دقيقة", "ثانية"], aria: "الوقت اللي فاضل على قفل التقديم لسيزون 3" },
+};
+
+export default function Countdown({ locale }: { locale: Locale }) {
+  const copy = COPY[locale];
   const [left, setLeft] = useState<ReturnType<typeof remaining> | null>(null);
   useEffect(() => {
     setLeft(remaining());
@@ -24,13 +34,13 @@ export default function Countdown() {
     return () => window.clearInterval(id);
   }, []);
   const units = [
-    { key: "days", value: left ? String(left.days) : "--", label: "Days" },
-    { key: "hours", value: left ? two(left.hours) : "--", label: "Hours" },
-    { key: "minutes", value: left ? two(left.minutes) : "--", label: "Minutes" },
-    { key: "seconds", value: left ? two(left.seconds) : "--", label: "Seconds" },
+    { key: "days", value: left ? String(left.days) : "--", label: copy.units[0] },
+    { key: "hours", value: left ? two(left.hours) : "--", label: copy.units[1] },
+    { key: "minutes", value: left ? two(left.minutes) : "--", label: copy.units[2] },
+    { key: "seconds", value: left ? two(left.seconds) : "--", label: copy.units[3] },
   ];
   return (
-    <div className="jn-clock" role="timer" aria-label="Time left until applications for Season 3 close">
+    <div className="jn-clock" role="timer" aria-label={copy.aria}>
       {units.map((u) => (
         <div className={`jn-unit jn-${u.key}`} key={u.key}>
           <b dir="ltr">{u.value}</b>

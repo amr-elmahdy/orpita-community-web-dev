@@ -281,3 +281,6 @@ export const GLYPHS = [
 
 export const AVATAR_NAMES = GLYPHS.map((g) => g.name);
 
+/** نفس الأفاتارز بالعربي، لما الصفحة عربي. */
+export const AVATAR_NAMES_AR = ["جيمر بنت", "جيمر ولد", "مبرمج", "مصممة", "فنانة", "صانع مزيكا", "AI", "بطريق"];
+

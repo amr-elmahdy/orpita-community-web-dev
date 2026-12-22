@@ -4,6 +4,7 @@
  * panel, so there is one icon set and one list for both.
  */
 import { SITE } from "@/lib/site";
+import type { Locale } from "@/i18n/config";
 
 /*
  * One outline mark per channel in SITE.socials. These are local constants, never page data: each
@@ -51,7 +52,8 @@ export function SocialMark({ name, className }: { name: string; className?: stri
   );
 }
 /** Props: an optional class on the row, and channel names to leave out of it. */
-export default function SocialLinks({ className = "of-icons", exclude = [] }: { className?: string; exclude?: string[] }) {
+export default function SocialLinks({ className = "of-icons", exclude = [], locale = "en" }: { className?: string; exclude?: string[]; locale?: Locale }) {
+  const label = (name: string) => (locale === "ar" && name === "Email" ? "إيميل" : name);
   const channels = SITE.socials.filter((channel) => !exclude.includes(channel.name));
   return (
     <div className={className}>
@@ -60,8 +62,8 @@ export default function SocialLinks({ className = "of-icons", exclude = [] }: { 
           className="of-ic"
           key={channel.name}
           href={channel.url}
-          aria-label={channel.name}
-          title={channel.name}
+          aria-label={label(channel.name)}
+          title={label(channel.name)}
           {...(channel.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           <svg

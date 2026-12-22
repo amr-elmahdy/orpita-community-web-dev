@@ -111,7 +111,7 @@ export function overviewGames(locale: Locale, messages: Messages): OverviewGame[
   return games.map((g) => {
     const f = getGameFacts(g.slug);
     if (!f) throw new Error(`No verified facts for "${g.slug}"`);
-    const t = g.text.en;
+    const t = g.text[locale];
     let placing: OverviewGame["placing"] = null;
     if (g.jam?.overall) placing = { text: `#${formatNumber(g.jam.overall.rank)} overall`, entries: g.jam.entries };
     else {
