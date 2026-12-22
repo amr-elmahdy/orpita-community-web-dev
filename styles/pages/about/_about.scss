@@ -288,3 +288,11 @@
   flex: none;
   margin: 0;
 }
+
+/* Identity unification: team cards on the shared card surface. */
+.ab-card {
+  background: var(--surface-card) padding-box, var(--surface-border) border-box;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+  overflow: hidden;
+}

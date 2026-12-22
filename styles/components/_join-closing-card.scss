@@ -102,8 +102,8 @@ body main > #join.closing-connect {
    3. Role chips: light translucent pills on the primary. */
 #join.closing-connect {
   background:
-    linear-gradient(160deg, color-mix(in srgb, var(--accent-deep) 38%, var(--bg)), color-mix(in srgb, var(--bg) 88%, black) 38%) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--v4) 65%, transparent), $c-white-50-a10 50%, color-mix(in srgb, var(--accent-deep) 55%, transparent)) border-box;
+    var(--surface-panel) padding-box,
+    var(--surface-border) border-box;
   border: 1px solid transparent;
   box-shadow: 0 24px 60px -40px rgb(0 0 0 / 60%);
 }
@@ -113,7 +113,7 @@ body main > #join.closing-connect {
   box-shadow: none;
 }
 #join.closing-connect .closing-path:first-child {
-  background: color-mix(in srgb, color-mix(in srgb, var(--accent-deep) 22%, var(--bg)) 80%, transparent);
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent-deep) 32%, var(--bg)) 80%, transparent);
 }
 #join.closing-connect .closing-path:first-child .orp-roles li {
   background: color-mix(in srgb, var(--ink) 10%, transparent);

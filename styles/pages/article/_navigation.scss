@@ -375,3 +375,10 @@
     }
 }
 
+
+/* Identity unification: article rail on the shared panel surface. */
+.ar-rail {
+  background: var(--surface-panel) padding-box, var(--surface-border) border-box;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+}
