@@ -30,7 +30,17 @@
   /* Mono stack, identical to the fallback the pages already pass for this property, so
      defining it here changes no glyph. */
   --font-mono: #{$font-mono};
+  /* Three surface levels only: panel < card < important. Fixed color-mix
+     ladder (8/14/22) so hierarchy is visible, not guessed per page. */
+  --surface-panel: linear-gradient(130deg, color-mix(in srgb, var(--accent-deep) 14%, var(--bg)), color-mix(in srgb, var(--accent-deep) 8%, var(--bg)));
+  --surface-glass-blur: 4px;
+  --surface-glass: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, transparent), rgb(255 255 255 / 4%) 55%);
+  --surface-card: var(--surface-glass);
+  --surface-important: linear-gradient(130deg, color-mix(in srgb, var(--accent-deep) 32%, var(--bg)), color-mix(in srgb, var(--accent-deep) 22%, var(--bg)));
+  --surface-border: linear-gradient(135deg, color-mix(in srgb, var(--accent-deep) 55%, var(--bg)), color-mix(in srgb, var(--accent-deep) 28%, var(--bg)) 50%, color-mix(in srgb, var(--accent-deep) 45%, var(--bg)));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --mx: 50vw;
   --my: 30vh;
 }

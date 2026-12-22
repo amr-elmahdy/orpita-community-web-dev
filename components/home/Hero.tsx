@@ -8,7 +8,7 @@ import HeroStars from "./HeroStars";
 import HeroWave from "./HeroWave";
 import HeroWash from "../shared/HeroWash";
 
-export default function Hero({ messages }: { messages: Messages }) {
+export default function Hero({ locale, messages }: { locale: string; messages: Messages }) {
   const t = messages.hero;
   return (
     <header className="hero hero9 type-variant">
@@ -31,7 +31,7 @@ export default function Hero({ messages }: { messages: Messages }) {
         </h1>
         <p className="h9-desc">{t.desc}</p>
         <div className="acts h9-acts">
-          <Button variant="primary" href="#join">
+          <Button variant="primary" href={`/${locale}/join/`}>
             {t.join} <Arrow />
           </Button>
           <Button variant="secondary" href="#games">
@@ -54,7 +54,7 @@ export default function Hero({ messages }: { messages: Messages }) {
         resume={t.resume}
         words={{ entrance: t.entranceWords, steady: t.steadyWords, home: t.home }}
       />
-      <a aria-hidden="true" aria-label={t.foot} className="h9-foot" href="#how" tabIndex={-1}>
+      <a aria-hidden="true" aria-label={t.foot} className="h9-foot" href="#games" tabIndex={-1}>
         <span></span>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 4v15m-6-6 6 6 6-6"></path>

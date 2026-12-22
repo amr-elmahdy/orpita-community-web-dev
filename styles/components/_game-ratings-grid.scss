@@ -10,6 +10,10 @@
   gap: $space-4;
   margin-top: $space-3;
   padding: $space-4 $space-3;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(var(--surface-glass-blur));
+  backdrop-filter: blur(var(--surface-glass-blur));
 }
 
 @include tablet-up {

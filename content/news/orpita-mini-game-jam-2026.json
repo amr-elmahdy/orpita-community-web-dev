@@ -90,6 +90,91 @@
      "paragraphs": [
       "The jam page said it plainly: this was not about creating the perfect game, it was about becoming a better team. After the jam the team planned to review the experience together, talk about what worked and what did not, and use that to prepare for GMTK. On July 22 the same community started [GMTK Game Jam 2026](/en/news/gmtk-game-jam-2026/) and made The Last Lantern."
      ]
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Norhan Amr",
+       "initials": "NA",
+       "role": "Game design"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Game design"
+      },
+      {
+       "name": "Lama",
+       "initials": "L",
+       "role": "Game design"
+      },
+      {
+       "name": "Maya Ahmad",
+       "initials": "MA",
+       "role": "Game design"
+      },
+      {
+       "name": "Fares",
+       "initials": "F",
+       "role": "Game design"
+      },
+      {
+       "name": "Rawan",
+       "initials": "R",
+       "role": "Game design"
+      },
+      {
+       "name": "Mohamed",
+       "initials": "M",
+       "role": "Game development"
+      },
+      {
+       "name": "Kirollos Nabil",
+       "initials": "KN",
+       "role": "Game development"
+      },
+      {
+       "name": "Omar Tantawi",
+       "initials": "OT",
+       "role": "Game development"
+      },
+      {
+       "name": "Esraa Adel",
+       "initials": "EA",
+       "role": "Game art"
+      },
+      {
+       "name": "Menna Mamdouh",
+       "initials": "MM",
+       "role": "Game art"
+      },
+      {
+       "name": "Bassam",
+       "initials": "B",
+       "role": "Game art"
+      },
+      {
+       "name": "Esraa Anas",
+       "initials": "EA",
+       "role": "Game art"
+      },
+      {
+       "name": "Abanoub",
+       "initials": "A",
+       "role": "Game audio"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Game audio"
+      },
+      {
+       "name": "Maya",
+       "initials": "M",
+       "role": "Game audio"
+      }
+     ]
     }
    ]
   }

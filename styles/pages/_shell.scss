@@ -302,8 +302,8 @@
   -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 55vh, $c-black-950 75vh);
   mask-image: linear-gradient(180deg, transparent 0, transparent 55vh, $c-black-950 75vh);
   background-image:
-    radial-gradient(circle 425px at 0% 600px, color-mix(in srgb, var(--accent-deep) 20%, transparent), transparent 68%),
-    radial-gradient(circle 425px at 100% 1500px, color-mix(in srgb, var(--accent-deep) 20%, transparent), transparent 68%),
+    radial-gradient(circle 425px at 0% 600px, color-mix(in srgb, var(--accent-deep) 22%, transparent), transparent 68%),
+    radial-gradient(circle 425px at 100% 1500px, color-mix(in srgb, var(--accent-deep) 22%, transparent), transparent 68%),
     linear-gradient($c-white-50-a02 1px, transparent 1px),
     linear-gradient(90deg, $c-white-50-a02 1px, transparent 1px);
   background-size:

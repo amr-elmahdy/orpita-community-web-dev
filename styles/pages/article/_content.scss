@@ -1,7 +1,7 @@
 @use "../../base/tokens" as *;
 @use "../../base/tokens";
 .ar-chips {
-  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+  animation: ar-in 0.9s var(--ease, var(--ease-soft)) both;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -14,7 +14,7 @@
   align-items: center;
   gap: $space-1;
   padding: $space-1 $space-2 $space-1 $space-2;
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   border: 1px solid var(--line);
   background: $c-white-50-a08;
   backdrop-filter: blur(10px);
@@ -211,7 +211,7 @@
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 0.45s var(--ease, ease),
+    opacity 0.35s var(--ease, ease),
     transform 0.45s var(--ease, ease);
 }
 .ar-rv.in {
@@ -421,7 +421,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid rgba(196, 183, 224, 0.4);
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   background: rgba(130, 80, 206, 0.25);
   color: #fff;
   font-size: 22px;
@@ -524,4 +524,11 @@
   .ar-back-slot {
     inset-inline-start: max(20px, calc(50vw - 600px));
   }
+}
+
+/* Article comments take the same full width as the sections after the article. */
+.ar-comments .gp-comments {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
 }

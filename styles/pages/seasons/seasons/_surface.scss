@@ -1,8 +1,11 @@
 @use "../../../base/tokens" as *;
 
-.sn .sn-pick,
+.sn .sn-pick {
+  background: var(--surface-card);
+  border-color: color-mix(in srgb, var(--accent-deep) 45%, var(--bg));
+}
 .sn .sn-pick.on {
-  background: color-mix(in srgb, var(--accent-deep) 26%, transparent);
+  background: var(--surface-important);
   border-color: color-mix(in srgb, var(--v4) 45%, transparent);
 }
 /* The mascot is anchored to the closing card itself (.wrap), not the

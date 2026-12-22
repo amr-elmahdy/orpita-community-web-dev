@@ -20,13 +20,12 @@ export type PageRoute = {
 /** Pages with a folder in app/[locale]/, in the order the site lists them. */
 export const PAGES: readonly PageRoute[] = [
   { path: 'about/', sitemap: true, component: 'components/page/about/AboutPage.tsx', label: 'About' },
-  { path: 'privacy/', sitemap: true, component: 'components/page/privacy/PrivacyPage.tsx', label: 'Privacy' },
-  { path: 'terms/', sitemap: true, component: 'components/page/legal/TermsPage.tsx', label: 'Terms' },
-  { path: 'code-of-conduct/', sitemap: true, component: 'components/page/legal/CodeOfConductPage.tsx', label: 'Code of Conduct' },
+  { path: 'legal/', sitemap: true, component: 'components/page/legal/LegalPage.tsx', label: 'Legal' },
   { path: 'join/', sitemap: true, component: 'components/page/join/JoinPage.tsx', label: 'Join' },
   { path: 'games/', sitemap: true, component: 'components/page/games/GamesPage.tsx', label: 'Games' },
   { path: 'news/', sitemap: true, component: 'components/page/news/NewsPage.tsx', label: 'News' },
   { path: 'seasons/', sitemap: true, component: 'components/page/seasons/SeasonsPage.tsx', label: 'Seasons' },
+  { path: 'collaboration/', sitemap: true, component: 'components/page/collaboration/CollaborationPage.tsx', label: 'Collaboration' },
   { path: 'contact/', sitemap: true, component: 'components/page/contact/ContactPage.tsx', label: 'Contact' },
   { path: 'game-research/', sitemap: true, component: 'components/page/research/ResearchPage.tsx', label: 'Game industry research' },
   { path: 'under-construction/', sitemap: false, component: 'components/page/underconstruction/UnderConstructionPage.tsx' },

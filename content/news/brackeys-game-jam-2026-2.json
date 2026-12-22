@@ -191,6 +191,91 @@
      "paragraphs": [
       "Catastrophe was built during the jam under a tight deadline, taking an idea from concept to a finished playable game in just a few days. Twelve members are credited in our results post, plus our CEO: game designers, game artists, a UI artist, developers, and an audio team that handled music, sound design and sound effects. The full list of names and roles is on the game page."
      ]
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Norhan Amr",
+       "initials": "NA",
+       "role": "Game Design"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Game Design"
+      },
+      {
+       "name": "Maya Ahmad",
+       "initials": "MA",
+       "role": "Game Design"
+      },
+      {
+       "name": "Lama Salem",
+       "initials": "LS",
+       "role": "Game Design"
+      },
+      {
+       "name": "Rewan Mostafa",
+       "initials": "RM",
+       "role": "Game Design"
+      },
+      {
+       "name": "Kero Nabil",
+       "initials": "KN",
+       "role": "Game Design"
+      },
+      {
+       "name": "Esraa Adel",
+       "initials": "EA",
+       "role": "Game Art"
+      },
+      {
+       "name": "Bassam Tello",
+       "initials": "BT",
+       "role": "Game Art"
+      },
+      {
+       "name": "Esraa Anas",
+       "initials": "EA",
+       "role": "Game Art"
+      },
+      {
+       "name": "Mayar Mohammed",
+       "initials": "MM",
+       "role": "Game Art"
+      },
+      {
+       "name": "Lama Salem",
+       "initials": "LS",
+       "role": "Game Art"
+      },
+      {
+       "name": "Kero Nabil",
+       "initials": "KN",
+       "role": "Game Development"
+      },
+      {
+       "name": "Omar Tantawy",
+       "initials": "OT",
+       "role": "Game Development"
+      },
+      {
+       "name": "Abanob Nabil",
+       "initials": "AN",
+       "role": "Audio"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Audio"
+      },
+      {
+       "name": "Maya Ahmad",
+       "initials": "MA",
+       "role": "Audio"
+      }
+     ]
     }
    ]
   }
