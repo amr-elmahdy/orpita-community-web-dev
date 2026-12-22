@@ -324,3 +324,44 @@ nav img {
     overflow: hidden;
   }
 }
+
+/* Beta badge: a small tab stuck to the bottom edge of the nav pill, centred,
+   so it reads as part of the bar and never covers page content. */
+nav .orp-beta {
+  position: absolute;
+  top: calc(100% - 11px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 4px;
+  border: 1px solid rgba(201, 184, 255, .65);
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, #7c5cff, #5a3ee0);
+  box-shadow: 0 8px 22px -8px rgba(124, 92, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: normal;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+nav .orp-beta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .25);
+  animation: orp-beta-pulse 1.6s ease-in-out infinite;
+}
+@keyframes orp-beta-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav .orp-beta::before { animation: none; }
+}

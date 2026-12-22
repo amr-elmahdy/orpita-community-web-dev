@@ -4,6 +4,8 @@ import type { Messages } from "@/i18n";
 import Nav from "./Nav";
 import Footer from "./Footer";
 import SkipLink from "./SkipLink";
+import { breadcrumbJsonLd } from "@/lib/schema";
+import { PAGES } from "@/lib/routes";
 
 type Props = {
   locale: Locale;
@@ -27,8 +29,12 @@ type Props = {
  * or the keyboard entry point, instead of eleven.
  */
 export default function PageShell({ locale, messages, path, mainClassName, bgClassName, background = true, beforeNav, children }: Props) {
+  const route = path ? PAGES.find((r) => r.path === path) : undefined;
   return (
     <>
+      {route?.label && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(locale, { name: route.label, path: route.path }, route.label, route.path)) }} />
+      )}
       {background && (
         <div className={bgClassName ? `quiet-bg ${bgClassName}` : "quiet-bg"} aria-hidden="true">
           <i />
@@ -40,7 +46,7 @@ export default function PageShell({ locale, messages, path, mainClassName, bgCla
       <SkipLink label={messages.skip} />
       {beforeNav}
       <Nav messages={messages} locale={locale} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} currentPath={path} />
-      <main id="main-content" className={mainClassName} lang={locale} dir={dirOf(locale)}>
+      <main id="main-content" className={mainClassName} lang={locale === "ar" ? "ar-EG" : "en"} dir={dirOf(locale)}>
         {children}
       </main>
       <Footer messages={messages} locale={locale} />

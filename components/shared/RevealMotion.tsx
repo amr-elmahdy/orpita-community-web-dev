@@ -17,8 +17,11 @@ export default function RevealMotion({ variant }: { variant: Variant }) {
     const add = (el: Element | null, step = 0) => {
       if (!el || el.classList.contains("ar-rv") || el.closest(".ar-banner")) return;
       const h = el as HTMLElement;
+      /* Already on screen at mount (heroes): leave it visible, no fade from blank. */
+      const r = h.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) return;
       h.classList.add("ar-rise");
-      h.style.setProperty("--d", `${Math.min(step, 4) * 80}ms`);
+      h.style.setProperty("--d", `${Math.min(step, 4) * 40}ms`);
       targets.push(h);
     };
     if (variant === "article") {

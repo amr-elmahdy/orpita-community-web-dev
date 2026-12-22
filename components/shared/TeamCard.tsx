@@ -10,7 +10,7 @@ const AR_ROLES: Record<string, string> = {
   "Game Development": "تطوير الألعاب",
   "Head of Game Art": "هيد فن الألعاب",
   "Head of Game Dev": "هيد تطوير الألعاب",
-  "Head of HR": "هيد الـHR",
+  "Head of HR": "هيد الموارد البشرية",
 };
 
 /** Initials for a monogram card: first letters of the first two words. */

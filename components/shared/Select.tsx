@@ -20,8 +20,18 @@ export default function Select<T extends string>({ label, icon, value, options, 
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => root.current && !root.current.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        root.current?.querySelector("button")?.focus();
+      }
+    };
     document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
   }, [open]);
   const pick = (i: number) => {
     const option = options[i];
@@ -39,6 +49,15 @@ export default function Select<T extends string>({ label, icon, value, options, 
         return setOpen(true);
       }
       setHot((h) => (h + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
+    } else if (e.key === "Home" && open) {
+      e.preventDefault();
+      setHot(0);
+    } else if (e.key === "End" && open) {
+      e.preventDefault();
+      setHot(options.length - 1);
+    } else if (open && e.key.length === 1) {
+      const i = options.findIndex((o) => o.label.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (i >= 0) setHot(i);
     } else if ((e.key === "Enter" || e.key === " ") && open) {
       e.preventDefault();
       pick(hot);
@@ -52,9 +71,9 @@ export default function Select<T extends string>({ label, icon, value, options, 
         <Chevron />
       </button>
       {open && (
-        <ul className="gm-sel-list" id={id} role="listbox" aria-label={label}>
+        <ul className="gm-sel-list" id={id} role="listbox" aria-label={label} aria-activedescendant={`${id}-${hot}`}>
           {options.map((o, i) => (
-            <li key={o.value} role="option" aria-selected={o.value === value} className={i === hot ? "hot" : undefined} onMouseEnter={() => setHot(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(i)}>
+            <li key={o.value} id={`${id}-${i}`} role="option" aria-selected={o.value === value} className={i === hot ? "hot" : undefined} onMouseEnter={() => setHot(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(i)}>
               {o.label}
             </li>
           ))}

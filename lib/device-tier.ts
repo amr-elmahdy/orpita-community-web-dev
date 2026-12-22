@@ -9,7 +9,7 @@ export type DeviceTier = "full" | "low";
 
 let decided: DeviceTier | null = null;
 
-export function deviceTier(): DeviceTier {
+function deviceTier(): DeviceTier {
   if (decided) return decided;
   const forced = new URLSearchParams(window.location.search).get("tier");
   if (forced === "low" || forced === "full") return (decided = forced);

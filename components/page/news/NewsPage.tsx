@@ -57,7 +57,7 @@ export default function NewsPage({ locale, messages }: { locale: Locale; message
   const featured = FEATURED_NEWS.map((slug) => all.find((article) => article.slug === slug)!).filter(Boolean);
   const events = all.filter((article) => article.type === "event").length;
   const latestTime = Math.max(...all.map((article) => article.time));
-  const latest = locale === "ar" ? new Date(latestTime).toLocaleDateString("ar-EG", { month: "short", year: "numeric", timeZone: "UTC" }) : shortDate(latestTime);
+  const latest = locale === "ar" ? new Date(latestTime).toLocaleDateString("ar-EG-u-nu-latn", { month: "short", year: "numeric", timeZone: "UTC" }) : shortDate(latestTime);
   const t = copy[locale];
   return (
     <PageShell locale={locale} messages={messages} path="news/" mainClassName="cp gm nw">

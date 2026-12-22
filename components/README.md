@@ -38,7 +38,7 @@ Components are server components by default and are rendered to HTML at build ti
 
 ## Article page (`page/article/`)
 
-`ArticleBlocks` renders the block list of an article, `ArticleRail` is the "On this page" rail and reading progress, `ArticleMotion` runs the scroll reveal, `CtaBanner`, `MoreArticles`, `ArticleComments`, `FactIcon`.
+`ArticleBlocks` renders the block list of an article, `ArticleRail` is the "On this page" rail and reading progress, `ArticleMotion` runs the scroll reveal, `CtaBanner`, `MoreArticles`, `ArticleComments`.
 
 ## The two overview pages, and what they share
 

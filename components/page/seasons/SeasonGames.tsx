@@ -13,6 +13,7 @@ const COPY: Record<
     labels: GameCardLabels;
     sort: string;
     newest: string;
+    oldest: string;
     perPage: string;
     empty: string;
     pager: { nav: string; page: string; prev: string; next: string };
@@ -23,6 +24,7 @@ const COPY: Record<
     labels: { plays: "plays", rating: "rating", view: "See this game", play: "Play" },
     sort: "Sort",
     newest: "Newest first",
+    oldest: "Oldest first",
     perPage: "Per page",
     empty: "No games in this season yet.",
     pager: { nav: "Games pages", page: "Page", prev: "Previous page", next: "Next page" },
@@ -32,9 +34,10 @@ const COPY: Record<
     labels: { plays: "مرة لعب", rating: "تقييم", view: "شوف اللعبة دي", play: "العب" },
     sort: "رتب",
     newest: "الأجدد الأول",
-    perPage: "في الصفحة",
+    oldest: "الأقدم الأول",
+    perPage: "عدد في الصفحة",
     empty: "مفيش ألعاب في السيزون ده لسه.",
-    pager: { nav: "صفحات الألعاب", page: "صفحة", prev: "الصفحة اللي فاتت", next: "الصفحة اللي جاية" },
+    pager: { nav: "صفحات الألعاب", page: "صفحة", prev: "الصفحة اللي قبل", next: "الصفحة اللي بعد" },
   },
 };
 
@@ -47,7 +50,7 @@ export default function SeasonGames({ locale, season }: { locale: Locale; season
         key={season.number}
         items={season.games}
         keyOf={(row) => row.game.slug}
-        sort={{ label: copy.sort, options: [{ value: "new", label: copy.newest }], initial: "new", by: { new: (a, b) => b.game.time - a.game.time } }}
+        sort={{ label: copy.sort, options: [{ value: "new", label: copy.newest }, { value: "old", label: copy.oldest }], initial: "new", by: { new: (a, b) => b.game.time - a.game.time, old: (a, b) => a.game.time - b.game.time } }}
         pageSize={{ label: copy.perPage, options: ["4", "8", "12"], initial: "4" }}
         gridClassName="sn-band-grid"
         empty={copy.empty}

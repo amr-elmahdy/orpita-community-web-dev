@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { done: "Thanks, your rating is in.", already: "You already rated this game. Thank you.", title: "Rate this game", of5: (n: number) => `${n} of 5`, sending: "Sending…", submit: "Submit rating", error: "{t.error}", cats: null as Record<string, string> | null },
-  ar: { done: "شكرًا، تقييمك وصل.", already: "إنت قيمت اللعبة دي خلاص. شكرًا ليك.", title: "قيم اللعبة دي", of5: (n: number) => `${n} من 5`, sending: "بنبعت…", submit: "ابعت التقييم", error: "معرفناش نحفظ تقييمك. جرب تاني كمان شوية.", cats: { fun: "المتعة", gameplay: "أسلوب اللعب", creativity: "الإبداع", audio: "الصوت", visuals: "البصريات" } as Record<string, string> | null },
+  ar: { done: "شكرًا، تقييمك وصل.", already: "إنت قيّمت اللعبة دي خلاص. شكرًا ليك.", title: "قيّم اللعبة دي", of5: (n: number) => `${n} من 5`, sending: "بنبعت…", submit: "ابعت التقييم", error: "معرفناش نحفظ تقييمك. جرب تاني كمان شوية.", cats: { fun: "المتعة", gameplay: "أسلوب اللعب", creativity: "الإبداع", audio: "الصوت", visuals: "الشكل والفن" } as Record<string, string> | null },
 };
 
 type State = "idle" | "sending" | "done" | "already" | "error";

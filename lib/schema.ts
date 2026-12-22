@@ -27,6 +27,9 @@ export function organizationJsonLd(locale: Locale, messages: { meta: { title: st
         description: messages.meta.organizationDescription,
         email: SITE.email,
         areaServed: { '@type': 'Country', name: 'Egypt' },
+        foundingDate: '2025-05',
+        location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressCountry: 'EG' } },
+        contactPoint: { '@type': 'ContactPoint', email: SITE.email, contactType: 'general' },
         sameAs: SITE.socials.filter((s) => !s.url.startsWith('mailto:')).map((s) => s.url),
       },
       {
@@ -88,6 +91,7 @@ export function gameJsonLd(
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
     sameAs: game.playUrl,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url: game.playUrl, availability: 'https://schema.org/InStock' },
   };
 }
 

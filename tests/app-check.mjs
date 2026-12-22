@@ -9,8 +9,8 @@ function run({ key, host = 'localhost', mode = 'development', debug, emulator, s
   const context = { exports: {}, process: { env: { NODE_ENV: mode, NEXT_PUBLIC_APPCHECK_SITE_KEY: key, NEXT_PUBLIC_APPCHECK_DEBUG: debug, NEXT_PUBLIC_FIREBASE_EMULATOR: emulator } }, console: { warn: x => warnings.push(x) }, require: () => ({ ReCaptchaEnterpriseProvider: class { constructor(k) { this.key = k; } }, initializeAppCheck: (app, options) => { calls.push({ app, options }); if (fail) throw Error('unavailable'); } }) };
   if (!ssr) context.window = { location: { hostname: host } };
   vm.runInNewContext(source, context);
-  context.exports.setupAppCheck({ name: 'test' });
-  context.exports.setupAppCheck({ name: 'test' });
+  context.exports.setupAppCheck({ name: 'catastrophe' });
+  context.exports.setupAppCheck({ name: 'catastrophe' });
   return { calls, warnings, debugToken: context.FIREBASE_APPCHECK_DEBUG_TOKEN };
 }
 const check = (name, f) => { f(); passed++; console.log('PASS', name); };

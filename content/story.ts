@@ -92,21 +92,3 @@ export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
     .filter((m): m is Milestone => m !== null);
 }
 
-export function getNews(locale: Locale, messages: Messages): NewsItem[] {
-  if (messages.story.news.length !== newsFacts.length)
-    throw new Error(`Story news: ${newsFacts.length} facts but ${messages.story.news.length} copy entries`);
-  return newsFacts
-    .map((f, i): NewsItem | null => {
-    const copy = messages.story.news[i];
-    if (!copy) return null;
-    const href = hrefOf(locale, f);
-    return {
-      ...copy,
-      ...(href === undefined ? {} : { href }),
-      cta: f.cta ? messages.story[f.cta] : messages.story.readArticle,
-      ...(f.image === undefined ? {} : { image: f.image }),
-      ...(f.art === undefined ? {} : { art: f.art }),
-    };
-    })
-    .filter((n): n is NewsItem => n !== null);
-}

@@ -19,15 +19,15 @@ The pages it lists, generated (`npm run site-map` writes this table; do not edit
 | Path | Label | Component | In sitemap.xml |
 | --- | --- | --- | --- |
 | `about/` | About | `components/page/about/AboutPage.tsx` | yes |
-| `privacy/` | Privacy | `components/page/privacy/PrivacyPage.tsx` | yes |
-| `terms/` | Terms | `components/page/legal/TermsPage.tsx` | yes |
-| `code-of-conduct/` | Code of Conduct | `components/page/legal/CodeOfConductPage.tsx` | yes |
+| `legal/` | Legal | `components/page/legal/LegalPage.tsx` | yes |
 | `join/` | Join | `components/page/join/JoinPage.tsx` | yes |
 | `games/` | Games | `components/page/games/GamesPage.tsx` | yes |
 | `news/` | News | `components/page/news/NewsPage.tsx` | yes |
 | `seasons/` | Seasons | `components/page/seasons/SeasonsPage.tsx` | yes |
+| `collaboration/` | Collaboration | `components/page/collaboration/CollaborationPage.tsx` | yes |
 | `contact/` | Contact | `components/page/contact/ContactPage.tsx` | yes |
-| `game-research/` | Game industry research | `components/page/research/ResearchPage.tsx` | yes |
+| `game-research/` | Game industry research | `components/page/research/ResearchPage.tsx` | no |
+| `admin/` | none | `components/page/admin/AdminPage.tsx` | no |
 | `under-construction/` | none | `components/page/underconstruction/UnderConstructionPage.tsx` | no |
 <!-- generated:pages:end -->
 

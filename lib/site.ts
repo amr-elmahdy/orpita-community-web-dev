@@ -127,13 +127,13 @@ export type CardImage = { src: string; width: number; height: number; alt?: stri
 const AR_META: Record<string, { title: string; description: string }> = {
   'about/': { title: 'عن Orpita | مجتمع تطوير ألعاب في مصر', description: 'Orpita Community دي مين، بنعمل إيه، بنشتغل إزاي، والناس اللي بتقود لجاننا في مصر.' },
   'collaboration/': { title: 'شارك Orpita | جامعات ورعاة ومنتورز', description: 'شارك مجتمع Orpita في مصر في ورش جامعية وجامز ألعاب للطلبة وفعاليات مجتمعية ورعايات وسيشنات منتورز وكلام عن صناعة الألعاب.' },
-  'contact/': { title: 'تواصل مع Orpita Community | انضمام وشراكات ورعاية', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية وبيزنس.' },
-  'game-research/': { title: 'بحث صناعة الألعاب', description: 'بحث عن صناعة الألعاب من مجتمع Orpita: دراسات سوق واللاعبين بيفضلوا إيه.' },
-  'games/': { title: 'العب ألعاب الجامز بتاعتنا', description: 'العب خمس ألعاب عملها مجتمع Orpita في مصر في جامز GMTK وBrackeys وSpooktober وOrpita Mini Game Jam، من الرعب والبلاتفورمر للروايات المرئية.' },
-  'join/': { title: 'انضم لـ Orpita | مجتمع تطوير ألعاب تطوعي في مصر', description: 'انضم لمجتمع Orpita لتطوير الألعاب في مصر. الشغل تطوعي وعن بُعد ومش محتاج خبرة. سيزون 3 بيبدأ يوم 15 يناير 2027، شوف الأدوار وخطوات التقديم والأسئلة الشايعة.' },
-  'legal/': { title: 'الشروط والخصوصية وقواعد السلوك', description: 'شروط الاستخدام وسياسة الخصوصية وقواعد السلوك لـOrpita Community، كلهم في مكان واحد.' },
-  'news/': { title: 'أخبار ونتايج جامز الألعاب', description: 'أخبار ونتايج جامز Orpita من مصر: GMTK وBrackeys وFCAI GD Club Jam وشراكات مجتمعية والألعاب اللي طلعناها.' },
-  'seasons/': { title: 'سيزونات Orpita | ألعاب وجامز ومحطات المجتمع', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
+  'contact/': { title: 'تواصل مع Orpita Community | انضمام وشراكات ورعاية', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية أو شراكة.' },
+  'game-research/': { title: 'أبحاث الألعاب', description: 'أبحاث الألعاب من مجتمع Orpita: دراسات سوق واللاعبين بيفضلوا إيه.' },
+  'games/': { title: 'ألعاب مجانية من مسابقات تطوير ألعاب في مصر', description: 'العب خمس ألعاب عملها مجتمع Orpita في مصر في جامز GMTK وBrackeys وSpooktober وOrpita Mini Game Jam، من الرعب والبلاتفورمر لألعاب الفيجوال نوفل.' },
+  'join/': { title: 'انضم لـ Orpita | مجتمع تطوير ألعاب تطوعي في مصر', description: 'انضم لمجتمع Orpita لتطوير الألعاب في مصر. الشغل تطوعي وعن بُعد ومش محتاج خبرة. سيزون 3 بيبدأ يوم 15 يناير 2027، شوف الأدوار وخطوات التقديم والأسئلة اللي بتتكرر.' },
+  'legal/': { title: 'الشروط والخصوصية وقواعد السلوك', description: 'شروط الاستخدام وسياسة الخصوصية وقواعد السلوك في Orpita Community، كلهم في مكان واحد.' },
+  'news/': { title: 'أخبار مسابقات تطوير الألعاب ونتايج الجامز', description: 'أخبار ونتايج جامز Orpita من مصر: GMTK وBrackeys وFCAI GD Club Jam وشراكات مجتمعية والألعاب اللي طلعناها.' },
+  'seasons/': { title: 'سيزونات Orpita | تعلم تطوير الألعاب في مصر', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
 };
 export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string; noindex?: boolean; article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; tags?: string[]; section?: string } }) {
   const { locale, path, image, type, ogTitle } = opts;

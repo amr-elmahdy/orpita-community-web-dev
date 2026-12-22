@@ -67,12 +67,12 @@ const CARDS: Record<Locale, Card[]> = {
     },
     {
       title: "اعمل شراكة مع Orpita",
-      line: "شغل تطوعي ومبادرات مدنية وأنشطة طلابية.",
+      line: "شغل تطوعي ومبادرات مجتمعية وأنشطة طلابية.",
       primary: { label: "كلم حد من الفريق", href: TEAM_MEMBER_LINKEDIN },
       secondary: { label: "ابعت إيميل للفريق", href: `mailto:${EMAIL}` },
     },
     {
-      title: "ارعى أو قدم خدمة",
+      title: "رعاية أو خدمة",
       line: "رعايات وشركات ومنتجات وخدمات، على طول للفريق.",
       primary: { label: "ابعت إيميل للفريق", href: `mailto:${EMAIL}` },
       secondary: { label: "كلم حد من الفريق", href: TEAM_MEMBER_LINKEDIN },
@@ -89,7 +89,7 @@ const COPY = {
 export default function ContactPage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <>
-      <PageShell locale={locale} messages={messages} mainClassName="cp jn ct">
+      <PageShell locale={locale} messages={messages} path="contact/" mainClassName="cp jn ct">
         <header className="jn-hero">
           <div className="jn-hero-body wrap">
             <h1>{messages.copy.contactTitle}</h1>

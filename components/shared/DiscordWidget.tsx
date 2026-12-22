@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 
 const copy = {
   en: { onlineOne: "1 Online", online: (n: number) => `${n} Online`, joinServer: "Join the server", onlineLabel: "Online", member: "Member", voice: "Voice", joinDiscord: "Join Discord" },
-  ar: { onlineOne: "1 أونلاين", online: (n: number) => `${n} أونلاين`, joinServer: "انضم للسيرفر", onlineLabel: "أونلاين", member: "عضو", voice: "صوتي", joinDiscord: "خش Discord" },
+  ar: { onlineOne: "واحد أونلاين", online: (n: number) => `${n} أونلاين`, joinServer: "انضم للسيرفر", onlineLabel: "أونلاين", member: "عضو", voice: "صوتي", joinDiscord: "خش Discord" },
 };
 
 type Member = { username?: string; avatar_url?: string };

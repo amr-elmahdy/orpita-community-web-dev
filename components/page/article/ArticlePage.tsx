@@ -26,7 +26,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const body = blocks;
   const sections = sectionsOf(body);
   const [y, m] = article.eventDate.split("-");
-  const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { month: "long", year: "numeric" });
+  const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { month: "long", year: "numeric" });
   const ui = copy[locale];
   /* The game that names this article as its story, when there is one. */
   const game = games.find((g) => g.articleSlug === article.slug) ?? null;

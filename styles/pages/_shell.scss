@@ -352,6 +352,31 @@
 .privacy-content {
   max-width: 800px;
   padding-bottom: 80px;
+  scroll-margin-top: 110px;
+}
+
+/* Legal section anchors: an in-flow chip row under the hero (a <nav> here would
+   inherit the fixed site-nav pill and hide under it). */
+.privacy-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  max-width: 800px;
+  margin-bottom: $space-5;
+}
+.privacy-anchors a {
+  padding: $space-2 $space-4;
+  border: 1px solid var(--line);
+  border-radius: $radius-pill;
+  background: var(--surface-glass);
+  color: var(--ink);
+  font-size: $fs-sm;
+  font-weight: 600;
+  text-decoration: none;
+}
+.privacy-anchors a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .privacy-content p { font-size: 16px; line-height: 1.8; margin: 0 0 $space-3; color: var(--mute); }

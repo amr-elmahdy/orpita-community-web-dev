@@ -104,10 +104,10 @@ const seasonTwoHeadsEn: BoardMember[] = [
 export const roleAr: Record<string, string> = {
   "Community Founder": "مؤسس المجتمع",
   "Head of Game Design": "هيد تصميم الألعاب",
-  "Leader of Audio Production": "ليدر إنتاج الصوت",
+  "Leader of Audio Production": "ليد إنتاج الصوت",
   "Head of Game Art": "هيد فن الألعاب",
   "Vice Head of Game Art": "نائب هيد فن الألعاب",
-  "Leader of Game Dev": "ليدر تطوير الألعاب",
+  "Leader of Game Dev": "ليد تطوير الألعاب",
   "Head of Game Dev": "هيد تطوير الألعاب",
   "Head of HR": "هيد الموارد البشرية",
   "Founder, Head of Game Design": "مؤسس وهيد تصميم الألعاب",
@@ -138,4 +138,3 @@ export const teamBoardFor = (locale: Locale): BoardMember[] => [
 ];
 
 /** English board, kept for consumers outside the Join/Seasons group (About). */
-export const teamBoard: BoardMember[] = teamBoardFor("en");

@@ -32,7 +32,7 @@ stylesheet keys off.
 
 ## Cascade order
 
-`styles/globals.scss` is <!--n:globalsLines-->118<!--/n:globalsLines--> lines and <!--n:globalsUse-->71<!--/n:globalsUse--> `@use` statements, counted as
+`styles/globals.scss` is <!--n:globalsLines-->120<!--/n:globalsLines--> lines and <!--n:globalsUse-->72<!--/n:globalsUse--> `@use` statements, counted as
 lines matching an anchored `@use` with comment lines excluded; a looser search also matches the one
 comment that mentions `@use`, which is where 97 comes from. **The order of those statements is the
 cascade.** A rule in a later file beats an equal-specificity rule in an earlier one, so moving a file

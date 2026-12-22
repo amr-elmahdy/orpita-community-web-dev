@@ -40,6 +40,8 @@ type Common = {
   ariaLabel?: string;
   /** Marks the link for the page it is already on. */
   ariaCurrent?: "page";
+  /** Anonymous analytics label (data-track); see components/shared/Analytics.tsx. */
+  dataTrack?: string;
 };
 
 type LinkShape = Common & {
@@ -92,6 +94,7 @@ export default function Button(props: LinkShape | ButtonShape | SpanShape) {
     const aria = {
       ...(props.ariaCurrent ? { "aria-current": props.ariaCurrent } : {}),
       ...(props.ariaLabel ? { "aria-label": props.ariaLabel } : {}),
+      ...(props.dataTrack ? { "data-track": props.dataTrack } : {}),
     };
     if (props.nextLink) {
       return (
@@ -116,6 +119,7 @@ export default function Button(props: LinkShape | ButtonShape | SpanShape) {
     ...(props.onClick ? { onClick: props.onClick } : {}),
     ...(props.buttonRef ? { ref: props.buttonRef } : {}),
     ...(props.ariaHaspopup ? { "aria-haspopup": props.ariaHaspopup } : {}),
+    ...(props.dataTrack ? { "data-track": props.dataTrack } : {}),
   };
   return (
     <button className={classes} type={props.type ?? "button"} {...behaviour}>

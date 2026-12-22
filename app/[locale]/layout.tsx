@@ -6,6 +6,7 @@ import { canonicalFor, INDEXABLE, SITE } from '@/lib/site';
 import { headMetadata } from '@/lib/head';
 import { organizationJsonLd } from '@/lib/schema';
 import RootDocument from '@/components/shared/RootDocument';
+import Analytics from '@/components/shared/Analytics';
 import '@/styles/globals.scss';
 import '@/styles/motion.scss';
 
@@ -46,9 +47,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <RootDocument lang={locale} dir={dirOf(locale)}>
+    <RootDocument lang={locale === "ar" ? "ar-EG" : "en"} dir={dirOf(locale)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(locale, getMessages(locale))) }} />
       {children}
+      <Analytics locale={locale} />
     </RootDocument>
   );
 }

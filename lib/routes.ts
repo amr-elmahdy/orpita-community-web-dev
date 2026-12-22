@@ -28,6 +28,7 @@ export const PAGES: readonly PageRoute[] = [
   { path: 'collaboration/', sitemap: true, component: 'components/page/collaboration/CollaborationPage.tsx', label: 'Collaboration' },
   { path: 'contact/', sitemap: true, component: 'components/page/contact/ContactPage.tsx', label: 'Contact' },
   { path: 'game-research/', sitemap: false, component: 'components/page/research/ResearchPage.tsx', label: 'Game industry research' },
+  { path: 'admin/', sitemap: false, component: 'components/page/admin/AdminPage.tsx' },
   { path: 'under-construction/', sitemap: false, component: 'components/page/underconstruction/UnderConstructionPage.tsx' },
 ];
 

@@ -56,7 +56,7 @@ export const applySteps: Record<Locale, ApplyStep[]> = {
     },
     {
       key: "test",
-      title: "اختبار IQ",
+      title: "اختبار قصير",
       text: "شوية أسئلة بتجاوب عليها لوحدك على طول بعد الفورم. مفيش حاجة تحضرها ولا تذاكرها.",
     },
     {
