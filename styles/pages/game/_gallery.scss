@@ -46,7 +46,7 @@
 }
 @media (min-width: 1024px) {
   .gp-gallery .gt {
-      transition: transform 0.25s var(--ease), filter 0.25s;
+      transition: transform 0.2s var(--ease), filter 0.25s;
     }
   .gp-gallery .gt:hover {
       transform: translateY(-3px);

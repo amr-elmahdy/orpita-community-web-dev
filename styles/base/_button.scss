@@ -27,12 +27,12 @@
   transform: translate(var(--x), var(--y));
   // The fill, the ring and the press all move over time: a hover that snaps in 0s reads as a
   // glitch next to the arrow and the glow, which already animate.
-  transition: transform 0.3s var(--ease),
+  transition: transform 0.35s var(--ease),
     translate 0.14s var(--ease),
-    background-color 0.25s var(--ease),
+    background-color 0.2s var(--ease),
     border-color 0.25s var(--ease),
     color 0.2s var(--ease),
-    box-shadow 0.4s;
+    box-shadow 0.35s;
 
   @include below-desktop {
     padding: $space-3 $space-5;

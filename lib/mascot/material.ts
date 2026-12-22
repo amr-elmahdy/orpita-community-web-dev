@@ -101,7 +101,9 @@ export function createMascotAssets(renderer: THREE.WebGLRenderer, scene: THREE.S
 export function createMascotRenderer(size?: { w: number; h: number }): THREE.WebGLRenderer {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  if (size) renderer.setSize(size.w, size.h);
+  // updateStyle=false: the host's CSS owns the canvas display size, so
+  // it can scale with the card instead of being pinned inline.
+  if (size) renderer.setSize(size.w, size.h, false);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;

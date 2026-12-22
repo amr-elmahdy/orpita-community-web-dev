@@ -73,7 +73,7 @@
   height: 40px;
   padding: 0;
   border: 1px solid rgba(196, 183, 224, 0.25);
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   background: rgba(130, 80, 206, 0.16);
   color: var(--ink);
   cursor: pointer;
@@ -115,7 +115,7 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 .ar-mobilebar.is-hidden {
   transform: translateY(110%);
@@ -172,7 +172,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: $radius-full;
+  border-radius: $radius-pill;
   background: rgba(130, 80, 206, 0.22);
   color: var(--ink);
   font-size: 20px;
@@ -323,13 +323,9 @@
   align-items: center;
   padding: $space-4 $space-5;
   border-radius: $radius-lg;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--deep) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), $c-white-50-a08 42%, color-mix(in srgb, var(--accent-deep) 40%, transparent)) border-box;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--surface-glass-blur));
 }
 .ar-steps i {
   min-width: 2.1ch;
@@ -350,10 +346,6 @@
 .ar-steps li:last-child:nth-child(odd) {
   grid-column: auto;
 }
-.ar-steps li:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--v4) 33%, transparent);
-  }
 @include tokens.tablet-up {
   .ar-steps {
       grid-template-columns: repeat(2, 1fr);
@@ -375,3 +367,10 @@
     }
 }
 
+
+/* Identity unification: article rail on the shared panel surface. */
+.ar-rail {
+  background: var(--surface-panel) padding-box, var(--surface-border) border-box;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+}

@@ -9,6 +9,10 @@
   display: flex;
   flex-direction: column;
   gap: $space-3;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(var(--surface-glass-blur));
+  backdrop-filter: blur(var(--surface-glass-blur));
 }
 .gp-skel-line {
   display: block;

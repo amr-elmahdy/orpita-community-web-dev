@@ -10,7 +10,7 @@
   box-shadow: inset 0 0 0 1px $c-white-50-a08;
   overflow: hidden;
   transition:
-    background 0.3s,
+    background 0.35s,
     box-shadow 0.3s;
 }
 .jn-faq-q {
@@ -38,7 +38,7 @@
   display: grid;
   place-items: center;
   color: var(--mute);
-  transition: transform 0.35s var(--ease), color 0.3s;
+  transition: transform 0.35s var(--ease), color 0.35s;
 }
 .jn-faq-q .chev,
 .jn-faq-q .chev svg {

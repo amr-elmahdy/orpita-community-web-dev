@@ -12,6 +12,7 @@ import type { Messages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Button from "../../shared/Button";
 import { SITE } from "@/lib/site";
+import SocialLinks from "../../shared/SocialLinks";
 
 const TEAM_MEMBER_LINKEDIN = "https://www.linkedin.com/in/amrelmahdy001";
 const EMAIL = SITE.email;
@@ -55,9 +56,7 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
     <>
       <PageShell locale={locale} messages={messages} mainClassName="cp jn ct">
         <header className="jn-hero">
-          <span className="jn-hero-glow" aria-hidden="true" />
           <div className="jn-hero-body wrap">
-            <p className="ct-kicker">{messages.copy.contactKicker}</p>
             <h1>{messages.copy.contactTitle}</h1>
             <p className="jn-lead">{messages.copy.contactLead}</p>
             <div className="jn-hero-actions">
@@ -94,6 +93,8 @@ export default function ContactPage({ locale, messages }: { locale: Locale; mess
                 </li>
               ))}
             </ul>
+            <p className="ct-email"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            <SocialLinks />
           </div>
         </section>
       </PageShell>

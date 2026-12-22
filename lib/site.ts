@@ -61,7 +61,7 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       pageLink('join/', 'Join Orpita'),
       pageLink('seasons/'),
-      pageLink('under-construction/', 'Collaboration'),
+      pageLink('collaboration/'),
       pageLink('under-construction/', 'Orpita Game Jam'),
     ],
   },
@@ -71,9 +71,7 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       pageLink('game-research/'),
       { label: 'Presskit', href: SITE.pressKit, external: true },
       pageLink('contact/'),
-      pageLink('terms/'),
-      pageLink('code-of-conduct/'),
-      pageLink('privacy/'),
+      pageLink('legal/'),
     ],
   },
 ];

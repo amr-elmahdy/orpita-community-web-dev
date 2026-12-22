@@ -146,7 +146,7 @@
   box-shadow: inset 0 0 0 1px $c-white-50-a08;
   text-decoration: none;
   transition:
-    transform 0.45s var(--ease),
+    transform 0.35s var(--ease),
     box-shadow 0.45s var(--ease);
 }
 .ab-portrait {
@@ -220,7 +220,7 @@
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
-  transition: color 0.3s var(--ease), background 0.3s var(--ease);
+  transition: color 0.35s var(--ease), background 0.3s var(--ease);
 }
 .ab-li svg {
   width: 16px;
@@ -287,4 +287,12 @@
 .ab-head .ab-li {
   flex: none;
   margin: 0;
+}
+
+/* Identity unification: team cards on the shared card surface. */
+.ab-card {
+  background: var(--surface-card) padding-box, var(--surface-border) border-box;
+  border: 1px solid transparent;
+  border-radius: $radius-xl;
+  overflow: hidden;
 }

@@ -132,6 +132,91 @@
       "The Last Lantern became one of the games the community is proudest of. People played it in the browser on itch.io, we ran several livestreams during the jam, and well-known members of the GMTK community made videos about it.",
       "Fourteen members are credited on the game page, plus our CEO. Thank you to everyone who worked on it, played it, rated it, or shared it."
      ]
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Norhan Amr",
+       "initials": "NA",
+       "role": "Game Design"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Game Design"
+      },
+      {
+       "name": "Maya Ahmed",
+       "initials": "MA",
+       "role": "Game Design"
+      },
+      {
+       "name": "Lama Mohammed",
+       "initials": "LM",
+       "role": "Game Design"
+      },
+      {
+       "name": "Esraa Adel",
+       "initials": "EA",
+       "role": "Game Art"
+      },
+      {
+       "name": "Menna Alla Mamdouh",
+       "initials": "MA",
+       "role": "Game Art"
+      },
+      {
+       "name": "Esraa Anas",
+       "initials": "EA",
+       "role": "Game Art"
+      },
+      {
+       "name": "Bassam Tello",
+       "initials": "BT",
+       "role": "Game Art"
+      },
+      {
+       "name": "Mayar Mahamad",
+       "initials": "MM",
+       "role": "Game Art"
+      },
+      {
+       "name": "Mohamed Nasser",
+       "initials": "MN",
+       "role": "Game Development"
+      },
+      {
+       "name": "Omar Tantawy",
+       "initials": "OT",
+       "role": "Game Development"
+      },
+      {
+       "name": "Kerollos Nabil",
+       "initials": "KN",
+       "role": "Game Development"
+      },
+      {
+       "name": "Amr Abdalla",
+       "initials": "AA",
+       "role": "Game Development"
+      },
+      {
+       "name": "Abanoob Nabil",
+       "initials": "AN",
+       "role": "Audio"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "Audio"
+      },
+      {
+       "name": "Maya Ahmed",
+       "initials": "MA",
+       "role": "Audio"
+      }
+     ]
     }
    ]
   }

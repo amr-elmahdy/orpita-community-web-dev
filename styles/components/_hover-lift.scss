@@ -10,7 +10,7 @@
 @include hover {
   body[data-ui="identity"] .role {
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       color 0.25s ease,
       filter 0.25s ease,
@@ -18,7 +18,7 @@
   }
   .chapter-card {
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       color 0.25s ease,
       filter 0.25s ease,
@@ -45,7 +45,7 @@
 @include motion-ok {
   :is(.nc, .closing-path, .game-dossier) {
     transition:
-      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.28s var(--ease-soft),
       box-shadow 0.28s ease;
   }
   /* .closing-path is deliberately not in this list: the CTA cards hold still on hover and their
@@ -62,11 +62,11 @@
     :is(a, button) {
     translate: 0 0;
     transition:
-      transform 0.25s ease,
+      transform 0.2s ease,
       background-color 0.25s ease,
       box-shadow 0.25s ease,
       color 0.25s ease,
-      translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+      translate 0.28s var(--ease-soft);
   }
   /* The CTA cards' buttons answer on their own (arrow slide, press), so they are not in this
      list: nothing inside a closing card moves with the card. */

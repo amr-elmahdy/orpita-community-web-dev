@@ -371,7 +371,7 @@ h3.section-title {
     0 2px 34px rgba(0, 0, 0, 0.45),
     0 1px 3px rgba(0, 0, 0, 0.35);
   text-wrap: balance;
-  animation: ar-in 0.9s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+  animation: ar-in 0.9s var(--ease, var(--ease-soft)) both;
   animation-delay: 0.1s;
   @include reduced-motion {
     animation: none;

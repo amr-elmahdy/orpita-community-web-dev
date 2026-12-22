@@ -13,7 +13,7 @@
   background: $c-white-50-a04;
   color: inherit;
   cursor: pointer;
-  transition: 0.4s var(--ease);
+  transition: 0.35s var(--ease);
 }
 
 @include below-desktop {
@@ -30,7 +30,7 @@
 
 .gt {
   transition:
-    transform 0.25s ease,
+    transform 0.2s ease,
     background-color 0.25s ease,
     color 0.25s ease,
     filter 0.25s ease,
@@ -47,7 +47,7 @@
   filter: saturate(0.7);
   transition:
     transform 0.35s ease,
-    opacity 0.25s ease,
+    opacity 0.2s ease,
     filter 0.25s ease;
 }
 
