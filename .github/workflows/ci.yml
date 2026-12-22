@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           home=out/en/index.html
-          privacy=out/en/privacy/index.html
+          privacy=out/en/legal/index.html
           grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
           ! grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
           ! grep -qF 'edit or delete your own comment' "$privacy"
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           home=out/en/index.html
-          privacy=out/en/privacy/index.html
+          privacy=out/en/legal/index.html
           grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
           ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
           grep -qF 'edit or delete your own comment' "$privacy"
@@ -143,7 +143,7 @@ jobs:
         run: |
           set -euo pipefail
           home=out/en/index.html
-          privacy=out/en/privacy/index.html
+          privacy=out/en/legal/index.html
           grep -qF 'https://orpita-community-preview.web.app/og-community.webp' "$home"
           ! grep -qF 'https://orpita-community.web.app/og-community.webp' "$home"
           grep -qF 'edit or delete your own comment' "$privacy"
