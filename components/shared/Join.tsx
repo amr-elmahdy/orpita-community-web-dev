@@ -51,7 +51,7 @@ export default function Join({
             })}
           </RolesRail>
           {/* Between the role rail and the button: one row, so moving it again is this line. */}
-          <JoinMascot messages={t.mascot} />
+          <JoinMascot messages={t.mascot} locale={locale} />
           <Button variant="primary" href={memberHref ?? `/${locale}/join/`}>
             {memberCta ?? t.memberCta}
             <Arrow />

@@ -25,7 +25,7 @@ export default function Story({ locale, messages }: { locale: Locale; messages: 
         <div className="journey-news" id="news">
           <div className="news">
             {news.map((row) => (
-              <NewsCard key={row.slug} article={row} />
+              <NewsCard key={row.slug} article={row} locale={locale} />
             ))}
           </div>
           <div className="journey-all">

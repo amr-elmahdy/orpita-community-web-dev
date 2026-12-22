@@ -1,6 +1,14 @@
 @use "tokens" as *;
 // Keyboard focus, motion controls and skip link.
 /* v43: keyboard access and motion controls, without changing the visual layout. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .skip-link {
   position: fixed;
   left: 16px;

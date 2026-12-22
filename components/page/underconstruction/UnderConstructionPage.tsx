@@ -4,9 +4,25 @@ import { getMessages } from "@/i18n";
 import Arrow from "../../shared/Arrow";
 import Button from "../../shared/Button";
 
-/** Landing page for links to pages that are not built yet. English copy on both routes. */
+const COPY = {
+  en: {
+    title: "This page is under construction",
+    text: "We are still building it. Meanwhile, explore our games or read the latest news.",
+    home: "Back to home",
+    games: "Explore games",
+  },
+  ar: {
+    title: "لسه بنبنيها",
+    text: "لسه شغالين عليها. على ما تخلص، بص على ألعابنا أو اقرا آخر الأخبار.",
+    home: "ارجع للرئيسية",
+    games: "استكشف الألعاب",
+  },
+};
+
+/** Landing page for links to pages that are not built yet. */
 export default function UnderConstructionPage({ locale }: { locale: Locale }) {
-  const messages = getMessages("en");
+  const messages = getMessages(locale);
+  const t = COPY[locale];
   return (
     <>
       <PageShell locale={locale} messages={messages} background={false}>
@@ -18,18 +34,15 @@ export default function UnderConstructionPage({ locale }: { locale: Locale }) {
         <section className="orp-uc">
           <div className="box">
             <img src="/images/orpita.webp" alt="Orpita" width={686} height={669} />
-            <h1>This page is under construction</h1>
-            <p>
-              We are still building it. Meanwhile, explore our games or read the
-              latest news.
-            </p>
+            <h1>{t.title}</h1>
+            <p>{t.text}</p>
             <div className="acts">
               <Button variant="primary" href={`/${locale}/`}>
-                Back to home
+                {t.home}
                 <Arrow />
               </Button>
               <Button variant="secondary" href={`/${locale}/games/`}>
-                Explore games
+                {t.games}
               </Button>
             </div>
           </div>

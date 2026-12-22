@@ -24,15 +24,24 @@ const route = (path: string): PageRoute => {
 export type FooterLink = { label: string; href: string; external?: boolean };
 
 /** Link to a listed page. The label overrides the page's short name only where the context words it differently. */
-const pageLink = (path: string, label?: string): FooterLink => ({ label: label ?? route(path).label ?? path, href: `/en/${path}` });
+const AR_LABELS: Record<string, string> = {
+  About: 'عننا', Legal: 'الشروط والخصوصية', Join: 'انضم', Games: 'الألعاب', News: 'الأخبار', Seasons: 'السيزونات',
+  Collaboration: 'شراكات', Contact: 'تواصل', 'Game industry research': 'أبحاث الألعاب',
+  'Join Orpita': 'انضم لـ Orpita', 'Orpita Game Jam': 'Orpita Game Jam', Presskit: 'Presskit',
+};
+const pageLink = (path: string, label?: string, locale: Locale = 'en'): FooterLink => {
+  const en = label ?? route(path).label ?? path;
+  return { label: locale === 'ar' ? (AR_LABELS[en] ?? en) : en, href: `/${locale}/${path}` };
+};
 
 /** The site navigation, in the order the bar shows it. */
-export const NAV_LINKS: { label: string; href: string }[] = [
-  pageLink('games/'),
-  pageLink('news/'),
-  pageLink('seasons/'),
-  pageLink('about/'),
+export const navLinks = (locale: Locale): { label: string; href: string }[] => [
+  pageLink('games/', undefined, locale),
+  pageLink('news/', undefined, locale),
+  pageLink('seasons/', undefined, locale),
+  pageLink('about/', undefined, locale),
 ];
+export const NAV_LINKS = navLinks('en');
 
 /**
  * The nav link a page belongs to, so the bar can mark it current: the page's own
@@ -40,41 +49,41 @@ export const NAV_LINKS: { label: string; href: string }[] = [
  * News). Undefined for a page in no section, such as the legal pages, Join and
  * the 404, where the bar marks nothing.
  */
-export const navSectionFor = (path: string): string | undefined => {
-  const url = `/en/${path}`;
-  return NAV_LINKS.find((link) => url === link.href || url.startsWith(link.href))?.href;
+export const navSectionFor = (path: string, locale: Locale = 'en'): string | undefined => {
+  const url = `/${locale}/${path}`;
+  return navLinks(locale).find((link) => url === link.href || url.startsWith(link.href))?.href;
 };
 
 /** The footer columns, in order. */
-export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+export const footerColumns = (locale: Locale): { title: string; links: FooterLink[] }[] => [
   {
-    title: 'Explore',
+    title: locale === 'ar' ? 'اكتشف' : 'Explore',
     links: [
-      pageLink('games/'),
-      pageLink('news/'),
-      { label: 'Our Story', href: '/en/#story' },
-      pageLink('about/'),
+      pageLink('games/', undefined, locale),
+      pageLink('news/', undefined, locale),
+      pageLink('about/', undefined, locale),
     ],
   },
   {
-    title: 'Community',
+    title: locale === 'ar' ? 'المجتمع' : 'Community',
     links: [
-      pageLink('join/', 'Join Orpita'),
-      pageLink('seasons/'),
-      pageLink('collaboration/'),
-      pageLink('under-construction/', 'Orpita Game Jam'),
+      pageLink('join/', 'Join Orpita', locale),
+      pageLink('seasons/', undefined, locale),
+      pageLink('collaboration/', undefined, locale),
+      pageLink('under-construction/', 'Orpita Game Jam', locale),
     ],
   },
   {
-    title: 'Resources',
+    title: locale === 'ar' ? 'مصادر' : 'Resources',
     links: [
-      pageLink('game-research/'),
+      pageLink('game-research/', undefined, locale),
       { label: 'Presskit', href: SITE.pressKit, external: true },
-      pageLink('contact/'),
-      pageLink('legal/'),
+      pageLink('contact/', undefined, locale),
+      pageLink('legal/', undefined, locale),
     ],
   },
-];
+ ];
+export const FOOTER_COLUMNS = footerColumns('en');
 
 /** Search engines may index only when the production build sets NEXT_PUBLIC_INDEXABLE=1. Previews stay noindex. */
 export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === '1';
@@ -104,7 +113,7 @@ export const staticLocaleParams = () => locales.map((locale) => ({ locale }));
 /** generateMetadata for the simple [locale] routes: validates the locale, then pageMetadata. */
 export async function localeMetadata(
   params: Promise<{ locale: string }>,
-  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website' },
+  opts: { path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; noindex?: boolean },
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -115,21 +124,37 @@ export async function localeMetadata(
 export type CardImage = { src: string; width: number; height: number; alt?: string };
 
 /** Metadata shared by every inner page: one title rule, canonical, both languages, the full social card, noindex on previews. */
-export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string }) {
-  const { locale, path, title, description, image, type, ogTitle } = opts;
+const AR_META: Record<string, { title: string; description: string }> = {
+  'about/': { title: 'عن Orpita | مجتمع تطوير ألعاب في مصر', description: 'Orpita Community دي مين، بنعمل إيه، بنشتغل إزاي، والناس اللي بتقود لجاننا في مصر.' },
+  'collaboration/': { title: 'شارك Orpita | جامعات ورعاة ومنتورز', description: 'شارك مجتمع Orpita في مصر في ورش جامعية وجامز ألعاب للطلبة وفعاليات مجتمعية ورعايات وسيشنات منتورز وكلام عن صناعة الألعاب.' },
+  'contact/': { title: 'تواصل مع Orpita Community | انضمام وشراكات ورعاية', description: 'تواصل مع Orpita Community: اتعرف على الفريق، انضم للسيزون الجاي، شاركنا، أو اتكلم عن رعاية وبيزنس.' },
+  'game-research/': { title: 'بحث صناعة الألعاب', description: 'بحث عن صناعة الألعاب من مجتمع Orpita: دراسات سوق واللاعبين بيفضلوا إيه.' },
+  'games/': { title: 'العب ألعاب الجامز بتاعتنا', description: 'العب خمس ألعاب عملها مجتمع Orpita في مصر في جامز GMTK وBrackeys وSpooktober وOrpita Mini Game Jam، من الرعب والبلاتفورمر للروايات المرئية.' },
+  'join/': { title: 'انضم لـ Orpita | مجتمع تطوير ألعاب تطوعي في مصر', description: 'انضم لمجتمع Orpita لتطوير الألعاب في مصر. الشغل تطوعي وعن بُعد ومش محتاج خبرة. سيزون 3 بيبدأ يوم 15 يناير 2027، شوف الأدوار وخطوات التقديم والأسئلة الشايعة.' },
+  'legal/': { title: 'الشروط والخصوصية وقواعد السلوك', description: 'شروط الاستخدام وسياسة الخصوصية وقواعد السلوك لـOrpita Community، كلهم في مكان واحد.' },
+  'news/': { title: 'أخبار ونتايج جامز الألعاب', description: 'أخبار ونتايج جامز Orpita من مصر: GMTK وBrackeys وFCAI GD Club Jam وشراكات مجتمعية والألعاب اللي طلعناها.' },
+  'seasons/': { title: 'سيزونات Orpita | ألعاب وجامز ومحطات المجتمع', description: 'كل سيزون في Orpita Community: التواريخ والألعاب والجامز والشراكات والمقالات اللي طلعت من كل واحد.' },
+};
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string; image: CardImage; type: 'article' | 'website'; ogTitle?: string; noindex?: boolean; article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; tags?: string[]; section?: string } }) {
+  const { locale, path, image, type, ogTitle } = opts;
+  const arMeta = locale === 'ar' ? AR_META[path] : undefined;
+  const title = arMeta?.title ?? opts.title;
+  const description = arMeta?.description ?? opts.description;
   const { meta } = getMessages(locale);
   /* Append the site name unless the page's own title already carries the brand, so /about does not read it twice. */
-  const branded = title.includes(meta.siteName) ? title : `${title} | ${meta.siteName}`;
+  const branded = title.includes('Orpita') ? title : `${title} | ${meta.siteName}`;
   return headMetadata({
     title: branded,
     ogTitle: ogTitle ?? branded,
     description,
-    canonical: `${SITE.origin}/en/${path}`,
+    canonical: `${SITE.origin}/${locale}/${path}`,
+    languages: { en: `${SITE.origin}/en/${path}`, ar: `${SITE.origin}/ar/${path}`, 'x-default': `${SITE.origin}/en/${path}` },
+    ...(opts.article ? { article: opts.article } : {}),
     ogUrl: `${SITE.origin}/${locale}/${path}`,
     image: { url: `${SITE.assetOrigin}${image.src}`, width: image.width, height: image.height, alt: image.alt ?? title },
     type,
     ogLocale: meta.ogLocale,
     siteName: meta.siteName,
-    indexable: INDEXABLE,
+    indexable: INDEXABLE && !opts.noindex,
   });
 }

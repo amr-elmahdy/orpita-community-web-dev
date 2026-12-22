@@ -100,6 +100,19 @@ type Name = keyof typeof PATHS;
 
 /** First matching keyword wins. */
 const RULES: [RegExp, Name][] = [
+  [/فريق|أعضاء|لاعبين|مشاركين/, "users"],
+  [/تاريخ|موعد/, "calendar"],
+  [/وقت|مدة|ساعة/, "clock"],
+  [/ثيم|موضوع/, "palette"],
+  [/فئات|تصنيفات/, "layers"],
+  [/حكاية|قصة|سرد/, "book"],
+  [/صوت|مزيكا/, "headphones"],
+  [/فن|بصريات/, "image"],
+  [/ابتكار/, "bulb"],
+  [/لعب|جيم بلاي/, "gamepad"],
+  [/متعة/, "smile"],
+  [/نتيجة|تحكيم|تقييم/, "star"],
+  [/إجمالي|مشاركات|جايزة|ترتيب/, "trophy"],
   [/team spread|spread across/, "globe"],
   [/team|credited|players|member/, "users"],
   [/competing|our gmtk|our first/, "gamepad"],

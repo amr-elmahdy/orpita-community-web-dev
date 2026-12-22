@@ -111,13 +111,13 @@ export function overviewGames(locale: Locale, messages: Messages): OverviewGame[
   return games.map((g) => {
     const f = getGameFacts(g.slug);
     if (!f) throw new Error(`No verified facts for "${g.slug}"`);
-    const t = g.text.en;
+    const t = g.text[locale];
     let placing: OverviewGame["placing"] = null;
-    if (g.jam?.overall) placing = { text: `#${formatNumber(g.jam.overall.rank)} overall`, entries: g.jam.entries };
+    if (g.jam?.overall) placing = { text: locale === "ar" ? `المركز ${formatNumber(g.jam.overall.rank)} عام` : `#${formatNumber(g.jam.overall.rank)} overall`, entries: g.jam.entries };
     else {
       const jam = g.jam;
       const best = [...(jam?.categories ?? [])].sort((a, b) => a.rank - b.rank)[0];
-      if (best && jam) placing = { text: `#${formatNumber(best.rank)} in ${best.key}`, entries: jam.entries };
+      if (best && jam) placing = { text: locale === "ar" ? `المركز ${formatNumber(best.rank)} في ${messages.games.categories[best.key as keyof Messages["games"]["categories"]] ?? best.key}` : `#${formatNumber(best.rank)} in ${best.key}`, entries: jam.entries };
     }
     const entry = g.jam ? bestRecord(g.jam.overall, g.jam.categories, g.jam.entries) : null;
     const record = entry && {
@@ -137,7 +137,7 @@ export function overviewGames(locale: Locale, messages: Messages): OverviewGame[
       jam: t.jam,
       plays: f.playCount,
       rating: f.rating && f.rating.count >= MIN_RATINGS ? f.rating : null,
-      time: Date.parse(t.info.published),
+      time: Date.parse(g.text.en.info.published),
       published: t.info.published,
       gameHref: pageUrl(locale, `games/${g.slug}/`),
       storyHref: g.articleSlug ? pageUrl(locale, `news/${g.articleSlug}/`) : null,

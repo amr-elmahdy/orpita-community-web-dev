@@ -30,6 +30,10 @@ export type HeadMetadataOptions = {
   twitterDescription?: string;
   /** Absolute canonical URL. */
   canonical: string;
+  /** hreflang alternates: every language version of this page, plus x-default. */
+  languages: Record<string, string>;
+  /** Article Open Graph fields, when type is 'article'. */
+  article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; tags?: string[]; section?: string };
   /** The og:url. Defaults to the canonical. */
   ogUrl?: string;
   image: HeadImage;
@@ -50,6 +54,8 @@ export function headMetadata(opts: HeadMetadataOptions): Metadata {
     twitterTitle = ogTitle,
     twitterDescription = ogDescription,
     canonical,
+    languages,
+    article,
     ogUrl = canonical,
     image,
     type,
@@ -62,11 +68,7 @@ export function headMetadata(opts: HeadMetadataOptions): Metadata {
     title,
     description,
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
-    alternates: {
-      /* The site is English-only: the canonical is always the English URL. */
-      canonical,
-      languages: { en: canonical, 'x-default': canonical },
-    },
+    alternates: { canonical, languages },
     openGraph: {
       type,
       ...(siteName ? { siteName } : {}),
@@ -75,6 +77,15 @@ export function headMetadata(opts: HeadMetadataOptions): Metadata {
       description: ogDescription,
       url: ogUrl,
       images: [{ url: image.url, ...(image.width ? { width: image.width } : {}), ...(image.height ? { height: image.height } : {}), ...(image.alt ? { alt: image.alt } : {}) }],
+      ...(article
+        ? {
+            publishedTime: article.publishedTime,
+            ...(article.modifiedTime ? { modifiedTime: article.modifiedTime } : {}),
+            ...(article.authors ? { authors: article.authors } : {}),
+            ...(article.tags ? { tags: article.tags } : {}),
+            ...(article.section ? { section: article.section } : {}),
+          }
+        : {}),
     },
     twitter: { card: 'summary_large_image', title: twitterTitle, description: twitterDescription, images: [image.url] },
   };

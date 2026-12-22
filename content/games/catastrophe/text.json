@@ -12,7 +12,7 @@
     "badges": [
       "Card game"
     ],
-    "description": "Catastrophe is a cursed casino card game made for Brackeys Game Jam 2026.2. Keep your total at or below 21, survive the curses and outwit the Grim Reaper before your nine lives run out.",
+    "description": "Catastrophe is a cursed casino card game from Brackeys Game Jam 2026.2. Stay at or below 21, survive the curses and outwit the Grim Reaper.",
     "summary": "Play your cards against the Reaper in a cursed casino where your senses can betray you.",
     "about": [
       {
@@ -79,6 +79,89 @@
     ],
     "info": {
       "published": "August 30, 2026",
+      "developers": "Orpita Community, Jana_is_having_fun, Kerollos Makar, Maya <3, Tantawii"
+    }
+  },
+  "ar": {
+    "jam": "Brackeys Game Jam 2026.2",
+    "card": {
+      "jam": "Brackeys Game Jam 2026.2",
+      "brief": "كازينو ملعون. وتسع أرواح على الترابيزة.",
+      "lead": "العب كروتك قدام الـ Reaper في كازينو ملعون، حواسك فيه ممكن تخونك.",
+      "published": "30 أغسطس 2026",
+      "emptyJamNote": "مشاركة في جام روايات مرئية."
+    },
+    "tagline": "وثقت في القطة الغلط مرة. دلوقتي مش قادر تثق حتى في نفسك.",
+    "badges": [
+      "لعبة كروت"
+    ],
+    "description": "Catastrophe لعبة كروت في كازينو ملعون، اتعملت عشان Brackeys Game Jam 2026.2. خلي مجموعك 21 أو أقل، عدّي اللعنات واغلب الـ Grim Reaper قبل ما تسع أرواحك يخلصوا.",
+    "summary": "العب كروتك قدام الـ Reaper في كازينو ملعون، حواسك فيه ممكن تخونك.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "الحكاية",
+        "paragraphs": [
+          "كل حاجة بدأت لما وثقت في القطة الغلط. الكازينو وعدك بالفلوس والمعجزات وفرصة تحقق أمنيتك. بس اللي قاعد ورا الترابيزة هو الـ Grim Reaper متنكر.",
+          "دلوقتي انت محبوس في لعبة ملعونة قواعدها بتتغير على طول، وحواسك مش دايمًا ينفع تثق فيها، وحتى جسمك ممكن يقلب عليك. وتسع أرواحك على المحك، فلازم تلعب كروتك، وتعدي اللعنات، وتعرف إيه ومين اللي تقدر تثق فيهم بجد."
+        ]
+      },
+      {
+        "type": "cards",
+        "heading": "إزاي تلعب",
+        "items": [
+          {
+            "title": "الهدف",
+            "text": "فضّي إيدك من الكروت من غير ما المجموع يعدي 21."
+          },
+          {
+            "title": "كروت خاصة",
+            "text": "استخدم RESET و UNKNOWN و SWAP و STOP و LIGHT SOURCE عشان تلوي القواعد لصالحك."
+          },
+          {
+            "title": "تسع أرواح",
+            "text": "تسع قلوبك هم أرواحك. لو خسرتهم كلهم، الـ Reaper هياخد روحك."
+          },
+          {
+            "title": "اللعنات",
+            "text": "الكازينو مش بس بيغير القواعد، ده بيغيرك انت كمان. نظر مشوش (Eyes)، وتحديات QTE ومتاهات للمؤشر (Paw)، وهمسات ممكن تكذب عليك (Mouth)."
+          },
+          {
+            "title": "مقامرة اللبن",
+            "text": "لما لعنة تبدأ، ممكن يتعرض عليك كوباية لبن. ممكن تنقذك، وممكن تخونك."
+          }
+        ]
+      },
+      {
+        "type": "keys",
+        "heading": "التحكم",
+        "items": [
+          {
+            "key": "الماوس",
+            "action": "تفاعل / العب الكروت"
+          },
+          {
+            "key": "Space",
+            "action": "كمّل في المشاهد"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "أحسن تجربة",
+        "paragraphs": [
+          "عشان أحسن تجربة، نزّل نسخة Windows أو دوس زرار Fullscreen الأزرق في نسخة الويب."
+        ]
+      }
+    ],
+    "alts": [
+      "شاشة عنوان Catastrophe بشعار قطة نيون وزرارير Start و Credits و Quit",
+      "دور الـ Reaper على ترابيزة الكازينو",
+      "مقامرة اللبن: القطة الديلر بتسألك لو عايز كوباية لبن",
+      "ميني جيم لعنة لازم فيه اللاعب يكرر سلسلة أسهم"
+    ],
+    "info": {
+      "published": "30 أغسطس 2026",
       "developers": "Orpita Community, Jana_is_having_fun, Kerollos Makar, Maya <3, Tantawii"
     }
   }

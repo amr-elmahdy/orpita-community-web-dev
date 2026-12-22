@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: 'Page not found | Orpita Community',
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0b0629' };
 
 export default function GlobalNotFound() {
   const messages = getMessages('en');

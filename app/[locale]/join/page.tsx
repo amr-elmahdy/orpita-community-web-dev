@@ -5,6 +5,8 @@ import JoinPage from '@/components/page/join/JoinPage';
 import { isLocale, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n';
 import { pageMetadata } from '@/lib/site';
+import { faqJsonLd } from '@/lib/schema';
+import { faqs } from '@/content/join';
 import '@/styles/routes/join.scss';
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
@@ -17,10 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: 'join/',
-    title: 'Join Orpita Team',
+    title: 'Join Orpita | Volunteer Game Dev Community in Egypt',
     description:
-      'Join Orpita Community: the season countdown, who can join, how joining works, and answers to common questions.',
-    image: { src: '/images/orpita.webp', width: 686, height: 669 },
+      'Join Orpita’s remote volunteer game development community in Egypt. No experience needed. Season 3 starts 15 January 2027—see roles, steps and FAQs.',
+    image: { src: '/og-community.webp', width: 1200, height: 630 },
     type: 'website',
   });
 }
@@ -28,5 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <JoinPage locale={locale} messages={getMessages(locale)} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs[locale], locale)) }} />
+      <JoinPage locale={locale} messages={getMessages(locale)} />
+    </>
+  );
 }

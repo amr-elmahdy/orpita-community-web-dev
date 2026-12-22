@@ -17,7 +17,10 @@ type Props = {
 export default function OverviewSection({ label, labelledBy, className, children }: Props) {
   return (
     <section className={className ? `gm-sec ${className}` : "gm-sec"} aria-label={label} aria-labelledby={labelledBy}>
-      <div className="wrap">{children}</div>
+      <div className="wrap">
+        {label ? <h2 className="sr-only">{label}</h2> : null}
+        {children}
+      </div>
     </section>
   );
 }

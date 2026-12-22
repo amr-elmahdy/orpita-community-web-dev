@@ -15,9 +15,9 @@
  },
  "text": {
   "en": {
-   "title": "Orpita joined GMTK 2025",
+   "title": "One More Day at GMTK Game Jam 2025",
    "subtitle": "August 2025",
-   "description": "Orpita joins GMTK Game Jam 2025! Follow our 96-hour challenge to create a complete game. Read about our first major game jam experience.",
+   "description": "Orpita made One More Day, a narrative hospital game, in under 96 hours for GMTK Game Jam 2025’s Loop theme. Here’s how our first major jam went.",
    "blocks": [
     {
      "type": "facts",
@@ -208,6 +208,205 @@
        "name": "Alex",
        "initials": "AL",
        "role": "Audio · volunteer"
+      }
+     ]
+    }
+   ]
+  },
+  "ar": {
+   "title": "One More Day في GMTK Game Jam 2025",
+   "subtitle": "أغسطس 2025",
+   "description": "Orpita عملت One More Day، لعبة حكي في مستشفى، في أقل من 96 ساعة لثيم Loop في GMTK Game Jam 2025. دي حكاية أول جام كبير لينا.",
+   "blocks": [
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "عشان نبني لعبة",
+       "value": "96 ساعة"
+      },
+      {
+       "label": "لعبة منافسة",
+       "value": "9,600+"
+      },
+      {
+       "label": "فريق على مدار",
+       "value": "3 قارات"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "بدأت إزاي",
+     "paragraphs": [
+      "**أول جام ألعاب كبير لينا، وخلّصنا لعبة في 96 ساعة.** مكنّاش جاهزين. يعني بجد مكنّاش جاهزين خالص.",
+      "نص فريقنا كان لسه في التدريب لما GMTK 2025 اتعلن عنه. بس بصّينا لبعض وفكّرنا: \"يلا نجرب وخلاص.\" وكده [One More Day](/en/games/one-more-day/) حصلت."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الفريق",
+     "paragraphs": [
+      "فريقنا الأساسي كله كان في مصر — ديزاينرز ومطوّرين وآرتستس كانوا شغّالين مع بعض في Orpita. وبعدين منصة المتطوعين بتاعة GMTK وصّلتنا بناس عمرنا ما قابلناهم: Kino (Vietnam) وChase (USA) دخلوا كآرتستس، وAmr Elkhelawy (Egypt) وJosif Ali وAlex (Greece) ساعدوا في المزيكا والمؤثرات الصوتية.",
+      "فجأة بقى عندنا فريق متوزّع على تلات قارات، وناس بينهم 12 ساعة فرق. اجتماعات Discord بقت الروتين بتاعنا، وعلى طول في حد مضطر يسهر لوقت متأخر أوي."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/gmtk-game-jam-2025/meeting.webp",
+      "width": 1920,
+      "height": 890,
+      "alt": "تخطيط Orpita الاستراتيجي"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "الثيم: Loop",
+     "paragraphs": [
+      "لما أعلنوا \"Loop\" كثيم، فريق الديزاين بتاعنا قعد ساعات يرمي أفكار. اختلافات كتير، و\"دي مش هتنفع\" كتير، وبصراحة شوية إحباط. في الآخر وصلنا لقصة Dr. Zain، دكتور شاب بيحاول ينقذ حد يهمّه، محبوس في لوب بيخسر فيه على طول ولازم يجرّب تاني.",
+      "مكنتش أكتر فكرة ثورية للثيم، بس حسّينا إنها مناسبة للي نقدر نبنيه بجد في أربعة أيام."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "96 ساعة شغل",
+     "paragraphs": [
+      "كل الناس بس... اشتغلت. Esraa قادت فريق الآرت وعملت pixel art لمشاهد المستشفى. Mark وMahmoud وFares وSherifa مسكوا التطوير وهما بيتعاملوا مع الباجز والكود البايظ المعتاد الساعة 3 الفجر. وفريق الديزاين — Youssef وNourhan وMariam وAmira وFatima — فضل يظبّط القصة والجيم بلاي.",
+      "المتطوعين دخلوا كأنهم معانا من أول يوم. كان في لحظات الأصول محتاجة تعديلات في آخر لحظة، أو الكود مش راضي يتعاون، بس عرفنا نتصرّف."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/gmtk-game-jam-2025/game-assets.jpg",
+      "width": 1920,
+      "height": 724,
+      "alt": "مرحلة تطوير اللعبة"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "النتيجة",
+     "paragraphs": [
+      "سلّمنا اللعبة وبصراحة مكنّاش عارفين نتوقّع إيه. ده كان أول جام لينا، وكنا بننافس أكتر من 9,600 لعبة من حوالين العالم.",
+      "لما النتايج طلعت، اتصدمنا. جبنا ترتيب عالي أوي في Artwork وNarrative."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "اتعلّمنا إيه",
+     "paragraphs": [
+      "بتعرف تتصرّف وانت ماشي. الشغل مع ناس من مناطق زمنية وخلفيات مختلفة علّمنا كتير أوي عن التعاون والثقة."
+     ]
+    },
+    {
+     "type": "quote",
+     "text": "أكتر حاجة إنك مش لازم تكون جاهز عشان تبدأ."
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/gmtk-game-jam-2025/gmtk2025-result.webp",
+      "width": 1163,
+      "height": 895,
+      "alt": "نتيجة التسليم النهائية"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "بنبص على 2026",
+     "paragraphs": [
+      "إحنا من دلوقتي بنفكّر في GMTK 2026. دلوقتي بعد ما عرفنا إحساس جام الألعاب بجد عامل إزاي، عايزين نشوف هنعمل إيه لما نكون جاهزين فعلًا."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "العقول المبدعة اللي ورا المشروع",
+     "paragraphs": []
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Youssef Soliman",
+       "initials": "YS",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Nourhan Amr",
+       "initials": "NA",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Mariam Motaz",
+       "initials": "MM",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Amira Emad",
+       "initials": "AE",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Fatima Nadder",
+       "initials": "FN",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Mark Asaad",
+       "initials": "MA",
+       "role": "تطوير"
+      },
+      {
+       "name": "Mahmoud",
+       "initials": "MA",
+       "role": "تطوير"
+      },
+      {
+       "name": "Fares Khaled",
+       "initials": "FK",
+       "role": "تطوير"
+      },
+      {
+       "name": "Sherifa Sayed",
+       "initials": "SS",
+       "role": "تطوير"
+      },
+      {
+       "name": "Youssef Amr",
+       "initials": "YA",
+       "role": "تطوير"
+      },
+      {
+       "name": "Esraa",
+       "initials": "ES",
+       "role": "آرت"
+      },
+      {
+       "name": "Chase (Gobstopper)",
+       "initials": "CG",
+       "role": "آرت · متطوع"
+      },
+      {
+       "name": "Kino",
+       "initials": "KI",
+       "role": "آرت · متطوع"
+      },
+      {
+       "name": "Amr Elkhelawy",
+       "initials": "AE",
+       "role": "صوت · متطوع"
+      },
+      {
+       "name": "Josif Ali (Jomoa)",
+       "initials": "JA",
+       "role": "صوت · متطوع"
+      },
+      {
+       "name": "Alex",
+       "initials": "AL",
+       "role": "صوت · متطوع"
       }
      ]
     }

@@ -7,9 +7,12 @@ import { pageUrl } from "@/lib/site";
 export const FEATURED_NEWS: string[] = featuredArticles.map((article) => article.slug);
 
 export const TYPE_LABELS: Record<ArticleType, string> = { devlog: "Devlog", event: "Event", games: "Games", "orpita-updates": "Orpita updates" };
+export const typeLabel = (type: ArticleType, locale: Locale): string =>
+  locale === "ar" ? { devlog: "يوميات تطوير", event: "فعالية", games: "ألعاب", "orpita-updates": "تحديثات Orpita" }[type] : TYPE_LABELS[type];
 
 /** Season label for an article. Articles outside any season are "No season". */
-export const seasonLabel = (season: number | undefined) => (season ? `Season ${season}` : "No season");
+export const seasonLabel = (season: number | undefined, locale: Locale = "en") =>
+  locale === "ar" ? (season ? `سيزون ${season}` : "من غير سيزون") : season ? `Season ${season}` : "No season";
 
 export interface NewsRow {
   slug: string;
@@ -31,12 +34,12 @@ export const shortDate = (time: number) => new Date(time).toLocaleDateString("en
 /** One row per article, built from the article data. */
 export function newsRows(locale: Locale): NewsRow[] {
   return articles.map((a) => {
-    const t = a.text.en;
+    const t = a.text[locale];
     return {
       slug: a.slug,
       title: t.title,
       description: t.description,
-      dateLabel: longMonthYear(a.eventDate),
+      dateLabel: longMonthYear(a.eventDate, locale),
       time: publishedTime(a.published),
       image: a.hero,
       type: a.type,

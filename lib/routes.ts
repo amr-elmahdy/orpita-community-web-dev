@@ -27,7 +27,7 @@ export const PAGES: readonly PageRoute[] = [
   { path: 'seasons/', sitemap: true, component: 'components/page/seasons/SeasonsPage.tsx', label: 'Seasons' },
   { path: 'collaboration/', sitemap: true, component: 'components/page/collaboration/CollaborationPage.tsx', label: 'Collaboration' },
   { path: 'contact/', sitemap: true, component: 'components/page/contact/ContactPage.tsx', label: 'Contact' },
-  { path: 'game-research/', sitemap: true, component: 'components/page/research/ResearchPage.tsx', label: 'Game industry research' },
+  { path: 'game-research/', sitemap: false, component: 'components/page/research/ResearchPage.tsx', label: 'Game industry research' },
   { path: 'under-construction/', sitemap: false, component: 'components/page/underconstruction/UnderConstructionPage.tsx' },
 ];
 

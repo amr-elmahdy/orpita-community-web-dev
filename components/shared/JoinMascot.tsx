@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/i18n/config";
 
 /**
  * The mascot in the Find your place card. It is the hero's own voxel character, spinning without
  * stopping, and each press pops the next line out of it; the press after the last line makes it
  * fade out for good. The scene lives in lib/mascot/createCardMascot.
  */
-export default function JoinMascot({ messages }: { messages: readonly string[] }) {
+export default function JoinMascot({ messages, locale = "en" }: { messages: readonly string[]; locale?: Locale }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(-1);
   const [gone, setGone] = useState(false);
@@ -62,7 +63,7 @@ export default function JoinMascot({ messages }: { messages: readonly string[] }
         className="jm-hit"
         onClick={press}
         disabled={gone}
-        aria-label="Press the spinning mascot"
+        aria-label={locale === "ar" ? "دوس على الماسكوت اللي بيلف" : "Press the spinning mascot"}
       >
         {!removed && <div className="jm-figure" ref={hostRef} aria-hidden="true" />}
       </button>

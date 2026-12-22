@@ -44,7 +44,7 @@ export default function Timeline({ milestones, t }: { milestones: Milestone[]; t
                 : "chapter-card timeline-popover";
               const body = (
                 <>
-                  <img alt={m.alt} loading="lazy" src={m.image} />
+                  <img alt={m.alt} width={720} height={720} loading="lazy" decoding="async" src={m.image} />
                   <div>
                     <p>{m.text}</p>
                     {m.href && (

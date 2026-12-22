@@ -7,6 +7,7 @@ import type { Messages } from "@/i18n";
 import { fill } from "@/i18n";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useStageClock } from "../../shared/useStageClock";
+import type { Locale } from "@/i18n/config";
 
 
 
@@ -24,7 +25,7 @@ type Item = { kind: "video"; video: GalleryVideo } | { kind: "image"; image: Img
  * No text over the images. The video loads from youtube-nocookie.com only after the visitor presses play,
  * and auto-advance stops while it plays.
  */
-export default function GameGallery({ video, images, messages, credit }: { video?: GalleryVideo; images: Img[]; messages: Messages; credit?: string }) {
+export default function GameGallery({ video, images, messages, credit, locale = "en" }: { video?: GalleryVideo; images: Img[]; messages: Messages; credit?: string; locale?: Locale }) {
   const items: Item[] = [...(video ? [{ kind: "video" as const, video }] : []), ...images.map((image) => ({ kind: "image" as const, image }))];
   const n = items.length;
   /* The stage takes the shape of the screenshots themselves when there is no video, so a set that
@@ -68,7 +69,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
   const thumbSrc = (it: Item) => (it.kind === "video" ? it.video.thumb : it.image.src);
 
   return (
-    <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription="carousel" aria-label={messages.pages.galleryLabel} onKeyDown={onKey}>
+    <section className="gs gp-gallery wrap" ref={rootRef} aria-roledescription={locale === "ar" ? "عرض صور" : "carousel"} aria-label={messages.pages.galleryLabel} onKeyDown={onKey}>
       <div className="amb" style={current ? { backgroundImage: `url(${thumbSrc(current)})` } : undefined} />
       <div className="gstage" ref={stageRef} style={stageRatio ? { aspectRatio: stageRatio } : undefined}>
         {items.map((it, i) => (
@@ -85,7 +86,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
               />
             ) : (
               <>
-                <img src={it.video.thumb} alt="" />
+                <img src={it.video.thumb} width={1280} height={720} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                 <button className="gp-play" type="button" onClick={play} aria-label={fill(messages.pages.playVideo, { title: it.video.title })}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5Z" />
@@ -126,7 +127,7 @@ export default function GameGallery({ video, images, messages, credit }: { video
                 }}
                 onClick={() => show(i)}
               >
-                <img src={thumbSrc(it)} alt="" loading="lazy" />
+                <img src={thumbSrc(it)} width={320} height={180} alt="" loading="lazy" decoding="async" />
                 {it.kind === "video" && (
                   <svg className="gp-thumb-play" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5Z" />

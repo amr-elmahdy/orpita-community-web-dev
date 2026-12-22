@@ -11,10 +11,12 @@ import SeasonNews from "./SeasonNews";
 import SeasonBoard from "./SeasonBoard";
 import SeasonBest from "./SeasonBest";
 import SeasonNow from "./SeasonNow";
+import type { Locale } from "@/i18n/config";
 
 /** One season, prepared by the page so this component stays free of content lookups. */
 export interface SeasonView {
   number: number;
+  state: "closed" | "upcoming";
   label: string;
   range: string;
   badge: string;
@@ -39,9 +41,9 @@ const tabId = (n: number) => `season-tab-${n}`;
  * Every chapter stays in the HTML (inactive ones are hidden), so crawlers read the whole record
  * and the page works with the keyboard alone.
  */
-export default function SeasonTabs({ seasons }: { seasons: SeasonView[] }) {
+export default function SeasonTabs({ locale, seasons }: { locale: Locale; seasons: SeasonView[] }) {
   // The page opens on the most recent finished season, not on the one still to come.
-  const [open, setOpen] = useState((seasons.find((s) => s.badge !== "Next") ?? seasons[0])?.number ?? 1);
+  const [open, setOpen] = useState((seasons.find((s) => s.state !== "upcoming") ?? seasons[0])?.number ?? 1);
   // The opening switch runs the chapter animation; the first paint stays still.
   const [touched, setTouched] = useState(false);
 
@@ -74,7 +76,7 @@ export default function SeasonTabs({ seasons }: { seasons: SeasonView[] }) {
   return (
     <div className="sn-switch">
       <div className="wrap">
-        <SeasonRail seasons={seasons} open={open} onPick={pick} />
+        <SeasonRail locale={locale} seasons={seasons} open={open} onPick={pick} />
       </div>
 
       {seasons.map((s) => (
@@ -88,15 +90,15 @@ export default function SeasonTabs({ seasons }: { seasons: SeasonView[] }) {
           tabIndex={0}
         >
           <div className="wrap">
-            <SeasonNow season={s} />
+            <SeasonNow locale={locale} season={s} />
           </div>
 
-          <SeasonGames season={s} />
-          <SeasonJams season={s} />
-          <SeasonPartners season={s} />
-          <SeasonNews season={s} />
-          <SeasonBoard season={s} />
-          <SeasonBest season={s} />
+          <SeasonGames locale={locale} season={s} />
+          <SeasonJams locale={locale} season={s} />
+          <SeasonPartners locale={locale} season={s} />
+          <SeasonNews locale={locale} season={s} />
+          <SeasonBoard locale={locale} season={s} />
+          <SeasonBest locale={locale} season={s} />
 
         </section>
       ))}

@@ -9,7 +9,7 @@ import '@/styles/routes/contact.scss';
 export const generateStaticParams = staticLocaleParams;
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return localeMetadata(params, { path: "collaboration/", title: "Collaboration", description: "Partner with Orpita Community: universities, communities, sponsors and mentors.", image: { src: '/images/orpita.webp', width: 686, height: 669 }, type: "website" });
+  return localeMetadata(params, { path: "collaboration/", title: "Partner With Orpita | Universities, Sponsors & Mentors", description: "Partner with Orpita Community in Egypt on university workshops, student game jams, community events, sponsorships, mentoring and talks.", image: { src: '/og-community.webp', width: 1200, height: 630 }, type: "website" });
 }
 export default async function Page({ params }: Props) {
   const { locale } = await params;

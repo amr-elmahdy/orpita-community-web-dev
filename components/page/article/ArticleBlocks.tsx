@@ -5,17 +5,20 @@ import CtaBanner from "./CtaBanner";
 import GameGallery from "../game/GameGallery";
 import ArticleImage from "./ArticleImage";
 import { Fragment, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
 
 /** Minimal inline formatting for article prose: **bold** and [label](href). */
-function inline(text: string): ReactNode[] {
+function inline(text: string, locale: Locale): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
   return parts.map((part, i) => {
     if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link?.[1] && link[2]) {
       const external = link[2].startsWith("http");
+      /* Content writes internal links with an /en/ prefix; keep the reader in their language. */
+      const href = external ? link[2] : link[2].replace(/^\/(en|ar)\//, `/${locale}/`);
       return (
-        <a key={i} href={link[2]} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <a key={i} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {link[1]}
         </a>
       );
@@ -28,7 +31,7 @@ function inline(text: string): ReactNode[] {
  * Renders an article from its blocks array. "text" is the article's own flowing text (heading and paragraphs, no card).
  * Other block types fall back to the shared renderer until they get their own article design.
  */
-export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; messages: Messages }) {
+export default function ArticleBlocks({ blocks, messages, locale = "en" }: { blocks: Block[]; messages: Messages; locale?: Locale }) {
   let n = 0; // section counter for the numbered kickers
   return (
     <>
@@ -44,12 +47,12 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
               )}
               {b.quote && <blockquote className="cp-quote">{b.quote}</blockquote>}
               {b.paragraphs.map((p) => (
-                <p key={p}>{inline(p)}</p>
+                <p key={p}>{inline(p, locale)}</p>
               ))}
               {b.list && (
                 <ul>
                   {b.list.map((item) => (
-                    <li key={item}>{inline(item)}</li>
+                    <li key={item}>{inline(item, locale)}</li>
                   ))}
                 </ul>
               )}
@@ -106,7 +109,7 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
             <aside className="ar-callout glass" key={i}>
               <h2>{b.heading}</h2>
               {b.paragraphs.map((p) => (
-                <p key={p}>{inline(p)}</p>
+                <p key={p}>{inline(p, locale)}</p>
               ))}
             </aside>
           );
@@ -114,12 +117,12 @@ export default function ArticleBlocks({ blocks, messages }: { blocks: Block[]; m
         if (b.type === "image") {
           const ratio = b.image.width / b.image.height;
           const shape = ratio >= 1.5 ? "wide" : ratio <= 0.9 ? "portrait" : ratio <= 1.15 ? "square" : "standard";
-          return <ArticleImage key={i} image={b.image} shape={shape} />;
+          return <ArticleImage key={i} image={b.image} shape={shape} locale={locale} />;
         }
         if (b.type === "photos") {
           return (
             <div className="ar-photos" key={i}>
-              <GameGallery video={b.video} images={b.images} messages={messages} credit={b.credit} />
+              <GameGallery video={b.video} images={b.images} messages={messages} credit={b.credit} locale={locale} />
             </div>
           );
         }

@@ -5,6 +5,7 @@
     card with a different line under it, so both come from here. */
 import Wreath from "../page/game/Wreath";
 import { formatNumber } from "@/lib/format";
+import type { Locale } from "@/i18n/config";
 
 export interface RecordCardItem {
   /** React key for the list this card sits in. */
@@ -32,7 +33,7 @@ const glow = (e: React.PointerEvent<HTMLElement>) => {
   el.style.setProperty("--my", `${y * 100}%`);
 };
 
-export default function RecordCard({ item }: { item: RecordCardItem }) {
+export default function RecordCard({ item, locale = "en" }: { item: RecordCardItem; locale?: Locale }) {
   return (
     <li onPointerMove={glow}>
       <Wreath>
@@ -41,7 +42,7 @@ export default function RecordCard({ item }: { item: RecordCardItem }) {
         <em dir="ltr">#{formatNumber(item.rank)}</em>
       </Wreath>
       <span className="gp-record-name">{item.name}</span>
-      <span className="gp-record-rank" dir="ltr">
+      <span className="gp-record-rank" dir={locale === "ar" ? "rtl" : "ltr"}>
         {item.detail}
       </span>
     </li>

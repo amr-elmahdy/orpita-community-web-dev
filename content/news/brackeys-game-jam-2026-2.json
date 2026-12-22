@@ -278,6 +278,271 @@
      ]
     }
    ]
+  },
+  "ar": {
+   "title": "Catastrophe في Brackeys Game Jam 2026.2",
+   "subtitle": "أكتوبر 2026",
+   "description": "لعبة كروت كازينو ملعونة طلعت من أعلى 11% من أكتر من 2300 لعبة، والمركز 46 في الشكل والفن.",
+   "blocks": [
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "الترتيب العام، أعلى 11%",
+       "value": "#254"
+      },
+      {
+       "label": "Visuals، أعلى 2%",
+       "value": "#46"
+      },
+      {
+       "label": "من أكتر من 2,300 لعبة",
+       "value": "أعلى 11%"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الجام",
+     "paragraphs": [
+      "**متثقش في حد.** دي كانت اللعبة كلها، وهي اللي وصلت Catastrophe لـ **#254 من أكتر من 2,300 لعبة** في Brackeys Game Jam 2026.2، مع **#46 في Visuals**، يعني جوّه أعلى 2% في الجام.",
+      "Brackeys Game Jam من الجامز المجتمعية الكبيرة على itch.io. بيحصل مرتين في السنة، وبيستضيفه فريق Brackeys، وشغّال بنظام تقييم المشاركين لبعض: بعد ما الجام يخلص، المشاركين بيقيّموا ألعاب بعض في ست فئات. الفئات دي هي Enjoyment وGameplay وInnovation وTheme وVisuals وAudio.",
+      "نسخة 2026.2 كانت من 23 أغسطس لـ 30 أغسطس 2026. والثيم كان Everybody Lies."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "ثيم عن الثقة",
+     "paragraphs": [
+      "\"Everybody lies\" ثيم سهل يتقال وصعب أوي تبني حواليه لعبة. فريقنا خلّاه هو طريقة اللعب نفسها. في Catastrophe إنت قاعد على ترابيزة كازينو ملعونة قدام Grim Reaper متنكّر، ومفيش حاجة شايفها تقدر تاخدها على ظاهرها كده. الأرقام بتومض وتتحرك عشان في لعنة على عينيك. همسات مالية دماغك، شوية منها بيقولوا الحقيقة وشوية بيكدبوا. حتى كوباية اللبن اللي الكازينو بيقدّمهالك لما لعنة تبدأ ممكن تنقذك أو تخونك."
+     ]
+    },
+    {
+     "type": "quote",
+     "text": "متثقش في حد."
+    },
+    {
+     "type": "text",
+     "heading": "إزاي اتجمّعت",
+     "paragraphs": [
+      "دخلنا الجام ده وإحنا تعبانين شوية. GMTK كان خلصان من أسابيع بس، والضغط لسه قريب، ومش كل الفريق كان جاهز يدخل جام تاني. بس فريق الديزاين كان قوي المرة دي وطلع بأفكار كتير. الثيم كان صعب يتقرب منه، زي ما ثيمات Brackeys بتكون على طول. شوية أفكار في الأول كانت بعيدة أوي، زي لاعب مش قادر يثق في أعضاء فريقه نفسهم. دي كانت عبثية زيادة عن إنها تبقى اللعبة، بس هي كانت البذرة للي Catastrophe بقت عليه: لعبة مش قادر تثق فيها في عينيك إنت. اللعبة نفسها بدأت من فكرة عابرة مكانتش متخططة. وبقت لعبة حقيقية أول ما ضفنا القطط وقواعد كروت الـ 21، حد شبه Blackjack كده. فريق الآرت عمل شغل ممتاز في الشخصية وشكل اللعبة، وفكرة المزيكا كانت حلوة أوي كمان."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "صدفة مضحكة",
+     "paragraphs": [
+      "لعبة تانية مشاركة في Brackeys اسمها Cat Catastrophe كان اسمها تقريبًا نفس الاسم وثيمها قطط برضه. على صفحة itch.io بتاعتها، المطوّر ساب ملحوظة بيهزّر فيها إنه \"dispatched by the hired hitmen of Catastrophe\"، وختمها بـ \"just kidding, shoutout Catastrophe\". مفيش قتلة مأجورين اتبعتوا ولا حاجة. وبعدين، في كومنتات صفحة الجام بتاعتها، رد بنفس الروح ووصف لعبتنا إنها stunning."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/other-catastrophe-page-note.webp",
+      "width": 553,
+      "height": 353,
+      "alt": "ملحوظة على صفحة Cat Catastrophe على itch.io بيهزّر فيها المطوّر إنه اتصفّى على إيد قتلة Catastrophe المأجورين، وخاتمها بـ just kidding, shoutout Catastrophe",
+      "caption": "الملحوظة اللي على صفحة Cat Catastrophe على itch.io. الكريديت: مطوّرينها."
+     }
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/other-catastrophe-note.webp",
+      "width": 588,
+      "height": 377,
+      "alt": "سكرين شوت لرد مطوّر Cat Catastrophe بشكل ودود عن تشابه الاسم، على صفحة Cat Catastrophe في الجام على itch.io",
+      "caption": "رد مطوّر Cat Catastrophe، على صفحة Brackeys 2026.2 بتاعتها على itch.io."
+     }
+    },
+    {
+     "type": "text",
+     "heading": "الناس تفاعلت إزاي",
+     "paragraphs": [
+      "ستايل الآرت خد أقوى تفاعل، واللي علّقوا عجبتهم فكرة اللعبة. إحنا كنا متأخرين شوية في المتعة وملاءمة الثيم، فمسلّطناش الضوء عليهم.",
+      "جنب [The Last Lantern](/en/games/the-last-lantern/)، بقت Catastrophe من الألعاب اللي إحنا فخورين بيها أوي، خصوصًا عشان ستايل الآرت بتاعها."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "اللعبة",
+     "paragraphs": [
+      "[Catastrophe](/en/games/catastrophe/) لعبة كروت كازينو ملعونة. بتخلّي مجموع الكروت اللي على الترابيزة 21 أو أقل وإنت بتسابق عشان تفضّي إيدك. كروت خاصة اسمها RESET وUNKNOWN وSWAP وSTOP وLIGHT SOURCE بتلعب في القواعد، بس مش دايمًا بتشتغل في صالحك. عندك تسع قلوب، يعني تسع أرواح، ولما يخلصوا الـ Reaper بياخد روحك.",
+      "اللعنات هي اللي بتخلّي كل جولة إحساسها مختلف. لعنة Eyes بتشوّه اللي شايفه. لعنة Paw بتخلّي كفّك إنت يتمرّد عليك، وبتقاوم في صراعات سريعة ومتاهات كرسور غريبة. ولعنة Mouth بتملى دماغك همسات لازم تحكم عليها بنفسك."
+     ]
+    },
+    {
+     "type": "photos",
+     "images": [],
+     "video": {
+      "id": "aeMZ6JtuBRQ",
+      "title": "Catastrophe — Cursed Casino Card Game | Brackeys Game Jam 2026",
+      "thumb": "/images/games/catastrophe/video-thumb.webp"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "اللايف ستريم",
+     "paragraphs": [
+      "يوم 17 أكتوبر الساعة 8 بالليل طلعنا لايف على Discord مع الفريق اللي ورا Reflections of Her، عشان نتكلم عن الحكايات اللي ورا تطوير اللعبتين، Reflections of Her وCatastrophe."
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/livestream-poster.webp",
+      "width": 720,
+      "height": 854,
+      "alt": "بوستر اللايف ستريم على Discord عن تطوير Reflections of Her وCatastrophe، يوم 17 أكتوبر الساعة 8 بالليل"
+     }
+    },
+    {
+     "type": "text",
+     "heading": "النتايج",
+     "paragraphs": [
+      "من أكتر من 2,300 لعبة، Catastrophe خلّصت #254 في الترتيب العام بسكور 3.571 من 5، يعني في أعلى 11%. وترتيبها في الفئات كان:"
+     ]
+    },
+    {
+     "type": "facts",
+     "facts": [
+      {
+       "label": "الترتيب العام، أعلى 11%",
+       "value": "#254"
+      },
+      {
+       "label": "Visuals، أعلى 2%",
+       "value": "#46"
+      },
+      {
+       "label": "Audio، أعلى 6%",
+       "value": "#145"
+      },
+      {
+       "label": "Innovation، أعلى 16%",
+       "value": "#378"
+      },
+      {
+       "label": "Gameplay، أعلى 19%",
+       "value": "#437"
+      },
+      {
+       "label": "Enjoyment، أعلى 22%",
+       "value": "#497"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "image": {
+      "src": "/images/news/brackeys-game-jam-2026-2/results-poster.webp",
+      "width": 720,
+      "height": 720,
+      "alt": "جرافيك نتايج Orpita للعبة Catastrophe في Brackeys Game Jam 2026.2 بترتيب الفئات",
+      "caption": "جرافيك النتايج بتاعنا."
+     }
+    },
+    {
+     "type": "text",
+     "heading": "الأرقام بتقول إيه",
+     "paragraphs": [
+      "أقوى نتيجة هي Visuals، اللي Catastrophe جت فيها #46، جوّه أعلى 2% في الجام. وده ماشي مع اللي شايفه في اللعبة: ديلر قطة نيون وكازينو بنفسجي. بعدها Audio في #145. بالنسبة للعبة اتعملت في كام يوم على إيد متطوعين، الفئتين دول بيبيّنوا قد إيه فريقي الآرت والصوت حطّوا مجهود فيها.",
+      "شكرًا لكل حد لعب Catastrophe وقيّمها وشارك فيدباك. جام تاني خلّصناه."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "الفريق",
+     "paragraphs": [
+      "Catastrophe اتبنت وقت الجام تحت ديدلاين ضيّق أوي، وخدت فكرة من أول الكونسبت لحد لعبة كاملة قابلة للعب في كام يوم بس. اتناشر عضو مذكورين في بوست النتايج بتاعنا، غير الـ CEO بتاعنا: ديزاينرز ألعاب، وآرتستس ألعاب، وUI artist، ومطوّرين، وفريق صوت مسك المزيكا وتصميم الصوت والمؤثرات الصوتية. الليستة الكاملة بالأسماء والأدوار موجودة على صفحة اللعبة."
+     ]
+    },
+    {
+     "type": "people",
+     "people": [
+      {
+       "name": "Norhan Amr",
+       "initials": "NA",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Maya Ahmad",
+       "initials": "MA",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Lama Salem",
+       "initials": "LS",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Rewan Mostafa",
+       "initials": "RM",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Kero Nabil",
+       "initials": "KN",
+       "role": "ديزاين ألعاب"
+      },
+      {
+       "name": "Esraa Adel",
+       "initials": "EA",
+       "role": "آرت ألعاب"
+      },
+      {
+       "name": "Bassam Tello",
+       "initials": "BT",
+       "role": "آرت ألعاب"
+      },
+      {
+       "name": "Esraa Anas",
+       "initials": "EA",
+       "role": "آرت ألعاب"
+      },
+      {
+       "name": "Mayar Mohammed",
+       "initials": "MM",
+       "role": "آرت ألعاب"
+      },
+      {
+       "name": "Lama Salem",
+       "initials": "LS",
+       "role": "آرت ألعاب"
+      },
+      {
+       "name": "Kero Nabil",
+       "initials": "KN",
+       "role": "تطوير ألعاب"
+      },
+      {
+       "name": "Omar Tantawy",
+       "initials": "OT",
+       "role": "تطوير ألعاب"
+      },
+      {
+       "name": "Abanob Nabil",
+       "initials": "AN",
+       "role": "صوت"
+      },
+      {
+       "name": "Jana Hamdy",
+       "initials": "JH",
+       "role": "صوت"
+      },
+      {
+       "name": "Maya Ahmad",
+       "initials": "MA",
+       "role": "صوت"
+      }
+     ]
+    }
+   ]
   }
  },
  "type": "games"

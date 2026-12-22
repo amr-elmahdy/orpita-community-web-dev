@@ -12,6 +12,38 @@ import Button from "../../shared/Button";
 import Records from "../../shared/Records";
 import { formatNumber } from "@/lib/format";
 import { useNearViewport } from "@/lib/near-viewport";
+import type { Locale } from "@/i18n/config";
+
+const copy = {
+  en: {
+    jam: "Jam",
+    general: "General",
+    average: (n: number) => `Average of ${n} jam categories`,
+    top: (value: number) => `Top ${value}%`,
+    overallIn: (name: string) => `overall in ${name}`,
+    rankOf: (rank: string, entries: string) => `#${rank} of ${entries} entries`,
+    detail: (entries: string) => `of ${entries} entries`,
+    generalRatings: "General ratings",
+    noRatings: "No ratings yet",
+    count: (n: string, one: boolean) => `${n} ${one ? "rating" : "ratings"}`,
+    playerRatings: "{t.playerRatings}",
+    cats: null as Record<string, string> | null,
+  },
+  ar: {
+    jam: "الجام",
+    general: "عام",
+    average: (n: number) => `متوسط ${n} فئات من الجام`,
+    top: (value: number) => `أعلى ${value}%`,
+    overallIn: (name: string) => `إجمالي في ${name}`,
+    rankOf: (rank: string, entries: string) => `#${rank} من ${entries} مشاركة`,
+    detail: (entries: string) => `من ${entries} مشاركة`,
+    generalRatings: "التقييمات العامة",
+    noRatings: "لسه مفيش تقييمات",
+    count: (n: string) => `${n} تقييم`,
+    playerRatings: "تقييمات اللاعبين هتظهر هنا أول ما الناس تبدأ تقيم اللعبة دي.",
+    cats: { fun: "المتعة", gameplay: "أسلوب اللعب", creativity: "الإبداع", audio: "الصوت", visuals: "البصريات" } as Record<string, string> | null,
+  },
+};
 
 type Cats = Messages["games"]["categories"];
 const label = (messages: Messages, key: string) => messages.games.categories[key as keyof Cats] ?? key;
@@ -24,7 +56,9 @@ type Tab = "jam" | "general";
  * Jam view: overall star, category bars with score and top %, and record badges for results in the top 20%.
  * General view: reads from the ratings source; shows an empty state until one is connected and has data.
  */
-export default function Ratings({ slug, facts, jam, messages }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; messages: Messages }) {
+export default function Ratings({ slug, facts, jam, messages, locale = "en" }: { slug: string; facts: GameFacts; jam?: JamResult; hasStory?: boolean; messages: Messages; locale?: Locale }) {
+  const t = copy[locale];
+  const catLabel = (key: string, fallback: string) => t.cats?.[key] ?? fallback;
   const rating = facts.rating;
   const [tab, setTab] = useState<Tab>(jam ? "jam" : "general");
   const [general, setGeneral] = useState<GeneralRatings | null>(null);
@@ -66,7 +100,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
   const records = jam
     ? [
         ...(jam.overall && overallTop !== null && overallTop <= RECORD_LIMIT
-          ? [{ key: "overall", rank: jam.overall.rank, top: overallTop, name: "Overall" }]
+          ? [{ key: "overall", rank: jam.overall.rank, top: overallTop, name: messages.games.overall }]
           : []),
         ...recordsOf(jam.categories, jam.entries).map((r) => ({ key: r.key, rank: r.rank, top: r.top, name: label(messages, r.key) })),
       ]
@@ -82,7 +116,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
           <div className="gp-tabs" role="tablist" aria-label={messages.pages.ratingsTitle}>
             {(["jam", "general"] as const).map((t) => (
               <button key={t} role="tab" type="button" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-                {t === "jam" ? "Jam" : "General"}
+                {t === "jam" ? copy[locale].jam : copy[locale].general}
               </button>
             ))}
           </div>
@@ -115,20 +149,21 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                     <span> / 5</span>
                   </b>
                 </div>
-                <small>{rating && jam.overall ? fill(messages.pages.ratingsFrom, { count: rating.count }) : `Average of ${jam.categories.length} jam categories`}</small>
+                <small>{rating && jam.overall ? fill(messages.pages.ratingsFrom, { count: rating.count }) : t.average(jam.categories.length)}</small>
               </div>
             ) : null}
             {overallTop !== null && overallTop <= RECORD_LIMIT && jam.overall && (
               <div className="gp-rankline">
-                <b dir="ltr">Top {overallTop}%</b>
-                <span>overall in {jam.name}</span>
+                <b dir="ltr">{t.top(overallTop)}</b>
+                <span>{t.overallIn(jam.name)}</span>
                 <em dir="ltr">
-                  #{formatNumber(jam.overall.rank)} of {formatNumber(jam.entries)} entries
+                  {t.rankOf(formatNumber(jam.overall.rank), formatNumber(jam.entries))}
                 </em>
               </div>
             )}
           </div>
           <Records
+            locale={locale}
             title={messages.pages.recordsTitle}
             items={records.map((r) => ({
               key: r.key,
@@ -136,7 +171,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
               top: r.top,
               rank: r.rank,
               name: r.name,
-              detail: `of ${formatNumber(jam.entries)} entries`,
+              detail: t.detail(formatNumber(jam.entries)),
             }))}
             footer={
               <>
@@ -154,7 +189,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
             {categories.map((c) => (
               <li key={c.key}>
                 <div className="gp-cat-head">
-                  <span className="gp-cat-name">{c.label}</span>
+                  <span className="gp-cat-name">{catLabel(c.key, c.label)}</span>
                 </div>
                 <span className="gp-bar gp-skel-bar" aria-hidden="true">
                   <i />
@@ -179,16 +214,16 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
         </div>
       ) : (
         <div className="gp-ratings-grid glass" data-empty={general ? undefined : ""}>
-          <ul className="gp-cats" aria-label="General ratings">
+          <ul className="gp-cats" aria-label={t.generalRatings}>
             {categories.map((c) => {
               const avg = general?.averages[c.key];
               return (
                 <li key={c.key}>
                   <div className="gp-cat-head">
-                    <span className="gp-cat-name">{c.label}</span>
+                    <span className="gp-cat-name">{catLabel(c.key, c.label)}</span>
                     <b dir="ltr">{avg ? avg.toFixed(1) : "–"}</b>
                   </div>
-                  <span className="gp-bar" role="img" aria-label={avg ? `${avg.toFixed(1)} / 5` : "No ratings yet"}>
+                  <span className="gp-bar" role="img" aria-label={avg ? `${avg.toFixed(1)} / 5` : t.noRatings}>
                     <i style={{ width: `${avg ? (avg / 5) * 100 : 0}%` }} />
                   </span>
                 </li>
@@ -203,7 +238,7 @@ export default function Ratings({ slug, facts, jam, messages }: { slug: string; 
                 <span> / 5</span>
               </b>
             </div>
-            <small>{general ? `${formatNumber(general.count)} ${general.count === 1 ? "rating" : "ratings"}` : "No ratings yet"}</small>
+            <small>{general ? t.count(formatNumber(general.count), general.count === 1) : t.noRatings}</small>
             {!general && <span className="gp-overall-rank is-quiet">Player ratings will appear here once people start rating this game.</span>}
           </div>
         </div>

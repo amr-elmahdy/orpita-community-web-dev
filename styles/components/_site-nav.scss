@@ -66,6 +66,7 @@
   background: $c-violet-500-a26;
 }
 .orp-tr:focus-visible,
+.orp-lang:focus-visible,
 .orp-mb:focus-visible,
 .orp-sat:focus-visible,
 .orp-sh-x:focus-visible {
@@ -172,6 +173,25 @@
 // ===== Direct links and the sheet footer (from identity/_nav-direct-links) =====
 .orp-ln {
   text-decoration: none;
+}
+.orp-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 38px;
+  padding: $space-2 $space-3;
+  border-radius: $radius-pill;
+  background: $c-white-50-a08;
+  color: $c-white-50;
+  font-size: $fs-sm;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.orp-lang:hover {
+  background: $c-violet-500-a26;
 }
 .orp-sln {
   display: flex;

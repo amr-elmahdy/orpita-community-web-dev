@@ -28,7 +28,7 @@ export default function Showcase({ locale, messages }: { locale: Locale; message
             top: game.record.top,
             rank: game.record.rank,
             name: game.title,
-            detail: `${game.jam} \u00b7 ${formatNumber(game.placing.entries)} entries`,
+            detail: `${game.jam} \u00b7 ${formatNumber(game.placing.entries)} ${locale === "ar" ? "مشاركة" : "entries"}`,
           },
         ]
       : [],

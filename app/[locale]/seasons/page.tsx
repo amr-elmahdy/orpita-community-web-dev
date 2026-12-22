@@ -14,10 +14,10 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return localeMetadata(params, {
     path: 'seasons/',
-    title: 'Seasons',
+    title: 'Orpita Seasons | Games, Jams & Community Milestones',
     description:
       'Every season of Orpita Community: the dates, the games, the jams, the partnerships and the articles that came out of each one.',
-    image: { src: '/images/orpita.webp', width: 686, height: 669 },
+    image: { src: '/og-community.webp', width: 1200, height: 630 },
     type: 'website',
   });
 }

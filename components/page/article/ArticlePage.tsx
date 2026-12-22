@@ -10,7 +10,12 @@ import RevealMotion from "../../shared/RevealMotion";
 import ArticlePanel from "./ArticlePanel";
 import ScrollProgress from "../../shared/ScrollProgress";
 import Button from "../../shared/Button";
-import { TYPE_LABELS } from "@/content/news/rows";
+import { typeLabel } from "@/content/news/rows";
+
+const copy = {
+  en: { back: "Back to News", minRead: (n: number) => `${n} min read`, playAria: (title: string) => `Play ${title}`, kicker: "The game in this story", play: (title: string) => `Play ${title}`, viewGame: "View game page" },
+  ar: { back: "ارجع للأخبار", minRead: (n: number) => `${n} دقيقة قراية`, playAria: (title: string) => `العب ${title}`, kicker: "اللعبة اللي في الحكاية دي", play: (title: string) => `العب ${title}`, viewGame: "شوف صفحة اللعبة" },
+};
 import { games } from "@/content/games/entries";
 import { pageUrl, SITE } from "@/lib/site";
 
@@ -21,7 +26,8 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
   const body = blocks;
   const sections = sectionsOf(body);
   const [y, m] = article.eventDate.split("-");
-  const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const eventDate = new Date(Number(y), Number(m ?? 1) - 1, 1).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { month: "long", year: "numeric" });
+  const ui = copy[locale];
   /* The game that names this article as its story, when there is one. */
   const game = games.find((g) => g.articleSlug === article.slug) ?? null;
   const panelGame = game
@@ -58,7 +64,7 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
                 <path d="M19 12H5" />
                 <path d="m12 19-7-7 7-7" />
               </Icon>
-              Back to News
+              {ui.back}
             </Button>
           </div>
           <div className="ar-hero-body">
@@ -69,14 +75,14 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
                   <path d="M20.6 13.4 11 3.8a2 2 0 0 0-1.4-.6H4.6A1.6 1.6 0 0 0 3 4.8v5a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8Z" />
                   <circle cx="7.5" cy="7.5" r="1.2" />
                 </Icon>
-                {TYPE_LABELS[article.type]}
+                {typeLabel(article.type, locale)}
               </li>
               <li>
                 <Icon strokeWidth={1.5}>
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
                 </Icon>
-                {readingMinutes(t.blocks)} min read
+                {ui.minRead(readingMinutes(t.blocks))}
               </li>
               <li>
                 <Icon strokeWidth={1.5}>
@@ -92,34 +98,35 @@ export default function ArticlePage({ article, locale, messages }: { article: Ar
           </div>
         </header>
         <ArticlePanel
+          locale={locale}
           sections={sections}
           shareUrl={`${SITE.origin}/${locale}/news/${article.slug}/`}
           game={panelGame}
         />
         <RevealMotion variant="article" />
         <article className="ar-body">
-          <ArticleBlocks blocks={body} messages={messages} />
+          <ArticleBlocks blocks={body} messages={messages} locale={locale} />
         </article>
         {panelGame && (
-          <aside className="ar-endgame" aria-label={`Play ${panelGame.title}`}>
+          <aside className="ar-endgame" aria-label={ui.playAria(panelGame.title)}>
             <img src={panelGame.cover.src} width={panelGame.cover.width} height={panelGame.cover.height} alt="" loading="lazy" />
             <div className="ar-endgame-body">
-              <p className="ar-endgame-kicker">The game in this story</p>
+              <p className="ar-endgame-kicker">{ui.kicker}</p>
               <h2>{panelGame.title}</h2>
               <p className="ar-endgame-brief">{panelGame.line}</p>
               <p>{panelGame.description}</p>
               <div className="ar-endgame-actions">
                 <Button variant="small" href={panelGame.playUrl} external>
-                  Play {panelGame.title}
+                  {ui.play(panelGame.title)}
                 </Button>
                 <Button variant="tertiarySmall" href={panelGame.href} nextLink>
-                  View game page
+                  {ui.viewGame}
                 </Button>
               </div>
             </div>
           </aside>
         )}
-        <ArticleComments slug={article.slug} />
+        <ArticleComments slug={article.slug} locale={locale} />
         <MoreArticles current={article.slug} locale={locale} />
       </PageShell>
     </>

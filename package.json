@@ -26,6 +26,7 @@
     "check:docs": "node scripts/docs-quality.mjs --check"
   },
   "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
     "firebase": "^13.4.0",
     "next": "^16.5.1",
     "react": "^19.3.1",

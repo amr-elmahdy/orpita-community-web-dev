@@ -14,10 +14,10 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return localeMetadata(params, {
     path: 'about/',
-    title: 'About Orpita Community',
+    title: 'About Orpita | Egyptian Game Development Community',
     description:
       'Who Orpita Community is, what we do, how we work, and the people leading our committees in Egypt.',
-    image: { src: '/images/games/the-last-lantern/the-last-lantern-cover.webp', width: 960, height: 540 },
+    image: { src: '/og-community.webp', width: 1200, height: 630 },
     type: 'website',
   });
 }

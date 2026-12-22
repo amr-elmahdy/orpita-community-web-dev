@@ -43,7 +43,7 @@ const hrefOf = (locale: Locale, f: StoryTarget): string | undefined =>
 
 /** Language-independent parts of each timeline milestone, in the same order as i18n story.milestones. */
 const milestoneFacts: (StoryTarget & {
-  cta?: string;
+  cta?: "seeSeason" | "joinTeam";
   kind: "article" | "game";
   poster: boolean;
   image?: string;
@@ -51,8 +51,8 @@ const milestoneFacts: (StoryTarget & {
 })[] = [
   { noLink: true, kind: "article", poster: true, image: "/images/story/original-orpita-introduction-poster.webp" },
   { article: "gmtk-game-jam-2025", kind: "article", poster: false, image: "/images/games/one-more-day/one-more-day-cover.webp" },
-  { href: "seasons/?season=1", cta: "See the season", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
-  { href: "join/", cta: "Join the team", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
+  { href: "seasons/?season=1", cta: "seeSeason", kind: "article", poster: true, image: "/images/story/season-1-training-certificates-poster.webp" },
+  { href: "join/", cta: "joinTeam", kind: "article", poster: true, image: "/images/story/orpita-recruitment-announcement.webp" },
   { noLink: true, kind: "article", poster: false, image: "/images/story/one-year-in-orbit.webp" },
   { noLink: true, kind: "article", poster: false, image: "/images/story/orpita-x-paradox.webp" },
   { article: "orpita-mini-game-jam-2026", kind: "article", poster: false, image: "/images/games/rewind/rewind-cover.webp" },
@@ -61,11 +61,11 @@ const milestoneFacts: (StoryTarget & {
   { article: "brackeys-game-jam-2026-2", kind: "article", poster: false, image: "/images/games/catastrophe.webp" },
   { href: "games/final-notice/", kind: "game", poster: false, image: "/images/games/final-notice/final-notice-cover.webp" },
   // Temporary art: the Season 2 card reuses the season 1 poster until a real Season 2 image exists.
-  { href: "seasons/?season=2", cta: "See the season", kind: "article", poster: false, image: "/images/story/season-1-training-certificates-poster.webp" },
+  { href: "seasons/?season=2", cta: "seeSeason", kind: "article", poster: false, image: "/images/story/season-1-training-certificates-poster.webp" },
 ];
 
-const newsFacts: (StoryTarget & { cta?: string; image?: string; art?: boolean })[] = [
-  { href: "seasons/?season=2", cta: "See the season", art: true },
+const newsFacts: (StoryTarget & { cta?: "seeSeason" | "joinTeam"; image?: string; art?: boolean })[] = [
+  { href: "seasons/?season=2", cta: "seeSeason", art: true },
   { article: "brackeys-game-jam-2026-2", image: "/images/games/catastrophe.webp" },
   { article: "fcai-gd-club-jam-3", image: "/images/story/a-community-partnership.webp" },
 ];
@@ -83,7 +83,7 @@ export function getMilestones(locale: Locale, messages: Messages): Milestone[] {
     return {
       ...copy,
       ...(href === undefined ? {} : { href }),
-      cta: f.cta ?? (f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle),
+      cta: f.cta ? messages.story[f.cta] : f.kind === "game" ? messages.story.exploreGame : messages.story.readArticle,
       poster: f.poster,
       ...(f.image === undefined ? {} : { image: f.image }),
       ...(f.art === undefined ? {} : { art: f.art }),
@@ -103,7 +103,7 @@ export function getNews(locale: Locale, messages: Messages): NewsItem[] {
     return {
       ...copy,
       ...(href === undefined ? {} : { href }),
-      cta: f.cta ?? messages.story.readArticle,
+      cta: f.cta ? messages.story[f.cta] : messages.story.readArticle,
       ...(f.image === undefined ? {} : { image: f.image }),
       ...(f.art === undefined ? {} : { art: f.art }),
     };

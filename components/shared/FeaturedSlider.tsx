@@ -5,6 +5,7 @@ import SliderControls from "./SliderControls";
 import { useBannerTints } from "./panorama";
 import { useLoopSlider } from "./useLoopSlider";
 import { AUTO_ADVANCE_MS } from "@/lib/motion";
+import type { Locale } from "@/i18n/config";
 
 /** What the slider needs from a slide: an identity, a title for the dots, and the picture behind it. */
 export type SlideItem = { slug: string; title: string };
@@ -20,6 +21,7 @@ type Props<T extends SlideItem> = {
   className?: string;
   /** Dots label, previous and next button labels. */
   labels: { dots: string; prev: string; next: string };
+  locale?: Locale;
 };
 
 /**
@@ -27,7 +29,7 @@ type Props<T extends SlideItem> = {
  * the loop never jumps, a glow read from the banner, and auto-advance that pauses on hover, focus
  * and touch. The pages supply only the slide's content.
  */
-export default function FeaturedSlider<T extends SlideItem>({ items, imageOf, renderSlide, className, labels }: Props<T>) {
+export default function FeaturedSlider<T extends SlideItem>({ items, imageOf, renderSlide, className, labels, locale = "en" }: Props<T>) {
   const n = items.length;
   const { idx, cur, instant, next, prev, goTo, onEnd, pause, resume } = useLoopSlider(n, AUTO_ADVANCE_MS);
   const tints = useBannerTints(items.map((item) => imageOf(item).src));
@@ -66,10 +68,10 @@ export default function FeaturedSlider<T extends SlideItem>({ items, imageOf, re
                 key={clone ? `clone${i}` : item.slug}
                 aria-hidden={hidden ? true : undefined}
                 {...(hidden ? { inert: true } : {})}
-                aria-roledescription="slide"
-                aria-label={`${cur + 1} of ${n}`}
+                aria-roledescription={locale === "ar" ? "شريحة" : "slide"}
+                aria-label={locale === "ar" ? `${cur + 1} من ${n}` : `${cur + 1} of ${n}`}
               >
-                <img className="gm-slide-bg" src={image.src} width={image.width} height={image.height} alt="" loading="eager" decoding="async" />
+                <img className="gm-slide-bg" src={image.src} width={image.width} height={image.height} alt="" loading={i === 1 ? "eager" : "lazy"} fetchPriority={i === 1 ? "high" : "low"} decoding="async" />
                 {renderSlide(item)}
               </article>
             );

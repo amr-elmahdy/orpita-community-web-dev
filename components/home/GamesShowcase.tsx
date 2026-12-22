@@ -137,7 +137,7 @@ export default function GamesShowcase({
                   inert={i !== cur}
                   key={g.slug}
                 >
-                  <img src={g.image} alt={fill(t.coverAlt, { title: g.title })} />
+                  <img src={g.image} width={960} height={540} alt={fill(t.coverAlt, { title: g.title })} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                   <div className="info">
                     <h3>{g.title}</h3>
                     <p>{g.brief}</p>
@@ -169,7 +169,7 @@ export default function GamesShowcase({
                   onClick={() => show(i)}
                   onKeyDown={(e) => onThumbKey(e, i)}
                 >
-                  <img src={g.image} alt="" />
+                  <img src={g.image} width={320} height={180} alt="" loading="lazy" decoding="async" />
                   <svg className="thumb-progress" aria-hidden="true">
                     <rect pathLength={100} />
                   </svg>

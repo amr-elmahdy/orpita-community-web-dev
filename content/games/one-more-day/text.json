@@ -13,7 +13,7 @@
       "Visual novel",
       "Narrative"
     ],
-    "description": "One More Day is a narrative-driven game built in under 96 hours for GMTK Game Jam 2025 (theme: Loop). Play Dr. Zain, a young doctor whose ordinary hospital shift turns into a race against time.",
+    "description": "One More Day is a narrative hospital game made in under 96 hours for GMTK Game Jam 2025. Play Dr. Zain as an ordinary shift becomes a race against time.",
     "summary": "Become Dr. Zain and explore a hospital as an ordinary shift becomes a race against time.",
     "about": [
       {
@@ -59,6 +59,69 @@
     ],
     "info": {
       "published": "August 2, 2025",
+      "developers": "Orpita Team"
+    }
+  },
+  "ar": {
+    "jam": "GMTK Game Jam 2025",
+    "card": {
+      "jam": "GMTK Game Jam 2025",
+      "brief": "شفت مستشفى بيقلب سباق مع الوقت.",
+      "lead": "خليك Dr. Zain واستكشف مستشفى، وشفت عادي بيقلب سباق مع الوقت.",
+      "published": "2 أغسطس 2025",
+      "emptyJamNote": "مشاركة في جام روايات مرئية."
+    },
+    "tagline": "مريض كمان. قرار كمان. يوم كمان.",
+    "badges": [
+      "فيجوال نوفل",
+      "قصصية"
+    ],
+    "description": "One More Day لعبة حكي في مستشفى، اتعملت في أقل من 96 ساعة عشان GMTK Game Jam 2025. العب بـ Dr. Zain وشفت عادي بيقلب سباق مع الوقت.",
+    "summary": "خليك Dr. Zain واستكشف مستشفى، وشفت عادي بيقلب سباق مع الوقت.",
+    "about": [
+      {
+        "type": "text",
+        "heading": "One More Day",
+        "quote": "مريض كمان. قرار كمان. يوم كمان.",
+        "paragraphs": [
+          "تجربة بتعتمد على الحكي، اتعملت في أقل من 96 ساعة عشان GMTK Game Jam 2025."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "الحكاية",
+        "paragraphs": [
+          "انت Dr. Zain، دكتور شاب الشفت العادي بتاعه في المستشفى بيقلب فجأة سباق مع الوقت.",
+          "لف في المستشفى، وقابل اللي شغالين فيها، واكتشف حكاية الروتين فيها بيوسع للاستعجال. كل قرار ليه وزنه، وكل لحظة تفرق."
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "هتعمل إيه",
+        "paragraphs": [],
+        "list": [
+          "استكشف مستشفى عايشة مليانة مرضى وممرضين وزوار",
+          "ادخل أوضة العمليات وعالج المرضى في لحظات جراحة بإيدك",
+          "واجه اختيارات حساسة للوقت، كل ثانية فيها تفرق",
+          "موسيقى ومؤثرات صوتية أصلية"
+        ]
+      },
+      {
+        "type": "text",
+        "heading": "أول جام لينا",
+        "paragraphs": [
+          "اتعملت حوالين ثيم Loop، أول جام لينا كفريق."
+        ]
+      }
+    ],
+    "alts": [
+      "شاشة عنوان One More Day بزرارير Play و Credits و Quit",
+      "أوضة العمليات: مريض على الترابيزة مع أدوات وتايمر",
+      "عنبر المستشفى من فوق، والهدف باين فوق على الشمال",
+      "منطقة انتظار المستشفى فيها مرضى وممرضين وزوار"
+    ],
+    "info": {
+      "published": "2 أغسطس 2025",
       "developers": "Orpita Team"
     }
   }

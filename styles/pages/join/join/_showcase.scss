@@ -91,6 +91,9 @@
     "badge name"
     "badge rank";
   align-items: center;
+  align-content: center;
+  aspect-ratio: auto;
+  min-height: 128px;
   column-gap: $space-4;
   row-gap: $space-1;
   text-align: left;

@@ -11,10 +11,10 @@ export default function MoreArticles({ current, locale }: { current: string; loc
   return (
     <NewsStrip
       className="ar-more"
-      title="More articles"
+      title={locale === "ar" ? "مقالات تانية" : "More articles"}
       titleId="ar-more-title"
       cards={items.map((row) => (
-        <NewsCard key={row.slug} article={row} />
+        <NewsCard key={row.slug} article={row} locale={locale} />
       ))}
     />
   );

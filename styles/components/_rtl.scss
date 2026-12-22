@@ -1,0 +1,96 @@
+// Arabic (RTL) layer: loaded last in globals.scss so it wins by order at equal
+// specificity. Only direction-sensitive fixes live here; layout that already
+// uses flex/grid and logical flow flips on its own with dir="rtl".
+[dir="rtl"] {
+  body {
+    text-align: right;
+    font-family: "Cairo", Inter, system-ui, sans-serif;
+  }
+
+  // Arabic glyphs come from Cairo everywhere, including the components whose
+  // English rules name Sora or Inter directly. Cairo is unicode-ranged to
+  // Arabic, so Latin text still falls through to Sora/Inter.
+  *:not(svg):not(path) {
+    font-family: "Cairo", Sora, Inter, system-ui, sans-serif !important;
+  }
+
+  .mono,
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: "Cairo", "JetBrains Mono", monospace !important;
+  }
+
+  // Arabic script must not be letter-spaced: it breaks letter joining.
+  * {
+    letter-spacing: normal !important;
+  }
+
+  // Blocks the English layout pins to the left start from the right in Arabic.
+  h2.section-title,
+  h3.section-title,
+  h2.section-title + p,
+  #join.closing-connect h2.section-title,
+  #join.closing-connect h2.section-title + p,
+  #story > .wrap > .sh,
+  #story > .wrap > .sh p,
+  .work-heading,
+  .roles-heading,
+  .jn #who-can-join .roles-heading,
+  .jn #who-can-join .roles-heading h3.section-title,
+  .jn #who-can-join .roles-heading h3.section-title + p,
+  .jn .wg-head,
+  .orp-sat,
+  .timeline-node,
+  .work-tab,
+  #who-can-join .role,
+  .jn-faq-q,
+  .jn-show .gp-records li,
+  .sn-pick {
+    text-align: right;
+  }
+
+  // Directional arrows point the other way.
+  .orp-sh-join svg,
+  .btn svg {
+    transform: scaleX(-1);
+  }
+
+  // Latin/numeric runs inside Arabic copy stay readable.
+  bdi,
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  input,
+  textarea,
+  select {
+    text-align: right;
+  }
+
+  // The featured slider track is translated physically (translate3d -idx*100%),
+  // so its frame stays LTR or the slides land off-screen; each slide's own
+  // content reads RTL again.
+  .gm-feat-view {
+    direction: ltr;
+  }
+  .gm-slide {
+    direction: rtl;
+  }
+
+  // Stat values like 52+ keep the plus after the number, not before it.
+  .h21-stats strong,
+  .gm-hero-stats b {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  // The role-chip rail scrolls toward the left in RTL, so its fade sits on
+  // the left edge instead of the right.
+  #join .orp-roles.orp-fade {
+    -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(270deg, #000 calc(100% - 40px), transparent);
+  }
+}

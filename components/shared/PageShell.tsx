@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Locale } from "@/i18n/config";
+import { dirOf, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n";
 import Nav from "./Nav";
 import Footer from "./Footer";
@@ -39,11 +39,11 @@ export default function PageShell({ locale, messages, path, mainClassName, bgCla
       )}
       <SkipLink label={messages.skip} />
       {beforeNav}
-      <Nav messages={messages} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} currentPath={path} />
-      <main id="main-content" className={mainClassName} lang="en" dir="ltr">
+      <Nav messages={messages} locale={locale} joinHref={`/${locale}/join/`} homeHref={`/${locale}/`} currentPath={path} />
+      <main id="main-content" className={mainClassName} lang={locale} dir={dirOf(locale)}>
         {children}
       </main>
-      <Footer messages={messages} />
+      <Footer messages={messages} locale={locale} />
     </>
   );
 }
