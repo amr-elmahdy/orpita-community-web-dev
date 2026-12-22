@@ -14,9 +14,9 @@ await T('client-supplied time rejected', () => { const db = env.authenticatedCon
   b.set(doc(db, 'games', 'final-notice', 'votes', 't1'), { ...R, createdAt: new Date('2020-01-01') });
   b.set(doc(db, 'games', 'final-notice'), { c: increment(1), t_fun: increment(5), t_gameplay: increment(2), t_creativity: increment(4), t_audio: increment(3), t_visuals: increment(4) }, { merge: true }); return b.commit(); }, false);
 await T('missing time rejected', () => setDoc(doc(env.authenticatedContext('t2').firestore(), 'games', 'final-notice', 'votes', 't2'), { fun: 5, gameplay: 2, creativity: 4, audio: 3, visuals: 4 }), false);
-await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'games', 'old'), { n: 3, n_story: 1, s_fun: 12, s_story: 4, s_creativity: 12, s_audio: 9, s_art: 12 }); await setDoc(doc(c.firestore(), 'games', 'old', 'ratings', 'alice'), { fun: 4, art: 4, story: 3, creativity: 4, audio: 3 }); });
-await T('legacy aggregate: old rater can vote again, count starts at 1', () => submit(alice, 'alice', 'old', R), true);
-let old; await env.withSecurityRulesDisabled(async c => { old = (await getDoc(doc(c.firestore(), 'games', 'old'))).data(); });
+await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'games', 'rewind'), { n: 3, n_story: 1, s_fun: 12, s_story: 4, s_creativity: 12, s_audio: 9, s_art: 12 }); await setDoc(doc(c.firestore(), 'games', 'rewind', 'ratings', 'alice'), { fun: 4, art: 4, story: 3, creativity: 4, audio: 3 }); });
+await T('legacy aggregate: old rater can vote again, count starts at 1', () => submit(alice, 'alice', 'rewind', R), true);
+let old; await env.withSecurityRulesDisabled(async c => { old = (await getDoc(doc(c.firestore(), 'games', 'rewind'))).data(); });
 ok('legacy fields kept, new fields start fresh', old.n === 3 && old.c === 1 && old.t_fun === 5);
 await T('first rating creates aggregate', () => submit(alice, 'alice', 'catastrophe', R), true);
 let agg; await env.withSecurityRulesDisabled(async c => { agg = (await getDoc(doc(c.firestore(), 'games', 'catastrophe'))).data(); });
@@ -105,7 +105,6 @@ await T('delete someone elses vote rejected', () => mk(eve, 'carol', 'del', 0, -
 await T('eve cannot unlike a like she never made', () => mk(eve, 'eve', 'del', 0, -1, 0), false);
 await T('undo then like again cannot inflate (like twice in a row)', async () => { await mk(carol, 'carol', 'del', 0, -1, 0); await mk(carol, 'carol', 'set', 1, 1, 0); await mk(carol, 'carol', 'set', 1, 1, 0); }, false);
 await T('after that sequence the like count is exact', async () => { const d = await getDoc(cref(carol)); if (d.data().likes !== 3) throw new Error('likes=' + d.data().likes); }, true);
-const anon = env.unauthenticatedContext().firestore();
 await T('analytics pageview create ok', () => setDoc(doc(anon, 'analytics', 'e1'), { type: 'pageview', path: '/en/', lang: 'en', vid: '12345678-abcd', createdAt: serverTimestamp() }), true);
 await T('analytics bad type rejected', () => setDoc(doc(anon, 'analytics', 'e2'), { type: 'evil', path: '/en/', lang: 'en', vid: '12345678-abcd', createdAt: serverTimestamp() }), false);
 await T('analytics read denied for anon', () => getDoc(doc(anon, 'analytics', 'e1')), false);
